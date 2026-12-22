@@ -1,0 +1,345 @@
+from pathlib import Path
+
+import pytest
+
+from core import (
+    Action, ApiCall, ApiResponse, Budget, BudgetExceeded, Case, CheckCode, CheckError, Condition,
+    GateCheck, GateResult, Hypothesis, HypothesisLedger, HypothesisStatus, Op, Prediction,
+    ProbeResult, Proposal, Remedy, RunRecord, SymptomCheck, Verdict, condition_holds, from_json,
+    read_record, symptom_present, to_json, visible_response,
+)
+from core.compare import (
+    content_changes, flatten, group_parts, succeeded, undeclared_changes,
+)
+from core.leaks import find_leaks
+from core.world import World
+
+CASE = Case("c", "text", "1", ("1", "2"), "2030-01-01T00:00:00Z",
+            state={"/x": [1]}, server_settings={"S": "old"})
+CONFIG = Remedy((Action.api("POST", "/things/7", {"a": 1, "b": 2}),))
+VERSION = Remedy((Action.version("2"),))
+H1 = Hypothesis("h1", "one", Verdict.SOFTWARE_BUG, VERSION)
+H2 = Hypothesis("h2", "two", Verdict.MISCONFIGURATION, CONFIG)
+
+
+def proposal(**changes):
+    base = dict(verdict=Verdict.SOFTWARE_BUG, hypotheses=(H1, H2), chosen_id="h1", rival_id="h2")
+    return Proposal(**(base | changes))
+
+
+@pytest.mark.parametrize("path", ["things", "//host/x", "/a/../b", "http://host/x"])
+def test_api_path_stays_on_the_api_root(path):
+    with pytest.raises(ValueError):
+        ApiCall("GET", path)
+
+
+def test_action_validation():
+    with pytest.raises(ValueError):
+        Action.api("GET", "/things")
+    with pytest.raises(ValueError):
+        from_json(Action, {"kind": "VERSION"})
+
+
+def test_remedy_parts_ignore_ids_and_put_version_last():
+    remedy = Remedy((
+        Action.version("2"), Action.api("POST", "/things/7/colour"),
+        Action.api("POST", "/things/-8/colour?x=1"), Action.server_setting("S", "v"),
+    ))
+    parts = remedy.components()
+    assert list(parts) == ["api:/things/{id}/colour", "server:S", "version"]
+    assert len(parts["api:/things/{id}/colour"]) == 2
+
+
+def test_restart_is_not_a_remedy():
+    with pytest.raises(ValueError):
+        Remedy((Action.restart(),))
+
+
+@pytest.mark.parametrize("path,op,value,expected", [
+    ("status", Op.EQ, 200, True),
+    ("body.items.*.name", Op.CONTAINS, "a", True),
+    ("body.items.*.name", Op.NOT_CONTAINS, "a", False),
+    ("body.items.1.name", Op.NE, "b", False),
+    ("body.empty", Op.LEN_EQ, 0, True),
+    ("body.empty.*.name", Op.LEN_EQ, 0, True),
+    ("body.n", Op.GT, 2, True),
+    ("body.n", Op.LT, 2, False),
+])
+def test_conditions(path, op, value, expected):
+    body = {"items": [{"name": "a"}, {"name": "b"}], "empty": None, "n": 3}
+    assert condition_holds(Condition(0, path, op, value), [ApiResponse(200, body)]) is expected
+
+
+def test_broken_check_is_an_error_even_after_a_false_condition():
+    check = SymptomCheck("d", (ApiCall("GET", "/x"),), (
+        Condition(0, "status", Op.EQ, 500), Condition(0, "body.missing", Op.EQ, 1)))
+    with pytest.raises(CheckError):
+        symptom_present(check, [ApiResponse(200, {})])
+    with pytest.raises(CheckError):
+        symptom_present(check, [])
+
+
+def test_visible_response_redacts_and_cuts_visibly():
+    seen = visible_response(200, {"a": [{"token": "x1", "n": 1}]})
+    assert seen.body == {"a": [{"token": "<redacted>", "n": 1}]}
+    assert visible_response(200, {"m": "http://127.0.0.1:5123/x"}).body == {"m": "http://<host>/x"}
+    cut = visible_response(200, ["y" * 50], max_chars=10).body
+    assert cut["truncated"] and cut["total_chars"] == 54 and len(cut["start"]) == 10
+
+
+def test_long_body_is_summarised_before_it_is_cut():
+    body = [{"id": 1, "title": "", "labels": ["z" * 200], "tasks": None}]
+    seen = visible_response(200, body, max_chars=120).body
+    assert seen == {"omitted_fields": ["labels"], "summary": [{"id": 1, "title": "", "tasks": None}]}
+    assert visible_response(200, [], always_summarise=True).body == {
+        "omitted_fields": [], "summary": []}
+
+
+def test_budget():
+    budget = Budget(1, 1)
+    budget.spend_experiment()
+    with pytest.raises(BudgetExceeded):
+        budget.spend_experiment()
+    budget.refund_experiment()
+    budget.spend_experiment()
+    budget.spend_proposal()
+    assert budget.proposals_left == 0
+    with pytest.raises(BudgetExceeded):
+        budget.spend_proposal()
+
+
+def test_ledger_refutation_is_permanent_and_predictions_come_first():
+    ledger = HypothesisLedger()
+    ledger.add(H1)
+    ledger.add(H2)
+    ledger.predict("e1", (Prediction("h1", False), Prediction("h2", True)))
+    ledger.observe("e1", True)
+    assert ledger.status == {"h1": HypothesisStatus.REFUTED, "h2": HypothesisStatus.SUPPORTED}
+    with pytest.raises(ValueError):
+        ledger.predict("e1", (Prediction("h1", True),))
+    ledger.predict("e2", (Prediction("h1", True), Prediction("h2", False)))
+    ledger.observe("e2", None)
+    assert ledger.status["h2"] is HypothesisStatus.SUPPORTED
+    ledger.predict("e3", (Prediction("h1", True),))
+    ledger.observe("e3", True)
+    assert ledger.status["h1"] is HypothesisStatus.REFUTED
+    with pytest.raises(ValueError):
+        ledger.add(Hypothesis("h1", "edited", Verdict.SOFTWARE_BUG, VERSION))
+
+
+def test_refuted_hypothesis_cannot_return_under_a_new_name():
+    ledger = HypothesisLedger()
+    ledger.add(H2)
+    ledger.predict("e1", (Prediction("h2", False),))
+    ledger.observe("e1", True)
+    same = Hypothesis("new", "other words", Verdict.MISCONFIGURATION,
+                      Remedy((Action.api("POST", "/things/7/", {"b": 2, "a": 1}),)), "h2")
+    near = Hypothesis("near", "x", Verdict.MISCONFIGURATION,
+                      Remedy((Action.api("POST", "/things/7", {"a": 9}),)))
+    ledger.add(same)
+    ledger.add(near)
+    assert ledger.status["new"] is HypothesisStatus.REFUTED
+    assert ledger.status["near"] is HypothesisStatus.OPEN
+    assert ledger.refuted_lookalikes(near) == ("h2", "new")
+    with pytest.raises(ValueError):
+        ledger.predict("e2", (Prediction("h2", True), Prediction("new", True)))
+
+
+def test_ledger_backs_only_tested_and_registered_hypotheses():
+    ledger = HypothesisLedger()
+    assert len(ledger.problems(proposal())) == 2
+    ledger.add(H1)
+    ledger.add(H2)
+    assert len(ledger.problems(proposal())) == 2
+    ledger.predict("e1", (Prediction("h1", False), Prediction("h2", False)))
+    ledger.observe("e1", False)
+    assert ledger.problems(proposal()) == ()
+    swapped = Hypothesis("h1", "one", Verdict.SOFTWARE_BUG, CONFIG)
+    assert ledger.problems(proposal(hypotheses=(swapped, H2)))
+    ledger.predict("e2", (Prediction("h1", False),))
+    ledger.observe("e2", True)
+    assert ledger.problems(proposal()) == ("chosen hypothesis was refuted",)
+
+
+def test_proposal_problems():
+    assert proposal().problems(CASE) == ()
+    assert Proposal(Verdict.NOT_PROVEN).problems(CASE) == ()
+    assert Proposal(Verdict.TWO_CAUSES).problems(CASE)
+    assert proposal(rival_id="h1").problems(CASE)
+    assert proposal(verdict=Verdict.TWO_CAUSES).problems(CASE)
+
+
+@pytest.mark.parametrize("implies,remedy", [
+    (Verdict.SOFTWARE_BUG, CONFIG),
+    (Verdict.NOT_PROVEN, CONFIG),
+    (Verdict.MISCONFIGURATION, VERSION),
+    (Verdict.MISCONFIGURATION, Remedy((Action.version("1"),))),
+    (Verdict.MISCONFIGURATION, Remedy((Action.version("3"),))),
+    (Verdict.MISCONFIGURATION, Remedy((Action.server_setting("S", "old"),))),
+    (Verdict.MISCONFIGURATION, Remedy((Action.server_setting("other", "x"),))),
+    (Verdict.MISCONFIGURATION, Remedy((Action.api("POST", "/login", {}),))),
+])
+def test_sham_rivals_are_refused(implies, remedy):
+    rival = Hypothesis("h2", "two", implies, remedy)
+    assert proposal(hypotheses=(H1, rival)).problems(CASE)
+
+
+def test_failed_calls_make_a_trial_invalid():
+    assert succeeded([ApiResponse(201), None])
+    assert not succeeded([ApiResponse(200), ApiResponse(404)])
+
+
+def test_dependent_actions_form_one_part():
+    create = Action.api("PUT", "/shelves", {"title": "n"})
+    use = Action.api("POST", "/shelves/5/things", {"id": 1})
+    other = Action.api("POST", "/people/1", {"name": "x"})
+
+    def runs(actions):
+        return use not in actions or create in actions[:actions.index(use)]
+
+    assert group_parts(Remedy((create, use)), runs) == ((create, use),)
+    assert group_parts(Remedy((other, create, use)), runs) == ((other,), (create, use))
+    assert group_parts(Remedy((create, other)), lambda a: True) == ((create,), (other,))
+
+
+def test_undeclared_changes():
+    before = {"shelf[5].title": "a", "shelf[5].size": 2, "shelf[5].place": 3,
+              "user.settings.lang": "en", "user.settings.week": 1, "shelf[5].cards": [1]}
+    after = before | {"shelf[5].size": 4, "shelf[5].place": 0, "shelf[5].cards": []}
+    resize = Action.api("POST", "/shelves/5", {"title": "a", "size": 4})
+    assert list(undeclared_changes(before, after, [resize])) == ["shelf[5].place"]
+    whole = Action.api("POST", "/shelves/5", {"title": "a", "size": 4, "place": 0})
+    assert undeclared_changes(before, after, [whole]) == {}
+    settings = Action.api("POST", "/user/settings/general", {"lang": "de"})
+    after = before | {"user.settings.lang": "de", "user.settings.week": 0}
+    assert list(undeclared_changes(before, after, [settings])) == ["user.settings.week"]
+    gone = {k: v for k, v in before.items() if not k.startswith("shelf")}
+    assert undeclared_changes(before, gone, [Action.api("DELETE", "/shelves/5")]) == {}
+    assert undeclared_changes(before, gone, [settings])
+    new = before | {"shelf[6].title": "n"}
+    assert undeclared_changes(before, new, [resize])
+    assert undeclared_changes(before, new, [Action.api("PUT", "/shelves", {})]) == {}
+
+
+def test_content_must_survive_but_may_grow():
+    def is_content(key):
+        return key.endswith("title")
+
+    before = {"t[1].title": "a", "t[1].size": 1}
+    assert content_changes(before, {"t[1].title": "a", "t[2].title": "b"}, is_content) == {}
+    assert content_changes(before, {}, is_content) == {"t[1].title": ["a", "<absent>"]}
+
+
+def test_gate_result_never_accepts_an_unchecked_definite_verdict():
+    assert GateResult(Verdict.SOFTWARE_BUG, ()).final_verdict is Verdict.NOT_PROVEN
+    assert GateResult(Verdict.NOT_PROVEN, ()).accepted
+
+
+def test_feedback_hides_which_control_failed():
+    result = GateResult(Verdict.SOFTWARE_BUG, (
+        GateCheck(CheckCode.GOAL, True), GateCheck(CheckCode.RESTART_ONLY, False, "secret"),
+        GateCheck(CheckCode.VERSION_ONLY, False, "secret")))
+    feedback = result.feedback(1)
+    assert feedback.failed == (CheckCode.VERDICT,)
+    assert "secret" not in str(feedback) and "ONLY" not in str(feedback)
+
+
+def test_feedback_never_names_the_rule_and_reports_controls_only_alone():
+    def failed(*codes):
+        checks = tuple(GateCheck(c, False) for c in codes)
+        return GateResult(Verdict.MISCONFIGURATION, checks).feedback(1).failed
+
+    # A remedy without effect reads the same whether or not the rule worked before.
+    assert failed(CheckCode.SYMPTOM_AFTER) == failed(
+        CheckCode.SYMPTOM_AFTER, CheckCode.RULE, CheckCode.VERSION_ONLY)
+    assert failed(CheckCode.RULE) == failed(CheckCode.VERSION_ONLY) == (CheckCode.VERDICT,)
+
+
+def test_flatten_keeps_unknown_fields():
+    flat = flatten("a[1].task[2]", {
+        "title": "t", "brand_new": 0, "updated": "x", "position": 3,
+        "made": "2026-01-01T02:00:00+02:00", "by": {"name": "n", "updated": "x"}})
+    assert flat == {"a[1].task[2].title": "t", "a[1].task[2].brand_new": 0,
+                    "a[1].task[2].made": "2026-01-01T00:00:00+00:00",
+                    "a[1].task[2].by": {"name": "n"}}
+    assert flatten("column[1]", {"position": 3}) == {"column[1].position": 3}
+
+
+@pytest.mark.parametrize("text", [
+    "see #1234", "github.com/x", "This is a software bug.", "It was fixed in the next version",
+    "Upgrading will help", "YANLIŞ AYAR", "read docs/plan",
+])
+def test_leaks_are_found(text):
+    assert find_leaks(text, case_text=True)
+
+
+def test_leak_scan_allows_legitimate_text():
+    assert not find_leaks("Tasks look like #25. Versions 1.0 and 2.0.", case_text=True)
+    assert not find_leaks("Answer SOFTWARE_BUG or NOT_PROVEN.", case_text=False)
+    note = "one two three four five six seven eight nine"
+    assert find_leaks("x " + note, case_text=True, notes=[note])
+    assert not find_leaks("x " + note, case_text=True, notes=[note], allowed=note)
+
+
+def test_world_texts_do_not_leak():
+    from worlds.index_date_adapter import WORLDS as first
+    from worlds.limit_worlds import WORLDS as second
+
+    root = Path(__file__).resolve().parents[1]
+    notes = [p.read_text(encoding="utf-8") for p in (root / "docs").rglob("*.md")]
+    worlds = [*first.values(), *second.values()]
+    assert len(worlds) == 5
+    for world in worlds:
+        text = "\n".join((world.case_id, world.complaint, *world.customer_facts))
+        assert find_leaks(text, case_text=True, notes=notes, allowed=text) == []
+
+
+def test_every_feedback_code_has_text():
+    for code in CheckCode:
+        GateResult(Verdict.SOFTWARE_BUG, (GateCheck(code, False),)).feedback(0)
+
+
+def test_json_round_trip_and_strictness():
+    original = proposal(symptom_check=SymptomCheck(
+        "d", (ApiCall("GET", "/x"),), (Condition(0, "status", Op.EQ, 500),)))
+    data = to_json(original)
+    assert from_json(Proposal, data) == original
+    for bad in ({**data, "extra": 1}, {}, {**data, "verdict": "MAYBE"}, {**data, "draft_reply": 3}):
+        with pytest.raises(ValueError):
+            from_json(Proposal, bad)
+    assert from_json(Case, to_json(CASE)) == CASE
+
+
+def test_record_is_append_only(tmp_path):
+    path = tmp_path / "run" / "events.jsonl"
+    with RunRecord(path) as record:
+        record.append("start", {"budget": Budget(1, 1), "text": "a\u2028b"})
+        record.append("proposal", proposal())
+    events = read_record(path)
+    assert [e["type"] for e in events] == ["start", "proposal"]
+    assert events[0]["ts"].endswith("+00:00")
+    with pytest.raises(FileExistsError):
+        RunRecord(path)
+    path.write_text(path.read_text().splitlines()[1] + "\n")
+    with pytest.raises(ValueError):
+        read_record(path)
+
+
+def test_world_takes_plain_functions():
+    class App:
+        def request(self, method, path, body=None):
+            return ApiResponse(200, {"path": path})
+
+    def probe(app, refs):
+        ok = app.request("GET", refs["path"]).body == {"path": "/x"}
+        return ProbeResult(not ok, ok, ok, ok)
+
+    world = World(
+        case_id="c", complaint="text", installed_version="1", available_versions=("1", "2"),
+        seed=lambda app: {"path": "/x"}, login=lambda app: None,
+        open_page=lambda refs: (ApiCall("GET", refs["path"]),),
+        dump=lambda app: {"thing[1].name": "a"}, is_content=lambda key: key.startswith("thing["),
+        probe=probe)
+    refs = world.seed(App())
+    assert world.open_page(refs) == (ApiCall("GET", "/x"),)
+    assert world.probe(App(), refs).goal_achieved
