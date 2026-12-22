@@ -1,0 +1,18 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Third-party binaries and scratch data
+vendor/
+tmp/
+*.db
+
+# Python
+.venv/
+__pycache__/
+
+# macOS
+.DS_Store
+
+# runs/ is intentionally NOT ignored: it holds the raw evidence.
