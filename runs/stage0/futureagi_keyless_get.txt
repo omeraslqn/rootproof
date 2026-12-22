@@ -1,0 +1,10 @@
+2026-12-22T21:58:59Z
+No credentials sent.
+
+$ curl -s -w 
+HTTP %{http_code}
+ https://api.futureagi.com/tracer/trace/00000000-0000-0000-0000-000000000000/
+{"status":false,"type":"authentication_error","code":"not_authenticated","detail":"Authentication credentials were not provided.","message":"Authentication credentials were not provided.","error":"Authentication credentials were not provided.","result":"Authentication credentials were not provided.","details":{"detail":["Authentication credentials were not provided."]}}
+HTTP 401
+[exit 0]
+

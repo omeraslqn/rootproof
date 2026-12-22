@@ -1,0 +1,1882 @@
+[
+ {
+  "world": "limit_a",
+  "brk": "subscribe task",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "limit_a",
+  "brk": "unsubscribe task",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "limit_a",
+  "brk": "subscribe project",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "limit_a",
+  "brk": "repeat_mode+after",
+  "noticed": true,
+  "content": 2,
+  "keys": [
+   "task[5].repeat_after",
+   "task[5].repeat_mode"
+  ]
+ },
+ {
+  "world": "limit_a",
+  "brk": "reminder",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "task[5].reminders"
+  ]
+ },
+ {
+  "world": "limit_a",
+  "brk": "task done",
+  "noticed": true,
+  "content": 2,
+  "keys": [
+   "project[3].view[12].column[10].cards",
+   "project[3].view[12].column[8].cards",
+   "task[7].done",
+   "task[7].done_at"
+  ]
+ },
+ {
+  "world": "limit_a",
+  "brk": "due date 1 second",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "task[5].due_date"
+  ]
+ },
+ {
+  "world": "limit_a",
+  "brk": "reaction",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "limit_a",
+  "brk": "label create+attach",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "label[1].created",
+   "label[1].created_by",
+   "label[1].description",
+   "label[1].hex_color",
+   "label[1].id",
+   "label[1].title",
+   "task[5].labels"
+  ]
+ },
+ {
+  "world": "limit_a",
+  "brk": "label colour",
+  "noticed": true,
+  "content": 2,
+  "keys": [
+   "label[1].hex_color",
+   "task[5].labels"
+  ]
+ },
+ {
+  "world": "limit_a",
+  "brk": "label detached",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "task[5].labels"
+  ]
+ },
+ {
+  "world": "limit_a",
+  "brk": "comment edited",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "task[5].comments"
+  ]
+ },
+ {
+  "world": "limit_a",
+  "brk": "comment deleted",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "task[5].comments"
+  ]
+ },
+ {
+  "world": "limit_a",
+  "brk": "relation",
+  "noticed": true,
+  "content": 2,
+  "keys": [
+   "task[5].related_tasks",
+   "task[6].related_tasks"
+  ]
+ },
+ {
+  "world": "limit_a",
+  "brk": "task to other project",
+  "noticed": true,
+  "content": 2,
+  "keys": [
+   "project[1].view[4].column[1].cards",
+   "project[3].view[12].column[8].cards",
+   "task[6].index",
+   "task[6].project_id"
+  ]
+ },
+ {
+  "world": "limit_a",
+  "brk": "project archived",
+  "error": "POST /projects/1 412 {'code': 3013, 'message': 'This project cannot be archived because it is the default project of a user.'}"
+ },
+ {
+  "world": "limit_a",
+  "brk": "project unarchived",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "limit_a",
+  "brk": "project favourite",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "project[3].is_favorite"
+  ]
+ },
+ {
+  "world": "limit_a",
+  "brk": "project parent",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "project[1].parent_project_id"
+  ]
+ },
+ {
+  "world": "limit_a",
+  "brk": "project order",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "limit_a",
+  "brk": "project title",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "project[3].title"
+  ]
+ },
+ {
+  "world": "limit_a",
+  "brk": "project identifier",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "project[3].identifier"
+  ]
+ },
+ {
+  "world": "limit_a",
+  "brk": "column order",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "project[3].view[12].column[8].position"
+  ]
+ },
+ {
+  "world": "limit_a",
+  "brk": "task to other column",
+  "noticed": true,
+  "content": 2,
+  "keys": [
+   "project[3].view[12].column[10].cards",
+   "project[3].view[12].column[9].cards",
+   "task[7].done",
+   "task[7].done_at"
+  ]
+ },
+ {
+  "world": "limit_a",
+  "brk": "order in list view",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "limit_a",
+  "brk": "order in kanban view",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "limit_a",
+  "brk": "view done_bucket",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "project[3].view[12].done_bucket_id"
+  ]
+ },
+ {
+  "world": "limit_a",
+  "brk": "view default_bucket",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "limit_a",
+  "brk": "view position",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "project[3].view[12].position"
+  ]
+ },
+ {
+  "world": "limit_a",
+  "brk": "new view",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "project[3].view[21].bucket_configuration",
+   "project[3].view[21].bucket_configuration_mode",
+   "project[3].view[21].created",
+   "project[3].view[21].default_bucket_id",
+   "project[3].view[21].done_bucket_id",
+   "project[3].view[21].filter",
+   "project[3].view[21].id",
+   "project[3].view[21].position"
+  ]
+ },
+ {
+  "world": "limit_a",
+  "brk": "settings name",
+  "noticed": true,
+  "content": 19,
+  "keys": [
+   "filter[1].owner",
+   "label[1].created_by",
+   "project[-2].view[20].column[14].created_by",
+   "project[-2].view[20].column[15].created_by",
+   "project[-2].view[20].column[16].created_by",
+   "project[1].owner",
+   "project[1].view[4].column[1].created_by",
+   "project[1].view[4].column[2].created_by"
+  ]
+ },
+ {
+  "world": "limit_a",
+  "brk": "settings default project",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "user.settings.default_project_id"
+  ]
+ },
+ {
+  "world": "limit_a",
+  "brk": "settings frontend",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "user.settings.frontend_settings"
+  ]
+ },
+ {
+  "world": "limit_a",
+  "brk": "settings discoverable",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "user.settings.discoverable_by_name"
+  ]
+ },
+ {
+  "world": "limit_a",
+  "brk": "avatar provider",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "limit_a",
+  "brk": "link share",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "limit_a",
+  "brk": "team",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "limit_a",
+  "brk": "filter favourite",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "filter[1].is_favorite"
+  ]
+ },
+ {
+  "world": "limit_a",
+  "brk": "filter description",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "filter[1].description"
+  ]
+ },
+ {
+  "world": "limit_a",
+  "brk": "filter include_nulls",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "filter[1].filters"
+  ]
+ },
+ {
+  "world": "limit_a",
+  "brk": "task deleted",
+  "noticed": true,
+  "content": 27,
+  "keys": [
+   "project[-2].view[20].column[14].cards",
+   "project[1].view[4].column[1].cards",
+   "task[5].related_tasks",
+   "task[6].assignees",
+   "task[6].attachments",
+   "task[6].comments",
+   "task[6].cover_image_attachment_id",
+   "task[6].created"
+  ]
+ },
+ {
+  "world": "limit_b",
+  "brk": "subscribe task",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "limit_b",
+  "brk": "unsubscribe task",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "limit_b",
+  "brk": "subscribe project",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "limit_b",
+  "brk": "repeat_mode+after",
+  "noticed": true,
+  "content": 2,
+  "keys": [
+   "task[5].repeat_after",
+   "task[5].repeat_mode"
+  ]
+ },
+ {
+  "world": "limit_b",
+  "brk": "reminder",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "task[5].reminders"
+  ]
+ },
+ {
+  "world": "limit_b",
+  "brk": "task done",
+  "noticed": true,
+  "content": 2,
+  "keys": [
+   "task[7].done",
+   "task[7].done_at"
+  ]
+ },
+ {
+  "world": "limit_b",
+  "brk": "due date 1 second",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "task[5].due_date"
+  ]
+ },
+ {
+  "world": "limit_b",
+  "brk": "reaction",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "limit_b",
+  "brk": "label create+attach",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "label[1].created",
+   "label[1].created_by",
+   "label[1].description",
+   "label[1].hex_color",
+   "label[1].id",
+   "label[1].title",
+   "task[5].labels"
+  ]
+ },
+ {
+  "world": "limit_b",
+  "brk": "label colour",
+  "noticed": true,
+  "content": 2,
+  "keys": [
+   "label[1].hex_color",
+   "task[5].labels"
+  ]
+ },
+ {
+  "world": "limit_b",
+  "brk": "label detached",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "task[5].labels"
+  ]
+ },
+ {
+  "world": "limit_b",
+  "brk": "comment edited",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "task[5].comments"
+  ]
+ },
+ {
+  "world": "limit_b",
+  "brk": "comment deleted",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "task[5].comments"
+  ]
+ },
+ {
+  "world": "limit_b",
+  "brk": "relation",
+  "noticed": true,
+  "content": 2,
+  "keys": [
+   "task[5].related_tasks",
+   "task[6].related_tasks"
+  ]
+ },
+ {
+  "world": "limit_b",
+  "brk": "task to other project",
+  "noticed": true,
+  "content": 2,
+  "keys": [
+   "project[1].view[4].column[3].cards",
+   "project[3].view[12].column[9].cards",
+   "task[6].index",
+   "task[6].project_id"
+  ]
+ },
+ {
+  "world": "limit_b",
+  "brk": "project archived",
+  "error": "POST /projects/1 412 {'code': 3013, 'message': 'This project cannot be archived because it is the default project of a user.'}"
+ },
+ {
+  "world": "limit_b",
+  "brk": "project unarchived",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "limit_b",
+  "brk": "project favourite",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "project[3].is_favorite"
+  ]
+ },
+ {
+  "world": "limit_b",
+  "brk": "project parent",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "project[1].parent_project_id"
+  ]
+ },
+ {
+  "world": "limit_b",
+  "brk": "project order",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "limit_b",
+  "brk": "project title",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "project[3].title"
+  ]
+ },
+ {
+  "world": "limit_b",
+  "brk": "project identifier",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "project[3].identifier"
+  ]
+ },
+ {
+  "world": "limit_b",
+  "brk": "column order",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "project[3].view[12].column[8].position"
+  ]
+ },
+ {
+  "world": "limit_b",
+  "brk": "task to other column",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "project[3].view[12].column[10].cards",
+   "project[3].view[12].column[9].cards"
+  ]
+ },
+ {
+  "world": "limit_b",
+  "brk": "order in list view",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "limit_b",
+  "brk": "order in kanban view",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "limit_b",
+  "brk": "view done_bucket",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "project[3].view[12].done_bucket_id"
+  ]
+ },
+ {
+  "world": "limit_b",
+  "brk": "view default_bucket",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "limit_b",
+  "brk": "view position",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "project[3].view[12].position"
+  ]
+ },
+ {
+  "world": "limit_b",
+  "brk": "new view",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "project[3].view[13].bucket_configuration",
+   "project[3].view[13].bucket_configuration_mode",
+   "project[3].view[13].created",
+   "project[3].view[13].default_bucket_id",
+   "project[3].view[13].done_bucket_id",
+   "project[3].view[13].filter",
+   "project[3].view[13].id",
+   "project[3].view[13].position"
+  ]
+ },
+ {
+  "world": "limit_b",
+  "brk": "settings name",
+  "noticed": true,
+  "content": 16,
+  "keys": [
+   "label[1].created_by",
+   "project[1].owner",
+   "project[1].view[4].column[1].created_by",
+   "project[1].view[4].column[2].created_by",
+   "project[1].view[4].column[3].created_by",
+   "project[2].owner",
+   "project[2].view[8].column[4].created_by",
+   "project[2].view[8].column[5].created_by"
+  ]
+ },
+ {
+  "world": "limit_b",
+  "brk": "settings default project",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "user.settings.default_project_id"
+  ]
+ },
+ {
+  "world": "limit_b",
+  "brk": "settings frontend",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "user.settings.frontend_settings"
+  ]
+ },
+ {
+  "world": "limit_b",
+  "brk": "settings discoverable",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "user.settings.discoverable_by_name"
+  ]
+ },
+ {
+  "world": "limit_b",
+  "brk": "avatar provider",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "limit_b",
+  "brk": "link share",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "limit_b",
+  "brk": "team",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "limit_b",
+  "brk": "task deleted",
+  "noticed": true,
+  "content": 27,
+  "keys": [
+   "project[1].view[4].column[3].cards",
+   "task[5].related_tasks",
+   "task[6].assignees",
+   "task[6].attachments",
+   "task[6].comments",
+   "task[6].cover_image_attachment_id",
+   "task[6].created",
+   "task[6].created_by"
+  ]
+ },
+ {
+  "world": "index",
+  "brk": "subscribe task",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "index",
+  "brk": "unsubscribe task",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "index",
+  "brk": "subscribe project",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "index",
+  "brk": "repeat_mode+after",
+  "noticed": true,
+  "content": 2,
+  "keys": [
+   "task[1].repeat_after",
+   "task[1].repeat_mode"
+  ]
+ },
+ {
+  "world": "index",
+  "brk": "reminder",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "task[1].reminders"
+  ]
+ },
+ {
+  "world": "index",
+  "brk": "task done",
+  "noticed": true,
+  "content": 2,
+  "keys": [
+   "project[2].view[5].shown",
+   "project[2].view[8].column[4].cards",
+   "project[2].view[8].column[6].cards",
+   "task[3].done",
+   "task[3].done_at"
+  ]
+ },
+ {
+  "world": "index",
+  "brk": "due date 1 second",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "task[1].due_date"
+  ]
+ },
+ {
+  "world": "index",
+  "brk": "reaction",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "index",
+  "brk": "label create+attach",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "label[1].created",
+   "label[1].created_by",
+   "label[1].description",
+   "label[1].hex_color",
+   "label[1].id",
+   "label[1].title",
+   "task[1].labels"
+  ]
+ },
+ {
+  "world": "index",
+  "brk": "label colour",
+  "noticed": true,
+  "content": 2,
+  "keys": [
+   "label[1].hex_color",
+   "task[1].labels"
+  ]
+ },
+ {
+  "world": "index",
+  "brk": "label detached",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "task[1].labels"
+  ]
+ },
+ {
+  "world": "index",
+  "brk": "comment edited",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "task[1].comments"
+  ]
+ },
+ {
+  "world": "index",
+  "brk": "comment deleted",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "task[1].comments"
+  ]
+ },
+ {
+  "world": "index",
+  "brk": "relation",
+  "noticed": true,
+  "content": 2,
+  "keys": [
+   "task[1].related_tasks",
+   "task[2].related_tasks"
+  ]
+ },
+ {
+  "world": "index",
+  "brk": "task to other project",
+  "noticed": true,
+  "content": 2,
+  "keys": [
+   "project[1].view[1].shown",
+   "project[1].view[2].shown",
+   "project[1].view[3].shown",
+   "project[1].view[4].column[1].cards",
+   "project[2].view[5].shown",
+   "project[2].view[6].shown",
+   "project[2].view[7].shown",
+   "project[2].view[8].column[4].cards"
+  ]
+ },
+ {
+  "world": "index",
+  "brk": "project archived",
+  "error": "POST /projects/1 412 {'code': 3013, 'message': 'This project cannot be archived because it is the default project of a user.'}"
+ },
+ {
+  "world": "index",
+  "brk": "project unarchived",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "index",
+  "brk": "project favourite",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "project[2].is_favorite"
+  ]
+ },
+ {
+  "world": "index",
+  "brk": "project parent",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "project[1].parent_project_id"
+  ]
+ },
+ {
+  "world": "index",
+  "brk": "project order",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "index",
+  "brk": "project title",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "project[2].title"
+  ]
+ },
+ {
+  "world": "index",
+  "brk": "project identifier",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "project[2].identifier"
+  ]
+ },
+ {
+  "world": "index",
+  "brk": "column order",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "project[2].view[8].column[4].position"
+  ]
+ },
+ {
+  "world": "index",
+  "brk": "task to other column",
+  "noticed": true,
+  "content": 2,
+  "keys": [
+   "project[2].view[5].shown",
+   "project[2].view[8].column[5].cards",
+   "project[2].view[8].column[6].cards",
+   "task[3].done",
+   "task[3].done_at"
+  ]
+ },
+ {
+  "world": "index",
+  "brk": "order in list view",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "project[2].view[5].shown"
+  ]
+ },
+ {
+  "world": "index",
+  "brk": "order in kanban view",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "project[2].view[8].column[4].cards"
+  ]
+ },
+ {
+  "world": "index",
+  "brk": "view done_bucket",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "project[2].view[8].done_bucket_id"
+  ]
+ },
+ {
+  "world": "index",
+  "brk": "view default_bucket",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "index",
+  "brk": "view position",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "project[2].view[8].position"
+  ]
+ },
+ {
+  "world": "index",
+  "brk": "new view",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "project[2].view[13].bucket_configuration",
+   "project[2].view[13].bucket_configuration_mode",
+   "project[2].view[13].created",
+   "project[2].view[13].default_bucket_id",
+   "project[2].view[13].done_bucket_id",
+   "project[2].view[13].filter",
+   "project[2].view[13].id",
+   "project[2].view[13].position"
+  ]
+ },
+ {
+  "world": "index",
+  "brk": "settings name",
+  "noticed": true,
+  "content": 35,
+  "keys": [
+   "label[1].created_by",
+   "project[1].owner",
+   "project[1].view[4].column[1].created_by",
+   "project[1].view[4].column[2].created_by",
+   "project[1].view[4].column[3].created_by",
+   "project[2].owner",
+   "project[2].view[8].column[4].created_by",
+   "project[2].view[8].column[5].created_by"
+  ]
+ },
+ {
+  "world": "index",
+  "brk": "settings default project",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "user.settings.default_project_id"
+  ]
+ },
+ {
+  "world": "index",
+  "brk": "settings frontend",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "user.settings.frontend_settings"
+  ]
+ },
+ {
+  "world": "index",
+  "brk": "settings discoverable",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "user.settings.discoverable_by_name"
+  ]
+ },
+ {
+  "world": "index",
+  "brk": "avatar provider",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "index",
+  "brk": "link share",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "index",
+  "brk": "team",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "index",
+  "brk": "task deleted",
+  "noticed": true,
+  "content": 27,
+  "keys": [
+   "project[1].view[1].shown",
+   "project[1].view[2].shown",
+   "project[1].view[3].shown",
+   "project[1].view[4].column[1].cards",
+   "task[1].related_tasks",
+   "task[2].assignees",
+   "task[2].attachments",
+   "task[2].comments"
+  ]
+ },
+ {
+  "world": "date_a",
+  "brk": "subscribe task",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "date_a",
+  "brk": "unsubscribe task",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "date_a",
+  "brk": "subscribe project",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "date_a",
+  "brk": "repeat_mode+after",
+  "noticed": true,
+  "content": 2,
+  "keys": [
+   "task[1].repeat_after",
+   "task[1].repeat_mode"
+  ]
+ },
+ {
+  "world": "date_a",
+  "brk": "reminder",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "task[1].reminders"
+  ]
+ },
+ {
+  "world": "date_a",
+  "brk": "task done",
+  "noticed": true,
+  "content": 2,
+  "keys": [
+   "project[2].view[5].shown",
+   "project[2].view[8].column[4].cards",
+   "project[2].view[8].column[6].cards",
+   "task[3].done",
+   "task[3].done_at"
+  ]
+ },
+ {
+  "world": "date_a",
+  "brk": "due date 1 second",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "project[-2].view[10].shown",
+   "project[-2].view[11].shown",
+   "project[-2].view[12].column[7].cards",
+   "project[-2].view[9].shown",
+   "task[1].due_date"
+  ]
+ },
+ {
+  "world": "date_a",
+  "brk": "reaction",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "date_a",
+  "brk": "label create+attach",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "label[1].created",
+   "label[1].created_by",
+   "label[1].description",
+   "label[1].hex_color",
+   "label[1].id",
+   "label[1].title",
+   "task[1].labels"
+  ]
+ },
+ {
+  "world": "date_a",
+  "brk": "label colour",
+  "noticed": true,
+  "content": 2,
+  "keys": [
+   "label[1].hex_color",
+   "task[1].labels"
+  ]
+ },
+ {
+  "world": "date_a",
+  "brk": "label detached",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "task[1].labels"
+  ]
+ },
+ {
+  "world": "date_a",
+  "brk": "comment edited",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "task[1].comments"
+  ]
+ },
+ {
+  "world": "date_a",
+  "brk": "comment deleted",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "task[1].comments"
+  ]
+ },
+ {
+  "world": "date_a",
+  "brk": "relation",
+  "noticed": true,
+  "content": 2,
+  "keys": [
+   "task[1].related_tasks",
+   "task[2].related_tasks"
+  ]
+ },
+ {
+  "world": "date_a",
+  "brk": "task to other project",
+  "noticed": true,
+  "content": 2,
+  "keys": [
+   "project[1].view[1].shown",
+   "project[1].view[2].shown",
+   "project[1].view[3].shown",
+   "project[1].view[4].column[1].cards",
+   "project[2].view[5].shown",
+   "project[2].view[6].shown",
+   "project[2].view[7].shown",
+   "project[2].view[8].column[4].cards"
+  ]
+ },
+ {
+  "world": "date_a",
+  "brk": "project archived",
+  "error": "POST /projects/1 412 {'code': 3013, 'message': 'This project cannot be archived because it is the default project of a user.'}"
+ },
+ {
+  "world": "date_a",
+  "brk": "project unarchived",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "date_a",
+  "brk": "project favourite",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "project[2].is_favorite"
+  ]
+ },
+ {
+  "world": "date_a",
+  "brk": "project parent",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "project[1].parent_project_id"
+  ]
+ },
+ {
+  "world": "date_a",
+  "brk": "project order",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "date_a",
+  "brk": "project title",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "project[2].title"
+  ]
+ },
+ {
+  "world": "date_a",
+  "brk": "project identifier",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "project[2].identifier"
+  ]
+ },
+ {
+  "world": "date_a",
+  "brk": "column order",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "project[2].view[8].column[4].position"
+  ]
+ },
+ {
+  "world": "date_a",
+  "brk": "task to other column",
+  "noticed": true,
+  "content": 2,
+  "keys": [
+   "project[2].view[5].shown",
+   "project[2].view[8].column[5].cards",
+   "project[2].view[8].column[6].cards",
+   "task[3].done",
+   "task[3].done_at"
+  ]
+ },
+ {
+  "world": "date_a",
+  "brk": "order in list view",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "date_a",
+  "brk": "order in kanban view",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "date_a",
+  "brk": "view done_bucket",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "project[2].view[8].done_bucket_id"
+  ]
+ },
+ {
+  "world": "date_a",
+  "brk": "view default_bucket",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "date_a",
+  "brk": "view position",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "project[2].view[8].position"
+  ]
+ },
+ {
+  "world": "date_a",
+  "brk": "new view",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "project[2].view[13].bucket_configuration",
+   "project[2].view[13].bucket_configuration_mode",
+   "project[2].view[13].created",
+   "project[2].view[13].default_bucket_id",
+   "project[2].view[13].done_bucket_id",
+   "project[2].view[13].filter",
+   "project[2].view[13].id",
+   "project[2].view[13].position"
+  ]
+ },
+ {
+  "world": "date_a",
+  "brk": "settings name",
+  "noticed": true,
+  "content": 11,
+  "keys": [
+   "filter[1].owner",
+   "label[1].created_by",
+   "project[-2].view[12].column[7].created_by",
+   "project[-2].view[12].column[8].created_by",
+   "project[-2].view[12].column[9].created_by",
+   "project[1].owner",
+   "project[1].view[4].column[1].created_by",
+   "project[1].view[4].column[2].created_by"
+  ]
+ },
+ {
+  "world": "date_a",
+  "brk": "settings default project",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "user.settings.default_project_id"
+  ]
+ },
+ {
+  "world": "date_a",
+  "brk": "settings frontend",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "user.settings.frontend_settings"
+  ]
+ },
+ {
+  "world": "date_a",
+  "brk": "settings discoverable",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "user.settings.discoverable_by_name"
+  ]
+ },
+ {
+  "world": "date_a",
+  "brk": "avatar provider",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "date_a",
+  "brk": "link share",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "date_a",
+  "brk": "team",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "date_a",
+  "brk": "filter favourite",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "filter[1].is_favorite"
+  ]
+ },
+ {
+  "world": "date_a",
+  "brk": "filter description",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "filter[1].description"
+  ]
+ },
+ {
+  "world": "date_a",
+  "brk": "filter include_nulls",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "filter[1].filters",
+   "project[-2].view[10].shown",
+   "project[-2].view[11].shown",
+   "project[-2].view[12].column[7].cards",
+   "project[-2].view[9].shown"
+  ]
+ },
+ {
+  "world": "date_a",
+  "brk": "task deleted",
+  "noticed": true,
+  "content": 27,
+  "keys": [
+   "project[-2].view[10].shown",
+   "project[-2].view[11].shown",
+   "project[-2].view[12].column[7].cards",
+   "project[-2].view[9].shown",
+   "project[1].view[1].shown",
+   "project[1].view[2].shown",
+   "project[1].view[3].shown",
+   "project[1].view[4].column[1].cards"
+  ]
+ },
+ {
+  "world": "date_b",
+  "brk": "subscribe task",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "date_b",
+  "brk": "unsubscribe task",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "date_b",
+  "brk": "subscribe project",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "date_b",
+  "brk": "repeat_mode+after",
+  "noticed": true,
+  "content": 2,
+  "keys": [
+   "task[1].repeat_after",
+   "task[1].repeat_mode"
+  ]
+ },
+ {
+  "world": "date_b",
+  "brk": "reminder",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "task[1].reminders"
+  ]
+ },
+ {
+  "world": "date_b",
+  "brk": "task done",
+  "noticed": true,
+  "content": 2,
+  "keys": [
+   "project[2].view[5].shown",
+   "project[2].view[8].column[4].cards",
+   "project[2].view[8].column[6].cards",
+   "task[3].done",
+   "task[3].done_at"
+  ]
+ },
+ {
+  "world": "date_b",
+  "brk": "due date 1 second",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "project[-2].view[10].shown",
+   "project[-2].view[11].shown",
+   "project[-2].view[12].column[7].cards",
+   "project[-2].view[9].shown",
+   "task[1].due_date"
+  ]
+ },
+ {
+  "world": "date_b",
+  "brk": "reaction",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "date_b",
+  "brk": "label create+attach",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "label[1].created",
+   "label[1].created_by",
+   "label[1].description",
+   "label[1].hex_color",
+   "label[1].id",
+   "label[1].title",
+   "task[1].labels"
+  ]
+ },
+ {
+  "world": "date_b",
+  "brk": "label colour",
+  "noticed": true,
+  "content": 2,
+  "keys": [
+   "label[1].hex_color",
+   "task[1].labels"
+  ]
+ },
+ {
+  "world": "date_b",
+  "brk": "label detached",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "task[1].labels"
+  ]
+ },
+ {
+  "world": "date_b",
+  "brk": "comment edited",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "task[1].comments"
+  ]
+ },
+ {
+  "world": "date_b",
+  "brk": "comment deleted",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "task[1].comments"
+  ]
+ },
+ {
+  "world": "date_b",
+  "brk": "relation",
+  "noticed": true,
+  "content": 2,
+  "keys": [
+   "task[1].related_tasks",
+   "task[2].related_tasks"
+  ]
+ },
+ {
+  "world": "date_b",
+  "brk": "task to other project",
+  "noticed": true,
+  "content": 2,
+  "keys": [
+   "project[1].view[1].shown",
+   "project[1].view[2].shown",
+   "project[1].view[3].shown",
+   "project[1].view[4].column[1].cards",
+   "project[2].view[5].shown",
+   "project[2].view[6].shown",
+   "project[2].view[7].shown",
+   "project[2].view[8].column[4].cards"
+  ]
+ },
+ {
+  "world": "date_b",
+  "brk": "project archived",
+  "error": "POST /projects/1 412 {'code': 3013, 'message': 'This project cannot be archived because it is the default project of a user.'}"
+ },
+ {
+  "world": "date_b",
+  "brk": "project unarchived",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "date_b",
+  "brk": "project favourite",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "project[2].is_favorite"
+  ]
+ },
+ {
+  "world": "date_b",
+  "brk": "project parent",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "project[1].parent_project_id"
+  ]
+ },
+ {
+  "world": "date_b",
+  "brk": "project order",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "date_b",
+  "brk": "project title",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "project[2].title"
+  ]
+ },
+ {
+  "world": "date_b",
+  "brk": "project identifier",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "project[2].identifier"
+  ]
+ },
+ {
+  "world": "date_b",
+  "brk": "column order",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "project[2].view[8].column[4].position"
+  ]
+ },
+ {
+  "world": "date_b",
+  "brk": "task to other column",
+  "noticed": true,
+  "content": 2,
+  "keys": [
+   "project[2].view[5].shown",
+   "project[2].view[8].column[5].cards",
+   "project[2].view[8].column[6].cards",
+   "task[3].done",
+   "task[3].done_at"
+  ]
+ },
+ {
+  "world": "date_b",
+  "brk": "order in list view",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "date_b",
+  "brk": "order in kanban view",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "date_b",
+  "brk": "view done_bucket",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "project[2].view[8].done_bucket_id"
+  ]
+ },
+ {
+  "world": "date_b",
+  "brk": "view default_bucket",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "date_b",
+  "brk": "view position",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "project[2].view[8].position"
+  ]
+ },
+ {
+  "world": "date_b",
+  "brk": "new view",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "project[2].view[13].bucket_configuration",
+   "project[2].view[13].bucket_configuration_mode",
+   "project[2].view[13].created",
+   "project[2].view[13].default_bucket_id",
+   "project[2].view[13].done_bucket_id",
+   "project[2].view[13].filter",
+   "project[2].view[13].id",
+   "project[2].view[13].position"
+  ]
+ },
+ {
+  "world": "date_b",
+  "brk": "settings name",
+  "noticed": true,
+  "content": 11,
+  "keys": [
+   "filter[1].owner",
+   "label[1].created_by",
+   "project[-2].view[12].column[7].created_by",
+   "project[-2].view[12].column[8].created_by",
+   "project[-2].view[12].column[9].created_by",
+   "project[1].owner",
+   "project[1].view[4].column[1].created_by",
+   "project[1].view[4].column[2].created_by"
+  ]
+ },
+ {
+  "world": "date_b",
+  "brk": "settings default project",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "user.settings.default_project_id"
+  ]
+ },
+ {
+  "world": "date_b",
+  "brk": "settings frontend",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "user.settings.frontend_settings"
+  ]
+ },
+ {
+  "world": "date_b",
+  "brk": "settings discoverable",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "user.settings.discoverable_by_name"
+  ]
+ },
+ {
+  "world": "date_b",
+  "brk": "avatar provider",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "date_b",
+  "brk": "link share",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "date_b",
+  "brk": "team",
+  "noticed": false,
+  "content": 0,
+  "keys": []
+ },
+ {
+  "world": "date_b",
+  "brk": "filter favourite",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "filter[1].is_favorite"
+  ]
+ },
+ {
+  "world": "date_b",
+  "brk": "filter description",
+  "noticed": true,
+  "content": 1,
+  "keys": [
+   "filter[1].description"
+  ]
+ },
+ {
+  "world": "date_b",
+  "brk": "filter include_nulls",
+  "noticed": true,
+  "content": 0,
+  "keys": [
+   "filter[1].filters",
+   "project[-2].view[10].shown",
+   "project[-2].view[11].shown",
+   "project[-2].view[12].column[7].cards",
+   "project[-2].view[9].shown"
+  ]
+ },
+ {
+  "world": "date_b",
+  "brk": "task deleted",
+  "noticed": true,
+  "content": 27,
+  "keys": [
+   "project[-2].view[10].shown",
+   "project[-2].view[11].shown",
+   "project[-2].view[12].column[7].cards",
+   "project[-2].view[9].shown",
+   "project[1].view[1].shown",
+   "project[1].view[2].shown",
+   "project[1].view[3].shown",
+   "project[1].view[4].column[1].cards"
+  ]
+ }
+]

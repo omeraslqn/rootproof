@@ -1,0 +1,19 @@
+W2 create+move parts [3]
+W2 create+move {"status": [201, 200, 200], "ok": true, "present": false, "goal": true, "rule": true, "healthy": true, "undeclared": {}, "content": {}, "changed": ["project[3].view[12].column[11].cards", "project[3].view[12].column[11].limit", "project[3].view[12].column[11].position", "project[3].view[12].column[11].title", "project[3].view[12].column[9].cards"]}
+W2 move out {"status": [200, 200], "ok": true, "present": false, "goal": true, "rule": true, "healthy": true, "undeclared": {}, "content": {}, "changed": ["project[3].view[12].column[10].cards", "project[3].view[12].column[9].cards"]}
+W2 move ONE {"status": [200], "ok": true, "present": false, "goal": true, "rule": true, "healthy": true, "undeclared": {}, "content": {}, "changed": ["project[3].view[12].column[10].cards", "project[3].view[12].column[9].cards"]}
+W2 limit4 full body {"status": [200], "ok": true, "present": false, "goal": true, "rule": false, "healthy": true, "undeclared": {}, "content": {}, "changed": ["project[3].view[12].column[9].limit"]}
+W2 limit4 partial {"status": [200], "ok": true, "present": false, "goal": true, "rule": false, "healthy": true, "undeclared": {"project[3].view[12].column[9].position": [200, 0]}, "content": {}, "changed": ["project[3].view[12].column[9].limit", "project[3].view[12].column[9].position"]}
+W2 settings partial {"status": [400], "ok": false, "present": true, "goal": false, "rule": true, "healthy": true, "undeclared": {}, "content": {}, "changed": []}
+index list raw 19979 summary 7875 cut False
+index gantt raw 19979 summary 7875 cut False
+index table raw 19979 summary 7875 cut False
+index kanban raw 20863 summary 8267 cut False
+index total task-view summary chars 40695
+W3 parts 2
+W3 ident {"status": [200], "ok": true, "present": true, "goal": false, "rule": true, "healthy": true, "undeclared": {}, "content": {}, "changed": ["project[2].identifier"]}
+W3 pos {"status": [200], "ok": true, "present": true, "goal": false, "rule": true, "healthy": true, "undeclared": {}, "content": {}, "changed": ["view[7].shown"]}
+W3 both {"status": [200, 200], "ok": true, "present": false, "goal": true, "rule": true, "healthy": true, "undeclared": {}, "content": {}, "changed": ["project[2].identifier", "view[7].shown"]}
+W3 ident partial body {"status": [200], "ok": true, "present": true, "goal": false, "rule": true, "healthy": true, "undeclared": {}, "content": {}, "changed": ["project[2].identifier"]}
+date_b total task-view summary chars 13558
+W5 profile {"status": [200], "ok": true, "present": false, "goal": true, "rule": true, "healthy": true, "undeclared": {}, "content": {}, "changed": ["user.settings.timezone"]}

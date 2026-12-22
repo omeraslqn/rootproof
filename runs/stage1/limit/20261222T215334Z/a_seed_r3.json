@@ -1,0 +1,1607 @@
+{
+ "refs": {
+  "project": -2,
+  "view": 20,
+  "board": "/projects/-2/views/20",
+  "query": "",
+  "column": 15,
+  "other_column": 16,
+  "limit": 2,
+  "cards": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "healthy": {
+   "board": "/projects/2/views/8",
+   "limited": 5,
+   "unlimited": 7,
+   "cards": [
+    2,
+    3,
+    4
+   ]
+  }
+ },
+ "column_rows_in_db": 0,
+ "records": [
+  {
+   "version": "2.3.0",
+   "method": "POST",
+   "path": "/register",
+   "request": {
+    "username": "mira",
+    "password": "<redacted>",
+    "email": "mira@example.invalid"
+   },
+   "status": 200,
+   "response": {
+    "id": 1,
+    "name": "",
+    "username": "mira",
+    "email": "mira@example.invalid",
+    "created": "2026-12-22T21:53:44Z",
+    "updated": "2026-12-22T21:53:44.266828Z"
+   }
+  },
+  {
+   "version": "2.3.0",
+   "method": "POST",
+   "path": "/login",
+   "request": {
+    "username": "mira",
+    "password": "<redacted>"
+   },
+   "status": 200,
+   "response": {
+    "token": "<redacted>"
+   }
+  },
+  {
+   "version": "2.3.0",
+   "method": "PUT",
+   "path": "/projects",
+   "request": {
+    "title": "Office move"
+   },
+   "status": 201,
+   "response": {
+    "id": 2,
+    "title": "Office move",
+    "description": "",
+    "identifier": "",
+    "hex_color": "",
+    "parent_project_id": 0,
+    "owner": {
+     "id": 1,
+     "name": "",
+     "username": "mira",
+     "created": "0001-01-01T00:00:00Z",
+     "updated": "0001-01-01T00:00:00Z"
+    },
+    "is_archived": false,
+    "background_information": null,
+    "background_blur_hash": "",
+    "is_favorite": false,
+    "position": 131072,
+    "views": [
+     {
+      "id": 5,
+      "title": "List",
+      "project_id": 2,
+      "view_kind": "list",
+      "filter": {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "done = false",
+       "filter_include_nulls": false
+      },
+      "position": 100,
+      "bucket_configuration_mode": "none",
+      "bucket_configuration": null,
+      "default_bucket_id": 0,
+      "done_bucket_id": 0,
+      "updated": "2026-12-22T21:53:44.367262Z",
+      "created": "2026-12-22T21:53:44.36724Z"
+     },
+     {
+      "id": 6,
+      "title": "Gantt",
+      "project_id": 2,
+      "view_kind": "gantt",
+      "filter": null,
+      "position": 200,
+      "bucket_configuration_mode": "none",
+      "bucket_configuration": null,
+      "default_bucket_id": 0,
+      "done_bucket_id": 0,
+      "updated": "2026-12-22T21:53:44.367569Z",
+      "created": "2026-12-22T21:53:44.367555Z"
+     },
+     {
+      "id": 7,
+      "title": "Table",
+      "project_id": 2,
+      "view_kind": "table",
+      "filter": null,
+      "position": 300,
+      "bucket_configuration_mode": "none",
+      "bucket_configuration": null,
+      "default_bucket_id": 0,
+      "done_bucket_id": 0,
+      "updated": "2026-12-22T21:53:44.367771Z",
+      "created": "2026-12-22T21:53:44.36776Z"
+     },
+     {
+      "id": 8,
+      "title": "Kanban",
+      "project_id": 2,
+      "view_kind": "kanban",
+      "filter": null,
+      "position": 400,
+      "bucket_configuration_mode": "manual",
+      "bucket_configuration": null,
+      "default_bucket_id": 4,
+      "done_bucket_id": 6,
+      "updated": "2026-12-22T21:53:44.3681Z",
+      "created": "2026-12-22T21:53:44.367918Z"
+     }
+    ],
+    "max_permission": 0,
+    "created": "2026-12-22T21:53:44.367104Z",
+    "updated": "2026-12-22T21:53:44.367185Z"
+   }
+  },
+  {
+   "version": "2.3.0",
+   "method": "GET",
+   "path": "/projects/2/views",
+   "request": null,
+   "status": 200,
+   "response": [
+    {
+     "id": 5,
+     "title": "List",
+     "project_id": 2,
+     "view_kind": "list",
+     "filter": {
+      "s": "",
+      "sort_by": null,
+      "order_by": null,
+      "filter": "done = false",
+      "filter_include_nulls": false
+     },
+     "position": 100,
+     "bucket_configuration_mode": "none",
+     "bucket_configuration": null,
+     "default_bucket_id": 0,
+     "done_bucket_id": 0,
+     "updated": "2026-12-22T21:53:44Z",
+     "created": "2026-12-22T21:53:44Z"
+    },
+    {
+     "id": 6,
+     "title": "Gantt",
+     "project_id": 2,
+     "view_kind": "gantt",
+     "filter": null,
+     "position": 200,
+     "bucket_configuration_mode": "none",
+     "bucket_configuration": null,
+     "default_bucket_id": 0,
+     "done_bucket_id": 0,
+     "updated": "2026-12-22T21:53:44Z",
+     "created": "2026-12-22T21:53:44Z"
+    },
+    {
+     "id": 7,
+     "title": "Table",
+     "project_id": 2,
+     "view_kind": "table",
+     "filter": null,
+     "position": 300,
+     "bucket_configuration_mode": "none",
+     "bucket_configuration": null,
+     "default_bucket_id": 0,
+     "done_bucket_id": 0,
+     "updated": "2026-12-22T21:53:44Z",
+     "created": "2026-12-22T21:53:44Z"
+    },
+    {
+     "id": 8,
+     "title": "Kanban",
+     "project_id": 2,
+     "view_kind": "kanban",
+     "filter": null,
+     "position": 400,
+     "bucket_configuration_mode": "manual",
+     "bucket_configuration": null,
+     "default_bucket_id": 4,
+     "done_bucket_id": 6,
+     "updated": "2026-12-22T21:53:44Z",
+     "created": "2026-12-22T21:53:44Z"
+    }
+   ]
+  },
+  {
+   "version": "2.3.0",
+   "method": "PUT",
+   "path": "/projects/2/views/8/buckets",
+   "request": {
+    "title": "Waiting"
+   },
+   "status": 201,
+   "response": {
+    "id": 7,
+    "title": "Waiting",
+    "project_view_id": 8,
+    "limit": 0,
+    "count": 0,
+    "position": 458752,
+    "created": "2026-12-22T21:53:44.375245Z",
+    "updated": "2026-12-22T21:53:44.375269Z",
+    "created_by": {
+     "id": 1,
+     "name": "",
+     "username": "mira",
+     "created": "2026-12-22T21:53:44Z",
+     "updated": "2026-12-22T21:53:44Z"
+    }
+   }
+  },
+  {
+   "version": "2.3.0",
+   "method": "GET",
+   "path": "/projects/2/views/8/buckets",
+   "request": null,
+   "status": 200,
+   "response": [
+    {
+     "id": 4,
+     "title": "To-Do",
+     "project_view_id": 8,
+     "limit": 0,
+     "count": 0,
+     "position": 100,
+     "created": "2026-12-22T21:53:44Z",
+     "updated": "2026-12-22T21:53:44Z",
+     "created_by": {
+      "id": 1,
+      "name": "",
+      "username": "mira",
+      "created": "2026-12-22T21:53:44Z",
+      "updated": "2026-12-22T21:53:44Z"
+     }
+    },
+    {
+     "id": 5,
+     "title": "Doing",
+     "project_view_id": 8,
+     "limit": 0,
+     "count": 0,
+     "position": 200,
+     "created": "2026-12-22T21:53:44Z",
+     "updated": "2026-12-22T21:53:44Z",
+     "created_by": {
+      "id": 1,
+      "name": "",
+      "username": "mira",
+      "created": "2026-12-22T21:53:44Z",
+      "updated": "2026-12-22T21:53:44Z"
+     }
+    },
+    {
+     "id": 6,
+     "title": "Done",
+     "project_view_id": 8,
+     "limit": 0,
+     "count": 0,
+     "position": 300,
+     "created": "2026-12-22T21:53:44Z",
+     "updated": "2026-12-22T21:53:44Z",
+     "created_by": {
+      "id": 1,
+      "name": "",
+      "username": "mira",
+      "created": "2026-12-22T21:53:44Z",
+      "updated": "2026-12-22T21:53:44Z"
+     }
+    },
+    {
+     "id": 7,
+     "title": "Waiting",
+     "project_view_id": 8,
+     "limit": 0,
+     "count": 0,
+     "position": 458752,
+     "created": "2026-12-22T21:53:44Z",
+     "updated": "2026-12-22T21:53:44Z",
+     "created_by": {
+      "id": 1,
+      "name": "",
+      "username": "mira",
+      "created": "2026-12-22T21:53:44Z",
+      "updated": "2026-12-22T21:53:44Z"
+     }
+    }
+   ]
+  },
+  {
+   "version": "2.3.0",
+   "method": "PUT",
+   "path": "/projects/2/tasks",
+   "request": {
+    "title": "Order boxes",
+    "priority": 1
+   },
+   "status": 201,
+   "response": {
+    "id": 1,
+    "title": "Order boxes",
+    "description": "",
+    "done": false,
+    "done_at": "0001-01-01T00:00:00Z",
+    "due_date": "0001-01-01T00:00:00Z",
+    "reminders": null,
+    "project_id": 2,
+    "repeat_after": 0,
+    "repeat_mode": 0,
+    "priority": 1,
+    "start_date": "0001-01-01T00:00:00Z",
+    "end_date": "0001-01-01T00:00:00Z",
+    "assignees": [],
+    "labels": null,
+    "hex_color": "",
+    "percent_done": 0,
+    "identifier": "#1",
+    "index": 1,
+    "related_tasks": null,
+    "attachments": null,
+    "cover_image_attachment_id": 0,
+    "is_favorite": false,
+    "created": "2026-12-22T21:53:44.382057Z",
+    "updated": "2026-12-22T21:53:44.382058Z",
+    "bucket_id": 0,
+    "position": 0,
+    "reactions": null,
+    "created_by": {
+     "id": 1,
+     "name": "",
+     "username": "mira",
+     "created": "2026-12-22T21:53:44Z",
+     "updated": "2026-12-22T21:53:44Z"
+    }
+   }
+  },
+  {
+   "version": "2.3.0",
+   "method": "PUT",
+   "path": "/projects/2/tasks",
+   "request": {
+    "title": "Book movers",
+    "priority": 1
+   },
+   "status": 201,
+   "response": {
+    "id": 2,
+    "title": "Book movers",
+    "description": "",
+    "done": false,
+    "done_at": "0001-01-01T00:00:00Z",
+    "due_date": "0001-01-01T00:00:00Z",
+    "reminders": null,
+    "project_id": 2,
+    "repeat_after": 0,
+    "repeat_mode": 0,
+    "priority": 1,
+    "start_date": "0001-01-01T00:00:00Z",
+    "end_date": "0001-01-01T00:00:00Z",
+    "assignees": [],
+    "labels": null,
+    "hex_color": "",
+    "percent_done": 0,
+    "identifier": "#2",
+    "index": 2,
+    "related_tasks": null,
+    "attachments": null,
+    "cover_image_attachment_id": 0,
+    "is_favorite": false,
+    "created": "2026-12-22T21:53:44.385665Z",
+    "updated": "2026-12-22T21:53:44.385666Z",
+    "bucket_id": 0,
+    "position": 0,
+    "reactions": null,
+    "created_by": {
+     "id": 1,
+     "name": "",
+     "username": "mira",
+     "created": "2026-12-22T21:53:44Z",
+     "updated": "2026-12-22T21:53:44Z"
+    }
+   }
+  },
+  {
+   "version": "2.3.0",
+   "method": "PUT",
+   "path": "/projects/2/tasks",
+   "request": {
+    "title": "Label desks",
+    "priority": 1
+   },
+   "status": 201,
+   "response": {
+    "id": 3,
+    "title": "Label desks",
+    "description": "",
+    "done": false,
+    "done_at": "0001-01-01T00:00:00Z",
+    "due_date": "0001-01-01T00:00:00Z",
+    "reminders": null,
+    "project_id": 2,
+    "repeat_after": 0,
+    "repeat_mode": 0,
+    "priority": 1,
+    "start_date": "0001-01-01T00:00:00Z",
+    "end_date": "0001-01-01T00:00:00Z",
+    "assignees": [],
+    "labels": null,
+    "hex_color": "",
+    "percent_done": 0,
+    "identifier": "#3",
+    "index": 3,
+    "related_tasks": null,
+    "attachments": null,
+    "cover_image_attachment_id": 0,
+    "is_favorite": false,
+    "created": "2026-12-22T21:53:44.389595Z",
+    "updated": "2026-12-22T21:53:44.389595Z",
+    "bucket_id": 0,
+    "position": 0,
+    "reactions": null,
+    "created_by": {
+     "id": 1,
+     "name": "",
+     "username": "mira",
+     "created": "2026-12-22T21:53:44Z",
+     "updated": "2026-12-22T21:53:44Z"
+    }
+   }
+  },
+  {
+   "version": "2.3.0",
+   "method": "PUT",
+   "path": "/projects/2/tasks",
+   "request": {
+    "title": "Return keys",
+    "priority": 1
+   },
+   "status": 201,
+   "response": {
+    "id": 4,
+    "title": "Return keys",
+    "description": "",
+    "done": false,
+    "done_at": "0001-01-01T00:00:00Z",
+    "due_date": "0001-01-01T00:00:00Z",
+    "reminders": null,
+    "project_id": 2,
+    "repeat_after": 0,
+    "repeat_mode": 0,
+    "priority": 1,
+    "start_date": "0001-01-01T00:00:00Z",
+    "end_date": "0001-01-01T00:00:00Z",
+    "assignees": [],
+    "labels": null,
+    "hex_color": "",
+    "percent_done": 0,
+    "identifier": "#4",
+    "index": 4,
+    "related_tasks": null,
+    "attachments": null,
+    "cover_image_attachment_id": 0,
+    "is_favorite": false,
+    "created": "2026-12-22T21:53:44.393294Z",
+    "updated": "2026-12-22T21:53:44.393294Z",
+    "bucket_id": 0,
+    "position": 0,
+    "reactions": null,
+    "created_by": {
+     "id": 1,
+     "name": "",
+     "username": "mira",
+     "created": "2026-12-22T21:53:44Z",
+     "updated": "2026-12-22T21:53:44Z"
+    }
+   }
+  },
+  {
+   "version": "2.3.0",
+   "method": "POST",
+   "path": "/projects/2/views/8/buckets/5/tasks",
+   "request": {
+    "task_id": 1
+   },
+   "status": 200,
+   "response": {
+    "bucket_id": 5,
+    "bucket": {
+     "id": 5,
+     "title": "Doing",
+     "project_view_id": 8,
+     "limit": 0,
+     "count": 1,
+     "position": 200,
+     "created": "2026-12-22T21:53:44Z",
+     "updated": "2026-12-22T21:53:44Z",
+     "created_by": null
+    },
+    "task_id": 1,
+    "project_view_id": 8,
+    "task": {
+     "id": 1,
+     "title": "Order boxes",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "reminders": null,
+     "project_id": 2,
+     "repeat_after": 0,
+     "repeat_mode": 0,
+     "priority": 1,
+     "start_date": "0001-01-01T00:00:00Z",
+     "end_date": "0001-01-01T00:00:00Z",
+     "assignees": null,
+     "labels": null,
+     "hex_color": "",
+     "percent_done": 0,
+     "identifier": "#1",
+     "index": 1,
+     "related_tasks": {},
+     "attachments": null,
+     "cover_image_attachment_id": 0,
+     "is_favorite": false,
+     "created": "2026-12-22T21:53:44Z",
+     "updated": "2026-12-22T21:53:44Z",
+     "bucket_id": 0,
+     "position": 0,
+     "reactions": null,
+     "created_by": {
+      "id": 1,
+      "name": "",
+      "username": "mira",
+      "created": "2026-12-22T21:53:44Z",
+      "updated": "2026-12-22T21:53:44Z"
+     }
+    }
+   }
+  },
+  {
+   "version": "2.3.0",
+   "method": "GET",
+   "path": "/projects/2/views/8/buckets",
+   "request": null,
+   "status": 200,
+   "response": [
+    {
+     "id": 4,
+     "title": "To-Do",
+     "project_view_id": 8,
+     "limit": 0,
+     "count": 0,
+     "position": 100,
+     "created": "2026-12-22T21:53:44Z",
+     "updated": "2026-12-22T21:53:44Z",
+     "created_by": {
+      "id": 1,
+      "name": "",
+      "username": "mira",
+      "created": "2026-12-22T21:53:44Z",
+      "updated": "2026-12-22T21:53:44Z"
+     }
+    },
+    {
+     "id": 5,
+     "title": "Doing",
+     "project_view_id": 8,
+     "limit": 0,
+     "count": 0,
+     "position": 200,
+     "created": "2026-12-22T21:53:44Z",
+     "updated": "2026-12-22T21:53:44Z",
+     "created_by": {
+      "id": 1,
+      "name": "",
+      "username": "mira",
+      "created": "2026-12-22T21:53:44Z",
+      "updated": "2026-12-22T21:53:44Z"
+     }
+    },
+    {
+     "id": 6,
+     "title": "Done",
+     "project_view_id": 8,
+     "limit": 0,
+     "count": 0,
+     "position": 300,
+     "created": "2026-12-22T21:53:44Z",
+     "updated": "2026-12-22T21:53:44Z",
+     "created_by": {
+      "id": 1,
+      "name": "",
+      "username": "mira",
+      "created": "2026-12-22T21:53:44Z",
+      "updated": "2026-12-22T21:53:44Z"
+     }
+    },
+    {
+     "id": 7,
+     "title": "Waiting",
+     "project_view_id": 8,
+     "limit": 0,
+     "count": 0,
+     "position": 458752,
+     "created": "2026-12-22T21:53:44Z",
+     "updated": "2026-12-22T21:53:44Z",
+     "created_by": {
+      "id": 1,
+      "name": "",
+      "username": "mira",
+      "created": "2026-12-22T21:53:44Z",
+      "updated": "2026-12-22T21:53:44Z"
+     }
+    }
+   ]
+  },
+  {
+   "version": "2.3.0",
+   "method": "POST",
+   "path": "/projects/2/views/8/buckets/5",
+   "request": {
+    "id": 5,
+    "title": "Doing",
+    "project_view_id": 8,
+    "limit": 2,
+    "count": 0,
+    "position": 200,
+    "created": "2026-12-22T21:53:44Z",
+    "updated": "2026-12-22T21:53:44Z",
+    "created_by": {
+     "id": 1,
+     "name": "",
+     "username": "mira",
+     "created": "2026-12-22T21:53:44Z",
+     "updated": "2026-12-22T21:53:44Z"
+    }
+   },
+   "status": 200,
+   "response": {
+    "id": 5,
+    "title": "Doing",
+    "project_view_id": 8,
+    "limit": 2,
+    "count": 0,
+    "position": 200,
+    "created": "2026-12-22T21:53:44Z",
+    "updated": "2026-12-22T21:53:44.404022Z",
+    "created_by": {
+     "id": 1,
+     "name": "",
+     "username": "mira",
+     "created": "2026-12-22T21:53:44Z",
+     "updated": "2026-12-22T21:53:44Z"
+    }
+   }
+  },
+  {
+   "version": "2.3.0",
+   "method": "PUT",
+   "path": "/projects",
+   "request": {
+    "title": "Website"
+   },
+   "status": 201,
+   "response": {
+    "id": 3,
+    "title": "Website",
+    "description": "",
+    "identifier": "",
+    "hex_color": "",
+    "parent_project_id": 0,
+    "owner": {
+     "id": 1,
+     "name": "",
+     "username": "mira",
+     "created": "0001-01-01T00:00:00Z",
+     "updated": "0001-01-01T00:00:00Z"
+    },
+    "is_archived": false,
+    "background_information": null,
+    "background_blur_hash": "",
+    "is_favorite": false,
+    "position": 196608,
+    "views": [
+     {
+      "id": 9,
+      "title": "List",
+      "project_id": 3,
+      "view_kind": "list",
+      "filter": {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "done = false",
+       "filter_include_nulls": false
+      },
+      "position": 100,
+      "bucket_configuration_mode": "none",
+      "bucket_configuration": null,
+      "default_bucket_id": 0,
+      "done_bucket_id": 0,
+      "updated": "2026-12-22T21:53:44.407058Z",
+      "created": "2026-12-22T21:53:44.407038Z"
+     },
+     {
+      "id": 10,
+      "title": "Gantt",
+      "project_id": 3,
+      "view_kind": "gantt",
+      "filter": null,
+      "position": 200,
+      "bucket_configuration_mode": "none",
+      "bucket_configuration": null,
+      "default_bucket_id": 0,
+      "done_bucket_id": 0,
+      "updated": "2026-12-22T21:53:44.407288Z",
+      "created": "2026-12-22T21:53:44.407277Z"
+     },
+     {
+      "id": 11,
+      "title": "Table",
+      "project_id": 3,
+      "view_kind": "table",
+      "filter": null,
+      "position": 300,
+      "bucket_configuration_mode": "none",
+      "bucket_configuration": null,
+      "default_bucket_id": 0,
+      "done_bucket_id": 0,
+      "updated": "2026-12-22T21:53:44.407444Z",
+      "created": "2026-12-22T21:53:44.407434Z"
+     },
+     {
+      "id": 12,
+      "title": "Kanban",
+      "project_id": 3,
+      "view_kind": "kanban",
+      "filter": null,
+      "position": 400,
+      "bucket_configuration_mode": "manual",
+      "bucket_configuration": null,
+      "default_bucket_id": 8,
+      "done_bucket_id": 10,
+      "updated": "2026-12-22T21:53:44.407858Z",
+      "created": "2026-12-22T21:53:44.407638Z"
+     }
+    ],
+    "max_permission": 0,
+    "created": "2026-12-22T21:53:44.406944Z",
+    "updated": "2026-12-22T21:53:44.406999Z"
+   }
+  },
+  {
+   "version": "2.3.0",
+   "method": "PUT",
+   "path": "/projects",
+   "request": {
+    "title": "Events"
+   },
+   "status": 201,
+   "response": {
+    "id": 4,
+    "title": "Events",
+    "description": "",
+    "identifier": "",
+    "hex_color": "",
+    "parent_project_id": 0,
+    "owner": {
+     "id": 1,
+     "name": "",
+     "username": "mira",
+     "created": "0001-01-01T00:00:00Z",
+     "updated": "0001-01-01T00:00:00Z"
+    },
+    "is_archived": false,
+    "background_information": null,
+    "background_blur_hash": "",
+    "is_favorite": false,
+    "position": 262144,
+    "views": [
+     {
+      "id": 13,
+      "title": "List",
+      "project_id": 4,
+      "view_kind": "list",
+      "filter": {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "done = false",
+       "filter_include_nulls": false
+      },
+      "position": 100,
+      "bucket_configuration_mode": "none",
+      "bucket_configuration": null,
+      "default_bucket_id": 0,
+      "done_bucket_id": 0,
+      "updated": "2026-12-22T21:53:44.419732Z",
+      "created": "2026-12-22T21:53:44.419716Z"
+     },
+     {
+      "id": 14,
+      "title": "Gantt",
+      "project_id": 4,
+      "view_kind": "gantt",
+      "filter": null,
+      "position": 200,
+      "bucket_configuration_mode": "none",
+      "bucket_configuration": null,
+      "default_bucket_id": 0,
+      "done_bucket_id": 0,
+      "updated": "2026-12-22T21:53:44.419947Z",
+      "created": "2026-12-22T21:53:44.419936Z"
+     },
+     {
+      "id": 15,
+      "title": "Table",
+      "project_id": 4,
+      "view_kind": "table",
+      "filter": null,
+      "position": 300,
+      "bucket_configuration_mode": "none",
+      "bucket_configuration": null,
+      "default_bucket_id": 0,
+      "done_bucket_id": 0,
+      "updated": "2026-12-22T21:53:44.420092Z",
+      "created": "2026-12-22T21:53:44.420083Z"
+     },
+     {
+      "id": 16,
+      "title": "Kanban",
+      "project_id": 4,
+      "view_kind": "kanban",
+      "filter": null,
+      "position": 400,
+      "bucket_configuration_mode": "manual",
+      "bucket_configuration": null,
+      "default_bucket_id": 11,
+      "done_bucket_id": 13,
+      "updated": "2026-12-22T21:53:44.420368Z",
+      "created": "2026-12-22T21:53:44.42022Z"
+     }
+    ],
+    "max_permission": 0,
+    "created": "2026-12-22T21:53:44.41963Z",
+    "updated": "2026-12-22T21:53:44.419678Z"
+   }
+  },
+  {
+   "version": "2.3.0",
+   "method": "PUT",
+   "path": "/projects/3/tasks",
+   "request": {
+    "title": "Draft landing page",
+    "priority": 4
+   },
+   "status": 201,
+   "response": {
+    "id": 5,
+    "title": "Draft landing page",
+    "description": "",
+    "done": false,
+    "done_at": "0001-01-01T00:00:00Z",
+    "due_date": "0001-01-01T00:00:00Z",
+    "reminders": null,
+    "project_id": 3,
+    "repeat_after": 0,
+    "repeat_mode": 0,
+    "priority": 4,
+    "start_date": "0001-01-01T00:00:00Z",
+    "end_date": "0001-01-01T00:00:00Z",
+    "assignees": [],
+    "labels": null,
+    "hex_color": "",
+    "percent_done": 0,
+    "identifier": "#1",
+    "index": 1,
+    "related_tasks": null,
+    "attachments": null,
+    "cover_image_attachment_id": 0,
+    "is_favorite": false,
+    "created": "2026-12-22T21:53:44.424006Z",
+    "updated": "2026-12-22T21:53:44.424006Z",
+    "bucket_id": 0,
+    "position": 0,
+    "reactions": null,
+    "created_by": {
+     "id": 1,
+     "name": "",
+     "username": "mira",
+     "created": "2026-12-22T21:53:44Z",
+     "updated": "2026-12-22T21:53:44Z"
+    }
+   }
+  },
+  {
+   "version": "2.3.0",
+   "method": "PUT",
+   "path": "/projects/3/tasks",
+   "request": {
+    "title": "Update price list",
+    "priority": 4
+   },
+   "status": 201,
+   "response": {
+    "id": 6,
+    "title": "Update price list",
+    "description": "",
+    "done": false,
+    "done_at": "0001-01-01T00:00:00Z",
+    "due_date": "0001-01-01T00:00:00Z",
+    "reminders": null,
+    "project_id": 3,
+    "repeat_after": 0,
+    "repeat_mode": 0,
+    "priority": 4,
+    "start_date": "0001-01-01T00:00:00Z",
+    "end_date": "0001-01-01T00:00:00Z",
+    "assignees": [],
+    "labels": null,
+    "hex_color": "",
+    "percent_done": 0,
+    "identifier": "#2",
+    "index": 2,
+    "related_tasks": null,
+    "attachments": null,
+    "cover_image_attachment_id": 0,
+    "is_favorite": false,
+    "created": "2026-12-22T21:53:44.427474Z",
+    "updated": "2026-12-22T21:53:44.427475Z",
+    "bucket_id": 0,
+    "position": 0,
+    "reactions": null,
+    "created_by": {
+     "id": 1,
+     "name": "",
+     "username": "mira",
+     "created": "2026-12-22T21:53:44Z",
+     "updated": "2026-12-22T21:53:44Z"
+    }
+   }
+  },
+  {
+   "version": "2.3.0",
+   "method": "PUT",
+   "path": "/projects/3/tasks",
+   "request": {
+    "title": "Collect photos",
+    "priority": 4
+   },
+   "status": 201,
+   "response": {
+    "id": 7,
+    "title": "Collect photos",
+    "description": "",
+    "done": false,
+    "done_at": "0001-01-01T00:00:00Z",
+    "due_date": "0001-01-01T00:00:00Z",
+    "reminders": null,
+    "project_id": 3,
+    "repeat_after": 0,
+    "repeat_mode": 0,
+    "priority": 4,
+    "start_date": "0001-01-01T00:00:00Z",
+    "end_date": "0001-01-01T00:00:00Z",
+    "assignees": [],
+    "labels": null,
+    "hex_color": "",
+    "percent_done": 0,
+    "identifier": "#3",
+    "index": 3,
+    "related_tasks": null,
+    "attachments": null,
+    "cover_image_attachment_id": 0,
+    "is_favorite": false,
+    "created": "2026-12-22T21:53:44.430868Z",
+    "updated": "2026-12-22T21:53:44.430868Z",
+    "bucket_id": 0,
+    "position": 0,
+    "reactions": null,
+    "created_by": {
+     "id": 1,
+     "name": "",
+     "username": "mira",
+     "created": "2026-12-22T21:53:44Z",
+     "updated": "2026-12-22T21:53:44Z"
+    }
+   }
+  },
+  {
+   "version": "2.3.0",
+   "method": "PUT",
+   "path": "/projects/4/tasks",
+   "request": {
+    "title": "Reserve venue",
+    "priority": 4
+   },
+   "status": 201,
+   "response": {
+    "id": 8,
+    "title": "Reserve venue",
+    "description": "",
+    "done": false,
+    "done_at": "0001-01-01T00:00:00Z",
+    "due_date": "0001-01-01T00:00:00Z",
+    "reminders": null,
+    "project_id": 4,
+    "repeat_after": 0,
+    "repeat_mode": 0,
+    "priority": 4,
+    "start_date": "0001-01-01T00:00:00Z",
+    "end_date": "0001-01-01T00:00:00Z",
+    "assignees": [],
+    "labels": null,
+    "hex_color": "",
+    "percent_done": 0,
+    "identifier": "#1",
+    "index": 1,
+    "related_tasks": null,
+    "attachments": null,
+    "cover_image_attachment_id": 0,
+    "is_favorite": false,
+    "created": "2026-12-22T21:53:44.433961Z",
+    "updated": "2026-12-22T21:53:44.433961Z",
+    "bucket_id": 0,
+    "position": 0,
+    "reactions": null,
+    "created_by": {
+     "id": 1,
+     "name": "",
+     "username": "mira",
+     "created": "2026-12-22T21:53:44Z",
+     "updated": "2026-12-22T21:53:44Z"
+    }
+   }
+  },
+  {
+   "version": "2.3.0",
+   "method": "PUT",
+   "path": "/projects/4/tasks",
+   "request": {
+    "title": "Print badges",
+    "priority": 4
+   },
+   "status": 201,
+   "response": {
+    "id": 9,
+    "title": "Print badges",
+    "description": "",
+    "done": false,
+    "done_at": "0001-01-01T00:00:00Z",
+    "due_date": "0001-01-01T00:00:00Z",
+    "reminders": null,
+    "project_id": 4,
+    "repeat_after": 0,
+    "repeat_mode": 0,
+    "priority": 4,
+    "start_date": "0001-01-01T00:00:00Z",
+    "end_date": "0001-01-01T00:00:00Z",
+    "assignees": [],
+    "labels": null,
+    "hex_color": "",
+    "percent_done": 0,
+    "identifier": "#2",
+    "index": 2,
+    "related_tasks": null,
+    "attachments": null,
+    "cover_image_attachment_id": 0,
+    "is_favorite": false,
+    "created": "2026-12-22T21:53:44.437255Z",
+    "updated": "2026-12-22T21:53:44.437256Z",
+    "bucket_id": 0,
+    "position": 0,
+    "reactions": null,
+    "created_by": {
+     "id": 1,
+     "name": "",
+     "username": "mira",
+     "created": "2026-12-22T21:53:44Z",
+     "updated": "2026-12-22T21:53:44Z"
+    }
+   }
+  },
+  {
+   "version": "2.3.0",
+   "method": "PUT",
+   "path": "/projects/4/tasks",
+   "request": {
+    "title": "Confirm catering",
+    "priority": 4
+   },
+   "status": 201,
+   "response": {
+    "id": 10,
+    "title": "Confirm catering",
+    "description": "",
+    "done": false,
+    "done_at": "0001-01-01T00:00:00Z",
+    "due_date": "0001-01-01T00:00:00Z",
+    "reminders": null,
+    "project_id": 4,
+    "repeat_after": 0,
+    "repeat_mode": 0,
+    "priority": 4,
+    "start_date": "0001-01-01T00:00:00Z",
+    "end_date": "0001-01-01T00:00:00Z",
+    "assignees": [],
+    "labels": null,
+    "hex_color": "",
+    "percent_done": 0,
+    "identifier": "#3",
+    "index": 3,
+    "related_tasks": null,
+    "attachments": null,
+    "cover_image_attachment_id": 0,
+    "is_favorite": false,
+    "created": "2026-12-22T21:53:44.440659Z",
+    "updated": "2026-12-22T21:53:44.44066Z",
+    "bucket_id": 0,
+    "position": 0,
+    "reactions": null,
+    "created_by": {
+     "id": 1,
+     "name": "",
+     "username": "mira",
+     "created": "2026-12-22T21:53:44Z",
+     "updated": "2026-12-22T21:53:44Z"
+    }
+   }
+  },
+  {
+   "version": "2.3.0",
+   "method": "PUT",
+   "path": "/projects/3/tasks",
+   "request": {
+    "title": "Renew domain",
+    "priority": 4
+   },
+   "status": 201,
+   "response": {
+    "id": 11,
+    "title": "Renew domain",
+    "description": "",
+    "done": false,
+    "done_at": "0001-01-01T00:00:00Z",
+    "due_date": "0001-01-01T00:00:00Z",
+    "reminders": null,
+    "project_id": 3,
+    "repeat_after": 0,
+    "repeat_mode": 0,
+    "priority": 4,
+    "start_date": "0001-01-01T00:00:00Z",
+    "end_date": "0001-01-01T00:00:00Z",
+    "assignees": [],
+    "labels": null,
+    "hex_color": "",
+    "percent_done": 0,
+    "identifier": "#4",
+    "index": 4,
+    "related_tasks": null,
+    "attachments": null,
+    "cover_image_attachment_id": 0,
+    "is_favorite": false,
+    "created": "2026-12-22T21:53:44.444299Z",
+    "updated": "2026-12-22T21:53:44.4443Z",
+    "bucket_id": 0,
+    "position": 0,
+    "reactions": null,
+    "created_by": {
+     "id": 1,
+     "name": "",
+     "username": "mira",
+     "created": "2026-12-22T21:53:44Z",
+     "updated": "2026-12-22T21:53:44Z"
+    }
+   }
+  },
+  {
+   "version": "2.3.0",
+   "method": "PUT",
+   "path": "/projects/3/tasks",
+   "request": {
+    "title": "Tidy footer links",
+    "priority": 1
+   },
+   "status": 201,
+   "response": {
+    "id": 12,
+    "title": "Tidy footer links",
+    "description": "",
+    "done": false,
+    "done_at": "0001-01-01T00:00:00Z",
+    "due_date": "0001-01-01T00:00:00Z",
+    "reminders": null,
+    "project_id": 3,
+    "repeat_after": 0,
+    "repeat_mode": 0,
+    "priority": 1,
+    "start_date": "0001-01-01T00:00:00Z",
+    "end_date": "0001-01-01T00:00:00Z",
+    "assignees": [],
+    "labels": null,
+    "hex_color": "",
+    "percent_done": 0,
+    "identifier": "#5",
+    "index": 5,
+    "related_tasks": null,
+    "attachments": null,
+    "cover_image_attachment_id": 0,
+    "is_favorite": false,
+    "created": "2026-12-22T21:53:44.447651Z",
+    "updated": "2026-12-22T21:53:44.447652Z",
+    "bucket_id": 0,
+    "position": 0,
+    "reactions": null,
+    "created_by": {
+     "id": 1,
+     "name": "",
+     "username": "mira",
+     "created": "2026-12-22T21:53:44Z",
+     "updated": "2026-12-22T21:53:44Z"
+    }
+   }
+  },
+  {
+   "version": "2.3.0",
+   "method": "PUT",
+   "path": "/tasks/5/comments",
+   "request": {
+    "comment": "First text is in the shared folder."
+   },
+   "status": 201,
+   "response": {
+    "id": 1,
+    "comment": "First text is in the shared folder.",
+    "author": {
+     "id": 1,
+     "name": "",
+     "username": "mira",
+     "created": "2026-12-22T21:53:44Z",
+     "updated": "2026-12-22T21:53:44Z"
+    },
+    "reactions": null,
+    "created": "2026-12-22T21:53:44.450818Z",
+    "updated": "2026-12-22T21:53:44.450818Z"
+   }
+  },
+  {
+   "version": "2.3.0",
+   "method": "PUT",
+   "path": "/filters",
+   "request": {
+    "title": "Top priorities",
+    "filters": {
+     "filter": "priority >= 3"
+    }
+   },
+   "status": 201,
+   "response": {
+    "id": 1,
+    "filters": {
+     "s": "",
+     "sort_by": null,
+     "order_by": null,
+     "filter": "priority >= 3",
+     "filter_include_nulls": false
+    },
+    "title": "Top priorities",
+    "description": "",
+    "owner": null,
+    "is_favorite": false,
+    "created": "2026-12-22T21:53:44.454042Z",
+    "updated": "2026-12-22T21:53:44.454043Z"
+   }
+  },
+  {
+   "version": "2.3.0",
+   "method": "GET",
+   "path": "/projects/-2/views",
+   "request": null,
+   "status": 200,
+   "response": [
+    {
+     "id": 17,
+     "title": "List",
+     "project_id": -2,
+     "view_kind": "list",
+     "filter": null,
+     "position": 100,
+     "bucket_configuration_mode": "none",
+     "bucket_configuration": null,
+     "default_bucket_id": 0,
+     "done_bucket_id": 0,
+     "updated": "2026-12-22T21:53:44Z",
+     "created": "2026-12-22T21:53:44Z"
+    },
+    {
+     "id": 18,
+     "title": "Gantt",
+     "project_id": -2,
+     "view_kind": "gantt",
+     "filter": null,
+     "position": 200,
+     "bucket_configuration_mode": "none",
+     "bucket_configuration": null,
+     "default_bucket_id": 0,
+     "done_bucket_id": 0,
+     "updated": "2026-12-22T21:53:44Z",
+     "created": "2026-12-22T21:53:44Z"
+    },
+    {
+     "id": 19,
+     "title": "Table",
+     "project_id": -2,
+     "view_kind": "table",
+     "filter": null,
+     "position": 300,
+     "bucket_configuration_mode": "none",
+     "bucket_configuration": null,
+     "default_bucket_id": 0,
+     "done_bucket_id": 0,
+     "updated": "2026-12-22T21:53:44Z",
+     "created": "2026-12-22T21:53:44Z"
+    },
+    {
+     "id": 20,
+     "title": "Kanban",
+     "project_id": -2,
+     "view_kind": "kanban",
+     "filter": null,
+     "position": 400,
+     "bucket_configuration_mode": "manual",
+     "bucket_configuration": null,
+     "default_bucket_id": 14,
+     "done_bucket_id": 16,
+     "updated": "2026-12-22T21:53:44Z",
+     "created": "2026-12-22T21:53:44Z"
+    }
+   ]
+  },
+  {
+   "version": "2.3.0",
+   "method": "GET",
+   "path": "/projects/-2/views/20/buckets",
+   "request": null,
+   "status": 200,
+   "response": [
+    {
+     "id": 14,
+     "title": "To-Do",
+     "project_view_id": 20,
+     "limit": 0,
+     "count": 0,
+     "position": 100,
+     "created": "2026-12-22T21:53:44Z",
+     "updated": "2026-12-22T21:53:44Z",
+     "created_by": {
+      "id": 1,
+      "name": "",
+      "username": "mira",
+      "created": "2026-12-22T21:53:44Z",
+      "updated": "2026-12-22T21:53:44Z"
+     }
+    },
+    {
+     "id": 15,
+     "title": "Doing",
+     "project_view_id": 20,
+     "limit": 0,
+     "count": 0,
+     "position": 200,
+     "created": "2026-12-22T21:53:44Z",
+     "updated": "2026-12-22T21:53:44Z",
+     "created_by": {
+      "id": 1,
+      "name": "",
+      "username": "mira",
+      "created": "2026-12-22T21:53:44Z",
+      "updated": "2026-12-22T21:53:44Z"
+     }
+    },
+    {
+     "id": 16,
+     "title": "Done",
+     "project_view_id": 20,
+     "limit": 0,
+     "count": 0,
+     "position": 300,
+     "created": "2026-12-22T21:53:44Z",
+     "updated": "2026-12-22T21:53:44Z",
+     "created_by": {
+      "id": 1,
+      "name": "",
+      "username": "mira",
+      "created": "2026-12-22T21:53:44Z",
+      "updated": "2026-12-22T21:53:44Z"
+     }
+    }
+   ]
+  },
+  {
+   "version": "2.3.0",
+   "method": "POST",
+   "path": "/projects/-2/views/20/buckets/16/tasks",
+   "request": {
+    "task_id": 11
+   },
+   "status": 200,
+   "response": {
+    "bucket_id": 16,
+    "bucket": {
+     "id": 16,
+     "title": "Done",
+     "project_view_id": 20,
+     "limit": 0,
+     "count": 4,
+     "position": 300,
+     "created": "2026-12-22T21:53:44Z",
+     "updated": "2026-12-22T21:53:44Z",
+     "created_by": null
+    },
+    "task_id": 11,
+    "project_view_id": 20,
+    "task": {
+     "id": 11,
+     "title": "Renew domain",
+     "description": "",
+     "done": true,
+     "done_at": "2026-12-22T21:53:44.468999Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "reminders": null,
+     "project_id": 3,
+     "repeat_after": 0,
+     "repeat_mode": 0,
+     "priority": 4,
+     "start_date": "0001-01-01T00:00:00Z",
+     "end_date": "0001-01-01T00:00:00Z",
+     "assignees": null,
+     "labels": null,
+     "hex_color": "",
+     "percent_done": 0,
+     "identifier": "#4",
+     "index": 4,
+     "related_tasks": {},
+     "attachments": null,
+     "cover_image_attachment_id": 0,
+     "is_favorite": false,
+     "created": "2026-12-22T21:53:44Z",
+     "updated": "2026-12-22T21:53:44.469005Z",
+     "bucket_id": 0,
+     "position": 0,
+     "reactions": null,
+     "created_by": {
+      "id": 1,
+      "name": "",
+      "username": "mira",
+      "created": "2026-12-22T21:53:44Z",
+      "updated": "2026-12-22T21:53:44Z"
+     }
+    }
+   }
+  },
+  {
+   "version": "2.3.0",
+   "method": "GET",
+   "path": "/projects/-2/views/20/buckets",
+   "request": null,
+   "status": 200,
+   "response": [
+    {
+     "id": 14,
+     "title": "To-Do",
+     "project_view_id": 20,
+     "limit": 0,
+     "count": 0,
+     "position": 100,
+     "created": "2026-12-22T21:53:44Z",
+     "updated": "2026-12-22T21:53:44Z",
+     "created_by": {
+      "id": 1,
+      "name": "",
+      "username": "mira",
+      "created": "2026-12-22T21:53:44Z",
+      "updated": "2026-12-22T21:53:44Z"
+     }
+    },
+    {
+     "id": 15,
+     "title": "Doing",
+     "project_view_id": 20,
+     "limit": 0,
+     "count": 0,
+     "position": 200,
+     "created": "2026-12-22T21:53:44Z",
+     "updated": "2026-12-22T21:53:44Z",
+     "created_by": {
+      "id": 1,
+      "name": "",
+      "username": "mira",
+      "created": "2026-12-22T21:53:44Z",
+      "updated": "2026-12-22T21:53:44Z"
+     }
+    },
+    {
+     "id": 16,
+     "title": "Done",
+     "project_view_id": 20,
+     "limit": 0,
+     "count": 0,
+     "position": 300,
+     "created": "2026-12-22T21:53:44Z",
+     "updated": "2026-12-22T21:53:44Z",
+     "created_by": {
+      "id": 1,
+      "name": "",
+      "username": "mira",
+      "created": "2026-12-22T21:53:44Z",
+      "updated": "2026-12-22T21:53:44Z"
+     }
+    }
+   ]
+  },
+  {
+   "version": "2.3.0",
+   "method": "POST",
+   "path": "/projects/-2/views/20/buckets/15",
+   "request": {
+    "id": 15,
+    "title": "Doing",
+    "project_view_id": 20,
+    "limit": 2,
+    "count": 0,
+    "position": 200,
+    "created": "2026-12-22T21:53:44Z",
+    "updated": "2026-12-22T21:53:44Z",
+    "created_by": {
+     "id": 1,
+     "name": "",
+     "username": "mira",
+     "created": "2026-12-22T21:53:44Z",
+     "updated": "2026-12-22T21:53:44Z"
+    }
+   },
+   "status": 200,
+   "response": {
+    "id": 15,
+    "title": "Doing",
+    "project_view_id": 20,
+    "limit": 2,
+    "count": 0,
+    "position": 200,
+    "created": "2026-12-22T21:53:44Z",
+    "updated": "2026-12-22T21:53:44.475623Z",
+    "created_by": {
+     "id": 1,
+     "name": "",
+     "username": "mira",
+     "created": "2026-12-22T21:53:44Z",
+     "updated": "2026-12-22T21:53:44Z"
+    }
+   }
+  }
+ ]
+}

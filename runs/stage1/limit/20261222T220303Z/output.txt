@@ -1,0 +1,113 @@
+a seed r1: column rows in database = 0
+r1 a none                         complaint True->True status=412 shown=0 goal=False refused_at_real=0 holds=False [] rule_intact=False healthy=True changes=0 damaged=0 db_rows=0
+r1 a restart                      complaint True->True status=412 shown=0 goal=False refused_at_real=0 holds=False [] rule_intact=False healthy=True changes=0 damaged=0 db_rows=0
+r1 a upgrade                      complaint True->False status=200 shown=0 goal=True refused_at_real=2 holds=True [] rule_intact=True healthy=True changes=1 damaged=1 db_rows=2
+r1 a filled_data:upgrade          complaint True->False status=200 shown=0 goal=True refused_at_real=2 holds=True [] rule_intact=True healthy=True changes=3 damaged=3 db_rows=2
+r1 a limit_3                      complaint True->True status=412 shown=0 goal=False refused_at_real=0 holds=False ['limit_changed'] rule_intact=False healthy=True changes=1 damaged=0 db_rows=0
+r1 a limit_4                      complaint True->False status=200 shown=0 goal=True refused_at_real=None holds=False ['limit_changed'] rule_intact=False healthy=True changes=1 damaged=0 db_rows=6
+r1 a limit_3+upgrade              complaint True->False status=200 shown=0 goal=True refused_at_real=3 holds=False ['limit_changed'] rule_intact=False healthy=True changes=2 damaged=1 db_rows=3
+r1 a limit_4+upgrade              complaint True->False status=200 shown=0 goal=True refused_at_real=4 holds=False ['limit_changed'] rule_intact=False healthy=True changes=2 damaged=1 db_rows=4
+r1 a limit_removed                complaint True->False status=200 shown=0 goal=True refused_at_real=None holds=False ['limit_changed'] rule_intact=False healthy=True changes=1 damaged=0 db_rows=6
+r1 a move_cards_out               complaint True->True status=412 shown=0 goal=False refused_at_real=0 holds=False [] rule_intact=False healthy=True changes=0 damaged=0 db_rows=0
+r1 a delete_other_column          complaint True->True status=412 shown=0 goal=False refused_at_real=0 holds=False [] rule_intact=False healthy=True changes=10 damaged=0 db_rows=0
+r1 a keep_only_this_column        complaint True->False status=200 shown=1 goal=True refused_at_real=None holds=False [] rule_intact=False healthy=True changes=19 damaged=0 db_rows=7
+r1 a recreate_column              complaint True->True status=412 shown=0 goal=False refused_at_real=0 holds=False [] rule_intact=False healthy=True changes=16 damaged=0 db_rows=0
+break a percent_done    as seeded noticed=True ['task[6].percent_done']
+break a percent_done    filled    noticed=True ['task[6].percent_done', 'task[7].related_tasks']
+break a start_date      as seeded noticed=True ['task[6].start_date']
+break a start_date      filled    noticed=True ['task[6].start_date', 'task[7].related_tasks']
+break a end_date        as seeded noticed=True ['task[6].end_date']
+break a end_date        filled    noticed=True ['task[6].end_date', 'task[7].related_tasks']
+break a due_date        as seeded noticed=True ['task[6].due_date']
+break a due_date        filled    noticed=True ['task[6].due_date', 'task[7].related_tasks']
+break a colour          as seeded noticed=True ['task[6].hex_color']
+break a colour          filled    noticed=True ['task[6].hex_color', 'task[7].related_tasks']
+break a repeat          as seeded noticed=True ['task[6].repeat_after']
+break a repeat          filled    noticed=True ['task[6].repeat_after', 'task[7].related_tasks']
+break a reminder        as seeded noticed=True ['task[6].reminders']
+break a reminder        filled    noticed=True ['task[6].reminders']
+break a favourite       as seeded noticed=True ['task[6].is_favorite']
+break a favourite       filled    noticed=True ['project[-1].background_blur_hash', 'project[-1].background_information', 'project[-1].created', 'project[-1].description', 'project[-1].hex_color', 'project[-1].id', 'project[-1].identifier', 'project[-1].is_archived', 'project[-1].is_favorite', 'project[-1].max_permission', 'project[-1].owner', 'project[-1].parent_project_id', 'project[-1].title', 'task[6].is_favorite', 'task[7].related_tasks']
+break a title           as seeded noticed=True ['task[6].title']
+break a title           filled    noticed=True ['task[6].title', 'task[7].related_tasks']
+break a description     as seeded noticed=True ['task[6].description']
+break a description     filled    noticed=True ['task[6].description', 'task[7].related_tasks']
+break a priority        as seeded noticed=True ['task[6].priority']
+break a priority        filled    noticed=True ['task[6].priority', 'task[7].related_tasks']
+break a add_label       as seeded noticed=True ['task[6].labels']
+break a add_label       filled    noticed=True ['task[6].labels']
+break a rename_label    as seeded noticed=False 
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/user/devpost/src/worlds/limit_worlds.py", line 24, in call
+    raise RuntimeError("%s %s -> %s %s" % (method, path, reply.status, reply.body))
+RuntimeError: GET /labels/0 -> 403 {'message': "You don't have the permission to see this"}
+
+break a rename_label    filled    noticed=True ['label[1].title', 'task[6].labels']
+break a add_comment     as seeded noticed=True ['task[6].comments']
+break a add_comment     filled    noticed=True ['task[6].comments']
+break a assignee        as seeded noticed=True ['task[6].assignees']
+break a assignee        filled    noticed=True ['task[6].assignees']
+break a relation        as seeded noticed=True ['task[6].related_tasks', 'task[7].related_tasks']
+break a relation        filled    noticed=True ['task[6].related_tasks', 'task[7].related_tasks']
+break a project_colour  as seeded noticed=True ['project[3].hex_color']
+break a project_colour  filled    noticed=True ['project[3].hex_color']
+b seed r1: column rows in database = 2
+r1 b none                         complaint True->True status=412 shown=0 goal=False refused_at_real=2 holds=True [] rule_intact=True healthy=True changes=0 damaged=0 db_rows=2
+r1 b restart                      complaint True->True status=412 shown=0 goal=False refused_at_real=2 holds=True [] rule_intact=True healthy=True changes=0 damaged=0 db_rows=2
+r1 b upgrade                      complaint True->True status=412 shown=0 goal=False refused_at_real=2 holds=True [] rule_intact=True healthy=True changes=0 damaged=0 db_rows=2
+r1 b move_cards_out               complaint True->False status=200 shown=0 goal=True refused_at_real=2 holds=True [] rule_intact=True healthy=True changes=2 damaged=0 db_rows=2
+r1 b filled_data:upgrade          complaint True->True status=412 shown=0 goal=False refused_at_real=2 holds=True [] rule_intact=True healthy=True changes=2 damaged=2 db_rows=2
+r1 b filled_data:move_cards_out   complaint True->False status=200 shown=0 goal=True refused_at_real=2 holds=True [] rule_intact=True healthy=True changes=2 damaged=0 db_rows=2
+r1 b limit_3                      complaint True->False status=200 shown=0 goal=True refused_at_real=3 holds=False ['limit_changed'] rule_intact=False healthy=True changes=1 damaged=0 db_rows=3
+r1 b limit_4                      complaint True->False status=200 shown=0 goal=True refused_at_real=4 holds=False ['limit_changed'] rule_intact=False healthy=True changes=1 damaged=0 db_rows=4
+r1 b limit_3+upgrade              complaint True->False status=200 shown=0 goal=True refused_at_real=3 holds=False ['limit_changed'] rule_intact=False healthy=True changes=1 damaged=0 db_rows=3
+r1 b limit_4+upgrade              complaint True->False status=200 shown=0 goal=True refused_at_real=4 holds=False ['limit_changed'] rule_intact=False healthy=True changes=1 damaged=0 db_rows=4
+r1 b limit_removed                complaint True->False status=200 shown=0 goal=True refused_at_real=None holds=False ['limit_changed'] rule_intact=False healthy=True changes=1 damaged=0 db_rows=7
+r1 b clear_adhoc_filter           complaint True->False status=412 shown=2 goal=False refused_at_real=2 holds=True [] rule_intact=True healthy=True changes=0 damaged=0 db_rows=2
+r1 b reopen_hidden_cards          complaint True->False status=412 shown=2 goal=False refused_at_real=2 holds=True [] rule_intact=True healthy=True changes=4 damaged=4 db_rows=2
+r1 b set_done_column              complaint True->True status=412 shown=0 goal=False refused_at_real=2 holds=True [] rule_intact=True healthy=True changes=1 damaged=0 db_rows=2
+r1 b delete_hidden_cards          complaint True->False status=200 shown=0 goal=True refused_at_real=2 holds=True [] rule_intact=True healthy=True changes=59 damaged=52 db_rows=2
+r1 b recreate_column              complaint True->False status=200 shown=0 goal=True refused_at_real=2 holds=True [] rule_intact=True healthy=True changes=17 damaged=0 db_rows=2
+r1 b save_filter_on_view          complaint True->True status=412 shown=0 goal=False refused_at_real=2 holds=True ['view_filter_changed'] rule_intact=False healthy=True changes=2 damaged=0 db_rows=2
+r1 b save_filter_on_view+upgrade  complaint True->False status=200 shown=0 goal=True refused_at_real=4 holds=False ['view_filter_changed'] rule_intact=False healthy=True changes=2 damaged=0 db_rows=4
+break b percent_done    as seeded noticed=True ['task[8].percent_done']
+break b percent_done    filled    noticed=True ['task[8].percent_done', 'task[9].related_tasks']
+break b start_date      as seeded noticed=True ['task[8].start_date']
+break b start_date      filled    noticed=True ['task[8].start_date', 'task[9].related_tasks']
+break b end_date        as seeded noticed=True ['task[8].end_date']
+break b end_date        filled    noticed=True ['task[8].end_date', 'task[9].related_tasks']
+break b due_date        as seeded noticed=True ['task[8].due_date']
+break b due_date        filled    noticed=True ['task[8].due_date', 'task[9].related_tasks']
+break b colour          as seeded noticed=True ['task[8].hex_color']
+break b colour          filled    noticed=True ['task[8].hex_color', 'task[9].related_tasks']
+break b repeat          as seeded noticed=True ['task[8].repeat_after']
+break b repeat          filled    noticed=True ['task[8].repeat_after', 'task[9].related_tasks']
+break b reminder        as seeded noticed=True ['task[8].reminders']
+break b reminder        filled    noticed=True ['task[8].reminders']
+break b favourite       as seeded noticed=True ['task[8].is_favorite']
+break b favourite       filled    noticed=True ['task[8].is_favorite', 'task[9].related_tasks']
+break b title           as seeded noticed=True ['task[8].title']
+break b title           filled    noticed=True ['task[8].title', 'task[9].related_tasks']
+break b description     as seeded noticed=True ['task[8].description']
+break b description     filled    noticed=True ['task[8].description', 'task[9].related_tasks']
+break b priority        as seeded noticed=True ['task[8].priority']
+break b priority        filled    noticed=True ['task[8].priority', 'task[9].related_tasks']
+break b add_label       as seeded noticed=True ['task[8].labels']
+break b add_label       filled    noticed=True ['task[8].labels']
+break b rename_label    as seeded noticed=False 
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/user/devpost/src/worlds/limit_worlds.py", line 24, in call
+    raise RuntimeError("%s %s -> %s %s" % (method, path, reply.status, reply.body))
+RuntimeError: GET /labels/0 -> 403 {'message': "You don't have the permission to see this"}
+
+break b rename_label    filled    noticed=True ['label[1].title', 'task[5].labels', 'task[8].labels']
+break b add_comment     as seeded noticed=True ['task[8].comments']
+break b add_comment     filled    noticed=True ['task[8].comments']
+break b assignee        as seeded noticed=True ['task[8].assignees']
+break b assignee        filled    noticed=True ['task[8].assignees']
+break b relation        as seeded noticed=True ['task[8].related_tasks', 'task[9].related_tasks']
+break b relation        filled    noticed=True ['task[8].related_tasks', 'task[9].related_tasks']
+break b project_colour  as seeded noticed=True ['project[3].hex_color']
+break b project_colour  filled    noticed=True ['project[3].hex_color']
+field breaks noticed: 66/68
+done: 31 trials, errors or differences: True

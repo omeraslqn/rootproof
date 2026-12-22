@@ -1,0 +1,21 @@
+Tue Dec 22 21:55:04 UTC 2026
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /Users/user/devpost/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/user/devpost
+configfile: pyproject.toml
+collecting ... collected 11 items
+
+tests/test_llm.py::test_tool_call_is_parsed_counted_and_logged_without_the_key PASSED [  9%]
+tests/test_llm.py::test_429_raises_quota_exceeded_without_retry PASSED   [ 18%]
+tests/test_llm.py::test_server_errors_are_retried_a_limited_number_of_times PASSED [ 27%]
+tests/test_llm.py::test_local_provider_sends_no_key_and_stays_on_this_machine PASSED [ 36%]
+tests/test_llm.py::test_reasoning_effort_is_sent_and_recorded[settings0-medium] PASSED [ 45%]
+tests/test_llm.py::test_reasoning_effort_is_sent_and_recorded[settings1-high] PASSED [ 54%]
+tests/test_llm.py::test_reasoning_effort_is_sent_and_recorded[settings2-None] PASSED [ 63%]
+tests/test_llm.py::test_pacing_waits_between_calls_only_when_set PASSED  [ 72%]
+tests/test_llm.py::test_smoke_roundtrip_confirms_one_trace_and_returns_the_signature PASSED [ 81%]
+tests/test_llm.py::test_smoke_fails_when_the_trace_never_arrives PASSED  [ 90%]
+tests/test_llm.py::test_smoke_reports_quota_separately PASSED            [100%]
+
+============================== 11 passed in 6.88s ==============================

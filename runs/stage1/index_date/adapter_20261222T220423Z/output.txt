@@ -1,0 +1,25 @@
+..............................................................F......... [ 69%]
+................................                                       [100%]
+=================================== FAILURES ===================================
+________________________________ test_world[a] _________________________________
+
+running = ('a', World(case_id='case-qvte', complaint='The Doing column is empty, but it says the limit is exceeded.', installed_...tion lab.<locals>.run at 0x10be99440>, {'project': -2, 'view': 20, 'board': '/projects/-2/views/20', 'query': '', ...})
+
+    def test_world(running):
+        name, world, run, refs = running
+        clean = (False, True, True, True)
+    
+        untouched, _ = run()
+        assert untouched.symptom_present and not untouched.goal_achieved and untouched.healthy_ok
+    
+        upgraded, content = run(version="2.4.0")
+>       assert content == []
+E       AssertionError: assert ['project[-2]...t_project_id'] == []
+E         
+E         Left contains one more item: 'project[-2].parent_project_id'
+E         Use -v to get more diff
+
+tests/test_limit_worlds.py:66: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_limit_worlds.py::test_world[a] - AssertionError: assert ['p...
+1 failed, 103 passed, 2 subtests passed in 40.89s

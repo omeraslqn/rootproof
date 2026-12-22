@@ -1,0 +1,33 @@
+2026-12-22T21:58:58Z
+
+$ sysctl -n machdep.cpu.brand_string hw.memsize
+Apple M5
+17179869184
+[exit 0]
+
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		27.3
+BuildVersion:		26C62
+[exit 0]
+
+$ df -h /System/Volumes/Data
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   460Gi   144Gi   287Gi    34%    1.8M  3.0G    0%   /System/Volumes/Data
+[exit 0]
+
+$ which ollama lms mlx_lm.generate
+ollama not found
+lms not found
+mlx_lm.generate not found
+[exit 1]
+
+$ sh -c ls /Applications ~/Applications | grep -iE "ollama|lm studio"
+[exit 1]
+
+$ sh -c ls -d ~/.ollama ~/.lmstudio ~/.cache/huggingface
+ls: /Users/user/.cache/huggingface: No such file or directory
+ls: /Users/user/.lmstudio: No such file or directory
+ls: /Users/user/.ollama: No such file or directory
+[exit 1]
+

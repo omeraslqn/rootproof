@@ -1,0 +1,141 @@
+{
+ "same_version_restart": {
+  "new_tables": [],
+  "dropped_tables": [],
+  "tables": {}
+ },
+ "upgrade": {
+  "new_tables": [
+   "license_status",
+   "time_entries"
+  ],
+  "dropped_tables": [],
+  "tables": {
+   "migration": {
+    "new_columns": [],
+    "rows": [
+     117,
+     128
+    ],
+    "rows_removed": 0,
+    "rows_added": 11,
+    "removed": [],
+    "added": [
+     [
+      "20260324120000",
+      ""
+     ],
+     [
+      "20260405194817",
+      ""
+     ],
+     [
+      "20260411013328",
+      ""
+     ],
+     [
+      "20260415143536",
+      ""
+     ],
+     [
+      "20260519120000",
+      ""
+     ],
+     [
+      "20260607132257",
+      ""
+     ],
+     [
+      "20260617153629",
+      ""
+     ],
+     [
+      "20260619155410",
+      ""
+     ],
+     [
+      "20260627101958",
+      ""
+     ],
+     [
+      "20260707094311",
+      ""
+     ],
+     [
+      "20260719145922",
+      ""
+     ]
+    ]
+   },
+   "sessions": {
+    "new_columns": [
+     "oidcid_token",
+     "oidc_provider_key"
+    ],
+    "rows": [
+     1,
+     1
+    ],
+    "rows_removed": 0,
+    "rows_added": 0
+   },
+   "task_positions": {
+    "new_columns": [],
+    "rows": [
+     128,
+     124
+    ],
+    "rows_removed": 4,
+    "rows_added": 0,
+    "removed": [
+     [
+      25,
+      5,
+      4294967296.0
+     ],
+     [
+      25,
+      6,
+      4294967296.0
+     ],
+     [
+      25,
+      7,
+      4294967296.0
+     ],
+     [
+      25,
+      8,
+      4294967296.0
+     ]
+    ],
+    "added": []
+   },
+   "tasks": {
+    "new_columns": [
+     "deleted_at"
+    ],
+    "rows": [
+     31,
+     31
+    ],
+    "rows_removed": 0,
+    "rows_added": 0,
+    "removed": [],
+    "added": []
+   },
+   "users": {
+    "new_columns": [
+     "bot_owner_id",
+     "is_admin"
+    ],
+    "rows": [
+     1,
+     1
+    ],
+    "rows_removed": 0,
+    "rows_added": 0
+   }
+  }
+ }
+}

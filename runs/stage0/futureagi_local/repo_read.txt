@@ -1,0 +1,46 @@
+2026-12-22T22:12:23Z
+https://github.com/future-agi/future-agi
+9b929de6662a18e31ef9a0fb05af34a67864f4fa 2026-12-22T22:58:48+05:30
+sudo in installer and libs:
+bin/install:76:    refuse("run as the original host operator, not through sudo.")
+bin/install:141:Run ./bin/install --prepare-host-status as the original operator (not sudo).
+ports in docker-compose.yml:
+383:    ports:
+384-      - "${FRONTEND_PORT:-3000}:3000"
+385-      - "${BACKEND_PORT:-8000}:8000"
+386-      - "127.0.0.1:${FI_COLLECTOR_OTLP_PORT:-4317}:4317"
+387-      - "127.0.0.1:${FI_COLLECTOR_OTLP_HTTP_PORT:-4318}:4318"
+388-      - "${AGENTCC_GATEWAY_PORT:-8090}:8080"
+389-      - "127.0.0.1:${MINIO_API_PORT:-9005}:9005"
+390-    volumes:
+README self-hosted URLs:
+115:export FI_BASE_URL="http://localhost:8000" FI_TRACES_URL="http://localhost:4318"
+telemetry statements:
+365:Self-hosted installs send deployment telemetry, **on by default**: one registration that includes the **email addresses and email domains of the install's owner, admin and staff accounts**, then usage counts on a schedule. **No traces, prompts, completions, datasets or API keys, ever.** To opt out, install with `./bin/install --no-telemetry` or set `FUTURE_AGI_TELEMETRY_DISABLED=true` in `.env
+def telemetry_is_disabled() -> bool:
+    """Whether deployment telemetry is off. Opt-in by default; any off signal wins.
+
+    Off by default when unset. Any explicit off signal (DO_NOT_TRACK other than
+    "0", FUTURE_AGI_TELEMETRY_DISABLED set to a truthy value, or
+    FUTURE_AGI_ANALYTICS set to anything other than an on value) keeps telemetry
+    disabled. Opt in explicitly with FUTURE_AGI_ANALYTICS=true (or 1/yes/on).
+    When off, nothing is sent.
+    """
+    do_not_track = _env("DO_NOT_TRACK")
+    if bool(do_not_track) and do_not_track != "0":
+        return True
+
+    disabled_flag = _env("FUTURE_AGI_TELEMETRY_DISABLED")
+    if disabled_flag in _ON_VALUES:
+        return True
+
+    analytics = _env("FUTURE_AGI_ANALYTICS")
+    if analytics:
+        return analytics not in _ON_VALUES
+
+    # Default off (opt-in): even FUTURE_AGI_TELEMETRY_DISABLED=false does not
+    # implicitly opt in when FUTURE_AGI_ANALYTICS is unset.
+    return True
+
+
+def get_telemetry_interval_hours() -> int:

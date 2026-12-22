@@ -1,0 +1,20 @@
+Tue Dec 22 21:49:45 UTC 2026
+ProductName:		macOS
+ProductVersion:		27.3
+BuildVersion:		26C62
+Python 3.12.16
+test_api_2_3_0 (tests.test_vikunja_env.VikunjaEnvTest.test_api_2_3_0) ... ok
+test_api_2_4_0 (tests.test_vikunja_env.VikunjaEnvTest.test_api_2_4_0) ... ok
+test_isolation_rules (tests.test_vikunja_env.VikunjaEnvTest.test_isolation_rules) ... ok
+test_lifecycle_2_3_0 (tests.test_vikunja_env.VikunjaEnvTest.test_lifecycle_2_3_0) ... ok
+test_lifecycle_2_4_0 (tests.test_vikunja_env.VikunjaEnvTest.test_lifecycle_2_4_0) ... ok
+test_shifted_clock (tests.test_vikunja_env.VikunjaEnvTest.test_shifted_clock) ... ok
+test_snapshot_tampering_is_detected (tests.test_vikunja_env.VikunjaEnvTest.test_snapshot_tampering_is_detected) ... ok
+test_upgrade_copy_to_2_4_0 (tests.test_vikunja_env.VikunjaEnvTest.test_upgrade_copy_to_2_4_0) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 3.759s
+
+OK
+migrations 2.3.0=117, after 2.4.0=128, added=['20260324120000', '20260405194817', '20260411013328', '20260415143536', '20260519120000', '20260607132257', '20260617153629', '20260619155410', '20260627101958', '20260707094311', '20260719145922']
+exit=0

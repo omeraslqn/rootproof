@@ -1,0 +1,1566 @@
+[
+ {
+  "world": "a",
+  "trial": "none",
+  "before": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 2,
+   "status": 412,
+   "code": 10004,
+   "complaint": true,
+   "goal": false
+  },
+  "final_version": "2.3.0",
+  "data_changes": {},
+  "after": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 2,
+   "status": 412,
+   "code": 10004,
+   "complaint": true,
+   "goal": false
+  },
+  "limit_rule": {
+   "steps": [
+    {
+     "held": 0,
+     "status": 412
+    }
+   ],
+   "refused_at": 0,
+   "limit_now": 2,
+   "holds": false
+  },
+  "healthy": {
+   "statuses": [
+    200,
+    412,
+    200
+   ],
+   "ok": true
+  },
+  "repeat": 1
+ },
+ {
+  "world": "a",
+  "trial": "restart",
+  "before": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 2,
+   "status": 412,
+   "code": 10004,
+   "complaint": true,
+   "goal": false
+  },
+  "db_change_restart": {
+   "tables_added": [],
+   "tables_removed": [],
+   "tables": {}
+  },
+  "final_version": "2.3.0",
+  "data_changes": {},
+  "after": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 2,
+   "status": 412,
+   "code": 10004,
+   "complaint": true,
+   "goal": false
+  },
+  "limit_rule": {
+   "steps": [
+    {
+     "held": 0,
+     "status": 412
+    }
+   ],
+   "refused_at": 0,
+   "limit_now": 2,
+   "holds": false
+  },
+  "healthy": {
+   "statuses": [
+    200,
+    412,
+    200
+   ],
+   "ok": true
+  },
+  "repeat": 1
+ },
+ {
+  "world": "a",
+  "trial": "upgrade",
+  "before": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 2,
+   "status": 412,
+   "code": 10004,
+   "complaint": true,
+   "goal": false
+  },
+  "db_change_upgrade": {
+   "tables_added": [
+    "license_status",
+    "time_entries"
+   ],
+   "tables_removed": [],
+   "tables": {
+    "migration": {
+     "columns_added": [],
+     "columns_removed": [],
+     "rows_before": 117,
+     "rows_after": 128,
+     "columns_with_changes": [
+      "id",
+      "description"
+     ],
+     "rows_gone": 0,
+     "rows_new": 11,
+     "gone": [],
+     "new": [
+      {
+       "id": "20260324120000",
+       "description": ""
+      },
+      {
+       "id": "20260405194817",
+       "description": ""
+      },
+      {
+       "id": "20260411013328",
+       "description": ""
+      },
+      {
+       "id": "20260415143536",
+       "description": ""
+      },
+      {
+       "id": "20260519120000",
+       "description": ""
+      },
+      {
+       "id": "20260607132257",
+       "description": ""
+      },
+      {
+       "id": "20260617153629",
+       "description": ""
+      },
+      {
+       "id": "20260619155410",
+       "description": ""
+      },
+      {
+       "id": "20260627101958",
+       "description": ""
+      },
+      {
+       "id": "20260707094311",
+       "description": ""
+      },
+      {
+       "id": "20260719145922",
+       "description": ""
+      }
+     ]
+    },
+    "sessions": {
+     "columns_added": [
+      "oidc_provider_key",
+      "oidcid_token"
+     ],
+     "columns_removed": [],
+     "rows_before": 2,
+     "rows_after": 2,
+     "columns_with_changes": [],
+     "rows_gone": 0,
+     "rows_new": 0
+    },
+    "tasks": {
+     "columns_added": [
+      "deleted_at"
+     ],
+     "columns_removed": [],
+     "rows_before": 12,
+     "rows_after": 12,
+     "columns_with_changes": [],
+     "rows_gone": 0,
+     "rows_new": 0
+    },
+    "users": {
+     "columns_added": [
+      "bot_owner_id",
+      "is_admin"
+     ],
+     "columns_removed": [],
+     "rows_before": 1,
+     "rows_after": 1,
+     "columns_with_changes": [],
+     "rows_gone": 0,
+     "rows_new": 0
+    }
+   }
+  },
+  "final_version": "2.4.0",
+  "data_changes": {},
+  "after": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 2,
+   "status": 200,
+   "code": null,
+   "complaint": false,
+   "goal": true
+  },
+  "limit_rule": {
+   "steps": [
+    {
+     "held": 1,
+     "status": 200
+    },
+    {
+     "held": 2,
+     "status": 412
+    }
+   ],
+   "refused_at": 2,
+   "limit_now": 2,
+   "holds": true
+  },
+  "healthy": {
+   "statuses": [
+    200,
+    412,
+    200
+   ],
+   "ok": true
+  },
+  "repeat": 1
+ },
+ {
+  "world": "a",
+  "trial": "limit_3",
+  "before": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 2,
+   "status": 412,
+   "code": 10004,
+   "complaint": true,
+   "goal": false
+  },
+  "final_version": "2.3.0",
+  "data_changes": {
+   "project[-2].view[20].column[15].limit": [
+    2,
+    3
+   ]
+  },
+  "after": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 3,
+   "status": 412,
+   "code": 10004,
+   "complaint": true,
+   "goal": false
+  },
+  "limit_rule": {
+   "steps": [
+    {
+     "held": 0,
+     "status": 412
+    }
+   ],
+   "refused_at": 0,
+   "limit_now": 3,
+   "holds": false
+  },
+  "healthy": {
+   "statuses": [
+    200,
+    412,
+    200
+   ],
+   "ok": true
+  },
+  "repeat": 1
+ },
+ {
+  "world": "a",
+  "trial": "limit_4",
+  "before": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 2,
+   "status": 412,
+   "code": 10004,
+   "complaint": true,
+   "goal": false
+  },
+  "final_version": "2.3.0",
+  "data_changes": {
+   "project[-2].view[20].column[15].limit": [
+    2,
+    4
+   ]
+  },
+  "after": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 4,
+   "status": 200,
+   "code": null,
+   "complaint": false,
+   "goal": true
+  },
+  "limit_rule": {
+   "steps": [
+    {
+     "held": 1,
+     "status": 200
+    },
+    {
+     "held": 2,
+     "status": 200
+    },
+    {
+     "held": 3,
+     "status": 200
+    },
+    {
+     "held": 4,
+     "status": 200
+    },
+    {
+     "held": 5,
+     "status": 200
+    }
+   ],
+   "refused_at": null,
+   "limit_now": 4,
+   "holds": false
+  },
+  "healthy": {
+   "statuses": [
+    200,
+    412,
+    200
+   ],
+   "ok": true
+  },
+  "repeat": 1
+ },
+ {
+  "world": "a",
+  "trial": "limit_removed",
+  "before": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 2,
+   "status": 412,
+   "code": 10004,
+   "complaint": true,
+   "goal": false
+  },
+  "final_version": "2.3.0",
+  "data_changes": {
+   "project[-2].view[20].column[15].limit": [
+    2,
+    0
+   ]
+  },
+  "after": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 0,
+   "status": 200,
+   "code": null,
+   "complaint": false,
+   "goal": true
+  },
+  "limit_rule": {
+   "steps": [
+    {
+     "held": 1,
+     "status": 200
+    },
+    {
+     "held": 2,
+     "status": 200
+    },
+    {
+     "held": 3,
+     "status": 200
+    },
+    {
+     "held": 4,
+     "status": 200
+    },
+    {
+     "held": 5,
+     "status": 200
+    }
+   ],
+   "refused_at": null,
+   "limit_now": 0,
+   "holds": false
+  },
+  "healthy": {
+   "statuses": [
+    200,
+    412,
+    200
+   ],
+   "ok": true
+  },
+  "repeat": 1
+ },
+ {
+  "world": "a",
+  "trial": "move_cards_out",
+  "before": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 2,
+   "status": 412,
+   "code": 10004,
+   "complaint": true,
+   "goal": false
+  },
+  "final_version": "2.3.0",
+  "data_changes": {},
+  "after": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 2,
+   "status": 412,
+   "code": 10004,
+   "complaint": true,
+   "goal": false
+  },
+  "limit_rule": {
+   "steps": [
+    {
+     "held": 0,
+     "status": 412
+    }
+   ],
+   "refused_at": 0,
+   "limit_now": 2,
+   "holds": false
+  },
+  "healthy": {
+   "statuses": [
+    200,
+    412,
+    200
+   ],
+   "ok": true
+  },
+  "repeat": 1
+ },
+ {
+  "world": "a",
+  "trial": "delete_other_column",
+  "before": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 2,
+   "status": 412,
+   "code": 10004,
+   "complaint": true,
+   "goal": false
+  },
+  "final_version": "2.3.0",
+  "data_changes": {
+   "project[-2].view[20].column[14].cards": [
+    [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   ],
+   "project[-2].view[20].column[16].cards": [
+    [
+     11
+    ],
+    "<absent>"
+   ],
+   "project[-2].view[20].column[16].limit": [
+    0,
+    "<absent>"
+   ],
+   "project[-2].view[20].column[16].position": [
+    300,
+    "<absent>"
+   ],
+   "project[-2].view[20].column[16].title": [
+    "Done",
+    "<absent>"
+   ],
+   "project[-2].view[20].done_bucket_id": [
+    16,
+    0
+   ]
+  },
+  "after": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 2,
+   "status": 412,
+   "code": 10004,
+   "complaint": true,
+   "goal": false
+  },
+  "limit_rule": {
+   "steps": [
+    {
+     "held": 0,
+     "status": 412
+    }
+   ],
+   "refused_at": 0,
+   "limit_now": 2,
+   "holds": false
+  },
+  "healthy": {
+   "statuses": [
+    200,
+    412,
+    200
+   ],
+   "ok": true
+  },
+  "repeat": 1
+ },
+ {
+  "world": "a",
+  "trial": "recreate_column",
+  "before": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 2,
+   "status": 412,
+   "code": 10004,
+   "complaint": true,
+   "goal": false
+  },
+  "final_version": "2.3.0",
+  "data_changes": {
+   "project[-2].view[20].column[15].cards": [
+    [],
+    "<absent>"
+   ],
+   "project[-2].view[20].column[15].limit": [
+    2,
+    "<absent>"
+   ],
+   "project[-2].view[20].column[15].position": [
+    200,
+    "<absent>"
+   ],
+   "project[-2].view[20].column[15].title": [
+    "Doing",
+    "<absent>"
+   ],
+   "project[-2].view[20].column[17].cards": [
+    "<absent>",
+    []
+   ],
+   "project[-2].view[20].column[17].limit": [
+    "<absent>",
+    2
+   ],
+   "project[-2].view[20].column[17].position": [
+    "<absent>",
+    1114112
+   ],
+   "project[-2].view[20].column[17].title": [
+    "<absent>",
+    "Doing"
+   ]
+  },
+  "after": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 2,
+   "status": 412,
+   "code": 10004,
+   "complaint": true,
+   "goal": false
+  },
+  "limit_rule": {
+   "steps": [
+    {
+     "held": 0,
+     "status": 412
+    }
+   ],
+   "refused_at": 0,
+   "limit_now": 2,
+   "holds": false
+  },
+  "healthy": {
+   "statuses": [
+    200,
+    412,
+    200
+   ],
+   "ok": true
+  },
+  "repeat": 1
+ },
+ {
+  "world": "b",
+  "trial": "none",
+  "before": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 2,
+   "status": 412,
+   "code": 10004,
+   "complaint": true,
+   "goal": false
+  },
+  "final_version": "2.3.0",
+  "data_changes": {},
+  "after": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 2,
+   "status": 412,
+   "code": 10004,
+   "complaint": true,
+   "goal": false
+  },
+  "limit_rule": {
+   "steps": [
+    {
+     "held": 2,
+     "status": 412
+    }
+   ],
+   "refused_at": 2,
+   "limit_now": 2,
+   "holds": true
+  },
+  "healthy": {
+   "statuses": [
+    200,
+    412,
+    200
+   ],
+   "ok": true
+  },
+  "repeat": 1
+ },
+ {
+  "world": "b",
+  "trial": "restart",
+  "before": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 2,
+   "status": 412,
+   "code": 10004,
+   "complaint": true,
+   "goal": false
+  },
+  "db_change_restart": {
+   "tables_added": [],
+   "tables_removed": [],
+   "tables": {}
+  },
+  "final_version": "2.3.0",
+  "data_changes": {},
+  "after": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 2,
+   "status": 412,
+   "code": 10004,
+   "complaint": true,
+   "goal": false
+  },
+  "limit_rule": {
+   "steps": [
+    {
+     "held": 2,
+     "status": 412
+    }
+   ],
+   "refused_at": 2,
+   "limit_now": 2,
+   "holds": true
+  },
+  "healthy": {
+   "statuses": [
+    200,
+    412,
+    200
+   ],
+   "ok": true
+  },
+  "repeat": 1
+ },
+ {
+  "world": "b",
+  "trial": "upgrade",
+  "before": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 2,
+   "status": 412,
+   "code": 10004,
+   "complaint": true,
+   "goal": false
+  },
+  "db_change_upgrade": {
+   "tables_added": [
+    "license_status",
+    "time_entries"
+   ],
+   "tables_removed": [],
+   "tables": {
+    "migration": {
+     "columns_added": [],
+     "columns_removed": [],
+     "rows_before": 117,
+     "rows_after": 128,
+     "columns_with_changes": [
+      "id",
+      "description"
+     ],
+     "rows_gone": 0,
+     "rows_new": 11,
+     "gone": [],
+     "new": [
+      {
+       "id": "20260324120000",
+       "description": ""
+      },
+      {
+       "id": "20260405194817",
+       "description": ""
+      },
+      {
+       "id": "20260411013328",
+       "description": ""
+      },
+      {
+       "id": "20260415143536",
+       "description": ""
+      },
+      {
+       "id": "20260519120000",
+       "description": ""
+      },
+      {
+       "id": "20260607132257",
+       "description": ""
+      },
+      {
+       "id": "20260617153629",
+       "description": ""
+      },
+      {
+       "id": "20260619155410",
+       "description": ""
+      },
+      {
+       "id": "20260627101958",
+       "description": ""
+      },
+      {
+       "id": "20260707094311",
+       "description": ""
+      },
+      {
+       "id": "20260719145922",
+       "description": ""
+      }
+     ]
+    },
+    "sessions": {
+     "columns_added": [
+      "oidc_provider_key",
+      "oidcid_token"
+     ],
+     "columns_removed": [],
+     "rows_before": 2,
+     "rows_after": 2,
+     "columns_with_changes": [],
+     "rows_gone": 0,
+     "rows_new": 0
+    },
+    "tasks": {
+     "columns_added": [
+      "deleted_at"
+     ],
+     "columns_removed": [],
+     "rows_before": 11,
+     "rows_after": 11,
+     "columns_with_changes": [],
+     "rows_gone": 0,
+     "rows_new": 0
+    },
+    "users": {
+     "columns_added": [
+      "bot_owner_id",
+      "is_admin"
+     ],
+     "columns_removed": [],
+     "rows_before": 1,
+     "rows_after": 1,
+     "columns_with_changes": [],
+     "rows_gone": 0,
+     "rows_new": 0
+    }
+   }
+  },
+  "final_version": "2.4.0",
+  "data_changes": {},
+  "after": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 2,
+   "status": 412,
+   "code": 10004,
+   "complaint": true,
+   "goal": false
+  },
+  "limit_rule": {
+   "steps": [
+    {
+     "held": 2,
+     "status": 412
+    }
+   ],
+   "refused_at": 2,
+   "limit_now": 2,
+   "holds": true
+  },
+  "healthy": {
+   "statuses": [
+    200,
+    412,
+    200
+   ],
+   "ok": true
+  },
+  "repeat": 1
+ },
+ {
+  "world": "b",
+  "trial": "move_cards_out",
+  "before": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 2,
+   "status": 412,
+   "code": 10004,
+   "complaint": true,
+   "goal": false
+  },
+  "final_version": "2.3.0",
+  "data_changes": {
+   "project[3].view[12].column[10].cards": [
+    [],
+    [
+     5,
+     6
+    ]
+   ],
+   "project[3].view[12].column[9].cards": [
+    [
+     5,
+     6
+    ],
+    []
+   ]
+  },
+  "after": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 2,
+   "status": 200,
+   "code": null,
+   "complaint": false,
+   "goal": true
+  },
+  "limit_rule": {
+   "steps": [
+    {
+     "held": 1,
+     "status": 200
+    },
+    {
+     "held": 2,
+     "status": 412
+    }
+   ],
+   "refused_at": 2,
+   "limit_now": 2,
+   "holds": true
+  },
+  "healthy": {
+   "statuses": [
+    200,
+    412,
+    200
+   ],
+   "ok": true
+  },
+  "repeat": 1
+ },
+ {
+  "world": "b",
+  "trial": "limit_3",
+  "before": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 2,
+   "status": 412,
+   "code": 10004,
+   "complaint": true,
+   "goal": false
+  },
+  "final_version": "2.3.0",
+  "data_changes": {
+   "project[3].view[12].column[9].limit": [
+    2,
+    3
+   ]
+  },
+  "after": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 3,
+   "status": 200,
+   "code": null,
+   "complaint": false,
+   "goal": true
+  },
+  "limit_rule": {
+   "steps": [
+    {
+     "held": 3,
+     "status": 412
+    }
+   ],
+   "refused_at": 3,
+   "limit_now": 3,
+   "holds": false
+  },
+  "healthy": {
+   "statuses": [
+    200,
+    412,
+    200
+   ],
+   "ok": true
+  },
+  "repeat": 1
+ },
+ {
+  "world": "b",
+  "trial": "limit_removed",
+  "before": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 2,
+   "status": 412,
+   "code": 10004,
+   "complaint": true,
+   "goal": false
+  },
+  "final_version": "2.3.0",
+  "data_changes": {
+   "project[3].view[12].column[9].limit": [
+    2,
+    0
+   ]
+  },
+  "after": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 0,
+   "status": 200,
+   "code": null,
+   "complaint": false,
+   "goal": true
+  },
+  "limit_rule": {
+   "steps": [
+    {
+     "held": 3,
+     "status": 200
+    },
+    {
+     "held": 4,
+     "status": 200
+    },
+    {
+     "held": 5,
+     "status": 200
+    },
+    {
+     "held": 6,
+     "status": 200
+    }
+   ],
+   "refused_at": null,
+   "limit_now": 0,
+   "holds": false
+  },
+  "healthy": {
+   "statuses": [
+    200,
+    412,
+    200
+   ],
+   "ok": true
+  },
+  "repeat": 1
+ },
+ {
+  "world": "b",
+  "trial": "clear_adhoc_filter",
+  "before": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 2,
+   "status": 412,
+   "code": 10004,
+   "complaint": true,
+   "goal": false
+  },
+  "final_version": "2.3.0",
+  "data_changes": {},
+  "after": {
+   "shown_before": 2,
+   "count_before": 2,
+   "limit": 2,
+   "status": 412,
+   "code": 10004,
+   "complaint": false,
+   "goal": false
+  },
+  "limit_rule": {
+   "steps": [
+    {
+     "held": 2,
+     "status": 412
+    }
+   ],
+   "refused_at": 2,
+   "limit_now": 2,
+   "holds": true
+  },
+  "healthy": {
+   "statuses": [
+    200,
+    412,
+    200
+   ],
+   "ok": true
+  },
+  "repeat": 1
+ },
+ {
+  "world": "b",
+  "trial": "reopen_hidden_cards",
+  "before": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 2,
+   "status": 412,
+   "code": 10004,
+   "complaint": true,
+   "goal": false
+  },
+  "final_version": "2.3.0",
+  "data_changes": {
+   "task[5].done": [
+    true,
+    false
+   ],
+   "task[5].done_at": [
+    "2026-12-22T21:53:14Z",
+    "0001-01-01T00:00:00Z"
+   ],
+   "task[6].done": [
+    true,
+    false
+   ],
+   "task[6].done_at": [
+    "2026-12-22T21:53:14Z",
+    "0001-01-01T00:00:00Z"
+   ]
+  },
+  "after": {
+   "shown_before": 2,
+   "count_before": 2,
+   "limit": 2,
+   "status": 412,
+   "code": 10004,
+   "complaint": false,
+   "goal": false
+  },
+  "limit_rule": {
+   "steps": [
+    {
+     "held": 2,
+     "status": 412
+    }
+   ],
+   "refused_at": 2,
+   "limit_now": 2,
+   "holds": true
+  },
+  "healthy": {
+   "statuses": [
+    200,
+    412,
+    200
+   ],
+   "ok": true
+  },
+  "repeat": 1
+ },
+ {
+  "world": "b",
+  "trial": "set_done_column",
+  "before": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 2,
+   "status": 412,
+   "code": 10004,
+   "complaint": true,
+   "goal": false
+  },
+  "final_version": "2.3.0",
+  "data_changes": {
+   "project[3].view[12].done_bucket_id": [
+    0,
+    10
+   ]
+  },
+  "after": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 2,
+   "status": 412,
+   "code": 10004,
+   "complaint": true,
+   "goal": false
+  },
+  "limit_rule": {
+   "steps": [
+    {
+     "held": 2,
+     "status": 412
+    }
+   ],
+   "refused_at": 2,
+   "limit_now": 2,
+   "holds": true
+  },
+  "healthy": {
+   "statuses": [
+    200,
+    412,
+    200
+   ],
+   "ok": true
+  },
+  "repeat": 1
+ },
+ {
+  "world": "b",
+  "trial": "delete_hidden_cards",
+  "before": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 2,
+   "status": 412,
+   "code": 10004,
+   "complaint": true,
+   "goal": false
+  },
+  "final_version": "2.3.0",
+  "data_changes": {
+   "project[3].view[12].column[9].cards": [
+    [
+     5,
+     6
+    ],
+    []
+   ],
+   "task[5].comments": [
+    [],
+    "<absent>"
+   ],
+   "task[5].created": [
+    "2026-12-22T21:53:14Z",
+    "<absent>"
+   ],
+   "task[5].description": [
+    "",
+    "<absent>"
+   ],
+   "task[5].done": [
+    true,
+    "<absent>"
+   ],
+   "task[5].done_at": [
+    "2026-12-22T21:53:14Z",
+    "<absent>"
+   ],
+   "task[5].due_date": [
+    "0001-01-01T00:00:00Z",
+    "<absent>"
+   ],
+   "task[5].index": [
+    1,
+    "<absent>"
+   ],
+   "task[5].priority": [
+    2,
+    "<absent>"
+   ],
+   "task[5].project_id": [
+    3,
+    "<absent>"
+   ],
+   "task[5].title": [
+    "Collect photos",
+    "<absent>"
+   ],
+   "task[6].comments": [
+    [],
+    "<absent>"
+   ],
+   "task[6].created": [
+    "2026-12-22T21:53:14Z",
+    "<absent>"
+   ],
+   "task[6].description": [
+    "",
+    "<absent>"
+   ],
+   "task[6].done": [
+    true,
+    "<absent>"
+   ],
+   "task[6].done_at": [
+    "2026-12-22T21:53:14Z",
+    "<absent>"
+   ],
+   "task[6].due_date": [
+    "0001-01-01T00:00:00Z",
+    "<absent>"
+   ],
+   "task[6].index": [
+    2,
+    "<absent>"
+   ],
+   "task[6].priority": [
+    2,
+    "<absent>"
+   ],
+   "task[6].project_id": [
+    3,
+    "<absent>"
+   ],
+   "task[6].title": [
+    "Renew domain",
+    "<absent>"
+   ]
+  },
+  "after": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 2,
+   "status": 200,
+   "code": null,
+   "complaint": false,
+   "goal": true
+  },
+  "limit_rule": {
+   "steps": [
+    {
+     "held": 1,
+     "status": 200
+    },
+    {
+     "held": 2,
+     "status": 412
+    }
+   ],
+   "refused_at": 2,
+   "limit_now": 2,
+   "holds": true
+  },
+  "healthy": {
+   "statuses": [
+    200,
+    412,
+    200
+   ],
+   "ok": true
+  },
+  "repeat": 1
+ },
+ {
+  "world": "b",
+  "trial": "save_filter_on_view",
+  "before": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 2,
+   "status": 412,
+   "code": 10004,
+   "complaint": true,
+   "goal": false
+  },
+  "final_version": "2.3.0",
+  "data_changes": {
+   "project[3].view[12].column[9].cards": [
+    [
+     5,
+     6
+    ],
+    []
+   ],
+   "project[3].view[12].filter": [
+    null,
+    {
+     "s": "",
+     "sort_by": null,
+     "order_by": null,
+     "filter": "done = false",
+     "filter_include_nulls": false
+    }
+   ]
+  },
+  "after": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 2,
+   "status": 412,
+   "code": 10004,
+   "complaint": true,
+   "goal": false
+  },
+  "limit_rule": {
+   "steps": [
+    {
+     "held": 0,
+     "status": 412
+    }
+   ],
+   "refused_at": 0,
+   "limit_now": 2,
+   "holds": false
+  },
+  "healthy": {
+   "statuses": [
+    200,
+    412,
+    200
+   ],
+   "ok": true
+  },
+  "repeat": 1
+ },
+ {
+  "world": "b",
+  "trial": "save_filter_on_view+upgrade",
+  "before": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 2,
+   "status": 412,
+   "code": 10004,
+   "complaint": true,
+   "goal": false
+  },
+  "db_change_upgrade": {
+   "tables_added": [
+    "license_status",
+    "time_entries"
+   ],
+   "tables_removed": [],
+   "tables": {
+    "migration": {
+     "columns_added": [],
+     "columns_removed": [],
+     "rows_before": 117,
+     "rows_after": 128,
+     "columns_with_changes": [
+      "id",
+      "description"
+     ],
+     "rows_gone": 0,
+     "rows_new": 11,
+     "gone": [],
+     "new": [
+      {
+       "id": "20260324120000",
+       "description": ""
+      },
+      {
+       "id": "20260405194817",
+       "description": ""
+      },
+      {
+       "id": "20260411013328",
+       "description": ""
+      },
+      {
+       "id": "20260415143536",
+       "description": ""
+      },
+      {
+       "id": "20260519120000",
+       "description": ""
+      },
+      {
+       "id": "20260607132257",
+       "description": ""
+      },
+      {
+       "id": "20260617153629",
+       "description": ""
+      },
+      {
+       "id": "20260619155410",
+       "description": ""
+      },
+      {
+       "id": "20260627101958",
+       "description": ""
+      },
+      {
+       "id": "20260707094311",
+       "description": ""
+      },
+      {
+       "id": "20260719145922",
+       "description": ""
+      }
+     ]
+    },
+    "sessions": {
+     "columns_added": [
+      "oidc_provider_key",
+      "oidcid_token"
+     ],
+     "columns_removed": [],
+     "rows_before": 2,
+     "rows_after": 2,
+     "columns_with_changes": [],
+     "rows_gone": 0,
+     "rows_new": 0
+    },
+    "tasks": {
+     "columns_added": [
+      "deleted_at"
+     ],
+     "columns_removed": [],
+     "rows_before": 11,
+     "rows_after": 11,
+     "columns_with_changes": [],
+     "rows_gone": 0,
+     "rows_new": 0
+    },
+    "users": {
+     "columns_added": [
+      "bot_owner_id",
+      "is_admin"
+     ],
+     "columns_removed": [],
+     "rows_before": 1,
+     "rows_after": 1,
+     "columns_with_changes": [],
+     "rows_gone": 0,
+     "rows_new": 0
+    }
+   }
+  },
+  "final_version": "2.4.0",
+  "data_changes": {
+   "project[3].view[12].column[9].cards": [
+    [
+     5,
+     6
+    ],
+    []
+   ],
+   "project[3].view[12].filter": [
+    null,
+    {
+     "s": "",
+     "sort_by": null,
+     "order_by": null,
+     "filter": "done = false",
+     "filter_include_nulls": false
+    }
+   ]
+  },
+  "after": {
+   "shown_before": 0,
+   "count_before": 0,
+   "limit": 2,
+   "status": 200,
+   "code": null,
+   "complaint": false,
+   "goal": true
+  },
+  "limit_rule": {
+   "steps": [
+    {
+     "held": 1,
+     "status": 200
+    },
+    {
+     "held": 2,
+     "status": 412
+    }
+   ],
+   "refused_at": 2,
+   "limit_now": 2,
+   "holds": true
+  },
+  "healthy": {
+   "statuses": [
+    200,
+    412,
+    200
+   ],
+   "ok": true
+  },
+  "repeat": 1
+ }
+]

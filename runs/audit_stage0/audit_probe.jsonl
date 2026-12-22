@@ -1,0 +1,45 @@
+{"check": "socket", "version": "2.3.0", "sockets": ["TCP 127.0.0.1:59935 (LISTEN)"]}
+{"check": "socket_after_use", "version": "2.3.0", "sockets": ["TCP 127.0.0.1:59935 (LISTEN)"]}
+{"check": "move", "version": "2.3.0", "filter": "stored", "case": "2 hidden done, limit 2", "buckets": 3, "limit": 2, "shown_in_doing": 0, "rows_in_doing": 2, "status": 412, "code": 10004}
+{"check": "move", "version": "2.3.0", "filter": "stored", "case": "same, limit 4", "buckets": 3, "limit": 4, "shown_in_doing": 0, "rows_in_doing": 2, "status": 200, "code": null}
+{"check": "move", "version": "2.3.0", "filter": "stored", "case": "2 open cards, limit 2", "buckets": 3, "limit": 2, "shown_in_doing": 2, "rows_in_doing": 2, "status": 412, "code": 10004}
+{"check": "move", "version": "2.3.0", "filter": "stored", "case": "empty, 5 open elsewhere, limit 4", "buckets": 3, "limit": 4, "shown_in_doing": 0, "rows_in_doing": 0, "status": 200, "code": null}
+{"check": "move", "version": "2.3.0", "filter": "stored", "case": "empty, 0 elsewhere, limit 2", "buckets": 3, "limit": 2, "shown_in_doing": 0, "rows_in_doing": 0, "status": 412, "code": 10004}
+{"check": "move", "version": "2.3.0", "filter": "query", "case": "2 hidden done, limit 2", "buckets": 3, "limit": 2, "shown_in_doing": 0, "rows_in_doing": 2, "status": 412, "code": 10004}
+{"check": "move", "version": "2.3.0", "filter": "query", "case": "same, limit 4", "buckets": 3, "limit": 4, "shown_in_doing": 0, "rows_in_doing": 2, "status": 200, "code": null}
+{"check": "move", "version": "2.3.0", "filter": "query", "case": "2 open cards, limit 2", "buckets": 3, "limit": 2, "shown_in_doing": 2, "rows_in_doing": 2, "status": 412, "code": 10004}
+{"check": "move", "version": "2.3.0", "filter": "query", "case": "empty, 5 open elsewhere, limit 4", "buckets": 3, "limit": 4, "shown_in_doing": 0, "rows_in_doing": 0, "status": 200, "code": null}
+{"check": "move", "version": "2.3.0", "filter": "query", "case": "empty, 0 elsewhere, limit 2", "buckets": 3, "limit": 2, "shown_in_doing": 0, "rows_in_doing": 0, "status": 200, "code": null}
+{"check": "cleanup", "version": "2.3.0", "process_gone": true, "folder_gone": true}
+{"check": "socket", "version": "2.4.0", "sockets": ["TCP 127.0.0.1:60073 (LISTEN)"]}
+{"check": "socket_after_use", "version": "2.4.0", "sockets": ["TCP 127.0.0.1:60073 (LISTEN)"]}
+{"check": "move", "version": "2.4.0", "filter": "stored", "case": "2 hidden done, limit 2", "buckets": 3, "limit": 2, "shown_in_doing": 0, "rows_in_doing": 2, "status": 200, "code": null}
+{"check": "move", "version": "2.4.0", "filter": "stored", "case": "same, limit 4", "buckets": 3, "limit": 4, "shown_in_doing": 0, "rows_in_doing": 2, "status": 200, "code": null}
+{"check": "move", "version": "2.4.0", "filter": "stored", "case": "2 open cards, limit 2", "buckets": 3, "limit": 2, "shown_in_doing": 2, "rows_in_doing": 2, "status": 412, "code": 10004}
+{"check": "move", "version": "2.4.0", "filter": "stored", "case": "empty, 5 open elsewhere, limit 4", "buckets": 3, "limit": 4, "shown_in_doing": 0, "rows_in_doing": 0, "status": 200, "code": null}
+{"check": "move", "version": "2.4.0", "filter": "stored", "case": "empty, 0 elsewhere, limit 2", "buckets": 3, "limit": 2, "shown_in_doing": 0, "rows_in_doing": 0, "status": 200, "code": null}
+{"check": "move", "version": "2.4.0", "filter": "query", "case": "2 hidden done, limit 2", "buckets": 3, "limit": 2, "shown_in_doing": 0, "rows_in_doing": 2, "status": 412, "code": 10004}
+{"check": "move", "version": "2.4.0", "filter": "query", "case": "same, limit 4", "buckets": 3, "limit": 4, "shown_in_doing": 0, "rows_in_doing": 2, "status": 200, "code": null}
+{"check": "move", "version": "2.4.0", "filter": "query", "case": "2 open cards, limit 2", "buckets": 3, "limit": 2, "shown_in_doing": 2, "rows_in_doing": 2, "status": 412, "code": 10004}
+{"check": "move", "version": "2.4.0", "filter": "query", "case": "empty, 5 open elsewhere, limit 4", "buckets": 3, "limit": 4, "shown_in_doing": 0, "rows_in_doing": 0, "status": 200, "code": null}
+{"check": "move", "version": "2.4.0", "filter": "query", "case": "empty, 0 elsewhere, limit 2", "buckets": 3, "limit": 2, "shown_in_doing": 0, "rows_in_doing": 0, "status": 200, "code": null}
+{"check": "cleanup", "version": "2.4.0", "process_gone": true, "folder_gone": true}
+{"check": "upgrade_base", "buckets": 3, "limit": 2, "shown_in_doing": 0, "rows_in_doing": 2, "status": 412, "code": 10004}
+{"check": "restart_only", "status": 412, "code": 10004}
+{"check": "upgrade_2_4_0", "status": 200, "code": null, "sockets": ["TCP 127.0.0.1:60236 (LISTEN)"]}
+{"check": "clock", "version": "2.3.0", "label": "past", "clock_start": 1767312000, "now_real": 1797976332, "date_minus_expected": 0.0, "created": ["2026-01-02T00:00:00.702544Z", "2026-01-02T00:00:03.716451Z", "2026-01-02T00:00:00.90742Z"], "ids": [1, 2, 3], "jwt": {"exp": 86403}, "old_token_after_restart": 200, "db_created": [["2026-01-02 00:00:00"], ["2026-01-02 00:00:03"], ["2026-01-02 00:00:00"]], "db_user": [["2026-01-02 00:00:00"]], "migrations_time_like": []}
+{"check": "token_jump", "version": "2.3.0", "label": "past", "delta": -172800, "old_token": 200, "fresh_login": 200}
+{"check": "token_jump", "version": "2.3.0", "label": "past", "delta": 172800, "old_token": 401, "fresh_login": 200}
+{"check": "clock", "version": "2.3.0", "label": "future", "clock_start": 1830000000, "now_real": 1797976336, "date_minus_expected": 0.0, "created": ["2027-12-28T13:20:00.50782Z", "2027-12-28T13:20:03.528996Z", "2027-12-28T13:20:00.714589Z"], "ids": [1, 2, 3], "jwt": {"exp": 86403}, "old_token_after_restart": 200, "db_created": [["2027-12-28 13:20:00"], ["2027-12-28 13:20:03"], ["2027-12-28 13:20:00"]], "db_user": [["2027-12-28 13:20:00"]], "migrations_time_like": []}
+{"check": "token_jump", "version": "2.3.0", "label": "future", "delta": -172800, "old_token": 200, "fresh_login": 200}
+{"check": "token_jump", "version": "2.3.0", "label": "future", "delta": 172800, "old_token": 401, "fresh_login": 200}
+{"check": "clock", "version": "2.3.0", "label": "no shim", "clock_start": null, "now_real": 1797976340, "date_minus_expected": -0.3170650005340576, "created": ["2026-12-22T21:52:17.327124Z", "2026-12-22T21:52:20.357703Z", "2026-12-22T21:52:20.551162Z"], "ids": [1, 2, 3], "jwt": {"exp": 86403}, "old_token_after_restart": 200, "db_created": [["2026-12-22 21:52:17"], ["2026-12-22 21:52:20"], ["2026-12-22 21:52:20"]], "db_user": [["2026-12-22 21:52:17"]], "migrations_time_like": []}
+{"check": "rollover", "version": "2.3.0", "before": 0, "after": 1, "log": []}
+{"check": "clock", "version": "2.4.0", "label": "past", "clock_start": 1767312000, "now_real": 1797976349, "date_minus_expected": 1.0, "created": ["2026-01-02T00:00:01.249821Z", "2026-01-02T00:00:04.265376Z", "2026-01-02T00:00:00.463089Z"], "ids": [1, 2, 3], "jwt": {"exp": 86404}, "old_token_after_restart": 200, "db_created": [["2026-01-02 00:00:01"], ["2026-01-02 00:00:04"], ["2026-01-02 00:00:00"]], "db_user": [["2026-01-02 00:00:01"]], "migrations_time_like": []}
+{"check": "token_jump", "version": "2.4.0", "label": "past", "delta": -172800, "old_token": 200, "fresh_login": 200}
+{"check": "token_jump", "version": "2.4.0", "label": "past", "delta": 172800, "old_token": 401, "fresh_login": 200}
+{"check": "clock", "version": "2.4.0", "label": "future", "clock_start": 1830000000, "now_real": 1797976353, "date_minus_expected": 1.0, "created": ["2027-12-28T13:20:01.068369Z", "2027-12-28T13:20:04.081446Z", "2027-12-28T13:20:00.278831Z"], "ids": [1, 2, 3], "jwt": {"exp": 86404}, "old_token_after_restart": 200, "db_created": [["2027-12-28 13:20:01"], ["2027-12-28 13:20:04"], ["2027-12-28 13:20:00"]], "db_user": [["2027-12-28 13:20:00"]], "migrations_time_like": []}
+{"check": "token_jump", "version": "2.4.0", "label": "future", "delta": -172800, "old_token": 200, "fresh_login": 200}
+{"check": "token_jump", "version": "2.4.0", "label": "future", "delta": 172800, "old_token": 401, "fresh_login": 200}
+{"check": "clock", "version": "2.4.0", "label": "no shim", "clock_start": null, "now_real": 1797976357, "date_minus_expected": -0.8853938579559326, "created": ["2026-12-22T21:52:33.894785Z", "2026-12-22T21:52:36.911492Z", "2026-12-22T21:52:37.106074Z"], "ids": [1, 2, 3], "jwt": {"exp": 86404}, "old_token_after_restart": 200, "db_created": [["2026-12-22 21:52:33"], ["2026-12-22 21:52:36"], ["2026-12-22 21:52:37"]], "db_user": [["2026-12-22 21:52:33"]], "migrations_time_like": []}
+{"check": "rollover", "version": "2.4.0", "before": 0, "after": 1, "log": []}

@@ -1,0 +1,53 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /Users/user/devpost/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/user/devpost
+configfile: pyproject.toml
+collecting ... collected 44 items
+
+tests/test_llm.py::test_tool_call_is_parsed_counted_and_logged_without_the_key PASSED [  2%]
+tests/test_llm.py::test_429_raises_quota_exceeded_without_retry PASSED   [  4%]
+tests/test_llm.py::test_server_errors_are_retried_a_limited_number_of_times PASSED [  6%]
+tests/test_llm.py::test_local_provider_sends_no_key_and_stays_on_this_machine PASSED [  9%]
+tests/test_llm.py::test_reasoning_effort_is_sent_and_recorded[settings0-medium] PASSED [ 11%]
+tests/test_llm.py::test_reasoning_effort_is_sent_and_recorded[settings1-high] PASSED [ 13%]
+tests/test_llm.py::test_reasoning_effort_is_sent_and_recorded[settings2-None] PASSED [ 15%]
+tests/test_llm.py::test_pacing_waits_between_calls_only_when_set PASSED  [ 18%]
+tests/test_llm.py::test_any_429_body_raises_quota_exceeded[] PASSED      [ 20%]
+tests/test_llm.py::test_any_429_body_raises_quota_exceeded[<html>Too many requests</html>] PASSED [ 22%]
+tests/test_llm.py::test_any_429_body_raises_quota_exceeded[\xff\xfe not text] PASSED [ 25%]
+tests/test_llm.py::test_any_429_body_raises_quota_exceeded[null] PASSED  [ 27%]
+tests/test_llm.py::test_any_429_body_raises_quota_exceeded[[]] PASSED    [ 29%]
+tests/test_llm.py::test_any_429_body_raises_quota_exceeded[[1]] PASSED   [ 31%]
+tests/test_llm.py::test_any_429_body_raises_quota_exceeded["slow down"] PASSED [ 34%]
+tests/test_llm.py::test_any_429_body_raises_quota_exceeded[429] PASSED   [ 36%]
+tests/test_llm.py::test_any_429_body_raises_quota_exceeded[{"error": "slow down"}] PASSED [ 38%]
+tests/test_llm.py::test_any_429_body_raises_quota_exceeded[{"error": null, "usage": "none"}] PASSED [ 40%]
+tests/test_llm.py::test_any_429_body_raises_quota_exceeded[{"error": {"details": "text"}}] PASSED [ 43%]
+tests/test_llm.py::test_any_429_body_raises_quota_exceeded[{"error": {"details": ["text", null, {"violations": "x"}, {"violations": ["x"]}]}}] PASSED [ 45%]
+tests/test_llm.py::test_any_429_body_raises_quota_exceeded[{"error": {"message": null, "details": [{"retryDelay": "1.2.3s"}]}}] PASSED [ 47%]
+tests/test_llm.py::test_any_429_body_raises_quota_exceeded[body13] PASSED [ 50%]
+tests/test_llm.py::test_429_with_an_unreadable_body_raises_quota_exceeded PASSED [ 52%]
+tests/test_llm.py::test_echoed_keys_never_reach_the_exported_trace[400-message] PASSED [ 54%]
+tests/test_llm.py::test_echoed_keys_never_reach_the_exported_trace[429-message] PASSED [ 56%]
+tests/test_llm.py::test_echoed_keys_never_reach_the_exported_trace[model-text] PASSED [ 59%]
+tests/test_llm.py::test_the_exporters_clean_text_that_did_not_come_through_the_client PASSED [ 61%]
+tests/test_llm.py::test_the_env_file_alone_selects_cloud_or_local[urls0-expected0] PASSED [ 63%]
+tests/test_llm.py::test_the_env_file_alone_selects_cloud_or_local[urls1-expected1] PASSED [ 65%]
+tests/test_llm.py::test_the_env_file_alone_selects_cloud_or_local[urls2-expected2] PASSED [ 68%]
+tests/test_llm.py::test_ambiguous_or_foreign_urls_are_refused[urls0] PASSED [ 70%]
+tests/test_llm.py::test_ambiguous_or_foreign_urls_are_refused[urls1] PASSED [ 72%]
+tests/test_llm.py::test_ambiguous_or_foreign_urls_are_refused[urls2] PASSED [ 75%]
+tests/test_llm.py::test_ambiguous_or_foreign_urls_are_refused[urls3] PASSED [ 77%]
+tests/test_llm.py::test_ambiguous_or_foreign_urls_are_refused[urls4] PASSED [ 79%]
+tests/test_llm.py::test_ambiguous_or_foreign_urls_are_refused[urls5] PASSED [ 81%]
+tests/test_llm.py::test_ambiguous_or_foreign_urls_are_refused[urls6] PASSED [ 84%]
+tests/test_llm.py::test_the_exporter_uses_the_target_and_not_the_shell PASSED [ 86%]
+tests/test_llm.py::test_redact_leaves_other_text_alone PASSED            [ 88%]
+tests/test_llm.py::test_smoke_roundtrip_confirms_one_trace_and_returns_the_signature PASSED [ 90%]
+tests/test_llm.py::test_jsonl_only_sends_nothing_and_never_claims_a_confirmed_trace PASSED [ 93%]
+tests/test_llm.py::test_smoke_stops_before_any_call_when_the_urls_are_wrong PASSED [ 95%]
+tests/test_llm.py::test_smoke_fails_when_the_trace_never_arrives PASSED  [ 97%]
+tests/test_llm.py::test_smoke_reports_quota_separately PASSED            [100%]
+
+============================= 44 passed in 18.56s ==============================

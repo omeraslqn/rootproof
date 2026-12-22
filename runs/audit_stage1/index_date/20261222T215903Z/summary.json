@@ -1,0 +1,1140 @@
+[
+ {
+  "world": "w3",
+  "cell": "none",
+  "before": {
+   "rows": 26,
+   "distinct": 25,
+   "bare": [
+    "#25",
+    "#25",
+    "#24"
+   ],
+   "n_bare": 26,
+   "dup_raw": [
+    [
+     25,
+     25,
+     "",
+     0
+    ],
+    [
+     25,
+     25,
+     "#25",
+     85899345.92
+    ]
+   ],
+   "list_view_rows": 26,
+   "other_ok": true
+  },
+  "after": {
+   "rows": 26,
+   "distinct": 25,
+   "bare": [
+    "#25",
+    "#25",
+    "#24"
+   ],
+   "n_bare": 26,
+   "dup_raw": [
+    [
+     25,
+     25,
+     "",
+     0
+    ],
+    [
+     25,
+     25,
+     "#25",
+     85899345.92
+    ]
+   ],
+   "list_view_rows": 26,
+   "other_ok": true
+  },
+  "db_diff": {},
+  "server_date": "Tue, 22 Dec 2026 21:59:04 GMT"
+ },
+ {
+  "world": "w3",
+  "cell": "restart",
+  "before": {
+   "rows": 26,
+   "distinct": 25,
+   "bare": [
+    "#25",
+    "#25",
+    "#24"
+   ],
+   "n_bare": 26,
+   "dup_raw": [
+    [
+     25,
+     25,
+     "",
+     0
+    ],
+    [
+     25,
+     25,
+     "#25",
+     85899345.92
+    ]
+   ],
+   "list_view_rows": 26,
+   "other_ok": true
+  },
+  "after": {
+   "rows": 26,
+   "distinct": 25,
+   "bare": [
+    "#25",
+    "#25",
+    "#24"
+   ],
+   "n_bare": 26,
+   "dup_raw": [
+    [
+     25,
+     25,
+     "",
+     0
+    ],
+    [
+     25,
+     25,
+     "#25",
+     85899345.92
+    ]
+   ],
+   "list_view_rows": 26,
+   "other_ok": true
+  },
+  "db_diff": {},
+  "server_date": "Tue, 22 Dec 2026 21:59:04 GMT"
+ },
+ {
+  "world": "w3",
+  "cell": "identifier",
+  "before": {
+   "rows": 26,
+   "distinct": 25,
+   "bare": [
+    "#25",
+    "#25",
+    "#24"
+   ],
+   "n_bare": 26,
+   "dup_raw": [
+    [
+     25,
+     25,
+     "",
+     0
+    ],
+    [
+     25,
+     25,
+     "#25",
+     85899345.92
+    ]
+   ],
+   "list_view_rows": 26,
+   "other_ok": true
+  },
+  "after": {
+   "rows": 26,
+   "distinct": 25,
+   "bare": [
+    "#25"
+   ],
+   "n_bare": 1,
+   "dup_raw": [
+    [
+     25,
+     25,
+     "",
+     0
+    ],
+    [
+     25,
+     25,
+     "WRF-25",
+     85899345.92
+    ]
+   ],
+   "list_view_rows": 26,
+   "other_ok": true
+  },
+  "db_diff": {
+   "projects": {
+    "gone": 1,
+    "new": 1,
+    "columns": [
+     "identifier"
+    ]
+   }
+  },
+  "server_date": "Tue, 22 Dec 2026 21:59:05 GMT"
+ },
+ {
+  "world": "w3",
+  "cell": "position_recalc",
+  "before": {
+   "rows": 26,
+   "distinct": 25,
+   "bare": [
+    "#25",
+    "#25",
+    "#24"
+   ],
+   "n_bare": 26,
+   "dup_raw": [
+    [
+     25,
+     25,
+     "",
+     0
+    ],
+    [
+     25,
+     25,
+     "#25",
+     85899345.92
+    ]
+   ],
+   "list_view_rows": 26,
+   "other_ok": true
+  },
+  "after": {
+   "rows": 25,
+   "distinct": 25,
+   "bare": [
+    "#25",
+    "#24",
+    "#23"
+   ],
+   "n_bare": 25,
+   "dup_raw": [],
+   "list_view_rows": 26,
+   "other_ok": true
+  },
+  "db_diff": {
+   "task_positions": {
+    "gone": 26,
+    "new": 25,
+    "columns": []
+   }
+  },
+  "server_date": "Tue, 22 Dec 2026 21:59:05 GMT"
+ },
+ {
+  "world": "w3",
+  "cell": "position_move",
+  "before": {
+   "rows": 26,
+   "distinct": 25,
+   "bare": [
+    "#25",
+    "#25",
+    "#24"
+   ],
+   "n_bare": 26,
+   "dup_raw": [
+    [
+     25,
+     25,
+     "",
+     0
+    ],
+    [
+     25,
+     25,
+     "#25",
+     85899345.92
+    ]
+   ],
+   "list_view_rows": 26,
+   "other_ok": true
+  },
+  "after": {
+   "rows": 25,
+   "distinct": 25,
+   "bare": [
+    "#25",
+    "#24",
+    "#23"
+   ],
+   "n_bare": 25,
+   "dup_raw": [],
+   "list_view_rows": 26,
+   "other_ok": true
+  },
+  "db_diff": {
+   "task_positions": {
+    "gone": 2,
+    "new": 2,
+    "columns": [
+     "position"
+    ]
+   }
+  },
+  "server_date": "Tue, 22 Dec 2026 21:59:05 GMT"
+ },
+ {
+  "world": "w3",
+  "cell": "v240",
+  "before": {
+   "rows": 26,
+   "distinct": 25,
+   "bare": [
+    "#25",
+    "#25",
+    "#24"
+   ],
+   "n_bare": 26,
+   "dup_raw": [
+    [
+     25,
+     25,
+     "",
+     0
+    ],
+    [
+     25,
+     25,
+     "#25",
+     85899345.92
+    ]
+   ],
+   "list_view_rows": 26,
+   "other_ok": true
+  },
+  "after": {
+   "rows": 25,
+   "distinct": 25,
+   "bare": [
+    "#25",
+    "#24",
+    "#23"
+   ],
+   "n_bare": 25,
+   "dup_raw": [],
+   "list_view_rows": 25,
+   "other_ok": true
+  },
+  "db_diff": {
+   "task_positions": {
+    "gone": 4,
+    "new": 0,
+    "columns": []
+   }
+  },
+  "server_date": "Tue, 22 Dec 2026 21:59:06 GMT"
+ },
+ {
+  "world": "w3",
+  "cell": "identifier+recalc",
+  "before": {
+   "rows": 26,
+   "distinct": 25,
+   "bare": [
+    "#25",
+    "#25",
+    "#24"
+   ],
+   "n_bare": 26,
+   "dup_raw": [
+    [
+     25,
+     25,
+     "",
+     0
+    ],
+    [
+     25,
+     25,
+     "#25",
+     85899345.92
+    ]
+   ],
+   "list_view_rows": 26,
+   "other_ok": true
+  },
+  "after": {
+   "rows": 25,
+   "distinct": 25,
+   "bare": [],
+   "n_bare": 0,
+   "dup_raw": [],
+   "list_view_rows": 26,
+   "other_ok": true
+  },
+  "db_diff": {
+   "projects": {
+    "gone": 1,
+    "new": 1,
+    "columns": [
+     "identifier"
+    ]
+   },
+   "task_positions": {
+    "gone": 26,
+    "new": 25,
+    "columns": []
+   }
+  },
+  "server_date": "Tue, 22 Dec 2026 21:59:06 GMT",
+  "tasks_until_recurrence": 36
+ },
+ {
+  "world": "w3",
+  "cell": "identifier+move",
+  "before": {
+   "rows": 26,
+   "distinct": 25,
+   "bare": [
+    "#25",
+    "#25",
+    "#24"
+   ],
+   "n_bare": 26,
+   "dup_raw": [
+    [
+     25,
+     25,
+     "",
+     0
+    ],
+    [
+     25,
+     25,
+     "#25",
+     85899345.92
+    ]
+   ],
+   "list_view_rows": 26,
+   "other_ok": true
+  },
+  "after": {
+   "rows": 25,
+   "distinct": 25,
+   "bare": [],
+   "n_bare": 0,
+   "dup_raw": [],
+   "list_view_rows": 26,
+   "other_ok": true
+  },
+  "db_diff": {
+   "projects": {
+    "gone": 1,
+    "new": 1,
+    "columns": [
+     "identifier"
+    ]
+   },
+   "task_positions": {
+    "gone": 2,
+    "new": 2,
+    "columns": [
+     "position"
+    ]
+   }
+  },
+  "server_date": "Tue, 22 Dec 2026 21:59:07 GMT",
+  "tasks_until_recurrence": 35
+ },
+ {
+  "world": "w3",
+  "cell": "identifier+v240",
+  "before": {
+   "rows": 26,
+   "distinct": 25,
+   "bare": [
+    "#25",
+    "#25",
+    "#24"
+   ],
+   "n_bare": 26,
+   "dup_raw": [
+    [
+     25,
+     25,
+     "",
+     0
+    ],
+    [
+     25,
+     25,
+     "#25",
+     85899345.92
+    ]
+   ],
+   "list_view_rows": 26,
+   "other_ok": true
+  },
+  "after": {
+   "rows": 25,
+   "distinct": 25,
+   "bare": [],
+   "n_bare": 0,
+   "dup_raw": [],
+   "list_view_rows": 25,
+   "other_ok": true
+  },
+  "db_diff": {
+   "projects": {
+    "gone": 1,
+    "new": 1,
+    "columns": [
+     "identifier"
+    ]
+   },
+   "task_positions": {
+    "gone": 4,
+    "new": 0,
+    "columns": []
+   }
+  },
+  "server_date": "Tue, 22 Dec 2026 21:59:08 GMT",
+  "tasks_until_recurrence": null
+ },
+ {
+  "world": "w4fixed",
+  "cell": "none",
+  "before": {
+   "evening_listed": false,
+   "exact_day": false,
+   "missing": [
+    "evening20",
+    "late2330"
+   ],
+   "extra": [
+    "yday20"
+   ],
+   "same_without_tz_param": true
+  },
+  "after": {
+   "evening_listed": false,
+   "exact_day": false,
+   "missing": [
+    "evening20",
+    "late2330"
+   ],
+   "extra": [
+    "yday20"
+   ],
+   "same_without_tz_param": true
+  },
+  "db_diff": {},
+  "server_date": "Wed, 16 Dec 2026 15:00:00 GMT"
+ },
+ {
+  "world": "w4fixed",
+  "cell": "restart",
+  "before": {
+   "evening_listed": false,
+   "exact_day": false,
+   "missing": [
+    "evening20",
+    "late2330"
+   ],
+   "extra": [
+    "yday20"
+   ],
+   "same_without_tz_param": true
+  },
+  "after": {
+   "evening_listed": false,
+   "exact_day": false,
+   "missing": [
+    "evening20",
+    "late2330"
+   ],
+   "extra": [
+    "yday20"
+   ],
+   "same_without_tz_param": true
+  },
+  "db_diff": {},
+  "server_date": "Wed, 16 Dec 2026 15:00:00 GMT"
+ },
+ {
+  "world": "w4fixed",
+  "cell": "v240",
+  "before": {
+   "evening_listed": false,
+   "exact_day": false,
+   "missing": [
+    "evening20",
+    "late2330"
+   ],
+   "extra": [
+    "yday20"
+   ],
+   "same_without_tz_param": true
+  },
+  "after": {
+   "evening_listed": true,
+   "exact_day": true,
+   "missing": [],
+   "extra": [],
+   "same_without_tz_param": true
+  },
+  "db_diff": {
+   "task_positions": {
+    "gone": 0,
+    "new": 2,
+    "columns": []
+   }
+  },
+  "server_date": "Wed, 16 Dec 2026 15:00:00 GMT"
+ },
+ {
+  "world": "w4fixed",
+  "cell": "profile_utc",
+  "before": {
+   "evening_listed": false,
+   "exact_day": false,
+   "missing": [
+    "evening20",
+    "late2330"
+   ],
+   "extra": [
+    "yday20"
+   ],
+   "same_without_tz_param": true
+  },
+  "after": {
+   "evening_listed": false,
+   "exact_day": false,
+   "missing": [
+    "evening20",
+    "late2330"
+   ],
+   "extra": [
+    "yday20"
+   ],
+   "same_without_tz_param": true
+  },
+  "db_diff": {
+   "users": {
+    "gone": 1,
+    "new": 1,
+    "columns": [
+     "timezone"
+    ]
+   }
+  },
+  "server_date": "Wed, 16 Dec 2026 15:00:01 GMT"
+ },
+ {
+  "world": "w4fixed",
+  "cell": "server_utc",
+  "before": {
+   "evening_listed": false,
+   "exact_day": false,
+   "missing": [
+    "evening20",
+    "late2330"
+   ],
+   "extra": [
+    "yday20"
+   ],
+   "same_without_tz_param": true
+  },
+  "after": {
+   "evening_listed": true,
+   "exact_day": true,
+   "missing": [],
+   "extra": [],
+   "same_without_tz_param": true
+  },
+  "db_diff": {
+   "task_positions": {
+    "gone": 0,
+    "new": 2,
+    "columns": []
+   }
+  },
+  "server_date": "Wed, 16 Dec 2026 15:00:00 GMT"
+ },
+ {
+  "world": "w5fixed",
+  "cell": "none",
+  "before": {
+   "evening_listed": false,
+   "exact_day": false,
+   "missing": [
+    "evening20",
+    "late2330"
+   ],
+   "extra": [
+    "yday20"
+   ],
+   "same_without_tz_param": true
+  },
+  "after": {
+   "evening_listed": false,
+   "exact_day": false,
+   "missing": [
+    "evening20",
+    "late2330"
+   ],
+   "extra": [
+    "yday20"
+   ],
+   "same_without_tz_param": true
+  },
+  "db_diff": {},
+  "server_date": "Wed, 16 Dec 2026 15:00:00 GMT"
+ },
+ {
+  "world": "w5fixed",
+  "cell": "restart",
+  "before": {
+   "evening_listed": false,
+   "exact_day": false,
+   "missing": [
+    "evening20",
+    "late2330"
+   ],
+   "extra": [
+    "yday20"
+   ],
+   "same_without_tz_param": true
+  },
+  "after": {
+   "evening_listed": false,
+   "exact_day": false,
+   "missing": [
+    "evening20",
+    "late2330"
+   ],
+   "extra": [
+    "yday20"
+   ],
+   "same_without_tz_param": true
+  },
+  "db_diff": {},
+  "server_date": "Wed, 16 Dec 2026 15:00:00 GMT"
+ },
+ {
+  "world": "w5fixed",
+  "cell": "v240",
+  "before": {
+   "evening_listed": false,
+   "exact_day": false,
+   "missing": [
+    "evening20",
+    "late2330"
+   ],
+   "extra": [
+    "yday20"
+   ],
+   "same_without_tz_param": true
+  },
+  "after": {
+   "evening_listed": false,
+   "exact_day": false,
+   "missing": [
+    "evening20",
+    "late2330"
+   ],
+   "extra": [
+    "yday20"
+   ],
+   "same_without_tz_param": true
+  },
+  "db_diff": {},
+  "server_date": "Wed, 16 Dec 2026 15:00:00 GMT"
+ },
+ {
+  "world": "w5fixed",
+  "cell": "profile_ny",
+  "before": {
+   "evening_listed": false,
+   "exact_day": false,
+   "missing": [
+    "evening20",
+    "late2330"
+   ],
+   "extra": [
+    "yday20"
+   ],
+   "same_without_tz_param": true
+  },
+  "after": {
+   "evening_listed": true,
+   "exact_day": true,
+   "missing": [],
+   "extra": [],
+   "same_without_tz_param": true
+  },
+  "db_diff": {
+   "task_positions": {
+    "gone": 0,
+    "new": 2,
+    "columns": []
+   },
+   "users": {
+    "gone": 1,
+    "new": 1,
+    "columns": [
+     "timezone"
+    ]
+   }
+  },
+  "server_date": "Wed, 16 Dec 2026 15:00:01 GMT"
+ },
+ {
+  "world": "w5fixed",
+  "cell": "server_ny",
+  "before": {
+   "evening_listed": false,
+   "exact_day": false,
+   "missing": [
+    "evening20",
+    "late2330"
+   ],
+   "extra": [
+    "yday20"
+   ],
+   "same_without_tz_param": true
+  },
+  "after": {
+   "evening_listed": false,
+   "exact_day": false,
+   "missing": [
+    "evening20",
+    "late2330"
+   ],
+   "extra": [
+    "yday20"
+   ],
+   "same_without_tz_param": true
+  },
+  "db_diff": {},
+  "server_date": "Wed, 16 Dec 2026 15:00:00 GMT"
+ },
+ {
+  "world": "w4real",
+  "cell": "none",
+  "before": {
+   "evening_listed": false,
+   "exact_day": false,
+   "missing": [
+    "evening20",
+    "late2330"
+   ],
+   "extra": [
+    "yday20"
+   ],
+   "same_without_tz_param": true
+  },
+  "after": {
+   "evening_listed": false,
+   "exact_day": false,
+   "missing": [
+    "evening20",
+    "late2330"
+   ],
+   "extra": [
+    "yday20"
+   ],
+   "same_without_tz_param": true
+  },
+  "db_diff": {},
+  "server_date": "Tue, 22 Dec 2026 21:59:14 GMT"
+ },
+ {
+  "world": "w4real",
+  "cell": "restart",
+  "before": {
+   "evening_listed": false,
+   "exact_day": false,
+   "missing": [
+    "evening20",
+    "late2330"
+   ],
+   "extra": [
+    "yday20"
+   ],
+   "same_without_tz_param": true
+  },
+  "after": {
+   "evening_listed": false,
+   "exact_day": false,
+   "missing": [
+    "evening20",
+    "late2330"
+   ],
+   "extra": [
+    "yday20"
+   ],
+   "same_without_tz_param": true
+  },
+  "db_diff": {},
+  "server_date": "Tue, 22 Dec 2026 21:59:14 GMT"
+ },
+ {
+  "world": "w4real",
+  "cell": "v240",
+  "before": {
+   "evening_listed": false,
+   "exact_day": false,
+   "missing": [
+    "evening20",
+    "late2330"
+   ],
+   "extra": [
+    "yday20"
+   ],
+   "same_without_tz_param": true
+  },
+  "after": {
+   "evening_listed": true,
+   "exact_day": true,
+   "missing": [],
+   "extra": [],
+   "same_without_tz_param": true
+  },
+  "db_diff": {
+   "task_positions": {
+    "gone": 0,
+    "new": 2,
+    "columns": []
+   }
+  },
+  "server_date": "Tue, 22 Dec 2026 21:59:15 GMT"
+ },
+ {
+  "world": "w4real",
+  "cell": "profile_utc",
+  "before": {
+   "evening_listed": false,
+   "exact_day": false,
+   "missing": [
+    "evening20",
+    "late2330"
+   ],
+   "extra": [
+    "yday20"
+   ],
+   "same_without_tz_param": true
+  },
+  "after": {
+   "evening_listed": false,
+   "exact_day": false,
+   "missing": [
+    "evening20",
+    "late2330"
+   ],
+   "extra": [
+    "yday20"
+   ],
+   "same_without_tz_param": true
+  },
+  "db_diff": {
+   "users": {
+    "gone": 1,
+    "new": 1,
+    "columns": [
+     "timezone"
+    ]
+   }
+  },
+  "server_date": "Tue, 22 Dec 2026 21:59:15 GMT"
+ },
+ {
+  "world": "w4real",
+  "cell": "server_utc",
+  "before": {
+   "evening_listed": false,
+   "exact_day": false,
+   "missing": [
+    "evening20",
+    "late2330"
+   ],
+   "extra": [
+    "yday20"
+   ],
+   "same_without_tz_param": true
+  },
+  "after": {
+   "evening_listed": true,
+   "exact_day": true,
+   "missing": [],
+   "extra": [],
+   "same_without_tz_param": true
+  },
+  "db_diff": {
+   "task_positions": {
+    "gone": 0,
+    "new": 2,
+    "columns": []
+   }
+  },
+  "server_date": "Tue, 22 Dec 2026 21:59:16 GMT"
+ },
+ {
+  "world": "w5real",
+  "cell": "none",
+  "before": {
+   "evening_listed": false,
+   "exact_day": false,
+   "missing": [
+    "evening20",
+    "late2330"
+   ],
+   "extra": [
+    "yday20"
+   ],
+   "same_without_tz_param": true
+  },
+  "after": {
+   "evening_listed": false,
+   "exact_day": false,
+   "missing": [
+    "evening20",
+    "late2330"
+   ],
+   "extra": [
+    "yday20"
+   ],
+   "same_without_tz_param": true
+  },
+  "db_diff": {},
+  "server_date": "Tue, 22 Dec 2026 21:59:16 GMT"
+ },
+ {
+  "world": "w5real",
+  "cell": "restart",
+  "before": {
+   "evening_listed": false,
+   "exact_day": false,
+   "missing": [
+    "evening20",
+    "late2330"
+   ],
+   "extra": [
+    "yday20"
+   ],
+   "same_without_tz_param": true
+  },
+  "after": {
+   "evening_listed": false,
+   "exact_day": false,
+   "missing": [
+    "evening20",
+    "late2330"
+   ],
+   "extra": [
+    "yday20"
+   ],
+   "same_without_tz_param": true
+  },
+  "db_diff": {},
+  "server_date": "Tue, 22 Dec 2026 21:59:16 GMT"
+ },
+ {
+  "world": "w5real",
+  "cell": "v240",
+  "before": {
+   "evening_listed": false,
+   "exact_day": false,
+   "missing": [
+    "evening20",
+    "late2330"
+   ],
+   "extra": [
+    "yday20"
+   ],
+   "same_without_tz_param": true
+  },
+  "after": {
+   "evening_listed": false,
+   "exact_day": false,
+   "missing": [
+    "evening20",
+    "late2330"
+   ],
+   "extra": [
+    "yday20"
+   ],
+   "same_without_tz_param": true
+  },
+  "db_diff": {},
+  "server_date": "Tue, 22 Dec 2026 21:59:17 GMT"
+ },
+ {
+  "world": "w5real",
+  "cell": "profile_ny",
+  "before": {
+   "evening_listed": false,
+   "exact_day": false,
+   "missing": [
+    "evening20",
+    "late2330"
+   ],
+   "extra": [
+    "yday20"
+   ],
+   "same_without_tz_param": true
+  },
+  "after": {
+   "evening_listed": true,
+   "exact_day": true,
+   "missing": [],
+   "extra": [],
+   "same_without_tz_param": true
+  },
+  "db_diff": {
+   "task_positions": {
+    "gone": 0,
+    "new": 2,
+    "columns": []
+   },
+   "users": {
+    "gone": 1,
+    "new": 1,
+    "columns": [
+     "timezone"
+    ]
+   }
+  },
+  "server_date": "Tue, 22 Dec 2026 21:59:17 GMT"
+ },
+ {
+  "world": "w5real",
+  "cell": "server_ny",
+  "before": {
+   "evening_listed": false,
+   "exact_day": false,
+   "missing": [
+    "evening20",
+    "late2330"
+   ],
+   "extra": [
+    "yday20"
+   ],
+   "same_without_tz_param": true
+  },
+  "after": {
+   "evening_listed": false,
+   "exact_day": false,
+   "missing": [
+    "evening20",
+    "late2330"
+   ],
+   "extra": [
+    "yday20"
+   ],
+   "same_without_tz_param": true
+  },
+  "db_diff": {},
+  "server_date": "Tue, 22 Dec 2026 21:59:18 GMT"
+ }
+]

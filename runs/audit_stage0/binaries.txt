@@ -1,0 +1,43 @@
+computed 2ef8ae1ba4b29b419a49f37491c2cfc54d774966ceac3f22240fd92289af3f9f  vendor/downloads/vikunja-v2.3.0-darwin-10.15-arm64-full.zip
+api      ['sha256:2ef8ae1ba4b29b419a49f37491c2cfc54d774966ceac3f22240fd92289af3f9f']
+binary in zip: 5188f5c388be27aba78ac3f307f150a3c3bc6f86fc1e6dea7c2763eafc8e1438  -
+binary on disk: 5188f5c388be27aba78ac3f307f150a3c3bc6f86fc1e6dea7c2763eafc8e1438  -
+5188f5c388be27aba78ac3f307f150a3c3bc6f86fc1e6dea7c2763eafc8e1438  vikunja-v2.3.0-darwin-10.15-arm64vendor/vikunja-2.3.0/vikunja-v2.3.0-darwin-10.15-arm64: com.apple.provenance: 
+vendor/downloads/vikunja-v2.3.0-darwin-10.15-arm64-full.zip: com.apple.provenance: 
+Executable=/Users/user/devpost/vendor/vikunja-2.3.0/vikunja-v2.3.0-darwin-10.15-arm64
+Identifier=a.out
+Format=Mach-O thin (arm64)
+CodeDirectory v=20400 size=705758 flags=0x20002(adhoc,linker-signed) hashes=22052+0 location=embedded
+Signature=adhoc
+Info.plist=not bound
+TeamIdentifier=not set
+Sealed Resources=none
+Internal requirements=none
+vendor/vikunja-2.3.0/vikunja-v2.3.0-darwin-10.15-arm64:
+	/usr/lib/libresolv.9.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 3502.1.255)
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 61439.120.27)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)
+computed 0531cc283dfb4e1424c56d9ab2fab67efb61193b16c6c13bcba8a22d55e430ed  vendor/downloads/vikunja-v2.4.0-darwin-10.15-arm64-full.zip
+api      ['sha256:0531cc283dfb4e1424c56d9ab2fab67efb61193b16c6c13bcba8a22d55e430ed']
+binary in zip: f0378947b8704348b48587a55e7b521f854ee69560020dc93093ab6c9e1275d1  -
+binary on disk: f0378947b8704348b48587a55e7b521f854ee69560020dc93093ab6c9e1275d1  -
+f0378947b8704348b48587a55e7b521f854ee69560020dc93093ab6c9e1275d1  vikunja-v2.4.0-darwin-10.15-arm64
+vendor/vikunja-2.4.0/vikunja-v2.4.0-darwin-10.15-arm64: com.apple.provenance: 
+vendor/downloads/vikunja-v2.4.0-darwin-10.15-arm64-full.zip: com.apple.provenance: 
+Executable=/Users/user/devpost/vendor/vikunja-2.4.0/vikunja-v2.4.0-darwin-10.15-arm64
+Identifier=a.out
+Format=Mach-O thin (arm64)
+CodeDirectory v=20400 size=852510 flags=0x20002(adhoc,linker-signed) hashes=26638+0 location=embedded
+Signature=adhoc
+Info.plist=not bound
+TeamIdentifier=not set
+Sealed Resources=none
+Internal requirements=none
+vendor/vikunja-2.4.0/vikunja-v2.4.0-darwin-10.15-arm64:
+	/usr/lib/libresolv.9.dylib (compatibility version 1.0.0, current version 1.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 3502.1.255)
+	/System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 61439.120.27)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)
+System Integrity Protection status: enabled.
+assessments enabled

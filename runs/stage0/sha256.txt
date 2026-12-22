@@ -1,0 +1,2 @@
+MATCH vikunja-v2.3.0-darwin-10.15-arm64-full.zip computed=2ef8ae1ba4b29b419a49f37491c2cfc54d774966ceac3f22240fd92289af3f9f published=2ef8ae1ba4b29b419a49f37491c2cfc54d774966ceac3f22240fd92289af3f9f source=https://api.github.com/repos/go-vikunja/vikunja/releases/tags/v2.3.0 (asset digest)
+MATCH vikunja-v2.4.0-darwin-10.15-arm64-full.zip computed=0531cc283dfb4e1424c56d9ab2fab67efb61193b16c6c13bcba8a22d55e430ed published=0531cc283dfb4e1424c56d9ab2fab67efb61193b16c6c13bcba8a22d55e430ed source=https://api.github.com/repos/go-vikunja/vikunja/releases/tags/v2.4.0 (asset digest)

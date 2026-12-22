@@ -1,0 +1,18 @@
+{"world": "worlds.index_world", "damage": "none", "healthy": true, "state_changed": false}
+{"world": "worlds.index_world", "damage": "other project identifier changed", "healthy": false, "state_changed": true}
+{"world": "worlds.index_world", "damage": "other project task deleted", "healthy": false, "state_changed": true}
+{"world": "worlds.index_world", "damage": "main task deleted", "healthy": true, "state_changed": true}
+{"world": "worlds.index_world", "damage": "main task done", "healthy": true, "state_changed": true}
+{"world": "worlds.index_world", "damage": "main task priority", "healthy": true, "state_changed": false}
+{"world": "worlds.index_world", "damage": "main project archived", "healthy": true, "state_changed": true}
+{"world": "worlds.index_world", "damage": "main project description", "healthy": true, "state_changed": false}
+{"world": "worlds.index_world", "damage": "list view deleted", "healthy": true, "state_changed": false}
+{"world": "worlds.index_world", "damage": "profile name", "healthy": true, "state_changed": false}
+{"world": "worlds.date_worlds", "damage": "none", "healthy": true, "state_changed": false}
+{"world": "worlds.date_worlds", "damage": "today noon task deleted", "healthy": false, "state_changed": true}
+{"world": "worlds.date_worlds", "damage": "due date moved", "healthy": true, "state_changed": true}
+{"world": "worlds.date_worlds", "damage": "filter widened", "healthy": false, "state_changed": true}
+{"world": "worlds.date_worlds", "damage": "filter equivalent rewrite", "healthy": true, "state_changed": true}
+{"world": "worlds.date_worlds", "damage": "task priority", "healthy": true, "state_changed": false}
+{"world": "worlds.date_worlds", "damage": "profile week_start+name", "healthy": true, "state_changed": false}
+{"world": "worlds.date_worlds", "damage": "filter title", "healthy": true, "state_changed": false}

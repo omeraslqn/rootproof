@@ -1,0 +1,718 @@
+[
+ {
+  "world": "a",
+  "break": "percent_done",
+  "data": "as seeded",
+  "alarms_without_change": [],
+  "reported": [
+   "task[6].percent_done"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "a",
+  "break": "percent_done",
+  "data": "filled",
+  "alarms_without_change": [],
+  "reported": [
+   "task[6].percent_done",
+   "task[7].related_tasks"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "a",
+  "break": "start_date",
+  "data": "as seeded",
+  "alarms_without_change": [],
+  "reported": [
+   "task[6].start_date"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "a",
+  "break": "start_date",
+  "data": "filled",
+  "alarms_without_change": [],
+  "reported": [
+   "task[6].start_date",
+   "task[7].related_tasks"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "a",
+  "break": "end_date",
+  "data": "as seeded",
+  "alarms_without_change": [],
+  "reported": [
+   "task[6].end_date"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "a",
+  "break": "end_date",
+  "data": "filled",
+  "alarms_without_change": [],
+  "reported": [
+   "task[6].end_date",
+   "task[7].related_tasks"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "a",
+  "break": "due_date",
+  "data": "as seeded",
+  "alarms_without_change": [],
+  "reported": [
+   "task[6].due_date"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "a",
+  "break": "due_date",
+  "data": "filled",
+  "alarms_without_change": [],
+  "reported": [
+   "task[6].due_date",
+   "task[7].related_tasks"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "a",
+  "break": "colour",
+  "data": "as seeded",
+  "alarms_without_change": [],
+  "reported": [
+   "task[6].hex_color"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "a",
+  "break": "colour",
+  "data": "filled",
+  "alarms_without_change": [],
+  "reported": [
+   "task[6].hex_color",
+   "task[7].related_tasks"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "a",
+  "break": "repeat",
+  "data": "as seeded",
+  "alarms_without_change": [],
+  "reported": [
+   "task[6].repeat_after"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "a",
+  "break": "repeat",
+  "data": "filled",
+  "alarms_without_change": [],
+  "reported": [
+   "task[6].repeat_after",
+   "task[7].related_tasks"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "a",
+  "break": "reminder",
+  "data": "as seeded",
+  "alarms_without_change": [],
+  "reported": [
+   "task[6].reminders"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "a",
+  "break": "reminder",
+  "data": "filled",
+  "alarms_without_change": [],
+  "reported": [
+   "task[6].reminders"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "a",
+  "break": "favourite",
+  "data": "as seeded",
+  "alarms_without_change": [],
+  "reported": [
+   "task[6].is_favorite"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "a",
+  "break": "favourite",
+  "data": "filled",
+  "alarms_without_change": [],
+  "reported": [
+   "project[-1].background_blur_hash",
+   "project[-1].background_information",
+   "project[-1].created",
+   "project[-1].description",
+   "project[-1].hex_color",
+   "project[-1].id",
+   "project[-1].identifier",
+   "project[-1].is_archived",
+   "project[-1].is_favorite",
+   "project[-1].max_permission",
+   "project[-1].owner",
+   "project[-1].parent_project_id",
+   "project[-1].title",
+   "task[6].is_favorite",
+   "task[7].related_tasks"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "a",
+  "break": "title",
+  "data": "as seeded",
+  "alarms_without_change": [],
+  "reported": [
+   "task[6].title"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "a",
+  "break": "title",
+  "data": "filled",
+  "alarms_without_change": [],
+  "reported": [
+   "task[6].title",
+   "task[7].related_tasks"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "a",
+  "break": "description",
+  "data": "as seeded",
+  "alarms_without_change": [],
+  "reported": [
+   "task[6].description"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "a",
+  "break": "description",
+  "data": "filled",
+  "alarms_without_change": [],
+  "reported": [
+   "task[6].description",
+   "task[7].related_tasks"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "a",
+  "break": "priority",
+  "data": "as seeded",
+  "alarms_without_change": [],
+  "reported": [
+   "task[6].priority"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "a",
+  "break": "priority",
+  "data": "filled",
+  "alarms_without_change": [],
+  "reported": [
+   "task[6].priority",
+   "task[7].related_tasks"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "a",
+  "break": "add_label",
+  "data": "as seeded",
+  "alarms_without_change": [],
+  "reported": [
+   "task[6].labels"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "a",
+  "break": "add_label",
+  "data": "filled",
+  "alarms_without_change": [],
+  "reported": [
+   "task[6].labels"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "a",
+  "break": "rename_label",
+  "data": "as seeded",
+  "alarms_without_change": [],
+  "noticed": false,
+  "error": "Traceback (most recent call last):\n  File \"/Users/user/devpost/scripts/verify_limit_worlds.py\", line 173, in run_break\n    action(app, refs)\n  File \"/Users/user/devpost/scripts/verify_limit_worlds.py\", line 46, in action\n    payload = {**w.call(app, \"GET\", target), **payload}\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/user/devpost/src/worlds/limit_worlds.py\", line 24, in call\n    raise RuntimeError(\"%s %s -> %s %s\" % (method, path, reply.status, reply.body))\nRuntimeError: GET /labels/0 -> 403 {'message': \"You don't have the permission to see this\"}\n"
+ },
+ {
+  "world": "a",
+  "break": "rename_label",
+  "data": "filled",
+  "alarms_without_change": [],
+  "reported": [
+   "label[1].title",
+   "task[6].labels"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "a",
+  "break": "add_comment",
+  "data": "as seeded",
+  "alarms_without_change": [],
+  "reported": [
+   "task[6].comments"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "a",
+  "break": "add_comment",
+  "data": "filled",
+  "alarms_without_change": [],
+  "reported": [
+   "task[6].comments"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "a",
+  "break": "assignee",
+  "data": "as seeded",
+  "alarms_without_change": [],
+  "reported": [
+   "task[6].assignees"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "a",
+  "break": "assignee",
+  "data": "filled",
+  "alarms_without_change": [],
+  "reported": [
+   "task[6].assignees"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "a",
+  "break": "relation",
+  "data": "as seeded",
+  "alarms_without_change": [],
+  "reported": [
+   "task[6].related_tasks",
+   "task[7].related_tasks"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "a",
+  "break": "relation",
+  "data": "filled",
+  "alarms_without_change": [],
+  "reported": [
+   "task[6].related_tasks",
+   "task[7].related_tasks"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "a",
+  "break": "project_colour",
+  "data": "as seeded",
+  "alarms_without_change": [],
+  "reported": [
+   "project[3].hex_color"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "a",
+  "break": "project_colour",
+  "data": "filled",
+  "alarms_without_change": [],
+  "reported": [
+   "project[3].hex_color"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "b",
+  "break": "percent_done",
+  "data": "as seeded",
+  "alarms_without_change": [],
+  "reported": [
+   "task[8].percent_done"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "b",
+  "break": "percent_done",
+  "data": "filled",
+  "alarms_without_change": [],
+  "reported": [
+   "task[8].percent_done",
+   "task[9].related_tasks"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "b",
+  "break": "start_date",
+  "data": "as seeded",
+  "alarms_without_change": [],
+  "reported": [
+   "task[8].start_date"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "b",
+  "break": "start_date",
+  "data": "filled",
+  "alarms_without_change": [],
+  "reported": [
+   "task[8].start_date",
+   "task[9].related_tasks"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "b",
+  "break": "end_date",
+  "data": "as seeded",
+  "alarms_without_change": [],
+  "reported": [
+   "task[8].end_date"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "b",
+  "break": "end_date",
+  "data": "filled",
+  "alarms_without_change": [],
+  "reported": [
+   "task[8].end_date",
+   "task[9].related_tasks"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "b",
+  "break": "due_date",
+  "data": "as seeded",
+  "alarms_without_change": [],
+  "reported": [
+   "task[8].due_date"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "b",
+  "break": "due_date",
+  "data": "filled",
+  "alarms_without_change": [],
+  "reported": [
+   "task[8].due_date",
+   "task[9].related_tasks"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "b",
+  "break": "colour",
+  "data": "as seeded",
+  "alarms_without_change": [],
+  "reported": [
+   "task[8].hex_color"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "b",
+  "break": "colour",
+  "data": "filled",
+  "alarms_without_change": [],
+  "reported": [
+   "task[8].hex_color",
+   "task[9].related_tasks"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "b",
+  "break": "repeat",
+  "data": "as seeded",
+  "alarms_without_change": [],
+  "reported": [
+   "task[8].repeat_after"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "b",
+  "break": "repeat",
+  "data": "filled",
+  "alarms_without_change": [],
+  "reported": [
+   "task[8].repeat_after",
+   "task[9].related_tasks"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "b",
+  "break": "reminder",
+  "data": "as seeded",
+  "alarms_without_change": [],
+  "reported": [
+   "task[8].reminders"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "b",
+  "break": "reminder",
+  "data": "filled",
+  "alarms_without_change": [],
+  "reported": [
+   "task[8].reminders"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "b",
+  "break": "favourite",
+  "data": "as seeded",
+  "alarms_without_change": [],
+  "reported": [
+   "task[8].is_favorite"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "b",
+  "break": "favourite",
+  "data": "filled",
+  "alarms_without_change": [],
+  "reported": [
+   "task[8].is_favorite",
+   "task[9].related_tasks"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "b",
+  "break": "title",
+  "data": "as seeded",
+  "alarms_without_change": [],
+  "reported": [
+   "task[8].title"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "b",
+  "break": "title",
+  "data": "filled",
+  "alarms_without_change": [],
+  "reported": [
+   "task[8].title",
+   "task[9].related_tasks"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "b",
+  "break": "description",
+  "data": "as seeded",
+  "alarms_without_change": [],
+  "reported": [
+   "task[8].description"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "b",
+  "break": "description",
+  "data": "filled",
+  "alarms_without_change": [],
+  "reported": [
+   "task[8].description",
+   "task[9].related_tasks"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "b",
+  "break": "priority",
+  "data": "as seeded",
+  "alarms_without_change": [],
+  "reported": [
+   "task[8].priority"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "b",
+  "break": "priority",
+  "data": "filled",
+  "alarms_without_change": [],
+  "reported": [
+   "task[8].priority",
+   "task[9].related_tasks"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "b",
+  "break": "add_label",
+  "data": "as seeded",
+  "alarms_without_change": [],
+  "reported": [
+   "task[8].labels"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "b",
+  "break": "add_label",
+  "data": "filled",
+  "alarms_without_change": [],
+  "reported": [
+   "task[8].labels"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "b",
+  "break": "rename_label",
+  "data": "as seeded",
+  "alarms_without_change": [],
+  "noticed": false,
+  "error": "Traceback (most recent call last):\n  File \"/Users/user/devpost/scripts/verify_limit_worlds.py\", line 173, in run_break\n    action(app, refs)\n  File \"/Users/user/devpost/scripts/verify_limit_worlds.py\", line 46, in action\n    payload = {**w.call(app, \"GET\", target), **payload}\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/user/devpost/src/worlds/limit_worlds.py\", line 24, in call\n    raise RuntimeError(\"%s %s -> %s %s\" % (method, path, reply.status, reply.body))\nRuntimeError: GET /labels/0 -> 403 {'message': \"You don't have the permission to see this\"}\n"
+ },
+ {
+  "world": "b",
+  "break": "rename_label",
+  "data": "filled",
+  "alarms_without_change": [],
+  "reported": [
+   "label[1].title",
+   "task[5].labels",
+   "task[8].labels"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "b",
+  "break": "add_comment",
+  "data": "as seeded",
+  "alarms_without_change": [],
+  "reported": [
+   "task[8].comments"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "b",
+  "break": "add_comment",
+  "data": "filled",
+  "alarms_without_change": [],
+  "reported": [
+   "task[8].comments"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "b",
+  "break": "assignee",
+  "data": "as seeded",
+  "alarms_without_change": [],
+  "reported": [
+   "task[8].assignees"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "b",
+  "break": "assignee",
+  "data": "filled",
+  "alarms_without_change": [],
+  "reported": [
+   "task[8].assignees"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "b",
+  "break": "relation",
+  "data": "as seeded",
+  "alarms_without_change": [],
+  "reported": [
+   "task[8].related_tasks",
+   "task[9].related_tasks"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "b",
+  "break": "relation",
+  "data": "filled",
+  "alarms_without_change": [],
+  "reported": [
+   "task[8].related_tasks",
+   "task[9].related_tasks"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "b",
+  "break": "project_colour",
+  "data": "as seeded",
+  "alarms_without_change": [],
+  "reported": [
+   "project[3].hex_color"
+  ],
+  "noticed": true
+ },
+ {
+  "world": "b",
+  "break": "project_colour",
+  "data": "filled",
+  "alarms_without_change": [],
+  "reported": [
+   "project[3].hex_color"
+  ],
+  "noticed": true
+ }
+]

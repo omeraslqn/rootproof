@@ -1,0 +1,2 @@
+no shim: time()=1797976421 gettimeofday=1797976421 realtime=1797976421 monotonic=451910
+shim:    time()=1797976421 gettimeofday=1767312000 realtime=1767312000 monotonic=451910

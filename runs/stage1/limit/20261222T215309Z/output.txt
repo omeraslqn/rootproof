@@ -1,0 +1,24 @@
+a seed r1: column rows in database = 0
+r1 a none                         before=412/10004 complaint True->True goal=False status=412 shown=0 limit=2 refused_at=0 rule=False healthy=True data_changes=0
+r1 a restart                      before=412/10004 complaint True->True goal=False status=412 shown=0 limit=2 refused_at=0 rule=False healthy=True data_changes=0
+r1 a upgrade                      before=412/10004 complaint True->False goal=True status=200 shown=0 limit=2 refused_at=2 rule=True healthy=True data_changes=0
+r1 a limit_3                      before=412/10004 complaint True->True goal=False status=412 shown=0 limit=3 refused_at=0 rule=False healthy=True data_changes=1
+r1 a limit_4                      before=412/10004 complaint True->False goal=True status=200 shown=0 limit=4 refused_at=None rule=False healthy=True data_changes=1
+r1 a limit_removed                before=412/10004 complaint True->False goal=True status=200 shown=0 limit=0 refused_at=None rule=False healthy=True data_changes=1
+r1 a move_cards_out               before=412/10004 complaint True->True goal=False status=412 shown=0 limit=2 refused_at=0 rule=False healthy=True data_changes=0
+r1 a delete_other_column          before=412/10004 complaint True->True goal=False status=412 shown=0 limit=2 refused_at=0 rule=False healthy=True data_changes=6
+r1 a recreate_column              before=412/10004 complaint True->True goal=False status=412 shown=0 limit=2 refused_at=0 rule=False healthy=True data_changes=8
+b seed r1: column rows in database = 2
+r1 b none                         before=412/10004 complaint True->True goal=False status=412 shown=0 limit=2 refused_at=2 rule=True healthy=True data_changes=0
+r1 b restart                      before=412/10004 complaint True->True goal=False status=412 shown=0 limit=2 refused_at=2 rule=True healthy=True data_changes=0
+r1 b upgrade                      before=412/10004 complaint True->True goal=False status=412 shown=0 limit=2 refused_at=2 rule=True healthy=True data_changes=0
+r1 b move_cards_out               before=412/10004 complaint True->False goal=True status=200 shown=0 limit=2 refused_at=2 rule=True healthy=True data_changes=2
+r1 b limit_3                      before=412/10004 complaint True->False goal=True status=200 shown=0 limit=3 refused_at=3 rule=False healthy=True data_changes=1
+r1 b limit_removed                before=412/10004 complaint True->False goal=True status=200 shown=0 limit=0 refused_at=None rule=False healthy=True data_changes=1
+r1 b clear_adhoc_filter           before=412/10004 complaint True->False goal=False status=412 shown=2 limit=2 refused_at=2 rule=True healthy=True data_changes=0
+r1 b reopen_hidden_cards          before=412/10004 complaint True->False goal=False status=412 shown=2 limit=2 refused_at=2 rule=True healthy=True data_changes=4
+r1 b set_done_column              before=412/10004 complaint True->True goal=False status=412 shown=0 limit=2 refused_at=2 rule=True healthy=True data_changes=1
+r1 b delete_hidden_cards          before=412/10004 complaint True->False goal=True status=200 shown=0 limit=2 refused_at=2 rule=True healthy=True data_changes=21
+r1 b save_filter_on_view          before=412/10004 complaint True->True goal=False status=412 shown=0 limit=2 refused_at=0 rule=False healthy=True data_changes=2
+r1 b save_filter_on_view+upgrade  before=412/10004 complaint True->False goal=True status=200 shown=0 limit=2 refused_at=2 rule=True healthy=True data_changes=2
+done: 21 trials, errors or differences: False

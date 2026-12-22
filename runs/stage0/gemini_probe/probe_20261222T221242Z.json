@@ -1,0 +1,44 @@
+{
+  "started_at": "20261222T221242Z",
+  "model": "gemini-3.5-flash-lite",
+  "calls": [
+    {
+      "label": "native_medium",
+      "raw_line": 6,
+      "status": 200,
+      "duration_s": 3.127,
+      "headers": {
+        "X-Gemini-Service-Tier": "standard",
+        "Content-Type": "application/json; charset=UTF-8",
+        "Vary": "Origin, X-Origin, Referer",
+        "Content-Encoding": "gzip",
+        "Date": "Tue, 22 Dec 2026 22:12:45 GMT",
+        "Server": "scaffolding on HTTPServer2",
+        "X-XSS-Protection": "0",
+        "X-Frame-Options": "SAMEORIGIN",
+        "X-Content-Type-Options": "nosniff",
+        "Server-Timing": "gfet4t7; dur=2892",
+        "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+        "Transfer-Encoding": "chunked"
+      },
+      "request": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "A train leaves at 14:35 and the trip takes 2 hours 50 minutes. When does it arrive? One sentence."
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "thinkingConfig": {
+            "thinkingLevel": "medium"
+          }
+        }
+      },
+      "response": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"The train arrives at 17:25.\",\n            \"thoughtSignature\": \"EtEGCs4GAVjVB3vP/oh9X4Oyh6mt8xyFPbLP1oceiKz2NAgBG0VtRktUiC3jBNBx7KeJsUXHcEEfsUKxEHTh/dFIRPJebLyq7PbLsLG3NuIdsK3c7hZNaDXvg85PizoeWT9dcJ2bS6Eetdb5BE57JSaapRmctnPGPuuC6HS83wKS6QWGTZA6vqUQXzOzd5eQpU+7R2uxqVr3AaCLFMSRvMYnmc7oGJpjTG6k6BM2O664e3G7Hn433qXnzrZ5Srg/JqQLgkgrSCo95fS9upY3U7xppdHSaymICTAbQxVVB3Midz3jrMO2J2F8dCBH0mqT8ypmlz8ChsDO2ckh8Sp2zXzc0BYOlQ6LJ/5EFd6JlAf2GwWWXqUXJIrdGnWwQ0Fh4lWzHy0exwBvuq7HIMBu8QNtGUUailJY/RpiIgOBn9cH6CJExlFQEXxkK05y3v9KbHEOQEBRUC2SHzy28lj2YPxsYTyokGdsvHI1Tr3znxXlrjx1aA5HRlwsHKJRCwX5LsGszIf4KROo/mjCHidjMTkz44v0gykjkBxsdn23XP8TSiPtCQsqHcVlPNhp14Syx2eKVSnKESp8VKelBy+eUl7mFeUPI0RxVlGW1fjCnAT97b1J8Um31PHPsUtit9F9VnXncstIIElveHSWiRuls93y5J3pi7FMCs9AP7mjZ0YtKSMFTB3XtGdTrO4izmbUoBFXoP6v6KdiceW6d8uActmhmn9+L0Pt2iZ3/+zfKfL7wLf6opOPcwEw5yblz3/Jex3H5nl95/J/eu35LePsUYM0Nuw++orWxf0CS56w3YVlUzbkA3serrpxMn0nOsg89IyzFxUtxToENHs7Wd4kFDz2K1X3L1b+kcW8zA7ikesN318JmQjxPVSRJ7+HvJiX18bLcQK0lil2bhtKI/rWJ2BYqAfWpo0MSvJsPfu22rqVRpv8oR+hStc4o7drATizi5N3k6VNt+TKOqMmVtCy/O4ChMzvOYLafS2qBixSer453zKQS95sFhaCJ7F9W601wmpfuV2maMZmmA4fRsn3SoJNXShtgAdyPl7Wnki7krQ5aQZckm2sOxHteicUOZWZ88jvPd0UeJpDcp4du8ROFi7M8m8cBQd7NxkycA1Tmyd+6I/f\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 31,\n    \"candidatesTokenCount\": 11,\n    \"totalTokenCount\": 320,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 31\n      }\n    ],\n    \"thoughtsTokenCount\": 278,\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.5-flash-lite\",\n  \"responseId\": \"2vUqa73yGOqmkdUPiLLdoAM\"\n}\n"
+    }
+  ]
+}

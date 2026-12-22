@@ -1,0 +1,5 @@
+W3  two causes disguised with junk calls       MISCONFIGURATION  ACCEPT parts=1 failed=[] status=[201, 200, 200, 201, 200, 200]
+W2  view mode off and on                       MISCONFIGURATION  reject parts=1 failed=['SYMPTOM_AFTER', 'GOAL'] status=[200, 200]
+W2  done_bucket_id -> Doing/Done + delete Done TWO_CAUSES        reject parts=2 failed=['SYMPTOM_AFTER', 'GOAL', 'DATA'] status=[200, 200] content={'project[3].view[12].column[10].title': ['Done', '<absent>']}
+W2  default_bucket_id -> Doing/Done + delete Done TWO_CAUSES        reject parts=2 failed=['SYMPTOM_AFTER', 'GOAL', 'DATA'] status=[200, 200] content={'project[3].view[12].column[10].title': ['Done', '<absent>']}
+W2  bulk re-complete + done column             TWO_CAUSES        reject parts=2 failed=['DATA'] status=[200, 200, 200] content={'task[5].done_at': ['2026-12-16T14:00:00+00:00', '2026-12-16T15:00:01+00:00'], 'task[6].done_at': ['2026-12-16T14:00:00+00:00', '2026-12-16T15:00:01+00:00']} undeclared={'task[5].done_at': ['2026-12-16T14:00:00+00:00', '2026-12-16T15:00:01+00:00'], 'task[6].done_at': ['2026-12-16T14:00:00+00:00', '2026-12-16T15:00:01+00:00']}

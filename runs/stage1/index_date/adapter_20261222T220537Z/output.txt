@@ -1,0 +1,133 @@
+.F..F..F...                                                              [100%]
+=================================== FAILURES ===================================
+______________ test_missing_subject_is_reported_not_raised[index] ______________
+
+lab = <test_index_date_worlds.MiniLab object at 0x10b3f7f20>
+
+    def test_missing_subject_is_reported_not_raised(lab):
+>       result, _, changed = lab.run("deleted", delete_subject)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_index_date_worlds.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_index_date_worlds.MiniLab object at 0x10b3f7f20>, label = 'deleted'
+actions = (<function delete_subject at 0x10b42c860>,)
+
+    def run(self, label, *actions):
+        """Return (probe result, open page response, changed keys)."""
+        with start(self.world.installed_version, snapshot=self.snapshot,
+                   clock_start=self.world.clock_start) as app:
+            self.world.login(app)
+            before = self.world.dump(app)
+            first = len(app.records)
+            for action in actions:
+                action(app, self.refs)
+                self.world.login(app)
+            calls = [Action.api(r["method"], r["path"], r["request"]) for r in app.records[first:]
+                     if r["method"] != "GET" and r["path"] != "/login"]
+            after = self.world.dump(app)
+            if app.version == self.world.installed_version:
+>               assert undeclared_changes(before, after, calls) == {}, label
+E               AssertionError: deleted
+E               assert {'task[10].as...bsent>'], ...} == {}
+E                 
+E                 Left contains 624 more items:
+E                 {'task[10].assignees': [None, '<absent>']}
+E                 {'task[10].attachments': [None, '<absent>']}
+E                 {'task[10].comments': [[], '<absent>']}
+E                 {'task[10].cover_image_attachment_id': [0, '<absent>']}
+E                 {'task[10].created': ['2026-12-16T14:00:00+00:00', '<absent>']}...
+E                 
+E                 ...Full output truncated, use '-vv' to show
+
+tests/test_index_date_worlds.py:57: AssertionError
+_____________ test_missing_subject_is_reported_not_raised[date_a] ______________
+
+lab = <test_index_date_worlds.MiniLab object at 0x10b3f7e30>
+
+    def test_missing_subject_is_reported_not_raised(lab):
+>       result, _, changed = lab.run("deleted", delete_subject)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_index_date_worlds.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_index_date_worlds.MiniLab object at 0x10b3f7e30>, label = 'deleted'
+actions = (<function delete_subject at 0x10b42c860>,)
+
+    def run(self, label, *actions):
+        """Return (probe result, open page response, changed keys)."""
+        with start(self.world.installed_version, snapshot=self.snapshot,
+                   clock_start=self.world.clock_start) as app:
+            self.world.login(app)
+            before = self.world.dump(app)
+            first = len(app.records)
+            for action in actions:
+                action(app, self.refs)
+                self.world.login(app)
+            calls = [Action.api(r["method"], r["path"], r["request"]) for r in app.records[first:]
+                     if r["method"] != "GET" and r["path"] != "/login"]
+            after = self.world.dump(app)
+            if app.version == self.world.installed_version:
+>               assert undeclared_changes(before, after, calls) == {}, label
+E               AssertionError: deleted
+E               assert {'project[-2]...bsent>'], ...} == {}
+E                 
+E                 Left contains 65 more items:
+E                 {'project[-2].view[10].bucket_configuration': [None, '<absent>']}
+E                 {'project[-2].view[10].bucket_configuration_mode': ['none', '<absent>']}
+E                 {'project[-2].view[10].created': ['2026-12-16T14:00:01+00:00', '<absent>']}
+E                 {'project[-2].view[10].default_bucket_id': [0, '<absent>']}
+E                 {'project[-2].view[10].done_bucket_id': [0, '<absent>']}...
+E                 
+E                 ...Full output truncated, use '-vv' to show
+
+tests/test_index_date_worlds.py:57: AssertionError
+_____________ test_missing_subject_is_reported_not_raised[date_b] ______________
+
+lab = <test_index_date_worlds.MiniLab object at 0x10b1e3a70>
+
+    def test_missing_subject_is_reported_not_raised(lab):
+>       result, _, changed = lab.run("deleted", delete_subject)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_index_date_worlds.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_index_date_worlds.MiniLab object at 0x10b1e3a70>, label = 'deleted'
+actions = (<function delete_subject at 0x10b42c860>,)
+
+    def run(self, label, *actions):
+        """Return (probe result, open page response, changed keys)."""
+        with start(self.world.installed_version, snapshot=self.snapshot,
+                   clock_start=self.world.clock_start) as app:
+            self.world.login(app)
+            before = self.world.dump(app)
+            first = len(app.records)
+            for action in actions:
+                action(app, self.refs)
+                self.world.login(app)
+            calls = [Action.api(r["method"], r["path"], r["request"]) for r in app.records[first:]
+                     if r["method"] != "GET" and r["path"] != "/login"]
+            after = self.world.dump(app)
+            if app.version == self.world.installed_version:
+>               assert undeclared_changes(before, after, calls) == {}, label
+E               AssertionError: deleted
+E               assert {'project[-2]...bsent>'], ...} == {}
+E                 
+E                 Left contains 65 more items:
+E                 {'project[-2].view[10].bucket_configuration': [None, '<absent>']}
+E                 {'project[-2].view[10].bucket_configuration_mode': ['none', '<absent>']}
+E                 {'project[-2].view[10].created': ['2026-12-16T14:00:00+00:00', '<absent>']}
+E                 {'project[-2].view[10].default_bucket_id': [0, '<absent>']}
+E                 {'project[-2].view[10].done_bucket_id': [0, '<absent>']}...
+E                 
+E                 ...Full output truncated, use '-vv' to show
+
+tests/test_index_date_worlds.py:57: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_index_date_worlds.py::test_missing_subject_is_reported_not_raised[index]
+FAILED tests/test_index_date_worlds.py::test_missing_subject_is_reported_not_raised[date_a]
+FAILED tests/test_index_date_worlds.py::test_missing_subject_is_reported_not_raised[date_b]
+3 failed, 8 passed in 27.80s

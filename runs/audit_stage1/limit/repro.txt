@@ -1,0 +1,11 @@
+{"world": "A", "cell": "baseline", "columns": 3, "shown_before": 0, "moves": ["412/10004"], "first_card_visible": false, "db_rows_end": 0}
+{"world": "A", "cell": "restart", "columns": 3, "shown_before": 0, "moves": ["412/10004"], "first_card_visible": false, "db_rows_end": 0}
+{"world": "A", "cell": "2.4.0 only", "columns": 3, "shown_before": 0, "moves": [200, 200, "412/10004"], "first_card_visible": true, "db_rows_end": 2}
+{"world": "A", "cell": "limit 3", "columns": 3, "shown_before": 0, "moves": ["412/10004"], "first_card_visible": false, "db_rows_end": 0}
+{"world": "A", "cell": "limit 4", "columns": 3, "shown_before": 0, "moves": [200, 200, 200, 200, 200], "first_card_visible": true, "db_rows_end": 5}
+{"world": "B", "cell": "baseline", "columns": 3, "shown_before": 0, "moves": ["412/10004"], "first_card_visible": false, "db_rows_end": 2}
+{"world": "B", "cell": "restart", "columns": 3, "shown_before": 0, "moves": ["412/10004"], "first_card_visible": false, "db_rows_end": 2}
+{"world": "B", "cell": "2.4.0 only", "columns": 3, "shown_before": 0, "moves": ["412/10004"], "first_card_visible": false, "db_rows_end": 2}
+{"world": "B", "cell": "move cards out", "columns": 3, "shown_before": 0, "moves": [200, 200, "412/10004"], "first_card_visible": true, "db_rows_end": 2}
+{"world": "B", "cell": "saved view filter", "columns": 3, "shown_before": 0, "moves": ["412/10004"], "first_card_visible": false, "db_rows_end": 2}
+{"world": "B", "cell": "saved view filter + 2.4.0", "columns": 3, "shown_before": 0, "moves": [200, 200, "412/10004"], "first_card_visible": true, "db_rows_end": 4}

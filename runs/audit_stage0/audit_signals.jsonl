@@ -1,0 +1,4 @@
+{"version": "2.3.0", "signal": "SIGTERM", "startup_s": 0.12, "exit": -15}
+{"version": "2.3.0", "signal": "SIGINT", "startup_s": 0.06, "exit": 0}
+{"version": "2.4.0", "signal": "SIGTERM", "startup_s": 0.18, "exit": -15}
+{"version": "2.4.0", "signal": "SIGINT", "startup_s": 0.06, "exit": 0}

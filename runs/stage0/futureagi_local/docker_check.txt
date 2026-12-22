@@ -1,0 +1,14 @@
+Wed Dec 23 01:07:37 +03 2026
+arm64
+docker: not found
+colima: not found
+podman: not found
+orb: not found
+limactl: not found
+ls: /Applications/Docker.app: No such file or directory
+ls: /Applications/OrbStack.app: No such file or directory
+ls: /Users/user/.docker: No such file or directory
+ls: /Users/user/.orbstack: No such file or directory
+ls: /opt/homebrew/bin/docker: No such file or directory
+ls: /usr/local/bin/docker: No such file or directory
+hw.memsize: 17179869184

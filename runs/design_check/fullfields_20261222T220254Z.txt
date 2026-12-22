@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/user/devpost/runs/design_check/fullfields.py", line 29, in <module>
+    w.login(a); b=dump(a); acts=act(a,refs)
+                  ^^^^^^^
+  File "/Users/user/devpost/runs/design_check/fullfields.py", line 20, in dump
+    ck=f"{vk}.column[{c['id']}]"; o|=flatten(ck,c); o[ck+'.cards']=sorted(t['id'] for t in c['tasks'] or [])
+                                                                                           ~^^^^^^^^^
+KeyError: 'tasks'

@@ -1,0 +1,5 @@
+normal JSON 1 MB 1011890 chars 0.03 s
+2000 backslashes 2000 chars 0.004 s
+8000 backslashes 8000 chars 0.041 s
+32000 backslashes 32000 chars 0.697 s
+quote nested 10x in JSON 3072 chars 0.001 s

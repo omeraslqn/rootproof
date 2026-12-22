@@ -1,0 +1,7 @@
+2026-12-22T21:58:58Z
+Clean copy of src/ and scripts/ with no .env file.
+
+$ env -u GEMINI_API_KEY -u FI_API_KEY -u FI_SECRET_KEY .venv/bin/python /private/tmp/claude-501/s/649716099013/scratchpad/clean/scripts/smoke_trace.py
+Missing in /private/tmp/claude-501/s/649716099013/scratchpad/clean/.env: GEMINI_API_KEY, FI_API_KEY, FI_SECRET_KEY. See .env.example.
+[exit 2]
+

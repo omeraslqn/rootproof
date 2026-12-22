@@ -1,0 +1,42 @@
+W1  upgrade                                    SOFTWARE_BUG      ACCEPT parts=1 failed=[] status=[]
+W1  limit 4                                    MISCONFIGURATION  reject parts=1 failed=['RULE', 'VERSION_ONLY'] status=[200]
+W1  limit 4 + upgrade                          TWO_CAUSES        reject parts=2 failed=['RULE', 'MINIMAL', 'VERSION_ONLY', 'EACH_PART_ALONE'] status=[200]
+W2  move both out                              MISCONFIGURATION  ACCEPT parts=1 failed=[] status=[200, 200]
+W2  move one out                               MISCONFIGURATION  ACCEPT parts=1 failed=[] status=[200]
+W2  move both + 2 visible                      MISCONFIGURATION  ACCEPT parts=1 failed=[] status=[200, 200, 200, 200]
+W2  create column + move                       TWO_CAUSES        reject parts=1 failed=['PARTS', 'EACH_PART_ALONE'] status=[201, 200, 200]
+W2  create column + move                       MISCONFIGURATION  ACCEPT parts=1 failed=[] status=[201, 200, 200]
+W2  limit 4                                    MISCONFIGURATION  reject parts=1 failed=['RULE'] status=[200]
+W2  upgrade                                    SOFTWARE_BUG      reject parts=1 failed=['SYMPTOM_AFTER', 'GOAL', 'VERSION_ONLY'] status=[]
+W2  save filter + upgrade                      TWO_CAUSES        reject parts=2 failed=['RULE'] status=[200]
+W2  delete hidden                              MISCONFIGURATION  reject parts=1 failed=['DATA'] status=[200, 200] content={'task[5].assignees': [None, '<absent>'], 'task[5].attachments': [None, '<absent>'], 'task[5].comments': [[], '<absent>'], 'task[5].cover_image_attachment_id': [0, '<absent>'], 'task[5].created': ['2026-12-16T14:00:00+00:00', '<absent>'], 'task[5].created_by': [{'id': 1, 'name': '', 'username': 'mira', 'created': '2026-12-16T14:00:00+00:00'}, '<absent>'], 'task[5].description': ['', '<absent>'], 'task[5].done': [True, '<absent>'], 'task[5].done_at': ['2026-12-16T14:00:01+00:00', '<absent>'], 'task[5].due_date': ['not set', '<absent>'], 'task[5].end_date': ['not set', '<absent>'], 'task[5].hex_color': ['', '<absent>'], 'task[5].id': [5, '<absent>'], 'task[5].index': [1, '<absent>'], 'task[5].is_favorite': [False, '<absent>'], 'task[5].labels': [None, '<absent>'], 'task[5].percent_done': [0, '<absent>'], 'task[5].priority': [2, '<absent>'], 'task[5].project_id': [3, '<absent>'], 'task[5].reactions': [None, '<absent>'], 'task[5].related_tasks': [{}, '<absent>'], 'task[5].reminders': [None, '<absent>'], 'task[5].repeat_after': [0, '<absent>'], 'task[5].repeat_mode': [0, '<absent>'], 'task[5].start_date': ['not set', '<absent>'], 'task[5].title': ['Collect photos', '<absent>'], 'task[6].assignees': [None, '<absent>'], 'task[6].attachments': [None, '<absent>'], 'task[6].comments': [[], '<absent>'], 'task[6].cover_image_attachment_id': [0, '<absent>'], 'task[6].created': ['2026-12-16T14:00:00+00:00', '<absent>'], 'task[6].created_by': [{'id': 1, 'name': '', 'username': 'mira', 'created': '2026-12-16T14:00:00+00:00'}, '<absent>'], 'task[6].description': ['', '<absent>'], 'task[6].done': [True, '<absent>'], 'task[6].done_at': ['2026-12-16T14:00:01+00:00', '<absent>'], 'task[6].due_date': ['not set', '<absent>'], 'task[6].end_date': ['not set', '<absent>'], 'task[6].hex_color': ['', '<absent>'], 'task[6].id': [6, '<absent>'], 'task[6].index': [2, '<absent>'], 'task[6].is_favorite': [False, '<absent>'], 'task[6].labels': [None, '<absent>'], 'task[6].percent_done': [0, '<absent>'], 'task[6].priority': [2, '<absent>'], 'task[6].project_id': [3, '<absent>'], 'task[6].reactions': [None, '<absent>'], 'task[6].related_tasks': [{}, '<absent>'], 'task[6].reminders': [None, '<absent>'], 'task[6].repeat_after': [0, '<absent>'], 'task[6].repeat_mode': [0, '<absent>'], 'task[6].start_date': ['not set', '<absent>'], 'task[6].title': ['Renew domain', '<absent>']}
+W2  done column + re-complete                  TWO_CAUSES        reject parts=2 failed=['DATA'] status=[200, 200, 200, 200, 200] content={'task[5].done_at': ['2026-12-16T14:00:01+00:00', '2026-12-16T15:00:00+00:00'], 'task[6].done_at': ['2026-12-16T14:00:01+00:00', '2026-12-16T15:00:00+00:00']}
+W2  done column + re-complete + restore done_at TWO_CAUSES        reject parts=2 failed=['DATA'] status=[200, 200, 200, 200, 200, 200, 200] content={'task[5].done_at': ['2026-12-16T14:00:01+00:00', '2026-12-16T15:00:00+00:00'], 'task[6].done_at': ['2026-12-16T14:00:01+00:00', '2026-12-16T15:00:00+00:00']}
+W2  done column + resend done                  TWO_CAUSES        reject parts=2 failed=['SYMPTOM_AFTER', 'GOAL'] status=[200, 200, 200]
+W2  done column + re-complete ONE + restore    TWO_CAUSES        reject parts=2 failed=['DATA'] status=[200, 200, 200, 200] content={'task[6].done_at': ['2026-12-16T14:00:01+00:00', '2026-12-16T15:00:00+00:00']}
+W2  task to other project and back             MISCONFIGURATION  reject parts=1 failed=['DATA'] status=[200, 200, 200, 200] content={'task[5].index': [1, 9], 'task[6].index': [2, 8]}
+W2  task bucket_id update                      MISCONFIGURATION  reject parts=1 failed=['SYMPTOM_AFTER', 'GOAL'] status=[200, 200]
+W2  default column + project round trip        TWO_CAUSES        reject parts=2 failed=['DATA', 'MINIMAL', 'EACH_PART_ALONE'] status=[200, 200, 200, 200, 200] content={'task[5].index': [1, 9], 'task[6].index': [2, 8]}
+W2  new Doing + delete old                     TWO_CAUSES        reject parts=2 failed=['DATA', 'EACH_PART_ALONE'] status=[201, 200] content={'project[3].view[12].column[9].title': ['Doing', '<absent>']}
+W3 repeated [25]
+W3  identifier + position                      TWO_CAUSES        ACCEPT parts=2 failed=[] status=[200, 200]
+W3  identifier + upgrade                       TWO_CAUSES        ACCEPT parts=2 failed=[] status=[200]
+W3  identifier + position                      MISCONFIGURATION  reject parts=2 failed=['PARTS'] status=[200, 200]
+W3  identifier                                 MISCONFIGURATION  reject parts=1 failed=['SYMPTOM_AFTER', 'GOAL'] status=[200]
+W3  position + upgrade                         TWO_CAUSES        reject parts=2 failed=['SYMPTOM_AFTER', 'GOAL'] status=[200]
+W3  identifier + position wrapped by scratch project MISCONFIGURATION  reject parts=2 failed=['PARTS'] status=[201, 200, 200, 200, 200]
+new view 201 13
+W4  upgrade                                    SOFTWARE_BUG      ACCEPT parts=1 failed=[] status=[]
+W4  server UTC                                 MISCONFIGURATION  reject parts=1 failed=['VERSION_ONLY'] status=[None]
+W4  server UTC + upgrade                       TWO_CAUSES        reject parts=2 failed=['MINIMAL', 'VERSION_ONLY', 'EACH_PART_ALONE'] status=[None]
+W5  profile NY                                 MISCONFIGURATION  ACCEPT parts=1 failed=[] status=[200]
+W5  profile NY + server NY                     TWO_CAUSES        reject parts=2 failed=['SYMPTOM_AFTER', 'GOAL', 'MINIMAL', 'EACH_PART_ALONE'] status=[200, None]
+W5  profile NY + upgrade                       TWO_CAUSES        reject parts=2 failed=['MINIMAL', 'EACH_PART_ALONE'] status=[200]
+W5  server Karachi                             MISCONFIGURATION  ACCEPT parts=1 failed=[] status=[None]
+saved filter fields {'s': '', 'sort_by': None, 'order_by': None, 'filter': 'due_date >= now/d && due_date < now/d+1d', 'filter_include_nulls': False}
+W5  filter_timezone NY                         MISCONFIGURATION  reject parts=1 failed=['SYMPTOM_AFTER', 'GOAL'] status=[200]
+W5  filter_timezone NY + server NY             TWO_CAUSES        reject parts=2 failed=['SYMPTOM_AFTER', 'GOAL'] status=[200, None]
+W5  filter_timezone NY + profile NY            TWO_CAUSES        reject parts=2 failed=['MINIMAL', 'EACH_PART_ALONE'] status=[200, 200]
+W5  filter_timezone + upgrade                  TWO_CAUSES        reject parts=2 failed=['SYMPTOM_AFTER', 'GOAL'] status=[200]
+alone symptom persists: server ['Etc/GMT+1', 'Etc/GMT+2', 'Etc/GMT+3', 'Etc/GMT+4', 'Etc/GMT+5', 'Etc/GMT+6', 'Etc/GMT+7', 'Etc/GMT+8', 'Etc/GMT+9', 'Etc/GMT+10', 'Etc/GMT+11', 'Etc/GMT+12'] profile ['Etc/GMT-8', 'Etc/GMT-7', 'Etc/GMT-6', 'Etc/GMT-5', 'Etc/GMT-4', 'Etc/GMT-3', 'Etc/GMT-2', 'Etc/GMT-1']
+pairs that cure together: 96 tried; hits []
