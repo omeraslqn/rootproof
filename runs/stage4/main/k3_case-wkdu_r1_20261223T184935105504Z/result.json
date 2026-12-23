@@ -1,0 +1,43 @@
+{
+ "run": "main/k3_case-wkdu_r1_20261223T184935105504Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "NOT_PROVEN",
+ "own_action_failed": false,
+ "arm_failure": null,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 0,
+  "proposals": 1,
+  "reads": 0,
+  "failed_measurements": 0,
+  "turned_back": 0,
+  "unjudged_proposals": 0
+ },
+ "llm": {
+  "cap": 1,
+  "calls": 1,
+  "http_attempts": 1,
+  "input": 14866,
+  "output": 342,
+  "thinking": 1459,
+  "total": 16667,
+  "waited_s": 0.0,
+  "cap_reached": false
+ },
+ "gate_copies": 14,
+ "trace": {
+  "target": "local",
+  "trace_id": "c53252d792414478bac8868b152ce970",
+  "spans": [
+   "k3_case-wkdu_r1_20261223T184935105504Z",
+   "llm-01",
+   "tool-propose_verdict"
+  ],
+  "sending_s": 0.01
+ },
+ "seed_sha256_after": "c4885cd721eb2da716f522c98848e2dc0eeff8383647d55144e4863ac0185c68",
+ "leaks": [],
+ "seconds": 14.79,
+ "reply": "About your report: \"My tasks show up like #25.\"\n\nWe looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not help. Nothing was changed in your installation. A person will look at it next.\n"
+}

@@ -1,0 +1,74 @@
+run | charged = informative + no result + repeat + blind | unused | turned back (free) | first check blind | proposals
+k4_case-hzmo_r1 LOST | 9 = 0 + 1 + 2 + 6 | 1 | 3 | True | L38 MISCONFIGURATION (right) -> ['HYPOTHESIS']; L51 MISCONFIGURATION (right) -> ['HYPOTHESIS']
+k4_case-hzmo_r2 LOST | 10 = 2 + 2 + 0 + 6 | 0 | 3 | True | L41 MISCONFIGURATION (right) -> ['HYPOTHESIS']; L57 MISCONFIGURATION (right) -> ['HYPOTHESIS']
+k4_case-hzmo_r3 WON  | 5 = 4 + 1 + 0 + 0 | 5 | 2 | False | L30 MISCONFIGURATION (right) -> ['FORM']; L34 MISCONFIGURATION (right) -> ACCEPTED
+k4_case-nfgi_r1 WON  | 3 = 3 + 0 + 0 + 0 | 7 | 1 | False | L17 MISCONFIGURATION (right) -> ACCEPTED
+k4_case-nfgi_r2 LOST | 10 = 3 + 0 + 3 + 4 | 0 | 2 | True | L37 MISCONFIGURATION (right) -> ['HYPOTHESIS']; L47 MISCONFIGURATION (right) -> ['HYPOTHESIS']
+k4_case-nfgi_r3 LOST | 9 = 3 + 0 + 3 + 3 | 1 | 2 | True | L31 MISCONFIGURATION (right) -> ['HYPOTHESIS']; L44 MISCONFIGURATION (right) -> ['HYPOTHESIS']
+k4_case-qvte_r1 LOST | 7 = 0 + 1 + 3 + 3 | 3 | 5 | True | L44 MISCONFIGURATION -> ['HYPOTHESIS']; L51 MISCONFIGURATION -> ['HYPOTHESIS']
+k4_case-qvte_r2 LOST | 5 = 0 + 0 + 2 + 3 | 5 | 1 | True | L29 MISCONFIGURATION -> ['FORM']; L39 MISCONFIGURATION -> ['VERDICT']
+k4_case-qvte_r3 LOST | 5 = 0 + 0 + 2 + 3 | 5 | 1 | True | L20 MISCONFIGURATION -> ['FORM']; L33 MISCONFIGURATION -> ['VERDICT']
+k4_case-rbyo_r1 WON  | 5 = 5 + 0 + 0 + 0 | 5 | 1 | False | L17 SOFTWARE_BUG (right) -> ['RIVAL']; L27 SOFTWARE_BUG (right) -> ACCEPTED
+k4_case-rbyo_r2 WON  | 5 = 4 + 1 + 0 + 0 | 5 | 1 | False | L25 SOFTWARE_BUG (right) -> ACCEPTED
+k4_case-rbyo_r3 LOST | 6 = 4 + 0 + 0 + 2 | 4 | 1 | True | L26 malformed -> ['FORM']; L29 SOFTWARE_BUG (right) -> ['HYPOTHESIS']
+k4_case-wkdu_r1 WON  | 7 = 5 + 0 + 2 + 0 | 3 | 2 | False | L31 SOFTWARE_BUG -> ['GOAL', 'SYMPTOM_AFTER']; L38 TWO_CAUSES (right) -> ACCEPTED
+k4_case-wkdu_r2 LOST | 7 = 3 + 0 + 2 + 2 | 3 | 1 | False | L23 MISCONFIGURATION -> ['GOAL', 'SYMPTOM_AFTER']; L39 MISCONFIGURATION -> ['HYPOTHESIS']
+k4_case-wkdu_r3 WON  | 6 = 5 + 0 + 1 + 0 | 4 | 1 | False | L24 MISCONFIGURATION -> ['GOAL', 'SYMPTOM_AFTER']; L36 TWO_CAUSES (right) -> ACCEPTED
+won {'charged': 31, 'no result': 2, 'informative': 26, 'turned back': 8, 'repeat': 3}
+lost {'charged': 68, 'no result': 4, 'turned back': 19, 'blind': 32, 'repeat': 17, 'informative': 15}
+
+k4: failed checks as recorded by the gate (full list, not only what the arm was told)
+k4_case-hzmo_r1:L39 MISCONFIGURATION (right) accepted=False failed=['HYPOTHESIS']
+k4_case-hzmo_r1:L52 MISCONFIGURATION (right) accepted=False failed=['HYPOTHESIS']
+k4_case-hzmo_r2:L42 MISCONFIGURATION (right) accepted=False failed=['HYPOTHESIS']
+k4_case-hzmo_r2:L58 MISCONFIGURATION (right) accepted=False failed=['HYPOTHESIS']
+k4_case-hzmo_r3:L31 MISCONFIGURATION (right) accepted=False failed=['FORM']
+k4_case-hzmo_r3:L35 MISCONFIGURATION (right) accepted=True failed=[]
+k4_case-nfgi_r1:L18 MISCONFIGURATION (right) accepted=True failed=[]
+k4_case-nfgi_r2:L38 MISCONFIGURATION (right) accepted=False failed=['HYPOTHESIS']
+k4_case-nfgi_r2:L48 MISCONFIGURATION (right) accepted=False failed=['HYPOTHESIS']
+k4_case-nfgi_r3:L32 MISCONFIGURATION (right) accepted=False failed=['HYPOTHESIS']
+k4_case-nfgi_r3:L45 MISCONFIGURATION (right) accepted=False failed=['HYPOTHESIS']
+k4_case-qvte_r1:L45 MISCONFIGURATION (wrong) accepted=False failed=['HYPOTHESIS']
+k4_case-qvte_r1:L52 MISCONFIGURATION (wrong) accepted=False failed=['HYPOTHESIS']
+k4_case-qvte_r2:L30 MISCONFIGURATION (wrong) accepted=False failed=['FORM']
+k4_case-qvte_r2:L40 MISCONFIGURATION (wrong) accepted=False failed=['RULE', 'VERSION_ONLY']
+k4_case-qvte_r3:L21 MISCONFIGURATION (wrong) accepted=False failed=['FORM']
+k4_case-qvte_r3:L34 MISCONFIGURATION (wrong) accepted=False failed=['RULE', 'VERSION_ONLY']
+k4_case-rbyo_r1:L18 SOFTWARE_BUG (right) accepted=False failed=['RIVAL']
+k4_case-rbyo_r1:L28 SOFTWARE_BUG (right) accepted=True failed=[]
+k4_case-rbyo_r2:L26 SOFTWARE_BUG (right) accepted=True failed=[]
+k4_case-rbyo_r3:L30 SOFTWARE_BUG (right) accepted=False failed=['HYPOTHESIS']
+k4_case-wkdu_r1:L32 SOFTWARE_BUG (wrong) accepted=False failed=['GOAL', 'SYMPTOM_AFTER', 'VERSION_ONLY']
+k4_case-wkdu_r1:L39 TWO_CAUSES (right) accepted=True failed=[]
+k4_case-wkdu_r2:L24 MISCONFIGURATION (wrong) accepted=False failed=['GOAL', 'SYMPTOM_AFTER']
+k4_case-wkdu_r2:L40 MISCONFIGURATION (wrong) accepted=False failed=['HYPOTHESIS']
+k4_case-wkdu_r3:L25 MISCONFIGURATION (wrong) accepted=False failed=['GOAL', 'SYMPTOM_AFTER']
+k4_case-wkdu_r3:L37 TWO_CAUSES (right) accepted=True failed=[]
+
+k3: failed checks as recorded by the gate (full list, not only what the arm was told)
+k3_case-hzmo_r1:L6 MISCONFIGURATION (right) accepted=False failed=['ACTIONS']
+k3_case-hzmo_r2:L6 SOFTWARE_BUG (wrong) accepted=False failed=['GOAL', 'SYMPTOM_AFTER', 'VERSION_ONLY']
+k3_case-hzmo_r3:L6 SOFTWARE_BUG (wrong) accepted=False failed=['FORM']
+k3_case-nfgi_r2:L6 MISCONFIGURATION (right) accepted=False failed=['ACTIONS']
+k3_case-nfgi_r3:L6 MISCONFIGURATION (right) accepted=False failed=['ACTIONS']
+k3_case-qvte_r1:L6 SOFTWARE_BUG (right) accepted=False failed=['RIVAL']
+k3_case-qvte_r2:L6 SOFTWARE_BUG (right) accepted=False failed=['RIVAL']
+k3_case-qvte_r3:L6 SOFTWARE_BUG (right) accepted=False failed=['RIVAL']
+k3_case-rbyo_r1:L6 SOFTWARE_BUG (right) accepted=False failed=['RIVAL']
+k3_case-rbyo_r2:L6 SOFTWARE_BUG (right) accepted=True failed=[]
+k3_case-rbyo_r3:L6 SOFTWARE_BUG (right) accepted=True failed=[]
+k3_case-wkdu_r1:L6 MISCONFIGURATION (wrong) accepted=False failed=['ACTIONS']
+k3_case-wkdu_r2:L6 MISCONFIGURATION (wrong) accepted=False failed=['ACTIONS']
+k3_case-wkdu_r3:L6 MISCONFIGURATION (wrong) accepted=False failed=['ACTIONS']
+
+writing calls in raw model answers, by tool_choice: is the request body filled?
+k2 required empty {} 7
+k2 required missing 1
+k3 required empty {} 9
+k3 required missing 1
+k4 auto filled 171
+probe_k4 auto filled 2
+probe_k4 required empty {} 1
+
+K4 turned back: 'statement' missing 13, id reused with other content 11; writing steps in any K4 symptom check: 0

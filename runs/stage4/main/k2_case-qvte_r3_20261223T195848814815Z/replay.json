@@ -1,0 +1,69 @@
+{
+ "case_id": "case-qvte",
+ "installed_version": "2.3.0",
+ "clock": "2026-12-16T15:00:00Z",
+ "status": "completed",
+ "verdict": "SOFTWARE_BUG",
+ "proposal": {
+  "verdict": "SOFTWARE_BUG",
+  "hypotheses": [
+   {
+    "id": "h1",
+    "statement": "Version 2.3.0 contains a bug where Kanban views of filtered projects incorrectly calculate task counts and bucket limits, showing empty columns with limit errors.",
+    "implies": "SOFTWARE_BUG",
+    "remedy": {
+     "actions": [
+      {
+       "kind": "VERSION",
+       "call": null,
+       "name": null,
+       "value": "2.4.0"
+      }
+     ]
+    },
+    "replaces": null
+   },
+   {
+    "id": "h2",
+    "statement": "The bucket limit on the Doing column is incorrectly set, causing a configuration error.",
+    "implies": "MISCONFIGURATION",
+    "remedy": {
+     "actions": [
+      {
+       "kind": "API",
+       "call": {
+        "method": "POST",
+        "path": "/projects/-2/views/20/buckets/15",
+        "body": {}
+       },
+       "name": null,
+       "value": null
+      }
+     ]
+    },
+    "replaces": null
+   }
+  ],
+  "chosen_id": "h1",
+  "rival_id": "h2",
+  "symptom_check": {
+   "description": "Kanban view shows Doing column with incorrect limit enforcement",
+   "steps": [
+    {
+     "method": "GET",
+     "path": "/projects/-2/views/20/tasks",
+     "body": null
+    }
+   ],
+   "present_when": [
+    {
+     "step": 0,
+     "path": "body",
+     "op": "contains",
+     "value": "limit"
+    }
+   ]
+  }
+ },
+ "expected": []
+}

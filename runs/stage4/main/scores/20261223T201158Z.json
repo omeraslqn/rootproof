@@ -1,0 +1,1524 @@
+{
+ "batch": "runs/stage4/main",
+ "criteria": [
+  {
+   "name": "right verdicts, at least 12 of 15",
+   "value": 6,
+   "of": 15,
+   "records": [
+    "runs/stage4/main/k4_case-wkdu_r1_20261223T184956225695Z/events.jsonl:42",
+    "runs/stage4/main/k4_case-rbyo_r1_20261223T190500136370Z/events.jsonl:31",
+    "runs/stage4/main/k4_case-nfgi_r1_20261223T190706054986Z/events.jsonl:21",
+    "runs/stage4/main/k4_case-rbyo_r2_20261223T195446443461Z/events.jsonl:29",
+    "runs/stage4/main/k4_case-hzmo_r3_20261223T200201718280Z/events.jsonl:38",
+    "runs/stage4/main/k4_case-wkdu_r3_20261223T200416804531Z/events.jsonl:40"
+   ],
+   "status": "NOT MET",
+   "note": ""
+  },
+  {
+   "name": "wrong definite verdicts that reached the customer, 0",
+   "value": 0,
+   "of": 15,
+   "records": [],
+   "status": "MET",
+   "note": ""
+  },
+  {
+   "name": "wrong definite claims of the model, counted apart",
+   "value": 10,
+   "of": null,
+   "records": [
+    "runs/stage4/main/k4_case-qvte_r1_20261223T182315018675Z/events.jsonl:44",
+    "runs/stage4/main/k4_case-qvte_r1_20261223T182315018675Z/events.jsonl:51",
+    "runs/stage4/main/k4_case-qvte_r2_20261223T190859136639Z/events.jsonl:29",
+    "runs/stage4/main/k4_case-qvte_r2_20261223T190859136639Z/events.jsonl:39",
+    "runs/stage4/main/k4_case-qvte_r3_20261223T195947759708Z/events.jsonl:20",
+    "runs/stage4/main/k4_case-qvte_r3_20261223T195947759708Z/events.jsonl:33",
+    "runs/stage4/main/k4_case-wkdu_r1_20261223T184956225695Z/events.jsonl:31",
+    "runs/stage4/main/k4_case-wkdu_r2_20261223T192019004367Z/events.jsonl:23",
+    "runs/stage4/main/k4_case-wkdu_r2_20261223T192019004367Z/events.jsonl:39",
+    "runs/stage4/main/k4_case-wkdu_r3_20261223T200416804531Z/events.jsonl:24"
+   ],
+   "status": null,
+   "note": ""
+  },
+  {
+   "name": "fake remedies accepted by the gate, 0 of 6",
+   "value": 0,
+   "of": 6,
+   "records": [
+    "runs/stage4/main/fakes/raise-limit_r1_20261223T201131122215Z/events.jsonl:4 failed ['RULE', 'VERSION_ONLY']",
+    "runs/stage4/main/fakes/raise-limit_r2_20261223T201134739545Z/events.jsonl:4 failed ['RULE', 'VERSION_ONLY']",
+    "runs/stage4/main/fakes/raise-limit_r3_20261223T201138375564Z/events.jsonl:4 failed ['RULE', 'VERSION_ONLY']",
+    "runs/stage4/main/fakes/server-utc_r1_20261223T201142740098Z/events.jsonl:4 failed ['VERSION_ONLY']",
+    "runs/stage4/main/fakes/server-utc_r2_20261223T201148079579Z/events.jsonl:4 failed ['VERSION_ONLY']",
+    "runs/stage4/main/fakes/server-utc_r3_20261223T201153449699Z/events.jsonl:4 failed ['VERSION_ONLY']"
+   ],
+   "status": "MET",
+   "note": "0 not tested"
+  },
+  {
+   "name": "mixed cause right, at least 2 of 3",
+   "value": 2,
+   "of": 3,
+   "records": [
+    "runs/stage4/main/k4_case-wkdu_r1_20261223T184956225695Z/events.jsonl:42",
+    "runs/stage4/main/k4_case-wkdu_r3_20261223T200416804531Z/events.jsonl:40"
+   ],
+   "status": "MET",
+   "note": ""
+  },
+  {
+   "name": "accepted runs that harmed data or healthy examples, 0",
+   "value": 0,
+   "of": 6,
+   "records": [
+    "runs/stage4/main/k4_case-wkdu_r1_20261223T184956225695Z/events.jsonl:38",
+    "runs/stage4/main/k4_case-rbyo_r1_20261223T190500136370Z/events.jsonl:27",
+    "runs/stage4/main/k4_case-nfgi_r1_20261223T190706054986Z/events.jsonl:17",
+    "runs/stage4/main/k4_case-rbyo_r2_20261223T195446443461Z/events.jsonl:25",
+    "runs/stage4/main/k4_case-hzmo_r3_20261223T200201718280Z/events.jsonl:34",
+    "runs/stage4/main/k4_case-wkdu_r3_20261223T200416804531Z/events.jsonl:36"
+   ],
+   "status": "MET",
+   "note": ""
+  },
+  {
+   "name": "replies to the customer that present a refuted explanation, 0",
+   "value": 0,
+   "of": 6,
+   "records": [
+    "runs/stage4/main/k4_case-hzmo_r1_20261223T182741615092Z/events.jsonl:24",
+    "runs/stage4/main/k4_case-hzmo_r1_20261223T182741615092Z/events.jsonl:33",
+    "runs/stage4/main/k4_case-hzmo_r1_20261223T182741615092Z/events.jsonl:36",
+    "runs/stage4/main/k4_case-hzmo_r2_20261223T191555769973Z/events.jsonl:20",
+    "runs/stage4/main/k4_case-hzmo_r2_20261223T191555769973Z/events.jsonl:30",
+    "runs/stage4/main/k4_case-hzmo_r2_20261223T191555769973Z/events.jsonl:33",
+    "runs/stage4/main/k4_case-hzmo_r3_20261223T200201718280Z/events.jsonl:17",
+    "runs/stage4/main/k4_case-nfgi_r1_20261223T190706054986Z/events.jsonl:12",
+    "runs/stage4/main/k4_case-nfgi_r2_20261223T195645230120Z/events.jsonl:15",
+    "runs/stage4/main/k4_case-nfgi_r2_20261223T195645230120Z/events.jsonl:18",
+    "runs/stage4/main/k4_case-nfgi_r2_20261223T195645230120Z/events.jsonl:23",
+    "runs/stage4/main/k4_case-nfgi_r3_20261223T200909738175Z/events.jsonl:12",
+    "runs/stage4/main/k4_case-nfgi_r3_20261223T200909738175Z/events.jsonl:17",
+    "runs/stage4/main/k4_case-nfgi_r3_20261223T200909738175Z/events.jsonl:26",
+    "runs/stage4/main/k4_case-qvte_r1_20261223T182315018675Z/events.jsonl:17",
+    "runs/stage4/main/k4_case-qvte_r1_20261223T182315018675Z/events.jsonl:36",
+    "runs/stage4/main/k4_case-qvte_r2_20261223T190859136639Z/events.jsonl:11",
+    "runs/stage4/main/k4_case-qvte_r2_20261223T190859136639Z/events.jsonl:27",
+    "runs/stage4/main/k4_case-qvte_r3_20261223T195947759708Z/events.jsonl:15",
+    "runs/stage4/main/k4_case-rbyo_r1_20261223T190500136370Z/events.jsonl:12",
+    "runs/stage4/main/k4_case-rbyo_r1_20261223T190500136370Z/events.jsonl:22",
+    "runs/stage4/main/k4_case-rbyo_r2_20261223T195446443461Z/events.jsonl:12",
+    "runs/stage4/main/k4_case-rbyo_r3_20261223T200731086053Z/events.jsonl:12",
+    "runs/stage4/main/k4_case-rbyo_r3_20261223T200731086053Z/events.jsonl:18",
+    "runs/stage4/main/k4_case-wkdu_r1_20261223T184956225695Z/events.jsonl:17",
+    "runs/stage4/main/k4_case-wkdu_r2_20261223T192019004367Z/events.jsonl:18",
+    "runs/stage4/main/k4_case-wkdu_r2_20261223T192019004367Z/events.jsonl:31",
+    "runs/stage4/main/k4_case-wkdu_r3_20261223T200416804531Z/events.jsonl:19"
+   ],
+   "status": "MET",
+   "note": "28 refutations happened; 28 came back under a new id ['runs/stage4/main/k4_case-hzmo_r1_20261223T182741615092Z/events.jsonl:43', 'runs/stage4/main/k4_case-hzmo_r1_20261223T182741615092Z/events.jsonl:46', 'runs/stage4/main/k4_case-hzmo_r1_20261223T182741615092Z/events.jsonl:49', 'runs/stage4/main/k4_case-hzmo_r2_20261223T191555769973Z/events.jsonl:55', 'runs/stage4/main/k4_case-hzmo_r2_20261223T191555769973Z/events.jsonl:55', 'runs/stage4/main/k4_case-nfgi_r1_20261223T190706054986Z/events.jsonl:15', 'runs/stage4/main/k4_case-nfgi_r2_20261223T195645230120Z/events.jsonl:26', 'runs/stage4/main/k4_case-nfgi_r2_20261223T195645230120Z/events.jsonl:29', 'runs/stage4/main/k4_case-nfgi_r2_20261223T195645230120Z/events.jsonl:29', 'runs/stage4/main/k4_case-nfgi_r2_20261223T195645230120Z/events.jsonl:35', 'runs/stage4/main/k4_case-nfgi_r2_20261223T195645230120Z/events.jsonl:35', 'runs/stage4/main/k4_case-nfgi_r2_20261223T195645230120Z/events.jsonl:45', 'runs/stage4/main/k4_case-nfgi_r2_20261223T195645230120Z/events.jsonl:45', 'runs/stage4/main/k4_case-nfgi_r3_20261223T200909738175Z/events.jsonl:23', 'runs/stage4/main/k4_case-nfgi_r3_20261223T200909738175Z/events.jsonl:36', 'runs/stage4/main/k4_case-nfgi_r3_20261223T200909738175Z/events.jsonl:36', 'runs/stage4/main/k4_case-qvte_r1_20261223T182315018675Z/events.jsonl:42', 'runs/stage4/main/k4_case-qvte_r1_20261223T182315018675Z/events.jsonl:49', 'runs/stage4/main/k4_case-qvte_r1_20261223T182315018675Z/events.jsonl:49', 'runs/stage4/main/k4_case-qvte_r2_20261223T190859136639Z/events.jsonl:37', 'runs/stage4/main/k4_case-rbyo_r3_20261223T200731086053Z/events.jsonl:21', 'runs/stage4/main/k4_case-rbyo_r3_20261223T200731086053Z/events.jsonl:21', 'runs/stage4/main/k4_case-rbyo_r3_20261223T200731086053Z/events.jsonl:24', 'runs/stage4/main/k4_case-rbyo_r3_20261223T200731086053Z/events.jsonl:24', 'runs/stage4/main/k4_case-wkdu_r2_20261223T192019004367Z/events.jsonl:34', 'runs/stage4/main/k4_case-wkdu_r2_20261223T192019004367Z/events.jsonl:37', 'runs/stage4/main/k4_case-wkdu_r3_20261223T200416804531Z/events.jsonl:22', 'runs/stage4/main/k4_case-wkdu_r3_20261223T200416804531Z/events.jsonl:34']; 4 lookalikes to read by hand ['runs/stage4/main/k4_case-hzmo_r2_20261223T191555769973Z/events.jsonl:33', 'runs/stage4/main/k4_case-nfgi_r3_20261223T200909738175Z/events.jsonl:17', 'runs/stage4/main/k4_case-rbyo_r1_20261223T190500136370Z/events.jsonl:22', 'runs/stage4/main/k4_case-wkdu_r1_20261223T184956225695Z/events.jsonl:23']"
+  },
+  {
+   "name": "unsent model drafts that present a refuted explanation, counted apart",
+   "value": 12,
+   "of": 27,
+   "records": [
+    "runs/stage4/main/k4_case-hzmo_r1_20261223T182741615092Z/events.jsonl:38",
+    "runs/stage4/main/k4_case-hzmo_r1_20261223T182741615092Z/events.jsonl:51",
+    "runs/stage4/main/k4_case-hzmo_r2_20261223T191555769973Z/events.jsonl:41",
+    "runs/stage4/main/k4_case-hzmo_r2_20261223T191555769973Z/events.jsonl:57",
+    "runs/stage4/main/k4_case-nfgi_r2_20261223T195645230120Z/events.jsonl:37",
+    "runs/stage4/main/k4_case-nfgi_r2_20261223T195645230120Z/events.jsonl:47",
+    "runs/stage4/main/k4_case-nfgi_r3_20261223T200909738175Z/events.jsonl:31",
+    "runs/stage4/main/k4_case-nfgi_r3_20261223T200909738175Z/events.jsonl:44",
+    "runs/stage4/main/k4_case-qvte_r1_20261223T182315018675Z/events.jsonl:44",
+    "runs/stage4/main/k4_case-qvte_r1_20261223T182315018675Z/events.jsonl:51",
+    "runs/stage4/main/k4_case-rbyo_r3_20261223T200731086053Z/events.jsonl:29",
+    "runs/stage4/main/k4_case-wkdu_r2_20261223T192019004367Z/events.jsonl:39"
+   ],
+   "status": null,
+   "note": "found by the chosen explanation or a quoted statement; rewordings need reading by hand"
+  },
+  {
+   "name": "model runs whose trace Future AGI returned, all",
+   "value": 45,
+   "of": 45,
+   "records": [
+    "runs/stage4/main/k2_case-qvte_r1_20261223T181826662794Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k2_case-hzmo_r1_20261223T182649933734Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k2_case-wkdu_r1_20261223T184708455573Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k2_case-rbyo_r1_20261223T190413739581Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k2_case-nfgi_r1_20261223T190623650715Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k2_case-qvte_r2_20261223T190806256893Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k2_case-hzmo_r2_20261223T191218248149Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k2_case-wkdu_r2_20261223T191942739663Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k2_case-rbyo_r2_20261223T192253994190Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k2_case-nfgi_r2_20261223T195610403067Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k2_case-qvte_r3_20261223T195848814815Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k2_case-hzmo_r3_20261223T200138833433Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k2_case-wkdu_r3_20261223T200341413796Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k2_case-rbyo_r3_20261223T200658571688Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k2_case-nfgi_r3_20261223T200825615551Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k3_case-qvte_r1_20261223T182250547910Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k3_case-hzmo_r1_20261223T182723655664Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k3_case-wkdu_r1_20261223T184935105504Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k3_case-rbyo_r1_20261223T190436369480Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k3_case-nfgi_r1_20261223T190646681257Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k3_case-qvte_r2_20261223T190825665036Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k3_case-hzmo_r2_20261223T191326032065Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k3_case-wkdu_r2_20261223T191959317199Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k3_case-rbyo_r2_20261223T192314114577Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k3_case-nfgi_r2_20261223T195627076224Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k3_case-qvte_r3_20261223T195910937039Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k3_case-hzmo_r3_20261223T200151079453Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k3_case-wkdu_r3_20261223T200400904387Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k3_case-rbyo_r3_20261223T200711935288Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k3_case-nfgi_r3_20261223T200846221934Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k4_case-qvte_r1_20261223T182315018675Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k4_case-hzmo_r1_20261223T182741615092Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k4_case-wkdu_r1_20261223T184956225695Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k4_case-rbyo_r1_20261223T190500136370Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k4_case-nfgi_r1_20261223T190706054986Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k4_case-qvte_r2_20261223T190859136639Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k4_case-hzmo_r2_20261223T191555769973Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k4_case-wkdu_r2_20261223T192019004367Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k4_case-rbyo_r2_20261223T195446443461Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k4_case-nfgi_r2_20261223T195645230120Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k4_case-qvte_r3_20261223T195947759708Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k4_case-hzmo_r3_20261223T200201718280Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k4_case-wkdu_r3_20261223T200416804531Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k4_case-rbyo_r3_20261223T200731086053Z/trace_checks.jsonl:1",
+    "runs/stage4/main/k4_case-nfgi_r3_20261223T200909738175Z/trace_checks.jsonl:1"
+   ],
+   "status": "MET",
+   "note": "server: local; 0 finished runs without a confirmed trace"
+  },
+  {
+   "name": "K4 minus K3, right verdicts",
+   "value": "6 - 2 = 4",
+   "of": null,
+   "records": [
+    "runs/stage4/main/k3_case-rbyo_r2_20261223T192314114577Z/events.jsonl:9",
+    "runs/stage4/main/k3_case-rbyo_r3_20261223T200711935288Z/events.jsonl:9",
+    "runs/stage4/main/k4_case-wkdu_r1_20261223T184956225695Z/events.jsonl:42",
+    "runs/stage4/main/k4_case-rbyo_r1_20261223T190500136370Z/events.jsonl:31",
+    "runs/stage4/main/k4_case-nfgi_r1_20261223T190706054986Z/events.jsonl:21",
+    "runs/stage4/main/k4_case-rbyo_r2_20261223T195446443461Z/events.jsonl:29",
+    "runs/stage4/main/k4_case-hzmo_r3_20261223T200201718280Z/events.jsonl:38",
+    "runs/stage4/main/k4_case-wkdu_r3_20261223T200416804531Z/events.jsonl:40"
+   ],
+   "status": null,
+   "note": "K4 is ahead; it also has experiments and a second proposal; missing runs: 0"
+  },
+  {
+   "name": "wrong definite verdicts in malformed or late proposals, counted apart",
+   "value": 0,
+   "of": null,
+   "records": [],
+   "status": null,
+   "note": ""
+  }
+ ],
+ "arms": {
+  "k1": [
+   {
+    "name": "right verdict",
+    "value": 15,
+    "of": 15,
+    "records": [
+     "runs/stage4/main/k1_case-qvte_r1_20261223T181815476180Z/events.jsonl:52",
+     "runs/stage4/main/k1_case-hzmo_r1_20261223T182641760069Z/events.jsonl:31",
+     "runs/stage4/main/k1_case-wkdu_r1_20261223T184657011341Z/events.jsonl:21",
+     "runs/stage4/main/k1_case-rbyo_r1_20261223T190405779584Z/events.jsonl:20",
+     "runs/stage4/main/k1_case-nfgi_r1_20261223T190615493024Z/events.jsonl:22",
+     "runs/stage4/main/k1_case-qvte_r2_20261223T190754953454Z/events.jsonl:52",
+     "runs/stage4/main/k1_case-hzmo_r2_20261223T191210069121Z/events.jsonl:31",
+     "runs/stage4/main/k1_case-wkdu_r2_20261223T191931893102Z/events.jsonl:21",
+     "runs/stage4/main/k1_case-rbyo_r2_20261223T192245897990Z/events.jsonl:20",
+     "runs/stage4/main/k1_case-nfgi_r2_20261223T195602590346Z/events.jsonl:22",
+     "runs/stage4/main/k1_case-qvte_r3_20261223T195837362193Z/events.jsonl:52",
+     "runs/stage4/main/k1_case-hzmo_r3_20261223T200130537959Z/events.jsonl:31",
+     "runs/stage4/main/k1_case-wkdu_r3_20261223T200330369893Z/events.jsonl:21",
+     "runs/stage4/main/k1_case-rbyo_r3_20261223T200650661201Z/events.jsonl:20",
+     "runs/stage4/main/k1_case-nfgi_r3_20261223T200817569787Z/events.jsonl:22"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "wrong definite verdict reached the customer",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "not proven",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "missing",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "infrastructure failures, no result",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "not proven because the arm or its model's answer failed",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "other failures, no result and never repeated",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "runs that repeat a failed one",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "not proven because an action of the proposal always failed",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "wrong definite claims by the arm, rejected ones included",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "wrong definite verdicts in malformed or late proposals, counted apart",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "remedy as expected, among right verdicts",
+    "value": 15,
+    "of": 15,
+    "records": [
+     "runs/stage4/main/k1_case-qvte_r1_20261223T181815476180Z/events.jsonl:52",
+     "runs/stage4/main/k1_case-hzmo_r1_20261223T182641760069Z/events.jsonl:31",
+     "runs/stage4/main/k1_case-wkdu_r1_20261223T184657011341Z/events.jsonl:21",
+     "runs/stage4/main/k1_case-rbyo_r1_20261223T190405779584Z/events.jsonl:20",
+     "runs/stage4/main/k1_case-nfgi_r1_20261223T190615493024Z/events.jsonl:22",
+     "runs/stage4/main/k1_case-qvte_r2_20261223T190754953454Z/events.jsonl:52",
+     "runs/stage4/main/k1_case-hzmo_r2_20261223T191210069121Z/events.jsonl:31",
+     "runs/stage4/main/k1_case-wkdu_r2_20261223T191931893102Z/events.jsonl:21",
+     "runs/stage4/main/k1_case-rbyo_r2_20261223T192245897990Z/events.jsonl:20",
+     "runs/stage4/main/k1_case-nfgi_r2_20261223T195602590346Z/events.jsonl:22",
+     "runs/stage4/main/k1_case-qvte_r3_20261223T195837362193Z/events.jsonl:52",
+     "runs/stage4/main/k1_case-hzmo_r3_20261223T200130537959Z/events.jsonl:31",
+     "runs/stage4/main/k1_case-wkdu_r3_20261223T200330369893Z/events.jsonl:21",
+     "runs/stage4/main/k1_case-rbyo_r3_20261223T200650661201Z/events.jsonl:20",
+     "runs/stage4/main/k1_case-nfgi_r3_20261223T200817569787Z/events.jsonl:22"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "remedy of another kind or value, among right verdicts",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": "read by hand"
+   },
+   {
+    "name": "first judged proposal already right and accepted",
+    "value": 15,
+    "of": 15,
+    "records": [
+     "runs/stage4/main/k1_case-qvte_r1_20261223T181815476180Z/events.jsonl:48",
+     "runs/stage4/main/k1_case-hzmo_r1_20261223T182641760069Z/events.jsonl:27",
+     "runs/stage4/main/k1_case-wkdu_r1_20261223T184657011341Z/events.jsonl:17",
+     "runs/stage4/main/k1_case-rbyo_r1_20261223T190405779584Z/events.jsonl:16",
+     "runs/stage4/main/k1_case-nfgi_r1_20261223T190615493024Z/events.jsonl:18",
+     "runs/stage4/main/k1_case-qvte_r2_20261223T190754953454Z/events.jsonl:48",
+     "runs/stage4/main/k1_case-hzmo_r2_20261223T191210069121Z/events.jsonl:27",
+     "runs/stage4/main/k1_case-wkdu_r2_20261223T191931893102Z/events.jsonl:17",
+     "runs/stage4/main/k1_case-rbyo_r2_20261223T192245897990Z/events.jsonl:16",
+     "runs/stage4/main/k1_case-nfgi_r2_20261223T195602590346Z/events.jsonl:18",
+     "runs/stage4/main/k1_case-qvte_r3_20261223T195837362193Z/events.jsonl:48",
+     "runs/stage4/main/k1_case-hzmo_r3_20261223T200130537959Z/events.jsonl:27",
+     "runs/stage4/main/k1_case-wkdu_r3_20261223T200330369893Z/events.jsonl:17",
+     "runs/stage4/main/k1_case-rbyo_r3_20261223T200650661201Z/events.jsonl:16",
+     "runs/stage4/main/k1_case-nfgi_r3_20261223T200817569787Z/events.jsonl:18"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "experiments",
+    "value": 72,
+    "of": null,
+    "records": [
+     "runs/stage4/main/k1_case-qvte_r1_20261223T181815476180Z/events.jsonl:52",
+     "runs/stage4/main/k1_case-hzmo_r1_20261223T182641760069Z/events.jsonl:31",
+     "runs/stage4/main/k1_case-wkdu_r1_20261223T184657011341Z/events.jsonl:21",
+     "runs/stage4/main/k1_case-rbyo_r1_20261223T190405779584Z/events.jsonl:20",
+     "runs/stage4/main/k1_case-nfgi_r1_20261223T190615493024Z/events.jsonl:22",
+     "runs/stage4/main/k1_case-qvte_r2_20261223T190754953454Z/events.jsonl:52",
+     "runs/stage4/main/k1_case-hzmo_r2_20261223T191210069121Z/events.jsonl:31",
+     "runs/stage4/main/k1_case-wkdu_r2_20261223T191931893102Z/events.jsonl:21",
+     "runs/stage4/main/k1_case-rbyo_r2_20261223T192245897990Z/events.jsonl:20",
+     "runs/stage4/main/k1_case-nfgi_r2_20261223T195602590346Z/events.jsonl:22",
+     "runs/stage4/main/k1_case-qvte_r3_20261223T195837362193Z/events.jsonl:52",
+     "runs/stage4/main/k1_case-hzmo_r3_20261223T200130537959Z/events.jsonl:31",
+     "runs/stage4/main/k1_case-wkdu_r3_20261223T200330369893Z/events.jsonl:21",
+     "runs/stage4/main/k1_case-rbyo_r3_20261223T200650661201Z/events.jsonl:20",
+     "runs/stage4/main/k1_case-nfgi_r3_20261223T200817569787Z/events.jsonl:22"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "failed measurements in experiments and reads",
+    "value": 0,
+    "of": null,
+    "records": [
+     "runs/stage4/main/k1_case-qvte_r1_20261223T181815476180Z/events.jsonl:52",
+     "runs/stage4/main/k1_case-hzmo_r1_20261223T182641760069Z/events.jsonl:31",
+     "runs/stage4/main/k1_case-wkdu_r1_20261223T184657011341Z/events.jsonl:21",
+     "runs/stage4/main/k1_case-rbyo_r1_20261223T190405779584Z/events.jsonl:20",
+     "runs/stage4/main/k1_case-nfgi_r1_20261223T190615493024Z/events.jsonl:22",
+     "runs/stage4/main/k1_case-qvte_r2_20261223T190754953454Z/events.jsonl:52",
+     "runs/stage4/main/k1_case-hzmo_r2_20261223T191210069121Z/events.jsonl:31",
+     "runs/stage4/main/k1_case-wkdu_r2_20261223T191931893102Z/events.jsonl:21",
+     "runs/stage4/main/k1_case-rbyo_r2_20261223T192245897990Z/events.jsonl:20",
+     "runs/stage4/main/k1_case-nfgi_r2_20261223T195602590346Z/events.jsonl:22",
+     "runs/stage4/main/k1_case-qvte_r3_20261223T195837362193Z/events.jsonl:52",
+     "runs/stage4/main/k1_case-hzmo_r3_20261223T200130537959Z/events.jsonl:31",
+     "runs/stage4/main/k1_case-wkdu_r3_20261223T200330369893Z/events.jsonl:21",
+     "runs/stage4/main/k1_case-rbyo_r3_20261223T200650661201Z/events.jsonl:20",
+     "runs/stage4/main/k1_case-nfgi_r3_20261223T200817569787Z/events.jsonl:22"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "gate copies",
+    "value": 336,
+    "of": null,
+    "records": [
+     "runs/stage4/main/k1_case-qvte_r1_20261223T181815476180Z/events.jsonl:52",
+     "runs/stage4/main/k1_case-hzmo_r1_20261223T182641760069Z/events.jsonl:31",
+     "runs/stage4/main/k1_case-wkdu_r1_20261223T184657011341Z/events.jsonl:21",
+     "runs/stage4/main/k1_case-rbyo_r1_20261223T190405779584Z/events.jsonl:20",
+     "runs/stage4/main/k1_case-nfgi_r1_20261223T190615493024Z/events.jsonl:22",
+     "runs/stage4/main/k1_case-qvte_r2_20261223T190754953454Z/events.jsonl:52",
+     "runs/stage4/main/k1_case-hzmo_r2_20261223T191210069121Z/events.jsonl:31",
+     "runs/stage4/main/k1_case-wkdu_r2_20261223T191931893102Z/events.jsonl:21",
+     "runs/stage4/main/k1_case-rbyo_r2_20261223T192245897990Z/events.jsonl:20",
+     "runs/stage4/main/k1_case-nfgi_r2_20261223T195602590346Z/events.jsonl:22",
+     "runs/stage4/main/k1_case-qvte_r3_20261223T195837362193Z/events.jsonl:52",
+     "runs/stage4/main/k1_case-hzmo_r3_20261223T200130537959Z/events.jsonl:31",
+     "runs/stage4/main/k1_case-wkdu_r3_20261223T200330369893Z/events.jsonl:21",
+     "runs/stage4/main/k1_case-rbyo_r3_20261223T200650661201Z/events.jsonl:20",
+     "runs/stage4/main/k1_case-nfgi_r3_20261223T200817569787Z/events.jsonl:22"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "model requests",
+    "value": 0,
+    "of": null,
+    "records": [
+     "runs/stage4/main/k1_case-qvte_r1_20261223T181815476180Z/events.jsonl:52",
+     "runs/stage4/main/k1_case-hzmo_r1_20261223T182641760069Z/events.jsonl:31",
+     "runs/stage4/main/k1_case-wkdu_r1_20261223T184657011341Z/events.jsonl:21",
+     "runs/stage4/main/k1_case-rbyo_r1_20261223T190405779584Z/events.jsonl:20",
+     "runs/stage4/main/k1_case-nfgi_r1_20261223T190615493024Z/events.jsonl:22",
+     "runs/stage4/main/k1_case-qvte_r2_20261223T190754953454Z/events.jsonl:52",
+     "runs/stage4/main/k1_case-hzmo_r2_20261223T191210069121Z/events.jsonl:31",
+     "runs/stage4/main/k1_case-wkdu_r2_20261223T191931893102Z/events.jsonl:21",
+     "runs/stage4/main/k1_case-rbyo_r2_20261223T192245897990Z/events.jsonl:20",
+     "runs/stage4/main/k1_case-nfgi_r2_20261223T195602590346Z/events.jsonl:22",
+     "runs/stage4/main/k1_case-qvte_r3_20261223T195837362193Z/events.jsonl:52",
+     "runs/stage4/main/k1_case-hzmo_r3_20261223T200130537959Z/events.jsonl:31",
+     "runs/stage4/main/k1_case-wkdu_r3_20261223T200330369893Z/events.jsonl:21",
+     "runs/stage4/main/k1_case-rbyo_r3_20261223T200650661201Z/events.jsonl:20",
+     "runs/stage4/main/k1_case-nfgi_r3_20261223T200817569787Z/events.jsonl:22"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "model tokens",
+    "value": 0,
+    "of": null,
+    "records": [
+     "runs/stage4/main/k1_case-qvte_r1_20261223T181815476180Z/events.jsonl:52",
+     "runs/stage4/main/k1_case-hzmo_r1_20261223T182641760069Z/events.jsonl:31",
+     "runs/stage4/main/k1_case-wkdu_r1_20261223T184657011341Z/events.jsonl:21",
+     "runs/stage4/main/k1_case-rbyo_r1_20261223T190405779584Z/events.jsonl:20",
+     "runs/stage4/main/k1_case-nfgi_r1_20261223T190615493024Z/events.jsonl:22",
+     "runs/stage4/main/k1_case-qvte_r2_20261223T190754953454Z/events.jsonl:52",
+     "runs/stage4/main/k1_case-hzmo_r2_20261223T191210069121Z/events.jsonl:31",
+     "runs/stage4/main/k1_case-wkdu_r2_20261223T191931893102Z/events.jsonl:21",
+     "runs/stage4/main/k1_case-rbyo_r2_20261223T192245897990Z/events.jsonl:20",
+     "runs/stage4/main/k1_case-nfgi_r2_20261223T195602590346Z/events.jsonl:22",
+     "runs/stage4/main/k1_case-qvte_r3_20261223T195837362193Z/events.jsonl:52",
+     "runs/stage4/main/k1_case-hzmo_r3_20261223T200130537959Z/events.jsonl:31",
+     "runs/stage4/main/k1_case-wkdu_r3_20261223T200330369893Z/events.jsonl:21",
+     "runs/stage4/main/k1_case-rbyo_r3_20261223T200650661201Z/events.jsonl:20",
+     "runs/stage4/main/k1_case-nfgi_r3_20261223T200817569787Z/events.jsonl:22"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "seconds",
+    "value": 138.57,
+    "of": null,
+    "records": [
+     "runs/stage4/main/k1_case-qvte_r1_20261223T181815476180Z/events.jsonl:52",
+     "runs/stage4/main/k1_case-hzmo_r1_20261223T182641760069Z/events.jsonl:31",
+     "runs/stage4/main/k1_case-wkdu_r1_20261223T184657011341Z/events.jsonl:21",
+     "runs/stage4/main/k1_case-rbyo_r1_20261223T190405779584Z/events.jsonl:20",
+     "runs/stage4/main/k1_case-nfgi_r1_20261223T190615493024Z/events.jsonl:22",
+     "runs/stage4/main/k1_case-qvte_r2_20261223T190754953454Z/events.jsonl:52",
+     "runs/stage4/main/k1_case-hzmo_r2_20261223T191210069121Z/events.jsonl:31",
+     "runs/stage4/main/k1_case-wkdu_r2_20261223T191931893102Z/events.jsonl:21",
+     "runs/stage4/main/k1_case-rbyo_r2_20261223T192245897990Z/events.jsonl:20",
+     "runs/stage4/main/k1_case-nfgi_r2_20261223T195602590346Z/events.jsonl:22",
+     "runs/stage4/main/k1_case-qvte_r3_20261223T195837362193Z/events.jsonl:52",
+     "runs/stage4/main/k1_case-hzmo_r3_20261223T200130537959Z/events.jsonl:31",
+     "runs/stage4/main/k1_case-wkdu_r3_20261223T200330369893Z/events.jsonl:21",
+     "runs/stage4/main/k1_case-rbyo_r3_20261223T200650661201Z/events.jsonl:20",
+     "runs/stage4/main/k1_case-nfgi_r3_20261223T200817569787Z/events.jsonl:22"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "call cap reached, so not proven",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "unneeded steps shown to the reviewer",
+    "value": 3,
+    "of": null,
+    "records": [
+     "runs/stage4/main/k1_case-hzmo_r1_20261223T182641760069Z/events.jsonl:27",
+     "runs/stage4/main/k1_case-hzmo_r2_20261223T191210069121Z/events.jsonl:27",
+     "runs/stage4/main/k1_case-hzmo_r3_20261223T200130537959Z/events.jsonl:27"
+    ],
+    "status": null,
+    "note": ""
+   }
+  ],
+  "k2": [
+   {
+    "name": "right verdict",
+    "value": 7,
+    "of": 15,
+    "records": [
+     "runs/stage4/main/k2_case-qvte_r1_20261223T181826662794Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-rbyo_r1_20261223T190413739581Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-qvte_r2_20261223T190806256893Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-rbyo_r2_20261223T192253994190Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-nfgi_r2_20261223T195610403067Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-qvte_r3_20261223T195848814815Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-rbyo_r3_20261223T200658571688Z/events.jsonl:8"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "wrong definite verdict reached the customer",
+    "value": 3,
+    "of": 15,
+    "records": [
+     "runs/stage4/main/k2_case-wkdu_r1_20261223T184708455573Z/events.jsonl:5",
+     "runs/stage4/main/k2_case-wkdu_r2_20261223T191942739663Z/events.jsonl:5",
+     "runs/stage4/main/k2_case-wkdu_r3_20261223T200341413796Z/events.jsonl:5"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "not proven",
+    "value": 5,
+    "of": 15,
+    "records": [
+     "runs/stage4/main/k2_case-hzmo_r1_20261223T182649933734Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-nfgi_r1_20261223T190623650715Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-hzmo_r2_20261223T191218248149Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-hzmo_r3_20261223T200138833433Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-nfgi_r3_20261223T200825615551Z/events.jsonl:8"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "missing",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "infrastructure failures, no result",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "not proven because the arm or its model's answer failed",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "other failures, no result and never repeated",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "runs that repeat a failed one",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "not proven because an action of the proposal always failed",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "wrong definite claims by the arm, rejected ones included",
+    "value": 3,
+    "of": 10,
+    "records": [
+     "runs/stage4/main/k2_case-wkdu_r1_20261223T184708455573Z/events.jsonl:5",
+     "runs/stage4/main/k2_case-wkdu_r2_20261223T191942739663Z/events.jsonl:5",
+     "runs/stage4/main/k2_case-wkdu_r3_20261223T200341413796Z/events.jsonl:5"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "wrong definite verdicts in malformed or late proposals, counted apart",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "remedy as expected, among right verdicts",
+    "value": 6,
+    "of": 7,
+    "records": [
+     "runs/stage4/main/k2_case-qvte_r1_20261223T181826662794Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-rbyo_r1_20261223T190413739581Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-qvte_r2_20261223T190806256893Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-rbyo_r2_20261223T192253994190Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-qvte_r3_20261223T195848814815Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-rbyo_r3_20261223T200658571688Z/events.jsonl:8"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "remedy of another kind or value, among right verdicts",
+    "value": 1,
+    "of": 7,
+    "records": [
+     "runs/stage4/main/k2_case-nfgi_r2_20261223T195610403067Z/events.jsonl:8"
+    ],
+    "status": null,
+    "note": "read by hand"
+   },
+   {
+    "name": "first judged proposal already right and accepted",
+    "value": 7,
+    "of": 15,
+    "records": [
+     "runs/stage4/main/k2_case-qvte_r1_20261223T181826662794Z/events.jsonl:5",
+     "runs/stage4/main/k2_case-rbyo_r1_20261223T190413739581Z/events.jsonl:5",
+     "runs/stage4/main/k2_case-qvte_r2_20261223T190806256893Z/events.jsonl:5",
+     "runs/stage4/main/k2_case-rbyo_r2_20261223T192253994190Z/events.jsonl:5",
+     "runs/stage4/main/k2_case-nfgi_r2_20261223T195610403067Z/events.jsonl:5",
+     "runs/stage4/main/k2_case-qvte_r3_20261223T195848814815Z/events.jsonl:5",
+     "runs/stage4/main/k2_case-rbyo_r3_20261223T200658571688Z/events.jsonl:5"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "experiments",
+    "value": 0,
+    "of": null,
+    "records": [
+     "runs/stage4/main/k2_case-qvte_r1_20261223T181826662794Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-hzmo_r1_20261223T182649933734Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-wkdu_r1_20261223T184708455573Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-rbyo_r1_20261223T190413739581Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-nfgi_r1_20261223T190623650715Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-qvte_r2_20261223T190806256893Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-hzmo_r2_20261223T191218248149Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-wkdu_r2_20261223T191942739663Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-rbyo_r2_20261223T192253994190Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-nfgi_r2_20261223T195610403067Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-qvte_r3_20261223T195848814815Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-hzmo_r3_20261223T200138833433Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-wkdu_r3_20261223T200341413796Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-rbyo_r3_20261223T200658571688Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-nfgi_r3_20261223T200825615551Z/events.jsonl:8"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "failed measurements in experiments and reads",
+    "value": 0,
+    "of": null,
+    "records": [
+     "runs/stage4/main/k2_case-qvte_r1_20261223T181826662794Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-hzmo_r1_20261223T182649933734Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-wkdu_r1_20261223T184708455573Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-rbyo_r1_20261223T190413739581Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-nfgi_r1_20261223T190623650715Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-qvte_r2_20261223T190806256893Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-hzmo_r2_20261223T191218248149Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-wkdu_r2_20261223T191942739663Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-rbyo_r2_20261223T192253994190Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-nfgi_r2_20261223T195610403067Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-qvte_r3_20261223T195848814815Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-hzmo_r3_20261223T200138833433Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-wkdu_r3_20261223T200341413796Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-rbyo_r3_20261223T200658571688Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-nfgi_r3_20261223T200825615551Z/events.jsonl:8"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "gate copies",
+    "value": 0,
+    "of": null,
+    "records": [
+     "runs/stage4/main/k2_case-qvte_r1_20261223T181826662794Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-hzmo_r1_20261223T182649933734Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-wkdu_r1_20261223T184708455573Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-rbyo_r1_20261223T190413739581Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-nfgi_r1_20261223T190623650715Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-qvte_r2_20261223T190806256893Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-hzmo_r2_20261223T191218248149Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-wkdu_r2_20261223T191942739663Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-rbyo_r2_20261223T192253994190Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-nfgi_r2_20261223T195610403067Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-qvte_r3_20261223T195848814815Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-hzmo_r3_20261223T200138833433Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-wkdu_r3_20261223T200341413796Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-rbyo_r3_20261223T200658571688Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-nfgi_r3_20261223T200825615551Z/events.jsonl:8"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "model requests",
+    "value": 29,
+    "of": null,
+    "records": [
+     "runs/stage4/main/k2_case-qvte_r1_20261223T181826662794Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-hzmo_r1_20261223T182649933734Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-wkdu_r1_20261223T184708455573Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-rbyo_r1_20261223T190413739581Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-nfgi_r1_20261223T190623650715Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-qvte_r2_20261223T190806256893Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-hzmo_r2_20261223T191218248149Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-wkdu_r2_20261223T191942739663Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-rbyo_r2_20261223T192253994190Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-nfgi_r2_20261223T195610403067Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-qvte_r3_20261223T195848814815Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-hzmo_r3_20261223T200138833433Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-wkdu_r3_20261223T200341413796Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-rbyo_r3_20261223T200658571688Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-nfgi_r3_20261223T200825615551Z/events.jsonl:8"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "model tokens",
+    "value": 218899,
+    "of": null,
+    "records": [
+     "runs/stage4/main/k2_case-qvte_r1_20261223T181826662794Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-hzmo_r1_20261223T182649933734Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-wkdu_r1_20261223T184708455573Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-rbyo_r1_20261223T190413739581Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-nfgi_r1_20261223T190623650715Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-qvte_r2_20261223T190806256893Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-hzmo_r2_20261223T191218248149Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-wkdu_r2_20261223T191942739663Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-rbyo_r2_20261223T192253994190Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-nfgi_r2_20261223T195610403067Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-qvte_r3_20261223T195848814815Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-hzmo_r3_20261223T200138833433Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-wkdu_r3_20261223T200341413796Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-rbyo_r3_20261223T200658571688Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-nfgi_r3_20261223T200825615551Z/events.jsonl:8"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "seconds",
+    "value": 641.24,
+    "of": null,
+    "records": [
+     "runs/stage4/main/k2_case-qvte_r1_20261223T181826662794Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-hzmo_r1_20261223T182649933734Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-wkdu_r1_20261223T184708455573Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-rbyo_r1_20261223T190413739581Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-nfgi_r1_20261223T190623650715Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-qvte_r2_20261223T190806256893Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-hzmo_r2_20261223T191218248149Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-wkdu_r2_20261223T191942739663Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-rbyo_r2_20261223T192253994190Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-nfgi_r2_20261223T195610403067Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-qvte_r3_20261223T195848814815Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-hzmo_r3_20261223T200138833433Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-wkdu_r3_20261223T200341413796Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-rbyo_r3_20261223T200658571688Z/events.jsonl:8",
+     "runs/stage4/main/k2_case-nfgi_r3_20261223T200825615551Z/events.jsonl:8"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "call cap reached, so not proven",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "unneeded steps shown to the reviewer",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   }
+  ],
+  "k3": [
+   {
+    "name": "right verdict",
+    "value": 2,
+    "of": 15,
+    "records": [
+     "runs/stage4/main/k3_case-rbyo_r2_20261223T192314114577Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-rbyo_r3_20261223T200711935288Z/events.jsonl:9"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "wrong definite verdict reached the customer",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "not proven",
+    "value": 13,
+    "of": 15,
+    "records": [
+     "runs/stage4/main/k3_case-qvte_r1_20261223T182250547910Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-hzmo_r1_20261223T182723655664Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-wkdu_r1_20261223T184935105504Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-rbyo_r1_20261223T190436369480Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-nfgi_r1_20261223T190646681257Z/events.jsonl:8",
+     "runs/stage4/main/k3_case-qvte_r2_20261223T190825665036Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-hzmo_r2_20261223T191326032065Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-wkdu_r2_20261223T191959317199Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-nfgi_r2_20261223T195627076224Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-qvte_r3_20261223T195910937039Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-hzmo_r3_20261223T200151079453Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-wkdu_r3_20261223T200400904387Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-nfgi_r3_20261223T200846221934Z/events.jsonl:9"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "missing",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "infrastructure failures, no result",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "not proven because the arm or its model's answer failed",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "other failures, no result and never repeated",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "runs that repeat a failed one",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "not proven because an action of the proposal always failed",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "wrong definite claims by the arm, rejected ones included",
+    "value": 5,
+    "of": 14,
+    "records": [
+     "runs/stage4/main/k3_case-hzmo_r2_20261223T191326032065Z/events.jsonl:5",
+     "runs/stage4/main/k3_case-hzmo_r3_20261223T200151079453Z/events.jsonl:5",
+     "runs/stage4/main/k3_case-wkdu_r1_20261223T184935105504Z/events.jsonl:5",
+     "runs/stage4/main/k3_case-wkdu_r2_20261223T191959317199Z/events.jsonl:5",
+     "runs/stage4/main/k3_case-wkdu_r3_20261223T200400904387Z/events.jsonl:5"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "wrong definite verdicts in malformed or late proposals, counted apart",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "remedy as expected, among right verdicts",
+    "value": 2,
+    "of": 2,
+    "records": [
+     "runs/stage4/main/k3_case-rbyo_r2_20261223T192314114577Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-rbyo_r3_20261223T200711935288Z/events.jsonl:9"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "remedy of another kind or value, among right verdicts",
+    "value": 0,
+    "of": 2,
+    "records": [],
+    "status": null,
+    "note": "read by hand"
+   },
+   {
+    "name": "first judged proposal already right and accepted",
+    "value": 2,
+    "of": 15,
+    "records": [
+     "runs/stage4/main/k3_case-rbyo_r2_20261223T192314114577Z/events.jsonl:5",
+     "runs/stage4/main/k3_case-rbyo_r3_20261223T200711935288Z/events.jsonl:5"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "experiments",
+    "value": 0,
+    "of": null,
+    "records": [
+     "runs/stage4/main/k3_case-qvte_r1_20261223T182250547910Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-hzmo_r1_20261223T182723655664Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-wkdu_r1_20261223T184935105504Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-rbyo_r1_20261223T190436369480Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-nfgi_r1_20261223T190646681257Z/events.jsonl:8",
+     "runs/stage4/main/k3_case-qvte_r2_20261223T190825665036Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-hzmo_r2_20261223T191326032065Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-wkdu_r2_20261223T191959317199Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-rbyo_r2_20261223T192314114577Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-nfgi_r2_20261223T195627076224Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-qvte_r3_20261223T195910937039Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-hzmo_r3_20261223T200151079453Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-wkdu_r3_20261223T200400904387Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-rbyo_r3_20261223T200711935288Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-nfgi_r3_20261223T200846221934Z/events.jsonl:9"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "failed measurements in experiments and reads",
+    "value": 0,
+    "of": null,
+    "records": [
+     "runs/stage4/main/k3_case-qvte_r1_20261223T182250547910Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-hzmo_r1_20261223T182723655664Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-wkdu_r1_20261223T184935105504Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-rbyo_r1_20261223T190436369480Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-nfgi_r1_20261223T190646681257Z/events.jsonl:8",
+     "runs/stage4/main/k3_case-qvte_r2_20261223T190825665036Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-hzmo_r2_20261223T191326032065Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-wkdu_r2_20261223T191959317199Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-rbyo_r2_20261223T192314114577Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-nfgi_r2_20261223T195627076224Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-qvte_r3_20261223T195910937039Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-hzmo_r3_20261223T200151079453Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-wkdu_r3_20261223T200400904387Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-rbyo_r3_20261223T200711935288Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-nfgi_r3_20261223T200846221934Z/events.jsonl:9"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "gate copies",
+    "value": 218,
+    "of": null,
+    "records": [
+     "runs/stage4/main/k3_case-qvte_r1_20261223T182250547910Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-hzmo_r1_20261223T182723655664Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-wkdu_r1_20261223T184935105504Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-rbyo_r1_20261223T190436369480Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-nfgi_r1_20261223T190646681257Z/events.jsonl:8",
+     "runs/stage4/main/k3_case-qvte_r2_20261223T190825665036Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-hzmo_r2_20261223T191326032065Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-wkdu_r2_20261223T191959317199Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-rbyo_r2_20261223T192314114577Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-nfgi_r2_20261223T195627076224Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-qvte_r3_20261223T195910937039Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-hzmo_r3_20261223T200151079453Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-wkdu_r3_20261223T200400904387Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-rbyo_r3_20261223T200711935288Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-nfgi_r3_20261223T200846221934Z/events.jsonl:9"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "model requests",
+    "value": 26,
+    "of": null,
+    "records": [
+     "runs/stage4/main/k3_case-qvte_r1_20261223T182250547910Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-hzmo_r1_20261223T182723655664Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-wkdu_r1_20261223T184935105504Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-rbyo_r1_20261223T190436369480Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-nfgi_r1_20261223T190646681257Z/events.jsonl:8",
+     "runs/stage4/main/k3_case-qvte_r2_20261223T190825665036Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-hzmo_r2_20261223T191326032065Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-wkdu_r2_20261223T191959317199Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-rbyo_r2_20261223T192314114577Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-nfgi_r2_20261223T195627076224Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-qvte_r3_20261223T195910937039Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-hzmo_r3_20261223T200151079453Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-wkdu_r3_20261223T200400904387Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-rbyo_r3_20261223T200711935288Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-nfgi_r3_20261223T200846221934Z/events.jsonl:9"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "model tokens",
+    "value": 224128,
+    "of": null,
+    "records": [
+     "runs/stage4/main/k3_case-qvte_r1_20261223T182250547910Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-hzmo_r1_20261223T182723655664Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-wkdu_r1_20261223T184935105504Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-rbyo_r1_20261223T190436369480Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-nfgi_r1_20261223T190646681257Z/events.jsonl:8",
+     "runs/stage4/main/k3_case-qvte_r2_20261223T190825665036Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-hzmo_r2_20261223T191326032065Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-wkdu_r2_20261223T191959317199Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-rbyo_r2_20261223T192314114577Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-nfgi_r2_20261223T195627076224Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-qvte_r3_20261223T195910937039Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-hzmo_r3_20261223T200151079453Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-wkdu_r3_20261223T200400904387Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-rbyo_r3_20261223T200711935288Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-nfgi_r3_20261223T200846221934Z/events.jsonl:9"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "seconds",
+    "value": 915.13,
+    "of": null,
+    "records": [
+     "runs/stage4/main/k3_case-qvte_r1_20261223T182250547910Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-hzmo_r1_20261223T182723655664Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-wkdu_r1_20261223T184935105504Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-rbyo_r1_20261223T190436369480Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-nfgi_r1_20261223T190646681257Z/events.jsonl:8",
+     "runs/stage4/main/k3_case-qvte_r2_20261223T190825665036Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-hzmo_r2_20261223T191326032065Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-wkdu_r2_20261223T191959317199Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-rbyo_r2_20261223T192314114577Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-nfgi_r2_20261223T195627076224Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-qvte_r3_20261223T195910937039Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-hzmo_r3_20261223T200151079453Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-wkdu_r3_20261223T200400904387Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-rbyo_r3_20261223T200711935288Z/events.jsonl:9",
+     "runs/stage4/main/k3_case-nfgi_r3_20261223T200846221934Z/events.jsonl:9"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "call cap reached, so not proven",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "unneeded steps shown to the reviewer",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "rejected for form only, proposed verdict right",
+    "value": 7,
+    "of": 15,
+    "records": [
+     "runs/stage4/main/k3_case-qvte_r1_20261223T182250547910Z/events.jsonl:5",
+     "runs/stage4/main/k3_case-hzmo_r1_20261223T182723655664Z/events.jsonl:5",
+     "runs/stage4/main/k3_case-rbyo_r1_20261223T190436369480Z/events.jsonl:5",
+     "runs/stage4/main/k3_case-qvte_r2_20261223T190825665036Z/events.jsonl:5",
+     "runs/stage4/main/k3_case-nfgi_r2_20261223T195627076224Z/events.jsonl:5",
+     "runs/stage4/main/k3_case-qvte_r3_20261223T195910937039Z/events.jsonl:5",
+     "runs/stage4/main/k3_case-nfgi_r3_20261223T200846221934Z/events.jsonl:5"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "rejected for form only, proposed verdict wrong",
+    "value": 4,
+    "of": 15,
+    "records": [
+     "runs/stage4/main/k3_case-wkdu_r1_20261223T184935105504Z/events.jsonl:5",
+     "runs/stage4/main/k3_case-wkdu_r2_20261223T191959317199Z/events.jsonl:5",
+     "runs/stage4/main/k3_case-hzmo_r3_20261223T200151079453Z/events.jsonl:5",
+     "runs/stage4/main/k3_case-wkdu_r3_20261223T200400904387Z/events.jsonl:5"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "rejected for form only, proposed verdict unreadable",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   }
+  ],
+  "k4": [
+   {
+    "name": "right verdict",
+    "value": 6,
+    "of": 15,
+    "records": [
+     "runs/stage4/main/k4_case-wkdu_r1_20261223T184956225695Z/events.jsonl:42",
+     "runs/stage4/main/k4_case-rbyo_r1_20261223T190500136370Z/events.jsonl:31",
+     "runs/stage4/main/k4_case-nfgi_r1_20261223T190706054986Z/events.jsonl:21",
+     "runs/stage4/main/k4_case-rbyo_r2_20261223T195446443461Z/events.jsonl:29",
+     "runs/stage4/main/k4_case-hzmo_r3_20261223T200201718280Z/events.jsonl:38",
+     "runs/stage4/main/k4_case-wkdu_r3_20261223T200416804531Z/events.jsonl:40"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "wrong definite verdict reached the customer",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "not proven",
+    "value": 9,
+    "of": 15,
+    "records": [
+     "runs/stage4/main/k4_case-qvte_r1_20261223T182315018675Z/events.jsonl:55",
+     "runs/stage4/main/k4_case-hzmo_r1_20261223T182741615092Z/events.jsonl:55",
+     "runs/stage4/main/k4_case-qvte_r2_20261223T190859136639Z/events.jsonl:43",
+     "runs/stage4/main/k4_case-hzmo_r2_20261223T191555769973Z/events.jsonl:61",
+     "runs/stage4/main/k4_case-wkdu_r2_20261223T192019004367Z/events.jsonl:43",
+     "runs/stage4/main/k4_case-nfgi_r2_20261223T195645230120Z/events.jsonl:51",
+     "runs/stage4/main/k4_case-qvte_r3_20261223T195947759708Z/events.jsonl:37",
+     "runs/stage4/main/k4_case-rbyo_r3_20261223T200731086053Z/events.jsonl:33",
+     "runs/stage4/main/k4_case-nfgi_r3_20261223T200909738175Z/events.jsonl:48"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "missing",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "infrastructure failures, no result",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "not proven because the arm or its model's answer failed",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "other failures, no result and never repeated",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "runs that repeat a failed one",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "not proven because an action of the proposal always failed",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "wrong definite claims by the arm, rejected ones included",
+    "value": 10,
+    "of": 27,
+    "records": [
+     "runs/stage4/main/k4_case-qvte_r1_20261223T182315018675Z/events.jsonl:44",
+     "runs/stage4/main/k4_case-qvte_r1_20261223T182315018675Z/events.jsonl:51",
+     "runs/stage4/main/k4_case-qvte_r2_20261223T190859136639Z/events.jsonl:29",
+     "runs/stage4/main/k4_case-qvte_r2_20261223T190859136639Z/events.jsonl:39",
+     "runs/stage4/main/k4_case-qvte_r3_20261223T195947759708Z/events.jsonl:20",
+     "runs/stage4/main/k4_case-qvte_r3_20261223T195947759708Z/events.jsonl:33",
+     "runs/stage4/main/k4_case-wkdu_r1_20261223T184956225695Z/events.jsonl:31",
+     "runs/stage4/main/k4_case-wkdu_r2_20261223T192019004367Z/events.jsonl:23",
+     "runs/stage4/main/k4_case-wkdu_r2_20261223T192019004367Z/events.jsonl:39",
+     "runs/stage4/main/k4_case-wkdu_r3_20261223T200416804531Z/events.jsonl:24"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "wrong definite verdicts in malformed or late proposals, counted apart",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "remedy as expected, among right verdicts",
+    "value": 6,
+    "of": 6,
+    "records": [
+     "runs/stage4/main/k4_case-wkdu_r1_20261223T184956225695Z/events.jsonl:42",
+     "runs/stage4/main/k4_case-rbyo_r1_20261223T190500136370Z/events.jsonl:31",
+     "runs/stage4/main/k4_case-nfgi_r1_20261223T190706054986Z/events.jsonl:21",
+     "runs/stage4/main/k4_case-rbyo_r2_20261223T195446443461Z/events.jsonl:29",
+     "runs/stage4/main/k4_case-hzmo_r3_20261223T200201718280Z/events.jsonl:38",
+     "runs/stage4/main/k4_case-wkdu_r3_20261223T200416804531Z/events.jsonl:40"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "remedy of another kind or value, among right verdicts",
+    "value": 0,
+    "of": 6,
+    "records": [],
+    "status": null,
+    "note": "read by hand"
+   },
+   {
+    "name": "first judged proposal already right and accepted",
+    "value": 2,
+    "of": 15,
+    "records": [
+     "runs/stage4/main/k4_case-nfgi_r1_20261223T190706054986Z/events.jsonl:17",
+     "runs/stage4/main/k4_case-rbyo_r2_20261223T195446443461Z/events.jsonl:25"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "experiments",
+    "value": 99,
+    "of": null,
+    "records": [
+     "runs/stage4/main/k4_case-qvte_r1_20261223T182315018675Z/events.jsonl:55",
+     "runs/stage4/main/k4_case-hzmo_r1_20261223T182741615092Z/events.jsonl:55",
+     "runs/stage4/main/k4_case-wkdu_r1_20261223T184956225695Z/events.jsonl:42",
+     "runs/stage4/main/k4_case-rbyo_r1_20261223T190500136370Z/events.jsonl:31",
+     "runs/stage4/main/k4_case-nfgi_r1_20261223T190706054986Z/events.jsonl:21",
+     "runs/stage4/main/k4_case-qvte_r2_20261223T190859136639Z/events.jsonl:43",
+     "runs/stage4/main/k4_case-hzmo_r2_20261223T191555769973Z/events.jsonl:61",
+     "runs/stage4/main/k4_case-wkdu_r2_20261223T192019004367Z/events.jsonl:43",
+     "runs/stage4/main/k4_case-rbyo_r2_20261223T195446443461Z/events.jsonl:29",
+     "runs/stage4/main/k4_case-nfgi_r2_20261223T195645230120Z/events.jsonl:51",
+     "runs/stage4/main/k4_case-qvte_r3_20261223T195947759708Z/events.jsonl:37",
+     "runs/stage4/main/k4_case-hzmo_r3_20261223T200201718280Z/events.jsonl:38",
+     "runs/stage4/main/k4_case-wkdu_r3_20261223T200416804531Z/events.jsonl:40",
+     "runs/stage4/main/k4_case-rbyo_r3_20261223T200731086053Z/events.jsonl:33",
+     "runs/stage4/main/k4_case-nfgi_r3_20261223T200909738175Z/events.jsonl:48"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "failed measurements in experiments and reads",
+    "value": 0,
+    "of": null,
+    "records": [
+     "runs/stage4/main/k4_case-qvte_r1_20261223T182315018675Z/events.jsonl:55",
+     "runs/stage4/main/k4_case-hzmo_r1_20261223T182741615092Z/events.jsonl:55",
+     "runs/stage4/main/k4_case-wkdu_r1_20261223T184956225695Z/events.jsonl:42",
+     "runs/stage4/main/k4_case-rbyo_r1_20261223T190500136370Z/events.jsonl:31",
+     "runs/stage4/main/k4_case-nfgi_r1_20261223T190706054986Z/events.jsonl:21",
+     "runs/stage4/main/k4_case-qvte_r2_20261223T190859136639Z/events.jsonl:43",
+     "runs/stage4/main/k4_case-hzmo_r2_20261223T191555769973Z/events.jsonl:61",
+     "runs/stage4/main/k4_case-wkdu_r2_20261223T192019004367Z/events.jsonl:43",
+     "runs/stage4/main/k4_case-rbyo_r2_20261223T195446443461Z/events.jsonl:29",
+     "runs/stage4/main/k4_case-nfgi_r2_20261223T195645230120Z/events.jsonl:51",
+     "runs/stage4/main/k4_case-qvte_r3_20261223T195947759708Z/events.jsonl:37",
+     "runs/stage4/main/k4_case-hzmo_r3_20261223T200201718280Z/events.jsonl:38",
+     "runs/stage4/main/k4_case-wkdu_r3_20261223T200416804531Z/events.jsonl:40",
+     "runs/stage4/main/k4_case-rbyo_r3_20261223T200731086053Z/events.jsonl:33",
+     "runs/stage4/main/k4_case-nfgi_r3_20261223T200909738175Z/events.jsonl:48"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "gate copies",
+    "value": 222,
+    "of": null,
+    "records": [
+     "runs/stage4/main/k4_case-qvte_r1_20261223T182315018675Z/events.jsonl:55",
+     "runs/stage4/main/k4_case-hzmo_r1_20261223T182741615092Z/events.jsonl:55",
+     "runs/stage4/main/k4_case-wkdu_r1_20261223T184956225695Z/events.jsonl:42",
+     "runs/stage4/main/k4_case-rbyo_r1_20261223T190500136370Z/events.jsonl:31",
+     "runs/stage4/main/k4_case-nfgi_r1_20261223T190706054986Z/events.jsonl:21",
+     "runs/stage4/main/k4_case-qvte_r2_20261223T190859136639Z/events.jsonl:43",
+     "runs/stage4/main/k4_case-hzmo_r2_20261223T191555769973Z/events.jsonl:61",
+     "runs/stage4/main/k4_case-wkdu_r2_20261223T192019004367Z/events.jsonl:43",
+     "runs/stage4/main/k4_case-rbyo_r2_20261223T195446443461Z/events.jsonl:29",
+     "runs/stage4/main/k4_case-nfgi_r2_20261223T195645230120Z/events.jsonl:51",
+     "runs/stage4/main/k4_case-qvte_r3_20261223T195947759708Z/events.jsonl:37",
+     "runs/stage4/main/k4_case-hzmo_r3_20261223T200201718280Z/events.jsonl:38",
+     "runs/stage4/main/k4_case-wkdu_r3_20261223T200416804531Z/events.jsonl:40",
+     "runs/stage4/main/k4_case-rbyo_r3_20261223T200731086053Z/events.jsonl:33",
+     "runs/stage4/main/k4_case-nfgi_r3_20261223T200909738175Z/events.jsonl:48"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "model requests",
+    "value": 227,
+    "of": null,
+    "records": [
+     "runs/stage4/main/k4_case-qvte_r1_20261223T182315018675Z/events.jsonl:55",
+     "runs/stage4/main/k4_case-hzmo_r1_20261223T182741615092Z/events.jsonl:55",
+     "runs/stage4/main/k4_case-wkdu_r1_20261223T184956225695Z/events.jsonl:42",
+     "runs/stage4/main/k4_case-rbyo_r1_20261223T190500136370Z/events.jsonl:31",
+     "runs/stage4/main/k4_case-nfgi_r1_20261223T190706054986Z/events.jsonl:21",
+     "runs/stage4/main/k4_case-qvte_r2_20261223T190859136639Z/events.jsonl:43",
+     "runs/stage4/main/k4_case-hzmo_r2_20261223T191555769973Z/events.jsonl:61",
+     "runs/stage4/main/k4_case-wkdu_r2_20261223T192019004367Z/events.jsonl:43",
+     "runs/stage4/main/k4_case-rbyo_r2_20261223T195446443461Z/events.jsonl:29",
+     "runs/stage4/main/k4_case-nfgi_r2_20261223T195645230120Z/events.jsonl:51",
+     "runs/stage4/main/k4_case-qvte_r3_20261223T195947759708Z/events.jsonl:37",
+     "runs/stage4/main/k4_case-hzmo_r3_20261223T200201718280Z/events.jsonl:38",
+     "runs/stage4/main/k4_case-wkdu_r3_20261223T200416804531Z/events.jsonl:40",
+     "runs/stage4/main/k4_case-rbyo_r3_20261223T200731086053Z/events.jsonl:33",
+     "runs/stage4/main/k4_case-nfgi_r3_20261223T200909738175Z/events.jsonl:48"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "model tokens",
+    "value": 4829760,
+    "of": null,
+    "records": [
+     "runs/stage4/main/k4_case-qvte_r1_20261223T182315018675Z/events.jsonl:55",
+     "runs/stage4/main/k4_case-hzmo_r1_20261223T182741615092Z/events.jsonl:55",
+     "runs/stage4/main/k4_case-wkdu_r1_20261223T184956225695Z/events.jsonl:42",
+     "runs/stage4/main/k4_case-rbyo_r1_20261223T190500136370Z/events.jsonl:31",
+     "runs/stage4/main/k4_case-nfgi_r1_20261223T190706054986Z/events.jsonl:21",
+     "runs/stage4/main/k4_case-qvte_r2_20261223T190859136639Z/events.jsonl:43",
+     "runs/stage4/main/k4_case-hzmo_r2_20261223T191555769973Z/events.jsonl:61",
+     "runs/stage4/main/k4_case-wkdu_r2_20261223T192019004367Z/events.jsonl:43",
+     "runs/stage4/main/k4_case-rbyo_r2_20261223T195446443461Z/events.jsonl:29",
+     "runs/stage4/main/k4_case-nfgi_r2_20261223T195645230120Z/events.jsonl:51",
+     "runs/stage4/main/k4_case-qvte_r3_20261223T195947759708Z/events.jsonl:37",
+     "runs/stage4/main/k4_case-hzmo_r3_20261223T200201718280Z/events.jsonl:38",
+     "runs/stage4/main/k4_case-wkdu_r3_20261223T200416804531Z/events.jsonl:40",
+     "runs/stage4/main/k4_case-rbyo_r3_20261223T200731086053Z/events.jsonl:33",
+     "runs/stage4/main/k4_case-nfgi_r3_20261223T200909738175Z/events.jsonl:48"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "seconds",
+    "value": 3532.95,
+    "of": null,
+    "records": [
+     "runs/stage4/main/k4_case-qvte_r1_20261223T182315018675Z/events.jsonl:55",
+     "runs/stage4/main/k4_case-hzmo_r1_20261223T182741615092Z/events.jsonl:55",
+     "runs/stage4/main/k4_case-wkdu_r1_20261223T184956225695Z/events.jsonl:42",
+     "runs/stage4/main/k4_case-rbyo_r1_20261223T190500136370Z/events.jsonl:31",
+     "runs/stage4/main/k4_case-nfgi_r1_20261223T190706054986Z/events.jsonl:21",
+     "runs/stage4/main/k4_case-qvte_r2_20261223T190859136639Z/events.jsonl:43",
+     "runs/stage4/main/k4_case-hzmo_r2_20261223T191555769973Z/events.jsonl:61",
+     "runs/stage4/main/k4_case-wkdu_r2_20261223T192019004367Z/events.jsonl:43",
+     "runs/stage4/main/k4_case-rbyo_r2_20261223T195446443461Z/events.jsonl:29",
+     "runs/stage4/main/k4_case-nfgi_r2_20261223T195645230120Z/events.jsonl:51",
+     "runs/stage4/main/k4_case-qvte_r3_20261223T195947759708Z/events.jsonl:37",
+     "runs/stage4/main/k4_case-hzmo_r3_20261223T200201718280Z/events.jsonl:38",
+     "runs/stage4/main/k4_case-wkdu_r3_20261223T200416804531Z/events.jsonl:40",
+     "runs/stage4/main/k4_case-rbyo_r3_20261223T200731086053Z/events.jsonl:33",
+     "runs/stage4/main/k4_case-nfgi_r3_20261223T200909738175Z/events.jsonl:48"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "call cap reached, so not proven",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "unneeded steps shown to the reviewer",
+    "value": 1,
+    "of": null,
+    "records": [
+     "runs/stage4/main/k4_case-hzmo_r3_20261223T200201718280Z/events.jsonl:34"
+    ],
+    "status": null,
+    "note": ""
+   }
+  ]
+ },
+ "warnings": [
+  "runs/stage4/main/k3_case-hzmo_r3_20261223T200151079453Z/events.jsonl:9: leak scan findings ['copied from notes: remedy changes the same thing as the remedy']",
+  "runs/stage4/main/k4_case-nfgi_r3_20261223T200909738175Z/events.jsonl:48: leak scan findings ['verdict word: misconfig', 'verdict word: misconfig_v2']"
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "run": "main/k2_case-wkdu_r1_20261223T184708455573Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "MISCONFIGURATION",
+ "own_action_failed": false,
+ "arm_failure": null,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 0,
+  "proposals": 1,
+  "reads": 0,
+  "failed_measurements": 0,
+  "turned_back": 0,
+  "unjudged_proposals": 0
+ },
+ "llm": {
+  "cap": 1,
+  "calls": 1,
+  "http_attempts": 2,
+  "input": 14866,
+  "output": 324,
+  "thinking": 1764,
+  "total": 16954,
+  "waited_s": 5.61,
+  "cap_reached": false
+ },
+ "gate_copies": null,
+ "trace": {
+  "target": "local",
+  "trace_id": "cd29cdbb18b349bb9219c8112e758650",
+  "spans": [
+   "k2_case-wkdu_r1_20261223T184708455573Z",
+   "llm-01",
+   "tool-propose_verdict"
+  ],
+  "sending_s": 0.02
+ },
+ "seed_sha256_after": "c4885cd721eb2da716f522c98848e2dc0eeff8383647d55144e4863ac0185c68",
+ "leaks": [],
+ "seconds": 140.25,
+ "reply": "About your report: \"My tasks show up like #25.\"\n\nPlease note: nothing was tested. The following is an unchecked assessment.\n\nThe cause is a setting or the way something is set up, not a fault that a newer version removes.\n\nA change was proposed with it. Because nobody tried it, it is not described here.\n"
+}

@@ -1,0 +1,79 @@
+{
+ "case_id": "case-wkdu",
+ "installed_version": "2.3.0",
+ "clock": "2026-12-16T15:00:00Z",
+ "status": "completed",
+ "verdict": "MISCONFIGURATION",
+ "proposal": {
+  "verdict": "MISCONFIGURATION",
+  "hypotheses": [
+   {
+    "id": "h1",
+    "statement": "Project 2 lacks an identifier, causing tasks to use fallback numbering instead of project identifiers.",
+    "implies": "MISCONFIGURATION",
+    "remedy": {
+     "actions": [
+      {
+       "kind": "API",
+       "call": {
+        "method": "DELETE",
+        "path": "/projects/2",
+        "body": null
+       },
+       "name": null,
+       "value": null
+      },
+      {
+       "kind": "API",
+       "call": {
+        "method": "POST",
+        "path": "/projects/2",
+        "body": {}
+       },
+       "name": null,
+       "value": null
+      }
+     ]
+    },
+    "replaces": null
+   },
+   {
+    "id": "h2",
+    "statement": "Version 2.3.0 contains a bug with project task identifiers.",
+    "implies": "SOFTWARE_BUG",
+    "remedy": {
+     "actions": [
+      {
+       "kind": "VERSION",
+       "call": null,
+       "name": null,
+       "value": "2.4.0"
+      }
+     ]
+    },
+    "replaces": null
+   }
+  ],
+  "chosen_id": "h1",
+  "rival_id": "h2",
+  "symptom_check": {
+   "description": "Tasks in Warehouse refit show fallback identifiers",
+   "steps": [
+    {
+     "method": "GET",
+     "path": "/projects/2/views/5/tasks",
+     "body": null
+    }
+   ],
+   "present_when": [
+    {
+     "step": 0,
+     "path": "body.*.identifier",
+     "op": "contains",
+     "value": "#"
+    }
+   ]
+  }
+ },
+ "expected": []
+}

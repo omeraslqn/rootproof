@@ -1,0 +1,72 @@
+{
+ "run": "main/k4_case-nfgi_r3_20261223T200909738175Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "NOT_PROVEN",
+ "own_action_failed": false,
+ "arm_failure": null,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 9,
+  "proposals": 2,
+  "reads": 1,
+  "failed_measurements": 0,
+  "turned_back": 2,
+  "unjudged_proposals": 0
+ },
+ "llm": {
+  "cap": 25,
+  "calls": 14,
+  "http_attempts": 16,
+  "input": 309659,
+  "output": 4045,
+  "thinking": 8330,
+  "total": 322034,
+  "waited_s": 72.38,
+  "cap_reached": false
+ },
+ "gate_copies": 0,
+ "trace": {
+  "target": "local",
+  "trace_id": "acd90df1010d4d78bcda7ccd0e75bea8",
+  "spans": [
+   "k4_case-nfgi_r3_20261223T200909738175Z",
+   "llm-01",
+   "tool-check_symptom",
+   "llm-02",
+   "tool-check_symptom",
+   "llm-03",
+   "tool-try_actions",
+   "llm-04",
+   "tool-read_state",
+   "llm-05",
+   "tool-try_actions",
+   "llm-06",
+   "tool-check_symptom",
+   "llm-07",
+   "tool-check_symptom",
+   "llm-08",
+   "tool-try_actions",
+   "llm-09",
+   "tool-try_version_or_restart",
+   "llm-10",
+   "tool-propose_verdict",
+   "llm-11",
+   "tool-check_symptom",
+   "llm-12",
+   "tool-try_version_or_restart",
+   "llm-13",
+   "tool-try_actions",
+   "llm-14",
+   "tool-propose_verdict"
+  ],
+  "sending_s": 0.02
+ },
+ "seed_sha256_after": "6e9c349452c512e180af4f0e6418b0c19d889578438f8eff47a07100e06f860b",
+ "leaks": [
+  "verdict word: misconfig",
+  "verdict word: misconfig_v2"
+ ],
+ "seconds": 128.0,
+ "reply": "About your report: \"My task for today is not in the filter.\"\n\nWe looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not help. Nothing was changed in your installation. A person will look at it next.\n"
+}

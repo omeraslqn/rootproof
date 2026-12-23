@@ -1,0 +1,1 @@
+{"target": "local", "api_url": "http://localhost:8000", "confirmed": true, "trace_id": "06b4d9176f624cd1981d1262182a53fa", "attempts": 5, "last_status": 200, "spans_on_server": ["k3_case-rbyo_r1_20261223T190436369480Z", "llm-01", "tool-propose_verdict"], "missing_spans": {}, "spans_expected": 3, "waited_s": 6.34, "checked_at": "2026-12-23T19:05:00+00:00"}

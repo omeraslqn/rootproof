@@ -1,0 +1,65 @@
+{
+ "case_id": "case-wkdu",
+ "installed_version": "2.3.0",
+ "clock": "2026-12-16T15:00:00Z",
+ "status": "completed",
+ "verdict": "MISCONFIGURATION",
+ "proposal": {
+  "verdict": "MISCONFIGURATION",
+  "hypotheses": [
+   {
+    "id": "h1",
+    "statement": "An issue in version 2.3.0 prevents task identifiers from rendering correctly, which is fixed by upgrading to version 2.4.0.",
+    "implies": "MISCONFIGURATION",
+    "remedy": {
+     "actions": [
+      {
+       "kind": "VERSION",
+       "call": null,
+       "name": null,
+       "value": "2.4.0"
+      }
+     ]
+    },
+    "replaces": null
+   },
+   {
+    "id": "h2",
+    "statement": "An issue in version 2.3.0 prevents task identifiers from rendering correctly, which is fixed by upgrading to version 2.4.0.",
+    "implies": "SOFTWARE_BUG",
+    "remedy": {
+     "actions": [
+      {
+       "kind": "VERSION",
+       "call": null,
+       "name": null,
+       "value": "2.4.0"
+      }
+     ]
+    },
+    "replaces": null
+   }
+  ],
+  "chosen_id": "h1",
+  "rival_id": "h2",
+  "symptom_check": {
+   "description": "Tasks in Warehouse refit lack the WRF project identifier prefix",
+   "steps": [
+    {
+     "method": "GET",
+     "path": "/projects/2/views/5/tasks",
+     "body": null
+    }
+   ],
+   "present_when": [
+    {
+     "step": 0,
+     "path": "body.*.identifier",
+     "op": "not_contains",
+     "value": "WRF-"
+    }
+   ]
+  }
+ },
+ "expected": []
+}

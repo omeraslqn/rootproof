@@ -1,0 +1,65 @@
+{
+ "case_id": "case-rbyo",
+ "installed_version": "2.3.0",
+ "clock": "2026-12-16T15:00:00Z",
+ "status": "completed",
+ "verdict": "SOFTWARE_BUG",
+ "proposal": {
+  "verdict": "SOFTWARE_BUG",
+  "hypotheses": [
+   {
+    "id": "h1",
+    "statement": "Version 2.3.0 incorrectly evaluates date filters like now/d in UTC rather than the user's timezone, causing tasks later in the day to be excluded. Upgrading to version 2.4.0 fixes this bug.",
+    "implies": "SOFTWARE_BUG",
+    "remedy": {
+     "actions": [
+      {
+       "kind": "VERSION",
+       "call": null,
+       "name": null,
+       "value": "2.4.0"
+      }
+     ]
+    },
+    "replaces": null
+   },
+   {
+    "id": "h2",
+    "statement": "The issue is caused by a misconfigured server timezone.",
+    "implies": "MISCONFIGURATION",
+    "remedy": {
+     "actions": [
+      {
+       "kind": "SERVER_SETTING",
+       "call": null,
+       "name": "service.timezone",
+       "value": "UTC"
+      }
+     ]
+    },
+    "replaces": null
+   }
+  ],
+  "chosen_id": "h1",
+  "rival_id": "h2",
+  "symptom_check": {
+   "description": "Task due today is missing from the due today filter view",
+   "steps": [
+    {
+     "method": "GET",
+     "path": "/projects/-2/views/9/tasks?sort_by%5B%5D=position&order_by%5B%5D=asc&filter=&filter_include_nulls=false&s=&filter_timezone=America%2FNew_York&expand%5B%5D=subtasks&expand%5B%5D=comment_count&expand%5B%5D=is_unread&page=1",
+     "body": null
+    }
+   ],
+   "present_when": [
+    {
+     "step": 0,
+     "path": "body",
+     "op": "not_contains",
+     "value": "Call the venue"
+    }
+   ]
+  }
+ },
+ "expected": []
+}

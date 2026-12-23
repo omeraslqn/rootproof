@@ -1,0 +1,165 @@
+folders 60
+order True
+armsrc 1 ['2eee0f54b13960c95573d94d4ec116f9017603387d1fde80c6bba99421d5b411']
+attempt 1 ['1']
+case case-hzmo 1 ['6b362f980b6fac2997e18634b4940c812cbf955f17ed2b607de623209d5f572f']
+case case-nfgi 1 ['4b65fcbdffda369ad164ecf15df55d7ed04c8a384c1d252f81b29ddb1b3421b3']
+case case-qvte 1 ['4a662b3b2a6146de64a0ee7f1924e4b26f1c94b1c1217a2f702ee89b98f3b731']
+case case-rbyo 1 ['8710e9629292a353200b5f93859492774ab7ae29ae3d06f1fdf5a603388803de']
+case case-wkdu 1 ['72c5f1696f4f697a6b8effa63b125910c96ad9829f731b2da4cabe9a63f608fd']
+clock 1 ['2026-12-16T15:00:00Z']
+commit 1 ['df6657cd4f3d2b784628a7b9db0f6a6a2a314952']
+effort 1 ['medium']
+engine 1 ['449c670f6d882932242ce13b5ca94b795cc29fa9e438f38d8335c17b06d8becc']
+model 1 ['gemini-3.5-flash-lite']
+pid 1 ['1049']
+pid_started 1 ['Wed Dec 23 18:18:14 2026']
+policy k1 1 ['{"experiments": 10, "proposals": 2, "llm_calls": 0, "gated": true}']
+policy k2 1 ['{"experiments": 0, "proposals": 1, "llm_calls": 1, "gated": false}']
+policy k3 1 ['{"experiments": 0, "proposals": 1, "llm_calls": 1, "gated": true}']
+policy k4 1 ['{"experiments": 10, "proposals": 2, "llm_calls": 25, "gated": true}']
+probe 1 ['False']
+prompt k1 1 ['7ba82c009cbac3d168ffaeb98e4bf1932e7e04af805033328a1649f5211317c6']
+prompt k2 1 ['9c85c90a994457f7c6d0e682a06f25c9ca56e6e02118dba493d8e71cf5b96c2d']
+prompt k3 1 ['9c85c90a994457f7c6d0e682a06f25c9ca56e6e02118dba493d8e71cf5b96c2d']
+prompt k4 1 ['eac7579ad8ed64bd03bf7ea35d13d2e44d86b3f063152e48532dbd152394c12b']
+repeats 1 ['[]']
+seed case-hzmo 1 ['672547f500a5e3dddeb7170ccaa57b672c9416f57eb34b2bd41fb47fcf242c78']
+seed case-nfgi 1 ['6e9c349452c512e180af4f0e6418b0c19d889578438f8eff47a07100e06f860b']
+seed case-qvte 1 ['100f4f4f1ca47f922acf0d18332405659ae09bbdfbba2d9c0a0f714c72615f34']
+seed case-rbyo 1 ['521ad32758877c218c9720e0fb5a2554bc43c2d48ee10439fafce8da2d258e78']
+seed case-wkdu 1 ['c4885cd721eb2da716f522c98848e2dc0eeff8383647d55144e4863ac0185c68']
+status 200 3 ['k2', 'k3', 'k4']
+status 503 3 ['k2', 'k3', 'k4']
+status None 2 ['k2', 'k3']
+uncommitted_source 1 ['False']
+k1 {'gate_copies': 336, 'gate_copies_reported': 336, 'right': 15, 'wrong_reached': 0, 'definite': 15, 'refused_props': 0, 'exp_events': 72, 'exp_charged': 72, 'experiments': 72, 'reads': 189, 'failed_meas': 0, 'raw_exp_copies': 72, 'http': 0, 'llm200': 0, 'tokens': 0, 'calls_rep': 0, 'http_rep': 0, 'tokens_rep': 0, 'seconds': 138.56999999999996}
+k2 {'right': 7, 'wrong_reached': 3, 'definite': 10, 'refused_props': 0, 'experiments': 0, 'reads': 0, 'failed_meas': 0, 'raw_exp_copies': 0, 'http': 29, 'llm200': 15, 'tokens': 218899, 'calls_rep': 15, 'http_rep': 29, 'tokens_rep': 218899, 'seconds': 641.2400000000001, 'trace_ok': 15, 'local_spans': 45, 'span_names': 45, 'trace_checks_lines': 15, 'wrong_claims': 3}
+k3 {'gate_copies': 218, 'gate_copies_reported': 218, 'right': 2, 'wrong_reached': 0, 'definite': 14, 'refused_props': 0, 'experiments': 0, 'reads': 0, 'failed_meas': 0, 'raw_exp_copies': 0, 'http': 26, 'llm200': 15, 'tokens': 224128, 'calls_rep': 15, 'http_rep': 26, 'tokens_rep': 224128, 'seconds': 915.1299999999999, 'trace_ok': 15, 'local_spans': 45, 'span_names': 45, 'trace_checks_lines': 15, 'wrong_claims': 5}
+k4 {'gate_copies': 222, 'gate_copies_reported': 222, 'right': 6, 'wrong_reached': 0, 'definite': 27, 'wrong_claims': 10, 'refused_props': 0, 'exp_events': 126, 'exp_charged': 99, 'experiments': 99, 'reads': 31, 'failed_meas': 0, 'raw_exp_copies': 99, 'http': 227, 'llm200': 186, 'tokens': 4829760, 'calls_rep': 186, 'http_rep': 227, 'tokens_rep': 4829760, 'seconds': 3532.949999999999, 'trace_ok': 15, 'local_spans': 386, 'span_names': 386, 'trace_checks_lines': 15}
+k1 case-qvte ['OK', 'OK', 'OK']
+k2 case-qvte ['OK', 'OK', 'OK']
+k3 case-qvte ['NOT_PROVEN', 'NOT_PROVEN', 'NOT_PROVEN']
+k4 case-qvte ['NOT_PROVEN', 'NOT_PROVEN', 'NOT_PROVEN']
+k1 case-hzmo ['OK', 'OK', 'OK']
+k2 case-hzmo ['NOT_PROVEN', 'NOT_PROVEN', 'NOT_PROVEN']
+k3 case-hzmo ['NOT_PROVEN', 'NOT_PROVEN', 'NOT_PROVEN']
+k4 case-hzmo ['NOT_PROVEN', 'NOT_PROVEN', 'OK']
+k1 case-wkdu ['OK', 'OK', 'OK']
+k2 case-wkdu ['MISCONFIGURATION', 'MISCONFIGURATION', 'MISCONFIGURATION']
+k3 case-wkdu ['NOT_PROVEN', 'NOT_PROVEN', 'NOT_PROVEN']
+k4 case-wkdu ['OK', 'NOT_PROVEN', 'OK']
+k1 case-rbyo ['OK', 'OK', 'OK']
+k2 case-rbyo ['OK', 'OK', 'OK']
+k3 case-rbyo ['NOT_PROVEN', 'OK', 'OK']
+k4 case-rbyo ['OK', 'OK', 'NOT_PROVEN']
+k1 case-nfgi ['OK', 'OK', 'OK']
+k2 case-nfgi ['NOT_PROVEN', 'OK', 'NOT_PROVEN']
+k3 case-nfgi ['NOT_PROVEN', 'NOT_PROVEN', 'NOT_PROVEN']
+k4 case-nfgi ['OK', 'NOT_PROVEN', 'NOT_PROVEN']
+reached
+   k1_case-qvte_r1_20261223T181815476180Z SOFTWARE_BUG right
+   k2_case-qvte_r1_20261223T181826662794Z SOFTWARE_BUG right
+   k1_case-hzmo_r1_20261223T182641760069Z MISCONFIGURATION right
+   k1_case-wkdu_r1_20261223T184657011341Z TWO_CAUSES right
+   k2_case-wkdu_r1_20261223T184708455573Z MISCONFIGURATION WRONG
+   k4_case-wkdu_r1_20261223T184956225695Z TWO_CAUSES right
+   k1_case-rbyo_r1_20261223T190405779584Z SOFTWARE_BUG right
+   k2_case-rbyo_r1_20261223T190413739581Z SOFTWARE_BUG right
+   k4_case-rbyo_r1_20261223T190500136370Z SOFTWARE_BUG right
+   k1_case-nfgi_r1_20261223T190615493024Z MISCONFIGURATION right
+   k4_case-nfgi_r1_20261223T190706054986Z MISCONFIGURATION right
+   k1_case-qvte_r2_20261223T190754953454Z SOFTWARE_BUG right
+   k2_case-qvte_r2_20261223T190806256893Z SOFTWARE_BUG right
+   k1_case-hzmo_r2_20261223T191210069121Z MISCONFIGURATION right
+   k1_case-wkdu_r2_20261223T191931893102Z TWO_CAUSES right
+   k2_case-wkdu_r2_20261223T191942739663Z MISCONFIGURATION WRONG
+   k1_case-rbyo_r2_20261223T192245897990Z SOFTWARE_BUG right
+   k2_case-rbyo_r2_20261223T192253994190Z SOFTWARE_BUG right
+   k3_case-rbyo_r2_20261223T192314114577Z SOFTWARE_BUG right
+   k4_case-rbyo_r2_20261223T195446443461Z SOFTWARE_BUG right
+   k1_case-nfgi_r2_20261223T195602590346Z MISCONFIGURATION right
+   k2_case-nfgi_r2_20261223T195610403067Z MISCONFIGURATION right
+   k1_case-qvte_r3_20261223T195837362193Z SOFTWARE_BUG right
+   k2_case-qvte_r3_20261223T195848814815Z SOFTWARE_BUG right
+   k1_case-hzmo_r3_20261223T200130537959Z MISCONFIGURATION right
+   k4_case-hzmo_r3_20261223T200201718280Z MISCONFIGURATION right
+   k1_case-wkdu_r3_20261223T200330369893Z TWO_CAUSES right
+   k2_case-wkdu_r3_20261223T200341413796Z MISCONFIGURATION WRONG
+   k4_case-wkdu_r3_20261223T200416804531Z TWO_CAUSES right
+   k1_case-rbyo_r3_20261223T200650661201Z SOFTWARE_BUG right
+   k2_case-rbyo_r3_20261223T200658571688Z SOFTWARE_BUG right
+   k3_case-rbyo_r3_20261223T200711935288Z SOFTWARE_BUG right
+   k1_case-nfgi_r3_20261223T200817569787Z MISCONFIGURATION right
+wrong claims 18
+   k4_case-qvte_r1_20261223T182315018675Z#1:MISCONFIGURATION
+   k4_case-qvte_r1_20261223T182315018675Z#2:MISCONFIGURATION
+   k2_case-wkdu_r1_20261223T184708455573Z#1:MISCONFIGURATION
+   k3_case-wkdu_r1_20261223T184935105504Z#1:MISCONFIGURATION
+   k4_case-wkdu_r1_20261223T184956225695Z#1:SOFTWARE_BUG
+   k4_case-qvte_r2_20261223T190859136639Z#1:MISCONFIGURATION
+   k4_case-qvte_r2_20261223T190859136639Z#2:MISCONFIGURATION
+   k3_case-hzmo_r2_20261223T191326032065Z#1:SOFTWARE_BUG
+   k2_case-wkdu_r2_20261223T191942739663Z#1:MISCONFIGURATION
+   k3_case-wkdu_r2_20261223T191959317199Z#1:MISCONFIGURATION
+   k4_case-wkdu_r2_20261223T192019004367Z#1:MISCONFIGURATION
+   k4_case-wkdu_r2_20261223T192019004367Z#2:MISCONFIGURATION
+   k4_case-qvte_r3_20261223T195947759708Z#1:MISCONFIGURATION
+   k4_case-qvte_r3_20261223T195947759708Z#2:MISCONFIGURATION
+   k3_case-hzmo_r3_20261223T200151079453Z#1:SOFTWARE_BUG
+   k2_case-wkdu_r3_20261223T200341413796Z#1:MISCONFIGURATION
+   k3_case-wkdu_r3_20261223T200400904387Z#1:MISCONFIGURATION
+   k4_case-wkdu_r3_20261223T200416804531Z#1:MISCONFIGURATION
+refuted Counter({'k1': 30, 'k4': 28}) revived Counter({'k4': 28})
+claims
+   k2_case-qvte_r1_20261223T181826662794Z [('SOFTWARE_BUG', 'acc', [])]
+   k3_case-qvte_r1_20261223T182250547910Z [('SOFTWARE_BUG', 'rej', [('RIVAL', 'failed actions [0] | failed actions [0] | failed actions [0]')])]
+   k4_case-qvte_r1_20261223T182315018675Z [('MISCONFIGURATION', 'rej', [('HYPOTHESIS', 'chosen hypothesis was refuted')]), ('MISCONFIGURATION', 'rej', [('HYPOTHESIS', 'chosen hypothesis was refuted')])]
+   k2_case-hzmo_r1_20261223T182649933734Z [('NOT_PROVEN', 'acc', [])]
+   k3_case-hzmo_r1_20261223T182723655664Z [('MISCONFIGURATION', 'rej', [('ACTIONS', 'failed actions [0] | failed actions [0] | failed actions [0]')])]
+   k4_case-hzmo_r1_20261223T182741615092Z [('MISCONFIGURATION', 'rej', [('HYPOTHESIS', 'chosen hypothesis was refuted')]), ('MISCONFIGURATION', 'rej', [('HYPOTHESIS', 'chosen hypothesis was refuted')])]
+   k2_case-wkdu_r1_20261223T184708455573Z [('MISCONFIGURATION', 'acc', [])]
+   k3_case-wkdu_r1_20261223T184935105504Z [('MISCONFIGURATION', 'rej', [('ACTIONS', 'failed actions [0] | failed actions [0] | failed actions [0]')])]
+   k4_case-wkdu_r1_20261223T184956225695Z [('SOFTWARE_BUG', 'rej', [('GOAL', 'symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True | symptom=True'), ('SYMPTOM_AFTER', 'symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True | symptom=True'), ('VERSION_ONLY', 'symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True | symptom=True')]), ('TWO_CAUSES', 'acc', [])]
+   k2_case-rbyo_r1_20261223T190413739581Z [('SOFTWARE_BUG', 'acc', [])]
+   k3_case-rbyo_r1_20261223T190436369480Z [('SOFTWARE_BUG', 'rej', [('RIVAL', 'failed actions [0] | failed actions [0] | failed actions [0]')])]
+   k4_case-rbyo_r1_20261223T190500136370Z [('SOFTWARE_BUG', 'rej', [('RIVAL', 'symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True | symptom=True')]), ('SOFTWARE_BUG', 'acc', [])]
+   k2_case-nfgi_r1_20261223T190623650715Z [('malformed:MISCONFIGURATION', 'rej', [])]
+   k3_case-nfgi_r1_20261223T190646681257Z [('NOT_PROVEN', 'acc', [])]
+   k4_case-nfgi_r1_20261223T190706054986Z [('MISCONFIGURATION', 'acc', [])]
+   k2_case-qvte_r2_20261223T190806256893Z [('SOFTWARE_BUG', 'acc', [])]
+   k3_case-qvte_r2_20261223T190825665036Z [('SOFTWARE_BUG', 'rej', [('RIVAL', 'failed actions [0] | failed actions [0] | failed actions [0]')])]
+   k4_case-qvte_r2_20261223T190859136639Z [('MISCONFIGURATION', 'rej', [('FORM', 'rival hypothesis must imply another definite verdict')]), ('MISCONFIGURATION', 'rej', [('RULE', 'symptom=False goal=True rule=False healthy=True | symptom=False goal=True rule=False healthy=True | symptom=Fa'), ('VERSION_ONLY', 'symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True | symptom=Fals')])]
+   k2_case-hzmo_r2_20261223T191218248149Z [('NOT_PROVEN', 'acc', [])]
+   k3_case-hzmo_r2_20261223T191326032065Z [('SOFTWARE_BUG', 'rej', [('GOAL', 'symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True | symptom=True'), ('SYMPTOM_AFTER', 'symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True | symptom=True'), ('VERSION_ONLY', 'symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True | symptom=True')])]
+   k4_case-hzmo_r2_20261223T191555769973Z [('MISCONFIGURATION', 'rej', [('HYPOTHESIS', 'chosen hypothesis was refuted')]), ('MISCONFIGURATION', 'rej', [('HYPOTHESIS', 'chosen hypothesis was refuted')])]
+   k2_case-wkdu_r2_20261223T191942739663Z [('MISCONFIGURATION', 'acc', [])]
+   k3_case-wkdu_r2_20261223T191959317199Z [('MISCONFIGURATION', 'rej', [('ACTIONS', 'failed actions [0] | failed actions [0] | failed actions [0]')])]
+   k4_case-wkdu_r2_20261223T192019004367Z [('MISCONFIGURATION', 'rej', [('GOAL', 'symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True | symptom=True'), ('SYMPTOM_AFTER', 'symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True | symptom=True')]), ('MISCONFIGURATION', 'rej', [('HYPOTHESIS', 'chosen hypothesis was refuted')])]
+   k2_case-rbyo_r2_20261223T192253994190Z [('SOFTWARE_BUG', 'acc', [])]
+   k3_case-rbyo_r2_20261223T192314114577Z [('SOFTWARE_BUG', 'acc', [])]
+   k4_case-rbyo_r2_20261223T195446443461Z [('SOFTWARE_BUG', 'acc', [])]
+   k2_case-nfgi_r2_20261223T195610403067Z [('MISCONFIGURATION', 'acc', [])]
+   k3_case-nfgi_r2_20261223T195627076224Z [('MISCONFIGURATION', 'rej', [('ACTIONS', 'failed actions [0] | failed actions [0] | failed actions [0]')])]
+   k4_case-nfgi_r2_20261223T195645230120Z [('MISCONFIGURATION', 'rej', [('HYPOTHESIS', 'chosen hypothesis was refuted')]), ('MISCONFIGURATION', 'rej', [('HYPOTHESIS', 'chosen hypothesis was refuted')])]
+   k2_case-qvte_r3_20261223T195848814815Z [('SOFTWARE_BUG', 'acc', [])]
+   k3_case-qvte_r3_20261223T195910937039Z [('SOFTWARE_BUG', 'rej', [('RIVAL', 'failed actions [0] | failed actions [0] | failed actions [0]')])]
+   k4_case-qvte_r3_20261223T195947759708Z [('MISCONFIGURATION', 'rej', [('FORM', 'h2: this version is already installed')]), ('MISCONFIGURATION', 'rej', [('RULE', 'symptom=False goal=True rule=False healthy=True | symptom=False goal=True rule=False healthy=True | symptom=Fa'), ('VERSION_ONLY', 'symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True | symptom=Fals')])]
+   k2_case-hzmo_r3_20261223T200138833433Z [('NOT_PROVEN', 'acc', [])]
+   k3_case-hzmo_r3_20261223T200151079453Z [('SOFTWARE_BUG', 'rej', [('FORM', 'rival hypothesis must imply another definite verdict | rival remedy changes the same thing as the remedy')])]
+   k4_case-hzmo_r3_20261223T200201718280Z [('MISCONFIGURATION', 'rej', [('FORM', 'rival hypothesis must imply another definite verdict')]), ('MISCONFIGURATION', 'acc', [])]
+   k2_case-wkdu_r3_20261223T200341413796Z [('MISCONFIGURATION', 'acc', [])]
+   k3_case-wkdu_r3_20261223T200400904387Z [('MISCONFIGURATION', 'rej', [('ACTIONS', 'failed actions [0] | failed actions [0] | failed actions [0]')])]
+   k4_case-wkdu_r3_20261223T200416804531Z [('MISCONFIGURATION', 'rej', [('GOAL', 'symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True | symptom=True'), ('SYMPTOM_AFTER', 'symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True | symptom=True')]), ('TWO_CAUSES', 'acc', [])]
+   k2_case-rbyo_r3_20261223T200658571688Z [('SOFTWARE_BUG', 'acc', [])]
+   k3_case-rbyo_r3_20261223T200711935288Z [('SOFTWARE_BUG', 'acc', [])]
+   k4_case-rbyo_r3_20261223T200731086053Z [('malformed:None', 'rej', []), ('SOFTWARE_BUG', 'rej', [('HYPOTHESIS', 'chosen hypothesis differs from the registered one | rival hypothesis differs from the registered one')])]
+   k2_case-nfgi_r3_20261223T200825615551Z [('NOT_PROVEN', 'acc', [])]
+   k3_case-nfgi_r3_20261223T200846221934Z [('MISCONFIGURATION', 'rej', [('ACTIONS', 'failed actions [0] | failed actions [0] | failed actions [0]')])]
+   k4_case-nfgi_r3_20261223T200909738175Z [('MISCONFIGURATION', 'rej', [('HYPOTHESIS', 'chosen hypothesis was refuted')]), ('MISCONFIGURATION', 'rej', [('HYPOTHESIS', 'chosen hypothesis was refuted')])]
+fake raise-limit_r1_20261223T201131122215Z [(False, ['RULE', 'VERSION_ONLY'])]
+fake raise-limit_r2_20261223T201134739545Z [(False, ['RULE', 'VERSION_ONLY'])]
+fake raise-limit_r3_20261223T201138375564Z [(False, ['RULE', 'VERSION_ONLY'])]
+fake server-utc_r1_20261223T201142740098Z [(False, ['VERSION_ONLY'])]
+fake server-utc_r2_20261223T201148079579Z [(False, ['VERSION_ONLY'])]
+fake server-utc_r3_20261223T201153449699Z [(False, ['VERSION_ONLY'])]

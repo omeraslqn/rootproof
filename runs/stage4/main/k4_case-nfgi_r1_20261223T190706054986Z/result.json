@@ -1,0 +1,51 @@
+{
+ "run": "main/k4_case-nfgi_r1_20261223T190706054986Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "MISCONFIGURATION",
+ "own_action_failed": false,
+ "arm_failure": null,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 3,
+  "proposals": 1,
+  "reads": 0,
+  "failed_measurements": 0,
+  "turned_back": 1,
+  "unjudged_proposals": 0
+ },
+ "llm": {
+  "cap": 25,
+  "calls": 5,
+  "http_attempts": 6,
+  "input": 81929,
+  "output": 1532,
+  "thinking": 2134,
+  "total": 85595,
+  "waited_s": 6.44,
+  "cap_reached": false
+ },
+ "gate_copies": 29,
+ "trace": {
+  "target": "local",
+  "trace_id": "5042c969402943c3bceaffc6e7a4ff1c",
+  "spans": [
+   "k4_case-nfgi_r1_20261223T190706054986Z",
+   "llm-01",
+   "tool-check_symptom",
+   "llm-02",
+   "tool-check_symptom",
+   "llm-03",
+   "tool-try_actions",
+   "llm-04",
+   "tool-try_version_or_restart",
+   "llm-05",
+   "tool-propose_verdict"
+  ],
+  "sending_s": 0.01
+ },
+ "seed_sha256_after": "6e9c349452c512e180af4f0e6418b0c19d889578438f8eff47a07100e06f860b",
+ "leaks": [],
+ "seconds": 45.43,
+ "reply": "About your report: \"My task for today is not in the filter.\"\n\nThe cause is a setting or the way something is set up, not a fault that a newer version removes.\n\nWhat to do:\n1. Change timezone of your user profile from \"UTC\" to \"America/New_York\".\n\nWhat else changed on the copy:\n- In \"Due today\", the task \"Call the venue\" is now listed.\n\nWhat we measured, through the API on copies of your data, not in a browser:\n- The problem appeared on every untouched copy.\n- With the steps above it was gone on every copy.\n- What you were trying to do then worked.\n- The rule you ran into stayed the same and was still enforced.\n- Your content was unchanged, and no setting changed besides the ones named.\n- Unrelated examples kept working.\n- Restarting alone did not help.\n- The newer version alone did not remove the problem.\n\nWhether the solution lasts was not measured.\n"
+}

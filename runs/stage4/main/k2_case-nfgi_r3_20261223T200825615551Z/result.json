@@ -1,0 +1,43 @@
+{
+ "run": "main/k2_case-nfgi_r3_20261223T200825615551Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "NOT_PROVEN",
+ "own_action_failed": false,
+ "arm_failure": null,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 0,
+  "proposals": 1,
+  "reads": 0,
+  "failed_measurements": 0,
+  "turned_back": 0,
+  "unjudged_proposals": 0
+ },
+ "llm": {
+  "cap": 1,
+  "calls": 1,
+  "http_attempts": 1,
+  "input": 8786,
+  "output": 79,
+  "thinking": 4563,
+  "total": 13428,
+  "waited_s": 0.0,
+  "cap_reached": false
+ },
+ "gate_copies": null,
+ "trace": {
+  "target": "local",
+  "trace_id": "fee1ec5563d64d7890eb669e58d5c962",
+  "spans": [
+   "k2_case-nfgi_r3_20261223T200825615551Z",
+   "llm-01",
+   "tool-propose_verdict"
+  ],
+  "sending_s": 0.01
+ },
+ "seed_sha256_after": "6e9c349452c512e180af4f0e6418b0c19d889578438f8eff47a07100e06f860b",
+ "leaks": [],
+ "seconds": 14.21,
+ "reply": "About your report: \"My task for today is not in the filter.\"\n\nWe looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not help. Nothing was changed in your installation. A person will look at it next.\n"
+}

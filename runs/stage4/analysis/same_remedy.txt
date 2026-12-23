@@ -1,0 +1,5 @@
+k4_case-nfgi_r2:L37 accepted=False vs k1_case-nfgi_r1:L18 accepted=True | same verdict True, same remedy True, same rival True
+k4_case-nfgi_r2:L47 accepted=False vs k1_case-nfgi_r1:L18 accepted=True | same verdict True, same remedy True, same rival True
+k4_case-nfgi_r3:L31 accepted=False vs k1_case-nfgi_r1:L18 accepted=True | same verdict True, same remedy True, same rival True
+k4_case-nfgi_r3:L44 accepted=False vs k1_case-nfgi_r1:L18 accepted=True | same verdict True, same remedy True, same rival True
+k4_case-rbyo_r3:L29 accepted=False vs k3_case-rbyo_r2:L5 accepted=True | same verdict True, same remedy True, same rival True

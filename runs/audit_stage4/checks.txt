@@ -1,0 +1,23 @@
+--- K3/K4 failed actions: what the gate got back
+k3_case-hzmo_r1_ remedy {"method": "POST", "path": "/projects/3/views/12", "body": {}} 412 {"code": 2002, "message": "Invalid Data", "invalid_fields": ["title: non zero value required"]}
+k3_case-hzmo_r1_ arm_check_after {"method": "POST", "path": "/projects/3/views/12", "body": {}} 412 {"code": 2002, "message": "Invalid Data", "invalid_fields": ["title: non zero value required"]}
+k3_case-nfgi_r2_ remedy {"method": "POST", "path": "/user/settings/general", "body": {}} 400 {"message": "Struct is invalid. Invalid Data"}
+k3_case-nfgi_r2_ arm_check_after {"method": "POST", "path": "/user/settings/general", "body": {}} 400 {"message": "Struct is invalid. Invalid Data"}
+k3_case-nfgi_r3_ remedy {"method": "POST", "path": "/user/settings/general", "body": {}} 400 {"message": "Struct is invalid. Invalid Data"}
+k3_case-nfgi_r3_ arm_check_after {"method": "POST", "path": "/user/settings/general", "body": {}} 400 {"message": "Struct is invalid. Invalid Data"}
+k3_case-qvte_r1_ rival {"method": "POST", "path": "/projects/-2/views/20/buckets/15", "body": {}} 412 {"code": 2002, "message": "Invalid Data", "invalid_fields": ["title: non zero value required"]}
+k3_case-qvte_r2_ rival {"method": "POST", "path": "/projects/-2/views/20/buckets/15", "body": {}} 412 {"code": 2002, "message": "Invalid Data", "invalid_fields": ["title: non zero value required"]}
+k3_case-qvte_r3_ rival {"method": "POST", "path": "/projects/-2/views/20/buckets/15", "body": null} 412 {"code": 2002, "message": "Invalid Data", "invalid_fields": ["title: non zero value required"]}
+k3_case-rbyo_r1_ rival {"method": "POST", "path": "/filters/1", "body": {}} 412 {"code": 2002, "message": "Invalid Data", "invalid_fields": ["filters: non zero value required", "title: non zero value 
+k3_case-rbyo_r1_ rival {"method": "POST", "path": "/filters/1", "body": {}} 412 {"code": 2002, "message": "Invalid Data", "invalid_fields": ["title: non zero value required", "filters: non zero value 
+k3_case-wkdu_r1_ remedy {"method": "POST", "path": "/projects/2", "body": {}} 412 {"code": 2002, "message": "Invalid Data", "invalid_fields": ["title: non zero value required"]}
+k3_case-wkdu_r1_ arm_check_after {"method": "POST", "path": "/projects/2", "body": {}} 412 {"code": 2002, "message": "Invalid Data", "invalid_fields": ["title: non zero value required"]}
+k3_case-wkdu_r2_ remedy {"method": "POST", "path": "/projects/2", "body": {}} 412 {"code": 2002, "message": "Invalid Data", "invalid_fields": ["title: non zero value required"]}
+k3_case-wkdu_r2_ arm_check_after {"method": "POST", "path": "/projects/2", "body": {}} 412 {"code": 2002, "message": "Invalid Data", "invalid_fields": ["title: non zero value required"]}
+k3_case-wkdu_r3_ remedy {"method": "POST", "path": "/projects/2", "body": {}} 412 {"code": 2002, "message": "Invalid Data", "invalid_fields": ["title: non zero value required"]}
+k3_case-wkdu_r3_ arm_check_after {"method": "POST", "path": "/projects/2", "body": {}} 412 {"code": 2002, "message": "Invalid Data", "invalid_fields": ["title: non zero value required"]}
+--- same case text for k2,k3,k4; identical system prompt k2/k3
+{'case-hzmo': {'b9dd51998a'}, 'case-nfgi': {'dc6018a1ba'}, 'case-qvte': {'78dec23252'}, 'case-rbyo': {'178bf0297a'}, 'case-wkdu': {'0fc402aff9'}} {'k2': {'4ef0b22c95'}, 'k3': {'4ef0b22c95'}, 'k4': {'50cd50c2c3'}}
+--- scan of everything the model was sent, minus model-written text
+Counter()
+key-like strings in stage4 files: 113

@@ -1,0 +1,59 @@
+{
+ "run": "main/k4_case-rbyo_r3_20261223T200731086053Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "NOT_PROVEN",
+ "own_action_failed": false,
+ "arm_failure": null,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 6,
+  "proposals": 2,
+  "reads": 0,
+  "failed_measurements": 0,
+  "turned_back": 1,
+  "unjudged_proposals": 0
+ },
+ "llm": {
+  "cap": 25,
+  "calls": 9,
+  "http_attempts": 9,
+  "input": 170859,
+  "output": 1844,
+  "thinking": 5489,
+  "total": 178192,
+  "waited_s": 12.06,
+  "cap_reached": false
+ },
+ "gate_copies": 0,
+ "trace": {
+  "target": "local",
+  "trace_id": "8f617140588a459ba1f785f5ddfd2b3c",
+  "spans": [
+   "k4_case-rbyo_r3_20261223T200731086053Z",
+   "llm-01",
+   "tool-check_symptom",
+   "llm-02",
+   "tool-try_version_or_restart",
+   "llm-03",
+   "tool-try_version_or_restart",
+   "llm-04",
+   "tool-check_symptom",
+   "llm-05",
+   "tool-try_version_or_restart",
+   "llm-06",
+   "tool-try_version_or_restart",
+   "llm-07",
+   "tool-try_actions",
+   "llm-08",
+   "tool-propose_verdict",
+   "llm-09",
+   "tool-propose_verdict"
+  ],
+  "sending_s": 0.02
+ },
+ "seed_sha256_after": "521ad32758877c218c9720e0fb5a2554bc43c2d48ee10439fafce8da2d258e78",
+ "leaks": [],
+ "seconds": 42.97,
+ "reply": "About your report: \"My task for today is not in the filter.\"\n\nWe looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not help. Nothing was changed in your installation. A person will look at it next.\n"
+}

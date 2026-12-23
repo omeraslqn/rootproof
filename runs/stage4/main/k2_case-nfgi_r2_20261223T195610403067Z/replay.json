@@ -1,0 +1,69 @@
+{
+ "case_id": "case-nfgi",
+ "installed_version": "2.3.0",
+ "clock": "2026-12-16T15:00:00Z",
+ "status": "completed",
+ "verdict": "MISCONFIGURATION",
+ "proposal": {
+  "verdict": "MISCONFIGURATION",
+  "hypotheses": [
+   {
+    "id": "h1",
+    "statement": "The user's timezone setting is incorrectly configured as UTC instead of America/New_York, causing local evening tasks to be excluded from the UTC-based Due today filter.",
+    "implies": "MISCONFIGURATION",
+    "remedy": {
+     "actions": [
+      {
+       "kind": "API",
+       "call": {
+        "method": "POST",
+        "path": "/user/settings/general",
+        "body": {}
+       },
+       "name": null,
+       "value": null
+      }
+     ]
+    },
+    "replaces": null
+   },
+   {
+    "id": "h2",
+    "statement": "Version 2.3.0 has a bug in timezone filter evaluation that is resolved in version 2.4.0.",
+    "implies": "SOFTWARE_BUG",
+    "remedy": {
+     "actions": [
+      {
+       "kind": "VERSION",
+       "call": null,
+       "name": null,
+       "value": "2.4.0"
+      }
+     ]
+    },
+    "replaces": null
+   }
+  ],
+  "chosen_id": "h1",
+  "rival_id": "h2",
+  "symptom_check": {
+   "description": "Task due today in local time is missing from the Due today list because of UTC timezone evaluation.",
+   "steps": [
+    {
+     "method": "GET",
+     "path": "/projects/-2/views/9/tasks?sort_by%5B%5D=position&order_by%5B%5D=asc&filter=&filter_include_nulls=false&s=&filter_timezone=UTC&expand%5B%5D=subtasks&expand%5B%5D=comment_count&expand%5B%5D=is_unread&page=1",
+     "body": null
+    }
+   ],
+   "present_when": [
+    {
+     "step": 0,
+     "path": "body",
+     "op": "not_contains",
+     "value": "Call the venue"
+    }
+   ]
+  }
+ },
+ "expected": []
+}

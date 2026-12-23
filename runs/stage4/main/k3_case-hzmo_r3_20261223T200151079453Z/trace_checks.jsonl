@@ -1,0 +1,1 @@
+{"target": "local", "api_url": "http://localhost:8000", "confirmed": true, "trace_id": "c111ac69571b4c40a13e4f09a4aea839", "attempts": 5, "last_status": 200, "spans_on_server": ["k3_case-hzmo_r3_20261223T200151079453Z", "llm-01", "tool-propose_verdict"], "missing_spans": {}, "spans_expected": 3, "waited_s": 6.22, "checked_at": "2026-12-23T20:02:01+00:00"}

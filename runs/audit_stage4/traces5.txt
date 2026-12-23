@@ -1,0 +1,7 @@
+target local http://localhost:8000
+k2_case-wkdu_r2_20261223T191942739663Z OK 004aa15b68764daeaea9d33f2515ee5e HTTP 200 spans 3 / 3 tokens server/raw 17345 17345
+k3_case-hzmo_r3_20261223T200151079453Z OK c111ac69571b4c40a13e4f09a4aea839 HTTP 200 spans 3 / 3 tokens server/raw 10994 10994
+k4_case-hzmo_r1_20261223T182741615092Z OK b38ba892a7454ce28600d9aeca5f0b80 HTTP 200 spans 35 / 35 tokens server/raw 450517 450517
+k4_case-nfgi_r3_20261223T200909738175Z OK acd90df1010d4d78bcda7ccd0e75bea8 HTTP 200 spans 29 / 29 tokens server/raw 322034 322034
+k4_case-wkdu_r1_20261223T184956225695Z OK 597970c6d35d423198f1f51604871c53 HTTP 200 spans 25 / 25 tokens server/raw 393771 393771
+5 of 5

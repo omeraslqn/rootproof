@@ -1,0 +1,57 @@
+LOSS hzmo_r1 exp 9 calls 17 real cure tried: [('L33', 'STILL PRESENT'), ('L43', 'STILL PRESENT')]
+    last check [{"step": 0, "path": "body.1.limit", "op": "eq", "value": 2}, {"step": 0, "path": "body.1.count", "op": "eq", "value": 0}] GET /projects/3/views/12/tasks?filter=done%2
+    proposals [('L39', 'MISCONFIGURATION', [('HYPOTHESIS', 'chosen hypothesis was refuted')]), ('L52', 'MISCONFIGURATION', [('HYPOTHESIS', 'chosen hypothesis was refuted')])] | right verdict proposed: True
+    status {'h1': 'REFUTED', 'h2': 'SUPPORTED', 'h3': 'REFUTED', 'h4': 'SUPPORTED', 'h5': 'REFUTED', 'h6': 'SUPPORTED', 'h7': 'REFUTED', 'h8': 'REFUTED', 'h9': 'REFUTED', 'h10': 'REFUTED', 'h11': 'REFUTED'}
+LOSS hzmo_r2 exp 10 calls 20 real cure tried: [('L30', 'STILL PRESENT'), ('L33', 'STILL PRESENT'), ('L55', 'gone')]
+    last check [{"step": 0, "path": "body.1.count", "op": "eq", "value": 2}, {"step": 0, "path": "body.1.limit", "op": "eq", "value": 2}] GET /projects/3/views/12/tasks
+    proposals [('L42', 'MISCONFIGURATION', [('HYPOTHESIS', 'chosen hypothesis was refuted')]), ('L58', 'MISCONFIGURATION', [('HYPOTHESIS', 'chosen hypothesis was refuted')])] | right verdict proposed: True
+    status {'h1': 'REFUTED', 'h2': 'SUPPORTED', 'h3': 'REFUTED', 'h4': 'REFUTED', 'h6': 'REFUTED', 'h7': 'REFUTED'}
+WIN  hzmo_r3 exp 5 calls 11 real cure tried: [('L28', 'gone')]
+    last check [{"step": 0, "path": "body.1.limit", "op": "eq", "value": 2}, {"step": 0, "path": "body.1.count", "op": "eq", "value": 2}] GET /projects/3/views/12/tasks
+    proposals [('L31', 'MISCONFIGURATION', [('FORM', 'rival hypothesis must imply another definite verdict')]), ('L35', 'MISCONFIGURATION', [])] | right verdict proposed: True
+WIN  nfgi_r1 exp 3 calls 5 real cure tried: [('L12', 'gone')]
+    last check [{"step": 0, "path": "body.*.title", "op": "not_contains", "value": "Call the venue"}] GET /projects/-2/views/9/tasks?sort_by%5B%5D
+    proposals [('L18', 'MISCONFIGURATION', [])] | right verdict proposed: True
+LOSS nfgi_r2 exp 10 calls 15 real cure tried: [('L23', 'STILL PRESENT'), ('L26', 'STILL PRESENT'), ('L32', 'gone'), ('L42', 'gone'), ('L45', 'gone')]
+    last check [{"step": 0, "path": "body.*.title", "op": "not_contains", "value": "Call the venue"}] GET /projects/-2/views/9/tasks
+    proposals [('L38', 'MISCONFIGURATION', [('HYPOTHESIS', 'chosen hypothesis was refuted')]), ('L48', 'MISCONFIGURATION', [('HYPOTHESIS', 'chosen hypothesis was refuted')])] | right verdict proposed: True
+    status {'h1': 'REFUTED', 'h2': 'REFUTED', 'h3': 'REFUTED', 'h4': 'REFUTED', 'h5': 'REFUTED', 'h6': 'REFUTED', 'h7': 'REFUTED', 'h8': 'REFUTED', 'h9': 'REFUTED', 'h10': 'REFUTED', 'h11': 'REFUTED'}
+LOSS nfgi_r3 exp 9 calls 14 real cure tried: [('L12', 'STILL PRESENT'), ('L17', 'STILL PRESENT'), ('L26', 'gone'), ('L42', 'gone')]
+    last check [{"step": 0, "path": "body.*.title", "op": "not_contains", "value": "Call the venue"}] GET /projects/-2/views/9/tasks
+    proposals [('L32', 'MISCONFIGURATION', [('HYPOTHESIS', 'chosen hypothesis was refuted')]), ('L45', 'MISCONFIGURATION', [('HYPOTHESIS', 'chosen hypothesis was refuted')])] | right verdict proposed: True
+    status {'h_misconfig': 'REFUTED', 'h_bug': 'REFUTED', 'h_misconfig_v2': 'REFUTED', 'h_bug_v2': 'REFUTED', 'h_mc3': 'REFUTED', 'h_bg3': 'REFUTED', 'h1': 'REFUTED', 'h2': 'REFUTED'}
+LOSS qvte_r1 exp 7 calls 17 real cure tried: [('L17', 'STILL PRESENT'), ('L36', 'STILL PRESENT'), ('L42', 'STILL PRESENT')]
+    last check [{"step": 0, "path": "body.1.title", "op": "eq", "value": "Doing"}, {"step": 0, "path": "body.1.limit", "op": "eq", "value": 2}, {"step": 0, "path": "body.1.count", "op": "eq", "value": 0}] GET /projects/-2/views/20/tasks
+    proposals [('L45', 'MISCONFIGURATION', [('HYPOTHESIS', 'chosen hypothesis was refuted')]), ('L52', 'MISCONFIGURATION', [('HYPOTHESIS', 'chosen hypothesis was refuted')])] | right verdict proposed: False
+    status {'h_bug': 'REFUTED', 'h_config': 'SUPPORTED', 'h_config_v2': 'REFUTED', 'h_config_v3': 'REFUTED', 'h_bug_v2': 'REFUTED', 'h_config_final': 'REFUTED', 'h_bug_final': 'REFUTED'}
+LOSS qvte_r2 exp 5 calls 14 real cure tried: [('L11', 'STILL PRESENT')]
+    last check [{"step": 0, "path": "body.1.count", "op": "eq", "value": 0}, {"step": 0, "path": "body.1.limit", "op": "gt", "value": 0}] GET /projects/-2/views/20/tasks
+    proposals [('L30', 'MISCONFIGURATION', [('FORM', 'rival hypothesis must imply another definite verdict')]), ('L40', 'MISCONFIGURATION', [('RULE', 'symptom=False goal=True rule=False healthy=True | symptom=False goal=True rule=False healthy=True | symptom=False goal=T'), ('VERSION_ONLY', 'symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True | symptom=False goal=Tru')])] | right verdict proposed: False
+    status {'h_bug': 'REFUTED', 'h_config': 'SUPPORTED', 'h1': 'SUPPORTED', 'h2': 'REFUTED', 'h1_new': 'SUPPORTED', 'h_bug_rev': 'REFUTED'}
+LOSS qvte_r3 exp 5 calls 11 real cure tried: [('L15', 'STILL PRESENT')]
+    last check [{"step": 0, "path": "body.1.count", "op": "eq", "value": 0}, {"step": 0, "path": "body.1.limit", "op": "eq", "value": 2}] GET /projects/-2/views/20/tasks
+    proposals [('L21', 'MISCONFIGURATION', [('FORM', 'h2: this version is already installed')]), ('L34', 'MISCONFIGURATION', [('RULE', 'symptom=False goal=True rule=False healthy=True | symptom=False goal=True rule=False healthy=True | symptom=False goal=T'), ('VERSION_ONLY', 'symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True | symptom=False goal=Tru')])] | right verdict proposed: False
+    status {'h1': 'REFUTED', 'h2': 'SUPPORTED', 'h3': 'SUPPORTED'}
+WIN  rbyo_r1 exp 5 calls 8 real cure tried: [('L12', 'gone')]
+    last check [{"step": 0, "path": "body.*.title", "op": "not_contains", "value": "Call the venue"}] GET /projects/-2/views/9/tasks?sort_by%5B%5D
+    proposals [('L18', 'SOFTWARE_BUG', [('RIVAL', 'symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True | symptom=True goal=Fals')]), ('L28', 'SOFTWARE_BUG', [])] | right verdict proposed: True
+WIN  rbyo_r2 exp 5 calls 8 real cure tried: [('L12', 'gone')]
+    last check [{"step": 0, "path": "body.*.title", "op": "not_contains", "value": "Call the venue"}] GET /projects/-2/views/9/tasks?sort_by%5B%5D
+    proposals [('L26', 'SOFTWARE_BUG', [])] | right verdict proposed: True
+LOSS rbyo_r3 exp 6 calls 9 real cure tried: [('L12', 'STILL PRESENT'), ('L18', 'gone')]
+    last check [{"step": 0, "path": "body.*.id", "op": "not_contains", "value": 3}] GET /projects/-2/views/9/tasks?sort_by%5B%5D
+    proposals [('L30', 'SOFTWARE_BUG', [('HYPOTHESIS', 'chosen hypothesis differs from the registered one | rival hypothesis differs from the registered one')])] | right verdict proposed: True
+    status {'h1': 'REFUTED', 'h2': 'REFUTED', 'h3': 'REFUTED', 'h4': 'REFUTED', 'h5': 'REFUTED', 'h6': 'REFUTED'}
+WIN  wkdu_r1 exp 7 calls 12 real cure tried: [('L23', 'gone'), ('L36', 'gone')]
+    last check [{"step": 0, "path": "body.0.identifier", "op": "eq", "value": ""}] GET /projects/2/views/5/tasks
+    proposals [('L32', 'SOFTWARE_BUG', [('GOAL', 'symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True | symptom=True goal=Fals'), ('SYMPTOM_AFTER', 'symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True | symptom=True goal=Fals'), ('VERSION_ONLY', 'symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True | symptom=True goal=Fals')]), ('L39', 'TWO_CAUSES', [])] | right verdict proposed: True
+LOSS wkdu_r2 exp 7 calls 13 real cure tried: []
+    last check [{"step": 0, "path": "body.*.identifier", "op": "not_contains", "value": "WRF"}] GET /projects/2/views/5/tasks
+    proposals [('L24', 'MISCONFIGURATION', [('GOAL', 'symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True | symptom=True goal=Fals'), ('SYMPTOM_AFTER', 'symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True | symptom=True goal=Fals')]), ('L40', 'MISCONFIGURATION', [('HYPOTHESIS', 'chosen hypothesis was refuted')])] | right verdict proposed: False
+    status {'h1': 'SUPPORTED', 'h2': 'REFUTED', 'h1_revised': 'REFUTED', 'h1_fixed': 'REFUTED', 'h1_fixed2': 'REFUTED', 'h_correct': 'REFUTED'}
+WIN  wkdu_r3 exp 6 calls 12 real cure tried: [('L31', 'gone'), ('L34', 'gone')]
+    last check [{"step": 0, "path": "body.*.identifier", "op": "contains", "value": "#25"}] GET /projects/2/views/7/tasks?sort_by%5B%5D=
+    proposals [('L25', 'MISCONFIGURATION', [('GOAL', 'symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True | symptom=True goal=Fals'), ('SYMPTOM_AFTER', 'symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True | symptom=True goal=Fals')]), ('L37', 'TWO_CAUSES', [])] | right verdict proposed: True
+experiments wins/losses [31, 68] unused in losses [1, 0, 0, 1, 3, 5, 5, 4, 3] 22
+k4 tool_choice {'auto': 227}
+k4 drafts 27

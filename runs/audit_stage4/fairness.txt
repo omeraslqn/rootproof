@@ -1,0 +1,39 @@
+== K3 rejected for RIVAL/ACTIONS/FORM: every check the gate ran
+k3_case-hzmo_r1_ MISCONFIGURATION False [('FORM', 'ok'), ('SYMPTOM_BEFORE', 'ok'), ('RIVAL', 'ok'), ('ACTIONS', 'NO')]
+k3_case-hzmo_r2_ SOFTWARE_BUG False [('FORM', 'ok'), ('SYMPTOM_BEFORE', 'ok'), ('RIVAL', 'ok'), ('ACTIONS', 'ok'), ('GOAL', 'NO'), ('SYMPTOM_AFTER', 'NO'), ('HEALTHY', 'ok'), ('DATA', 'ok'), ('RULE', 'ok'), ('RESTART_ONLY', 'ok'), ('VERSION_ONLY', 'NO'), ('PARTS', 'ok')]
+k3_case-hzmo_r3_ SOFTWARE_BUG False [('FORM', 'NO')]
+k3_case-nfgi_r2_ MISCONFIGURATION False [('FORM', 'ok'), ('SYMPTOM_BEFORE', 'ok'), ('RIVAL', 'ok'), ('ACTIONS', 'NO')]
+k3_case-nfgi_r3_ MISCONFIGURATION False [('FORM', 'ok'), ('SYMPTOM_BEFORE', 'ok'), ('RIVAL', 'ok'), ('ACTIONS', 'NO')]
+k3_case-qvte_r1_ SOFTWARE_BUG False [('FORM', 'ok'), ('SYMPTOM_BEFORE', 'ok'), ('RIVAL', 'NO'), ('ACTIONS', 'ok'), ('GOAL', 'ok'), ('SYMPTOM_AFTER', 'ok'), ('HEALTHY', 'ok'), ('DATA', 'ok'), ('MINIMAL', 'ok'), ('RULE', 'ok'), ('RESTART_ONLY', 'ok'), ('VERSION_ONLY', 'ok'), ('PARTS', 'ok')]
+k3_case-qvte_r2_ SOFTWARE_BUG False [('FORM', 'ok'), ('SYMPTOM_BEFORE', 'ok'), ('RIVAL', 'NO'), ('ACTIONS', 'ok'), ('GOAL', 'ok'), ('SYMPTOM_AFTER', 'ok'), ('HEALTHY', 'ok'), ('DATA', 'ok'), ('MINIMAL', 'ok'), ('RULE', 'ok'), ('RESTART_ONLY', 'ok'), ('VERSION_ONLY', 'ok'), ('PARTS', 'ok')]
+k3_case-qvte_r3_ SOFTWARE_BUG False [('FORM', 'ok'), ('SYMPTOM_BEFORE', 'ok'), ('RIVAL', 'NO'), ('ACTIONS', 'ok'), ('GOAL', 'ok'), ('SYMPTOM_AFTER', 'ok'), ('HEALTHY', 'ok'), ('DATA', 'ok'), ('MINIMAL', 'ok'), ('RULE', 'ok'), ('RESTART_ONLY', 'ok'), ('VERSION_ONLY', 'ok'), ('PARTS', 'ok')]
+k3_case-rbyo_r1_ SOFTWARE_BUG False [('FORM', 'ok'), ('SYMPTOM_BEFORE', 'ok'), ('RIVAL', 'NO'), ('ACTIONS', 'ok'), ('GOAL', 'ok'), ('SYMPTOM_AFTER', 'ok'), ('OTHER_TIMES', 'ok'), ('HEALTHY', 'ok'), ('DATA', 'ok'), ('MINIMAL', 'ok'), ('RULE', 'ok'), ('RESTART_ONLY', 'ok'), ('VERSION_ONLY', 'ok'), ('PARTS', 'ok')]
+k3_case-rbyo_r2_ SOFTWARE_BUG True [('FORM', 'ok'), ('SYMPTOM_BEFORE', 'ok'), ('RIVAL', 'ok'), ('ACTIONS', 'ok'), ('GOAL', 'ok'), ('SYMPTOM_AFTER', 'ok'), ('OTHER_TIMES', 'ok'), ('HEALTHY', 'ok'), ('DATA', 'ok'), ('MINIMAL', 'ok'), ('RULE', 'ok'), ('RESTART_ONLY', 'ok'), ('VERSION_ONLY', 'ok'), ('PARTS', 'ok')]
+k3_case-rbyo_r3_ SOFTWARE_BUG True [('FORM', 'ok'), ('SYMPTOM_BEFORE', 'ok'), ('RIVAL', 'ok'), ('ACTIONS', 'ok'), ('GOAL', 'ok'), ('SYMPTOM_AFTER', 'ok'), ('OTHER_TIMES', 'ok'), ('HEALTHY', 'ok'), ('DATA', 'ok'), ('MINIMAL', 'ok'), ('RULE', 'ok'), ('RESTART_ONLY', 'ok'), ('VERSION_ONLY', 'ok'), ('PARTS', 'ok')]
+k3_case-wkdu_r1_ MISCONFIGURATION False [('FORM', 'ok'), ('SYMPTOM_BEFORE', 'ok'), ('RIVAL', 'ok'), ('ACTIONS', 'NO')]
+k3_case-wkdu_r2_ MISCONFIGURATION False [('FORM', 'ok'), ('SYMPTOM_BEFORE', 'ok'), ('RIVAL', 'ok'), ('ACTIONS', 'NO')]
+k3_case-wkdu_r3_ MISCONFIGURATION False [('FORM', 'ok'), ('SYMPTOM_BEFORE', 'ok'), ('RIVAL', 'ok'), ('ACTIONS', 'NO')]
+== empty bodies in API actions the model wrote (raw responses)
+{'k2': {'propose_verdict empty': 8}, 'k3': {'propose_verdict empty': 10}, 'k4': {'check_symptom full': 36, 'try_version_or_restart full': 30, 'try_actions full': 104, 'propose_verdict full': 1}}
+== K4: refuted explanations that carry the TRUE verdict; K4 uncharged requests
+k4_case-hzmo_r1_ uncharged 3 refuted distinct 3 with true verdict 2 experiments where symptom vanished 2 [('e4', []), ('e11', [])]
+k4_case-hzmo_r2_ uncharged 3 refuted distinct 3 with true verdict 2 experiments where symptom vanished 3 [('e9', []), ('e11', []), ('e13', [('API', '/projects/3/views/12'), ('API', '/projects/3/views/12/buckets/10/tasks'), ('API', '/projects/3/views/12/buckets/10/tasks')])]
+k4_case-hzmo_r3_ uncharged 2 refuted distinct 1 with true verdict 0 experiments where symptom vanished 2 [('e6', [('API', '/projects/3/views/12/buckets/9')]), ('e7', [('API', '/projects/3/views/12/buckets/10/tasks'), ('API', '/projects/3/views/12/buckets/10/tasks')])]
+k4_case-nfgi_r1_ uncharged 1 refuted distinct 1 with true verdict 0 experiments where symptom vanished 1 [('e3', [('API', '/user/settings/general')])]
+k4_case-nfgi_r2_ uncharged 2 refuted distinct 3 with true verdict 2 experiments where symptom vanished 3 [('e9', [('API', '/user/settings/general')]), ('e11', [('API', '/user/settings/general')]), ('e12', [('API', '/user/settings/general')])]
+k4_case-nfgi_r3_ uncharged 2 refuted distinct 3 with true verdict 2 experiments where symptom vanished 2 [('e7', [('API', '/user/settings/general')]), ('e11', [('API', '/user/settings/general')])]
+k4_case-qvte_r1_ uncharged 5 refuted distinct 2 with true verdict 1 experiments where symptom vanished 2 [('e7', [('API', '/projects/-2/views/20/buckets/15')]), ('e12', [('API', '/projects/-2/views/20/buckets/15')])]
+k4_case-qvte_r2_ uncharged 1 refuted distinct 2 with true verdict 1 experiments where symptom vanished 2 [('e4', [('API', '/projects/-2/views/20/buckets/15')]), ('e6', [('API', '/projects/-2/views/20/buckets/15')])]
+k4_case-qvte_r3_ uncharged 1 refuted distinct 1 with true verdict 1 experiments where symptom vanished 2 [('e3', [('API', '/projects/-2/views/20/buckets/15')]), ('e6', [('API', '/projects/-2/views/20/buckets/15')])]
+k4_case-rbyo_r1_ uncharged 1 refuted distinct 2 with true verdict 0 experiments where symptom vanished 1 [('e3', [('VERSION', None)])]
+k4_case-rbyo_r2_ uncharged 1 refuted distinct 1 with true verdict 0 experiments where symptom vanished 1 [('e3', [('VERSION', None)])]
+k4_case-rbyo_r3_ uncharged 1 refuted distinct 2 with true verdict 1 experiments where symptom vanished 2 [('e5', [('VERSION', None)]), ('e7', [('SERVER_SETTING', None)])]
+k4_case-wkdu_r1_ uncharged 2 refuted distinct 1 with true verdict 0 experiments where symptom vanished 3 [('e5', [('VERSION', None)]), ('e6', [('API', '/projects/2'), ('VERSION', None)]), ('e9', [('API', '/projects/2'), ('VERSION', None)])]
+k4_case-wkdu_r2_ uncharged 1 refuted distinct 2 with true verdict 0 experiments where symptom vanished 1 [('e3', [('API', '/projects/2')])]
+k4_case-wkdu_r3_ uncharged 1 refuted distinct 1 with true verdict 0 experiments where symptom vanished 4 [('e2', []), ('e4', [('API', '/projects/2')]), ('e6', [('API', '/projects/2'), ('VERSION', None)]), ('e7', [('API', '/projects/2'), ('VERSION', None)])]
+refuted with true verdict 12
+== order of durations / gaps
+long k4_case-hzmo_r1_20261223T182741615092Z 1147.572 Counter({'200': 17, '503': 13})
+long k4_case-wkdu_r1_20261223T184956225695Z 845.375 Counter({'200': 12, '503': 8})
+long k3_case-rbyo_r2_20261223T192314114577Z 1889.048 Counter({'503': 5, 'None': 1, '200': 1})
+case-sensitive key shapes 0

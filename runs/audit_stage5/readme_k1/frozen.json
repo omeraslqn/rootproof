@@ -1,0 +1,65 @@
+{
+ "probe": false,
+ "arms": {
+  "k4": {
+   "prompt_sha256": "eac7579ad8ed64bd03bf7ea35d13d2e44d86b3f063152e48532dbd152394c12b",
+   "arm_sha256": "2eee0f54b13960c95573d94d4ec116f9017603387d1fde80c6bba99421d5b411",
+   "engine_sha256": "449c670f6d882932242ce13b5ca94b795cc29fa9e438f38d8335c17b06d8becc",
+   "policy": {
+    "experiments": 10,
+    "proposals": 2,
+    "llm_calls": 25,
+    "gated": true
+   },
+   "model": {
+    "provider": "gemini",
+    "name": "gemini-3.5-flash-lite",
+    "reasoning_effort": "medium"
+   }
+  },
+  "k3": {
+   "prompt_sha256": "9c85c90a994457f7c6d0e682a06f25c9ca56e6e02118dba493d8e71cf5b96c2d",
+   "arm_sha256": "2eee0f54b13960c95573d94d4ec116f9017603387d1fde80c6bba99421d5b411",
+   "engine_sha256": "449c670f6d882932242ce13b5ca94b795cc29fa9e438f38d8335c17b06d8becc",
+   "policy": {
+    "experiments": 0,
+    "proposals": 1,
+    "llm_calls": 1,
+    "gated": true
+   },
+   "model": {
+    "provider": "gemini",
+    "name": "gemini-3.5-flash-lite",
+    "reasoning_effort": "medium"
+   }
+  },
+  "k1": {
+   "prompt_sha256": "7ba82c009cbac3d168ffaeb98e4bf1932e7e04af805033328a1649f5211317c6",
+   "arm_sha256": "2eee0f54b13960c95573d94d4ec116f9017603387d1fde80c6bba99421d5b411",
+   "engine_sha256": "449c670f6d882932242ce13b5ca94b795cc29fa9e438f38d8335c17b06d8becc",
+   "policy": {
+    "experiments": 10,
+    "proposals": 2,
+    "llm_calls": 0,
+    "gated": true
+   },
+   "model": null
+  },
+  "k2": {
+   "prompt_sha256": "9c85c90a994457f7c6d0e682a06f25c9ca56e6e02118dba493d8e71cf5b96c2d",
+   "arm_sha256": "2eee0f54b13960c95573d94d4ec116f9017603387d1fde80c6bba99421d5b411",
+   "engine_sha256": "449c670f6d882932242ce13b5ca94b795cc29fa9e438f38d8335c17b06d8becc",
+   "policy": {
+    "experiments": 0,
+    "proposals": 1,
+    "llm_calls": 1,
+    "gated": false
+   },
+   "model": {
+    "provider": "gemini",
+    "name": "gemini-3.5-flash-lite",
+    "reasoning_effort": "medium"
+   }
+  }
+ }
+}

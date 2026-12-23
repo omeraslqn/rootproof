@@ -1,0 +1,43 @@
+{
+ "run": "main/k2_case-rbyo_r2_20261223T192253994190Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "SOFTWARE_BUG",
+ "own_action_failed": false,
+ "arm_failure": null,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 0,
+  "proposals": 1,
+  "reads": 0,
+  "failed_measurements": 0,
+  "turned_back": 0,
+  "unjudged_proposals": 0
+ },
+ "llm": {
+  "cap": 1,
+  "calls": 1,
+  "http_attempts": 2,
+  "input": 9160,
+  "output": 429,
+  "thinking": 2216,
+  "total": 11805,
+  "waited_s": 4.5,
+  "cap_reached": false
+ },
+ "gate_copies": null,
+ "trace": {
+  "target": "local",
+  "trace_id": "0200d510a4964663a75a862ebf8c1898",
+  "spans": [
+   "k2_case-rbyo_r2_20261223T192253994190Z",
+   "llm-01",
+   "tool-propose_verdict"
+  ],
+  "sending_s": 0.02
+ },
+ "seed_sha256_after": "521ad32758877c218c9720e0fb5a2554bc43c2d48ee10439fafce8da2d258e78",
+ "leaks": [],
+ "seconds": 16.84,
+ "reply": "About your report: \"My task for today is not in the filter.\"\n\nPlease note: nothing was tested. The following is an unchecked assessment.\n\nThe cause is a fault in version 2.3.0, not something you set up wrongly.\n\nA change was proposed with it. Because nobody tried it, it is not described here.\n"
+}

@@ -1,0 +1,43 @@
+{
+ "run": "main/k3_case-hzmo_r2_20261223T191326032065Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "NOT_PROVEN",
+ "own_action_failed": false,
+ "arm_failure": null,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 0,
+  "proposals": 1,
+  "reads": 0,
+  "failed_measurements": 0,
+  "turned_back": 0,
+  "unjudged_proposals": 0
+ },
+ "llm": {
+  "cap": 1,
+  "calls": 1,
+  "http_attempts": 5,
+  "input": 9797,
+  "output": 380,
+  "thinking": 3632,
+  "total": 13809,
+  "waited_s": 114.58,
+  "cap_reached": false
+ },
+ "gate_copies": 14,
+ "trace": {
+  "target": "local",
+  "trace_id": "a26338ef8c894b67b587c390b9ee7b7b",
+  "spans": [
+   "k3_case-hzmo_r2_20261223T191326032065Z",
+   "llm-01",
+   "tool-propose_verdict"
+  ],
+  "sending_s": 0.01
+ },
+ "seed_sha256_after": "672547f500a5e3dddeb7170ccaa57b672c9416f57eb34b2bd41fb47fcf242c78",
+ "leaks": [],
+ "seconds": 146.45,
+ "reply": "About your report: \"The Doing column is empty, but it says the limit is exceeded.\"\n\nWe looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not help. Nothing was changed in your installation. A person will look at it next.\n"
+}

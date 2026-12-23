@@ -1,0 +1,43 @@
+{
+ "run": "main/k2_case-qvte_r3_20261223T195848814815Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "SOFTWARE_BUG",
+ "own_action_failed": false,
+ "arm_failure": null,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 0,
+  "proposals": 1,
+  "reads": 0,
+  "failed_measurements": 0,
+  "turned_back": 0,
+  "unjudged_proposals": 0
+ },
+ "llm": {
+  "cap": 1,
+  "calls": 1,
+  "http_attempts": 1,
+  "input": 13932,
+  "output": 325,
+  "thinking": 4218,
+  "total": 18475,
+  "waited_s": 0.0,
+  "cap_reached": false
+ },
+ "gate_copies": null,
+ "trace": {
+  "target": "local",
+  "trace_id": "013ef0104bb64ee7b087ed3c19d05dc9",
+  "spans": [
+   "k2_case-qvte_r3_20261223T195848814815Z",
+   "llm-01",
+   "tool-propose_verdict"
+  ],
+  "sending_s": 0.01
+ },
+ "seed_sha256_after": "100f4f4f1ca47f922acf0d18332405659ae09bbdfbba2d9c0a0f714c72615f34",
+ "leaks": [],
+ "seconds": 15.77,
+ "reply": "About your report: \"The Doing column is empty, but it says the limit is exceeded.\"\n\nPlease note: nothing was tested. The following is an unchecked assessment.\n\nThe cause is a fault in version 2.3.0, not something you set up wrongly.\n\nA change was proposed with it. Because nobody tried it, it is not described here.\n"
+}
