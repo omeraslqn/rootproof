@@ -2,9 +2,9 @@
 
 23 Aralık 2026. Etiketler: ÇALIŞTIRILDI / OKUNDU / TAHMİN. Ham kayıt: `runs/stage0/futureagi_local/`.
 
-## Durum: KURULDU, ilk iz bekleniyor
+## Durum: KURULDU, gerçek izler API ile doğrulandı, arayüzde henüz görülmedi
 
-Yerel Future AGI v1.68.1 çalışıyor. ÇALIŞTIRILDI, 23 Aralık 2026 09.12-09.27 (2 saat sınırı içinde; `install_start.txt`, `install.txt`, çıkış 0). Hesap açılmadı, anahtar üretilmedi, **henüz gerçek iz gönderilmedi**.
+Yerel Future AGI v1.68.1 çalışıyor. ÇALIŞTIRILDI, 23 Aralık 2026 09.12-09.27 (2 saat sınırı içinde; `install_start.txt`, `install.txt`, çıkış 0). Hesabı ve anahtarları kullanıcı oluşturdu.
 
 | Ölçüm | Sonuç | Kayıt |
 |---|---|---|
@@ -34,6 +34,46 @@ FI_TRACES_URL=http://localhost:4318
 ```
 
 `vendor/future-agi/.env` ayrı bir dosyadır; ona dokunma.
+
+## Gerçek iz: yerel Future AGI (hedef `local`)
+
+**API'den geri okuma: ÇALIŞTIRILDI, 23 Aralık 2026 20.46.** `smoke_trace.py --roundtrip`, gerçek Gemini, 2 çağrı. Kayıt: `runs/stage0/smoke_trace_20261223T174552Z.json`.
+
+- Proje `eksik-sart-smoke`, iz `600fdc62238e4251ad921ffac139028e`. Span'ler: `smoke-run` (agent), `llm-call-1`, `llm-call-2` (llm), `tool-add_numbers` (tool).
+- Token: giriş 231, görünür çıkış 35, düşünme 49, toplam 315. Sunucunun özeti giriş, çıkış ve toplamda aynı; düşünme yalnız `gen_ai.usage.output_tokens.reasoning` özniteliğinde duruyor.
+- Yanıt biçimi varsayılanla aynı çıktı; bunun için kod değişmedi.
+- Bu 2 çağrı koşucunun kota defterine yazılmadı (`smoke_trace.py` defteri kullanmıyor).
+
+**Arayüz: DOĞRULANMADI.** Tarayıcı bölmesi giriş sayfasını gösterdi, giriş yapılmadı. Kullanıcı bakmalı:
+`http://localhost:3000/dashboard/observe/<masked-project-id>/trace/600fdc62-238e-4251-ad92-1ffac139028e` (yol kaynaktan okundu) ya da Tracing > `eksik-sart-smoke` > `smoke-run`.
+
+## Koşucunun iz yolu: betikli model, Gemini çağrısı yok
+
+Gerçek `src/runner` kodu, sahte model ve sahte kapı, ayrı proje `eksik-sart-trace-probe`. Sonuç değildir. Betik `probe_runner_trace.py`, kayıtlar `probe_runner_*/`. ÇALIŞTIRILDI
+
+| Sunucu | Koşu | Kol süresi | Koldan sonra bekleme | Geri okuma | Kayıt |
+|---|---|---|---|---|---|
+| açık | tamamlandı | 5,0 sn | 0,05 sn | 6,3 sn | `confirmed: true`, 4 span |
+| kapalı | tamamlandı | 5,0 sn | 15 sn | 60 sn, düzeltmeden sonra 6 sn | `confirmed: false`, `ConnectionError` |
+| yanıtsız | tamamlandı | 5,0 sn | 20 sn | 83 sn, düzeltmeden sonra 36 sn | `confirmed: false`, `ReadTimeout` |
+
+- Sunucu sorunu koşuyu bozmuyor ve kolu yavaşlatmıyor; koşudan sonraki beklemeyi uzatıyor. Hata `trace_checks.jsonl` içinde. Span'ler her durumda `spans.jsonl` dosyasında.
+- Düzeltme (`src/llm/tracing.py`): sunucu art arda 3 kez hiç yanıt vermezse geri okuma beklemeyi bırakır. 52 test geçti: `test_llm_unreachable.txt`.
+- Kaybolan iz sonradan yeniden gönderilmiyor; `runner traces` yalnız yeniden okur.
+
+### `src/runner` için öneriler (değiştirilmedi)
+
+1. **Koşu kimliği izde yok.** Yalnız `events.jsonl` iz kimliğini tutuyor; arayüzde koşu adıyla bulunamaz. Kök span adı `run-k4` yerine `folder.name` olsun; arayüzde iz adı kök span'in adıdır.
+2. `span_names` yalnız `llm-NN` içeriyor. Kök ve `tool-*` span'leri eksik olsa da iz "doğrulandı" olur; bunlar da eklensin.
+3. `seconds` iz gönderme beklemesini de sayıyor: sunucu kapalıyken 19,9 sn, açıkken 5,1 sn. Kolun süresi `force_flush` öncesinde ölçülsün.
+4. Doğrulanmayan iz ekrana yazılmıyor; koşu satırına eklensin.
+
+## Sırlar ve kalıcılık: ÇALIŞTIRILDI
+
+- İki izin sunucudaki ham yanıtında, smoke dosyalarında ve deneme koşusu dosyalarında üç anahtarın hiçbiri yok. Modele yerleştirilen sahte sır sunucuda `[REDACTED]` oldu.
+- Üç Future AGI konteyneri yeniden başlatıldı; iki iz de sonra aynı içerikle okundu: `restart_check.txt` (oradaki iki 404 betik hatasıdır, dosyada yazılı).
+- İzler `futureagi_clickhouse-data`, hesap, proje ve anahtarlar `futureagi_postgres-data`, dosyalar `futureagi_app-data` biriminde. `docker compose down -v` veya `bin/uninstall --wipe-data` hepsini siler.
+- `spans` tablosunda süreyle silme (TTL) tanımı yok. Uygulamanın ayrı bir silme işi olup olmadığına bakılmadı.
 
 ## Depo ve betik: OKUNDU
 
@@ -97,4 +137,4 @@ Tek başına `FI_BASE_URL=http://localhost:4318` izi gönderirdi, ama geri okuma
 
 ## Kalan iş
 
-Kullanıcı anahtarları yazınca: `scripts/smoke_trace.py` ile gerçek iz, API'den geri okuma ve arayüzde görülmesi.
+Kullanıcının izi arayüzde görmesi ve `src/runner` önerileri.

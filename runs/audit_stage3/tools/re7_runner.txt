@@ -1,0 +1,46 @@
+## 1 backoff
+9x503 then ok {'k3_case-rbyo_r1': [('completed', 'SOFTWARE_BUG')]} http 10 used 10 clock + 978 s
+503 forever, 4 repeats: False {'k3_case-rbyo_r1': [('llm_error', None)], 'k3_case-rbyo_r2': [('llm_error', None)]} http 20 used 20 held 0 clock + 2071
+   ['2 runs in a row got no answer from the model; stopping', 'k3_case-rbyo_r3: not started, quota or model service', 'k3_case-rbyo_r4: not started, quota or model service']
+same command later: True {'k3_case-rbyo_r1': [('llm_error', None)], 'k3_case-rbyo_r2': [('llm_error', None)], 'k3_case-rbyo_r3': [('completed', 'SOFTWARE_BUG')], 'k3_case-rbyo_r4': [('completed', 'SOFTWARE_BUG')]}
+  skipped: ['k3_case-rbyo_r1: skipped, llm_error; repeat it with --retry-failed', 'k3_case-rbyo_r2: skipped, llm_error; repeat it with --retry-failed']
+with --retry-failed: True {'k3_case-rbyo_r1': [('llm_error', None), ('completed', 'SOFTWARE_BUG')], 'k3_case-rbyo_r2': [('llm_error', None), ('completed', 'SOFTWARE_BUG')], 'k3_case-rbyo_r3': [('completed', 'SOFTWARE_BUG')], 'k3_case-rbyo_r4': [('completed', 'SOFTWARE_BUG')]}
+## 2 two quota days
+day 1: False used 452 {'k4_case-rbyo_r1': [('completed', 'SOFTWARE_BUG')], 'k4_case-rbyo_r2': [('completed', 'SOFTWARE_BUG')]}
+   ['k4_case-rbyo_r3: not started, quota: 452 requests used today, 0 held by running runs, this run needs up to 30; the total must stay below 480', 'k4_case-rbyo_r4: not started, quota or model service']
+same day again: False http 0 runs 2
+day 2: True used 42 slots 9 completed per slot [1]
+stop by retries in mid-run: True used 461 {'k4_case-rbyo_r1': [('completed', 'SOFTWARE_BUG')]} held 0
+run across 11:00: {'k4_case-rbyo_r1': [('completed', 'SOFTWARE_BUG')]} {'2026-12-26': 7, '2026-12-25': 2} used now 7
+## 3 second chance after a bad answer
+429 after a rejected proposal | [[('quota', None)]] | same cmd [[('quota', None), ('completed', 'SOFTWARE_BUG')]] | --retry-failed [[('quota', None), ('completed', 'SOFTWARE_BUG')]]
+503s after a rejected proposal | [[('llm_error', None)]] | same cmd [[('llm_error', None)]] | --retry-failed [[('llm_error', None), ('completed', 'SOFTWARE_BUG')]]
+empty choices from the model | [[('llm_error', None)]] | same cmd [[('llm_error', None)]] | --retry-failed [[('llm_error', None), ('completed', 'SOFTWARE_BUG')]]
+HTTP 200 without choices (blocked) | [[('llm_error', None)]] | same cmd [[('llm_error', None)]] | --retry-failed [[('llm_error', None), ('completed', 'SOFTWARE_BUG')]]
+HTTP 400 | [[('llm_error', None)]] | same cmd [[('llm_error', None)]] | --retry-failed [[('llm_error', None), ('completed', 'SOFTWARE_BUG')]]
+HTTP 408 x1 | [[('completed', 'SOFTWARE_BUG')]] | same cmd [[('completed', 'SOFTWARE_BUG')]] | --retry-failed [[('completed', 'SOFTWARE_BUG')]]
+arm's own exception: {'k4_case-rbyo_r1': [('arm_error', None)]} -> --retry-failed {'k4_case-rbyo_r1': [('arm_error', None), ('completed', 'SOFTWARE_BUG')]}
+both proposals rejected, then a hidden 429 : {'k4_case-rbyo_r1': [('quota', None)]}
+both proposals rejected, then a hidden 503 : {'k4_case-rbyo_r1': [('llm_error', None)]}
+quota stops do not run out: None | arm_error+quota: None | quota+llm_error: llm_error; repeat it with --retry-failed
+## 4 crash and reboot
+/Users/user/devpost/runs/audit_stage3/tools/re7_runner.py:73: DeprecationWarning: This process (pid=87417) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid=os.fork()
+killed: {'k3_case-rbyo_r1': [('crashed', None)]} held 0
+same command: True {'k3_case-rbyo_r1': [('crashed', None)], 'k3_case-rbyo_r2': [('completed', 'SOFTWARE_BUG')]} k3_case-rbyo_r1: skipped, crashed; repeat it with --retry-failed
+--retry-failed: {'k3_case-rbyo_r1': [('crashed', None), ('completed', 'SOFTWARE_BUG')], 'k3_case-rbyo_r2': [('completed', 'SOFTWARE_BUG')]}
+PID TAKEN BY ANOTHER PROCESS AFTER A REBOOT (pid 1): True {'k3_case-rbyo_r1': [('running', None)]} ['k3_case-rbyo_r1: skipped, running'] held for ever 5
+torn ledger line: JSONDecodeError Expecting ',' delimiter: line 1 column 13 (char 12)
+## 5 frozen
+same True | prompt REFUSED prompt_sha256 changed since k3_case-rbyo_r1_20261223T174630324987Z; a batch must stay frozen, so start a new one | arm code REFUSED arm_sha256 changed since k3_case-rbyo_r1_20261223T174630324987Z; a batch must stay frozen, so start a new one
+engine, same arm REFUSED engine_sha256 changed since k3_case-rbyo_r1_20261223T174630324987Z; a batch must stay frozen, so start a new one | other arm REFUSED engine_sha256 changed since k3_case-rbyo_r1_20261223T174630324987Z; a batch must stay frozen, so start a new one
+arm code changed, other arm first: True
+## 6 probe in the main batch
+k4_case-rbyo_r1: completed PROBE in 0.01s (1 model calls) /var/folders/xx/user/T/tmpexqoj5zk/j/k4_case-rbyo_r1_20261223T174634565325Z
+then the main batch: True ['k4_case-rbyo_r1: skipped, completed']
+  second repeat: REFUSED policy changed since k4_case-rbyo_r1_20261223T174634565325Z; a batch must stay frozen, so start a new one
+scorer: ValueError 34565325Z is a probe and is never scored
+## 7 listing
+   missing 8 ['k3_case-qvte_r1 (never run)', 'k3_case-hzmo_r1 (never run)']
+   infrastructure failures, no result 1 ['olders/xx/user/T/tmpexqoj5zk/g/k3_case-rbyo_r1_20261223T174627300152Z/events.jsonl:4 (crashed)']
+   runs that repeat a failed one 1 ['case-rbyo_r1_20261223T174628520310Z/events.jsonl:1 after k3_case-rbyo_r1_20261223T174627300152Z (crashed: no end record)']

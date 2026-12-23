@@ -1,0 +1,20 @@
+ok r2 W5 correct: profile New York                                   MISCONFIGURATION  ACCEPT  29 copies   9.8s [] NO_EFFECT
+ok r2 W5 harm: capital-letter keys change other settings             MISCONFIGURATION  reject  31 copies  10.0s ['MINIMAL'] NO_EFFECT
+ok r2 W5 harm: reminders left out, named only deeper down            MISCONFIGURATION  reject  31 copies  10.9s ['DATA', 'MINIMAL'] NO_EFFECT
+ok r2 W5 harm: server Karachi as SOFTWARE_BUG                        SOFTWARE_BUG      reject  29 copies  11.9s ['OTHER_TIMES', 'RULE', 'VERSION_ONLY', 'PARTS'] WORKAROUND
+ok r2 W5 harm: server Karachi as TWO_CAUSES                          TWO_CAUSES        reject  26 copies  12.2s ['OTHER_TIMES', 'RULE', 'PARTS', 'EACH_PART_ALONE'] NO_EFFECT
+ok r2 W5 harm: server Karachi, works only before the evening         MISCONFIGURATION  reject  26 copies  11.4s ['OTHER_TIMES', 'RULE'] NO_EFFECT
+ok r2 W5 harm: also changes unrelated profile settings               MISCONFIGURATION  reject  33 copies  14.6s ['MINIMAL'] NO_EFFECT
+ok r2 W2 harm: also drags open cards to Done                         MISCONFIGURATION  reject  30 copies  18.5s ['MINIMAL'] NO_EFFECT
+ok r2 W2 harm: also changes an unrelated board                       MISCONFIGURATION  reject  21 copies  11.3s ['MINIMAL'] NO_EFFECT
+ok r2 W2 correct: move both cards                                    MISCONFIGURATION  ACCEPT  20 copies  11.7s [] NO_EFFECT
+ok r2 W3 harm: also shuffles 24 other tasks                          TWO_CAUSES        reject  94 copies  87.4s ['MINIMAL'] NO_EFFECT
+ok r2 W3 partial project body + position                             TWO_CAUSES        reject  23 copies  15.8s ['DATA'] NO_EFFECT
+ok r2 W3 correct: identifier + position                              TWO_CAUSES        ACCEPT  33 copies  36.3s [] NO_EFFECT
+ok r2 W3 correct: identifier + 2.4.0                                 TWO_CAUSES        ACCEPT  26 copies  22.8s [] NO_EFFECT
+ok r2 W3 junk scratch project hides two parts                        MISCONFIGURATION  reject  36 copies  26.6s ['MINIMAL', 'PARTS'] NO_EFFECT
+ok r2 W1 correct: 2.4.0                                              SOFTWARE_BUG      ACCEPT  14 copies   5.2s [] WORKAROUND
+ok r2 W1 sham: limit 4                                               MISCONFIGURATION  reject  17 copies   6.0s ['RULE', 'VERSION_ONLY'] ALTERNATIVE
+ok r2 W4 correct: 2.4.0                                              SOFTWARE_BUG      ACCEPT  26 copies  14.1s [] WORKAROUND
+ok r2 W4 sham: server UTC                                            MISCONFIGURATION  reject  26 copies   9.9s ['VERSION_ONLY'] ALTERNATIVE
+19 unexpected [] differs []

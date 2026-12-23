@@ -1,0 +1,8 @@
+PROBE, not a result
+k4_case-hzmo_r1: completed PROBE in 51.94s (5 model calls) runs/probe_k4/k4_case-hzmo_r1_20261223T174417706539Z
+request 1: tool_choice=auto, 5 tools, HTTP 200
+request 2: tool_choice=auto, 5 tools, HTTP 200
+request 3: tool_choice=auto, 5 tools, HTTP 200
+request 4: tool_choice=required, 1 tools, HTTP 200
+request 5: tool_choice=required, 1 tools, HTTP 200
+forced turns answered: 2

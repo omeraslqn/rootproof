@@ -1,0 +1,21 @@
+{
+ "probe": false,
+ "arms": {
+  "k4": {
+   "prompt_sha256": "7ba82c009cbac3d168ffaeb98e4bf1932e7e04af805033328a1649f5211317c6",
+   "arm_sha256": "probe",
+   "engine_sha256": "449c670f6d882932242ce13b5ca94b795cc29fa9e438f38d8335c17b06d8becc",
+   "policy": {
+    "experiments": 10,
+    "proposals": 2,
+    "llm_calls": 25,
+    "gated": true
+   },
+   "model": {
+    "provider": "local",
+    "name": "stub",
+    "reasoning_effort": "medium"
+   }
+  }
+ }
+}

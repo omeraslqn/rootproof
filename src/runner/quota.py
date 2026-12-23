@@ -17,9 +17,11 @@ from __future__ import annotations
 import fcntl
 import json
 import os
+import subprocess
+import sys
 import time
 import uuid
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterator, Mapping
 from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -46,14 +48,23 @@ def quota_day(moment: float) -> str:
     return start.date().isoformat()
 
 
-def _alive(pid: int) -> bool:
-    try:
-        os.kill(pid, 0)
-    except ProcessLookupError:
-        return False
-    except PermissionError:
-        return True
-    return True
+def _started(pid: int) -> str | None:
+    """When this process started, or None if there is none (or only a dead one
+    that nobody has collected yet)."""
+    shown = subprocess.run(["/bin/ps", "-o", "stat=,lstart=", "-p", str(pid)], text=True,
+                           capture_output=True, env={"LC_ALL": "C", "TZ": "UTC"}).stdout.split()
+    return " ".join(shown[1:]) if shown and not shown[0].startswith("Z") else None
+
+
+def this_process() -> dict[str, Any]:
+    """The number alone is not enough: it is given out again, surely after a restart."""
+    return {"pid": os.getpid(), "pid_started": _started(os.getpid())}
+
+
+def is_alive(entry: Mapping[str, Any]) -> bool:
+    """Whether the process that wrote `this_process()` into this entry still runs."""
+    started = entry.get("pid_started")
+    return started is not None and _started(entry["pid"]) == started
 
 
 class QuotaLedger:
@@ -62,7 +73,8 @@ class QuotaLedger:
         sleep: Callable[[float], None] = time.sleep,
     ) -> None:
         self.path = Path(path)
-        self._clock, self._sleep = clock, sleep
+        self._clock = clock
+        self.sleep = sleep
 
     # --- daily count ---------------------------------------------------------
 
@@ -85,14 +97,23 @@ class QuotaLedger:
             return recorded + offset
 
     def reserve(self, run: str, calls: int) -> None:
-        """Refuse a run whose worst case might not stay below the daily stop."""
+        """Refuse a run if `calls` more requests might not stay below the daily stop."""
         with self._locked() as lines:
             used, held = self._used(lines), self._reserved(lines)
             if used + held + calls >= DAILY_STOP:
                 raise DailyLimit(
                     f"{used} requests used today, {held} held by running runs, this run needs up "
                     f"to {calls}; the total must stay below {DAILY_STOP}")
-            self._append({"kind": "reserve", "run": run, "count": calls, "pid": os.getpid()})
+            self._append({"kind": "reserve", "run": run, "count": calls, **this_process()})
+
+    def pause(self, run: str, seconds: float) -> None:
+        """Hold back every request of every process for a while."""
+        with self._locked():
+            self._append({"kind": "pause", "run": run, "until": self._clock() + seconds})
+
+    def paused_for(self) -> float:
+        with self._locked() as lines:
+            return self._paused(lines)
 
     def release(self, run: str) -> None:
         with self._locked():
@@ -109,13 +130,13 @@ class QuotaLedger:
             with self._locked() as lines:
                 if self._used(lines) + 1 >= DAILY_STOP:
                     raise DailyLimit(f"{self._used(lines)} requests used today")
-                wait = self._wait(lines, tokens)
+                wait = max(self._wait(lines, tokens), self._paused(lines))
                 if wait <= 0:
                     name = uuid.uuid4().hex[:12]
                     self._append({"kind": "attempt", "id": name, "run": run,
                                   "day": quota_day(self._clock()), "tokens": tokens})
                     return name
-            self._sleep(wait)
+            self.sleep(wait)
 
     def settle(self, attempt: str, status: int | None, tokens: int | None) -> None:
         with self._locked():
@@ -140,6 +161,10 @@ class QuotaLedger:
             wait = max(wait, ts + WINDOW_S - now)
         return wait
 
+    def _paused(self, lines: list[dict[str, Any]]) -> float:
+        ends = [e["until"] for e in lines if e["kind"] == "pause"]
+        return max(0.0, max(ends, default=0.0) - self._clock())
+
     def _attempts(self, lines: list[dict[str, Any]]) -> int:
         today = quota_day(self._clock())
         return sum(e["kind"] == "attempt" and e["day"] == today for e in lines)
@@ -152,22 +177,53 @@ class QuotaLedger:
     def _reserved(self, lines: list[dict[str, Any]]) -> int:
         """Calls that runs in progress may still make. Dead processes hold none."""
         held: dict[str, int] = {}
+        owner: dict[str, Mapping[str, Any]] = {}
         for e in lines:
-            if e["kind"] == "reserve" and _alive(e["pid"]):
-                held[e["run"]] = e["count"]
+            if e["kind"] == "reserve":
+                held[e["run"]], owner[e["run"]] = e["count"], e
             elif e["kind"] == "release":
                 held.pop(e["run"], None)
             elif e["kind"] == "attempt" and e["run"] in held:
                 held[e["run"]] = max(0, held[e["run"]] - 1)
-        return sum(held.values())
+        return sum(count for run, count in held.items() if is_alive(owner[run]))
 
     @contextmanager
     def _locked(self) -> Iterator[list[dict[str, Any]]]:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with open(self.path.with_suffix(".lock"), "w") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
-            text = self.path.read_text(encoding="utf-8") if self.path.exists() else ""
-            yield [json.loads(line) for line in text.splitlines()]
+            yield self._read()
+
+    def _read(self) -> list[dict[str, Any]]:
+        """All entries. A crash can leave half a line; it goes to another file. An
+        attempt is on disk before its request is sent, so no request is lost."""
+        if not self.path.exists():
+            return []
+        text = self.path.read_text(encoding="utf-8", errors="replace")
+        good, broken, entries = [], [], []
+        for line in text.splitlines():
+            try:
+                entry = json.loads(line)
+                entry["kind"], entry["ts"]
+            except (ValueError, TypeError, KeyError):
+                broken.append(line)
+                continue
+            good.append(line)
+            entries.append(entry)
+        if broken:
+            aside = self.path.with_suffix(".broken")
+            with open(aside, "a", encoding="utf-8") as file:
+                file.write("".join(f"{line}\n" for line in broken))
+            print(f"warning: {len(broken)} unreadable line(s) of {self.path} moved to {aside}",
+                  file=sys.stderr)
+        if broken or (text and not text.endswith("\n")):
+            fresh = self.path.with_suffix(".new")
+            with open(fresh, "w", encoding="utf-8") as file:
+                file.write("".join(f"{line}\n" for line in good))
+                file.flush()
+                os.fsync(file.fileno())
+            os.replace(fresh, self.path)
+        return entries
 
     def _append(self, entry: dict[str, Any]) -> None:
         moment = self._clock()

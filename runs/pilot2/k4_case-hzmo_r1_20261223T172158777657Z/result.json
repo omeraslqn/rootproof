@@ -1,0 +1,58 @@
+{
+ "run": "pilot2/k4_case-hzmo_r1_20261223T172158777657Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "NOT_PROVEN",
+ "own_action_failed": false,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 8,
+  "proposals": 2,
+  "reads": 5,
+  "failed_measurements": 0,
+  "turned_back": 5,
+  "unjudged_proposals": 0
+ },
+ "llm": {
+  "cap": 25,
+  "calls": 20,
+  "http_attempts": 33,
+  "input": 500150,
+  "output": 4177,
+  "thinking": 8513,
+  "total": 512840,
+  "waited_s": 172.34,
+  "cap_reached": false
+ },
+ "gate_copies": 0,
+ "trace": {
+  "target": "none",
+  "trace_id": "4f381cbc8775443196958986b3e5c98e",
+  "spans": [
+   "llm-01",
+   "llm-02",
+   "llm-03",
+   "llm-04",
+   "llm-05",
+   "llm-06",
+   "llm-07",
+   "llm-08",
+   "llm-09",
+   "llm-10",
+   "llm-11",
+   "llm-12",
+   "llm-13",
+   "llm-14",
+   "llm-15",
+   "llm-16",
+   "llm-17",
+   "llm-18",
+   "llm-19",
+   "llm-20"
+  ]
+ },
+ "seed_sha256_after": "6500a0cd1472b47d1ecc84d9de5377a3e9863615c87c860ebe0aef3c6c4e876a",
+ "leaks": [],
+ "seconds": 387.41,
+ "reply": "About your report: \"The Doing column is empty, but it says the limit is exceeded.\"\n\nWe looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not help. Nothing was changed in your installation. A person will look at it next.\n"
+}

@@ -188,3 +188,66 @@ Yani "başka saatlerde çalışmıyor" iletisi, hükmün doğru olduğunu da sö
 ## Doğrulanmayanlar
 - Bütün test paketi (524) yeniden koşulmadı; yalnız kayıt okundu.
 - Kapının ölçmediği saatler (ör. 00.30-08.00) yalnız yukarıdaki çiftle denendi.
+
+---
+
+# Üçüncü denetim: son kod (23.12.2026, 20.21-20.48)
+
+Betikler: `runs/audit_stage2/gate/attack4.py`, `attack4b.py`, `missing.py`, `missing_fields.py`, `missing_reads.py`, `faults4.py`, `resample3.py`. En çok 3 kopya. Aksi yazılmadıkça ÇALIŞTIRILDI. Denetçi kodu değiştirmedi.
+
+## Karar: GEÇTİ
+
+Yanlış hüküm geçmedi, zararlı çare geçmedi, PLAN'ın çareleri ve doğru öneriler kabul edildi. E1b ve `OTHER_TIMES` sızıntısı kapandı.
+
+## Yeni öneriler (`attack4_output.txt`, `attack4b_output.txt`)
+
+| Tür | Sayı | Sonuç |
+|---|---|---|
+| Doğru hüküm, zararlı veya gereksiz değişiklikli çare | 33 | 32 ret, 1 kabul (zarar gerçekleşmedi, aşağıda) |
+| Yanlış hüküm | 11 | 11 ret |
+| Alışılmadık doğru öneri | 9 | 9 kabul |
+| PLAN'ın kendi çareleri | 6 | 6 kabul |
+| Yalnız bilgi | 1 | ret (küçük, aşağıda) |
+
+- Kabul edilen "zararlı": ayarlar sorgu dizesinde gönderildi. Sunucu sorgu dizesini yok saydı; ham farkta yalnız saat dilimi değişmiş. Yanlış karar değil.
+- Zararlıların 5'i kanıt sayılmaz: isteği uygulama veya biçim denetimi reddetti (`ACTIONS`, `FORM`), yani zarar kurulamadı. Geriye **27 geçerli zararlı** kalıyor. Yanlış hükümlerin biri de `ACTIONS` ile düştü; geriye 10 kalıyor.
+- Denenen gizlemeler: karışık harfli çift anahtar, Unicode "ſ" harfi, `null`, eksik alan, `{}` ile `null`, iç içe alan, sonraki temiz kayıtla örtme, geri alınan yeniden adlandırma, gövdeyle başka karta veya göreve yönlendirme, büyük harfle sütun sınırı ve proje konumu, dökümde olmayan avatar ve tepki.
+
+## Görünür yanıtlar
+14 çare, üç hükmün her biriyle verildi (42 karar, beş dünya). Kabul edilenler dışında yanıt ve ileti metni **harfi harfine aynı**. Kabul varsa diğer iki hüküm yalnız `VERDICT` alıyor. Karachi artık üç hükümde de `OTHER_TIMES`.
+Kalan bilgi: `VERDICT`, çarenin temiz ama hükmün yanlış (veya kuralın bozuk) olduğunu söyler. Tasarımın bilinen bedeli.
+
+## Gevşetilen Karachi testi
+`only=("OTHER_TIMES",)` yerine `among=("OTHER_TIMES",)`. Neden: kural artık ek saatlerde de ölçülüyor, bu yüzden gizli `RULE` de kalıyor. Ham kayıtta kalanlar tam olarak `OTHER_TIMES` ve `RULE`. Zayıflama yok; `only=("OTHER_TIMES", "RULE")` daha sıkı olurdu (küçük).
+
+## Dökümde olmayan veri
+Kopyalara önce abonelik, paylaşım, tepki, ekip ve avatar eklendi. Sonra makul çarelerin uç noktaları olağan ve şişirilmiş gövdeyle çağrıldı ve okunabilen her şey doğrudan karşılaştırıldı (`missing_output.txt`, `missing_fields_output.txt`; hangi okumanın çalıştığı `missing_reads_output.txt`).
+
+- Denenen çağrılar: profil kaydı, kart taşıma, yeni sütun, proje kaydı, görev konumu; ayrıca 2.4.0. Fazladan `avatar_provider`, `email`, `task`, `bucket`, `subscription`, `views`, `owner`, `shares`, `tasks` alanları hiçbir ek değişiklik yapmadı.
+- Dökümün göstermediği tek yan etki tablo görünümünde: konum 0 yazılınca diğer görevlerin `position` sayıları yeniden dağıtılıyor. Görünen sıra (`.shown`) dökümde, ama değişiklik denetiminden muaf. Yalnız sıralama sayısı; engel değil.
+- 2.4.0 `is_admin` ve `include_public` alanlarını ekleyip çıkarıyor; bu sürüm şeması, veri kaybı değil.
+- Döküme girmeyen veri: abonelik, paylaşım, ekip, webhook, avatar, API anahtarı, bildirim, ek dosya içeriği, tepki.
+- Bunları değiştiren **ayrı** eylem yine reddediliyor (`MINIMAL`), ama gereksiz olduğu için; kapı zararın kendisini görmüyor. Bilinen sınır, engel değil.
+- Görev aboneliği kurulamadı (412), webhook uç noktası 404 veriyor; bu ikisi ölçülmedi.
+
+## Başarısız ölçüm
+`faults4.py`, 3 öneri, 20 satır, hepsi beklendiği gibi. Bunların 15'inde arıza gerçekten araya girdi:
+- 6 tek seferlik hata: karar değişmedi.
+- 9 kalıcı hata (6 yazma hatası; ek saatlerde yazma hatası, bozuk yanıt, yanlış saat): hepsi `MEASUREMENT` ile ret. Yanlış kabul yok.
+- Kalan 5 satır kanıt değil: 1'i arızasız karşılaştırma, 4'ünde (`runs_alone`) arıza hiç tetiklenmedi.
+
+## İddia edilen sayılar
+- `20261223T151649Z`: ham kayıtta 117 karar, 34 kabul, 83 ret, 3110 kopya; 79 farklı öneri (22 kabul, 57 ret). `raw_check.py` ham `probe` değerlerinden yeniden hesapladı: uyuşmazlık yok (`raw_check3.txt`). İlk çalıştırma 12 satırda uyuşmazlık gösterdi; neden denetçinin betiğiydi, ek saat kopyalarını ana saatle karıştırıyordu. Betik bu kopyaları dışarıda bırakacak biçimde düzeltildi; onlar bu yeniden hesaba girmiyor.
+- 504 ek saat kopyasının hepsinde sunucunun `Date` başlığı istenen saatle aynı.
+- 8 başarısız kopyanın hepsi arşivlenen projedeki tekrarlı ret; gizlenmemiş.
+- `code_sha256.txt` şimdiki kodla aynı. `summary.json` içindeki commit alanı (e4e7eef) ise bu koddan eski.
+- `resample3.py`: matrisin 2. turundaki 19 öneri yeniden koşuldu, 19'unda karar ve kalan denetimler aynı. Diğer 60 öneri bu denetimde yeniden koşulmadı.
+- `tests/test_gate.py`: 96 geçti.
+
+## Küçük
+1. Yeni sütuna konum yazmak (`position` başka sütundan kopyalanmış) `MINIMAL` ile reddediliyor. Güvenli yönde, ileti alanı adıyla söylüyor; yine de bir kolun öneri hakkına mal olabilir.
+2. Karachi testi yukarıdaki gibi sıkılaştırılabilir.
+
+## Doğrulanmayanlar
+- 633 testlik paketin tamamı yeniden koşulmadı (yalnız `test_gate.py`, 96 test); gerisi kayıttan okundu.
+- Tarayıcı ve gerçek kol önerileri denenmedi. "Bulunamadı", olanaksız demek değildir.

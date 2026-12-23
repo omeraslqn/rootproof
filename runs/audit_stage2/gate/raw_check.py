@@ -1,13 +1,13 @@
 """Recompute control checks of the claimed matrix from the raw probes, not from the gate's own results."""
 import json,glob,collections,re
-D='runs/stage2/matrix/20261223T063621Z'; n=0; bad=[]; names=collections.Counter(); reps=collections.Counter(); neg1=collections.Counter()
+D='runs/stage2/matrix/20261223T151649Z'; n=0; bad=[]; names=collections.Counter(); reps=collections.Counter(); neg1=collections.Counter()
 for f in sorted(glob.glob(D+'/*.jsonl')):
     cop={}; name=None; prop=None
     for l in open(f):
         e=json.loads(l); x=e['data']
         if e['type']=='trial': name=x['name']
         if e['type']=='gate_start': cop=collections.defaultdict(list); prop=x['proposal']
-        if e['type']=='gate_copy' and x['trial'][:9]!='arm_check' and x['trial']!='recurs': cop[json.dumps(x['actions'],sort_keys=True)].append(x)
+        if e['type']=='gate_copy' and x['trial'][:9]!='arm_check' and x['trial']!='recurs' and not x.get('clock'): cop[json.dumps(x['actions'],sort_keys=True)].append(x)
         if e['type']=='gate_result':
             n+=1; names[name,x['accepted']]+=1; ck={c['code']:c['passed'] for c in x['result']['checks']}
             if not cop: continue

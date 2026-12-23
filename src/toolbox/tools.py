@@ -101,12 +101,49 @@ class ToolFeedback(GateFeedback):
     unneeded_fields: tuple[str, ...] = ()
 
 
-def _feedback(result: GateResult, left: int) -> ToolFeedback:
+def _feedback(result: GateResult, left: int, form: Sequence[str] = ()) -> ToolFeedback:
     told = result.feedback(left)
+    messages = tuple(_with_problems(m, form) if c is CheckCode.FORM else m
+                     for c, m in zip(told.failed, told.messages))
     return ToolFeedback(
-        told.accepted, told.failed, told.messages, told.proposals_left,
+        told.accepted, told.failed, messages, told.proposals_left,
         result.changed_fields[:MAX_NAMES] if CheckCode.DATA in told.failed else (),
         result.unneeded_fields[:MAX_NAMES] if CheckCode.MINIMAL in told.failed else ())
+
+
+def _with_problems(message: str, problems: Sequence[str]) -> str:
+    return clean_error(" ".join([message, "; ".join(problems)])) if problems else message
+
+
+def form_problems(proposal: Proposal, case: Case) -> list[str]:
+    """`Proposal.problems` with the field and what is allowed there. It reads only
+    the proposal and the case the arm was given, so it says nothing about the verdict."""
+    if not proposal.problems(case):
+        return []
+    ids = [h.id for h in proposal.hypotheses]
+    if len(set(ids)) != len(ids):
+        return ["hypotheses: two entries with the same id, allowed: a different id for each"]
+    found = [f"{name}: not the id of an entry in hypotheses, allowed: an id listed there"
+             for name, one in (("chosen_id", proposal.chosen), ("rival_id", proposal.rival))
+             if one is None]
+    if found:
+        return found
+    chosen, rival = (f"hypotheses[{ids.index(h.id)}]" for h in (proposal.chosen, proposal.rival))
+    if proposal.chosen.implies is not proposal.verdict:
+        found.append(f"{chosen}.implies: differs from verdict, allowed for the chosen "
+                     "hypothesis: the same value as verdict")
+    if not proposal.rival.implies.definite or proposal.rival.implies is proposal.verdict:
+        found.append(f"{rival}.implies: allowed for the rival hypothesis: a definite value "
+                     "other than verdict")
+    if set(proposal.chosen.remedy.components()) == set(proposal.rival.remedy.components()):
+        found.append(f"{rival}.remedy: changes the same thing as the remedy of the chosen "
+                     "hypothesis, allowed: a remedy that changes something else")
+    for where, hypothesis in ((chosen, proposal.chosen), (rival, proposal.rival)):
+        for number, action in enumerate(hypothesis.remedy.actions):
+            if plain := action_problem(action, case):
+                found.append(f"{where}.remedy.actions[{number}]."
+                             f"{_action_problem(action, case) or plain}")
+    return found
 
 
 class RunAborted(BaseException):
@@ -302,7 +339,7 @@ class ArmToolbox:
             if result.measurement_failed:
                 return self._not_judged(result)
             self._open_claim = False
-            feedback = _feedback(result, left)
+            feedback = _feedback(result, left, form_problems(proposal, self._case))
         if feedback.accepted:
             self._accepted, self._accepted_result = proposal, result
         self._finished = feedback.accepted or left == 0
@@ -361,7 +398,7 @@ class ArmToolbox:
             self._events.append("proposal", {
                 "number": self._budget.proposals, "malformed": arguments, "problem": problem,
                 "claimed_verdict": claimed})
-            return {**to_json(self._refuse_proposal(self._budget.proposals_left)),
+            return {**to_json(self._refuse_proposal(self._budget.proposals_left, problem)),
                     "error": problem}
         self._open()
         if name == "read_state":
@@ -373,9 +410,10 @@ class ArmToolbox:
 
         return to_json(self._experiment(name, plan, (), (), (), (), malformed=arguments))
 
-    def _refuse_proposal(self, left: int) -> GateFeedback:
+    def _refuse_proposal(self, left: int, problem: str = "") -> GateFeedback:
         code = CheckCode.FORM
-        feedback = ToolFeedback(False, (code,), (FEEDBACK_TEXT[code],), left)
+        feedback = ToolFeedback(
+            False, (code,), (_with_problems(FEEDBACK_TEXT[code], [problem] if problem else ()),), left)
         self._finished = left == 0
         self._events.append("gate_feedback", {
             "number": self._budget.proposals, "gated": self._gate is not None,

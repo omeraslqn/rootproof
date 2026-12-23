@@ -216,6 +216,8 @@ class Score:
             self.warnings.append(f"{slot} is outside the planned runs and is not counted")
 
     def _check(self, run: Run, allow_fake_gate: bool) -> None:
+        if run.start.get("probe"):
+            raise ValueError(f"{run.folder} is a probe and is never scored")
         if run.gate != (REAL_GATE if POLICIES[run.slot.arm].gated else None) and run.end:
             text = f"{run.folder}: gate is {run.gate}, not the real one"
             if not allow_fake_gate:
@@ -307,11 +309,15 @@ class Score:
             Number("missing", len(missing), total, [self._why(s) for s in missing]),
             Number("infrastructure failures, no result", len(infrastructure), len(everything),
                    [f"{r.end_at} ({r.status})" for r in infrastructure]),
-            Number("failures of the arm's own code, no result", len(broken), len(everything),
+            Number("not proven because the arm or its model's answer failed", len(failed := [
+                r for r in done if r.end.get("arm_failure")]), total,
+                   [f"{r.end_at} ({r.end['arm_failure']})" for r in failed]),
+            Number("other failures, no result and never repeated", len(broken), len(everything),
                    [f"{r.end_at} ({r.status})" for r in broken]),
             Number("runs that repeat a failed one", len(reruns), len(everything),
                    [f"{_where(r.folder, 1)} after " + ", ".join(
-                       f"{p['run']} ({p['status']}: {p.get('reason', 'no reason recorded')})"
+                       f"{p['run']} ({p['status']}: {p.get('reason', 'no reason recorded')}"
+                       f"{self._rejected_in(r.slot, p['run'])})"
                        for p in r.start["repeats"]) for r in reruns]),
             Number("not proven because an action of the proposal always failed", len(own := [
                 r.end_at for r in done if r.end.get("own_action_failed")]), total, own),
@@ -340,6 +346,12 @@ class Score:
         if POLICIES[arm].gated and POLICIES[arm].proposals == 1:
             rows += self._formal(done)
         return rows
+
+    def _rejected_in(self, slot: Slot, name: str) -> str:
+        """A new run starts with all its proposals, so say what the old one had lost."""
+        lost = sum(c.judged and not c.accepted for r in self.runs[slot]
+                   if r.folder.name == name for c in r.claims)
+        return f"; {lost} proposal(s) had been rejected by then" if lost else ""
 
     def _formal(self, done: list[Run]) -> list[Number]:
         """Rejections only because of the form, which a second try could mend."""
@@ -446,10 +458,14 @@ class Score:
         counted = {s: r for a in arms for s, r in self.counted(a).items()}
         found = [r for r in counted.values() if r and r.trace_at and r.end["trace"]["spans"]]
         targets = sorted({r.end["trace"]["target"] for r in found})
-        missing = sum(r is None for r in counted.values())
+        # An unconfirmed trace may still be found later; one never sent cannot be.
+        lost = [r for r in counted.values() if r and r not in found]
+        never_sent = sum(r.end["trace"]["target"] == "none" for r in lost)
+        missing = len(counted) - len(found) - never_sent
         return Number("model runs whose trace Future AGI returned, all", len(found), len(counted),
                       [r.trace_at for r in found], at_least(len(found), missing, len(counted)),
-                      f"server: {', '.join(targets) or 'none'}")
+                      f"server: {', '.join(targets) or 'none'}; {len(lost)} finished runs without a "
+                      f"confirmed trace{': ' if lost else ''}{', '.join(r.folder.name for r in lost)}")
 
     def _comparison(self) -> Number:
         k3, k4 = self.counted("k3"), self.counted("k4")

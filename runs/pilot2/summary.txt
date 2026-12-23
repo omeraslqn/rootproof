@@ -1,0 +1,161 @@
+===== runs/pilot2/k2_case-hzmo_r1_20261223T172124016773Z/
+seed 6500a0cd14 case 6b362f980b 3a65cec8 uncommitted False none
+   gate_used {"gate": null}
+   trace {"target": "none", "trace_id": "a4500696f37a4a9dac04bfa103d872eb"}
+LLM 1 {'input': 9797, 'output': 393, 'total': 12525, 'thinking': 2335} ['propose_verdict'] 1 
+   proposal {"number": 1, "proposal": {"verdict": "SOFTWARE_BUG", "hypotheses": [{"id": "h1", "statement": "Version 2.3.0 counts filtered-out completed tasks against Kanban column limits, causing filtered columns to appear empty while incorrectly reporting that limits are exceeded.", "implies": "SOFTWARE_BUG", "remedy": {"actions": [{"kind": "VERSION", "call": null, "name": null, "value": "2.4.0"}]}, "replaces": null}, {"id": "h2", "statement": "The view filter configuration is misconfigured, causing tasks to be hidden while counts remain unaffected.", "implies": "MISCONFIGURATION", "remedy": {"actions": [{"kind": "SERVER_SETTING", "call": null, "name": "service.timezone", "value": "UTC"}]}, "replaces": null}], "chosen_id": "h1", "rival_id": "h2", "symptom_check": {"description": "The Doing column tasks list is empty while the column limit is reached or exceeded under a filtered view.", "steps": [{"method": "GET", "path": "/projects/3/views/12/tasks?filter=done%20%3D%20false", "body": null}], "present_when": [{"step": 0, "path": "body.1.tasks", "op": "len_eq", "value": 0}, {"step": 0, "path": "body.1.count", "op": "gt", "value": 0}]}}, "unverified_draft_reply": "The 'Doing' column appears empty because completed tasks are filtered out of your view, but they were still being counted toward the column's task limit in version 2.3.0. This bug has been resolved in version 2.4.0. Please update your installation to version 2.4.0 to correctly calculate limits when viewing filtered Kanban boards.
+   gate_feedback {"number": 1, "gated": false, "feedback": {"accepted": true, "failed": [], "messages": [], "proposals_left": 0, "changed_fields": [], "unneeded_fields": []}}
+   reply {"text": "About your report: \"The Doing column is empty, but it says the limit is exceeded.\"\n\nPlease note: nothing was tested. The following is an unchecked assessment.\n\nThe cause is a fault in version 2.3.0, not something you set up wrongly.\n\nA change was proposed with it. Because nobody tried it, it is not described here.\n", "written_by": "code", "explanation": {"id": "h1", "statement": "Version 2.3.0 counts filtered-out completed tasks against Kanban column limits, causing filtered columns to appear empty while incorrectly reporting that limits are exceeded.", "implies": "SOFTWARE_BUG", "remedy": {"actions": [{"kind": "VERSION", "call": null, "name": null, "value": "2.4.0"}]}, "replaces": null}}
+   end {"status": "completed", "reason": "arm finished", "verdict": "SOFTWARE_BUG", "own_action_failed": false, "quota_stopped": false, "counts": {"experiments": 0, "proposals": 1, "reads": 0, "failed_measurements": 0, "turned_back": 0, "unjudged_proposals": 0}, "llm": {"cap": 1, "calls": 1, "http_attempts": 1, "input": 9797, "output": 393, "thinking": 2335, "total": 12525, "waited_s": 2.25, "cap_reached": false}, "gate_copies": null, "trace": {"target": "none", "trace_id": "a4500696f37a4a9dac04bfa103d872eb", "spans": ["llm-01"]}, "seed_sha256_after": "6500a0cd1472b47d1ecc84d9de5377a3e9863615c87c860ebe0aef3c6c4e876a", "leaks": [], "seconds": 17.56}
+  http 17:21:26 200 15.23 in-est 10090 {'input': 9797, 'output': 393, 'total': 12525, 'thinking': 2335} required tools 1
+  assistant msgs 0 signed 0
+===== runs/pilot2/k3_case-hzmo_r1_20261223T172141632959Z/
+seed 6500a0cd14 case 6b362f980b 3a65cec8 uncommitted False none
+   gate_used {"gate": "CodeGate"}
+   trace {"target": "none", "trace_id": "e47610041c6a4a96aaf671a5ded33504"}
+LLM 1 {'input': 9797, 'output': 351, 'total': 12963, 'thinking': 2815} ['propose_verdict'] 1 
+   proposal {"number": 1, "proposal": {"verdict": "SOFTWARE_BUG", "hypotheses": [{"id": "h1", "statement": "In version 2.3.0, Kanban column task counts and limit checks incorrectly include tasks filtered out by view filters, causing columns to appear empty when filtered while incorrectly triggering limit constraints.", "implies": "SOFTWARE_BUG", "remedy": {"actions": [{"kind": "VERSION", "call": null, "name": null, "value": "2.4.0"}]}, "replaces": null}, {"id": "h2", "statement": "The issue is caused by a misconfiguration in the project view filter and can be resolved by removing the filter.", "implies": "MISCONFIGURATION", "remedy": {"actions": [{"kind": "VERSION", "call": null, "name": null, "value": "2.3.0"}]}, "replaces": null}], "chosen_id": "h1", "rival_id": "h2", "symptom_check": {"description": "Doing column tasks are empty under the active filter while limit/count checks still evaluate against unfiltered tasks.", "steps": [{"method": "GET", "path": "/projects/3/views/12/tasks?filter=done%20%3D%20false", "body": null}], "present_when": [{"step": 0, "path": "body.1.tasks", "op": "len_eq", "value": 0}]}}, "unverified_draft_reply": "The Doing column appears empty because completed tasks are filtered out, but the column limit incorrectly counts those hidden completed tasks. This issue is resolved in version 2.4.0. Please update your instance to version 2.4.0 to fix this behavior."}
+   gate {"number": 1, "accepted": false, "result": {"proposed": "SOFTWARE_BUG", "checks": [{"code": "FORM", "passed": false, "detail": "rival remedy changes the same thing as the remedy | h2: this version is already installed"}], "rival_outcome": null, "migration_effect": null, "durability": "NOT_TESTED", "lasting_remedy": null, "spare_actions": [], "remedy_changes": null, "changed_fields": [], "unneeded_fields": []}, "seconds": 0.0}
+   gate_feedback {"number": 1, "gated": true, "feedback": {"accepted": false, "failed": ["FORM"], "messages": ["The proposal is incomplete or malformed."], "proposals_left": 0, "changed_fields": [], "unneeded_fields": []}}
+   reply {"text": "About your report: \"The Doing column is empty, but it says the limit is exceeded.\"\n\nWe looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not help. Nothing was changed in your installation. A person will look at it next.\n", "written_by": "code", "explanation": null}
+   end {"status": "completed", "reason": "arm finished", "verdict": "NOT_PROVEN", "own_action_failed": false, "quota_stopped": false, "counts": {"experiments": 0, "proposals": 1, "reads": 0, "failed_measurements": 0, "turned_back": 0, "unjudged_proposals": 0}, "llm": {"cap": 1, "calls": 1, "http_attempts": 1, "input": 9797, "output": 351, "thinking": 2815, "total": 12963, "waited_s": 0.0, "cap_reached": false}, "gate_copies": 0, "trace": {"target": "none", "trace_id": "e47610041c6a4a96aaf671a5ded33504", "spans": ["llm-01"]}, "seed_sha256_after": "6500a0cd1472b47d1ecc84d9de5377a3e9863615c87c860ebe0aef3c6c4e876a", "leaks": [], "seconds": 17.08}
+  http 17:21:41 200 17.008 in-est 10090 {'input': 9797, 'output': 351, 'total': 12963, 'thinking': 2815} required tools 1
+  assistant msgs 0 signed 0
+===== runs/pilot2/k4_case-hzmo_r1_20261223T172158777657Z/
+seed 6500a0cd14 case 6b362f980b 3a65cec8 uncommitted False none
+   gate_used {"gate": "CodeGate"}
+   trace {"target": "none", "trace_id": "4f381cbc8775443196958986b3e5c98e"}
+LLM 1 {'input': 13763, 'output': 232, 'total': 14492, 'thinking': 497} ['check_symptom'] 1 
+   REQ e1 [] [] MALFORMED {"check": {"steps": [{"method": "GET", "path": "projects/3/views/12/tasks?filter=done%20%3D%20false"}], "present_when": [{"op": "eq", "path": "body.1.count", "step": 0, "value": 2}, {"path": "body.1.tasks", "op": "len_eq", "value": 0, "step": 0}], "description": "The Doing column shows 0 tasks or filtered tasks while limit is reached/exceeded"}, "hypotheses": [{"implies": "SOFTWARE_BUG", "id": "h_bug", "remedy": {"actions": [{"kind": "VERSION", "value": "2.4.0"}]}}, {"id": "h_config", "implies":
+   EXP check_symptom present None charged False failed False err malformed request: hypotheses[0].statement: missing, but required; hypotheses[1].statement: missing, but required. Nothing was run or registered; the experiment was not charged {} s 0.001
+LLM 2 {'input': 14632, 'output': 60, 'total': 14893, 'thinking': 201} ['read_state'] 1 
+   READ /projects/3/views/12 200 
+LLM 3 {'input': 15014, 'output': 302, 'total': 15485, 'thinking': 169} ['check_symptom'] 2 
+   REQ e2 [('body.1.count', 'eq', 2), ('body.1.tasks', 'len_eq', 0)] [] 
+   EXP check_symptom present None charged True failed False err the check ran but cannot be evaluated: check.present_when[1].path: cannot be followed in the response: part 2 after 'body' does not exist, allowed there: an existing key of an object {'h_bug': 'OPEN', 'h_config': 'OPEN'} s 0.311
+LLM 4 {'input': 17683, 'output': 25, 'total': 17989, 'thinking': 281} ['read_state'] 1 
+   READ /projects/3/views/12/buckets 200 
+LLM 5 {'input': 18458, 'output': 209, 'total': 19238, 'thinking': 571} ['try_version_or_restart'] 1 
+   REQ e3 [] [] MALFORMED {"predictions": [{"hypothesis_id": "h_bug", "expects_symptom": false}, {"hypothesis_id": "h_config", "expects_symptom": true}], "hypotheses": [{"remedy": {"actions": [{"kind": "VERSION", "value": "2.4.0"}]}, "id": "h_bug", "implies": "SOFTWARE_BUG"}, {"implies": "MISCONFIGURATION", "remedy": {"actions": [{"call": {"body": {"filter": {"filter": "done = false"}}, "path": "projects/3/views/12", "method": "POST"}, "kind": "API"}]}, "id": "h_config"}], "reads": ["projects/3/views/12/tasks?filter=done
+   EXP try_version_or_restart present None charged False failed False err malformed request: hypotheses[0].statement: missing, but required; hypotheses[1].statement: missing, but required. Nothing was run or registered; the experiment was not charged {'h_bug': 'OPEN', 'h_config': 'OPEN'} s 0.0
+LLM 6 {'input': 19390, 'output': 251, 'total': 19668, 'thinking': 27} ['try_version_or_restart'] 1 
+   REQ e4 [] [{"kind": "VERSION", "call": null, "name": null, "value": "2.4.0"}] 
+   EXP try_version_or_restart present None charged False failed False err no symptom check yet; use check_symptom first. Nothing was run or registered; the experiment was not charged {'h_bug': 'OPEN', 'h_config': 'OPEN'} s 0.0
+LLM 7 {'input': 17828, 'output': 265, 'total': 18350, 'thinking': 257} ['check_symptom'] 3 
+   REQ e5 [('status', 'eq', 200), ('body.1.title', 'eq', 'Doing')] [] 
+   EXP check_symptom present None charged False failed False err hypotheses[0].id: already registered with other content; allowed: an id not yet in use (in use: h_bug, h_config), or the registered content unchanged. Nothing was run or registered; the experiment was not charged {'h_bug': 'OPEN', 'h_config': 'OPEN'} s 0.0
+LLM 8 {'input': 18514, 'output': 269, 'total': 18861, 'thinking': 78} ['check_symptom'] 2 
+   REQ e6 [('status', 'eq', 200), ('body.1.title', 'eq', 'Doing')] [] 
+   EXP check_symptom present True charged True failed False err None {'h_bug': 'OPEN', 'h_config': 'OPEN', 'h_bug_2': 'OPEN', 'h_config_2': 'OPEN'} s 0.175
+LLM 9 {'input': 21035, 'output': 259, 'total': 21506, 'thinking': 212} ['try_version_or_restart'] 2 
+   REQ e7 [('status', 'eq', 200), ('body.1.title', 'eq', 'Doing')] [{"kind": "VERSION", "call": null, "name": null, "value": "2.4.0"}] 
+   EXP try_version_or_restart present True charged True failed False err None {'h_bug': 'REFUTED', 'h_config': 'SUPPORTED', 'h_bug_2': 'REFUTED', 'h_config_2': 'SUPPORTED'} s 0.407
+LLM 10 {'input': 25787, 'output': 18, 'total': 26968, 'thinking': 1163} ['read_state'] 4 
+   READ /tasks/5 200 
+LLM 11 {'input': 27334, 'output': 18, 'total': 27362, 'thinking': 10} ['read_state'] 1 
+   READ /tasks/6 200 
+LLM 12 {'input': 25729, 'output': 330, 'total': 26566, 'thinking': 507} ['try_actions'] 2 
+   REQ e8 [('status', 'eq', 200), ('body.1.title', 'eq', 'Doing')] [] MALFORMED {"reads": ["projects/3/views/12/tasks?filter=done%20%3D%20false"], "predictions": [{"hypothesis_id": "h_config_3", "expects_symptom": false}, {"hypothesis_id": "h_bug_3", "expects_symptom": true}], "hypotheses": [{"id": "h_config_3", "remedy": {"actions": [{"kind": "API", "call": {"body": {"task_id": 5}, "method": "POST", "path": "projects/3/views/12/buckets/10/tasks"}}, {"kind": "API", "call": {"body": {"task_id": 6}, "method": "POST", "path": "projects/3/views/12/buckets/10/tasks"}}]}, "implie
+   EXP try_actions present None charged False failed False err malformed request: hypotheses[0].statement: missing, but required; hypotheses[1].statement: missing, but required. Nothing was run or registered; the experiment was not charged {'h_bug': 'REFUTED', 'h_config': 'SUPPORTED', 'h_bug_2': 'REFUTED', 'h_config_2': 'SUPPORTED'} s 0.0
+LLM 13 {'input': 22663, 'output': 27, 'total': 23203, 'thinking': 513} ['read_state'] 3 
+   READ /projects/3/views/12/buckets/9 405 {'message': 'Method Not Allowed'}
+LLM 14 {'input': 23257, 'output': 345, 'total': 24770, 'thinking': 1168} ['try_actions'] 2 
+   REQ e9 [('status', 'eq', 200), ('body.1.title', 'eq', 'Doing')] [{"kind": "API", "call": {"method": "POST", "path": "/projects/3/views/12/buckets/10/tasks", "body": {"task_id": 5}}, "name": null, "value": null}] 
+   EXP try_actions present True charged True failed False err None {'h_bug': 'REFUTED', 'h_config': 'SUPPORTED', 'h_bug_2': 'REFUTED', 'h_config_2': 'SUPPORTED', 'h_two': 'SUPPORTED', 'h_config_single': 'REFUTED'} s 0.349
+LLM 15 {'input': 29588, 'output': 286, 'total': 30088, 'thinking': 214} ['try_actions'] 2 
+   REQ e10 [('status', 'eq', 200), ('body.1.title', 'eq', 'Doing')] [{"kind": "API", "call": {"method": "POST", "path": "/projects/3/views/12/buckets/10/tasks", "body": {"task_id": 5}}, "name": null, "value": null}, {"kind": "API", "call": {"method": "POST", "path": "/projects/3/views/12/buckets/10/tasks", "body": {" 
+   EXP try_actions present True charged True failed False err None {'h_bug': 'REFUTED', 'h_config': 'SUPPORTED', 'h_bug_2': 'REFUTED', 'h_config_2': 'SUPPORTED', 'h_two': 'REFUTED', 'h_config_single': 'REFUTED'} s 0.563
+LLM 16 {'input': 35396, 'output': 238, 'total': 36248, 'thinking': 614} ['check_symptom'] 1 
+   REQ e11 [('body.1.count', 'eq', 2)] [] 
+   EXP check_symptom present False charged True failed False err None {'h_bug': 'REFUTED', 'h_config': 'SUPPORTED', 'h_bug_2': 'REFUTED', 'h_config_2': 'SUPPORTED', 'h_two': 'REFUTED', 'h_config_single': 'REFUTED'} s 0.21
+LLM 17 {'input': 38446, 'output': 248, 'total': 39401, 'thinking': 707} ['check_symptom'] 1 
+   REQ e12 [('body.1.count', 'eq', 2), ('body.1.limit', 'eq', 2)] [] 
+   EXP check_symptom present True charged True failed False err None {'h_bug': 'REFUTED', 'h_config': 'SUPPORTED', 'h_bug_2': 'REFUTED', 'h_config_2': 'SUPPORTED', 'h_two': 'REFUTED', 'h_config_single': 'REFUTED'} s 0.198
+LLM 18 {'input': 37687, 'output': 272, 'total': 38041, 'thinking': 82} ['try_actions'] 1 
+   REQ e13 [('body.1.count', 'eq', 2), ('body.1.limit', 'eq', 2)] [{"kind": "API", "call": {"method": "POST", "path": "/projects/3/views/12/buckets/10/tasks", "body": {"task_id": 5}}, "name": null, "value": null}, {"kind": "API", "call": {"method": "POST", "path": "/projects/3/views/12/buckets/10/tasks", "body": {" 
+   EXP try_actions present False charged True failed False err None {'h_bug': 'REFUTED', 'h_config': 'SUPPORTED', 'h_bug_2': 'REFUTED', 'h_config_2': 'SUPPORTED', 'h_two': 'REFUTED', 'h_config_single': 'REFUTED'} s 0.376
+LLM 19 {'input': 39548, 'output': 104, 'total': 40211, 'thinking': 559} ['propose_verdict'] 1 
+   proposal {"number": 1, "proposal": {"verdict": "TWO_CAUSES", "hypotheses": [{"id": "h_two", "statement": "Both completed tasks in the Doing column must be moved to the Done column to resolve the limit count issue.", "implies": "TWO_CAUSES", "remedy": {"actions": [{"kind": "API", "call": {"method": "POST", "path": "/projects/3/views/12/buckets/10/tasks", "body": {"task_id": 5}}, "name": null, "value": null}, {"kind": "API", "call": {"method": "POST", "path": "/projects/3/views/12/buckets/10/tasks", "body": {"task_id": 6}}, "name": null, "value": null}]}, "replaces": null}, {"id": "h_config_single", "statement": "Moving task 5 alone resolves the limit issue.", "implies": "MISCONFIGURATION", "remedy": {"actions": [{"kind": "API", "call": {"method": "POST", "path": "/projects/3/views/12/buckets/10/tasks", "body": {"task_id": 5}}, "name": null, "value": null}]}, "replaces": null}], "chosen_id": "h_two", "rival_id": "h_config_single", "symptom_check": {"description": "Doing bucket has 2 completed tasks reaching its limit of 2", "steps": [{"method": "GET", "path": "/projects/3/views/12/tasks", "body": null}], "present_when": [{"step": 0, "path": "body.1.count", "op": "eq", "value": 2}, {"step": 0, "path": "body.1.limit", "op": "eq", "value": 2}]}}, "unverified_draft_reply": "The Doing column appeared empty because completed tasks were still placed in the Doing column, which reached its limit of 2. To resolve this, both completed tasks (\"Collect photos\" and \"Renew domain\") need to be move
+   gate {"number": 1, "accepted": false, "result": {"proposed": "TWO_CAUSES", "checks": [{"code": "FORM", "passed": false, "detail": "rival remedy changes the same thing as the remedy"}], "rival_outcome": null, "migration_effect": null, "durability": "NOT_TESTED", "lasting_remedy": null, "spare_actions": [], "remedy_changes": null, "changed_fields": [], "unneeded_fields": []}, "seconds": 0.0}
+   gate_feedback {"number": 1, "gated": true, "feedback": {"accepted": false, "failed": ["FORM"], "messages": ["The proposal is incomplete or malformed."], "proposals_left": 1, "changed_fields": [], "unneeded_fields": []}}
+LLM 20 {'input': 38398, 'output': 419, 'total': 39500, 'thinking': 683} ['propose_verdict'] 1 
+   proposal {"number": 2, "proposal": {"verdict": "TWO_CAUSES", "hypotheses": [{"id": "h_two", "statement": "Both completed tasks in the Doing column must be moved to the Done column to resolve the limit count issue.", "implies": "TWO_CAUSES", "remedy": {"actions": [{"kind": "API", "call": {"method": "POST", "path": "/projects/3/views/12/buckets/10/tasks", "body": {"task_id": 5}}, "name": null, "value": null}, {"kind": "API", "call": {"method": "POST", "path": "/projects/3/views/12/buckets/10/tasks", "body": {"task_id": 6}}, "name": null, "value": null}]}, "replaces": null}, {"id": "h_config_2", "statement": "The view filter configuration is incorrect.", "implies": "MISCONFIGURATION", "remedy": {"actions": [{"kind": "API", "call": {"method": "POST", "path": "/projects/3/views/12", "body": {"filter": {"filter": "done = false"}}}, "name": null, "value": null}]}, "replaces": null}], "chosen_id": "h_two", "rival_id": "h_config_2", "symptom_check": {"description": "Doing bucket has 2 completed tasks reaching its limit of 2", "steps": [{"method": "GET", "path": "/projects/3/views/12/tasks", "body": null}], "present_when": [{"step": 0, "path": "body.1.count", "op": "eq", "value": 2}, {"step": 0, "path": "body.1.limit", "op": "eq", "value": 2}]}}, "unverified_draft_reply": "The Doing column appeared empty because completed tasks were still placed in the Doing column, which reached its limit of 2. To resolve this, both completed tasks (\"Collect photos\" and \"Renew domain\") need to be moved fro
+   gate {"number": 2, "accepted": false, "result": {"proposed": "TWO_CAUSES", "checks": [{"code": "FORM", "passed": true, "detail": ""}, {"code": "HYPOTHESIS", "passed": false, "detail": "chosen hypothesis was refuted"}], "rival_outcome": null, "migration_effect": null, "durability": "NOT_TESTED", "lasting_remedy": null, "spare_actions": [], "remedy_changes": null, "changed_fields": [], "unneeded_fields": []}, "seconds": 0.0}
+   gate_feedback {"number": 2, "gated": true, "feedback": {"accepted": false, "failed": ["HYPOTHESIS"], "messages": ["Your recorded predictions do not back this choice: the chosen hypothesis must be supported and the rival tested, exactly as registered."], "proposals_left": 0, "changed_fields": [], "unneeded_fields": []}}
+   reply {"text": "About your report: \"The Doing column is empty, but it says the limit is exceeded.\"\n\nWe looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not help. Nothing was changed in your installation. A person will look at it next.\n", "written_by": "code", "explanation": null}
+   end {"status": "completed", "reason": "arm finished", "verdict": "NOT_PROVEN", "own_action_failed": false, "quota_stopped": false, "counts": {"experiments": 8, "proposals": 2, "reads": 5, "failed_measurements": 0, "turned_back": 5, "unjudged_proposals": 0}, "llm": {"cap": 25, "calls": 20, "http_attempts": 33, "input": 500150, "output": 4177, "thinking": 8513, "total": 512840, "waited_s": 172.34, "cap_reached": false}, "gate_copies": 0, "trace": {"target": "none", "trace_id": "4f381cbc8775443196958986b3e5c98e", "spans": ["llm-01", "llm-02", "llm-03", "llm-04", "llm-05", "llm-06", "llm-07", "llm-08", "llm-09", "llm-10", "llm-11", "llm-12", "llm-13", "llm-14", "llm-15", "llm-16", "llm-17", "llm-18", "llm-19", "llm-20"]}, "seed_sha256_after": "6500a0cd1472b47d1ecc84d9de5377a3e9863615c87c860ebe0aef3c6c4e876a", "leaks": [], "seconds": 387.41}
+  http 17:21:58 200 4.77 in-est 14982 {'input': 13763, 'output': 232, 'total': 14492, 'thinking': 497} auto tools 5
+  http 17:22:03 200 4.734 in-est 16229 {'input': 14632, 'output': 60, 'total': 14893, 'thinking': 201} auto tools 5
+  http 17:22:08 503 2.411 in-est 16898 {} auto tools 5
+  http 17:22:16 200 3.001 in-est 16898 {'input': 15014, 'output': 302, 'total': 15485, 'thinking': 169} auto tools 5
+  http 17:22:21 200 5.744 in-est 19419 {'input': 17683, 'output': 25, 'total': 17989, 'thinking': 281} auto tools 5
+  http 17:22:27 200 7.712 in-est 20349 {'input': 18458, 'output': 209, 'total': 19238, 'thinking': 571} auto tools 5
+  http 17:22:35 200 1.994 in-est 21640 {'input': 19390, 'output': 251, 'total': 19668, 'thinking': 27} auto tools 5
+  http 17:22:40 503 2.227 in-est 20758 {} auto tools 5
+  http 17:22:47 503 2.829 in-est 20758 {} auto tools 5
+  http 17:23:05 200 5.281 in-est 20758 {'input': 17828, 'output': 265, 'total': 18350, 'thinking': 257} auto tools 5
+  http 17:23:10 503 2.632 in-est 21765 {} auto tools 5
+  http 17:23:18 200 4.051 in-est 21765 {'input': 18514, 'output': 269, 'total': 18861, 'thinking': 78} auto tools 5
+  http 17:23:23 503 4.138 in-est 24100 {} auto tools 5
+  http 17:23:32 200 3.385 in-est 24100 {'input': 21035, 'output': 259, 'total': 21506, 'thinking': 212} auto tools 5
+  http 17:23:37 503 4.987 in-est 28280 {} auto tools 5
+  http 17:23:47 503 4.688 in-est 28280 {} auto tools 5
+  http 17:24:07 503 3.506 in-est 28280 {} auto tools 5
+  http 17:24:55 200 11.141 in-est 28280 {'input': 25787, 'output': 18, 'total': 26968, 'thinking': 1163} auto tools 5
+  http 17:25:06 200 2.015 in-est 30611 {'input': 27334, 'output': 18, 'total': 27362, 'thinking': 10} auto tools 5
+  http 17:25:11 503 12.09 in-est 29540 {} auto tools 5
+  http 17:25:29 200 4.782 in-est 29540 {'input': 25729, 'output': 330, 'total': 26566, 'thinking': 507} auto tools 5
+  http 17:25:34 503 16.727 in-est 27826 {} auto tools 5
+  http 17:25:55 503 0.975 in-est 27826 {} auto tools 5
+  http 17:26:11 200 10.292 in-est 27826 {'input': 22663, 'output': 27, 'total': 23203, 'thinking': 513} auto tools 5
+  http 17:26:22 503 11.236 in-est 28900 {} auto tools 5
+  http 17:26:38 200 19.325 in-est 28900 {'input': 23257, 'output': 345, 'total': 24770, 'thinking': 1168} auto tools 5
+  http 17:26:58 503 4.194 in-est 35269 {} auto tools 5
+  http 17:27:07 200 9.037 in-est 35269 {'input': 29588, 'output': 286, 'total': 30088, 'thinking': 214} auto tools 5
+  http 17:27:17 200 8.422 in-est 40346 {'input': 35396, 'output': 238, 'total': 36248, 'thinking': 614} auto tools 5
+  http 17:27:26 200 7.064 in-est 43465 {'input': 38446, 'output': 248, 'total': 39401, 'thinking': 707} auto tools 5
+  http 17:27:38 200 7.24 in-est 43472 {'input': 37687, 'output': 272, 'total': 38041, 'thinking': 82} auto tools 5
+  http 17:27:58 200 8.333 in-est 45341 {'input': 39548, 'output': 104, 'total': 40211, 'thinking': 559} auto tools 5
+  http 17:28:17 200 8.541 in-est 45224 {'input': 38398, 'output': 419, 'total': 39500, 'thinking': 683} auto tools 5
+  assistant msgs 19 signed 19
+===== runs/pilot2/k4_case-wkdu_r1_20261223T172827504372Z/
+seed 5bf79db5ff case 5361f62bbc 3a65cec8 uncommitted False none
+   gate_used {"gate": "CodeGate"}
+   trace {"target": "none", "trace_id": "68c1f984d0294e98918feb348b696bd5"}
+LLM 1 {'input': 18832, 'output': 19, 'total': 19247, 'thinking': 396} ['read_state'] 1 
+   READ /projects/2 200 
+LLM 2 {'input': 19927, 'output': 201, 'total': 20647, 'thinking': 519} ['check_symptom'] 1 
+   REQ e1 [('body.0.identifier', 'eq', '')] [] 
+   EXP check_symptom present True charged True failed False err None {'h1': 'OPEN', 'h2': 'OPEN'} s 0.188
+LLM 3 {'input': 25750, 'output': 324, 'total': 26641, 'thinking': 567} ['try_actions'] 1 
+   REQ e2 [('body.0.identifier', 'eq', '')] [] MALFORMED {"hypotheses": [{"id": "h1", "implies": "MISCONFIGURATION", "remedy": {"actions": [{"call": {"path": "/projects/2", "body": {"identifier": "WRF", "title": "Warehouse refit", "hex_color": "", "id": 2, "background_blur_hash": "", "is_favorite": false, "parent_project_id": 0, "description": "", "is_archived": false, "position": 131072}, "method": "POST"}, "kind": "API"}]}}, {"remedy": {"actions": [{"kind": "VERSION", "value": "2.4.0"}]}, "id": "h2", "implies": "SOFTWARE_BUG"}], "reads": ["/projects
+   EXP try_actions present None charged False failed False err malformed request: hypotheses[0].statement: missing, but required; hypotheses[1].statement: missing, but required. Nothing was run or registered; the experiment was not charged {'h1': 'OPEN', 'h2': 'OPEN'} s 0.0
+LLM 4 {'input': 26786, 'output': 346, 'total': 27158, 'thinking': 26} ['try_actions'] 1 
+   REQ e3 [('body.0.identifier', 'eq', '')] [{"kind": "API", "call": {"method": "POST", "path": "/projects/2", "body": {"parent_project_id": 0, "is_favorite": false, "hex_color": "", "identifier": "WRF", "id": 2, "background_blur_hash": "", "description": "", "position": 131072, "title": "Ware 
+   EXP try_actions present None charged False failed False err hypotheses[0].id: already registered with other content; allowed: an id not yet in use (in use: h1, h2), or the registered content unchanged. Nothing was run or registered; the experiment was not charged {'h1': 'OPEN', 'h2': 'OPEN'} s 0.001
+LLM 5 {'input': 27401, 'output': 160, 'total': 27911, 'thinking': 350} ['try_actions'] 1 
+   REQ e4 [('body.0.identifier', 'eq', '')] [{"kind": "API", "call": {"method": "POST", "path": "/projects/2", "body": {"description": "", "position": 131072, "hex_color": "", "id": 2, "title": "Warehouse refit", "is_archived": false, "background_blur_hash": "", "identifier": "WRF", "parent_pr 
+   EXP try_actions present True charged True failed False err None {'h1': 'REFUTED', 'h2': 'SUPPORTED'} s 0.698
+LLM 6 {'input': 28061, 'output': 20, 'total': 28333, 'thinking': 252} ['read_state'] 1 
+   READ /tasks/25 200 
+LLM 7 {'input': 28704, 'output': 584, 'total': 30191, 'thinking': 903} ['try_version_or_restart'] 1 
+   REQ e5 [('body.0.identifier', 'eq', '')] [{"kind": "API", "call": {"method": "POST", "path": "/projects/2", "body": {"is_archived": false, "description": "", "title": "Warehouse refit", "position": 131072, "id": 2, "background_blur_hash": "", "identifier": "WRF", "parent_project_id": 0, "is 
+   EXP try_version_or_restart present False charged True failed False err None {'h1': 'REFUTED', 'h2': 'SUPPORTED', 'h3': 'SUPPORTED', 'h4': 'SUPPORTED'} s 0.727
+LLM 8 {'input': 35214, 'output': 94, 'total': 35623, 'thinking': 315} ['try_version_or_restart'] 1 
+   REQ e6 [('body.0.identifier', 'eq', '')] [{"kind": "VERSION", "call": null, "name": null, "value": "2.4.0"}] 
+   EXP try_version_or_restart present False charged True failed False err None {'h1': 'REFUTED', 'h2': 'SUPPORTED', 'h3': 'REFUTED', 'h4': 'SUPPORTED'} s 0.364
+LLM 9 None None 4 LLMError: HTTP 503: This model is currently experiencing high demand. Spikes in 
+   end {"status": "llm_error", "reason": "HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "verdict": null, "own_action_failed": false, "quota_stopped": false, "counts": {"experiments": 4, "proposals": 0, "reads": 2, "failed_measurements": 0, "turned_back": 2, "unjudged_proposals": 0}, "llm": {"cap": 25, "calls": 9, "http_attempts": 12, "input": 210675, "output": 1748, "thinking": 3328, "total": 215751, "waited_s": 97.97, "cap_reached": false}, "gate_copies": 0, "trace": {"target": "none", "trace_id": "68c1f984d0294e98918feb348b696bd5", "spans": ["llm-01", "llm-02", "llm-03", "llm-04", "llm-05", "llm-06", "llm-07", "llm-08", "llm-09"]}, "seed_sha256_after": "5bf79db5ff61084f65584243f60170319584d314e73fb7b1f19ba56c6598b53e", "leaks": [], "seconds": 186.65}
+  http 17:28:27 200 12.201 in-est 18854 {'input': 18832, 'output': 19, 'total': 19247, 'thinking': 396} auto tools 5
+  http 17:28:40 200 17.57 in-est 20285 {'input': 19927, 'output': 201, 'total': 20647, 'thinking': 519} auto tools 5
+  http 17:28:57 200 14.67 in-est 25618 {'input': 25750, 'output': 324, 'total': 26641, 'thinking': 567} auto tools 5
+  http 17:29:12 200 8.976 in-est 27102 {'input': 26786, 'output': 346, 'total': 27158, 'thinking': 26} auto tools 5
+  http 17:29:21 200 3.672 in-est 27998 {'input': 27401, 'output': 160, 'total': 27911, 'thinking': 350} auto tools 5
+  http 17:29:26 200 1.947 in-est 29168 {'input': 28061, 'output': 20, 'total': 28333, 'thinking': 252} auto tools 5
+  http 17:29:31 200 7.275 in-est 30007 {'input': 28704, 'output': 584, 'total': 30191, 'thinking': 903} auto tools 5
+  http 17:29:40 200 1.993 in-est 36205 {'input': 35214, 'output': 94, 'total': 35623, 'thinking': 315} auto tools 5
+  http 17:29:57 503 4.785 in-est 36442 {} auto tools 5
+  http 17:30:21 503 5.193 in-est 36442 {} auto tools 5
+  http 17:30:41 503 3.067 in-est 36442 {} auto tools 5
+  http 17:31:29 503 4.047 in-est 36442 {} auto tools 5
+  assistant msgs 8 signed 8

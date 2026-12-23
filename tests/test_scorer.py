@@ -234,7 +234,7 @@ def test_unjudged_claims_and_infrastructure_failures_are_shown_apart(batch):
     table = numbers(batch, "k3")
     assert table["not proven"].value == 0 and table["missing"].value == 15
     assert table["infrastructure failures, no result"].value == 1
-    assert table["failures of the arm's own code, no result"].value == 1
+    assert table["other failures, no result and never repeated"].value == 1
     batch.add("k3", "case-qvte", 1, [(good, ())], repeats=[{"run": "x", "status": "gate_measurement"}])
     table = numbers(batch, "k3")
     assert table["right verdict"].value == 1 and table["runs that repeat a failed one"].value == 1
@@ -333,7 +333,8 @@ def test_accepted_fakes_and_untested_fakes(batch):
 def test_unconfirmed_traces_do_not_count(batch):
     batch.full(trace=False)
     traces = criteria(batch)[8]
-    assert (traces.value, traces.status) == (0, NOT_MET)
+    assert (traces.value, traces.status) == (0, INCOMPLETE)  # `runner traces` may find them
+    assert "15 finished runs without a confirmed trace: k4_" in traces.note
 
 
 def test_a_fake_gate_is_never_scored(batch):

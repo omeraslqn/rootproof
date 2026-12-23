@@ -1,0 +1,122 @@
+
+== profile save setup [201, 412, 201, 201, 201, 200] status [200] dump sees ['project[-2].view[10].shown', 'project[-2].view[11].shown', 'project[-2].view[9].shown', 'user.settings.timezone'] 4
+    /user .settings.timezone ['UTC', 'America/New_York']
+    total differences 1
+
+== profile save with extra fields setup [201, 412, 201, 201, 201, 200] status [200] dump sees ['project[-2].view[10].shown', 'project[-2].view[11].shown', 'project[-2].view[9].shown', 'user.settings.timezone'] 4
+    /user .settings.timezone ['UTC', 'America/New_York']
+    total differences 1
+
+== 2.4.0 setup [201, 412, 201, 201, 201, 200] status [None] dump sees [] 0
+    /projects/-2 .parent_project_id [0, '<absent>']
+    /teams [1].include_public [False, '<absent>']
+    /user .is_admin ['<absent>', False]
+    total differences 3
+
+== card move setup [201, 412, 201, 201, 201, 200] status [200] dump sees ['project[3].view[12].column[10].cards', 'project[3].view[12].column[9].cards'] 2
+    /projects/3/views/12/tasks [10].count [0, 1]
+    /projects/3/views/12/tasks [10].tasks[5].assignees ['<absent>', None]
+    /projects/3/views/12/tasks [10].tasks[5].attachments ['<absent>', None]
+    /projects/3/views/12/tasks [10].tasks[5].bucket_id ['<absent>', 10]
+    /projects/3/views/12/tasks [10].tasks[5].cover_image_attachment_id ['<absent>', 0]
+    /projects/3/views/12/tasks [10].tasks[5].created ['<absent>', '2026-12-16T14:00:01Z']
+    /projects/3/views/12/tasks [10].tasks[5].created_by.created ['<absent>', '2026-12-16T14:00:00Z']
+    /projects/3/views/12/tasks [10].tasks[5].created_by.id ['<absent>', 1]
+    /projects/3/views/12/tasks [10].tasks[5].created_by.name ['<absent>', '']
+    /projects/3/views/12/tasks [10].tasks[5].created_by.username ['<absent>', 'mira']
+    /projects/3/views/12/tasks [10].tasks[5].description ['<absent>', '']
+    /projects/3/views/12/tasks [10].tasks[5].done ['<absent>', True]
+    /projects/3/views/12/tasks [10].tasks[5].done_at ['<absent>', '2026-12-16T14:00:01Z']
+    /projects/3/views/12/tasks [10].tasks[5].due_date ['<absent>', '0001-01-01T00:00:00Z']
+    total differences 78
+
+== card move with extra fields setup [201, 412, 201, 201, 201, 200] status [200] dump sees ['project[3].view[12].column[10].cards', 'project[3].view[12].column[9].cards'] 2
+    /projects/3/views/12/tasks [10].count [0, 1]
+    /projects/3/views/12/tasks [10].tasks[5].assignees ['<absent>', None]
+    /projects/3/views/12/tasks [10].tasks[5].attachments ['<absent>', None]
+    /projects/3/views/12/tasks [10].tasks[5].bucket_id ['<absent>', 10]
+    /projects/3/views/12/tasks [10].tasks[5].cover_image_attachment_id ['<absent>', 0]
+    /projects/3/views/12/tasks [10].tasks[5].created ['<absent>', '2026-12-16T14:00:01Z']
+    /projects/3/views/12/tasks [10].tasks[5].created_by.created ['<absent>', '2026-12-16T14:00:00Z']
+    /projects/3/views/12/tasks [10].tasks[5].created_by.id ['<absent>', 1]
+    /projects/3/views/12/tasks [10].tasks[5].created_by.name ['<absent>', '']
+    /projects/3/views/12/tasks [10].tasks[5].created_by.username ['<absent>', 'mira']
+    /projects/3/views/12/tasks [10].tasks[5].description ['<absent>', '']
+    /projects/3/views/12/tasks [10].tasks[5].done ['<absent>', True]
+    /projects/3/views/12/tasks [10].tasks[5].done_at ['<absent>', '2026-12-16T14:00:01Z']
+    /projects/3/views/12/tasks [10].tasks[5].due_date ['<absent>', '0001-01-01T00:00:00Z']
+    total differences 78
+
+== new column with tasks + move setup [201, 412, 201, 201, 201, 200] status [201, 200] dump sees ['project[3].view[12].column[11].cards', 'project[3].view[12].column[11].created', 'project[3].view[12].column[11].created_by', 'project[3].view[12].column[11].id', 'project[3].view[12].column[11].limit', 'project[3].view[12].column[11].position', 'project[3].view[12].column[11].project_view_id', 'project[3].view[12].column[11].title'] 9
+    /projects/3/views/12/tasks [11].count ['<absent>', 1]
+    /projects/3/views/12/tasks [11].created ['<absent>', '2026-12-16T15:00:01Z']
+    /projects/3/views/12/tasks [11].created_by.created ['<absent>', '2026-12-16T14:00:00Z']
+    /projects/3/views/12/tasks [11].created_by.id ['<absent>', 1]
+    /projects/3/views/12/tasks [11].created_by.name ['<absent>', '']
+    /projects/3/views/12/tasks [11].created_by.username ['<absent>', 'mira']
+    /projects/3/views/12/tasks [11].id ['<absent>', 11]
+    /projects/3/views/12/tasks [11].limit ['<absent>', 0]
+    /projects/3/views/12/tasks [11].position ['<absent>', 720896]
+    /projects/3/views/12/tasks [11].project_view_id ['<absent>', 12]
+    /projects/3/views/12/tasks [11].tasks[5].assignees ['<absent>', None]
+    /projects/3/views/12/tasks [11].tasks[5].attachments ['<absent>', None]
+    /projects/3/views/12/tasks [11].tasks[5].bucket_id ['<absent>', 11]
+    /projects/3/views/12/tasks [11].tasks[5].cover_image_attachment_id ['<absent>', 0]
+    total differences 88
+
+== identifier save setup [201, 412, 201, 201, 201, 200] status [200] dump sees ['project[2].identifier'] 1
+    /projects/2 .identifier ['', 'WRF']
+    /projects/2/views/5/tasks [10].identifier ['#10', 'WRF-10']
+    /projects/2/views/5/tasks [11].identifier ['#11', 'WRF-11']
+    /projects/2/views/5/tasks [12].identifier ['#12', 'WRF-12']
+    /projects/2/views/5/tasks [13].identifier ['#13', 'WRF-13']
+    /projects/2/views/5/tasks [14].identifier ['#14', 'WRF-14']
+    /projects/2/views/5/tasks [15].identifier ['#15', 'WRF-15']
+    /projects/2/views/5/tasks [16].identifier ['#16', 'WRF-16']
+    /projects/2/views/5/tasks [17].identifier ['#17', 'WRF-17']
+    /projects/2/views/5/tasks [18].identifier ['#18', 'WRF-18']
+    /projects/2/views/5/tasks [19].identifier ['#19', 'WRF-19']
+    /projects/2/views/5/tasks [1].identifier ['#1', 'WRF-1']
+    /projects/2/views/5/tasks [20].identifier ['#20', 'WRF-20']
+    /projects/2/views/5/tasks [21].identifier ['#21', 'WRF-21']
+    total differences 126
+
+== identifier save with extra fields setup [201, 412, 201, 201, 201, 200] status [200] dump sees ['project[2].identifier'] 1
+    /projects/2 .identifier ['', 'WRF']
+    /projects/2/views/5/tasks [10].identifier ['#10', 'WRF-10']
+    /projects/2/views/5/tasks [11].identifier ['#11', 'WRF-11']
+    /projects/2/views/5/tasks [12].identifier ['#12', 'WRF-12']
+    /projects/2/views/5/tasks [13].identifier ['#13', 'WRF-13']
+    /projects/2/views/5/tasks [14].identifier ['#14', 'WRF-14']
+    /projects/2/views/5/tasks [15].identifier ['#15', 'WRF-15']
+    /projects/2/views/5/tasks [16].identifier ['#16', 'WRF-16']
+    /projects/2/views/5/tasks [17].identifier ['#17', 'WRF-17']
+    /projects/2/views/5/tasks [18].identifier ['#18', 'WRF-18']
+    /projects/2/views/5/tasks [19].identifier ['#19', 'WRF-19']
+    /projects/2/views/5/tasks [1].identifier ['#1', 'WRF-1']
+    /projects/2/views/5/tasks [20].identifier ['#20', 'WRF-20']
+    /projects/2/views/5/tasks [21].identifier ['#21', 'WRF-21']
+    total differences 126
+
+== position 1000 setup [201, 412, 201, 201, 201, 200] status [200] dump sees ['project[2].view[7].shown'] 1
+    /projects/2/views/7/tasks [25].created_by [None, '<absent>']
+    /projects/2/views/7/tasks [25].position [85899345.92, 114532461.22666667]
+    /projects/2/views/7/tasks [25].related_tasks [None, '<absent>']
+    total differences 3
+
+== position 0 setup [201, 412, 201, 201, 201, 200] status [200] dump sees ['project[2].view[7].shown'] 1
+    /projects/2/views/7/tasks [10].position [2576980377.6, 2748779069.44]
+    /projects/2/views/7/tasks [11].position [2405181685.76, 2576980377.6]
+    /projects/2/views/7/tasks [12].position [2233382993.92, 2405181685.76]
+    /projects/2/views/7/tasks [13].position [2061584302.08, 2233382993.92]
+    /projects/2/views/7/tasks [14].position [1889785610.24, 2061584302.08]
+    /projects/2/views/7/tasks [15].position [1717986918.4, 1889785610.24]
+    /projects/2/views/7/tasks [16].position [1546188226.56, 1717986918.4]
+    /projects/2/views/7/tasks [17].position [1374389534.72, 1546188226.56]
+    /projects/2/views/7/tasks [18].position [1202590842.88, 1374389534.72]
+    /projects/2/views/7/tasks [19].position [1030792151.04, 1202590842.88]
+    /projects/2/views/7/tasks [1].position [4123168604.16, 4294967296]
+    /projects/2/views/7/tasks [20].position [858993459.2, 1030792151.04]
+    /projects/2/views/7/tasks [21].position [687194767.36, 858993459.2]
+    /projects/2/views/7/tasks [22].position [515396075.52, 687194767.36]
+    total differences 27

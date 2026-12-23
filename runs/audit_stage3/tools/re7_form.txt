@@ -1,0 +1,15 @@
+(core says bad, tool names a field) {(True, True): 36707, (False, False): 15}
+   chosen_id: not the id of an entry in hypotheses, allowed: an id listed there
+   hypotheses: two entries with the same id, allowed: a different id for each
+   hypotheses[i].implies: allowed for the rival hypothesis: a definite value other than verdict
+   hypotheses[i].implies: differs from verdict, allowed for the chosen hypothesis: the same value as verdict
+   hypotheses[i].remedy.actions[i].call.path: accounts and sessions are off limits
+   hypotheses[i].remedy.actions[i].name: unknown server setting, allowed: service.timezone, service.enablecaldav, service.enablelinksharing, service.enabletaskattachments, service.enabletaskcomments, service.enabletotp
+   hypotheses[i].remedy.actions[i].value: the server setting already has this value, allowed: another value
+   hypotheses[i].remedy.actions[i].value: this version is already installed, allowed: 2.4.0
+   hypotheses[i].remedy.actions[i].value: this version is not available, allowed: 2.4.0
+   hypotheses[i].remedy: changes the same thing as the remedy of the chosen hypothesis, allowed: a remedy that changes something else
+   rival_id: not the id of an entry in hypotheses, allowed: an id listed there
+reproducible 500 step measurement_failed True own_action_failed True
+500 first measurement_failed True own_action_failed True
+clean measurement_failed False own_action_failed False

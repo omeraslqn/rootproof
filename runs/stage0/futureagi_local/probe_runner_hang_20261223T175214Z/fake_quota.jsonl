@@ -1,0 +1,6 @@
+{"ts": 1798048335.156341, "utc": "2026-12-23T17:52:15.156+00:00", "kind": "reserve", "run": "probe_runner_hang_20261223T175214Z/k4_case-rbyo_r1_20261223T175215156213Z", "count": 30, "pid": 89244}
+{"ts": 1798048335.185958, "utc": "2026-12-23T17:52:15.185+00:00", "kind": "attempt", "id": "9a60c32fcd55", "run": "probe_runner_hang_20261223T175214Z/k4_case-rbyo_r1_20261223T175215156213Z", "day": "2026-12-23", "tokens": 9155}
+{"ts": 1798048335.18768, "utc": "2026-12-23T17:52:15.187+00:00", "kind": "result", "id": "9a60c32fcd55", "status": 200, "tokens": 18}
+{"ts": 1798048340.1876118, "utc": "2026-12-23T17:52:20.187+00:00", "kind": "attempt", "id": "b8cd95dd8dfa", "run": "probe_runner_hang_20261223T175214Z/k4_case-rbyo_r1_20261223T175215156213Z", "day": "2026-12-23", "tokens": 9279}
+{"ts": 1798048340.195636, "utc": "2026-12-23T17:52:20.195+00:00", "kind": "result", "id": "b8cd95dd8dfa", "status": 200, "tokens": 18}
+{"ts": 1798048396.2633479, "utc": "2026-12-23T17:53:16.263+00:00", "kind": "release", "run": "probe_runner_hang_20261223T175214Z/k4_case-rbyo_r1_20261223T175215156213Z"}

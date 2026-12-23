@@ -1,0 +1,119 @@
+##### command 1 (429 in k4 rbyo)
+k1_case-qvte_r1: completed SOFTWARE_BUG in 19.88s (0 model calls) /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-qvte_r1_20261223T180740198553Z
+k2_case-qvte_r1: completed SOFTWARE_BUG in 0.1s (1 model calls) /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-qvte_r1_20261223T180800229787Z
+k2_case-qvte_r1_20261223T180800229787Z: trace confirmed on local Future AGI
+k3_case-qvte_r1: completed SOFTWARE_BUG in 6.27s (1 model calls) /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-qvte_r1_20261223T180800465290Z
+k3_case-qvte_r1_20261223T180800465290Z: trace confirmed on local Future AGI
+k4_case-qvte_r1: completed SOFTWARE_BUG in 9.54s (6 model calls) /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-qvte_r1_20261223T180806882903Z
+k4_case-qvte_r1_20261223T180806882903Z: trace confirmed on local Future AGI
+k1_case-hzmo_r1: completed MISCONFIGURATION in 13.83s (0 model calls) /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-hzmo_r1_20261223T180817334080Z
+k2_case-hzmo_r1: completed SOFTWARE_BUG in 0.09s (1 model calls) /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-hzmo_r1_20261223T180831276500Z
+k2_case-hzmo_r1_20261223T180831276500Z: trace confirmed on local Future AGI
+k3_case-hzmo_r1: completed MISCONFIGURATION in 6.87s (1 model calls) /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-hzmo_r1_20261223T180831504463Z
+k3_case-hzmo_r1_20261223T180831504463Z: trace confirmed on local Future AGI
+k4_case-hzmo_r1: completed MISCONFIGURATION in 10.05s (5 model calls) /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-hzmo_r1_20261223T180838478489Z
+k4_case-hzmo_r1_20261223T180838478489Z: trace confirmed on local Future AGI
+k1_case-wkdu_r1: completed TWO_CAUSES in 19.65s (0 model calls) /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-wkdu_r1_20261223T180849531711Z
+k2_case-wkdu_r1: completed TWO_CAUSES in 0.1s (1 model calls) /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-wkdu_r1_20261223T180909296253Z
+k2_case-wkdu_r1_20261223T180909296253Z: trace confirmed on local Future AGI
+k3_case-wkdu_r1: completed NOT_PROVEN in 0.07s (1 model calls) /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-wkdu_r1_20261223T180909517523Z
+k3_case-wkdu_r1_20261223T180909517523Z: trace confirmed on local Future AGI
+k4_case-wkdu_r1: completed TWO_CAUSES in 19.21s (7 model calls) /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-wkdu_r1_20261223T180909721022Z
+k4_case-wkdu_r1_20261223T180909721022Z: trace confirmed on local Future AGI
+k1_case-rbyo_r1: completed SOFTWARE_BUG in 13.56s (0 model calls) /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-rbyo_r1_20261223T180929907571Z
+k2_case-rbyo_r1: completed SOFTWARE_BUG in 0.06s (1 model calls) /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-rbyo_r1_20261223T180943579306Z
+k2_case-rbyo_r1_20261223T180943579306Z: trace confirmed on local Future AGI
+k3_case-rbyo_r1: completed SOFTWARE_BUG in 10.12s (1 model calls) /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-rbyo_r1_20261223T180943733879Z
+k3_case-rbyo_r1_20261223T180943733879Z: trace confirmed on local Future AGI
+k4_case-rbyo_r1: quota - in 0.99s (3 model calls) /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-rbyo_r1_20261223T180953949677Z
+k4_case-rbyo_r1_20261223T180953949677Z: trace confirmed on local Future AGI
+k1_case-nfgi_r1: completed MISCONFIGURATION in 13.78s (0 model calls) /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-nfgi_r1_20261223T180955910802Z
+k2_case-nfgi_r1: not started, quota or model service
+k3_case-nfgi_r1: not started, quota or model service
+k4_case-nfgi_r1: not started, quota or model service
+4 runs without a result
+  k4_case-rbyo_r1: run the same command again
+  k2_case-nfgi_r1: run the same command again
+  k3_case-nfgi_r1: run the same command again
+  k4_case-nfgi_r1: run the same command again
+exit 75 wall 151 s | ledger used 31
+##### command 2, next quota day, same command (dead service in k2 nfgi)
+k1_case-qvte_r1: skipped, completed
+k2_case-qvte_r1: skipped, completed
+k3_case-qvte_r1: skipped, completed
+k4_case-qvte_r1: skipped, completed
+k1_case-hzmo_r1: skipped, completed
+k2_case-hzmo_r1: skipped, completed
+k3_case-hzmo_r1: skipped, completed
+k4_case-hzmo_r1: skipped, completed
+k1_case-wkdu_r1: skipped, completed
+k2_case-wkdu_r1: skipped, completed
+k3_case-wkdu_r1: skipped, completed
+k4_case-wkdu_r1: skipped, completed
+k1_case-rbyo_r1: skipped, completed
+k2_case-rbyo_r1: skipped, completed
+k3_case-rbyo_r1: skipped, completed
+k4_case-rbyo_r1: completed SOFTWARE_BUG in 13.1s (5 model calls) /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-rbyo_r1_20261223T181010878467Z
+k4_case-rbyo_r1_20261223T181010878467Z: trace confirmed on local Future AGI
+k1_case-nfgi_r1: skipped, completed
+k2_case-nfgi_r1: llm_error - in 0.09s (1 model calls) /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-nfgi_r1_20261223T181025007168Z
+k2_case-nfgi_r1_20261223T181025007168Z: trace confirmed on local Future AGI
+k3_case-nfgi_r1: completed MISCONFIGURATION in 10.46s (1 model calls) /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-nfgi_r1_20261223T181025221450Z
+k3_case-nfgi_r1_20261223T181025221450Z: trace confirmed on local Future AGI
+k4_case-nfgi_r1: completed MISCONFIGURATION in 18.76s (6 model calls) /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-nfgi_r1_20261223T181035870080Z
+k4_case-nfgi_r1_20261223T181035870080Z: trace NOT CONFIRMED on local Future AGI (HTTP 404); the run counts, check again with `runner traces`
+1 runs without a result
+  k2_case-nfgi_r1: llm_error; repeat it with --retry-failed
+exit 1 wall 47 s | ledger used 22
+##### command 3, --retry-failed
+k1_case-qvte_r1: skipped, completed
+k2_case-qvte_r1: skipped, completed
+k3_case-qvte_r1: skipped, completed
+k4_case-qvte_r1: skipped, completed
+k1_case-hzmo_r1: skipped, completed
+k2_case-hzmo_r1: skipped, completed
+k3_case-hzmo_r1: skipped, completed
+k4_case-hzmo_r1: skipped, completed
+k1_case-wkdu_r1: skipped, completed
+k2_case-wkdu_r1: skipped, completed
+k3_case-wkdu_r1: skipped, completed
+k4_case-wkdu_r1: skipped, completed
+k1_case-rbyo_r1: skipped, completed
+k2_case-rbyo_r1: skipped, completed
+k3_case-rbyo_r1: skipped, completed
+k4_case-rbyo_r1: skipped, completed
+k1_case-nfgi_r1: skipped, completed
+k2_case-nfgi_r1: completed MISCONFIGURATION in 0.07s (1 model calls) /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-nfgi_r1_20261223T181057943779Z
+k2_case-nfgi_r1_20261223T181057943779Z: trace confirmed on local Future AGI
+k3_case-nfgi_r1: skipped, completed
+k4_case-nfgi_r1: skipped, completed
+0 runs without a result
+exit 0 wall 1 s | ledger used 23
+##### command 4, nothing left
+k1_case-qvte_r1: skipped, completed
+k2_case-qvte_r1: skipped, completed
+k3_case-qvte_r1: skipped, completed
+k4_case-qvte_r1: skipped, completed
+k1_case-hzmo_r1: skipped, completed
+k2_case-hzmo_r1: skipped, completed
+k3_case-hzmo_r1: skipped, completed
+k4_case-hzmo_r1: skipped, completed
+k1_case-wkdu_r1: skipped, completed
+k2_case-wkdu_r1: skipped, completed
+k3_case-wkdu_r1: skipped, completed
+k4_case-wkdu_r1: skipped, completed
+k1_case-rbyo_r1: skipped, completed
+k2_case-rbyo_r1: skipped, completed
+k3_case-rbyo_r1: skipped, completed
+k4_case-rbyo_r1: skipped, completed
+k1_case-nfgi_r1: skipped, completed
+k2_case-nfgi_r1: skipped, completed
+k3_case-nfgi_r1: skipped, completed
+k4_case-nfgi_r1: skipped, completed
+0 runs without a result
+exit 0 wall 0 s | ledger used 23
+folders per slot {'k3_case-rbyo': 1, 'k3_case-qvte': 1, 'k1_case-rbyo': 1, 'k3_case-nfgi': 1, 'k4_case-hzmo': 1, 'k1_case-nfgi': 1, 'k3_case-wkdu': 1, 'k2_case-qvte': 1, 'k2_case-rbyo': 1, 'k4_case-rbyo': 2, 'k1_case-hzmo': 1, 'k4_case-qvte': 1, 'k1_case-qvte': 1, 'k2_case-nfgi': 2, 'k1_case-wkdu': 1, 'k3_case-hzmo': 1, 'k2_case-wkdu': 1, 'k4_case-nfgi': 1, 'k2_case-hzmo': 1, 'k4_case-wkdu': 1}
+files with a fake key: [] | trace bodies with a fake key: 0 of 26 | redacted marks in bodies 25
+root k2_case-qvte_r1_20261223T180800229787Z {'run.arm': 'k2', 'run.case_id': 'case-qvte', 'run.repeat': 1, 'run.batch': 'main', 'run.target': 'local', 'gen_ai.span.kind': 'AGENT'}
+attribute keys {'input.value': 83, 'input.mime_type': 83, 'gen_ai.provider.name': 43, 'gen_ai.request.model': 43, 'output.value': 80, 'output.mime_type': 80, 'gen_ai.usage.input_tokens': 40, 'gen_ai.usage.output_tokens': 40, 'gen_ai.usage.output_tokens.reasoning': 40, 'gen_ai.usage.total_tokens': 40, 'gen_ai.span.kind': 100, 'gen_ai.tool.name': 40, 'gen_ai.tool.call.id': 40, 'gen_ai.tool.call.arguments': 40, 'run.arm': 17, 'run.case_id': 17, 'run.repeat': 17, 'run.batch': 17, 'run.target': 17, 'error.type': 5}
+verdict words, truth or world names in names/run.* attributes: []

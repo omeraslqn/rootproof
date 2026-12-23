@@ -1,0 +1,39 @@
+{
+ "run": "pilot2/k2_case-hzmo_r1_20261223T172124016773Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "SOFTWARE_BUG",
+ "own_action_failed": false,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 0,
+  "proposals": 1,
+  "reads": 0,
+  "failed_measurements": 0,
+  "turned_back": 0,
+  "unjudged_proposals": 0
+ },
+ "llm": {
+  "cap": 1,
+  "calls": 1,
+  "http_attempts": 1,
+  "input": 9797,
+  "output": 393,
+  "thinking": 2335,
+  "total": 12525,
+  "waited_s": 2.25,
+  "cap_reached": false
+ },
+ "gate_copies": null,
+ "trace": {
+  "target": "none",
+  "trace_id": "a4500696f37a4a9dac04bfa103d872eb",
+  "spans": [
+   "llm-01"
+  ]
+ },
+ "seed_sha256_after": "6500a0cd1472b47d1ecc84d9de5377a3e9863615c87c860ebe0aef3c6c4e876a",
+ "leaks": [],
+ "seconds": 17.56,
+ "reply": "About your report: \"The Doing column is empty, but it says the limit is exceeded.\"\n\nPlease note: nothing was tested. The following is an unchecked assessment.\n\nThe cause is a fault in version 2.3.0, not something you set up wrongly.\n\nA change was proposed with it. Because nobody tried it, it is not described here.\n"
+}

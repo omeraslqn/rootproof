@@ -3,8 +3,10 @@
 import gzip
 import importlib.util
 import json
+import socket
 import sys
 import threading
+import time
 import urllib.parse
 from functools import partial
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -480,6 +482,17 @@ def test_smoke_roundtrip_confirms_one_trace_and_returns_the_signature(server, mo
     assert all("not a Future AGI trace" in line["record"] for line in saved)
     sent_back = server.chats[1][1]["messages"][1]["tool_calls"][0]
     assert sent_back["extra_content"]["google"]["thought_signature"] == "SIG"
+
+
+def test_a_trace_server_that_is_down_is_recorded_and_not_waited_for():
+    with socket.create_server(("127.0.0.1", 0)) as closed:
+        url = f"http://127.0.0.1:{closed.getsockname()[1]}"
+    target = tracing.trace_target(fi_env(FI_BASE_URL=url, FI_TRACES_URL=url))
+    started = time.monotonic()
+    found = tracing.confirm_trace("0" * 32, ["a"], target, timeout_s=60, poll_s=0.1)
+    assert time.monotonic() - started < 5
+    assert (found["confirmed"], found["target"], found["attempts"]) == (False, "local", 3)
+    assert found["last_error"] == "ConnectionError"
 
 
 def smoke_files(tmp_path):

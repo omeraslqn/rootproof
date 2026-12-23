@@ -21,6 +21,30 @@ Altıncı denetim (araçlar) GEÇTİ. Sonrasında (denetlenmedi):
 - İkinci pilot hazır, KOŞULMADI: `zsh runs/stage3/pilot2.sh`. Önce tek çağrılık şema denemesi (`runner probe`; sunucu 5xx verirse en çok 4 istek).
 - Testler: `runs/stage3/tests/last2_20261223T151108Z.txt`.
 
+Yedinci denetim KALDI (E7, E8); düzeltildi, yeniden denetlenmedi, commit edilmedi:
+- Yalnız altyapı arızası tekrarlanır (`INFRASTRUCTURE`, `src/runner/batch.py`): 10 denemede yanıtsız servis, kota, çökme veya elle durdurma, açılmayan kopya, kolun eylemi dışında ölçemeyen kapı. Kol kodunun hatası, boş/bozuk model yanıtı, fazla büyük istek ve kolun isteğinden gelen HTTP 4xx sonuçtur: `completed`, NOT_PROVEN, neden `arm_failure` alanında; bütün kollarda aynı.
+- Reddedilen istekten sonra aynı araçlarla zararsız bir kontrol isteği atılır (1 istek, kotadan düşer). O da reddedilirse anahtar veya şema bozuktur: `llm_refused`, grup durur, aynı komutla sürer. Kontrol sonuçsuzsa ilk ret kolun sayılır.
+- Kapı kodunun kendi hatası (`gate_error`) sonuç sayılmaz ama tekrarlanmaz; yuva eksik kalır.
+- Süren koşu ve kota ayırması PID + süreç başlama zamanıyla tanınır (`is_alive`).
+- Yarım defter satırı `.broken` dosyasına ayrılır, uyarı basılır. Deneme ve gerçek koşu aynı klasöre yazamaz. İlk koşu bütün kolları `frozen.json` ile dondurur.
+- Testler: `runs/stage3/tests/e7{b,c}_20261223T175404Z.txt`; `e7a` düzeltilmeden önceki 1 kalan test.
+
+Yerel Future AGI izi (denetlenmedi, commit edilmedi):
+- Kök span'ın adı koşu klasörünün adı; öznitelikler `run.arm`, `run.case_id`, `run.repeat`, `run.batch`, `run.target`.
+- İz, kök ile bütün model ve araç span'ları sayıca sunucudaysa doğrulanmış sayılır. Bakma, koşu kaydı kapandıktan sonradır; bekleme `trace_checks.jsonl` içinde `waited_s`, gönderme süresi `end.trace.sending_s`; ikisi de `seconds` dışında.
+- Doğrulanmayan iz ekrana ve puanlayıcının iz satırına yazılır; koşu geçerli kalır, ölçüt onu eksik (INCOMPLETE) sayar. Sonradan bakmak için `runner traces --out KLASÖR`; hiçbir şey koşmaz.
+- Gerçek yerel sunucuyla, betikli modelle denendi (Gemini yok): `runs/stage3/trace_probe/{up,down}.txt`. Gerçek model koşusunun izi bu kodla DENENMEDİ.
+- Duman testinin 2 Gemini çağrısı deftere eklendi (`stage0/smoke_trace_20261223T174552Z`).
+- Testler: `runs/stage3/tests/tr_20261223T180251Z.txt`.
+
+İkinci pilottan sonra (yalnız protokol ve altyapı, denetlenmedi, commit edilmedi):
+- 5xx, 408, zaman aşımı, kopan bağlantı: çağrı başına en çok 10 deneme, ara 5/15/30/60/120/180... s, ±%20 sapma. Üçüncü arızadan sonra ara bütün gruba uygulanır (defterde `pause`, her süreç bekler). Arm'ın çağrı hakkı ve geçmişi değişmez; denemeler ve aralar `llm` olayında `failed_attempts`. 429 hemen durdurur. Art arda 2 koşu yanıtsız ölürse grup durur (çıkış 75).
+- Kota: koşu başında çağrı sınırı + 5 ayrılır (K4 30, K2/K3 6). Her deneme sayılır, her istekten önce sınır yeniden bakılır. Koşu ortasında 480'e gelinirse koşu `quota` durumuyla kalır, ertesi kota günü aynı komutla baştan koşulur; bu, tekrar hakkından düşmez ve puanlayıcı nedenini listeler.
+- FORM reddi alanı ve izin verileni söyler, `messages` içinde, bütün kollarda aynı metin (`form_problems`). Yalnız önerinin kendisinden ve kola gösterilen case'ten hesaplanır. Kural değişmedi: FORM reddi bir öneri harcar (K1 ve K4'te 2 öneri, K3'te 1); yalnız MEASUREMENT iade edilir.
+- `runner probe-k4`: K4'ü 5 çağrı sınırıyla koşar, zorunlu son turları gösterir. Hükmü ekrana yazmaz, puanlayıcı reddeder. KOŞULMADI.
+- Koşu sürerken `caffeinate -i -s` açık. Kapak kapanırsa Mac yine uyur.
+- Testler (sahte sunucu, sahte saat): `runs/stage3/tests/r5{b,c}_20261223T173512Z.txt`; `r5a` test hatası yüzünden kalan ilk deneme.
+
 Pilot düzeltmeleri (yalnız protokol ve altyapı, denetlenmedi):
 - Dördüncü denetim KALDI (E4, E5); düzeltildi, yeniden denetlenmedi. İstek yalnız hiçbir şey koşmadan reddedilirse ücretsizdir: biçim hatası veya koşul yolunun, arm'a zaten gösterilmiş dokunulmamış durumda bulunmaması. Koşan her şey ücretlidir, ölçüm arızası dahil. Koşu başına en çok 10 ücretsiz hata. Hata metni değer, HTTP kodu veya gövde taşımaz ve çıktı süzgecinden geçer. Bozuk öneri hâlâ öneri harcar.
 - Zarf yok: arm'ın gördüğü gövde, kontrolün gördüğüyle aynı biçimde; açıklamalar yanıtın `notes` alanında (`ShownResponse`).

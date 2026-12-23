@@ -71,3 +71,77 @@ Süreye K1 ve kapı ölçümü dahil değil. İstekler bir günlük kotaya (iç 
 
 ## Kota
 Defter 10:55'te 60 gösterdi: ekrandan okunan 14 + bu pilotun 46 isteği. Kullanıcının ekranıyla KARŞILAŞTIRILMADI.
+
+---
+
+# İKİNCİ PİLOT (protokol düzeltmelerinden sonra)
+
+**Pilottur; 60 koşuya dahil değildir, puanlanmaz. Future AGI izi YOKTUR** (anahtarlar hâlâ yok); yalnız yerel OpenTelemetry JSONL.
+
+23 Aralık 2026, 20:21-20:31 TSİ, commit `3a65cec`, `src` temiz, komut `zsh runs/stage3/pilot2.sh`. Dünyalar, kollar ve sıra ilk pilotla aynı. Ham kayıt `runs/pilot2/`, özet `runs/pilot2/summary.txt`. Aksi yazmıyorsa sayılar ÇALIŞTIRILDI.
+
+| Koşu | Durum | Çağrı / HTTP isteği (503) | Toplam token | Süre (bekleme) |
+|---|---|---|---|---|
+| Şema denemesi | kabul edildi | 1 / 1 (0) | - | 1,8 s |
+| K2 A | completed | 1 / 1 (0) | 12.525 | 17,6 s (2,3) |
+| K3 A | completed | 1 / 1 (0) | 12.963 | 17,1 s (0) |
+| K4 A | completed | 20 / 33 (13) | 512.840 | 387,4 s (172,3) |
+| K4 B | **llm_error**: tek çağrıda art arda 4 kez 503 | 9 / 12 (4) | 215.751 | 186,7 s (98,0) |
+
+Toplam 32 çağrı, 48 istek, 17'si 503; 429 yok. Betik B'de çıkış kodu 1 ile durdu. **B tekrarlanmadı:** 25 çağrılık yeni koşu, izin verilen 53 çağrıyı aşabilirdi (32 + 25 = 57). Yani B'nin bitmiş koşusu yok.
+
+## Beş kusur gitti mi?
+| Kusur | Durum | Kanıt |
+|---|---|---|
+| Ölçümsüz ama ücretli deney | Büyük ölçüde gitti | 12 ücretli deneyin 1'i ölçümsüz (önce 21'in 12'si). 7 istek ücretsiz geri çevrildi |
+| Yol / zarf uyuşmazlığı | Gitti | `body.summary` hiç yazılmadı. Tek ölçümsüz deneyde (A e2) yol, o yanıtta bulunmayan bir alanı gösteriyordu |
+| Baştaki `/` | Gitti | `/` olmadan yazılan yollar kabul edildi |
+| Şema ve hata metni | Araçlarda gitti, **kapıda sürüyor** | Araç hataları alanı adıyla söylüyor. Kapının FORM reddi hâlâ yalnız "The proposal is incomplete or malformed." |
+| 503 | Kısmen | Yeniden denemeler çağrı sınırından düşmüyor ve A'yı 13 adet 503'e rağmen bitirdi; B'yi kurtarmadı |
+
+## Sorulan öteki noktalar
+- **K4'ün zorunlu son turları: yine DENENMEDİ.** A 20. çağrıda bitti (sınır 25), B yarım kaldı. Bütün K4 istekleri `auto`.
+- **Kapı ölçümü: yine DENENMEDİ.** Kapıya giden üç öneri (K3'te 1, K4 A'da 2) ölçümden önce FORM veya HYPOTHESIS aşamasında reddedildi; `gate_copies = 0`. Gerçek modelle **kapı süresi ölçülemedi**.
+- Yeni şema anahtarları (`anyOf`, `minItems`, `minimum`, `pattern`) canlı uçta kabul edildi. Ama kabul, uyma garantisi değil: K4'ün yazdığı 32 hipotezin 8'inde zorunlu `statement` yoktu.
+- İmzalar korundu (19/19, 8/8). 60 saniyede en çok 9 istek, 183.989 token.
+- Kayıtlar tam; `AIza` biçimi K4 klasörlerinde bulunmadı.
+
+## Kalan kusurlar: protokol / altyapı
+1. **503 dalgası.** 5/15/45 s aralar yaklaşık 95 saniyelik bir dalgayı aşamadı. İki pilotta K4 denemelerinin 2/5'i bu yüzden yarım kaldı. Koşu başına en çok 2 deneme olduğundan 60 koşuda kayıp beklenir. Seçenekler: daha uzun ara, 503'te bitmiş koşuya ek deneme hakkı, başka saat.
+2. **Kapının FORM mesajı nedeni söylemiyor.** Kayıtta "rival remedy changes the same thing as the remedy" yazıyor, modele gitmiyor; bir öneri böyle harcandı. Neden biçimseldir, ölçüm sonucu taşımaz. Mesajın bilerek kısa tutulup tutulmadığı tasarım sahibine sorulmalı.
+3. Küçük: `statement` eksikliği ve ardından gelen "id already registered" reddi ücretsizdir ama tur ve token harcar (A'da 5, B'de 2 istek).
+4. **Kota ayırması.** Her K4 koşusu 100 istek ayırıyor; sayaç 380'e gelince yeni K4 başlamaz.
+
+## Kalan kusurlar: model muhakemesi (AYARLANMAZ)
+- Şikâyeti ölçmeyen, her durumda doğru kontrol yazma (A: sütunun adı ve HTTP 200).
+- Yanlış kontrolle bir çareyi çürütüp sonra aynı çareyi önerme (kalıcı REFUTED kuralı bilinçlidir).
+- İstemde yazan rakip kuralına uymama: aynı şeyi değiştiren veya zaten kurulu sürümü seçen rakip.
+
+## Hükümler (PİLOT, sonuç değildir)
+| Koşu | Kayıtlı hüküm | Not |
+|---|---|---|
+| K2 A | SOFTWARE_BUG | kapısız kol, hiçbir şey ölçülmedi |
+| K3 A | NOT_PROVEN | SOFTWARE_BUG önerisi FORM'da kaldı |
+| K4 A | NOT_PROVEN | iki TWO_CAUSES önerisi reddedildi (FORM, HYPOTHESIS) |
+| K4 B | yok | 503 |
+
+## 60 koşu için yeni tahmin (TAHMİN; iki pilotta biten 3 K4 koşusuna dayanır)
+| | Beklenen | Aralık |
+|---|---|---|
+| Çağrı | ~295 (K4 15 x 17,7; K2/K3 30) | en kötü 405 |
+| HTTP isteği | ~400 | 350-455 (503 oranı %15-35), yarım koşu tekrarları hariç |
+| Token | ~7,5M | 5,5-8,5M |
+| Süre | ~70 dk | 40-110 dk; K1 ve kapı ölçümü hariç |
+
+Ayırma kuralı yüzünden 60 koşu büyük olasılıkla **iki kota gününe** yayılır. Defter bu kota gününde 48 istek gösteriyor; kullanıcının ekranıyla karşılaştırılmadı.
+
+---
+
+# TEKNİK DENEME: K4'ün zorunlu son turları
+
+**Denemedir; sonuç değildir, puanlanmaz. Future AGI izi yoktur.** 23 Aralık 2026, 20:44-20:45 TSİ. Komut: `PYTHONPATH=src .venv/bin/python -m runner probe-k4 --out runs/probe_k4` (`case-hzmo`, çağrı sınırı 5). Kod: `3a65cec` ve `src/` içinde commit edilmemiş değişiklikler. Ham kayıt `runs/probe_k4/`. ÇALIŞTIRILDI:
+
+- **`tool_choice="required"` çalışıyor.** 4. ve 5. istek yalnız `propose_verdict` aracıyla gitti; ikisi de HTTP 200 ve geçerli bir `propose_verdict` çağrısı döndürdü (17,0 s ve 12,0 s).
+- **Zorunlu öneri uçtan uca işledi.** Kapı ilk öneriyi HYPOTHESIS aşamasında reddetti; ret modele döndü, model ikinci öneriyi verdi ve koşu `completed` bitti. Kapı ölçümü yine çalışmadı (`gate_copies = 0`).
+- **503: bu denemede hiç gelmedi** (5 çağrı, 5 istek). Yeni uzun bekleme düzeni bu yüzden canlıda DENENMEDİ; servisin düzeldiği de 5 istekten çıkarılamaz.
+- **`quota --status`:** önce 48, sonra 53 kullanılmış; ayrılan 0, kalan 426 (sayaç 480'in altında kalır). Kullanıcının ekranıyla karşılaştırılmadı.

@@ -2,20 +2,34 @@
 
     PYTHONPATH=src .venv/bin/python -m runner plan   --out runs/stage4/main
     PYTHONPATH=src .venv/bin/python -m runner run    --out runs/stage4/main
-    PYTHONPATH=src .venv/bin/python -m runner quota  [--console-count 14]
+    PYTHONPATH=src .venv/bin/python -m runner quota  --status
+    PYTHONPATH=src .venv/bin/python -m runner quota  --console-count 14
     PYTHONPATH=src .venv/bin/python -m runner traces --out runs/stage4/main
-    PYTHONPATH=src .venv/bin/python -m runner probe  --out runs/stage4/main
+    PYTHONPATH=src .venv/bin/python -m runner probe  --out runs/probe_schema
 
+    PYTHONPATH=src .venv/bin/python -m runner probe-k4 --out runs/probe_k4
+
+`traces` looks again for traces that were not confirmed right after their run.
 `probe` asks the model for one tool call, to see that it accepts the tool schemas.
+`probe-k4` runs K4 with very few calls, to see its forced last turns. Neither is a result,
+and neither may use the folder of a batch.
 
-`run` continues a batch: finished runs are skipped. Exit status: 0 done,
-75 stopped by the quota (run the same command later), 1 refused or incomplete.
+`run` continues a batch: finished runs are skipped. Runs ended by a crash, a copy or
+gate that broke down, or a model service that never answered are repeated once, with
+--retry-failed. Mistakes of an arm or its model are results and are never repeated.
+Exit status: 0 done,
+75 stopped by the quota or by a
+model service that does not answer (run the same command later), 1 refused or incomplete.
 """
 
 from __future__ import annotations
 
 import argparse
+import os
+import subprocess
 import sys
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 
 from dotenv import dotenv_values
@@ -28,11 +42,15 @@ from toolbox import tool_definitions
 from toolbox.leakscan import ROOT
 from toolbox.parsing import read_arguments
 
-from .batch import Refused, Settings, attempts, check_trace, load_arm, run_batch, slots, worst_case
-from .llm import MAX_ATTEMPTS, CountingClient
+from .batch import (
+    RESERVE_MARGIN, Refused, Settings, Slot, attempts, check_trace, load_arm, read_events,
+    refuse_probe_in_batch, run_batch, slots, trace_confirmed, trace_line, why_skip, worst_case,
+)
+from .llm import CountingClient
 from .policy import POLICIES
 from .quota import DAILY_STOP, DailyLimit, QuotaLedger, quota_day
 
+CAFFEINATE = "/usr/bin/caffeinate"
 LEDGER = ROOT / "runs" / "stage3" / "quota" / f"{GEMINI_MODEL}.jsonl"
 
 PROBE = ("This is a test of the tool format. Call try_actions once: one API action, POST /labels "
@@ -52,31 +70,79 @@ def _environment() -> dict:
     return env
 
 
-def _run(args, worlds) -> int:
+def _settings(out: Path, env: dict, uses_model: bool) -> Settings:
     from gate import CodeGate
 
-    env, arms = _environment(), {name: load_arm(name) for name in args.arms}
-    settings = Settings(args.out, lambda lab, record: CodeGate(lab, record, workers=3))
-    if any(POLICIES[a].llm_calls for a in arms):
+    settings = Settings(out, lambda lab, record: CodeGate(lab, record, workers=3))
+    settings.model = {"provider": "gemini", "name": GEMINI_MODEL,
+                      "reasoning_effort": DEFAULT_REASONING_EFFORT}
+    settings.all_arms = {name: load_arm(name) for name in POLICIES if name != "dummy"}
+    if uses_model:
         if not env.get("GEMINI_API_KEY"):
             raise Refused("GEMINI_API_KEY is missing in .env")
+        settings.ledger = QuotaLedger(LEDGER)
+        settings.make_client = lambda run, cap, log_path: CountingClient(
+            "gemini", api_key=env["GEMINI_API_KEY"], log_path=log_path,
+            ledger=settings.ledger, run=run, cap=cap)
+    return settings
+
+
+@contextmanager
+def awake() -> Iterator[None]:
+    """Keep the Mac from sleeping when idle. A closed lid still puts it to sleep."""
+    if not Path(CAFFEINATE).exists():
+        yield
+        return
+    # -w: ends with this process even if that is killed.
+    keeper = subprocess.Popen([CAFFEINATE, "-i", "-s", "-w", str(os.getpid())])
+    try:
+        yield
+    finally:
+        keeper.terminate()
+        keeper.wait()
+
+
+def _run(args, worlds) -> int:
+    env, arms = _environment(), {name: load_arm(name) for name in args.arms}
+    settings = _settings(args.out, env, any(POLICIES[a].llm_calls for a in arms))
+    if settings.make_client:
         if env.get("FI_API_KEY") and env.get("FI_SECRET_KEY"):
             settings.target = trace_target(env)
         elif not args.no_trace_server:
             raise Refused("Future AGI keys are missing in .env; --no-trace-server keeps only "
                           "local span files, which do not count as Future AGI traces")
-        settings.ledger = QuotaLedger(LEDGER)
-        settings.model = {"provider": "gemini", "name": GEMINI_MODEL,
-                          "reasoning_effort": DEFAULT_REASONING_EFFORT}
-        settings.make_client = lambda run, cap, log_path: CountingClient(
-            "gemini", api_key=env["GEMINI_API_KEY"], log_path=log_path,
-            ledger=settings.ledger, run=run, cap=cap)
-    quota_left = run_batch(arms, worlds, args.repeats, settings, args.retry_failed)
+    with awake():
+        quota_left = run_batch(arms, worlds, args.repeats, settings, args.retry_failed)
     known = attempts(args.out)
     undone = [s for s in slots(arms, worlds, args.repeats)
               if not any(r["status"] == "completed" for r in known.get(s, []))]
-    print(f"{len(undone)} runs without a result" + "".join(f"\n  {s}" for s in undone))
+    print(f"{len(undone)} runs without a result" + "".join(
+        f"\n  {s}: {why_skip(known.get(s, []), False) or 'run the same command again'}"
+        for s in undone))
     return 75 if not quota_left else 1 if undone else 0
+
+
+def _probe_k4(args) -> int:
+    """K4 on one world with so few calls that its forced last turns are reached.
+    A PROBE of the machinery: the outcome is not shown and never scored."""
+    print("PROBE, not a result")
+    refuse_probe_in_batch(args.out)
+    settings = _settings(args.out, _environment(), True)
+    settings.probe_calls = args.calls
+    with awake():
+        quota_left = run_batch({"k4": load_arm("k4")}, {args.case: all_worlds()[args.case]},
+                               1, settings)
+    runs = attempts(args.out).get(Slot("k4", args.case, 1), [])
+    if not runs:
+        return 75
+    answered = 0
+    for entry in read_events(runs[-1]["folder"] / "llm.jsonl"):
+        forced = entry["request"].get("tool_choice") == "required"
+        print(f"request {entry['call']}: tool_choice={entry['request'].get('tool_choice')}, "
+              f"{len(entry['request']['tools'])} tools, HTTP {entry['status']}")
+        answered += forced and entry["status"] == 200
+    print(f"forced turns answered: {answered}")
+    return 75 if not quota_left else 0 if answered and runs[-1]["status"] == "completed" else 1
 
 
 def _probe(args) -> int:
@@ -84,6 +150,7 @@ def _probe(args) -> int:
     key = _environment().get("GEMINI_API_KEY")
     if not key:
         raise Refused("GEMINI_API_KEY is missing in .env")
+    refuse_probe_in_batch(args.out)
     args.out.mkdir(parents=True, exist_ok=True)
     client = CountingClient("gemini", api_key=key, log_path=args.out / "schema_probe.jsonl",
                             ledger=QuotaLedger(LEDGER), run=f"{args.out.name}/schema_probe", cap=1)
@@ -113,9 +180,9 @@ def _plan(args, worlds) -> int:
     total = sum(row["requests"] for row in plan.values())
     ledger = QuotaLedger(LEDGER)
     used, held = ledger.used_today(), ledger.reserved()
-    print(f"total: at most {total} model requests without retries, {total * MAX_ATTEMPTS} "
-          "if the server fails every time it can; nothing was started")
-    print(f"a run starts only if {MAX_ATTEMPTS} attempts for each of its calls still fit today")
+    print(f"total: at most {total} model requests, and one more for every failed attempt; "
+          "nothing was started")
+    print(f"a run starts only if its calls and {RESERVE_MARGIN} more requests still fit today")
     print(f"today: {used} used, {held} held; the count must stay below {DAILY_STOP}, so the "
           f"whole plan {'fits' if used + held + total < DAILY_STOP else 'does NOT fit'} today without retries")
     return 0
@@ -127,19 +194,31 @@ def _quota(args) -> int:
     ledger = QuotaLedger(LEDGER)
     if args.console_count is not None:
         ledger.set_console_count(args.console_count, args.source)
-    print(f"quota day {quota_day(time.time())} (starts 11:00 Turkish time): "
-          f"{ledger.used_today()} used, {ledger.reserved()} held, stop at {DAILY_STOP}")
+    used, held = ledger.used_today(), ledger.reserved()
+    print(f"quota day {quota_day(time.time())} (11:00 to 11:00 Turkish time)\n"
+          f"used:      {used}\nreserved:  {held}\n"
+          f"remaining: {max(0, DAILY_STOP - 1 - used - held)} "
+          f"(the count stays below {DAILY_STOP} of 500)")
+    if pause := ledger.paused_for():
+        print(f"the batch pauses for {pause:.0f} s more after failures of the model service")
     return 0
 
 
 def _traces(args) -> int:
+    """Look again for the traces that were not confirmed. Runs nothing."""
     target, missing = trace_target(_environment()), 0
-    for runs in attempts(args.out).values():
-        for run in runs:
-            if run["end"] and run["end"]["trace"]["spans"]:
-                found = check_trace(run["folder"], target)
-                missing += not found
-                print(f"{run['folder'].name}: {'found' if found else 'NOT found'} on {target.name}")
+    for run in (r for runs in attempts(args.out).values() for r in runs):
+        trace = (run["end"] or {}).get("trace") or {}
+        if not trace.get("spans") or trace_confirmed(run["folder"]):
+            continue
+        if trace["target"] != target.name:
+            print(f"{run['folder'].name}: sent to {trace['target']}, not to {target.name}")
+            missing += 1
+            continue
+        found = check_trace(run["folder"], target, timeout_s=15)
+        missing += not found["confirmed"]
+        print(trace_line(run["folder"], found))
+    print(f"{missing} runs without a confirmed trace")
     return 1 if missing else 0
 
 
@@ -157,7 +236,12 @@ def main(argv: list[str] | None = None) -> int:
             sub.add_argument("--repeats", type=int, default=3)
             sub.add_argument("--retry-failed", action="store_true")
             sub.add_argument("--no-trace-server", action="store_true")
+    forced = commands.add_parser("probe-k4")
+    forced.add_argument("--out", type=Path, required=True)
+    forced.add_argument("--case", default="case-hzmo", choices=list(all_worlds()))
+    forced.add_argument("--calls", type=int, default=5, choices=range(3, 11))
     quota = commands.add_parser("quota")
+    quota.add_argument("--status", action="store_true", help="show the counts (also the default)")
     quota.add_argument("--console-count", type=int, help="requests today per the web console")
     quota.add_argument("--source", default="read from the console by hand")
     args = parser.parse_args(argv)
@@ -166,6 +250,8 @@ def main(argv: list[str] | None = None) -> int:
             return _quota(args)
         if args.command == "traces":
             return _traces(args)
+        if args.command == "probe-k4":
+            return _probe_k4(args)
         if args.command == "probe":
             return _probe(args)
         worlds = all_worlds()

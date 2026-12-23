@@ -19,12 +19,14 @@ from core import (
     GateCheck, GateResult, Hypothesis, HypothesisStatus, Op, Prediction, Proposal, Remedy,
     RunRecord, SymptomCheck, Verdict, read_record, to_json,
 )
+from gate import CodeGate
 from llm.secrets import add_secrets
 from toolbox import (
     MAX_TURNED_BACK, TOOL_NAMES, ArmToolbox, EnvironmentFault, RunAborted, SeededLab, build_case,
     tool_definitions,
 )
 from toolbox.leakscan import notes, scan
+from toolbox.tools import form_problems
 from worlds.index_date_adapter import WORLDS as INDEX_DATE
 from worlds.limit_worlds import WORLDS as LIMIT
 
@@ -638,3 +640,63 @@ def test_a_breakdown_that_depends_on_the_remedy_is_no_free_oracle(make, labs):
         result = tools.try_actions((raised,))
         assert result.measurement_failed and result.charged and result.repeated
         assert result.symptom_present is None and tools.counts["experiments"] == used
+
+
+# --- a rejected form says which field ------------------------------------------------
+
+def _proposal(**changes):
+    return replace(PROPOSAL, **changes)
+
+
+SAME = replace(SETTING, id="h3", implies=Verdict.TWO_CAUSES, remedy=VERSION.remedy)
+OLD = replace(VERSION, id="h4", remedy=Remedy((Action.version("2.3.0"),)))
+FORMS = {
+    "ids": (_proposal(hypotheses=(VERSION, replace(SETTING, id="h1"))), "hypotheses: two entries"),
+    "chosen": (_proposal(chosen_id="h9"), "chosen_id: not the id"),
+    "rival": (_proposal(rival_id="h9"), "rival_id: not the id"),
+    "implies": (_proposal(verdict=Verdict.TWO_CAUSES), "hypotheses[0].implies: differs"),
+    "rival implies": (_proposal(rival_id="h1"), "hypotheses[0].implies: allowed for the rival"),
+    "same thing": (_proposal(hypotheses=(VERSION, SAME), rival_id="h3"),
+                   "hypotheses[1].remedy: changes the same thing"),
+    "version": (_proposal(hypotheses=(SETTING, OLD), chosen_id="h4", rival_id="h2"),
+                "hypotheses[1].remedy.actions[0].value: this version is already installed, "
+                "allowed: 2.4.0"),
+}
+
+
+@pytest.mark.parametrize("name", FORMS)
+def test_a_form_rejection_names_the_field_for_every_arm(make, cases, name):
+    """The real gate rejects before it starts a copy. K1 and K4 have two
+    proposals, K3 has one; each such rejection costs one."""
+    proposal, expected = FORMS[name]
+    assert proposal.problems(cases["case-rbyo"])
+    texts = []
+    for number, options in enumerate(({}, {"experiments": 0, "proposals": 1, "investigates": False})):
+        gate = CodeGate(None)
+        tools = make(gate=gate, **options) if not number else make.again(gate=gate, **options)
+        before = tools.counts["proposals"]
+        typed = tools.propose_verdict(proposal)
+        assert typed.failed == (CheckCode.FORM,) and tools.counts["proposals"] == before + 1
+        assert gate.copies == 0
+        texts.append(typed.messages)
+        if not number:
+            assert tuple(tools.call("propose_verdict", to_json(proposal))["messages"]) == typed.messages
+    assert expected in texts[0][0] and texts[0] == texts[1]
+
+
+def test_form_texts_exist_exactly_when_the_form_is_wrong(cases):
+    case = cases["case-rbyo"]
+    assert form_problems(PROPOSAL, case) == []
+    for verdict in (Verdict.SOFTWARE_BUG, Verdict.MISCONFIGURATION, Verdict.TWO_CAUSES):
+        # The same mistake reads the same whatever the verdict is.
+        one, two = replace(VERSION, implies=verdict), replace(SETTING, implies=verdict)
+        assert form_problems(_proposal(verdict=verdict, hypotheses=(one, two)), case) == [
+            "hypotheses[1].implies: allowed for the rival hypothesis: a definite value "
+            "other than verdict"]
+
+
+def test_a_malformed_proposal_says_so_in_the_same_place(make):
+    tools = make(gate=FakeGate())
+    output = tools.call("propose_verdict", {"verdict": "SOFTWARE_BUG", "hypotheses": "x"})
+    assert output["failed"] == ["FORM"] and "hypotheses: received text" in output["messages"][0]
+    assert output["budget_left"]["proposals"] == 1

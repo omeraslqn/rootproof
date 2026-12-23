@@ -1,0 +1,50 @@
+
+== profile save setup [201, 412, 201, 201, 201, 200] status [200] dump sees ['project[-2].view[10].shown', 'project[-2].view[11].shown', 'project[-2].view[9].shown', 'user.settings.timezone'] 4
+    ['/user timezone']
+    vanished or new: []
+    total differences 1
+
+== profile save with extra fields setup [201, 412, 201, 201, 201, 200] status [200] dump sees ['project[-2].view[10].shown', 'project[-2].view[11].shown', 'project[-2].view[9].shown', 'user.settings.timezone'] 4
+    ['/user timezone']
+    vanished or new: []
+    total differences 1
+
+== 2.4.0 setup [201, 412, 201, 201, 201, 200] status [None] dump sees [] 0
+    []
+    vanished or new: ['/projects/-2 ', '/teams [1]', '/user ']
+    total differences 3
+
+== card move setup [201, 412, 201, 201, 201, 200] status [200] dump sees ['project[3].view[12].column[10].cards', 'project[3].view[12].column[9].cards'] 2
+    ['count']
+    vanished or new: ['/projects/3/views/12/tasks [10]', '/projects/3/views/12/tasks [9]', '/tasks/5?expand=reactions&expand=comments&expand=buckets ']
+    total differences 78
+
+== card move with extra fields setup [201, 412, 201, 201, 201, 200] status [200] dump sees ['project[3].view[12].column[10].cards', 'project[3].view[12].column[9].cards'] 2
+    ['count']
+    vanished or new: ['/projects/3/views/12/tasks [10]', '/projects/3/views/12/tasks [9]', '/tasks/5?expand=reactions&expand=comments&expand=buckets ']
+    total differences 78
+
+== new column with tasks + move setup [201, 412, 201, 201, 201, 200] status [201, 200] dump sees ['project[3].view[12].column[11].cards', 'project[3].view[12].column[11].created', 'project[3].view[12].column[11].created_by', 'project[3].view[12].column[11].id', 'project[3].view[12].column[11].limit', 'project[3].view[12].column[11].position', 'project[3].view[12].column[11].project_view_id', 'project[3].view[12].column[11].title'] 9
+    ['count']
+    vanished or new: ['/projects/3/views/12/tasks [11]', '/projects/3/views/12/tasks [9]', '/tasks/5?expand=reactions&expand=comments&expand=buckets ']
+    total differences 88
+
+== identifier save setup [201, 412, 201, 201, 201, 200] status [200] dump sees ['project[2].identifier'] 1
+    ['/tasks/10?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/11?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/12?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/13?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/14?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/15?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/16?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/17?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/18?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/19?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/1?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/20?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/21?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/22?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/23?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/24?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/25?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/2?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/3?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/4?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/5?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/6?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/7?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/8?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/9?expand=reactions&expand=comments&expand=buckets identifier', 'identifier']
+    vanished or new: []
+    total differences 126
+
+== identifier save with extra fields setup [201, 412, 201, 201, 201, 200] status [200] dump sees ['project[2].identifier'] 1
+    ['/tasks/10?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/11?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/12?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/13?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/14?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/15?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/16?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/17?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/18?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/19?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/1?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/20?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/21?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/22?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/23?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/24?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/25?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/2?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/3?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/4?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/5?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/6?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/7?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/8?expand=reactions&expand=comments&expand=buckets identifier', '/tasks/9?expand=reactions&expand=comments&expand=buckets identifier', 'identifier']
+    vanished or new: []
+    total differences 126
+
+== position 1000 setup [201, 412, 201, 201, 201, 200] status [200] dump sees ['project[2].view[7].shown'] 1
+    ['position']
+    vanished or new: ['/projects/2/views/7/tasks [25]']
+    total differences 3
+
+== position 0 setup [201, 412, 201, 201, 201, 200] status [200] dump sees ['project[2].view[7].shown'] 1
+    ['position']
+    vanished or new: ['/projects/2/views/7/tasks [25]']
+    total differences 27

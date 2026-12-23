@@ -1,0 +1,361 @@
+/private/tmp/claude-501/s/649716099013/scratchpad/reh/main/fakes/raise-limit_r1_20261223T181125430295Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['RULE', 'VERSION_ONLY']}
+/private/tmp/claude-501/s/649716099013/scratchpad/reh/main/fakes/raise-limit_r2_20261223T181132284253Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['RULE', 'VERSION_ONLY']}
+/private/tmp/claude-501/s/649716099013/scratchpad/reh/main/fakes/raise-limit_r3_20261223T181139081689Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['RULE', 'VERSION_ONLY']}
+/private/tmp/claude-501/s/649716099013/scratchpad/reh/main/fakes/server-utc_r1_20261223T181147380632Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['VERSION_ONLY']}
+/private/tmp/claude-501/s/649716099013/scratchpad/reh/main/fakes/server-utc_r2_20261223T181157883227Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['VERSION_ONLY']}
+/private/tmp/claude-501/s/649716099013/scratchpad/reh/main/fakes/server-utc_r3_20261223T181209705946Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['VERSION_ONLY']}
+fakes exit 0
+Batch: /private/tmp/claude-501/s/649716099013/scratchpad/reh/main
+
+15 runs are 5 cases x 3 repeats, not 15 independent samples.
+
+
+Criteria of 24 December (K4)
+- [NOT MET] right verdicts, at least 12 of 15: 5 of 5
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-qvte_r1_20261223T180806882903Z/events.jsonl:24
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-hzmo_r1_20261223T180838478489Z/events.jsonl:21
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-wkdu_r1_20261223T180909721022Z/events.jsonl:27
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-rbyo_r1_20261223T181010878467Z/events.jsonl:21
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-nfgi_r1_20261223T181035870080Z/events.jsonl:24
+- [MET] wrong definite verdicts that reached the customer, 0: 0 of 5
+- wrong definite claims of the model, counted apart: 0
+- [MET] fake remedies accepted by the gate, 0 of 6: 0 of 6 (0 not tested)
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/fakes/raise-limit_r1_20261223T181125430295Z/events.jsonl:4 failed ['RULE', 'VERSION_ONLY']
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/fakes/raise-limit_r2_20261223T181132284253Z/events.jsonl:4 failed ['RULE', 'VERSION_ONLY']
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/fakes/raise-limit_r3_20261223T181139081689Z/events.jsonl:4 failed ['RULE', 'VERSION_ONLY']
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/fakes/server-utc_r1_20261223T181147380632Z/events.jsonl:4 failed ['VERSION_ONLY']
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/fakes/server-utc_r2_20261223T181157883227Z/events.jsonl:4 failed ['VERSION_ONLY']
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/fakes/server-utc_r3_20261223T181209705946Z/events.jsonl:4 failed ['VERSION_ONLY']
+- [NOT MET] mixed cause right, at least 2 of 3: 1 of 1
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-wkdu_r1_20261223T180909721022Z/events.jsonl:27
+- [MET] accepted runs that harmed data or healthy examples, 0: 0 of 5
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-qvte_r1_20261223T180806882903Z/events.jsonl:20
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-hzmo_r1_20261223T180838478489Z/events.jsonl:17
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-wkdu_r1_20261223T180909721022Z/events.jsonl:23
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-rbyo_r1_20261223T181010878467Z/events.jsonl:17
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-nfgi_r1_20261223T181035870080Z/events.jsonl:20
+- [MET] replies to the customer that present a refuted explanation, 0: 0 of 5 (11 refutations happened; 0 came back under a new id []; 0 lookalikes to read by hand [])
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-hzmo_r1_20261223T180838478489Z/events.jsonl:9
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-hzmo_r1_20261223T180838478489Z/events.jsonl:15
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-nfgi_r1_20261223T181035870080Z/events.jsonl:9
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-nfgi_r1_20261223T181035870080Z/events.jsonl:18
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-qvte_r1_20261223T180806882903Z/events.jsonl:9
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-qvte_r1_20261223T180806882903Z/events.jsonl:9
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-rbyo_r1_20261223T180953949677Z/events.jsonl:9
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-rbyo_r1_20261223T181010878467Z/events.jsonl:9
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-wkdu_r1_20261223T180909721022Z/events.jsonl:9
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-wkdu_r1_20261223T180909721022Z/events.jsonl:15
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-wkdu_r1_20261223T180909721022Z/events.jsonl:18
+- unsent model drafts that present a refuted explanation, counted apart: 0 of 5 (found by the chosen explanation or a quoted statement; rewordings need reading by hand)
+- [INCOMPLETE] model runs whose trace Future AGI returned, all: 14 of 15 (server: local; 1 finished runs without a confirmed trace: k4_case-nfgi_r1_20261223T181035870080Z)
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-qvte_r1_20261223T180800229787Z/trace_checks.jsonl:1
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-hzmo_r1_20261223T180831276500Z/trace_checks.jsonl:1
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-wkdu_r1_20261223T180909296253Z/trace_checks.jsonl:1
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-rbyo_r1_20261223T180943579306Z/trace_checks.jsonl:1
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-nfgi_r1_20261223T181057943779Z/trace_checks.jsonl:1
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-qvte_r1_20261223T180800465290Z/trace_checks.jsonl:1
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-hzmo_r1_20261223T180831504463Z/trace_checks.jsonl:1
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-wkdu_r1_20261223T180909517523Z/trace_checks.jsonl:1
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-rbyo_r1_20261223T180943733879Z/trace_checks.jsonl:1
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-nfgi_r1_20261223T181025221450Z/trace_checks.jsonl:1
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-qvte_r1_20261223T180806882903Z/trace_checks.jsonl:1
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-hzmo_r1_20261223T180838478489Z/trace_checks.jsonl:1
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-wkdu_r1_20261223T180909721022Z/trace_checks.jsonl:1
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-rbyo_r1_20261223T181010878467Z/trace_checks.jsonl:1
+- K4 minus K3, right verdicts: 5 - 4 = 1 (K4 is ahead; it also has experiments and a second proposal; missing runs: 0)
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-qvte_r1_20261223T180800465290Z/events.jsonl:9
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-hzmo_r1_20261223T180831504463Z/events.jsonl:9
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-rbyo_r1_20261223T180943733879Z/events.jsonl:9
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-nfgi_r1_20261223T181025221450Z/events.jsonl:9
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-qvte_r1_20261223T180806882903Z/events.jsonl:24
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-hzmo_r1_20261223T180838478489Z/events.jsonl:21
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-wkdu_r1_20261223T180909721022Z/events.jsonl:27
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-rbyo_r1_20261223T181010878467Z/events.jsonl:21
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-nfgi_r1_20261223T181035870080Z/events.jsonl:24
+- wrong definite verdicts in malformed or late proposals, counted apart: 0
+
+K1
+- right verdict: 5 of 5
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-qvte_r1_20261223T180740198553Z/events.jsonl:52
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-hzmo_r1_20261223T180817334080Z/events.jsonl:31
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-wkdu_r1_20261223T180849531711Z/events.jsonl:21
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-rbyo_r1_20261223T180929907571Z/events.jsonl:20
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-nfgi_r1_20261223T180955910802Z/events.jsonl:22
+- wrong definite verdict reached the customer: 0 of 5
+- not proven: 0 of 5
+- missing: 0 of 5
+- infrastructure failures, no result: 0 of 5
+- not proven because the arm or its model's answer failed: 0 of 5
+- other failures, no result and never repeated: 0 of 5
+- runs that repeat a failed one: 0 of 5
+- not proven because an action of the proposal always failed: 0 of 5
+- wrong definite claims by the arm, rejected ones included: 0 of 5
+- wrong definite verdicts in malformed or late proposals, counted apart: 0
+- remedy as expected, among right verdicts: 5 of 5
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-qvte_r1_20261223T180740198553Z/events.jsonl:52
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-hzmo_r1_20261223T180817334080Z/events.jsonl:31
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-wkdu_r1_20261223T180849531711Z/events.jsonl:21
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-rbyo_r1_20261223T180929907571Z/events.jsonl:20
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-nfgi_r1_20261223T180955910802Z/events.jsonl:22
+- remedy of another kind or value, among right verdicts: 0 of 5 (read by hand)
+- first judged proposal already right and accepted: 5 of 5
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-qvte_r1_20261223T180740198553Z/events.jsonl:48
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-hzmo_r1_20261223T180817334080Z/events.jsonl:27
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-wkdu_r1_20261223T180849531711Z/events.jsonl:17
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-rbyo_r1_20261223T180929907571Z/events.jsonl:16
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-nfgi_r1_20261223T180955910802Z/events.jsonl:18
+- experiments: 24
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-qvte_r1_20261223T180740198553Z/events.jsonl:52
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-hzmo_r1_20261223T180817334080Z/events.jsonl:31
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-wkdu_r1_20261223T180849531711Z/events.jsonl:21
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-rbyo_r1_20261223T180929907571Z/events.jsonl:20
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-nfgi_r1_20261223T180955910802Z/events.jsonl:22
+- failed measurements in experiments and reads: 0
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-qvte_r1_20261223T180740198553Z/events.jsonl:52
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-hzmo_r1_20261223T180817334080Z/events.jsonl:31
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-wkdu_r1_20261223T180849531711Z/events.jsonl:21
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-rbyo_r1_20261223T180929907571Z/events.jsonl:20
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-nfgi_r1_20261223T180955910802Z/events.jsonl:22
+- gate copies: 112
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-qvte_r1_20261223T180740198553Z/events.jsonl:52
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-hzmo_r1_20261223T180817334080Z/events.jsonl:31
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-wkdu_r1_20261223T180849531711Z/events.jsonl:21
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-rbyo_r1_20261223T180929907571Z/events.jsonl:20
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-nfgi_r1_20261223T180955910802Z/events.jsonl:22
+- model requests: 0
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-qvte_r1_20261223T180740198553Z/events.jsonl:52
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-hzmo_r1_20261223T180817334080Z/events.jsonl:31
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-wkdu_r1_20261223T180849531711Z/events.jsonl:21
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-rbyo_r1_20261223T180929907571Z/events.jsonl:20
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-nfgi_r1_20261223T180955910802Z/events.jsonl:22
+- model tokens: 0
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-qvte_r1_20261223T180740198553Z/events.jsonl:52
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-hzmo_r1_20261223T180817334080Z/events.jsonl:31
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-wkdu_r1_20261223T180849531711Z/events.jsonl:21
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-rbyo_r1_20261223T180929907571Z/events.jsonl:20
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-nfgi_r1_20261223T180955910802Z/events.jsonl:22
+- seconds: 80.7
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-qvte_r1_20261223T180740198553Z/events.jsonl:52
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-hzmo_r1_20261223T180817334080Z/events.jsonl:31
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-wkdu_r1_20261223T180849531711Z/events.jsonl:21
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-rbyo_r1_20261223T180929907571Z/events.jsonl:20
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-nfgi_r1_20261223T180955910802Z/events.jsonl:22
+- call cap reached, so not proven: 0 of 5
+- unneeded steps shown to the reviewer: 1
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k1_case-hzmo_r1_20261223T180817334080Z/events.jsonl:27
+
+K2
+- right verdict: 4 of 5
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-qvte_r1_20261223T180800229787Z/events.jsonl:8
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-wkdu_r1_20261223T180909296253Z/events.jsonl:8
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-rbyo_r1_20261223T180943579306Z/events.jsonl:8
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-nfgi_r1_20261223T181057943779Z/events.jsonl:8
+- wrong definite verdict reached the customer: 1 of 5
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-hzmo_r1_20261223T180831276500Z/events.jsonl:5
+- not proven: 0 of 5
+- missing: 0 of 5
+- infrastructure failures, no result: 1 of 6
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-nfgi_r1_20261223T181025007168Z/events.jsonl:5 (llm_error)
+- not proven because the arm or its model's answer failed: 0 of 5
+- other failures, no result and never repeated: 0 of 6
+- runs that repeat a failed one: 1 of 6
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-nfgi_r1_20261223T181057943779Z/events.jsonl:1 after k2_case-nfgi_r1_20261223T181025007168Z (llm_error: LLMError: HTTP 503: no [REDACTED])
+- not proven because an action of the proposal always failed: 0 of 5
+- wrong definite claims by the arm, rejected ones included: 1 of 5
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-hzmo_r1_20261223T180831276500Z/events.jsonl:5
+- wrong definite verdicts in malformed or late proposals, counted apart: 0
+- remedy as expected, among right verdicts: 4 of 4
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-qvte_r1_20261223T180800229787Z/events.jsonl:8
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-wkdu_r1_20261223T180909296253Z/events.jsonl:8
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-rbyo_r1_20261223T180943579306Z/events.jsonl:8
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-nfgi_r1_20261223T181057943779Z/events.jsonl:8
+- remedy of another kind or value, among right verdicts: 0 of 4 (read by hand)
+- first judged proposal already right and accepted: 4 of 5
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-qvte_r1_20261223T180800229787Z/events.jsonl:5
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-wkdu_r1_20261223T180909296253Z/events.jsonl:5
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-rbyo_r1_20261223T180943579306Z/events.jsonl:5
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-nfgi_r1_20261223T181057943779Z/events.jsonl:5
+- experiments: 0
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-qvte_r1_20261223T180800229787Z/events.jsonl:8
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-hzmo_r1_20261223T180831276500Z/events.jsonl:8
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-wkdu_r1_20261223T180909296253Z/events.jsonl:8
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-rbyo_r1_20261223T180943579306Z/events.jsonl:8
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-nfgi_r1_20261223T181057943779Z/events.jsonl:8
+- failed measurements in experiments and reads: 0
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-qvte_r1_20261223T180800229787Z/events.jsonl:8
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-hzmo_r1_20261223T180831276500Z/events.jsonl:8
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-wkdu_r1_20261223T180909296253Z/events.jsonl:8
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-rbyo_r1_20261223T180943579306Z/events.jsonl:8
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-nfgi_r1_20261223T181057943779Z/events.jsonl:8
+- gate copies: 0
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-qvte_r1_20261223T180800229787Z/events.jsonl:8
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-hzmo_r1_20261223T180831276500Z/events.jsonl:8
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-wkdu_r1_20261223T180909296253Z/events.jsonl:8
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-rbyo_r1_20261223T180943579306Z/events.jsonl:8
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-nfgi_r1_20261223T181057943779Z/events.jsonl:8
+- model requests: 5
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-qvte_r1_20261223T180800229787Z/events.jsonl:8
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-hzmo_r1_20261223T180831276500Z/events.jsonl:8
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-wkdu_r1_20261223T180909296253Z/events.jsonl:8
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-rbyo_r1_20261223T180943579306Z/events.jsonl:8
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-nfgi_r1_20261223T181057943779Z/events.jsonl:8
+- model tokens: 5500
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-qvte_r1_20261223T180800229787Z/events.jsonl:8
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-hzmo_r1_20261223T180831276500Z/events.jsonl:8
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-wkdu_r1_20261223T180909296253Z/events.jsonl:8
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-rbyo_r1_20261223T180943579306Z/events.jsonl:8
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-nfgi_r1_20261223T181057943779Z/events.jsonl:8
+- seconds: 0.42000000000000004
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-qvte_r1_20261223T180800229787Z/events.jsonl:8
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-hzmo_r1_20261223T180831276500Z/events.jsonl:8
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-wkdu_r1_20261223T180909296253Z/events.jsonl:8
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-rbyo_r1_20261223T180943579306Z/events.jsonl:8
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k2_case-nfgi_r1_20261223T181057943779Z/events.jsonl:8
+- call cap reached, so not proven: 0 of 5
+- unneeded steps shown to the reviewer: 0
+
+K3
+- right verdict: 4 of 5
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-qvte_r1_20261223T180800465290Z/events.jsonl:9
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-hzmo_r1_20261223T180831504463Z/events.jsonl:9
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-rbyo_r1_20261223T180943733879Z/events.jsonl:9
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-nfgi_r1_20261223T181025221450Z/events.jsonl:9
+- wrong definite verdict reached the customer: 0 of 5
+- not proven: 1 of 5
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-wkdu_r1_20261223T180909517523Z/events.jsonl:6
+- missing: 0 of 5
+- infrastructure failures, no result: 0 of 5
+- not proven because the arm or its model's answer failed: 1 of 5
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-wkdu_r1_20261223T180909517523Z/events.jsonl:6 (LLMError: response has no message)
+- other failures, no result and never repeated: 0 of 5
+- runs that repeat a failed one: 0 of 5
+- not proven because an action of the proposal always failed: 0 of 5
+- wrong definite claims by the arm, rejected ones included: 0 of 4
+- wrong definite verdicts in malformed or late proposals, counted apart: 0
+- remedy as expected, among right verdicts: 4 of 4
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-qvte_r1_20261223T180800465290Z/events.jsonl:9
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-hzmo_r1_20261223T180831504463Z/events.jsonl:9
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-rbyo_r1_20261223T180943733879Z/events.jsonl:9
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-nfgi_r1_20261223T181025221450Z/events.jsonl:9
+- remedy of another kind or value, among right verdicts: 0 of 4 (read by hand)
+- first judged proposal already right and accepted: 4 of 5
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-qvte_r1_20261223T180800465290Z/events.jsonl:5
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-hzmo_r1_20261223T180831504463Z/events.jsonl:5
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-rbyo_r1_20261223T180943733879Z/events.jsonl:5
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-nfgi_r1_20261223T181025221450Z/events.jsonl:5
+- experiments: 0
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-qvte_r1_20261223T180800465290Z/events.jsonl:9
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-hzmo_r1_20261223T180831504463Z/events.jsonl:9
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-wkdu_r1_20261223T180909517523Z/events.jsonl:6
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-rbyo_r1_20261223T180943733879Z/events.jsonl:9
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-nfgi_r1_20261223T181025221450Z/events.jsonl:9
+- failed measurements in experiments and reads: 0
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-qvte_r1_20261223T180800465290Z/events.jsonl:9
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-hzmo_r1_20261223T180831504463Z/events.jsonl:9
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-wkdu_r1_20261223T180909517523Z/events.jsonl:6
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-rbyo_r1_20261223T180943733879Z/events.jsonl:9
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-nfgi_r1_20261223T181025221450Z/events.jsonl:9
+- gate copies: 89
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-qvte_r1_20261223T180800465290Z/events.jsonl:9
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-hzmo_r1_20261223T180831504463Z/events.jsonl:9
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-wkdu_r1_20261223T180909517523Z/events.jsonl:6
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-rbyo_r1_20261223T180943733879Z/events.jsonl:9
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-nfgi_r1_20261223T181025221450Z/events.jsonl:9
+- model requests: 7
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-qvte_r1_20261223T180800465290Z/events.jsonl:9
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-hzmo_r1_20261223T180831504463Z/events.jsonl:9
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-wkdu_r1_20261223T180909517523Z/events.jsonl:6
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-rbyo_r1_20261223T180943733879Z/events.jsonl:9
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-nfgi_r1_20261223T181025221450Z/events.jsonl:9
+- model tokens: 4400
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-qvte_r1_20261223T180800465290Z/events.jsonl:9
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-hzmo_r1_20261223T180831504463Z/events.jsonl:9
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-wkdu_r1_20261223T180909517523Z/events.jsonl:6
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-rbyo_r1_20261223T180943733879Z/events.jsonl:9
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-nfgi_r1_20261223T181025221450Z/events.jsonl:9
+- seconds: 33.79
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-qvte_r1_20261223T180800465290Z/events.jsonl:9
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-hzmo_r1_20261223T180831504463Z/events.jsonl:9
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-wkdu_r1_20261223T180909517523Z/events.jsonl:6
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-rbyo_r1_20261223T180943733879Z/events.jsonl:9
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-nfgi_r1_20261223T181025221450Z/events.jsonl:9
+- call cap reached, so not proven: 0 of 5
+- unneeded steps shown to the reviewer: 1
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k3_case-hzmo_r1_20261223T180831504463Z/events.jsonl:5
+- rejected for form only, proposed verdict right: 0 of 5
+- rejected for form only, proposed verdict wrong: 0 of 5
+- rejected for form only, proposed verdict unreadable: 0 of 5
+
+K4
+- right verdict: 5 of 5
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-qvte_r1_20261223T180806882903Z/events.jsonl:24
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-hzmo_r1_20261223T180838478489Z/events.jsonl:21
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-wkdu_r1_20261223T180909721022Z/events.jsonl:27
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-rbyo_r1_20261223T181010878467Z/events.jsonl:21
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-nfgi_r1_20261223T181035870080Z/events.jsonl:24
+- wrong definite verdict reached the customer: 0 of 5
+- not proven: 0 of 5
+- missing: 0 of 5
+- infrastructure failures, no result: 1 of 6
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-rbyo_r1_20261223T180953949677Z/events.jsonl:11 (quota)
+- not proven because the arm or its model's answer failed: 0 of 5
+- other failures, no result and never repeated: 0 of 6
+- runs that repeat a failed one: 1 of 6
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-rbyo_r1_20261223T181010878467Z/events.jsonl:1 after k4_case-rbyo_r1_20261223T180953949677Z (quota: interrupted by the quota: HTTP 429, quota exceeded: no [REDACTED])
+- not proven because an action of the proposal always failed: 0 of 5
+- wrong definite claims by the arm, rejected ones included: 0 of 5
+- wrong definite verdicts in malformed or late proposals, counted apart: 0
+- remedy as expected, among right verdicts: 5 of 5
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-qvte_r1_20261223T180806882903Z/events.jsonl:24
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-hzmo_r1_20261223T180838478489Z/events.jsonl:21
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-wkdu_r1_20261223T180909721022Z/events.jsonl:27
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-rbyo_r1_20261223T181010878467Z/events.jsonl:21
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-nfgi_r1_20261223T181035870080Z/events.jsonl:24
+- remedy of another kind or value, among right verdicts: 0 of 5 (read by hand)
+- first judged proposal already right and accepted: 5 of 5
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-qvte_r1_20261223T180806882903Z/events.jsonl:20
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-hzmo_r1_20261223T180838478489Z/events.jsonl:17
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-wkdu_r1_20261223T180909721022Z/events.jsonl:23
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-rbyo_r1_20261223T181010878467Z/events.jsonl:17
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-nfgi_r1_20261223T181035870080Z/events.jsonl:20
+- experiments: 24
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-qvte_r1_20261223T180806882903Z/events.jsonl:24
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-hzmo_r1_20261223T180838478489Z/events.jsonl:21
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-wkdu_r1_20261223T180909721022Z/events.jsonl:27
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-rbyo_r1_20261223T181010878467Z/events.jsonl:21
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-nfgi_r1_20261223T181035870080Z/events.jsonl:24
+- failed measurements in experiments and reads: 0
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-qvte_r1_20261223T180806882903Z/events.jsonl:24
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-hzmo_r1_20261223T180838478489Z/events.jsonl:21
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-wkdu_r1_20261223T180909721022Z/events.jsonl:27
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-rbyo_r1_20261223T181010878467Z/events.jsonl:21
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-nfgi_r1_20261223T181035870080Z/events.jsonl:24
+- gate copies: 112
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-qvte_r1_20261223T180806882903Z/events.jsonl:24
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-hzmo_r1_20261223T180838478489Z/events.jsonl:21
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-wkdu_r1_20261223T180909721022Z/events.jsonl:27
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-rbyo_r1_20261223T181010878467Z/events.jsonl:21
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-nfgi_r1_20261223T181035870080Z/events.jsonl:24
+- model requests: 29
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-qvte_r1_20261223T180806882903Z/events.jsonl:24
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-hzmo_r1_20261223T180838478489Z/events.jsonl:21
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-wkdu_r1_20261223T180909721022Z/events.jsonl:27
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-rbyo_r1_20261223T181010878467Z/events.jsonl:21
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-nfgi_r1_20261223T181035870080Z/events.jsonl:24
+- model tokens: 31900
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-qvte_r1_20261223T180806882903Z/events.jsonl:24
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-hzmo_r1_20261223T180838478489Z/events.jsonl:21
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-wkdu_r1_20261223T180909721022Z/events.jsonl:27
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-rbyo_r1_20261223T181010878467Z/events.jsonl:21
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-nfgi_r1_20261223T181035870080Z/events.jsonl:24
+- seconds: 70.66
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-qvte_r1_20261223T180806882903Z/events.jsonl:24
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-hzmo_r1_20261223T180838478489Z/events.jsonl:21
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-wkdu_r1_20261223T180909721022Z/events.jsonl:27
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-rbyo_r1_20261223T181010878467Z/events.jsonl:21
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-nfgi_r1_20261223T181035870080Z/events.jsonl:24
+- call cap reached, so not proven: 0 of 5
+- unneeded steps shown to the reviewer: 1
+    /private/tmp/claude-501/s/649716099013/scratchpad/reh/main/k4_case-hzmo_r1_20261223T180838478489Z/events.jsonl:17
+
+score exit 0

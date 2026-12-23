@@ -1,0 +1,26 @@
+(eval):15: no matches found: /private/tmp/claude-501/s/649716099013/scratchpad/cli7/main/k1_*
+after kill:
+k1_case-hzmo_r1_20261223T174733683999Z
+k1_case-qvte_r1_20261223T174720055283Z
+--- same command
+k1_case-qvte_r1: skipped, completed
+k1_case-hzmo_r1: skipped, crashed; repeat it with --retry-failed
+k1_case-wkdu_r1: completed TWO_CAUSES in 14.28s (0 model calls) /private/tmp/claude-501/s/649716099013/scratchpad/cli7/main/k1_case-wkdu_r1_20261223T174739320784Z
+k1_case-rbyo_r1: completed SOFTWARE_BUG in 10.95s (0 model calls) /private/tmp/claude-501/s/649716099013/scratchpad/cli7/main/k1_case-rbyo_r1_20261223T174754234212Z
+k1_case-nfgi_r1: completed MISCONFIGURATION in 10.68s (0 model calls) /private/tmp/claude-501/s/649716099013/scratchpad/cli7/main/k1_case-nfgi_r1_20261223T174805828578Z
+1 runs without a result
+  k1_case-hzmo_r1
+exit 1
+--- with --retry-failed
+k1_case-qvte_r1: skipped, completed
+k1_case-hzmo_r1: completed MISCONFIGURATION in 9.71s (0 model calls) /private/tmp/claude-501/s/649716099013/scratchpad/cli7/main/k1_case-hzmo_r1_20261223T174817539257Z
+k1_case-wkdu_r1: skipped, completed
+k1_case-rbyo_r1: skipped, completed
+k1_case-nfgi_r1: skipped, completed
+0 runs without a result
+exit 0
+   2 k1_case-hzmo_r1
+   1 k1_case-nfgi_r1
+   1 k1_case-qvte_r1
+   1 k1_case-rbyo_r1
+   1 k1_case-wkdu_r1

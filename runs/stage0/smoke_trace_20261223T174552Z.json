@@ -1,0 +1,407 @@
+{
+  "started_at": "20261223T174552Z",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "reasoning_effort": "medium",
+  "ok": true,
+  "future_agi_target": "local",
+  "otel_jsonl": "runs/stage0/smoke_trace_20261223T174552Z_otel_spans.jsonl",
+  "llm_raw": "runs/stage0/smoke_trace_20261223T174552Z_llm.jsonl",
+  "tool_call": {
+    "name": "add_numbers",
+    "arguments": {
+      "b": 23,
+      "a": 19
+    },
+    "result": {
+      "sum": 42
+    }
+  },
+  "final_text": "The sum of 19 and 23 is 42.",
+  "trace": {
+    "target": "local",
+    "api_url": "http://localhost:8000",
+    "confirmed": true,
+    "trace_id": "600fdc62238e4251ad921ffac139028e",
+    "attempts": 5,
+    "last_status": 200,
+    "spans_on_server": [
+      "llm-call-1",
+      "llm-call-2",
+      "smoke-run",
+      "tool-add_numbers"
+    ],
+    "server_response": {
+      "status": true,
+      "result": {
+        "trace": {
+          "id": "600fdc62-238e-4251-ad92-1ffac139028e",
+          "project": "<masked-project-id>",
+          "project_version": null,
+          "name": "smoke-run",
+          "metadata": {},
+          "input": "Use the tool to add 19 and 23.",
+          "output": "The sum of 19 and 23 is 42.",
+          "error": false,
+          "session": null,
+          "external_id": null,
+          "tags": []
+        },
+        "observation_spans": [
+          {
+            "observation_span": {
+              "id": "f114827e43254805",
+              "project": "<masked-project-id>",
+              "project_version": null,
+              "trace": "600fdc62-238e-4251-ad92-1ffac139028e",
+              "parent_span_id": null,
+              "name": "smoke-run",
+              "observation_type": "agent",
+              "start_time": "2026-12-23T17:45:52.507040Z",
+              "end_time": "2026-12-23T17:46:00.753136Z",
+              "input": "Use the tool to add 19 and 23.",
+              "output": "The sum of 19 and 23 is 42.",
+              "model": "",
+              "model_parameters": {},
+              "latency_ms": 8246,
+              "org_id": null,
+              "org_user_id": null,
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "total_tokens": 0,
+              "response_time": null,
+              "eval_id": null,
+              "cost": 0.0,
+              "status": "OK",
+              "status_message": "",
+              "tags": [],
+              "metadata": {},
+              "span_events": [],
+              "provider": "",
+              "provider_logo": null,
+              "span_attributes": {
+                "gen_ai.span.kind": "AGENT",
+                "input.mime_type": "text/plain",
+                "output.mime_type": "text/plain",
+                "input.value": "Use the tool to add 19 and 23.",
+                "output.value": "The sum of 19 and 23 is 42."
+              },
+              "custom_eval_config": null,
+              "eval_status": null,
+              "prompt_version": null
+            },
+            "children": [
+              {
+                "observation_span": {
+                  "id": "f1cb21cb9cad48a2",
+                  "project": "<masked-project-id>",
+                  "project_version": null,
+                  "trace": "600fdc62-238e-4251-ad92-1ffac139028e",
+                  "parent_span_id": "f114827e43254805",
+                  "name": "llm-call-1",
+                  "observation_type": "llm",
+                  "start_time": "2026-12-23T17:45:52.507133Z",
+                  "end_time": "2026-12-23T17:45:59.464455Z",
+                  "input": [
+                    {
+                      "role": "user",
+                      "content": "Use the tool to add 19 and 23."
+                    }
+                  ],
+                  "output": {
+                    "role": "assistant",
+                    "tool_calls": [
+                      {
+                        "extra_content": {
+                          "google": {
+                            "thought_signature": "ErsCCrgCAVjVB3vsmInuma5NzICRXwymh4JsN/Cy7oJMKTi7Gg5xNI7DZpj2acGY/nIMCBrAaV3279vEL/VBQ999/+t8KomoHgHFbSWfvroN+RUqqLbgsFEPgIv9exo0dMTquEn5V31OD/PexOfYDT22h1P/9vBmfOmQIGFFRH2hsfYoeF3T9yiBNei0B7mtAAFkqjkgK6jNapcMxf9kXnMAjCw4mqjabIyf5FxeN0K/u7bsq5vadjX+WW7Klp3YThuPa2bcECoPI4sC26+cM9rwydA21sKuWk2aK32ilrD4V3EP7FdG/asgO6EfKEm1MhX6BP49H4hGa6sTb9cez08WLtgfxXVR5LJUVVeBXw4jdH8qSpRccIQ4nfR2Oh9aOtELbX+8E4wxCLSzftvREsNPRULcW5Y/5K7rvtnY"
+                          }
+                        },
+                        "function": {
+                          "arguments": "{\"b\":23,\"a\":19}",
+                          "name": "add_numbers"
+                        },
+                        "id": "call_6459452383688344698",
+                        "type": "function"
+                      }
+                    ]
+                  },
+                  "model": "gemini-3.5-flash-lite",
+                  "model_parameters": {},
+                  "latency_ms": 6957,
+                  "org_id": null,
+                  "org_user_id": null,
+                  "prompt_tokens": 71,
+                  "completion_tokens": 20,
+                  "total_tokens": 140,
+                  "response_time": null,
+                  "eval_id": null,
+                  "cost": 7.13e-05,
+                  "status": "OK",
+                  "status_message": "",
+                  "tags": [],
+                  "metadata": {},
+                  "span_events": [],
+                  "provider": "gemini",
+                  "provider_logo": null,
+                  "span_attributes": {
+                    "fi.cost.kind": "estimated",
+                    "gen_ai.provider.name": "gemini",
+                    "gen_ai.request.model": "gemini-3.5-flash-lite",
+                    "gen_ai.span.kind": "LLM",
+                    "input.mime_type": "text/plain",
+                    "output.mime_type": "text/plain",
+                    "gen_ai.usage.input_tokens": 71.0,
+                    "gen_ai.usage.output_tokens": 20.0,
+                    "gen_ai.usage.output_tokens.reasoning": 49.0,
+                    "gen_ai.usage.total_tokens": 140.0,
+                    "input.value": "[{\"role\": \"user\", \"content\": \"Use the tool to add 19 and 23.\"}]",
+                    "output.value": "{\"role\": \"assistant\", \"tool_calls\": [{\"extra_content\": {\"google\": {\"thought_signature\": \"ErsCCrgCAVjVB3vsmInuma5NzICRXwymh4JsN/Cy7oJMKTi7Gg5xNI7DZpj2acGY/nIMCBrAaV3279vEL/VBQ999/+t8KomoHgHFbSWfvroN+RUqqLbgsFEPgIv9exo0dMTquEn5V31OD/PexOfYDT22h1P/9vBmfOmQIGFFRH2hsfYoeF3T9yiBNei0B7mtAAFkqjkgK6jNapcMxf9kXnMAjCw4mqjabIyf5FxeN0K/u7bsq5vadjX+WW7Klp3YThuPa2bcECoPI4sC26+cM9rwydA21sKuWk2aK32ilrD4V3EP7FdG/asgO6EfKEm1MhX6BP49H4hGa6sTb9cez08WLtgfxXVR5LJUVVeBXw4jdH8qSpRccIQ4nfR2Oh9aOtELbX+8E4wxCLSzftvREsNPRULcW5Y/5K7rvtnY\"}}, \"function\": {\"arguments\": \"{\\\"b\\\":23,\\\"a\\\":19}\", \"name\": \"add_numbers\"}, \"id\": \"call_6459452383688344698\", \"type\": \"function\"}]}"
+                  },
+                  "custom_eval_config": null,
+                  "eval_status": null,
+                  "prompt_version": null
+                },
+                "children": [],
+                "eval_scores": [],
+                "annotations": [],
+                "eval_rollup": {
+                  "scope": "span",
+                  "evals": []
+                }
+              },
+              {
+                "observation_span": {
+                  "id": "1a94cdda41d54d38",
+                  "project": "<masked-project-id>",
+                  "project_version": null,
+                  "trace": "600fdc62-238e-4251-ad92-1ffac139028e",
+                  "parent_span_id": "f114827e43254805",
+                  "name": "tool-add_numbers",
+                  "observation_type": "tool",
+                  "start_time": "2026-12-23T17:45:59.465948Z",
+                  "end_time": "2026-12-23T17:45:59.466318Z",
+                  "input": {
+                    "b": 23,
+                    "a": 19
+                  },
+                  "output": {
+                    "sum": 42
+                  },
+                  "model": "",
+                  "model_parameters": {},
+                  "latency_ms": 0,
+                  "org_id": null,
+                  "org_user_id": null,
+                  "prompt_tokens": 0,
+                  "completion_tokens": 0,
+                  "total_tokens": 0,
+                  "response_time": null,
+                  "eval_id": null,
+                  "cost": 0.0,
+                  "status": "OK",
+                  "status_message": "",
+                  "tags": [],
+                  "metadata": {},
+                  "span_events": [],
+                  "provider": "",
+                  "provider_logo": null,
+                  "span_attributes": {
+                    "gen_ai.span.kind": "TOOL",
+                    "gen_ai.tool.call.arguments": "{\"b\":23,\"a\":19}",
+                    "gen_ai.tool.call.id": "call_6459452383688344698",
+                    "gen_ai.tool.name": "add_numbers",
+                    "input.mime_type": "text/plain",
+                    "output.mime_type": "text/plain",
+                    "input.value": "{\"b\":23,\"a\":19}",
+                    "output.value": "{\"sum\": 42}"
+                  },
+                  "custom_eval_config": null,
+                  "eval_status": null,
+                  "prompt_version": null
+                },
+                "children": [],
+                "eval_scores": [],
+                "annotations": [],
+                "eval_rollup": {
+                  "scope": "span",
+                  "evals": []
+                }
+              },
+              {
+                "observation_span": {
+                  "id": "a0c89f75d9cc462b",
+                  "project": "<masked-project-id>",
+                  "project_version": null,
+                  "trace": "600fdc62-238e-4251-ad92-1ffac139028e",
+                  "parent_span_id": "f114827e43254805",
+                  "name": "llm-call-2",
+                  "observation_type": "llm",
+                  "start_time": "2026-12-23T17:45:59.467394Z",
+                  "end_time": "2026-12-23T17:46:00.752358Z",
+                  "input": [
+                    {
+                      "role": "user",
+                      "content": "Use the tool to add 19 and 23."
+                    },
+                    {
+                      "role": "assistant",
+                      "tool_calls": [
+                        {
+                          "extra_content": {
+                            "google": {
+                              "thought_signature": "ErsCCrgCAVjVB3vsmInuma5NzICRXwymh4JsN/Cy7oJMKTi7Gg5xNI7DZpj2acGY/nIMCBrAaV3279vEL/VBQ999/+t8KomoHgHFbSWfvroN+RUqqLbgsFEPgIv9exo0dMTquEn5V31OD/PexOfYDT22h1P/9vBmfOmQIGFFRH2hsfYoeF3T9yiBNei0B7mtAAFkqjkgK6jNapcMxf9kXnMAjCw4mqjabIyf5FxeN0K/u7bsq5vadjX+WW7Klp3YThuPa2bcECoPI4sC26+cM9rwydA21sKuWk2aK32ilrD4V3EP7FdG/asgO6EfKEm1MhX6BP49H4hGa6sTb9cez08WLtgfxXVR5LJUVVeBXw4jdH8qSpRccIQ4nfR2Oh9aOtELbX+8E4wxCLSzftvREsNPRULcW5Y/5K7rvtnY"
+                            }
+                          },
+                          "function": {
+                            "arguments": "{\"b\":23,\"a\":19}",
+                            "name": "add_numbers"
+                          },
+                          "id": "call_6459452383688344698",
+                          "type": "function"
+                        }
+                      ]
+                    },
+                    {
+                      "role": "tool",
+                      "tool_call_id": "call_6459452383688344698",
+                      "content": "{\"sum\": 42}"
+                    }
+                  ],
+                  "output": {
+                    "content": "The sum of 19 and 23 is 42.",
+                    "extra_content": {
+                      "google": {
+                        "thought_signature": "EqQBCqEBAVjVB3uPy40js1ggTZKxVtT0WAH7KwZJRY7iWFShI0SDVbzqci52tresnLXLCfVucvYuWjPSwZKZ54JV1/WMogcKRJUa1nPQ4iROaGD/go9KP9XcuyxRGrlwdgD1O5Wwgbk/vLJCImkkbnzMfeG1dbIDw4gymSJk+ihRP8RrDFeSmE/OffukbAjoLm4Y3wHmuykevxQu+fxTG3Yoiym+NvM="
+                      }
+                    },
+                    "role": "assistant"
+                  },
+                  "model": "gemini-3.5-flash-lite",
+                  "model_parameters": {},
+                  "latency_ms": 1284,
+                  "org_id": null,
+                  "org_user_id": null,
+                  "prompt_tokens": 160,
+                  "completion_tokens": 15,
+                  "total_tokens": 175,
+                  "response_time": null,
+                  "eval_id": null,
+                  "cost": 8.55e-05,
+                  "status": "OK",
+                  "status_message": "",
+                  "tags": [],
+                  "metadata": {},
+                  "span_events": [],
+                  "provider": "gemini",
+                  "provider_logo": null,
+                  "span_attributes": {
+                    "fi.cost.kind": "estimated",
+                    "gen_ai.provider.name": "gemini",
+                    "gen_ai.request.model": "gemini-3.5-flash-lite",
+                    "gen_ai.span.kind": "LLM",
+                    "input.mime_type": "text/plain",
+                    "output.mime_type": "text/plain",
+                    "gen_ai.usage.input_tokens": 160.0,
+                    "gen_ai.usage.output_tokens": 15.0,
+                    "gen_ai.usage.output_tokens.reasoning": 0.0,
+                    "gen_ai.usage.total_tokens": 175.0,
+                    "input.value": "[{\"role\": \"user\", \"content\": \"Use the tool to add 19 and 23.\"}, {\"role\": \"assistant\", \"tool_calls\": [{\"extra_content\": {\"google\": {\"thought_signature\": \"ErsCCrgCAVjVB3vsmInuma5NzICRXwymh4JsN/Cy7oJMKTi7Gg5xNI7DZpj2acGY/nIMCBrAaV3279vEL/VBQ999/+t8KomoHgHFbSWfvroN+RUqqLbgsFEPgIv9exo0dMTquEn5V31OD/PexOfYDT22h1P/9vBmfOmQIGFFRH2hsfYoeF3T9yiBNei0B7mtAAFkqjkgK6jNapcMxf9kXnMAjCw4mqjabIyf5FxeN0K/u7bsq5vadjX+WW7Klp3YThuPa2bcECoPI4sC26+cM9rwydA21sKuWk2aK32ilrD4V3EP7FdG/asgO6EfKEm1MhX6BP49H4hGa6sTb9cez08WLtgfxXVR5LJUVVeBXw4jdH8qSpRccIQ4nfR2Oh9aOtELbX+8E4wxCLSzftvREsNPRULcW5Y/5K7rvtnY\"}}, \"function\": {\"arguments\": \"{\\\"b\\\":23,\\\"a\\\":19}\", \"name\": \"add_numbers\"}, \"id\": \"call_6459452383688344698\", \"type\": \"function\"}]}, {\"role\": \"tool\", \"tool_call_id\": \"call_6459452383688344698\", \"content\": \"{\\\"sum\\\": 42}\"}]",
+                    "output.value": "{\"content\": \"The sum of 19 and 23 is 42.\", \"extra_content\": {\"google\": {\"thought_signature\": \"EqQBCqEBAVjVB3uPy40js1ggTZKxVtT0WAH7KwZJRY7iWFShI0SDVbzqci52tresnLXLCfVucvYuWjPSwZKZ54JV1/WMogcKRJUa1nPQ4iROaGD/go9KP9XcuyxRGrlwdgD1O5Wwgbk/vLJCImkkbnzMfeG1dbIDw4gymSJk+ihRP8RrDFeSmE/OffukbAjoLm4Y3wHmuykevxQu+fxTG3Yoiym+NvM=\"}}, \"role\": \"assistant\"}"
+                  },
+                  "custom_eval_config": null,
+                  "eval_status": null,
+                  "prompt_version": null
+                },
+                "children": [],
+                "eval_scores": [],
+                "annotations": [],
+                "eval_rollup": {
+                  "scope": "span",
+                  "evals": []
+                }
+              }
+            ],
+            "eval_scores": [],
+            "annotations": [],
+            "eval_rollup": {
+              "scope": "trace",
+              "evals": []
+            }
+          }
+        ],
+        "summary": {
+          "total_spans": 4,
+          "total_duration_ms": 8246,
+          "total_tokens": 315,
+          "total_prompt_tokens": 231,
+          "total_completion_tokens": 35,
+          "total_cost": 0.00015680000000000002,
+          "error_count": 0,
+          "span_type_counts": {
+            "agent": 1,
+            "llm": 2,
+            "tool": 1
+          }
+        },
+        "graph": {
+          "nodes": [
+            {
+              "id": "f114827e43254805",
+              "name": "smoke-run",
+              "type": "agent",
+              "latency_ms": 8246,
+              "tokens": 0,
+              "status": "OK"
+            },
+            {
+              "id": "f1cb21cb9cad48a2",
+              "name": "llm-call-1",
+              "type": "llm",
+              "latency_ms": 6957,
+              "tokens": 140,
+              "status": "OK"
+            },
+            {
+              "id": "1a94cdda41d54d38",
+              "name": "tool-add_numbers",
+              "type": "tool",
+              "latency_ms": 0,
+              "tokens": 0,
+              "status": "OK"
+            },
+            {
+              "id": "a0c89f75d9cc462b",
+              "name": "llm-call-2",
+              "type": "llm",
+              "latency_ms": 1284,
+              "tokens": 175,
+              "status": "OK"
+            }
+          ],
+          "edges": [
+            {
+              "from": "f114827e43254805",
+              "to": "f1cb21cb9cad48a2"
+            },
+            {
+              "from": "f114827e43254805",
+              "to": "1a94cdda41d54d38"
+            },
+            {
+              "from": "f114827e43254805",
+              "to": "a0c89f75d9cc462b"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "llm_calls": 2,
+  "tokens": {
+    "input": 231,
+    "output": 35,
+    "thinking": 49,
+    "total": 315
+  }
+}

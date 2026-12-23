@@ -1,0 +1,57 @@
+## arm or model at fault (must stay at 1 run)
+arm raises                                           [('completed', 'NOT_PROVEN', 'ValueError: x')] | http 1 | runs after same cmd 1 after --retry-failed 1
+arm raises KeyError after a rejected proposal        [('completed', 'NOT_PROVEN', "KeyError: 'x'")] | http 1 | runs after same cmd 1 after --retry-failed 1
+arm raises an LLMError itself                        [('completed', 'NOT_PROVEN', 'RuntimeError: x')] | http 1 | runs after same cmd 1 after --retry-failed 1
+empty choices                                        [('completed', 'NOT_PROVEN', 'LLMError: response has no message')] | http 1 | runs after same cmd 1 after --retry-failed 1
+blocked                                              [('completed', 'NOT_PROVEN', 'LLMError: response has no message')] | http 1 | runs after same cmd 1 after --retry-failed 1
+HTTP 400, control answered                           [('completed', 'NOT_PROVEN', 'LLMError: HTTP 400: m')] | http 2 | runs after same cmd 1 after --retry-failed 1
+HTTP 413                                             [('completed', 'NOT_PROVEN', 'LLMError: HTTP 413: m')] | http 2 | runs after same cmd 1 after --retry-failed 1
+400 hidden by the arm                                [('completed', 'NOT_PROVEN', 'LLMError: HTTP 400: m')] | http 2 | runs after same cmd 1 after --retry-failed 1
+K2 empty                                             [('completed', 'NOT_PROVEN', 'LLMError: response has no message')] | http 1 | runs after same cmd 1 after --retry-failed 1
+K3 400                                               [('completed', 'NOT_PROVEN', 'LLMError: HTTP 400: m')] | http 2 | runs after same cmd 1 after --retry-failed 1
+prompt over the pace limit                           [('completed', 'NOT_PROVEN', 'RequestTooLarge: one request of about 304035 tokens exceeds the pace limit')] | http 0 | runs after same cmd 1 after --retry-failed 1
+400, control inconclusive (429)                      [('completed', 'NOT_PROVEN', 'LLMError: HTTP 400: m')] | http 2 | runs after same cmd 1 after --retry-failed 1
+400, control dead                                    [('completed', 'NOT_PROVEN', 'LLMError: HTTP 400: m')] | http 11 | runs after same cmd 1 after --retry-failed 1
+gate rejects both                                    [('completed', 'NOT_PROVEN', None)] | http 2 | runs after same cmd 1 after --retry-failed 1
+## infrastructure (may be repeated)
+503 x10                                              [('llm_error', None, None)] | http 10 | runs after same cmd 1 after --retry-failed 2
+dropped x10                                          [('llm_error', None, None)] | http 10 | runs after same cmd 1 after --retry-failed 2
+400 for everything (bad key)                         [('llm_refused', None, None)] | http 2 | runs after same cmd 2 after --retry-failed 2
+401 for everything                                   [('llm_refused', None, None)] | http 2 | runs after same cmd 2 after --retry-failed 2
+429                                                  [('quota', None, None)] | http 1 | runs after same cmd 2 after --retry-failed 2
+gate cannot measure (K3)                             [('gate_measurement', None, None)] | http 1 | runs after same cmd 1 after --retry-failed 2
+## gate_error
+True [('gate_error', None, None)]
+again: ['k4_case-rbyo_r1: skipped, gate_error, which is final'] [('gate_error', None, None)]
+   missing | 5 | None | ['k4_case-qvte_r1 (never run)']
+   infrastructure failures, no result | 0 | None | []
+   other failures, no result and never repeated | 1 | None | ['user/T/tmpp95jyfqt/ge/k4_case-rbyo_r1_20261223T181248203160Z/events.jsonl:7 (gate_error)']
+   right verdicts, at least 12 of 15 | 0 | NOT MET | []
+   wrong definite verdicts that reached the customer, 0 | 0 | INCOMPLETE | []
+## restart and PID
+me {'pid': 98228, 'pid_started': 'Wed Dec 23 18:12:21 2026'} True | same pid, other start False | pid 1, my start False | no start kept False
+warning: 1 unreadable line(s) of /var/folders/xx/user/T/tmpp95jyfqt/r.q.jsonl moved to /var/folders/xx/user/T/tmpp95jyfqt/r.q.broken
+pid now belongs to launchd, torn ledger: True {'k3_case-rbyo_r1': [('crashed', None), ('completed', 'SOFTWARE_BUG')]} held 0 used 2 broken file True
+/Users/user/devpost/runs/audit_stage3/tools/re8_faults.py:41: DeprecationWarning: This process (pid=98228) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid=os.fork()
+second runner while the first lives: ['k3_case-rbyo_r1: skipped, running'] {'k3_case-rbyo_r1': [('running', None)]}
+  after it ended {'k3_case-rbyo_r1': [('completed', 'SOFTWARE_BUG')]}
+## freeze
+K3 first, then K4 with changed prompt: (True, 'REFUSED k4: prompt_sha256 changed since this batch began; a batch must stay frozen, so start a new')
+K3 first, then K2 with changed code: (True, 'REFUSED k2: arm_sha256 changed since this batch began; a batch must stay frozen, so start a new on')
+nothing changed: (True, True)
+frozen.json arms ['k1', 'k2', 'k3', 'k4']
+## trace server trouble: same outcome?
+hang True completed SOFTWARE_BUG arm seconds 0.02 sending 3.01 wall 9.8 | NFIRMED on local Future AGI (the server did not return JSON); the run counts, check again with `runner traces`
+Failed to export spans batch code: 500, reason: Internal Server Error
+500 True completed SOFTWARE_BUG arm seconds 0.03 sending 0.0 wall 3.0 | 4990342Z: trace NOT CONFIRMED on local Future AGI (HTTP 500); the run counts, check again with `runner traces`
+Failed to export spans batch code: 401, reason: Unauthorized
+401 True completed SOFTWARE_BUG arm seconds 0.02 sending 0.0 wall 0.9 | MED on local Future AGI (local Future AGI rejected the keys); the run counts, check again with `runner traces`
+Failed to export spans batch code: None, reason: A request that carries Future AGI keys was answered with a redirect, which is not followed.
+redirect True completed SOFTWARE_BUG arm seconds 0.05 sending 0.01 wall 3.3 | 8974882Z: trace NOT CONFIRMED on local Future AGI (HTTP 302); the run counts, check again with `runner traces`
+garbage True completed SOFTWARE_BUG arm seconds 0.03 sending 0.0 wall 3.1 | NFIRMED on local Future AGI (the server did not return JSON); the run counts, check again with `runner traces`
+Transient error HTTPConnectionPool(host='127.0.0.1', port=9): Max retries exceeded with url: /tracer/v1/traces (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [Errno 61] Connection refused")) encountered while exporting spans batch, retrying in 0.85s.
+Transient error HTTPConnectionPool(host='127.0.0.1', port=9): Max retries exceeded with url: /tracer/v1/traces (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [Errno 61] Connection refused")) encountered while exporting spans batch, retrying in 1.85s.
+Transient error HTTPConnectionPool(host='127.0.0.1', port=9): Max retries exceeded with url: /tracer/v1/traces (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [Errno 61] Connection refused")) encountered while exporting spans batch, retrying in 3.40s.
+Failed to export spans batch due to timeout, max retries or shutdown.
+closed True completed SOFTWARE_BUG arm seconds 0.02 sending 6.11 wall 7.6 | Z: trace NOT CONFIRMED on local Future AGI (ConnectionError); the run counts, check again with `runner traces`

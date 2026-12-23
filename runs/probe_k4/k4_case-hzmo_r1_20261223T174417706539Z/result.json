@@ -1,0 +1,43 @@
+{
+ "run": "probe_k4/k4_case-hzmo_r1_20261223T174417706539Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "NOT_PROVEN",
+ "own_action_failed": false,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 1,
+  "proposals": 2,
+  "reads": 1,
+  "failed_measurements": 0,
+  "turned_back": 1,
+  "unjudged_proposals": 0
+ },
+ "llm": {
+  "cap": 5,
+  "calls": 5,
+  "http_attempts": 5,
+  "input": 74820,
+  "output": 821,
+  "thinking": 3079,
+  "total": 78720,
+  "waited_s": 0.0,
+  "cap_reached": false
+ },
+ "gate_copies": 0,
+ "trace": {
+  "target": "none",
+  "trace_id": "2b5e52e5724248ddadfd8e0958e4614d",
+  "spans": [
+   "llm-01",
+   "llm-02",
+   "llm-03",
+   "llm-04",
+   "llm-05"
+  ]
+ },
+ "seed_sha256_after": "76c662b82fd4a56b95ad1b9f77282d4d4b7409a5117393be0ff02c7b694bade1",
+ "leaks": [],
+ "seconds": 51.94,
+ "reply": "About your report: \"The Doing column is empty, but it says the limit is exceeded.\"\n\nWe looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not help. Nothing was changed in your installation. A person will look at it next.\n"
+}

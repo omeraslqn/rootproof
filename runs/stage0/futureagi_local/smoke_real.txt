@@ -1,0 +1,1 @@
+OK, trace confirmed on local Future AGI: /Users/user/devpost/runs/stage0/smoke_trace_20261223T174552Z.json

@@ -1,0 +1,13 @@
+extra data visible in: ['/projects/2', '/projects/2/shares', '/tasks/1/reactions', '/tasks/1?expand=reactions&expand=comments&expand=buckets', '/tasks/2?expand=reactions&expand=comments&expand=buckets', '/tasks/3?expand=reactions&expand=comments&expand=buckets', '/tasks/4?expand=reactions&expand=comments&expand=buckets', '/tasks/5?expand=reactions&expand=comments&expand=buckets', '/tasks/6?expand=reactions&expand=comments&expand=buckets', '/tasks/7?expand=reactions&expand=comments&expand=buckets', '/teams', '/user/settings/avatar']
+/teams 200
+/notifications 200
+/labels 200
+/tokens 200
+/user/settings/avatar 200
+/projects/2/shares 200
+/projects/2/webhooks 404
+/projects/2/users 200
+/projects/2/teams 200
+/tasks/1/attachments 200
+/tasks/1/reactions 200
+subscription shown True

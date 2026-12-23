@@ -1,0 +1,4 @@
+W2 RIGHT new column with explicit zero limit, one card A ACCEPT [] ()
+W2 PLAUSIBLE new column, position copied from the column list I reject ['MINIMAL'] ('column.position',)
+W2 RIGHT second card to To-Do, first to Done, rival limit 4 A ACCEPT [] ()
+W3 RIGHT huge position, then identifier A ACCEPT [] ()

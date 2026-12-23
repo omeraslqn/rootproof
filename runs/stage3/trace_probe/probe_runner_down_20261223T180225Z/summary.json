@@ -1,0 +1,46 @@
+{
+ "probe": "scripted model, real runner code, mode down",
+ "run": "k4_case-rbyo_r1_20261223T180226521888Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "trace": {
+  "target": "local",
+  "trace_id": "dff6d5700a8c4514828def76e6f2c76a",
+  "spans": [
+   "k4_case-rbyo_r1_20261223T180226521888Z",
+   "llm-01",
+   "tool-read_state",
+   "llm-02"
+  ],
+  "sending_s": 13.91
+ },
+ "span_file_lines": 4,
+ "trace_checks": [
+  {
+   "target": "local",
+   "api_url": "http://127.0.0.1:58037",
+   "confirmed": false,
+   "trace_id": "dff6d5700a8c4514828def76e6f2c76a",
+   "attempts": 3,
+   "last_error": "ConnectionError",
+   "spans_expected": 4,
+   "waited_s": 6.01,
+   "checked_at": "2026-12-23T18:02:51+00:00"
+  }
+ ],
+ "seconds_arm": 5.03,
+ "seconds_flush_and_records_after_arm": 13.96,
+ "seconds_read_back": 6.01,
+ "log_records": [
+  "opentelemetry.exporter.otlp.proto.http.trace_exporter: Transient error HTTPConnectionPool(host='127.0.0.1', port=58037): Max retries exceeded with url: /tracer/v1/traces (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=58037): Failed t",
+  "opentelemetry.exporter.otlp.proto.http.trace_exporter: Transient error HTTPConnectionPool(host='127.0.0.1', port=58037): Max retries exceeded with url: /tracer/v1/traces (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=58037): Failed t",
+  "opentelemetry.exporter.otlp.proto.http.trace_exporter: Transient error HTTPConnectionPool(host='127.0.0.1', port=58037): Max retries exceeded with url: /tracer/v1/traces (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=58037): Failed t",
+  "opentelemetry.exporter.otlp.proto.http.trace_exporter: Failed to export spans batch due to timeout, max retries or shutdown.",
+  "opentelemetry.exporter.otlp.proto.http.trace_exporter: Transient error HTTPConnectionPool(host='127.0.0.1', port=58037): Max retries exceeded with url: /tracer/v1/traces (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=58037): Failed t",
+  "opentelemetry.exporter.otlp.proto.http.trace_exporter: Transient error HTTPConnectionPool(host='127.0.0.1', port=58037): Max retries exceeded with url: /tracer/v1/traces (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=58037): Failed t",
+  "opentelemetry.exporter.otlp.proto.http.trace_exporter: Transient error HTTPConnectionPool(host='127.0.0.1', port=58037): Max retries exceeded with url: /tracer/v1/traces (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=58037): Failed t",
+  "opentelemetry.exporter.otlp.proto.http.trace_exporter: Failed to export spans batch due to timeout, max retries or shutdown."
+ ],
+ "log_record_count": 8,
+ "any_key_in_run_files": false
+}

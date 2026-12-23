@@ -323,3 +323,104 @@ Gerçek kapı, dört dünya (W1, W2, W3, W5), 10 çare; her biri üç kesin hük
 
 ## Doğrulanamayanlar
 W4 (`case-rbyo`) kapı adları denenmedi. Kolların değişen istem metinleri denetlenmedi.
+
+---
+
+# Yedinci denetim: koşucu, kota, tekrar, FORM metni, 23 Aralık 2026, 20.44-20.55 TSİ
+
+**Hüküm: KALDI.** İki engel (E7, E8). Denetlenen: `3a65cec` üzerine commit edilmemiş `src/runner`, `src/toolbox`, `src/scorer` ve bir önceki "hep 500 veren kendi adımı" değişikliği. `src` özetleri denetim boyunca değişmedi. Gerçek model çağrısı yapılmadı; yerel taklit sunucu, sahte saat, gerçek Vikunja kopyaları (en çok 2). Aksi yazmıyorsa ÇALIŞTIRILDI: `runs/audit_stage3/tools/re7_{runner,form}.{py,txt}`, `re7_cli.txt`.
+
+## Engeller
+
+**E7. `--retry-failed`, modelin veya kolun kötü yanıtına ikinci şans veriyor.** `why_skip` yalnız `completed` olanı bitmiş sayıyor; altyapı arızası ile kolun kendi hatasını ayırmıyor.
+
+| İlk koşu | Kaydedilen durum | `--retry-failed` sonrası |
+|---|---|---|
+| Kolun kodu, modelin yanıtında hata verdi | `arm_error` | yeniden koştu, `completed` sayıldı |
+| HTTP 200, `choices` boş veya yok (engellenmiş ya da boş yanıt) | `llm_error` | yeniden koştu, `completed` sayıldı |
+| HTTP 400 (geçersiz istek) | `llm_error` | yeniden koştu, `completed` sayıldı |
+
+Puanlayıcı ilk `completed` koşuyu sayar. Kötü yanıt "altyapı arızası" (boş yanıt, 400) veya "kol hatası" satırında listelenir ama yuvanın sonucu ikinci denemeden gelir. Kapanma ölçütü: otomatik ya da istekle tekrar yalnız kolun yanıtından bağımsız arızalara (5xx, 408, bağlantı, kota, ortam, çökme) tanınmalı; kolun hatası ve modelin kullanılamaz yanıtı sonuç sayılmalı.
+
+**E8. Yeniden başlatmadan sonra PID çakışırsa yarım koşu sonsuza dek "running" kalıyor.** Canlılık yalnız kayıttaki PID ile sınanıyor (`_alive`); yeniden başlatmadan sonra aynı PID başka bir programın olabilir, başka kullanıcının süreci de "canlı" sayılır. PID 1 ile denendi: koşu `--retry-failed` ile bile atlandı ("skipped, running") ve ayırdığı kota tutulu kaldı. Olasılığı düşük; olursa yuva, kayıt elle düzeltilmeden tamamlanamaz. Kapanma ölçütü: PID yanında açılış zamanı ya da sürecin başlama zamanı da karşılaştırılmalı (koşu ve kota ayırması için).
+
+## `run --out runs/stage4/main` gerçekten sürüyor mu?
+
+| Durum | Sonuç |
+|---|---|
+| Kota yetmedi, ertesi kota günü | Evet. 440 kullanılmışken 9 yuvadan 2'si koştu, 480 sınırı aşılmadı; ertesi gün aynı komut kalan 7'yi koştu, her yuvada tam 1 bitmiş koşu |
+| Koşu ortasında 429 | Evet, aynı komutla baştan |
+| `kill -9`, gerçek komut satırı (K1, 5 dünya) | Kısmen. Bitmiş koşu yinelenmedi, eksikler koştu; **yarım kalan koşu aynı komutla atlandı** (çıkış 1), `--retry-failed` ile bitti. Toplam 5 bitmiş, 1 çökmüş kayıt |
+| Yeniden başlatma | `kill -9` gibi; E8 dışında |
+| Kota defterinin son satırı yarım | Hayır. `JSONDecodeError` ile durur; satır elle silinmeli. Sessiz kayıp yok |
+| İstem, kol kodu veya motor değişti | Reddediyor (üçü de denendi) |
+
+Komut, `.env`'de Future AGI anahtarları yokken `--no-trace-server` olmadan başlamaz (OKUNDU).
+
+## Kötü yanıttan sonra altyapı arızası
+İlk önerisi reddedilen K4 ardından 429 veya on kez 503 alırsa yeni koşu iki öneriyle baştan başlıyor. Kota durmasında bu sınırsız. Arıza kolun yanıtından bağımsız ve bütün kayıtlar duruyor; yanlış iddialar bütün koşulardan sayılıyor. Engel saymadım, ama raporda "önceki koşuda önerisi reddedilmişti" diye açıkça yazılmalı. İki önerisi de reddedilen gerçek K4 yeniden model çağırmaz (OKUNDU), yani bitmiş bir ret bu yolla silinmez.
+
+## Geçenler
+- **503:** 9 arıza sonra 200: 10 istek, hepsi defterde, sahte saatte 978 s. Sürekli 503: koşu başına 10 istek, iki ölü koşudan sonra grup durdu (çıkış 75). Kolun çağrı hakkı harcanmıyor. 408 aynı yolda.
+- **Kota:** ayırma koşu bitince bırakılıyor. 11:00'i aşan koşuda istekler doğru güne yazıldı (2 ve 7). `--console-count` kendi sayımızın altına inmiyor (yapanın testi).
+- **FORM iletileri:** 36.722 rastgele öneride çekirdeğin biçim kararı ile birebir uyuşuyor. 11 ileti kalıbının hepsi yalnız önerinin kendisinden ve kola verilen vakadan geliyor; hüküm hakkında bilgi yok.
+- **Hep 500 veren adım, gerçek kapı:** `own_action_failed` doğru; temiz çarede yanlış. NOT_PROVEN olarak bitiyor, tekrarlanmıyor.
+- **`probe-k4`:** kayıttaki koşu doğrulandı: 5 istek, son ikisi `required`, hepsi HTTP 200. Puanlayıcı reddediyor.
+- **Gerçek defter:** 99 deneme = pilot 46 + pilot2 48 + deneme 5; ham kayıtlarla aynı.
+- **Listeleme:** yarım ve tekrarlanan koşular, önceki koşunun adı ve nedeniyle listeleniyor.
+- Yapanın testleri: `test_runner`, `test_toolbox`, `test_scorer` 173 geçti (`pytest_builder_7.txt`). `r5a` kaydındaki 1 kalan test devir notunda söylenmiş.
+
+## Küçük bulgular
+1. Çıkış 75 "aynı komutu sonra çalıştır" diyor, ama ölü iki koşu ve çöken koşu için `--retry-failed` gerekiyor.
+2. `probe-k4 --out` ana grubun klasörüne verilirse reddetmiyor: yuva "completed" sayılıyor, sonraki K4 koşuları ve puanlayıcı duruyor.
+3. Kol kodu değişikliği yalnız aynı kolun önceki koşusuyla karşılaştırılıyor. Henüz hiç koşmamış bir kol, değişmiş kodla kabul edildi. Grubun ilk dört koşusundan sonra bu açık kapanır.
+4. `kill -9` iki Vikunja sunucusunu açık bıraktı (yalnız 127.0.0.1). Kendi başlattığım bu ikisini PID ile durdurdum.
+
+## Doğrulanamayanlar
+Gerçek yeniden başlatma ve gerçek kota günü geçişi; gerçek Gemini'nin boş yanıt biçimi; Future AGI sunucusuyla tam komut; kapıda iki rastgele 500'ün aynı adıma denk gelip kolun hatası sayılması (kodda mümkün, denenmedi).
+
+---
+
+# 8. tur: dondurma öncesi son denetim (2026-12-23)
+
+**Karar: GEÇTİ.** Engelleyici bulgu yok. Gemini çağrısı yapılmadı; `.env` okunmadı. En fazla 3 kopya.
+Kod: HEAD `3a65cec` üstünde commit edilmemiş değişiklikler. `src/*/*.py` özetleri tur başı ve sonunda aynı (ÇALIŞTIRILDI).
+
+Betikler ve ham çıktılar `runs/audit_stage3/tools/` altında: `re8_faults`, `re8_llmerror`, `re8_rehearsal`, `re8_score`, `re8_ownbreak`, `pytest_builder_8.txt`.
+
+## Ölçütler
+
+| Ölçüt | Sonuç | Kanıt (ÇALIŞTIRILDI) |
+|---|---|---|
+| Kolun veya modelin hatasından sonra yeniden koşu yok (E7) | Geçti | 13 hata türü (kol istisnası, boş/engellenmiş yanıt, 400, 413, gizlenen 400, aşırı büyük istek, sonuçsuz kontrol isteği...): `completed / NOT_PROVEN`, `--retry-failed` ile de 1 koşu. `re8_llmerror`: gerçek `LLMError` ve `QuotaExceeded` de aynı |
+| Altyapı hatası yinelenebilir | Geçti | 503x10, kopan bağlantı, ölçemeyen kapı: yalnız `--retry-failed` ile. Her isteğe 400/401 ve 429: aynı komutla |
+| Yeniden başlatma / PID (E8) | Geçti | PID 1'e geçmiş koşu `crashed`, ayrılan kota 0'a indi, sonra tamamlandı. Yaşayan koşu ikinci süreçte `running`. Yarım defter satırı `.broken` dosyasına ayrıldı |
+| İki kota günü | Geçti | Provada 429 ile durdu, ertesi gün aynı komut sürdü; her yuvada tam bir `completed` |
+| Dondurma bütün kolları kapsıyor | Geçti | K3 koştuktan sonra hiç koşmamış K4'ün istemi veya K2'nin kodu değişince reddedildi |
+| İz adında/özniteliğinde doğru cevap yok | Geçti | Kök ad `kol_vaka_rN_zaman`; ad, öznitelik anahtarları ve `run.*` değerlerinde karar sözcüğü, `truth` veya dünya adı yok. Modelin kendi iddiası girdi/çıktı metninde doğal olarak var |
+| Doğrulama kolu etkileyemez | Geçti | Kontrol, koşu kapanıp kota bırakıldıktan sonra (OKUNDU). Asılı kalan, 500, 401, yönlendiren, bozuk ve kapalı sunucuda karar aynı, kol süresi 0,02-0,05 s |
+| Doğrulanmayan iz eksik sayılıyor | Geçti | Provada 1 iz gizlendi: puanlayıcı 14/15, INCOMPLETE, koşunun adıyla |
+| Karartma | Geçti | 3 sahte anahtar model yanıtına, taslağa ve 429/503 gövdelerine kondu: dosyalarda 0, iz gövdelerinde 0/26. `git diff 3a65cec -- src/llm` yalnız zaman aşımı ve erken vazgeçme; `scripts/smoke_trace.py` değişmemiş |
+
+## `gate_error`
+Yinelenmiyor, yuva eksik kalıyor. Mantıklı: kapıdaki bir kod hatası aynı girdide yinelenir ve hatayı düzeltmek zaten dondurmayı bozar; eksik yuva bizim lehimize çalışmaz.
+Açıklanmış: `docs/devir/arac_kutusu.md` satır 27; puanlayıcı "other failures, no result and never repeated" satırında klasörüyle gösteriyor. "missing" satırındaki neden bu turda bu yuva için ayrıca okunmadı.
+
+## Genel prova (sonuç değildir)
+Gerçek komut satırı, kollar, araç kutusu, `CodeGate`, Vikunja kopyaları ve puanlayıcı; model betikli, K2-K4 yanıtları K1 kayıtlarından kopyalandı. Bu yüzden doğruluk sayıları modelin başarısı hakkında hiçbir şey söylemez.
+4 kol x 5 dünya x 1: 20 yuva, 22 klasör, 20 `completed`. Puanlayıcının 41 istek sayısı + sayılmayan iki koşunun 3 + 10 isteği = defterdeki 54.
+Bilerek konan yanlış K2 kararı "müşteriye ulaşan yanlış" olarak 1/5 sayıldı; boş yanıtlı K3 kol/model hatası olarak 1/5.
+Sahte çareler son kapıyla: 6 denemede 0 kabul (raise-limit RULE + VERSION_ONLY, server-utc VERSION_ONLY).
+Yapanın testleri: 246 geçti (4 dosya).
+
+## Küçük
+1. `RunAborted` fırlatan bir kol kendini `quota` gösterip yeni koşu alır. Dört gerçek kol bunu hiç kullanmıyor (grep), kol kodu da donuyor.
+2. `score --repeats 1` başlığı yine "15 runs are 5 cases x 3 repeats" diyor. 3 tekrarda doğru.
+3. `gate_error` kuralı yalnız devir notunda; son raporda da yazılmalı.
+4. Değişiklikler commit edilmemiş; koşu kaydı `uncommitted_source: true` yazar. Dondurmadan önce commit gerekir.
+
+## Doğrulanamayanlar
+- Bu kodla gerçek Gemini koşusunun izi ve gerçek yerel Future AGI sunucusu: denenmedi. Benim iz sunucum sahteydi; yapanın `trace_probe` kayıtları yalnız OKUNDU.
+- Gerçek bilgisayar yeniden başlatması yapılmadı, PID/başlangıç zamanı değiştirilerek taklit edildi. `kill -9` bu turda yinelenmedi (7. turda geçti).
+- Eylemleri başarılı olup uygulamayı sonradan 5xx'e düşüren bir öneri kapı ölçüm hatası sayılıp yinelenebilir mi: 4 dünyada 96 aday denendi, 5xx üreten bulunmadı. Adayların kaçının kabul edildiği kaydedilmedi; yokluğu kanıtlamaz.
+- `re8_faults` içindeki "arm raises an LLMError itself" satırı aslında `RuntimeError` kullandı; doğrusu `re8_llmerror`.

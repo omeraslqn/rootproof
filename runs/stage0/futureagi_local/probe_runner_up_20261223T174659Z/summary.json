@@ -1,0 +1,50 @@
+{
+ "probe": "scripted model, real runner code, mode up",
+ "run": "k4_case-rbyo_r1_20261223T174700387524Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "trace": {
+  "target": "local",
+  "trace_id": "c72ace95aa8e4416bec97e7839dc7fe3",
+  "spans": [
+   "llm-01",
+   "llm-02"
+  ]
+ },
+ "span_file_lines": 4,
+ "trace_checks": [
+  {
+   "target": "local",
+   "api_url": "http://localhost:8000",
+   "confirmed": true,
+   "trace_id": "c72ace95aa8e4416bec97e7839dc7fe3",
+   "attempts": 5,
+   "last_status": 200,
+   "spans_on_server": [
+    "llm-01",
+    "llm-02",
+    "run-k4",
+    "tool-read_state"
+   ],
+   "checked_at": "2026-12-23T17:47:11+00:00"
+  }
+ ],
+ "seconds_arm": 5.01,
+ "seconds_flush_and_records_after_arm": 0.05,
+ "seconds_read_back": 6.28,
+ "log_records": [],
+ "log_record_count": 0,
+ "any_key_in_run_files": false,
+ "unredacted_server_answer": {
+  "bytes": 7214,
+  "any_key_in_it": false,
+  "has_placeholder": true,
+  "run_folder_name_in_it": false,
+  "span_names": [
+   "llm-01",
+   "llm-02",
+   "run-k4",
+   "tool-read_state"
+  ]
+ }
+}

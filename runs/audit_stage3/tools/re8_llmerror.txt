@@ -1,0 +1,4 @@
+arm raises LLMError after a good answer              [('completed', 'NOT_PROVEN', 'LLMError: fake')] | http 1 | runs after same cmd 1 after --retry-failed 1
+arm raises QuotaExceeded itself                      [('completed', 'NOT_PROVEN', 'QuotaExceeded: fake')] | http 1 | runs after same cmd 1 after --retry-failed 1
+arm raises RunAborted itself                         [('quota', None, None)] | http 1 | runs after same cmd 2 after --retry-failed 2
+empty answer, then the arm asks again                [('completed', 'SOFTWARE_BUG', None)] | http 2 | runs after same cmd 1 after --retry-failed 1

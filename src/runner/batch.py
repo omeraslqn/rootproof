@@ -13,12 +13,12 @@ import fcntl
 import hashlib
 import importlib
 import json
-import os
 import subprocess
 import time
+from collections import Counter
 from collections.abc import Callable, Iterable, Iterator, Mapping
 from contextlib import contextmanager
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field, replace
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -29,26 +29,33 @@ from core.api_reference import API_REFERENCE
 from core.logic import Budget, BudgetExceeded
 from core.record import RunRecord, to_json
 from core.types import Case, Verdict
-from llm import LLMError
 from llm.secrets import redact
 from llm.tracing import TraceTarget, confirm_trace, start_tracing
 from toolbox import ArmToolbox, RunAborted, SafeRecord, SeededLab, prepare, tool_definitions
 from toolbox.leakscan import ROOT, notes, scan
 
-from .llm import MAX_ATTEMPTS as MAX_ATTEMPTS_PER_CALL
 from .llm import ArmLLM, CallCapReached
 from .policy import POLICIES, Policy
-from .quota import DailyLimit, QuotaLedger, _alive
+from .quota import DailyLimit, QuotaLedger, is_alive, this_process
 from .reply import support_reply
 
 SRC = ROOT / "src"
 # Everything that decides what an arm sees and how it is judged.
 ENGINE = ("core", "gate", "llm", "runner", "toolbox", "vikunja_env", "worlds")
-# The run ended without a result, and not because of the arm.
-INFRASTRUCTURE = ("quota", "llm_error", "environment_fault", "gate_measurement", "crashed",
-                  "interrupted")
+# The run ended without a result, for a reason no arm can cause. Only these may be
+# repeated. Whatever the arm or its model did wrong ends as completed, NOT_PROVEN.
+INFRASTRUCTURE = ("quota", "llm_error", "llm_refused", "environment_fault", "gate_measurement",
+                  "crashed", "interrupted")
+# Stops of the whole batch. They are made up for without asking and use up no repeat.
+BATCH_STOPS = ("quota", "llm_refused")
 MAX_ATTEMPTS = 2  # a failed run may be repeated once; both records are kept
+RESERVE_MARGIN = 5  # requests held for repeated attempts, beside the arm's calls
+MAX_DEAD_RUNS = 2  # so many model runs in a row without an answer stop the batch
 PROJECT = "eksik-sart"
+
+
+class _ArmFailed(Exception):
+    """The arm's code raised something."""
 
 
 class Refused(Exception):
@@ -133,7 +140,7 @@ def attempts(out: Path) -> dict[Slot, list[dict[str, Any]]]:
         if ended:
             status = ended["status"]
         else:
-            status = "running" if start and _alive(start["pid"]) else "crashed"
+            status = "running" if start and is_alive(start) else "crashed"
         found.setdefault(slot, []).append(
             {"folder": folder, "status": status, "start": start, "end": ended})
     for runs in found.values():
@@ -142,18 +149,21 @@ def attempts(out: Path) -> dict[Slot, list[dict[str, Any]]]:
 
 
 def why_skip(runs: list[dict[str, Any]], retry_failed: bool) -> str | None:
-    """None: run it now. A failed run is repeated only on request, except when
-    the quota stopped it, and never more than once."""
+    """None: run it now. Only a run that the infrastructure ended is repeated, on
+    request and once; after a stop of the whole batch without asking."""
     states = [r["status"] for r in runs]
     if "completed" in states:
         return "completed"
     if "running" in states:
         return "running"
+    if final := [s for s in states if s not in INFRASTRUCTURE]:
+        return f"{final[0]}, which is final"
     if not states:
         return None
-    if len(states) >= MAX_ATTEMPTS:
-        return f"failed {len(states)} times: {', '.join(states)}"
-    if states[-1] != "quota" and not retry_failed:
+    failed = [s for s in states if s not in BATCH_STOPS]
+    if len(failed) >= MAX_ATTEMPTS:
+        return f"failed {len(failed)} times: {', '.join(states)}"
+    if states[-1] not in BATCH_STOPS and not retry_failed:
         return f"{states[-1]}; repeat it with --retry-failed"
     return None
 
@@ -202,6 +212,8 @@ class Settings:
     target: TraceTarget | None = None
     model: Mapping[str, Any] | None = None  # name, provider, effort; recorded and frozen
     say: Callable[[str], None] = print
+    all_arms: Mapping[str, Arm] = field(default_factory=dict)  # frozen with the first run
+    probe_calls: int | None = None  # a probe of the machinery: K4 with this cap, never scored
 
 
 def _frozen(arm: Arm, policy: Policy, settings: Settings) -> dict[str, Any]:
@@ -213,6 +225,38 @@ def _frozen(arm: Arm, policy: Policy, settings: Settings) -> dict[str, Any]:
         "policy": asdict(policy),
         "model": dict(settings.model) if policy.llm_calls and settings.model else None,
     }
+
+
+def _freeze_batch(arm: Arm, settings: Settings) -> None:
+    """The first run fixes the code and prompts of all arms, also of those whose
+    turn comes later. Call it under the batch lock."""
+    path, probe = settings.out / "frozen.json", settings.probe_calls is not None
+    now = {name: _frozen(a, POLICIES[name], settings)
+           for name, a in {**settings.all_arms, arm.name: arm}.items()}
+    before = json.loads(path.read_text(encoding="utf-8")) if path.exists() else \
+        {"probe": probe, "arms": {}}
+    if before["probe"] != probe:
+        raise Refused(MIXED)
+    for name in now.keys() & before["arms"].keys():
+        if changed := [k for k, v in to_json(now[name]).items() if before["arms"][name][k] != v]:
+            raise Refused(f"{name}: {', '.join(changed)} changed since this batch began; "
+                          "a batch must stay frozen, so start a new one")
+    if new := now.keys() - before["arms"].keys():
+        arms = {**before["arms"], **{name: now[name] for name in new}}
+        fresh = path.with_suffix(".new")
+        fresh.write_text(json.dumps(to_json({"probe": probe, "arms": arms}), indent=1) + "\n",
+                         encoding="utf-8")
+        fresh.replace(path)
+
+
+MIXED = "probes and real runs must not share a folder; choose another --out"
+
+
+def refuse_probe_in_batch(out: Path) -> None:
+    path = out / "frozen.json"
+    if (path.exists() and not json.loads(path.read_text(encoding="utf-8"))["probe"]) or any(
+            not r["start"].get("probe") for runs in attempts(out).values() for r in runs):
+        raise Refused(MIXED)
 
 
 def _check_frozen(slot: Slot, frozen: dict[str, Any], known: dict) -> None:
@@ -237,6 +281,8 @@ def run_one(slot: Slot, arm: Arm, lab: SeededLab, case: Case, settings: Settings
             retry_failed: bool = False) -> dict[str, Any] | None:
     """Run one slot and return its end record, or None if another process took it."""
     policy = POLICIES[arm.name]
+    if settings.probe_calls:
+        policy = replace(policy, llm_calls=settings.probe_calls)
     leaks = scan(case, case=case, docs=notes()) + scan(
         dict(arm.prompts), case_text=False, docs=notes())
     if leaks:
@@ -248,30 +294,38 @@ def run_one(slot: Slot, arm: Arm, lab: SeededLab, case: Case, settings: Settings
         known = attempts(settings.out)
         if why_skip(known.get(slot, []), retry_failed):
             return None
+        if any(r["start"] and r["start"].get("probe", False) != (settings.probe_calls is not None)
+               for runs in known.values() for r in runs):
+            raise Refused(MIXED)
         _check_frozen(slot, frozen, known)
+        _freeze_batch(arm, settings)
         stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
         folder = settings.out / f"{slot}_{stamp}"
         run = f"{settings.out.name}/{folder.name}"
         if policy.llm_calls and settings.ledger:
-            settings.ledger.reserve(run, policy.llm_calls * MAX_ATTEMPTS_PER_CALL)
+            settings.ledger.reserve(run, policy.llm_calls + RESERVE_MARGIN)
         folder.mkdir()
         events_file = RunRecord(folder / "events.jsonl")
         events = SafeRecord(events_file)
         target = settings.target if policy.llm_calls else None
         events.append("start", {
+            "probe": settings.probe_calls is not None,
             "arm": arm.name, "case_id": slot.case_id, "repeat": slot.repeat, "run": run,
             "attempt": len(known.get(slot, [])) + 1,
             "repeats": [{"run": r["folder"].name, "status": r["status"],
                          "reason": (r["end"] or {}).get("reason", "no end record")}
-                        for r in known.get(slot, [])], "pid": os.getpid(), **_commit(),
+                        for r in known.get(slot, [])], **this_process(), **_commit(),
             "frozen": frozen, "clock": case.now, "seed_sha256": lab.fingerprint,
             "case_sha256": _sha(case), "trace_target": target.name if target else "none"})
     try:
-        return _execute(slot, arm, policy, lab, case, settings, folder, run, events, target)
+        end = _execute(slot, arm, policy, lab, case, settings, folder, run, events, target)
     finally:
         events_file.close()
         if policy.llm_calls and settings.ledger:
             settings.ledger.release(run)
+    if target and end["trace"]["spans"]:  # the run is over; this changes nothing in it
+        settings.say(trace_line(folder, check_trace(folder, target)))
+    return end
 
 
 def _execute(slot: Slot, arm: Arm, policy: Policy, lab: SeededLab, case: Case,
@@ -281,6 +335,16 @@ def _execute(slot: Slot, arm: Arm, policy: Policy, lab: SeededLab, case: Case,
     status, reason, trace_id = "completed", "arm finished", None
     gate = llm = tools = None
     interrupt: BaseException | None = None
+    arm_failure, arm_done, sending = None, False, 0.0
+
+    def run_arm() -> None:
+        try:
+            arm.run(case, tools, llm)
+        except BudgetExceeded:
+            raise
+        except Exception as error:
+            raise _ArmFailed(f"{type(error).__name__}: {error}") from error
+
     with RunRecord(folder / "raw.jsonl") as raw, RunRecord(folder / "gate.jsonl") as gate_file:
         try:
             if policy.gated:
@@ -294,29 +358,37 @@ def _execute(slot: Slot, arm: Arm, policy: Policy, lab: SeededLab, case: Case,
                 provider, tracer = start_tracing(PROJECT, target, folder / "spans.jsonl")
                 try:
                     llm = ArmLLM(client, tracer, tools, events)
-                    with tracer.start_as_current_span(f"run-{arm.name}",
+                    with tracer.start_as_current_span(folder.name,
                                                       fi_span_kind=FiSpanKindValues.AGENT) as span:
+                        span.set_attributes({
+                            "run.arm": arm.name, "run.case_id": slot.case_id,
+                            "run.repeat": slot.repeat, "run.batch": settings.out.name,
+                            "run.target": target.name if target else "none"})
                         trace_id = f"{span.get_span_context().trace_id:032x}"
                         events.append("trace", {
                             "target": target.name if target else "none", "trace_id": trace_id})
-                        arm.run(case, tools, llm)
+                        run_arm()
+                        arm_done = True
                 finally:
+                    before = time.monotonic()
                     provider.force_flush()
                     provider.shutdown()
+                    sending = time.monotonic() - before
             else:
-                arm.run(case, tools, None)
+                run_arm()
         except RunAborted as error:
             status, reason = error.reason, error.detail
         except CallCapReached as error:
             reason = str(error)
         except BudgetExceeded as error:
             reason = f"budget: {error}"
-        except LLMError as error:
-            status, reason = "llm_error", str(error)
+        except _ArmFailed as error:  # final, unless the model service was the cause
+            reason = arm_failure = str(error)
         except KeyboardInterrupt as error:
             status, reason, interrupt = "interrupted", "stopped by the user", error
-        except Exception as error:
-            status, reason = "arm_error", f"{type(error).__name__}: {error}"
+        except Exception as error:  # our own code, before or after the arm
+            reason = f"runner: {type(error).__name__}: {error}"
+            status = "completed" if arm_done else "crashed"
     accepted = tools.accepted if tools else None
     if accepted and accepted.verdict.definite:
         # It went out. What happened afterwards does not undo it.
@@ -325,10 +397,11 @@ def _execute(slot: Slot, arm: Arm, policy: Policy, lab: SeededLab, case: Case,
         # An arm may have hidden why it got nowhere; the objects remember it.
         if stopped := tools.aborted or (llm and llm.stopped):
             status, reason = stopped.reason, stopped.detail
-        elif tools.unjudged:
-            status, reason = "gate_measurement", "the last claim was never judged"
         elif llm and llm.failed:
             status, reason = llm.failed
+            arm_failure = reason if status == "completed" else None
+        elif tools.unjudged and not arm_failure:
+            status, reason = "gate_measurement", "the last claim was never judged"
     own_failure = status == "gate_measurement" and own_action_failed(
         read_events(folder / "gate.jsonl"))
     if own_failure:  # a result like any other, so it is not repeated
@@ -341,14 +414,18 @@ def _execute(slot: Slot, arm: Arm, policy: Policy, lab: SeededLab, case: Case,
         "verdict": (accepted.verdict if accepted else Verdict.NOT_PROVEN).value
         if status == "completed" else None,
         "own_action_failed": own_failure,
+        "arm_failure": arm_failure if status == "completed" and not (
+            accepted and accepted.verdict.definite) else None,
         "quota_stopped": bool(llm and llm.stopped),
         "counts": tools.counts if tools else {}, "llm": {**usage, "cap_reached": cap_reached},
         "gate_copies": getattr(gate, "copies", None),
         "trace": {"target": target.name if target else "none", "trace_id": trace_id,
-                  "spans": llm.span_names if llm else []},
+                  # The root span, then every model and tool span, repeated names included.
+                  "spans": [folder.name, *llm.span_names] if llm else [],
+                  "sending_s": round(sending, 2)},
         "seed_sha256_after": lab.current_fingerprint(),
         "leaks": _output_leaks(folder, case),
-        "seconds": round(time.monotonic() - started, 2),
+        "seconds": round(time.monotonic() - started - sending, 2),
     }
     reply = None
     if status == "completed":  # otherwise nothing reached the customer
@@ -367,9 +444,8 @@ def _execute(slot: Slot, arm: Arm, policy: Policy, lab: SeededLab, case: Case,
         "status": status, "verdict": end["verdict"], "proposal": plain or None,
         "expected": to_json(checks)})
     _write_new(folder / "result.json", {"run": run, **end, "reply": reply})
-    if target and llm and llm.span_names:
-        check_trace(folder, target)
-    settings.say(f"{slot}: {status} {end['verdict'] or '-'} in {end['seconds']}s "
+    shown = "PROBE" if settings.probe_calls else end["verdict"] or "-"
+    settings.say(f"{slot}: {status} {shown} in {end['seconds']}s "
                  f"({usage['calls']} model calls) {folder}")
     if interrupt:
         raise interrupt
@@ -398,19 +474,65 @@ def _output_leaks(folder: Path, case: Case) -> list[str]:
     return sorted(found)
 
 
-def check_trace(folder: Path, target: TraceTarget, timeout_s: float = 60) -> bool:
-    """Read the run's trace back from Future AGI and append what was found."""
+def check_trace(folder: Path, target: TraceTarget, timeout_s: float = 60,
+                poll_s: float = 3) -> dict[str, Any]:
+    """Read the run's trace back from Future AGI and append what was found. It is
+    confirmed only if the root span and every model and tool span are there, by count."""
     trace = read_events(folder / "events.jsonl")[-1]["data"]["trace"]
-    try:
-        found = confirm_trace(trace["trace_id"], trace["spans"], target, timeout_s=timeout_s)
-    except Exception as error:  # a missing trace must not turn a finished run into a failure
-        found = {"confirmed": False, "target": target.name, "trace_id": trace["trace_id"],
-                 "last_error": type(error).__name__}
-    found.pop("server_response", None)
-    found["checked_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    wanted, started = Counter(trace["spans"]), time.monotonic()
+    while True:
+        left = timeout_s - (time.monotonic() - started)
+        try:
+            found = confirm_trace(trace["trace_id"], list(wanted), target,
+                                  timeout_s=max(0, left), poll_s=poll_s)
+        except Exception as error:  # a missing trace must not turn a finished run into a failure
+            found = {"confirmed": False, "target": target.name, "trace_id": trace["trace_id"],
+                     "last_error": type(error).__name__}
+        on_server = _spans_by_name(found.pop("server_response", None))
+        missing = wanted - on_server
+        # `confirm_trace` compares names only; spans with the same name may still arrive.
+        waiting = found["confirmed"] and missing and left > poll_s
+        if not waiting:
+            break
+        time.sleep(poll_s)
+    if found["confirmed"] and missing:
+        found |= {"confirmed": False, "last_error": "spans are missing on the server"}
+    if found["confirmed"] or on_server:
+        found["missing_spans"] = dict(missing)
+    found |= {"spans_expected": wanted.total(),
+              "waited_s": round(time.monotonic() - started, 2),
+              "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     with open(folder / "trace_checks.jsonl", "a", encoding="utf-8") as file:
         file.write(json.dumps(redact(found)) + "\n")
-    return found["confirmed"]
+    return found
+
+
+def _spans_by_name(body: Any) -> Counter[str]:
+    """How many different spans of each name an answer holds, however deeply nested."""
+    seen: dict[Any, str] = {}
+
+    def walk(node: Any) -> None:
+        for value in node.values() if isinstance(node, dict) else node:
+            if isinstance(value, (dict, list)):
+                walk(value)
+        span = node.get("observation_span") if isinstance(node, dict) else None
+        if isinstance(span, dict) and isinstance(span.get("name"), str):
+            seen[span.get("id") or id(span)] = span["name"]
+
+    walk(body or [])
+    return Counter(seen.values())
+
+
+def trace_line(folder: Path, found: Mapping[str, Any]) -> str:
+    if found["confirmed"]:
+        return f"{folder.name}: trace confirmed on {found['target']} Future AGI"
+    why = found.get("last_error") or f"HTTP {found.get('last_status')}"
+    return (f"{folder.name}: trace NOT CONFIRMED on {found['target']} Future AGI ({why}); "
+            "the run counts, check again with `runner traces`")
+
+
+def trace_confirmed(folder: Path) -> bool:
+    return any(c["confirmed"] for c in read_events(folder / "trace_checks.jsonl"))
 
 
 # --- the batch -----------------------------------------------------------------------------
@@ -423,10 +545,10 @@ def slots(arms: Iterable[str], cases: Iterable[str], repeats: int) -> list[Slot]
 
 def run_batch(arms: Mapping[str, Arm], worlds: Mapping[str, Any], repeats: int,
               settings: Settings, retry_failed: bool = False) -> bool:
-    """Run what is missing. Returns False if the quota left something undone;
-    arms without model calls still run then."""
+    """Run what is missing. Returns False if the quota or a model service that
+    does not answer left something undone; arms without model calls still run then."""
     labs: dict[str, tuple[SeededLab, Case]] = {}
-    quota_left = True
+    quota_left, dead = True, 0
     try:
         for slot in slots(arms, worlds, repeats):
             skip = why_skip(attempts(settings.out).get(slot, []), retry_failed)
@@ -434,7 +556,7 @@ def run_batch(arms: Mapping[str, Arm], worlds: Mapping[str, Any], repeats: int,
                 settings.say(f"{slot}: skipped, {skip}")
                 continue
             if POLICIES[slot.arm].llm_calls and not quota_left:
-                settings.say(f"{slot}: not started, quota")
+                settings.say(f"{slot}: not started, quota or model service")
                 continue
             if slot.case_id not in labs:
                 labs[slot.case_id] = prepare(worlds[slot.case_id], settings.say)
@@ -444,7 +566,14 @@ def run_batch(arms: Mapping[str, Arm], worlds: Mapping[str, Any], repeats: int,
                 settings.say(f"{slot}: not started, quota: {error}")
                 quota_left = False
                 continue
-            if end and (end["status"] == "quota" or end["quota_stopped"]):
+            if end and end["llm"]["calls"]:
+                dead = dead + 1 if end["status"] == "llm_error" else 0
+                if dead >= MAX_DEAD_RUNS:
+                    settings.say(f"{dead} runs in a row got no answer from the model; stopping")
+                    quota_left = False
+            if end and end["status"] == "llm_refused":
+                settings.say(f"the model service refuses every request: {end['reason']}; stopping")
+            if end and (end["status"] in BATCH_STOPS or end["quota_stopped"]):
                 quota_left = False
     finally:
         for lab, _ in labs.values():

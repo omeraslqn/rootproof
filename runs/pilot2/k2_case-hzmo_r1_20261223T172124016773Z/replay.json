@@ -1,0 +1,71 @@
+{
+ "case_id": "case-hzmo",
+ "installed_version": "2.3.0",
+ "clock": "2026-12-16T15:00:00Z",
+ "status": "completed",
+ "verdict": "SOFTWARE_BUG",
+ "proposal": {
+  "verdict": "SOFTWARE_BUG",
+  "hypotheses": [
+   {
+    "id": "h1",
+    "statement": "Version 2.3.0 counts filtered-out completed tasks against Kanban column limits, causing filtered columns to appear empty while incorrectly reporting that limits are exceeded.",
+    "implies": "SOFTWARE_BUG",
+    "remedy": {
+     "actions": [
+      {
+       "kind": "VERSION",
+       "call": null,
+       "name": null,
+       "value": "2.4.0"
+      }
+     ]
+    },
+    "replaces": null
+   },
+   {
+    "id": "h2",
+    "statement": "The view filter configuration is misconfigured, causing tasks to be hidden while counts remain unaffected.",
+    "implies": "MISCONFIGURATION",
+    "remedy": {
+     "actions": [
+      {
+       "kind": "SERVER_SETTING",
+       "call": null,
+       "name": "service.timezone",
+       "value": "UTC"
+      }
+     ]
+    },
+    "replaces": null
+   }
+  ],
+  "chosen_id": "h1",
+  "rival_id": "h2",
+  "symptom_check": {
+   "description": "The Doing column tasks list is empty while the column limit is reached or exceeded under a filtered view.",
+   "steps": [
+    {
+     "method": "GET",
+     "path": "/projects/3/views/12/tasks?filter=done%20%3D%20false",
+     "body": null
+    }
+   ],
+   "present_when": [
+    {
+     "step": 0,
+     "path": "body.1.tasks",
+     "op": "len_eq",
+     "value": 0
+    },
+    {
+     "step": 0,
+     "path": "body.1.count",
+     "op": "gt",
+     "value": 0
+    }
+   ]
+  }
+ },
+ "expected": []
+}

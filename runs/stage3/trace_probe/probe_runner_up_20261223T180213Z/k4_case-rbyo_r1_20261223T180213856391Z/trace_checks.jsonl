@@ -1,0 +1,1 @@
+{"target": "local", "api_url": "http://localhost:8000", "confirmed": true, "trace_id": "0a4499f32d074c2ba111934be6bbd5a5", "attempts": 5, "last_status": 200, "spans_on_server": ["k4_case-rbyo_r1_20261223T180213856391Z", "llm-01", "llm-02", "tool-read_state"], "missing_spans": {}, "spans_expected": 4, "waited_s": 6.56, "checked_at": "2026-12-23T18:02:25+00:00"}

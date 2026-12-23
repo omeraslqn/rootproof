@@ -1,0 +1,47 @@
+{
+ "run": "pilot2/k4_case-wkdu_r1_20261223T172827504372Z",
+ "status": "llm_error",
+ "reason": "HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+ "verdict": null,
+ "own_action_failed": false,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 4,
+  "proposals": 0,
+  "reads": 2,
+  "failed_measurements": 0,
+  "turned_back": 2,
+  "unjudged_proposals": 0
+ },
+ "llm": {
+  "cap": 25,
+  "calls": 9,
+  "http_attempts": 12,
+  "input": 210675,
+  "output": 1748,
+  "thinking": 3328,
+  "total": 215751,
+  "waited_s": 97.97,
+  "cap_reached": false
+ },
+ "gate_copies": 0,
+ "trace": {
+  "target": "none",
+  "trace_id": "68c1f984d0294e98918feb348b696bd5",
+  "spans": [
+   "llm-01",
+   "llm-02",
+   "llm-03",
+   "llm-04",
+   "llm-05",
+   "llm-06",
+   "llm-07",
+   "llm-08",
+   "llm-09"
+  ]
+ },
+ "seed_sha256_after": "5bf79db5ff61084f65584243f60170319584d314e73fb7b1f19ba56c6598b53e",
+ "leaks": [],
+ "seconds": 186.65,
+ "reply": null
+}

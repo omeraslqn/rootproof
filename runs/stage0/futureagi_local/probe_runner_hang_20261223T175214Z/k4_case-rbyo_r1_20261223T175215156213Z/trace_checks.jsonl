@@ -1,0 +1,1 @@
+{"target": "local", "api_url": "http://127.0.0.1:57718", "confirmed": false, "trace_id": "ddd7005bf923457b9f866088e097b6c9", "attempts": 3, "last_error": "ReadTimeout", "checked_at": "2026-12-23T17:53:16+00:00"}

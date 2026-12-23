@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import random
 import time
 from typing import Any
 
@@ -13,10 +14,13 @@ from toolbox import ArmToolbox, RunAborted, SafeRecord, tool_definitions
 
 from .quota import DailyLimit, QuotaLedger
 
-# Pauses before the second, third and fourth attempt of one call after HTTP 5xx.
-# Every attempt uses the daily quota; the arm's cap counts calls, not attempts.
-BACKOFF_S = (5.0, 15.0, 45.0)
+# Pauses between the attempts of one call after HTTP 5xx, a timeout or a lost
+# connection. Every attempt uses the daily quota; the arm's cap counts calls.
+BACKOFF_S = (5.0, 15.0, 30.0, 60.0, 120.0, 180.0, 180.0, 180.0, 180.0)
+JITTER = (0.8, 1.2)
+SHARED_AFTER = 3  # from this failure in a row on, the pause holds for the whole batch
 MAX_ATTEMPTS = len(BACKOFF_S) + 1
+CONTROL = "This is a test. Give any short answer."
 OUTPUT_ALLOWANCE = 4_000  # tokens assumed for thinking and answer until known
 
 
@@ -28,7 +32,7 @@ class CountingClient(LLMClient):
     """`LLMClient` that asks the shared ledger before every HTTP attempt.
 
     It wraps `_post`, the one place where the client touches the network, and
-    repeats there after a server error, so retries are counted and paced as well.
+    repeats there after a failure of the service, so retries are counted and paced as well.
     `turns` are the calls the arm made, `calls` (of the base class) the HTTP attempts.
     """
 
@@ -37,6 +41,9 @@ class CountingClient(LLMClient):
         self.ledger, self.run, self.cap = ledger, run, cap
         self.turns = 0
         self.waited_s = 0.0
+        self.retries: list[dict[str, Any]] = []  # failed attempts of the latest call
+        self.gave_up = False  # the latest call got no answer in all its attempts
+        self.last_status: int | None = None
 
     def chat(self, *args: Any, **kwargs: Any) -> Reply:
         if self.turns >= self.cap:
@@ -45,14 +52,49 @@ class CountingClient(LLMClient):
         return super().chat(*args, **kwargs)
 
     def _post(self, body: dict[str, Any]) -> tuple[int | None, Any]:
-        for pause in (*BACKOFF_S, None):
-            status, data = self._attempt(body)
-            if status is None or status < 500 or pause is None:
+        """Send the same request until it is answered. 429 is an answer."""
+        self.retries, self.gave_up, self.last_status = [], False, None
+        for attempt in range(1, MAX_ATTEMPTS + 1):
+            status, data, lost = None, None, None
+            try:
+                status, data = self._attempt(body)
+            except LLMError as error:  # timeout or broken connection
+                lost = error
+            self.last_status = status
+            if not lost and status != 408 and status < 500:
                 return status, data
-            started = time.monotonic()
-            time.sleep(pause)
-            self.waited_s += time.monotonic() - started
+            last = self.gave_up = attempt == MAX_ATTEMPTS
+            pause = BACKOFF_S[min(attempt, len(BACKOFF_S)) - 1] * random.uniform(*JITTER)
+            shared = self.ledger is not None and attempt >= SHARED_AFTER
+            self.retries.append({
+                "attempt": attempt, "trouble": str(lost or f"HTTP {status}"),
+                "pause_s": 0.0 if last and not shared else round(pause, 1),
+                "whole_batch": shared})
+            if shared:
+                self.ledger.pause(self.run, pause)  # `acquire` waits, in every process
+            elif not last:
+                self._sleep(pause)
+            if last:
+                if lost:
+                    raise lost
+                return status, data
         raise AssertionError("unreachable")
+
+    def refuses_everything(self, tools: list[dict] | None, tool_choice: Any) -> bool:
+        """After a refused request: does the service also refuse a harmless one with
+        the same tools and settings? Then the key or a schema is wrong, not the arm."""
+        body = {"model": self.model, "messages": [{"role": "user", "content": CONTROL}],
+                "tools": tools, "tool_choice": tool_choice,
+                "reasoning_effort": self.reasoning_effort}
+        try:
+            status, _ = self._post({k: v for k, v in body.items() if v})
+        except (LLMError, DailyLimit):
+            return False
+        return status not in (200, 408, 429) and status < 500
+
+    def _sleep(self, seconds: float) -> None:
+        self.waited_s += seconds
+        (self.ledger.sleep if self.ledger else time.sleep)(seconds)
 
     def _attempt(self, body: dict[str, Any]) -> tuple[int | None, Any]:
         if self.ledger is None:
@@ -77,10 +119,11 @@ class ArmLLM:
     def __init__(self, client: Any, tracer: Any, tools: ArmToolbox, events: SafeRecord) -> None:
         self._client, self._tracer, self._tools, self._events = client, tracer, tools, events
         self._turns = 0
-        self.span_names: list[str] = []
+        self.span_names: list[str] = []  # one entry for every model and tool span
         self.cap_refused = False
         self.stopped: RunAborted | None = None
-        # (status, detail) if the last turn got no answer; an arm may hide it.
+        # (status, detail) if the last turn gave no usable answer; an arm may hide it.
+        # Status "completed": the arm's or the model's failure, so it is final.
         self.failed: tuple[str, str] | None = None
         self.tool_definitions = tool_definitions()
 
@@ -97,6 +140,7 @@ class ArmLLM:
             self._events.append("refused", {"tool": "llm", "reason": "no model calls left"})
             raise CallCapReached(f"no model calls left ({self._client.cap})")
         self._turns += 1
+        self._client.retries = []
         name, started, before = f"llm-{self._turns:02d}", time.monotonic(), self._client.calls
         note: dict[str, Any] = {"turn": self._turns, "span": name}
         try:
@@ -109,22 +153,35 @@ class ArmLLM:
             return reply
         except (QuotaExceeded, DailyLimit) as error:
             note["error"] = str(error)
-            self.stopped = RunAborted("quota", str(error))
+            self.stopped = RunAborted("quota", f"interrupted by the quota: {error}")
             raise self.stopped from error
         except Exception as error:
             note["error"] = f"{type(error).__name__}: {error}"
-            self.failed = ("llm_error" if isinstance(error, LLMError) else "arm_error",
-                           note["error"])
+            attempts = list(self._client.retries)
+            self.failed = (self._status_of(error, tools, tool_choice), note["error"])
+            self._client.retries = attempts  # not those of the control
             raise
         finally:
             note |= {"http_attempts": self._client.calls - before,
+                     "failed_attempts": self._client.retries,
                      "seconds": round(time.monotonic() - started, 3)}
             self._events.append("llm", note)
+
+    def _status_of(self, error: Exception, tools: Any, tool_choice: Any) -> str:
+        """Only a failure that no arm can cause may lead to another run."""
+        if isinstance(error, LLMError):
+            if self._client.gave_up:
+                return "llm_error"
+            if self._client.last_status not in (None, 200) \
+                    and self._client.refuses_everything(tools, tool_choice):
+                return "llm_refused"
+        return "completed"  # an unusable answer, or a request the service will not take
 
     def run_tool(self, call: ToolCall) -> str:
         safe = ToolCall(call.id, call.name, call.arguments or {}, call.raw_arguments)
         # A call with broken JSON goes through as its text and is charged like any other.
         arguments = call.raw_arguments if call.arguments is None else call.arguments
+        self.span_names.append(f"tool-{call.name}")
         output = traced_tool(
             self._tracer, safe, lambda **_: self._tools.call(call.name, arguments))
         return json.dumps(output, ensure_ascii=False)

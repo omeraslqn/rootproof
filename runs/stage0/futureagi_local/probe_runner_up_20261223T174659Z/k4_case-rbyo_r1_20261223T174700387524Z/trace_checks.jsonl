@@ -1,0 +1,1 @@
+{"target": "local", "api_url": "http://localhost:8000", "confirmed": true, "trace_id": "c72ace95aa8e4416bec97e7839dc7fe3", "attempts": 5, "last_status": 200, "spans_on_server": ["llm-01", "llm-02", "run-k4", "tool-read_state"], "checked_at": "2026-12-23T17:47:11+00:00"}

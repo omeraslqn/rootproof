@@ -1,0 +1,25 @@
+.................................................F...................... [ 67%]
+..................................                                       [100%]
+=================================== FAILURES ===================================
+____________ test_a_prompt_over_the_limit_is_the_failure_of_the_arm ____________
+
+batch = <function batch.<locals>.go at 0x10c333600>
+model = namespace(replies=[], requests=0, delays=[], url='http://127.0.0.1:63002/v1')
+
+    def test_a_prompt_over_the_limit_is_the_failure_of_the_arm(batch, model):
+        def too_long(case, tools, llm):
+            try:
+                llm.chat([{"role": "user", "content": "x" * 700_000}])
+            except ValueError:
+                tools.propose_verdict(Proposal(Verdict.NOT_PROVEN))
+    
+        _, (run,) = batch("k4", too_long)
+        assert run["status"] == "completed" and run["end"]["verdict"] == "NOT_PROVEN"
+>       assert "RequestTooLarge" in run["end"]["arm_failure"]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: argument of type 'NoneType' is not iterable
+
+tests/test_runner.py:647: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_runner.py::test_a_prompt_over_the_limit_is_the_failure_of_the_arm
+1 failed, 105 passed, 1 deselected in 100.82s (0:01:40)

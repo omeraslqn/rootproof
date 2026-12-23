@@ -1,0 +1,2 @@
+117 decisions; control sample sizes {3: 339} ; accepted but raw probes disagree: []
+distinct accepted 22 distinct rejected 57

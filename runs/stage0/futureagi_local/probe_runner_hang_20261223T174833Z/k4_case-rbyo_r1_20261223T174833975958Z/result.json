@@ -1,0 +1,40 @@
+{
+ "run": "probe_runner_hang_20261223T174833Z/k4_case-rbyo_r1_20261223T174833975958Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "SOFTWARE_BUG",
+ "own_action_failed": false,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 0,
+  "proposals": 1,
+  "reads": 1,
+  "failed_measurements": 0,
+  "turned_back": 0,
+  "unjudged_proposals": 0
+ },
+ "llm": {
+  "cap": 25,
+  "calls": 2,
+  "http_attempts": 2,
+  "input": 20,
+  "output": 10,
+  "thinking": 6,
+  "total": 36,
+  "waited_s": 4.81,
+  "cap_reached": false
+ },
+ "gate_copies": null,
+ "trace": {
+  "target": "local",
+  "trace_id": "94af9ef117b945429ca700f36a00c979",
+  "spans": [
+   "llm-01",
+   "llm-02"
+  ]
+ },
+ "seed_sha256_after": "5dc4a14fd6edd160d4d63e368cd153763da7648575239f9eba23c38f50ae930a",
+ "leaks": [],
+ "seconds": 25.03,
+ "reply": "About your report: \"My task for today is not in the filter.\"\n\nThe cause is a fault in version 2.3.0, not something you set up wrongly.\n\nWhat to do:\n1. Update to version 2.4.0.\n\nWhat we measured, through the API on copies of your data, not in a browser:\n- What you were trying to do then worked.\n\nWhether the solution lasts was not measured.\n"
+}

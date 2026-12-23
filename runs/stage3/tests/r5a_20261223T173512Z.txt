@@ -1,0 +1,24 @@
+....................F................................................... [ 82%]
+...............                                                          [100%]
+=================================== FAILURES ===================================
+________________ test_a_lost_connection_is_repeated_and_counted ________________
+
+tmp_path = PosixPath('/private/var/folders/xx/user/T/pytest-of-user/pytest-107/test_a_lost_connection_is_repe0')
+model = namespace(replies=[(408, 'slow')], requests=2, delays=[], url='http://127.0.0.1:57481/v1')
+
+    def test_a_lost_connection_is_repeated_and_counted(tmp_path, model):
+        ledger, _ = ledger_with(tmp_path)
+        client = CountingClient("local", base_url=model.url, ledger=ledger, run="r", cap=1,
+                                timeout_s=0.3)
+        model.replies = [(200, "slow"), (408, "slow")]
+        model.delays = [1.0]
+>       assert client.chat([]).text == "ok"
+E       AssertionError: assert 'slow' == 'ok'
+E         
+E         - ok
+E         + slow
+
+tests/test_runner.py:382: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_runner.py::test_a_lost_connection_is_repeated_and_counted
+1 failed, 86 passed, 1 deselected in 85.21s (0:01:25)

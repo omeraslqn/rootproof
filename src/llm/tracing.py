@@ -24,6 +24,7 @@ from .secrets import add_secrets, redact
 
 CLOUD_URL = "https://api.futureagi.com"
 LOOPBACK = {"localhost", "127.0.0.1", "::1"}
+UNREACHABLE_AFTER = 3
 JSONL_RECORD = "OpenTelemetry JSONL span; local file, not a Future AGI trace"
 
 
@@ -183,7 +184,8 @@ def confirm_trace(trace_id, span_names, target, timeout_s=90, poll_s=3):
     """Read the trace back until every expected span is on the server.
 
     Sending is not proof: exporters swallow upload errors. Returns a dict whose
-    `confirmed` is True only when the server returned all `span_names`.
+    `confirmed` is True only when the server returned all `span_names`. A server
+    that gives no answer UNREACHABLE_AFTER times in a row is not waited for.
     """
     # The exporter sends 32 hex digits; the platform may show the same id as a UUID.
     ids = [str(uuid.UUID(hex=trace_id)), trace_id]
@@ -195,6 +197,7 @@ def confirm_trace(trace_id, span_names, target, timeout_s=90, poll_s=3):
         "trace_id": trace_id,
         "attempts": 0,
     }
+    unanswered = 0
     session = requests.Session()
     session.trust_env = False  # ignore ~/.netrc and proxy variables
     while True:
@@ -204,12 +207,14 @@ def confirm_trace(trace_id, span_names, target, timeout_s=90, poll_s=3):
                 response = session.get(
                     f"{target.api_url}/tracer/trace/{candidate}/",
                     headers=target.headers,
-                    timeout=20,
+                    timeout=10,
                     allow_redirects=False,
                 )
             except requests.RequestException as exc:
                 result["last_error"] = type(exc).__name__
-                continue
+                unanswered += 1
+                break  # the other form of the id would go unanswered too
+            unanswered = 0
             result["last_status"] = response.status_code
             if response.status_code in (401, 403):
                 result["last_error"] = f"{target.name} Future AGI rejected the keys"
@@ -227,7 +232,7 @@ def confirm_trace(trace_id, span_names, target, timeout_s=90, poll_s=3):
                 result.update(confirmed=True, server_response=body)
                 result.pop("last_error", None)
                 return result
-        if time.monotonic() >= deadline:
+        if unanswered >= UNREACHABLE_AFTER or time.monotonic() >= deadline:
             return result
         time.sleep(poll_s)
 
