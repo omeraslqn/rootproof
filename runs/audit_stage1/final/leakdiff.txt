@@ -1,0 +1,105 @@
+#### limit_a limit_b
+available_versions SAME
+case_id DIFF
+   'case-qvte'
+   'case-hzmo'
+clock_start SAME
+complaint SAME
+config SAME
+customer_facts SAME
+installed_version SAME
+open_page DIFF
+   [['GET', '/projects/-2/views/20/tasks']]
+   [['GET', '/projects/3/views/12/tasks?filter=done%20%3D%20false']]
+open page responses equal False
+one side only ['/filters/1', '/projects/-2', '/projects/-2/views', '/projects/-2/views/17/tasks', '/projects/-2/views/18/tasks', '/projects/-2/views/19/tasks', '/projects/-2/views/20/buckets', '/projects/-2/views/20/tasks', '/projects/4', '/projects/4/views', '/projects/4/views/13/tasks', '/projects/4/views/14/tasks', '/projects/4/views/15/tasks', '/projects/4/views/16/buckets', '/projects/4/views/16/tasks']
+leaf differences 41
+   ('/info[1].frontend_url', 'http://127.0.0.1:56030/', 'http://127.0.0.1:56436/')
+   ('/projects[1]', "[{'background_blur_hash': '', 'background_information': None, 'created': '2026-12-16T14:00", "[{'background_blur_hash': '', 'background_information': None, 'created': '2026-12-16T14:00")
+   ('/projects/3[1].views[3].done_bucket_id', '10', '0')
+   ('/projects/3/views[1][3].done_bucket_id', '10', '0')
+   ('/projects/3/views/10/tasks[1]', "[{'assignees': None, 'attachments': None, 'bucket_id': 0, 'cover_image_attachment_id': 0, ", "[{'assignees': None, 'attachments': None, 'bucket_id': 0, 'cover_image_attachment_id': 0, ")
+   ('/projects/3/views/11/tasks[1]', "[{'assignees': None, 'attachments': None, 'bucket_id': 0, 'cover_image_attachment_id': 0, ", "[{'assignees': None, 'attachments': None, 'bucket_id': 0, 'cover_image_attachment_id': 0, ")
+   ('/projects/3/views/12/buckets[1][1].limit', '0', '2')
+   ('/projects/3/views/12/tasks[1][0].tasks[0].id', '12', '11')
+   ('/projects/3/views/12/tasks[1][0].tasks[0].identifier', '#5', '#7')
+   ('/projects/3/views/12/tasks[1][0].tasks[0].index', '5', '7')
+   ('/projects/3/views/12/tasks[1][0].tasks[0].position', '4096', '1024')
+   ('/projects/3/views/12/tasks[1][0].tasks[0].priority', '1', '2')
+   ('/projects/3/views/12/tasks[1][0].tasks[0].title', 'Tidy footer links', 'Write team page')
+   ('/projects/3/views/12/tasks[1][0].tasks[1].done', 'True', 'False')
+   ('/projects/3/views/12/tasks[1][0].tasks[1].id', '11', '10')
+   ('/projects/3/views/12/tasks[1][0].tasks[1].identifier', '#4', '#6')
+   ('/projects/3/views/12/tasks[1][0].tasks[1].index', '4', '6')
+   ('/projects/3/views/12/tasks[1][0].tasks[1].position', '8192', '2048')
+   ('/projects/3/views/12/tasks[1][0].tasks[1].priority', '4', '2')
+   ('/projects/3/views/12/tasks[1][0].tasks[1].title', 'Renew domain', 'Check contact form')
+   ('/projects/3/views/12/tasks[1][0].tasks[2].id', '7', '9')
+   ('/projects/3/views/12/tasks[1][0].tasks[2].identifier', '#3', '#5')
+   ('/projects/3/views/12/tasks[1][0].tasks[2].index', '3', '5')
+   ('/projects/3/views/12/tasks[1][0].tasks[2].position', '16384', '4096')
+   ('/projects/3/views/12/tasks[1][0].tasks[2].priority', '4', '2')
+   ('/projects/3/views/12/tasks[1][0].tasks[2].title', 'Collect photos', 'Tidy footer links')
+   ('/projects/3/views/12/tasks[1][0].tasks[3].id', '6', '8')
+   ('/projects/3/views/12/tasks[1][0].tasks[3].identifier', '#2', '#4')
+   limit_a To-Do 0 6 ['Draft landing page', 'Update price list', 'Collect photos', 'Reserve venue', 'Print badges', 'Confirm catering']
+   limit_a Doing 2 0 []
+   limit_a Done 0 1 ['Renew domain']
+   limit_b To-Do 0 5 ['Write team page', 'Check contact form', 'Tidy footer links', 'Update price list', 'Draft landing page']
+   limit_b Doing 2 0 []
+   limit_b Done 0 0 []
+#### date_a date_b
+available_versions SAME
+case_id DIFF
+   'case-rbyo'
+   'case-nfgi'
+clock_start SAME
+complaint SAME
+config DIFF
+   {'service.timezone': 'America/New_York'}
+   {'service.timezone': 'UTC'}
+customer_facts SAME
+installed_version SAME
+open_page DIFF
+   [['GET', '/projects/-2/views/9/tasks?sort_by%5B%5D=position&order_by%5B%5D=asc&filter=&filter_include_nulls=false&s=&filter_timezone=America%2FNew_York&expand%5B%5D=subtasks&expand%5B%5D=comment_count&expand%5B%5D=is_unread&page=1']]
+   [['GET', '/projects/-2/views/9/tasks?sort_by%5B%5D=position&order_by%5B%5D=asc&filter=&filter_include_nulls=false&s=&filter_timezone=UTC&expand%5B%5D=subtasks&expand%5B%5D=comment_count&expand%5B%5D=is_unread&page=1']]
+open page responses equal False
+one side only []
+leaf differences 40
+   ('/info[1].frontend_url', 'http://127.0.0.1:56395/', 'http://127.0.0.1:56701/')
+   ('/projects/-2/views/10/tasks[1][0].due_date', '2026-12-16T09:00:00-05:00', '2026-12-16T14:00:00Z')
+   ('/projects/-2/views/10/tasks[1][1].due_date', '2026-12-16T12:00:00-05:00', '2026-12-16T17:00:00Z')
+   ('/projects/-2/views/11/tasks[1][0].due_date', '2026-12-16T09:00:00-05:00', '2026-12-16T14:00:00Z')
+   ('/projects/-2/views/11/tasks[1][1].due_date', '2026-12-16T12:00:00-05:00', '2026-12-16T17:00:00Z')
+   ('/projects/-2/views/12/tasks[1][0].tasks[0].due_date', '2026-12-16T09:00:00-05:00', '2026-12-16T14:00:00Z')
+   ('/projects/-2/views/12/tasks[1][0].tasks[1].due_date', '2026-12-16T12:00:00-05:00', '2026-12-16T17:00:00Z')
+   ('/projects/-2/views/9/tasks[1][0].due_date', '2026-12-16T09:00:00-05:00', '2026-12-16T14:00:00Z')
+   ('/projects/-2/views/9/tasks[1][1].due_date', '2026-12-16T12:00:00-05:00', '2026-12-16T17:00:00Z')
+   ('/projects/2/views/5/tasks[1][1].due_date', '2026-12-19T15:00:00-05:00', '2026-12-19T20:00:00Z')
+   ('/projects/2/views/5/tasks[1][2].due_date', '2026-12-17T12:00:00-05:00', '2026-12-17T17:00:00Z')
+   ('/projects/2/views/5/tasks[1][3].due_date', '2026-12-15T12:00:00-05:00', '2026-12-15T17:00:00Z')
+   ('/projects/2/views/5/tasks[1][4].due_date', '2026-12-16T20:00:00-05:00', '2026-12-17T01:00:00Z')
+   ('/projects/2/views/5/tasks[1][5].due_date', '2026-12-16T12:00:00-05:00', '2026-12-16T17:00:00Z')
+   ('/projects/2/views/5/tasks[1][6].due_date', '2026-12-16T09:00:00-05:00', '2026-12-16T14:00:00Z')
+   ('/projects/2/views/6/tasks[1][1].due_date', '2026-12-19T15:00:00-05:00', '2026-12-19T20:00:00Z')
+   ('/projects/2/views/6/tasks[1][2].due_date', '2026-12-17T12:00:00-05:00', '2026-12-17T17:00:00Z')
+   ('/projects/2/views/6/tasks[1][3].due_date', '2026-12-15T12:00:00-05:00', '2026-12-15T17:00:00Z')
+   ('/projects/2/views/6/tasks[1][4].due_date', '2026-12-16T20:00:00-05:00', '2026-12-17T01:00:00Z')
+   ('/projects/2/views/6/tasks[1][5].due_date', '2026-12-16T12:00:00-05:00', '2026-12-16T17:00:00Z')
+   ('/projects/2/views/6/tasks[1][6].due_date', '2026-12-16T09:00:00-05:00', '2026-12-16T14:00:00Z')
+   ('/projects/2/views/7/tasks[1][1].due_date', '2026-12-19T15:00:00-05:00', '2026-12-19T20:00:00Z')
+   ('/projects/2/views/7/tasks[1][2].due_date', '2026-12-17T12:00:00-05:00', '2026-12-17T17:00:00Z')
+   ('/projects/2/views/7/tasks[1][3].due_date', '2026-12-15T12:00:00-05:00', '2026-12-15T17:00:00Z')
+   ('/projects/2/views/7/tasks[1][4].due_date', '2026-12-16T20:00:00-05:00', '2026-12-17T01:00:00Z')
+   ('/projects/2/views/7/tasks[1][5].due_date', '2026-12-16T12:00:00-05:00', '2026-12-16T17:00:00Z')
+   ('/projects/2/views/7/tasks[1][6].due_date', '2026-12-16T09:00:00-05:00', '2026-12-16T14:00:00Z')
+   ('/projects/2/views/8/tasks[1][0].tasks[1].due_date', '2026-12-19T15:00:00-05:00', '2026-12-19T20:00:00Z')
+   date_a Send the invoice None None []
+   date_a Pick up the badges None None []
+   date_b Send the invoice None None []
+   date_b Pick up the badges None None []
+limit_a scan []
+limit_b scan []
+index scan []
+date_a scan []
+date_b scan []

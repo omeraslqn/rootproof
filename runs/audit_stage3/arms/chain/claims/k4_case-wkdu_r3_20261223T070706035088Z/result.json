@@ -1,0 +1,39 @@
+{
+ "run": "claims/k4_case-wkdu_r3_20261223T070706035088Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "NOT_PROVEN",
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 1,
+  "proposals": 2,
+  "reads": 0,
+  "faults": 0,
+  "failed_measurements": 0,
+  "unjudged_proposals": 0
+ },
+ "llm": {
+  "cap": 25,
+  "calls": 3,
+  "input": 47083,
+  "output": 1500,
+  "thinking": 0,
+  "total": 48583,
+  "waited_s": 0.0,
+  "cap_reached": false
+ },
+ "gate_copies": 0,
+ "trace": {
+  "target": "none",
+  "trace_id": "893d3c366ac9472f821db1d91afe3a94",
+  "spans": [
+   "llm-01",
+   "llm-02",
+   "llm-03"
+  ]
+ },
+ "seed_sha256_after": "0232201429253df2d23c376a2a958d52d528166bcb486813ef577dc6eaf6d9c9",
+ "leaks": [],
+ "seconds": 0.62,
+ "reply": "About your report: \"My tasks show up like #25.\"\n\nWe looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not help. Nothing was changed in your installation. A person will look at it next.\n"
+}

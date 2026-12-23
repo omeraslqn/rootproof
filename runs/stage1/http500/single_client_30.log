@@ -1,0 +1,727 @@
+time=2026-12-16T15:00:00.945Z level=INFO msg="No config file found, using default or config from environment variables."
+time=2026-12-16T15:00:00.946Z level=INFO msg="Running migrations…"
+time=2026-12-16T15:00:00.946Z level=INFO msg="Using SQLite database at: /var/folders/xx/user/T/app-y_e8dk3s/data/app.db"
+time=2026-12-16T15:00:00.960Z level=INFO msg="Ran all migrations successfully."
+time=2026-12-16T15:00:00.964Z level=INFO msg="Vikunja version v2.3.0"
+time=2026-12-16T15:00:00.964Z level=INFO msg="CORS enabled with origins: http://127.0.0.1:*, http://localhost:*, http://127.0.0.1:61606"
+time=2026-12-16T15:00:00.964Z level=INFO msg="HTTP server listening on 127.0.0.1:61606"
+time=2026-12-16T15:00:00.988Z level=INFO component=http remote_ip=127.0.0.1 method=GET uri=/api/v1/info status=200 latency=231.667µs
+time=2026-12-16T15:00:01.167Z level=INFO component=http remote_ip=127.0.0.1 method=POST uri=/api/v1/register status=200 latency=172.012917ms
+time=2026-12-16T15:00:01.328Z level=INFO component=http remote_ip=127.0.0.1 method=POST uri=/api/v1/login status=200 latency=156.64675ms
+time=2026-12-16T15:00:01.333Z level=INFO component=http remote_ip=127.0.0.1 method=GET uri=/api/v1/user status=200 latency=243.708µs
+time=2026-12-16T15:00:01.342Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects status=201 latency=3.860334ms
+time=2026-12-16T15:00:01.348Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.521375ms
+time=2026-12-16T15:00:01.354Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=962.75µs
+time=2026-12-16T15:00:01.360Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=988.041µs
+time=2026-12-16T15:00:01.365Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=970.458µs
+time=2026-12-16T15:00:01.371Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=937.792µs
+time=2026-12-16T15:00:01.377Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.359916ms
+time=2026-12-16T15:00:01.383Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.174834ms
+time=2026-12-16T15:00:01.391Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/filters status=201 latency=3.544792ms
+time=2026-12-16T15:00:01.396Z level=INFO component=http remote_ip=127.0.0.1 method=GET uri=/api/v1/projects/-2/views status=200 latency=281.917µs
+time=2026-12-16T15:00:01.400Z level=INFO component=http remote_ip=127.0.0.1 method=GET uri=/api/v1/user status=200 latency=230.25µs
+time=2026-12-16T15:00:01.410Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/filters status=201 latency=5.463167ms
+time=2026-12-16T15:00:01.418Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/filters status=201 latency=3.613083ms
+time=2026-12-16T15:00:01.426Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/filters status=201 latency=3.873209ms
+time=2026-12-16T15:00:01.442Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/filters status=201 latency=3.607167ms
+time=2026-12-16T15:00:01.450Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/filters status=201 latency=3.776833ms
+time=2026-12-16T15:00:01.457Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/filters status=201 latency=3.104583ms
+time=2026-12-16T15:00:01.467Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/filters status=201 latency=5.410459ms
+time=2026-12-16T15:00:01.477Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/filters status=201 latency=4.846ms
+time=2026-12-16T15:00:01.484Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/filters status=201 latency=3.244917ms
+time=2026-12-16T15:00:01.493Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/filters status=201 latency=4.077292ms
+time=2026-12-16T15:00:01.501Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/filters status=201 latency=3.505125ms
+time=2026-12-16T15:00:01.509Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/filters status=201 latency=3.337583ms
+time=2026-12-16T15:00:01.517Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/filters status=201 latency=4.158792ms
+time=2026-12-16T15:00:01.525Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/filters status=201 latency=3.554709ms
+time=2026-12-16T15:00:01.533Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/filters status=201 latency=3.983333ms
+time=2026-12-16T15:00:01.544Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/filters status=201 latency=5.729584ms
+time=2026-12-16T15:00:01.552Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/filters status=201 latency=3.878ms
+time=2026-12-16T15:00:01.559Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/filters status=201 latency=3.135083ms
+time=2026-12-16T15:00:01.568Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/filters status=201 latency=4.425125ms
+time=2026-12-16T15:00:01.576Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/filters status=201 latency=3.648417ms
+time=2026-12-16T15:00:01.588Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/filters status=201 latency=3.406333ms
+time=2026-12-16T15:00:01.601Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/filters status=201 latency=4.9775ms
+time=2026-12-16T15:00:01.610Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/filters status=201 latency=4.021208ms
+time=2026-12-16T15:00:01.622Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/filters status=201 latency=5.047375ms
+time=2026-12-16T15:00:01.632Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/filters status=201 latency=5.545833ms
+time=2026-12-16T15:00:01.640Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/filters status=201 latency=3.829833ms
+time=2026-12-16T15:00:01.648Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/filters status=201 latency=3.259875ms
+time=2026-12-16T15:00:01.656Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/filters status=201 latency=4.158583ms
+time=2026-12-16T15:00:01.663Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/filters status=201 latency=3.171208ms
+time=2026-12-16T15:00:01.671Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/filters status=201 latency=3.245333ms
+time=2026-12-16T15:00:01.677Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.886583ms
+time=2026-12-16T15:00:01.682Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.301292ms
+time=2026-12-16T15:00:01.684Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=36.545551ms, retry_no=1, max_retries=5" component=events
+time=2026-12-16T15:00:01.689Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=520.791µs err="database is locked"
+time=2026-12-16T15:00:01.694Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=889.5µs
+time=2026-12-16T15:00:01.700Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=92.140999ms, retry_no=1, max_retries=5" component=events
+time=2026-12-16T15:00:01.700Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=906.25µs
+time=2026-12-16T15:00:01.705Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=158.685515ms" component=events
+time=2026-12-16T15:00:01.706Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.329208ms
+time=2026-12-16T15:00:01.712Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=848.292µs
+time=2026-12-16T15:00:01.718Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.129959ms
+time=2026-12-16T15:00:01.718Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=99.182258ms" component=events
+time=2026-12-16T15:00:01.727Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=62.459471ms, retry_no=2, max_retries=5" component=events
+time=2026-12-16T15:00:01.729Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.291625ms
+time=2026-12-16T15:00:01.737Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.253541ms
+time=2026-12-16T15:00:01.745Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=903.333µs
+time=2026-12-16T15:00:01.751Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=777.208µs
+time=2026-12-16T15:00:01.757Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=817.25µs
+time=2026-12-16T15:00:01.763Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=781.042µs
+time=2026-12-16T15:00:01.768Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=166.018515ms" component=events
+time=2026-12-16T15:00:01.768Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=876.667µs
+time=2026-12-16T15:00:01.774Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.286916ms
+time=2026-12-16T15:00:01.774Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=41.564962ms, retry_no=1, max_retries=5" component=events
+time=2026-12-16T15:00:01.780Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=651.708µs err="database is locked"
+time=2026-12-16T15:00:01.785Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.164334ms
+time=2026-12-16T15:00:01.794Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.206042ms
+time=2026-12-16T15:00:01.797Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=650.811144ms" component=events
+time=2026-12-16T15:00:01.800Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=88.030752ms, retry_no=2" component=events
+time=2026-12-16T15:00:01.800Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=174.463099ms, retry_no=1, max_retries=5" component=events
+time=2026-12-16T15:00:01.804Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=4.23825ms
+time=2026-12-16T15:00:01.810Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=470.125µs err="database is locked"
+time=2026-12-16T15:00:01.818Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.276292ms
+time=2026-12-16T15:00:01.821Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=292.923063ms" component=events
+time=2026-12-16T15:00:01.825Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=148.364673ms, retry_no=1, max_retries=5" component=events
+time=2026-12-16T15:00:01.826Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=120.980419ms, retry_no=2" component=events
+time=2026-12-16T15:00:01.826Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.016833ms
+time=2026-12-16T15:00:01.833Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.285458ms
+time=2026-12-16T15:00:01.840Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.404458ms
+time=2026-12-16T15:00:01.846Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=114.706608ms, retry_no=1" component=events
+time=2026-12-16T15:00:01.846Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.350041ms
+time=2026-12-16T15:00:01.858Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.444916ms
+time=2026-12-16T15:00:01.865Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.210666ms
+time=2026-12-16T15:00:01.870Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=199.497747ms" component=events
+time=2026-12-16T15:00:01.871Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=116.368323ms" component=events
+time=2026-12-16T15:00:01.873Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.716583ms
+time=2026-12-16T15:00:01.880Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.904042ms
+time=2026-12-16T15:00:01.881Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=52.982064ms, retry_no=1, max_retries=5" component=events
+time=2026-12-16T15:00:01.887Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=994.333µs
+time=2026-12-16T15:00:01.887Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=96.634081ms" component=events
+time=2026-12-16T15:00:01.892Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=506.375µs err="database is locked"
+time=2026-12-16T15:00:01.894Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=140.090609ms" component=events
+time=2026-12-16T15:00:01.899Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.783292ms
+time=2026-12-16T15:00:01.907Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.324584ms
+time=2026-12-16T15:00:01.912Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.151625ms
+time=2026-12-16T15:00:01.913Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=137.739071ms" component=events
+time=2026-12-16T15:00:01.919Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.298ms
+time=2026-12-16T15:00:01.920Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=156.250125ms, retry_no=1, max_retries=5" component=events
+time=2026-12-16T15:00:01.925Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.14875ms
+time=2026-12-16T15:00:01.932Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.291708ms
+time=2026-12-16T15:00:01.941Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.599166ms
+time=2026-12-16T15:00:01.941Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=309.988294ms" component=events
+time=2026-12-16T15:00:01.941Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=186.131484ms, retry_no=1, max_retries=5" component=events
+time=2026-12-16T15:00:01.943Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=61.854601ms" component=events
+time=2026-12-16T15:00:01.948Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.355875ms
+time=2026-12-16T15:00:01.954Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=649.932561ms" component=events
+time=2026-12-16T15:00:01.954Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.013416ms
+time=2026-12-16T15:00:01.955Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=2.769008ms, retry_no=1" component=events
+time=2026-12-16T15:00:01.960Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=382.625µs err="database is locked"
+time=2026-12-16T15:00:01.965Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=128.382105ms" component=events
+time=2026-12-16T15:00:01.967Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.3695ms
+time=2026-12-16T15:00:01.969Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=87.465711ms" component=events
+time=2026-12-16T15:00:01.979Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.635667ms
+time=2026-12-16T15:00:01.984Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=333.007148ms" component=events
+time=2026-12-16T15:00:01.984Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=140.517545ms" component=events
+time=2026-12-16T15:00:01.986Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.404416ms
+time=2026-12-16T15:00:01.987Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=122.935966ms, retry_no=1" component=events
+time=2026-12-16T15:00:01.992Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=122.141408ms" component=events
+time=2026-12-16T15:00:01.995Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.747625ms
+time=2026-12-16T15:00:01.997Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=143.97547ms" component=events
+time=2026-12-16T15:00:01.998Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=273.04561ms" component=events
+time=2026-12-16T15:00:02.003Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.32325ms
+time=2026-12-16T15:00:02.010Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=137.446023ms" component=events
+time=2026-12-16T15:00:02.010Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.10475ms
+time=2026-12-16T15:00:02.013Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=491.129913ms" component=events
+time=2026-12-16T15:00:02.017Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=532.166µs err="database is locked"
+time=2026-12-16T15:00:02.024Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.532041ms
+time=2026-12-16T15:00:02.034Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.953125ms
+time=2026-12-16T15:00:02.040Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=572.5µs err="database is locked"
+time=2026-12-16T15:00:02.042Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=198.110187ms" component=events
+time=2026-12-16T15:00:02.048Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.403708ms
+time=2026-12-16T15:00:02.056Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.412209ms
+time=2026-12-16T15:00:02.057Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=152.427815ms" component=events
+time=2026-12-16T15:00:02.060Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=84.454597ms" component=events
+time=2026-12-16T15:00:02.063Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=564.5µs err="database is locked"
+time=2026-12-16T15:00:02.065Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=143.033926ms, retry_no=1, max_retries=5" component=events
+time=2026-12-16T15:00:02.069Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.367833ms
+time=2026-12-16T15:00:02.077Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=640.320365ms" component=events
+time=2026-12-16T15:00:02.077Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.963875ms
+time=2026-12-16T15:00:02.082Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=389.806809ms" component=events
+time=2026-12-16T15:00:02.086Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.315916ms
+time=2026-12-16T15:00:02.086Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=59.89466ms" component=events
+time=2026-12-16T15:00:02.092Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=163.800841ms" component=events
+time=2026-12-16T15:00:02.092Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.415125ms
+time=2026-12-16T15:00:02.099Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=96.639314ms" component=events
+time=2026-12-16T15:00:02.100Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=229.492661ms" component=events
+time=2026-12-16T15:00:02.101Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=3.128917ms
+time=2026-12-16T15:00:02.107Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=129.859975ms, retry_no=1, max_retries=5" component=events
+time=2026-12-16T15:00:02.114Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=8.249583ms
+time=2026-12-16T15:00:02.121Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=101.478892ms" component=events
+time=2026-12-16T15:00:02.125Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=594.450742ms" component=events
+time=2026-12-16T15:00:02.125Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=95.224236ms, retry_no=1" component=events
+time=2026-12-16T15:00:02.125Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.094458ms
+time=2026-12-16T15:00:02.131Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=146.024819ms" component=events
+time=2026-12-16T15:00:02.132Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.216334ms
+time=2026-12-16T15:00:02.135Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=2.80664ms" component=events
+time=2026-12-16T15:00:02.136Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=93.685061ms" component=events
+time=2026-12-16T15:00:02.139Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.125583ms
+time=2026-12-16T15:00:02.140Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=134.38558ms" component=events
+time=2026-12-16T15:00:02.148Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=3.261084ms
+time=2026-12-16T15:00:02.150Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=128.819168ms" component=events
+time=2026-12-16T15:00:02.151Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=35.898921ms" component=events
+time=2026-12-16T15:00:02.155Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=266.611821ms" component=events
+time=2026-12-16T15:00:02.156Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.711417ms
+time=2026-12-16T15:00:02.157Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=52.37128ms" component=events
+time=2026-12-16T15:00:02.157Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=215.717493ms, retry_no=3, max_retries=5" component=events
+time=2026-12-16T15:00:02.158Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=31.1921ms, retry_no=2, max_retries=5" component=events
+time=2026-12-16T15:00:02.160Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=75.565405ms" component=events
+time=2026-12-16T15:00:02.164Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=2.253541ms err="database is locked"
+time=2026-12-16T15:00:02.171Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.23575ms
+time=2026-12-16T15:00:02.176Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=527.459µs err="database is locked"
+time=2026-12-16T15:00:02.183Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.376917ms
+time=2026-12-16T15:00:02.192Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=3.989458ms
+time=2026-12-16T15:00:02.195Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=52.612534ms, retry_no=2" component=events
+time=2026-12-16T15:00:02.200Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=64.680235ms, retry_no=3, max_retries=5" component=events
+time=2026-12-16T15:00:02.200Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.907917ms
+time=2026-12-16T15:00:02.203Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=112.038696ms" component=events
+time=2026-12-16T15:00:02.203Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=176.714583ms" component=events
+time=2026-12-16T15:00:02.208Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.112125ms
+time=2026-12-16T15:00:02.215Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.848167ms
+time=2026-12-16T15:00:02.218Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=122.675062ms" component=events
+time=2026-12-16T15:00:02.219Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=152.947051ms" component=events
+time=2026-12-16T15:00:02.220Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=339.210986ms, retry_no=2" component=events
+time=2026-12-16T15:00:02.224Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=267.790061ms, retry_no=3, max_retries=5" component=events
+time=2026-12-16T15:00:02.225Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.991125ms
+time=2026-12-16T15:00:02.228Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=42.717814ms" component=events
+time=2026-12-16T15:00:02.230Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=252.145697ms, retry_no=3" component=events
+time=2026-12-16T15:00:02.232Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=184.632498ms" component=events
+time=2026-12-16T15:00:02.233Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.209417ms
+time=2026-12-16T15:00:02.236Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=121.387564ms, retry_no=3" component=events
+time=2026-12-16T15:00:02.241Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=1.997834ms err="database is locked"
+time=2026-12-16T15:00:02.243Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=45.706986ms" component=events
+time=2026-12-16T15:00:02.245Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=170.924035ms, retry_no=2, max_retries=5" component=events
+time=2026-12-16T15:00:02.248Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.474625ms
+time=2026-12-16T15:00:02.249Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=370.549117ms" component=events
+time=2026-12-16T15:00:02.255Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.412292ms
+time=2026-12-16T15:00:02.256Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=653.044273ms" component=events
+time=2026-12-16T15:00:02.257Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=103.746644ms, retry_no=1" component=events
+time=2026-12-16T15:00:02.258Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=57.721851ms, retry_no=3" component=events
+time=2026-12-16T15:00:02.266Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=496.917µs err="database is locked"
+time=2026-12-16T15:00:02.267Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=15.365093ms" component=events
+time=2026-12-16T15:00:02.271Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=4, max_retries=5, wait_time=1.148528186s" component=events
+time=2026-12-16T15:00:02.274Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.169291ms
+time=2026-12-16T15:00:02.275Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=245.032274ms" component=events
+time=2026-12-16T15:00:02.276Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=757.159751ms" component=events
+time=2026-12-16T15:00:02.280Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=649.958µs err="database is locked"
+time=2026-12-16T15:00:02.283Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=4, max_retries=5, wait_time=563.84855ms" component=events
+time=2026-12-16T15:00:02.283Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=273.71831ms" component=events
+time=2026-12-16T15:00:02.283Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=114.627853ms" component=events
+time=2026-12-16T15:00:02.287Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=91.096487ms" component=events
+time=2026-12-16T15:00:02.287Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=682.042µs err="database is locked"
+time=2026-12-16T15:00:02.292Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=287.548832ms, retry_no=3" component=events
+time=2026-12-16T15:00:02.293Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=482.208µs err="database is locked"
+time=2026-12-16T15:00:02.299Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=600.417µs err="database is locked"
+time=2026-12-16T15:00:02.305Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=541.166µs err="database is locked"
+time=2026-12-16T15:00:02.311Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=603.416µs err="database is locked"
+time=2026-12-16T15:00:02.318Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=719.139351ms, retry_no=3" component=events
+time=2026-12-16T15:00:02.320Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=3.352709ms err="database is locked"
+time=2026-12-16T15:00:02.321Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=4, max_retries=5, wait_time=519.885619ms" component=events
+time=2026-12-16T15:00:02.324Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=258.924822ms" component=events
+time=2026-12-16T15:00:02.326Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=536.917µs err="database is locked"
+time=2026-12-16T15:00:02.332Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=573.25µs err="database is locked"
+time=2026-12-16T15:00:02.333Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=4, max_retries=5, wait_time=736.668178ms" component=events
+time=2026-12-16T15:00:02.338Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=488.167µs err="database is locked"
+time=2026-12-16T15:00:02.344Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=558.417µs err="database is locked"
+time=2026-12-16T15:00:02.345Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=78.929734ms" component=events
+time=2026-12-16T15:00:02.349Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=511.375µs err="database is locked"
+time=2026-12-16T15:00:02.355Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=515.833µs err="database is locked"
+time=2026-12-16T15:00:02.364Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=4, max_retries=5, wait_time=740.370022ms" component=events
+time=2026-12-16T15:00:02.364Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=3.756458ms
+time=2026-12-16T15:00:02.367Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=34.004501ms" component=events
+time=2026-12-16T15:00:02.370Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=588.458µs err="database is locked"
+time=2026-12-16T15:00:02.379Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=3.340375ms
+time=2026-12-16T15:00:02.382Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=367.259291ms" component=events
+time=2026-12-16T15:00:02.383Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=4, max_retries=5, wait_time=797.514975ms" component=events
+time=2026-12-16T15:00:02.387Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.08425ms
+time=2026-12-16T15:00:02.389Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=241.712945ms, retry_no=2" component=events
+time=2026-12-16T15:00:02.390Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=563.157679ms, retry_no=3, max_retries=5" component=events
+time=2026-12-16T15:00:02.392Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=123.896809ms" component=events
+time=2026-12-16T15:00:02.396Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=114.938483ms" component=events
+time=2026-12-16T15:00:02.397Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.608834ms
+time=2026-12-16T15:00:02.407Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=667.781302ms" component=events
+time=2026-12-16T15:00:02.408Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=4.7595ms err="database is locked"
+time=2026-12-16T15:00:02.412Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=27.793358ms, retry_no=3, max_retries=5" component=events
+time=2026-12-16T15:00:02.415Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.4865ms
+time=2026-12-16T15:00:02.425Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.841125ms
+time=2026-12-16T15:00:02.434Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.643416ms
+time=2026-12-16T15:00:02.441Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.63725ms
+time=2026-12-16T15:00:02.447Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=667.542µs err="database is locked"
+time=2026-12-16T15:00:02.454Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.39425ms
+time=2026-12-16T15:00:02.461Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=628.542µs err="database is locked"
+time=2026-12-16T15:00:02.468Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.536584ms
+time=2026-12-16T15:00:02.476Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=1.749667ms err="database is locked"
+time=2026-12-16T15:00:02.483Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.459709ms
+time=2026-12-16T15:00:02.489Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=51.809547ms" component=events
+time=2026-12-16T15:00:02.490Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.695041ms
+time=2026-12-16T15:00:02.499Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.590042ms
+time=2026-12-16T15:00:02.502Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=112.329349ms" component=events
+time=2026-12-16T15:00:02.507Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=2.091667ms err="database is locked"
+time=2026-12-16T15:00:02.516Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.171708ms
+time=2026-12-16T15:00:02.519Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=270.132818ms" component=events
+time=2026-12-16T15:00:02.525Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=241.177557ms, retry_no=2, max_retries=5" component=events
+time=2026-12-16T15:00:02.525Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.917334ms
+time=2026-12-16T15:00:02.525Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=157.101535ms" component=events
+time=2026-12-16T15:00:02.537Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.365834ms
+time=2026-12-16T15:00:02.546Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=2.0385ms err="database is locked"
+time=2026-12-16T15:00:02.549Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=34.415018ms, retry_no=2" component=events
+time=2026-12-16T15:00:02.567Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=15.269625ms
+time=2026-12-16T15:00:02.574Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.369958ms
+time=2026-12-16T15:00:02.577Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=37.831317ms, retry_no=1" component=events
+time=2026-12-16T15:00:02.581Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=560.708µs err="database is locked"
+time=2026-12-16T15:00:02.590Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=380.087323ms" component=events
+time=2026-12-16T15:00:02.590Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.805125ms
+time=2026-12-16T15:00:02.597Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.462ms
+time=2026-12-16T15:00:02.598Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=66.688488ms" component=events
+time=2026-12-16T15:00:02.604Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=187.940352ms" component=events
+time=2026-12-16T15:00:02.605Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.746917ms
+time=2026-12-16T15:00:02.611Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=119.605298ms" component=events
+time=2026-12-16T15:00:02.612Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.747042ms
+time=2026-12-16T15:00:02.620Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=2.095459ms err="database is locked"
+time=2026-12-16T15:00:02.623Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=396.74477ms" component=events
+time=2026-12-16T15:00:02.624Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=90.789349ms, retry_no=2, max_retries=5" component=events
+time=2026-12-16T15:00:02.628Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.933375ms
+time=2026-12-16T15:00:02.636Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.74925ms
+time=2026-12-16T15:00:02.636Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=124.661809ms" component=events
+time=2026-12-16T15:00:02.642Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=91.52336ms, retry_no=1" component=events
+time=2026-12-16T15:00:02.643Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.1305ms
+time=2026-12-16T15:00:02.648Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=624.667µs err="database is locked"
+time=2026-12-16T15:00:02.654Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=999.875µs
+time=2026-12-16T15:00:02.660Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=23.455841ms" component=events
+time=2026-12-16T15:00:02.661Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.88775ms
+time=2026-12-16T15:00:02.668Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=982.083µs
+time=2026-12-16T15:00:02.672Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=348.558252ms" component=events
+time=2026-12-16T15:00:02.673Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=676.625µs err="database is locked"
+time=2026-12-16T15:00:02.684Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.086792ms
+time=2026-12-16T15:00:02.690Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=229.037294ms, retry_no=2, max_retries=5" component=events
+time=2026-12-16T15:00:02.690Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=160.137334ms" component=events
+time=2026-12-16T15:00:02.691Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.388042ms
+time=2026-12-16T15:00:02.691Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=115.315225ms" component=events
+time=2026-12-16T15:00:02.698Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=118.135293ms" component=events
+time=2026-12-16T15:00:02.699Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.624375ms
+time=2026-12-16T15:00:02.706Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.53975ms
+time=2026-12-16T15:00:02.713Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.049916ms
+time=2026-12-16T15:00:02.722Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=777.729904ms" component=events
+time=2026-12-16T15:00:02.722Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.938791ms
+time=2026-12-16T15:00:02.729Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=147.640991ms" component=events
+time=2026-12-16T15:00:02.729Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.853083ms
+time=2026-12-16T15:00:02.736Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=145.248831ms" component=events
+time=2026-12-16T15:00:02.736Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.388083ms
+time=2026-12-16T15:00:02.738Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=298.609328ms" component=events
+time=2026-12-16T15:00:02.742Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=379.70167ms" component=events
+time=2026-12-16T15:00:02.744Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.512917ms
+time=2026-12-16T15:00:02.744Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=31.072202ms" component=events
+time=2026-12-16T15:00:02.749Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=737.291µs err="database is locked"
+time=2026-12-16T15:00:02.756Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.318334ms
+time=2026-12-16T15:00:02.763Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=5.70445ms" component=events
+time=2026-12-16T15:00:02.764Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.055708ms
+time=2026-12-16T15:00:02.767Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=86.945611ms, retry_no=2" component=events
+time=2026-12-16T15:00:02.771Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=1.557834ms err="database is locked"
+time=2026-12-16T15:00:02.774Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=350.321411ms" component=events
+time=2026-12-16T15:00:02.776Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=40.980432ms, retry_no=2" component=events
+time=2026-12-16T15:00:02.778Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.093ms
+time=2026-12-16T15:00:02.781Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=92.714149ms" component=events
+time=2026-12-16T15:00:02.784Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.096041ms
+time=2026-12-16T15:00:02.786Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=147.211187ms" component=events
+time=2026-12-16T15:00:02.791Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.357208ms
+time=2026-12-16T15:00:02.791Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=14.570851ms" component=events
+time=2026-12-16T15:00:02.796Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=296.407421ms" component=events
+time=2026-12-16T15:00:02.799Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=265.712803ms" component=events
+time=2026-12-16T15:00:02.799Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.819958ms
+time=2026-12-16T15:00:02.800Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=141.509341ms" component=events
+time=2026-12-16T15:00:02.805Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=738.958µs err="database is locked"
+time=2026-12-16T15:00:02.813Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=129.335597ms" component=events
+time=2026-12-16T15:00:02.816Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.160792ms
+time=2026-12-16T15:00:02.824Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=101.116171ms" component=events
+time=2026-12-16T15:00:02.824Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=1.797125ms err="database is locked"
+time=2026-12-16T15:00:02.825Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=207.455318ms" component=events
+time=2026-12-16T15:00:02.831Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.508458ms
+time=2026-12-16T15:00:02.837Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=76.304295ms" component=events
+time=2026-12-16T15:00:02.838Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.294791ms
+time=2026-12-16T15:00:02.845Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=1.472708ms err="database is locked"
+time=2026-12-16T15:00:02.852Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.181584ms
+time=2026-12-16T15:00:02.858Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=463.250793ms, retry_no=3, max_retries=5" component=events
+time=2026-12-16T15:00:02.858Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=100.88744ms" component=events
+time=2026-12-16T15:00:02.859Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.064667ms
+time=2026-12-16T15:00:02.861Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=700.698684ms" component=events
+time=2026-12-16T15:00:02.866Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.886375ms
+time=2026-12-16T15:00:02.866Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=30.427472ms" component=events
+time=2026-12-16T15:00:02.871Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=456µs err="database is locked"
+time=2026-12-16T15:00:02.882Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=702.054824ms" component=events
+time=2026-12-16T15:00:02.886Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=363.441452ms" component=events
+time=2026-12-16T15:00:02.889Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=308.870543ms" component=events
+time=2026-12-16T15:00:02.893Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=17.374708ms
+time=2026-12-16T15:00:02.902Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.885417ms
+time=2026-12-16T15:00:02.905Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=72.614251ms" component=events
+time=2026-12-16T15:00:02.908Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=548.292µs err="database is locked"
+time=2026-12-16T15:00:02.915Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.414792ms
+time=2026-12-16T15:00:02.922Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=218.108037ms, retry_no=2" component=events
+time=2026-12-16T15:00:02.923Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.293083ms
+time=2026-12-16T15:00:02.924Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=28.74042ms" component=events
+time=2026-12-16T15:00:02.928Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=592.056446ms" component=events
+time=2026-12-16T15:00:02.929Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.135584ms
+time=2026-12-16T15:00:02.930Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=55.859483ms" component=events
+time=2026-12-16T15:00:02.933Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=573.194102ms" component=events
+time=2026-12-16T15:00:02.937Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.598666ms
+time=2026-12-16T15:00:02.937Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=28.021701ms" component=events
+time=2026-12-16T15:00:02.941Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=156.697593ms" component=events
+time=2026-12-16T15:00:02.944Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=1.545375ms err="database is locked"
+time=2026-12-16T15:00:02.949Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=195.1849ms, retry_no=2" component=events
+time=2026-12-16T15:00:02.950Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=57.243777ms" component=events
+time=2026-12-16T15:00:02.951Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.2045ms
+time=2026-12-16T15:00:02.959Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=285.977157ms" component=events
+time=2026-12-16T15:00:02.962Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.280042ms
+time=2026-12-16T15:00:02.965Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=38.222223ms" component=events
+time=2026-12-16T15:00:02.968Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=826.708µs err="database is locked"
+time=2026-12-16T15:00:02.973Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=130.279376ms" component=events
+time=2026-12-16T15:00:02.975Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.367959ms
+time=2026-12-16T15:00:02.976Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=748.012193ms, retry_no=4" component=events
+time=2026-12-16T15:00:02.982Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.22ms
+time=2026-12-16T15:00:02.984Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=171.380407ms" component=events
+time=2026-12-16T15:00:02.988Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=571.59678ms" component=events
+time=2026-12-16T15:00:02.990Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=92.072933ms" component=events
+time=2026-12-16T15:00:02.990Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.60925ms
+time=2026-12-16T15:00:02.992Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=332.942563ms" component=events
+time=2026-12-16T15:00:02.997Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.344708ms
+time=2026-12-16T15:00:02.998Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=165.742933ms" component=events
+time=2026-12-16T15:00:03.005Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.225125ms
+time=2026-12-16T15:00:03.008Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=148.306733ms, retry_no=1" component=events
+time=2026-12-16T15:00:03.014Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=779.917µs err="database is locked"
+time=2026-12-16T15:00:03.016Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=450.417465ms, retry_no=3, max_retries=5" component=events
+time=2026-12-16T15:00:03.017Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=4, max_retries=5, wait_time=1.457527958s" component=events
+time=2026-12-16T15:00:03.022Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.248917ms
+time=2026-12-16T15:00:03.025Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=268.647157ms, retry_no=3" component=events
+time=2026-12-16T15:00:03.026Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=596.148042ms" component=events
+time=2026-12-16T15:00:03.029Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=702.875µs err="database is locked"
+time=2026-12-16T15:00:03.037Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=1.822916ms err="database is locked"
+time=2026-12-16T15:00:03.038Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=4, max_retries=5, wait_time=230.729361ms" component=events
+time=2026-12-16T15:00:03.042Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=727.961872ms" component=events
+time=2026-12-16T15:00:03.042Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=560.958µs err="database is locked"
+time=2026-12-16T15:00:03.049Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=778.25µs err="database is locked"
+time=2026-12-16T15:00:03.055Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=630.166µs err="database is locked"
+time=2026-12-16T15:00:03.061Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=676.042µs err="database is locked"
+time=2026-12-16T15:00:03.068Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=668µs err="database is locked"
+time=2026-12-16T15:00:03.070Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=546.092541ms, retry_no=3, max_retries=5" component=events
+time=2026-12-16T15:00:03.074Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=460.584µs err="database is locked"
+time=2026-12-16T15:00:03.082Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=900.333µs err="database is locked"
+time=2026-12-16T15:00:03.088Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=57.906202ms" component=events
+time=2026-12-16T15:00:03.099Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=4, max_retries=5, wait_time=233.684566ms" component=events
+time=2026-12-16T15:00:03.100Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=1.397292ms err="database is locked"
+time=2026-12-16T15:00:03.104Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=714.955631ms, retry_no=3" component=events
+time=2026-12-16T15:00:03.108Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=580µs err="database is locked"
+time=2026-12-16T15:00:03.108Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=498.786018ms" component=events
+time=2026-12-16T15:00:03.116Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=835.125µs err="database is locked"
+time=2026-12-16T15:00:03.123Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=588.584µs err="database is locked"
+time=2026-12-16T15:00:03.127Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=658.911902ms" component=events
+time=2026-12-16T15:00:03.130Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=4, max_retries=5, wait_time=639.921872ms" component=events
+time=2026-12-16T15:00:03.131Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=666.625µs err="database is locked"
+time=2026-12-16T15:00:03.137Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=634.417µs err="database is locked"
+time=2026-12-16T15:00:03.143Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=588.416µs err="database is locked"
+time=2026-12-16T15:00:03.145Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=162.296463ms, retry_no=3" component=events
+time=2026-12-16T15:00:03.150Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=615.60328ms" component=events
+time=2026-12-16T15:00:03.151Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=577.25µs err="database is locked"
+time=2026-12-16T15:00:03.151Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=23.286187ms" component=events
+time=2026-12-16T15:00:03.160Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=2.683667ms err="database is locked"
+time=2026-12-16T15:00:03.163Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=209.12805ms" component=events
+time=2026-12-16T15:00:03.164Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=277.481603ms" component=events
+time=2026-12-16T15:00:03.167Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=695.333µs err="database is locked"
+time=2026-12-16T15:00:03.168Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=340.316362ms, retry_no=2, max_retries=5" component=events
+time=2026-12-16T15:00:03.174Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=1.212833ms err="database is locked"
+time=2026-12-16T15:00:03.180Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=4, max_retries=5, wait_time=407.545122ms" component=events
+time=2026-12-16T15:00:03.181Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.367208ms
+time=2026-12-16T15:00:03.187Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=157.868167ms" component=events
+time=2026-12-16T15:00:03.189Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.647708ms
+time=2026-12-16T15:00:03.198Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=199.389767ms" component=events
+time=2026-12-16T15:00:03.199Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.396416ms
+time=2026-12-16T15:00:03.207Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=109.712322ms" component=events
+time=2026-12-16T15:00:03.210Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.4715ms
+time=2026-12-16T15:00:03.218Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.54725ms
+time=2026-12-16T15:00:03.224Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=77.187333ms" component=events
+time=2026-12-16T15:00:03.226Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.521709ms
+time=2026-12-16T15:00:03.233Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.260709ms
+time=2026-12-16T15:00:03.235Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=66.652057ms" component=events
+time=2026-12-16T15:00:03.238Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=3.550351ms" component=events
+time=2026-12-16T15:00:03.246Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.853792ms
+time=2026-12-16T15:00:03.248Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=106.331621ms" component=events
+time=2026-12-16T15:00:03.254Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.267083ms
+time=2026-12-16T15:00:03.258Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=85.450636ms" component=events
+time=2026-12-16T15:00:03.262Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.724792ms
+time=2026-12-16T15:00:03.264Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=773.690554ms" component=events
+time=2026-12-16T15:00:03.267Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=192.720352ms" component=events
+time=2026-12-16T15:00:03.269Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=189.801691ms" component=events
+time=2026-12-16T15:00:03.270Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=66.76609ms" component=events
+time=2026-12-16T15:00:03.270Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.714916ms
+time=2026-12-16T15:00:03.278Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.318791ms
+time=2026-12-16T15:00:03.283Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=1.515552173s, retry_no=5" component=events
+time=2026-12-16T15:00:03.284Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=175.259635ms" component=events
+time=2026-12-16T15:00:03.285Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=129.980496ms" component=events
+time=2026-12-16T15:00:03.287Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.557041ms
+time=2026-12-16T15:00:03.291Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=182.426385ms, retry_no=1, max_retries=5" component=events
+time=2026-12-16T15:00:03.295Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.659375ms
+time=2026-12-16T15:00:03.302Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.978292ms
+time=2026-12-16T15:00:03.303Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=160.674499ms" component=events
+time=2026-12-16T15:00:03.310Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.67025ms
+time=2026-12-16T15:00:03.312Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=4, max_retries=5, wait_time=221.056547ms" component=events
+time=2026-12-16T15:00:03.317Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=8.980598ms" component=events
+time=2026-12-16T15:00:03.318Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.163209ms
+time=2026-12-16T15:00:03.320Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=262.384678ms" component=events
+time=2026-12-16T15:00:03.323Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=164.037002ms" component=events
+time=2026-12-16T15:00:03.326Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=168.761234ms" component=events
+time=2026-12-16T15:00:03.327Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=3.082542ms
+time=2026-12-16T15:00:03.328Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=818.377313ms, retry_no=4, max_retries=5" component=events
+time=2026-12-16T15:00:03.329Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=183.95969ms" component=events
+time=2026-12-16T15:00:03.335Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=7.500407ms" component=events
+time=2026-12-16T15:00:03.337Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=4, max_retries=5, wait_time=390.270975ms" component=events
+time=2026-12-16T15:00:03.338Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=23.608228ms" component=events
+time=2026-12-16T15:00:03.343Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=320.11774ms" component=events
+time=2026-12-16T15:00:03.345Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=348.159873ms" component=events
+time=2026-12-16T15:00:03.360Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=290.095541ms" component=events
+time=2026-12-16T15:00:03.361Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=164.059019ms, retry_no=2, max_retries=5" component=events
+time=2026-12-16T15:00:03.363Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=86.80552ms, retry_no=2" component=events
+time=2026-12-16T15:00:03.367Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=388.292312ms, retry_no=2, max_retries=5" component=events
+time=2026-12-16T15:00:03.369Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=293.437298ms" component=events
+time=2026-12-16T15:00:03.369Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=382.748913ms" component=events
+time=2026-12-16T15:00:03.382Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=31.226334ms
+time=2026-12-16T15:00:03.389Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=68.927099ms, retry_no=1, max_retries=5" component=events
+time=2026-12-16T15:00:03.389Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.528959ms
+time=2026-12-16T15:00:03.397Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=29.377508ms" component=events
+time=2026-12-16T15:00:03.398Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.623542ms
+time=2026-12-16T15:00:03.405Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.356625ms
+time=2026-12-16T15:00:03.406Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=27.48739ms" component=events
+time=2026-12-16T15:00:03.407Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=33.549193ms" component=events
+time=2026-12-16T15:00:03.413Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.484ms
+time=2026-12-16T15:00:03.414Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=117.066141ms" component=events
+time=2026-12-16T15:00:03.422Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.421875ms
+time=2026-12-16T15:00:03.422Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=164.499047ms, retry_no=1, max_retries=5" component=events
+time=2026-12-16T15:00:03.425Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=362.750996ms, retry_no=2, max_retries=5" component=events
+time=2026-12-16T15:00:03.429Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.038333ms
+time=2026-12-16T15:00:03.430Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=121.706927ms" component=events
+time=2026-12-16T15:00:03.436Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=89.24828ms" component=events
+time=2026-12-16T15:00:03.439Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=359.676617ms" component=events
+time=2026-12-16T15:00:03.442Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.491833ms
+time=2026-12-16T15:00:03.449Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=191.916534ms" component=events
+time=2026-12-16T15:00:03.454Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.961917ms
+time=2026-12-16T15:00:03.457Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=135.302362ms" component=events
+time=2026-12-16T15:00:03.468Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=651.011865ms, retry_no=3, max_retries=5" component=events
+time=2026-12-16T15:00:03.469Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=3.737208ms
+time=2026-12-16T15:00:03.470Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=103.335206ms" component=events
+time=2026-12-16T15:00:03.471Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=27.856083ms, retry_no=2" component=events
+time=2026-12-16T15:00:03.474Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=80.462461ms" component=events
+time=2026-12-16T15:00:03.481Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.394458ms
+time=2026-12-16T15:00:03.482Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=166.038248ms" component=events
+time=2026-12-16T15:00:03.488Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=76.256243ms, retry_no=1, max_retries=5" component=events
+time=2026-12-16T15:00:03.489Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.480458ms
+time=2026-12-16T15:00:03.493Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=336.806687ms" component=events
+time=2026-12-16T15:00:03.499Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=3.268834ms
+time=2026-12-16T15:00:03.499Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=8.958613ms, retry_no=1" component=events
+time=2026-12-16T15:00:03.503Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=182.431343ms" component=events
+time=2026-12-16T15:00:03.509Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.476708ms
+time=2026-12-16T15:00:03.511Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=407.95386ms" component=events
+time=2026-12-16T15:00:03.513Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=9.094624ms" component=events
+time=2026-12-16T15:00:03.518Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=397.281751ms, retry_no=2" component=events
+time=2026-12-16T15:00:03.521Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=590.083µs err="database is locked"
+time=2026-12-16T15:00:03.521Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=8.557841ms, retry_no=1" component=events
+time=2026-12-16T15:00:03.529Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=3.029166ms
+time=2026-12-16T15:00:03.534Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=232.104885ms" component=events
+time=2026-12-16T15:00:03.535Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=305.570586ms" component=events
+time=2026-12-16T15:00:03.536Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=321.959466ms" component=events
+time=2026-12-16T15:00:03.539Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=3.158334ms
+time=2026-12-16T15:00:03.543Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=128.443865ms, retry_no=1, max_retries=5" component=events
+time=2026-12-16T15:00:03.543Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=308.037225ms, retry_no=2" component=events
+time=2026-12-16T15:00:03.545Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=341.913901ms" component=events
+time=2026-12-16T15:00:03.547Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.131584ms
+time=2026-12-16T15:00:03.548Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=42.630569ms" component=events
+time=2026-12-16T15:00:03.554Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=657.584µs err="database is locked"
+time=2026-12-16T15:00:03.562Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=29.771143ms" component=events
+time=2026-12-16T15:00:03.562Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.938959ms
+time=2026-12-16T15:00:03.564Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=212.385461ms" component=events
+time=2026-12-16T15:00:03.572Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=3.811625ms
+time=2026-12-16T15:00:03.574Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=77.621127ms, retry_no=1, max_retries=5" component=events
+time=2026-12-16T15:00:03.574Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=193.596303ms" component=events
+time=2026-12-16T15:00:03.579Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=1.001209ms err="database is locked"
+time=2026-12-16T15:00:03.581Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=275.92471ms" component=events
+time=2026-12-16T15:00:03.588Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.862667ms
+time=2026-12-16T15:00:03.598Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=711.657982ms" component=events
+time=2026-12-16T15:00:03.600Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=232.457648ms, retry_no=2" component=events
+time=2026-12-16T15:00:03.601Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.627708ms
+time=2026-12-16T15:00:03.603Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=4, max_retries=5, wait_time=976.836153ms" component=events
+time=2026-12-16T15:00:03.603Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=6.252996ms, retry_no=1" component=events
+time=2026-12-16T15:00:03.604Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=748.348023ms" component=events
+time=2026-12-16T15:00:03.607Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=129.399501ms" component=events
+time=2026-12-16T15:00:03.613Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.862583ms
+time=2026-12-16T15:00:03.618Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=299.192585ms" component=events
+time=2026-12-16T15:00:03.626Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.325083ms
+time=2026-12-16T15:00:03.633Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=608.375µs err="database is locked"
+time=2026-12-16T15:00:03.640Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.6825ms
+time=2026-12-16T15:00:03.649Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.718417ms
+time=2026-12-16T15:00:03.649Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=30.24413ms" component=events
+time=2026-12-16T15:00:03.651Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=623.484918ms" component=events
+time=2026-12-16T15:00:03.657Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=925.833µs err="database is locked"
+time=2026-12-16T15:00:03.661Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=577.359955ms" component=events
+time=2026-12-16T15:00:03.661Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=317.190163ms, retry_no=3" component=events
+time=2026-12-16T15:00:03.661Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=352.612887ms" component=events
+time=2026-12-16T15:00:03.665Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.319958ms
+time=2026-12-16T15:00:03.672Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=564.187463ms" component=events
+time=2026-12-16T15:00:03.673Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.008458ms
+time=2026-12-16T15:00:03.675Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=183.054349ms, retry_no=1" component=events
+time=2026-12-16T15:00:03.683Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=57.494075ms, retry_no=2, max_retries=5" component=events
+time=2026-12-16T15:00:03.685Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=4.63725ms
+time=2026-12-16T15:00:03.690Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=193.147357ms" component=events
+time=2026-12-16T15:00:03.693Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.872541ms
+time=2026-12-16T15:00:03.695Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=420.531626ms" component=events
+time=2026-12-16T15:00:03.700Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=73.002679ms" component=events
+time=2026-12-16T15:00:03.701Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.488667ms
+time=2026-12-16T15:00:03.701Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=198.767957ms" component=events
+time=2026-12-16T15:00:03.705Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=600.892145ms" component=events
+time=2026-12-16T15:00:03.708Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.832417ms
+time=2026-12-16T15:00:03.710Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=182.21297ms, retry_no=1" component=events
+time=2026-12-16T15:00:03.715Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=639.417µs err="database is locked"
+time=2026-12-16T15:00:03.722Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.723667ms
+time=2026-12-16T15:00:03.732Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=50.899354ms" component=events
+time=2026-12-16T15:00:03.745Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=540.300883ms, retry_no=3, max_retries=5" component=events
+time=2026-12-16T15:00:03.751Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=86.086292ms" component=events
+time=2026-12-16T15:00:03.759Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=100.617458ms, retry_no=4" component=events
+time=2026-12-16T15:00:03.762Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=11.484316ms" component=events
+time=2026-12-16T15:00:03.766Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=38.466833ms
+time=2026-12-16T15:00:03.777Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=185.122978ms" component=events
+time=2026-12-16T15:00:03.778Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=6.478334ms
+time=2026-12-16T15:00:03.779Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=446.639032ms, retry_no=3, max_retries=5" component=events
+time=2026-12-16T15:00:03.784Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=56.59839ms" component=events
+time=2026-12-16T15:00:03.786Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=4, max_retries=5, wait_time=1.498785525s" component=events
+time=2026-12-16T15:00:03.786Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=1.547183324s, retry_no=4, max_retries=5" component=events
+time=2026-12-16T15:00:03.786Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.987708ms
+time=2026-12-16T15:00:03.787Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=141.871968ms" component=events
+time=2026-12-16T15:00:03.791Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=212.563808ms" component=events
+time=2026-12-16T15:00:03.792Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=375.332212ms" component=events
+time=2026-12-16T15:00:03.793Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.605917ms
+time=2026-12-16T15:00:03.796Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=91.681088ms" component=events
+time=2026-12-16T15:00:03.797Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=753.461954ms" component=events
+time=2026-12-16T15:00:03.801Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=118.983193ms" component=events
+time=2026-12-16T15:00:03.801Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.322583ms
+time=2026-12-16T15:00:03.808Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=615.095692ms, retry_no=4, max_retries=5" component=events
+time=2026-12-16T15:00:03.815Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.774334ms
+time=2026-12-16T15:00:03.823Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=2.086875ms err="database is locked"
+time=2026-12-16T15:00:03.831Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.046083ms
+time=2026-12-16T15:00:03.837Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=4, max_retries=5, wait_time=515.325698ms" component=events
+time=2026-12-16T15:00:03.840Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=3.192792ms err="database is locked"
+time=2026-12-16T15:00:03.841Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=327.390676ms, retry_no=3, max_retries=5" component=events
+time=2026-12-16T15:00:03.848Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=4, max_retries=5, wait_time=1.239407906s" component=events
+time=2026-12-16T15:00:03.849Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=4, max_retries=5, wait_time=1.430245238s" component=events
+time=2026-12-16T15:00:03.849Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=3.027083ms err="database is locked"
+time=2026-12-16T15:00:03.857Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.915666ms
+time=2026-12-16T15:00:03.864Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=576.770496ms" component=events
+time=2026-12-16T15:00:03.867Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=3.422333ms
+time=2026-12-16T15:00:03.868Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=292.739973ms" component=events
+time=2026-12-16T15:00:03.870Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=280.899225ms, retry_no=4" component=events
+time=2026-12-16T15:00:03.870Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=173.769415ms" component=events
+time=2026-12-16T15:00:03.870Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=4, max_retries=5, wait_time=1.267857784s" component=events
+time=2026-12-16T15:00:03.874Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=5, max_retries=5, wait_time=2.197631691s" component=events
+time=2026-12-16T15:00:03.875Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.529666ms
+time=2026-12-16T15:00:03.877Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=94.506796ms, retry_no=1" component=events
+time=2026-12-16T15:00:03.883Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.390334ms
+time=2026-12-16T15:00:03.884Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=98.535304ms, retry_no=1, max_retries=5" component=events
+time=2026-12-16T15:00:03.890Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=137.672545ms" component=events
+time=2026-12-16T15:00:03.892Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=21.963247ms" component=events
+time=2026-12-16T15:00:03.892Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=3.826292ms
+time=2026-12-16T15:00:03.898Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=17.295518ms" component=events
+time=2026-12-16T15:00:03.898Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=101.74388ms" component=events
+time=2026-12-16T15:00:03.899Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=65.532072ms" component=events
+time=2026-12-16T15:00:03.900Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.059ms
+time=2026-12-16T15:00:03.903Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=35.662313ms" component=events
+time=2026-12-16T15:00:03.908Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.527291ms
+time=2026-12-16T15:00:03.908Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=134.361387ms" component=events
+time=2026-12-16T15:00:03.908Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=154.812475ms" component=events
+time=2026-12-16T15:00:03.915Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=991.417µs err="database is locked"
+time=2026-12-16T15:00:03.922Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=289.219937ms" component=events
+time=2026-12-16T15:00:03.925Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.83875ms
+time=2026-12-16T15:00:03.925Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=4, max_retries=5, wait_time=181.281023ms" component=events
+time=2026-12-16T15:00:03.926Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=437.751325ms" component=events
+time=2026-12-16T15:00:03.928Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=210.047549ms" component=events
+time=2026-12-16T15:00:03.931Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=360.200984ms" component=events
+time=2026-12-16T15:00:03.932Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=4, max_retries=5, wait_time=853.119587ms" component=events
+time=2026-12-16T15:00:03.933Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.633084ms
+time=2026-12-16T15:00:03.933Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=80.35805ms" component=events
+time=2026-12-16T15:00:03.937Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=385.613659ms" component=events
+time=2026-12-16T15:00:03.940Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.62ms
+time=2026-12-16T15:00:03.941Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=2.442481ms" component=events
+time=2026-12-16T15:00:03.946Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=314.655972ms, retry_no=2, max_retries=5" component=events
+time=2026-12-16T15:00:03.950Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=184.018769ms, retry_no=1, max_retries=5" component=events
+time=2026-12-16T15:00:03.950Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.717916ms
+time=2026-12-16T15:00:03.952Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=169.161114ms" component=events
+time=2026-12-16T15:00:03.957Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=798.167µs err="database is locked"
+time=2026-12-16T15:00:03.970Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=4, max_retries=5, wait_time=885.888297ms" component=events
+time=2026-12-16T15:00:03.970Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.841208ms
+time=2026-12-16T15:00:03.975Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=303.426648ms, retry_no=3" component=events
+time=2026-12-16T15:00:03.977Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=64.740352ms" component=events
+time=2026-12-16T15:00:03.978Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.855208ms
+time=2026-12-16T15:00:03.979Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=262.160402ms" component=events
+time=2026-12-16T15:00:03.985Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.297167ms
+time=2026-12-16T15:00:03.986Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=4, max_retries=5, wait_time=696.465994ms" component=events
+time=2026-12-16T15:00:03.988Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=70.851365ms" component=events
+time=2026-12-16T15:00:03.990Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=166.587152ms" component=events
+time=2026-12-16T15:00:03.994Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=167.009961ms" component=events
+time=2026-12-16T15:00:03.994Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.653875ms
+time=2026-12-16T15:00:04.000Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=727.375µs err="database is locked"
+time=2026-12-16T15:00:04.007Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=41.338577ms" component=events
+time=2026-12-16T15:00:04.009Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.248708ms
+time=2026-12-16T15:00:04.010Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=711.675086ms, retry_no=3, max_retries=5" component=events
+time=2026-12-16T15:00:04.017Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=1.915916ms err="database is locked"
+time=2026-12-16T15:00:04.021Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=664.390296ms" component=events
+time=2026-12-16T15:00:04.022Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=232.320493ms" component=events
+time=2026-12-16T15:00:04.024Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.320041ms
+time=2026-12-16T15:00:04.031Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.924167ms
+time=2026-12-16T15:00:04.032Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=170.563431ms" component=events
+time=2026-12-16T15:00:04.035Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=4, max_retries=5, wait_time=405.247771ms" component=events
+time=2026-12-16T15:00:04.037Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.282125ms
+time=2026-12-16T15:00:04.038Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=117.757736ms" component=events
+time=2026-12-16T15:00:04.046Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.802417ms
+time=2026-12-16T15:00:04.046Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=106.813472ms" component=events
+time=2026-12-16T15:00:04.051Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=361.257255ms, retry_no=2, max_retries=5" component=events
+time=2026-12-16T15:00:04.052Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=132.074793ms" component=events
+time=2026-12-16T15:00:04.053Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.748875ms
+time=2026-12-16T15:00:04.053Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=321.291097ms, retry_no=2" component=events
+time=2026-12-16T15:00:04.054Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=82.18911ms, retry_no=1, max_retries=5" component=events
+time=2026-12-16T15:00:04.057Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=4, max_retries=5, wait_time=1.010137685s" component=events
+time=2026-12-16T15:00:04.060Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=37.599747ms, retry_no=1" component=events
+time=2026-12-16T15:00:04.062Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=3.1545ms
+time=2026-12-16T15:00:04.067Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=361.733461ms" component=events
+time=2026-12-16T15:00:04.069Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=323.367316ms" component=events
+time=2026-12-16T15:00:04.070Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=60.588811ms" component=events
+time=2026-12-16T15:00:04.070Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.998209ms
+time=2026-12-16T15:00:04.076Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=872.5µs err="database is locked"
+time=2026-12-16T15:00:04.082Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.282667ms
+time=2026-12-16T15:00:04.088Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=615.083µs err="database is locked"
+time=2026-12-16T15:00:04.094Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.20775ms
+time=2026-12-16T15:00:04.105Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=149.645908ms, retry_no=2, max_retries=5" component=events
+time=2026-12-16T15:00:04.115Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=5, max_retries=5, wait_time=1.090857836s" component=events
+time=2026-12-16T15:00:04.123Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=4, max_retries=5, wait_time=971.810984ms" component=events
+time=2026-12-16T15:00:04.129Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=701.291133ms" component=events
+time=2026-12-16T15:00:04.130Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=4, max_retries=5, wait_time=1.2410586s" component=events
+time=2026-12-16T15:00:04.139Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=34.286667ms
+time=2026-12-16T15:00:04.139Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=173.121684ms, retry_no=2" component=events
+time=2026-12-16T15:00:04.142Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=57.171525ms" component=events
+time=2026-12-16T15:00:04.147Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=397.818312ms" component=events
+time=2026-12-16T15:00:04.147Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=4, max_retries=5, wait_time=367.141257ms" component=events
+time=2026-12-16T15:00:04.147Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=193.120029ms" component=events
+time=2026-12-16T15:00:04.147Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.963208ms
+time=2026-12-16T15:00:04.158Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=1.446108178s, retry_no=5" component=events
+time=2026-12-16T15:00:04.160Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=3.562667ms
+time=2026-12-16T15:00:04.163Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=135.279197ms" component=events
+time=2026-12-16T15:00:04.169Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=2.278875ms
+time=2026-12-16T15:00:04.170Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=2, max_retries=5, wait_time=274.715508ms" component=events
+time=2026-12-16T15:00:04.171Z level=ERROR msg="Error occurred, retrying: database is locked, max_retries=5, wait_time=222.640364ms, retry_no=3" component=events
+time=2026-12-16T15:00:04.171Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=72.87544ms" component=events
+time=2026-12-16T15:00:04.174Z level=ERROR msg="Error occurred, retrying: database is locked, retry_no=3, max_retries=5, wait_time=24.827243ms" component=events
+time=2026-12-16T15:00:04.174Z level=ERROR msg="Error occurred, retrying: database is locked, wait_time=213.790836ms, retry_no=2, max_retries=5" component=events
+time=2026-12-16T15:00:04.177Z level=INFO component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=201 latency=1.540416ms

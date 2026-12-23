@@ -1,0 +1,40 @@
+{
+ "run": "main/k4_case-rbyo_r1_20261223T070732107957Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "SOFTWARE_BUG",
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 3,
+  "proposals": 1,
+  "reads": 0,
+  "faults": 0,
+  "failed_measurements": 0,
+  "unjudged_proposals": 0
+ },
+ "llm": {
+  "cap": 25,
+  "calls": 4,
+  "input": 45714,
+  "output": 2000,
+  "thinking": 0,
+  "total": 47714,
+  "waited_s": 0.0,
+  "cap_reached": false
+ },
+ "gate_copies": 14,
+ "trace": {
+  "target": "none",
+  "trace_id": "f622516f4b934ee490eec965257a0260",
+  "spans": [
+   "llm-01",
+   "llm-02",
+   "llm-03",
+   "llm-04"
+  ]
+ },
+ "seed_sha256_after": "fa5d5ebfdfb99ef178397b177d28efd3fa6c05304d7b7dfc6b24ef30ff13db54",
+ "leaks": [],
+ "seconds": 8.22,
+ "reply": "About your report: \"My task for today is not in the filter.\"\n\nThe cause is a fault in version 2.3.0, not something you set up wrongly.\n\nWhat to do:\n1. Update to version 2.4.0.\n\nWhat else changed on the copy:\n- In \"Due today\", the task \"Call the venue\" is now listed.\n\nWhat we measured, through the API on copies of your data, not in a browser:\n- The problem appeared on every untouched copy.\n- With the steps above it was gone on every copy.\n- What you were trying to do then worked.\n- The rule you ran into stayed the same and was still enforced.\n- Your content was unchanged, and no setting changed besides the ones named.\n- Unrelated examples kept working.\n- Restarting alone did not help.\n- The newer version alone, with the same data and settings, removed the problem.\n\nWhether the solution lasts was not measured.\n"
+}

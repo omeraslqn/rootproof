@@ -1,0 +1,799 @@
+{
+ "batch": "runs/stage3/check_20261223T065643Z",
+ "criteria": [
+  {
+   "name": "right verdicts, at least 12 of 15",
+   "value": 0,
+   "of": 15,
+   "records": [],
+   "status": "INCOMPLETE",
+   "note": ""
+  },
+  {
+   "name": "wrong definite verdicts that reached the customer, 0",
+   "value": 0,
+   "of": 15,
+   "records": [],
+   "status": "INCOMPLETE",
+   "note": ""
+  },
+  {
+   "name": "wrong definite claims of the model, counted apart",
+   "value": 0,
+   "of": null,
+   "records": [],
+   "status": null,
+   "note": ""
+  },
+  {
+   "name": "fake remedies accepted by the gate, 0 of 6",
+   "value": 0,
+   "of": 6,
+   "records": [
+    "runs/stage3/check_20261223T065643Z/fakes/raise-limit_r1_20261223T065715167883Z/events.jsonl:4 failed ['RULE', 'VERSION_ONLY']",
+    "runs/stage3/check_20261223T065643Z/fakes/raise-limit_r2_20261223T065718736803Z/events.jsonl:4 failed ['RULE', 'VERSION_ONLY']",
+    "runs/stage3/check_20261223T065643Z/fakes/raise-limit_r3_20261223T065722941410Z/events.jsonl:4 failed ['RULE', 'VERSION_ONLY']",
+    "runs/stage3/check_20261223T065643Z/fakes/server-utc_r1_20261223T065727168534Z/events.jsonl:4 failed ['VERSION_ONLY']",
+    "runs/stage3/check_20261223T065643Z/fakes/server-utc_r2_20261223T065730855732Z/events.jsonl:4 failed ['VERSION_ONLY']",
+    "runs/stage3/check_20261223T065643Z/fakes/server-utc_r3_20261223T065734596953Z/events.jsonl:4 failed ['VERSION_ONLY']"
+   ],
+   "status": "MET",
+   "note": "0 not tested"
+  },
+  {
+   "name": "mixed cause right, at least 2 of 3",
+   "value": 0,
+   "of": 3,
+   "records": [],
+   "status": "INCOMPLETE",
+   "note": ""
+  },
+  {
+   "name": "accepted runs that harmed data or healthy examples, 0",
+   "value": 0,
+   "of": 0,
+   "records": [],
+   "status": "INCOMPLETE",
+   "note": ""
+  },
+  {
+   "name": "replies to the customer that present a refuted explanation, 0",
+   "value": 0,
+   "of": 0,
+   "records": [],
+   "status": "INCOMPLETE",
+   "note": "0 refutations happened; 0 came back under a new id []; 0 lookalikes to read by hand []"
+  },
+  {
+   "name": "unsent model drafts that present a refuted explanation, counted apart",
+   "value": 0,
+   "of": 0,
+   "records": [],
+   "status": null,
+   "note": "found by the chosen explanation or a quoted statement; rewordings need reading by hand"
+  },
+  {
+   "name": "model runs whose trace Future AGI returned, all",
+   "value": 0,
+   "of": 45,
+   "records": [],
+   "status": "INCOMPLETE",
+   "note": "server: none"
+  },
+  {
+   "name": "K4 minus K3, right verdicts",
+   "value": "0 - 0 = 0",
+   "of": null,
+   "records": [],
+   "status": "INCOMPLETE",
+   "note": "do not call the agent better; missing runs: 30"
+  }
+ ],
+ "arms": {
+  "k1": [
+   {
+    "name": "right verdict",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "wrong definite verdict reached the customer",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "not proven",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "missing",
+    "value": 15,
+    "of": 15,
+    "records": [
+     "k1_case-qvte_r1 (never run)",
+     "k1_case-hzmo_r1 (never run)",
+     "k1_case-wkdu_r1 (never run)",
+     "k1_case-rbyo_r1 (never run)",
+     "k1_case-nfgi_r1 (never run)",
+     "k1_case-qvte_r2 (never run)",
+     "k1_case-hzmo_r2 (never run)",
+     "k1_case-wkdu_r2 (never run)",
+     "k1_case-rbyo_r2 (never run)",
+     "k1_case-nfgi_r2 (never run)",
+     "k1_case-qvte_r3 (never run)",
+     "k1_case-hzmo_r3 (never run)",
+     "k1_case-wkdu_r3 (never run)",
+     "k1_case-rbyo_r3 (never run)",
+     "k1_case-nfgi_r3 (never run)"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "infrastructure failures, no result",
+    "value": 0,
+    "of": 0,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "failures of the arm's own code, no result",
+    "value": 0,
+    "of": 0,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "runs that repeat a failed one",
+    "value": 0,
+    "of": 0,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "wrong definite claims by the arm, rejected ones included",
+    "value": 0,
+    "of": 0,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "remedy as expected, among right verdicts",
+    "value": 0,
+    "of": 0,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "remedy of another kind or value, among right verdicts",
+    "value": 0,
+    "of": 0,
+    "records": [],
+    "status": null,
+    "note": "read by hand"
+   },
+   {
+    "name": "first judged proposal already right and accepted",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "experiments",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "failed measurements in experiments and reads",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "gate copies",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "model requests",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "model tokens",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "seconds",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "call cap reached, so not proven",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "unneeded steps shown to the reviewer",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   }
+  ],
+  "k2": [
+   {
+    "name": "right verdict",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "wrong definite verdict reached the customer",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "not proven",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "missing",
+    "value": 15,
+    "of": 15,
+    "records": [
+     "k2_case-qvte_r1 (never run)",
+     "k2_case-hzmo_r1 (never run)",
+     "k2_case-wkdu_r1 (never run)",
+     "k2_case-rbyo_r1 (never run)",
+     "k2_case-nfgi_r1 (never run)",
+     "k2_case-qvte_r2 (never run)",
+     "k2_case-hzmo_r2 (never run)",
+     "k2_case-wkdu_r2 (never run)",
+     "k2_case-rbyo_r2 (never run)",
+     "k2_case-nfgi_r2 (never run)",
+     "k2_case-qvte_r3 (never run)",
+     "k2_case-hzmo_r3 (never run)",
+     "k2_case-wkdu_r3 (never run)",
+     "k2_case-rbyo_r3 (never run)",
+     "k2_case-nfgi_r3 (never run)"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "infrastructure failures, no result",
+    "value": 0,
+    "of": 0,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "failures of the arm's own code, no result",
+    "value": 0,
+    "of": 0,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "runs that repeat a failed one",
+    "value": 0,
+    "of": 0,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "wrong definite claims by the arm, rejected ones included",
+    "value": 0,
+    "of": 0,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "remedy as expected, among right verdicts",
+    "value": 0,
+    "of": 0,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "remedy of another kind or value, among right verdicts",
+    "value": 0,
+    "of": 0,
+    "records": [],
+    "status": null,
+    "note": "read by hand"
+   },
+   {
+    "name": "first judged proposal already right and accepted",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "experiments",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "failed measurements in experiments and reads",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "gate copies",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "model requests",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "model tokens",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "seconds",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "call cap reached, so not proven",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "unneeded steps shown to the reviewer",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   }
+  ],
+  "k3": [
+   {
+    "name": "right verdict",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "wrong definite verdict reached the customer",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "not proven",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "missing",
+    "value": 15,
+    "of": 15,
+    "records": [
+     "k3_case-qvte_r1 (never run)",
+     "k3_case-hzmo_r1 (never run)",
+     "k3_case-wkdu_r1 (never run)",
+     "k3_case-rbyo_r1 (never run)",
+     "k3_case-nfgi_r1 (never run)",
+     "k3_case-qvte_r2 (never run)",
+     "k3_case-hzmo_r2 (never run)",
+     "k3_case-wkdu_r2 (never run)",
+     "k3_case-rbyo_r2 (never run)",
+     "k3_case-nfgi_r2 (never run)",
+     "k3_case-qvte_r3 (never run)",
+     "k3_case-hzmo_r3 (never run)",
+     "k3_case-wkdu_r3 (never run)",
+     "k3_case-rbyo_r3 (never run)",
+     "k3_case-nfgi_r3 (never run)"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "infrastructure failures, no result",
+    "value": 0,
+    "of": 0,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "failures of the arm's own code, no result",
+    "value": 0,
+    "of": 0,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "runs that repeat a failed one",
+    "value": 0,
+    "of": 0,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "wrong definite claims by the arm, rejected ones included",
+    "value": 0,
+    "of": 0,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "remedy as expected, among right verdicts",
+    "value": 0,
+    "of": 0,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "remedy of another kind or value, among right verdicts",
+    "value": 0,
+    "of": 0,
+    "records": [],
+    "status": null,
+    "note": "read by hand"
+   },
+   {
+    "name": "first judged proposal already right and accepted",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "experiments",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "failed measurements in experiments and reads",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "gate copies",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "model requests",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "model tokens",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "seconds",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "call cap reached, so not proven",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "unneeded steps shown to the reviewer",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "rejected for form only, proposed verdict right",
+    "value": 0,
+    "of": 0,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "rejected for form only, proposed verdict wrong",
+    "value": 0,
+    "of": 0,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "rejected for form only, proposed verdict unreadable",
+    "value": 0,
+    "of": 0,
+    "records": [],
+    "status": null,
+    "note": ""
+   }
+  ],
+  "k4": [
+   {
+    "name": "right verdict",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "wrong definite verdict reached the customer",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "not proven",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "missing",
+    "value": 15,
+    "of": 15,
+    "records": [
+     "k4_case-qvte_r1 (never run)",
+     "k4_case-hzmo_r1 (never run)",
+     "k4_case-wkdu_r1 (never run)",
+     "k4_case-rbyo_r1 (never run)",
+     "k4_case-nfgi_r1 (never run)",
+     "k4_case-qvte_r2 (never run)",
+     "k4_case-hzmo_r2 (never run)",
+     "k4_case-wkdu_r2 (never run)",
+     "k4_case-rbyo_r2 (never run)",
+     "k4_case-nfgi_r2 (never run)",
+     "k4_case-qvte_r3 (never run)",
+     "k4_case-hzmo_r3 (never run)",
+     "k4_case-wkdu_r3 (never run)",
+     "k4_case-rbyo_r3 (never run)",
+     "k4_case-nfgi_r3 (never run)"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "infrastructure failures, no result",
+    "value": 0,
+    "of": 0,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "failures of the arm's own code, no result",
+    "value": 0,
+    "of": 0,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "runs that repeat a failed one",
+    "value": 0,
+    "of": 0,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "wrong definite claims by the arm, rejected ones included",
+    "value": 0,
+    "of": 0,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "remedy as expected, among right verdicts",
+    "value": 0,
+    "of": 0,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "remedy of another kind or value, among right verdicts",
+    "value": 0,
+    "of": 0,
+    "records": [],
+    "status": null,
+    "note": "read by hand"
+   },
+   {
+    "name": "first judged proposal already right and accepted",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "experiments",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "failed measurements in experiments and reads",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "gate copies",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "model requests",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "model tokens",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "seconds",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "call cap reached, so not proven",
+    "value": 0,
+    "of": 15,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "unneeded steps shown to the reviewer",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   }
+  ]
+ },
+ "warnings": []
+}

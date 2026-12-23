@@ -1,0 +1,6 @@
+{"world": "limit_b", "filled": false, "cell": "nothing", "fill_failed": [], "content": [], "undeclared": [], "dump": [], "db": {}, "probe": [true, false, true, true]}
+{"world": "limit_b", "filled": false, "cell": "upgrade", "fill_failed": [], "content": [], "undeclared": [], "dump": [], "db": {}, "probe": [true, false, true, true]}
+{"world": "limit_b", "filled": false, "cell": "cards out", "fill_failed": [], "content": [], "undeclared": [], "dump": ["project[3].view[12].column[10].cards", "project[3].view[12].column[9].cards"], "db": {"task_buckets": {"gone": 2, "new": 2}}, "probe": [false, true, true, true]}
+{"world": "limit_b", "filled": true, "cell": "nothing", "fill_failed": [], "content": [], "undeclared": [], "dump": [], "db": {}, "probe": [true, false, true, true]}
+{"world": "limit_b", "filled": true, "cell": "upgrade", "fill_failed": [], "content": [], "undeclared": [], "dump": [], "db": {}, "probe": [true, false, true, true]}
+{"world": "limit_b", "filled": true, "cell": "cards out", "fill_failed": [], "content": [], "undeclared": [], "dump": ["project[3].view[12].column[10].cards", "project[3].view[12].column[9].cards"], "db": {"task_buckets": {"gone": 2, "new": 2}}, "probe": [false, true, true, true]}

@@ -1,0 +1,127 @@
+
+==> Preflight
+  ✓ Docker daemon reachable
+  ✓ Compose: 5.8.1
+
+==> Configuring .env
+  ✓ .env already exists (existing values preserved)
+  ✓ FUTURE_AGI_TELEMETRY_DISABLED=true written to .env
+  ✓ Mode: Standalone (docker-compose.yml) — pass --distributed for one container per service
+
+==> Checking host ports
+  ✓   FRONTEND_PORT=3000  free
+  ✓   BACKEND_PORT=8000  free
+  ✓   FI_COLLECTOR_OTLP_PORT=4317  free
+  ✓   FI_COLLECTOR_OTLP_HTTP_PORT=4318  free
+  ✓   AGENTCC_GATEWAY_PORT=8090  free
+  ✓   MINIO_API_PORT=9005  free
+
+==> Checking the Docker VM
+  ✓ Docker VM: 7934 MB memory, 10 CPU(s), arm64
+  ✓ Checkout is visible to Docker
+
+==> Telemetry
+  ✓ Telemetry: off in the current Compose configuration (FUTURE_AGI_TELEMETRY_DISABLED). Containers that read it send nothing.
+  Details: https://docs.futureagi.com/docs/self-hosting/configuration/telemetry
+
+==> Pulling images
+ Image futureagi/standalone:v1.68.1 Pulling 
+ Image postgres:16 Pulling 
+ Image clickhouse/clickhouse-server:25.3-alpine Pulling 
+ Image futureagi/standalone:v1.68.1 Pulled 
+ Image postgres:16 Pulled 
+ Image clickhouse/clickhouse-server:25.3-alpine Pulled 
+  ✓ Images pulled
+
+==> Starting the stack
+ Network futureagi_default Creating 
+ Volume futureagi_postgres-data Creating 
+ Volume futureagi_app-data Creating 
+ Volume futureagi_clickhouse-data Creating 
+ Network futureagi_default Created 
+ Volume futureagi_postgres-data Created 
+ Container futureagi-postgres-1 Creating 
+ Volume futureagi_clickhouse-data Created 
+ Container futureagi-clickhouse-1 Creating 
+ Volume futureagi_app-data Created 
+ Container futureagi-postgres-1 Created 
+ Container futureagi-clickhouse-1 Created 
+ Container futureagi-app-1 Creating 
+ Container futureagi-app-1 Created 
+ Container futureagi-clickhouse-1 Starting 
+ Container futureagi-postgres-1 Starting 
+ Container futureagi-clickhouse-1 Started 
+ Container futureagi-clickhouse-1 Waiting 
+ Container futureagi-postgres-1 Started 
+ Container futureagi-postgres-1 Waiting 
+ Container futureagi-clickhouse-1 Healthy 
+ Container futureagi-postgres-1 Healthy 
+ Container futureagi-app-1 Starting 
+ Container futureagi-app-1 Started 
+  ✓ Containers started
+
+==> Waiting for the application to become ready
+  Phase: database migrations (first boot applies 1,100+ migrations and typically takes 10-15 min)
+  Phase: database migrations — migrations in progress (51 migration attempts seen), extending the readiness window (0s elapsed)
+  Phase: database migrations — migrations in progress (251 migration attempts seen), extending the readiness window (6s elapsed)
+  Phase: database migrations — migrations in progress (367 migration attempts seen), extending the readiness window (11s elapsed)
+  Phase: database migrations — migrations in progress (436 migration attempts seen), extending the readiness window (17s elapsed)
+  Phase: database migrations — migrations in progress (520 migration attempts seen), extending the readiness window (23s elapsed)
+  Phase: database migrations — migrations in progress (591 migration attempts seen), extending the readiness window (29s elapsed)
+  Phase: database migrations — migrations in progress (626 migration attempts seen), extending the readiness window (35s elapsed)
+  Phase: database migrations — migrations in progress (651 migration attempts seen), extending the readiness window (42s elapsed)
+  Phase: database migrations — migrations in progress (802 migration attempts seen), extending the readiness window (64s elapsed)
+  Phase: database migrations — migrations in progress (902 migration attempts seen), extending the readiness window (70s elapsed)
+  Phase: database migrations — migrations in progress (959 migration attempts seen), extending the readiness window (75s elapsed)
+  ✓ App container stable for 15s; UI answering on port 3000
+  ✓ Backend healthy at http://localhost:8000
+
+==> Provisioning SQL Workbench ClickHouse principal
+  ✓ Provisioned ClickHouse SQL Workbench principal (futureagi_sql_service)
+  ✓ Telemetry: off in every container of project futureagi.
+
+Future AGI is up
+  Standalone setup: one app container, next to Postgres and ClickHouse
+
+  1. Create your account
+     http://localhost:3000   (a short setup check, then sign-up)
+     Other devices: set VITE_HOST_API=http://<LAN-IP removed>:8000 in .env, then docker compose up -d
+
+  2. Get your API keys
+     In the app: Keys, in the left sidebar  →  http://localhost:3000/dashboard/keys
+     Copy the API key and the secret key.
+
+  3. Send your first trace (on this machine; paste with your keys from step 2)
+
+pip install -U "fi-instrumentation-otel>=1.5.0"
+export FI_API_KEY="<your API key>" FI_SECRET_KEY="<your secret key>" FI_BASE_URL="http://localhost:8000" FI_TRACES_URL="http://localhost:4318"
+python3 - <<'PY'
+from fi_instrumentation import register
+from fi_instrumentation.fi_types import ProjectType
+tracer_provider = register(project_name="my-first-project", project_type=ProjectType.OBSERVE)
+with tracer_provider.get_tracer("quickstart").start_as_current_span("hello-future-agi") as span:
+    span.set_attribute("input.value", "Hello, Future AGI")
+tracer_provider.force_flush()
+PY
+
+     Then open Tracing in the sidebar: my-first-project holds your first span.
+
+  Endpoints
+     UI           http://localhost:3000
+     API          http://localhost:8000
+     Traces       http://localhost:4318  (OTLP/HTTP; this machine only)
+     LLM gateway  http://localhost:8090
+
+  Manage
+     Logs         docker compose logs -f app
+     Stop         docker compose down  (keeps your data)
+     Start        docker compose up -d
+     Upgrade      git pull && ./bin/install
+     Uninstall    ./bin/uninstall  (keeps your data; --wipe-data deletes it)
+     Settings     .env  (every variable: https://docs.futureagi.com/docs/self-hosting/configuration/reference)
+     Install log  /Users/user/devpost/vendor/future-agi/install-20261223-092436.log
+
+  ★ Star us: https://github.com/future-agi/future-agi
+
+exit 0
+Wed Dec 23 09:27:36 +03 2026

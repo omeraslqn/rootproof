@@ -1,0 +1,101 @@
+image vs checkout diff (tests excluded):
+same: tfc/deployment_telemetry
+same: ee/licensing
+same: accounts/utils.py
+same: tfc/temporal/schedules/deployment_telemetry.py
+--- image config.py telemetry_is_disabled
+def telemetry_is_disabled() -> bool:
+    """Whether deployment telemetry is off. Opt-in by default; any off signal wins.
+
+    Off by default when unset. Any explicit off signal (DO_NOT_TRACK other than
+    "0", FUTURE_AGI_TELEMETRY_DISABLED set to a truthy value, or
+    FUTURE_AGI_ANALYTICS set to anything other than an on value) keeps telemetry
+    disabled. Opt in explicitly with FUTURE_AGI_ANALYTICS=true (or 1/yes/on).
+    When off, nothing is sent.
+    """
+    do_not_track = _env("DO_NOT_TRACK")
+    if bool(do_not_track) and do_not_track != "0":
+        return True
+
+    disabled_flag = _env("FUTURE_AGI_TELEMETRY_DISABLED")
+    if disabled_flag in _ON_VALUES:
+        return True
+
+    analytics = _env("FUTURE_AGI_ANALYTICS")
+    if analytics:
+        return analytics not in _ON_VALUES
+
+    # Default off (opt-in): even FUTURE_AGI_TELEMETRY_DISABLED=false does not
+    # implicitly opt in when FUTURE_AGI_ANALYTICS is unset.
+    return True
+
+
+def get_telemetry_interval_hours() -> int:
+--- image minimal payload
+def build_minimal_registration_payload(
+    instance_id: UUID,
+    timestamp: datetime | None = None,
+) -> MinimalRegistrationPayload:
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "instance_id": str(instance_id),
+        "version": get_version(),
+        "deployment_type": detect_deployment_type(),
+        "timestamp": format_utc(timestamp or datetime.now(UTC)),
+        "telemetry_disabled": True,
+    }
+
+
+def build_full_registration_payload(
+--- image ensure_registration / post guards
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/sender.py:160:def ensure_registration() -> tuple[bool, UUID | None]:
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/sender.py-161-    """Returns (is_full_registered, instance_id)."""
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/sender.py-162-    if not is_self_hosted_deployment() or telemetry_is_disabled():
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/sender.py-163-        # Off means nothing is sent, not even a minimal registration.
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/sender.py-164-        return False, None
+--
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/sender.py:259:    if telemetry_is_disabled():
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/sender.py-260-        logger.info(
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/sender.py-261-            "deployment_telemetry_disclosure",
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/sender.py-262-            mode="opt_out",
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/sender.py-263-            sends="nothing",
+--
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/sender.py:395:    if telemetry_is_disabled():
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/sender.py-396-        # Off: clear only this install's buffered work, never another's.
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/sender.py-397-        instance_id = (
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/sender.py-398-            DeploymentTelemetryState.objects.values_list("instance_id", flat=True)
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/sender.py-399-            .order_by("pk")
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/transport.py:78:        if telemetry_is_disabled():
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/transport.py-79-            # Last check before any network call: off means nothing is sent.
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/transport.py-80-            return TelemetryResponse(ok=False)
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/transport.py-81-        body = _encode(payload)
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/transport.py-82-        if len(body) > MAX_PAYLOAD_BYTES:
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/events.py:176:    if telemetry_is_disabled() or not is_self_hosted_deployment():
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/events.py-177-        return 0
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/events.py-178-    with _flush_lock:
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/events.py-179-        with event_flush_lock() as acquired:
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/events.py-180-            if not acquired:
+--
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/events.py:281:    if telemetry_is_disabled() or not is_self_hosted_deployment():
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/events.py-282-        return False
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/events.py-283-    instance_id = _get_cached_instance_id()
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/events.py-284-    if kwargs.get("actor_id") and kwargs.get("actor_type") != "anonymous":
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/events.py-285-        # Callers provide the stable source identifier (user/API-key id), not
+--
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/events.py:299:    if telemetry_is_disabled() or not is_self_hosted_deployment():
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/events.py-300-        return False
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/events.py-301-    if kwargs.get("actor_id") and kwargs.get("actor_type") != "anonymous":
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/events.py-302-        kwargs["actor_id"] = pseudonymous_id(
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/events.py-303-            kwargs["actor_id"], kwargs.get("actor_type", "actor"), instance_id
+--
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/events.py:313:    if telemetry_is_disabled() or not is_self_hosted_deployment():
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/events.py-314-        return False
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/events.py-315-    path = getattr(request, "path", "") or ""
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/events.py-316-    if path.startswith(
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/events.py-317-        ("/telemetry/", "/health", "/ready", "/static/", "/admin/", "/favicon.ico")
+--
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/events.py:388:    if telemetry_is_disabled() or not is_self_hosted_deployment():
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/events.py-389-        return False
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/events.py-390-    return _queue_boot_event_for_instance(get_or_create_telemetry_state().instance_id)
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/events.py-391-
+/private/tmp/claude-501/s/649716099013/scratchpad/img.ieQ6/tfc/deployment_telemetry/events.py-392-

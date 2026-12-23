@@ -1,0 +1,30 @@
+{
+ "run": "check_20261223T065643Z/dummy_case-wkdu_r1_20261223T065654726180Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "NOT_PROVEN",
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 4,
+  "proposals": 2,
+  "reads": 1,
+  "faults": 0,
+  "failed_measurements": 0,
+  "unjudged_proposals": 0
+ },
+ "llm": {
+  "cap": 0,
+  "calls": 0,
+  "cap_reached": false
+ },
+ "gate_copies": 14,
+ "trace": {
+  "target": "none",
+  "trace_id": null,
+  "spans": []
+ },
+ "seed_sha256_after": "8c774068aba151bc2e383020420f1bb987066a75bb7c1218837928d331b08cb5",
+ "leaks": [],
+ "seconds": 7.21,
+ "reply": "About your report: \"My tasks show up like #25.\"\n\nWe looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not help. Nothing was changed in your installation. A person will look at it next.\n"
+}

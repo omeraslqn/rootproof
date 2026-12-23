@@ -1,0 +1,26 @@
+{
+ "run": "dummy/dummy_case-hzmo_r1_20261223T062405374032Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "NOT_PROVEN",
+ "counts": {
+  "experiments": 4,
+  "proposals": 2,
+  "reads": 1,
+  "faults": 0
+ },
+ "llm": {
+  "cap": 0,
+  "calls": 0,
+  "cap_reached": false
+ },
+ "gate_copies": 14,
+ "trace": {
+  "target": "none",
+  "trace_id": null,
+  "spans": []
+ },
+ "seed_sha256_after": "4be7c164143af9a273ef98bde3b6293f26272206141f681af48a5e3353b0a65a",
+ "leaks": [],
+ "seconds": 9.1
+}

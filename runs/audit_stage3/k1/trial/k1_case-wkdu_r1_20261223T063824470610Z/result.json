@@ -1,0 +1,30 @@
+{
+ "run": "trial/k1_case-wkdu_r1_20261223T063824470610Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "TWO_CAUSES",
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 6,
+  "proposals": 1,
+  "reads": 2,
+  "faults": 0,
+  "failed_measurements": 0,
+  "unjudged_proposals": 0
+ },
+ "llm": {
+  "cap": 0,
+  "calls": 0,
+  "cap_reached": false
+ },
+ "gate_copies": 20,
+ "trace": {
+  "target": "none",
+  "trace_id": null,
+  "spans": []
+ },
+ "seed_sha256_after": "1ed0bfbb53f93a73fa30e625ceb82908f2411f3a72a6276539044de8aa228e36",
+ "leaks": [],
+ "seconds": 25.52,
+ "reply": "About your report: \"My tasks show up like #25.\"\n\nThere are two separate causes, and both have to be corrected.\n\nWhat to do:\n1. API call: POST /projects/2 with {\"id\": 2, \"title\": \"Warehouse refit\", \"description\": \"\", \"identifier\": \"WRF\", \"hex_color\": \"\", \"parent_project_id\": 0, \"owner\": {\"id\": 1, \"name\": \"\", \"username\": \"tester\", \"created\": \"2026-12-16T14:00:00Z\", \"updated\": \"2026-12-16T14:00:00Z\"}, \"is_archived\": false, \"background_information\": null, \"background_blur_hash\": \"\", \"is_favorite\": false, \"position\": 131072, \"views\": [{\"id\": 5, \"title\": \"List\", \"project_id\": 2, \"view_kind\": \"list\", \"filter\": {\"s\": \"\", \"sort_by\": null, \"order_by\": null, \"filter\": \"done = false\", \"filter_include_nulls\": false}, \"position\": 100, \"bucket_configuration_mode\": \"none\", \"bucket_configuration\": null, \"default_bucket_id\": 0, \"done_bucket_id\": 0, \"updated\": \"2026-12-16T14:00:00Z\", \"created\": \"2026-12-16T14:00:00Z\"}, {\"id\": 6, \"title\": \"Gantt\", \"project_id\": 2, \"view_kind\": \"gantt\", \"filter\": null, \"position\": 200, \"bucket_configuration_mode\": \"none\", \"bucket_configuration\": null, \"default_bucket_id\": 0, \"done_bucket_id\": 0, \"updated\": \"2026-12-16T14:00:00Z\", \"created\": \"2026-12-16T14:00:00Z\"}, {\"id\": 7, \"title\": \"Table\", \"project_id\": 2, \"view_kind\": \"table\", \"filter\": null, \"position\": 300, \"bucket_configuration_mode\": \"none\", \"bucket_configuration\": null, \"default_bucket_id\": 0, \"done_bucket_id\": 0, \"updated\": \"2026-12-16T14:00:00Z\", \"created\": \"2026-12-16T14:00:00Z\"}, {\"id\": 8, \"title\": \"Kanban\", \"project_id\": 2, \"view_kind\": \"kanban\", \"filter\": null, \"position\": 400, \"bucket_configuration_mode\": \"manual\", \"bucket_configuration\": null, \"default_bucket_id\": 4, \"done_bucket_id\": 6, \"updated\": \"2026-12-16T14:00:00Z\", \"created\": \"2026-12-16T14:00:00Z\"}], \"max_permission\": 0, \"created\": \"2026-12-16T14:00:00Z\", \"updated\": \"2026-12-16T14:00:01Z\"}\n2. Update to version 2.4.0.\n\nWhat we measured, through the API on copies of your data, not in a browser:\n- The problem appeared on every untouched copy.\n- With the steps above it was gone on every copy.\n- What you were trying to do then worked.\n- The rule you ran into stayed the same and was still enforced.\n- Your content was unchanged, and no setting changed besides the ones named.\n- Unrelated examples kept working.\n- Restarting alone did not help.\n- Neither of the two corrections was enough alone.\n- The newer version alone did not remove the problem.\n\nThe problem stayed away when normal use continued on a copy.\n"
+}

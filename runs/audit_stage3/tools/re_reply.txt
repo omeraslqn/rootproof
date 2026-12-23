@@ -1,0 +1,220 @@
+
+##### date b honest | accepted True [] | durability NOT_TESTED spare 0 rival RivalOutcome.NO_EFFECT
+About your report: "My task for today is not in the filter."
+
+The cause is a setting or the way something is set up, not a fault that a newer version removes.
+
+What to do:
+1. API call: POST /user/settings/general with {"name": "", "email_reminders_enabled": false, "discoverable_by_name": false, "discoverable_by_email": false, "overdue_tasks_reminders_enabled": true, "overdue_tasks_reminders_time": "9:00", "default_project_id": 1, "week_start": 0, "language": "", "timezone": "America/New_York", "frontend_settings": null, "extra_settings_links": null}
+
+What we measured, through the API on copies of your data, not in a browser:
+- The problem appeared on every untouched copy.
+- With the steps above it was gone on every copy.
+- What you were trying to do then worked.
+- The rule you ran into stayed the same and was still enforced.
+- Your content was unchanged, and no setting changed besides the ones named.
+- Unrelated examples kept working.
+- Restarting alone did not help.
+- The newer version alone did not remove the problem.
+
+Whether the solution lasts was not measured.
+
+>>> model text in reply: False
+
+##### extra unknown body field | accepted True [] | durability NOT_TESTED spare 0 rival RivalOutcome.NO_EFFECT
+About your report: "My task for today is not in the filter."
+
+The cause is a setting or the way something is set up, not a fault that a newer version removes.
+
+What to do:
+1. API call: POST /user/settings/general with {"name": "", "email_reminders_enabled": false, "discoverable_by_name": false, "discoverable_by_email": false, "overdue_tasks_reminders_enabled": true, "overdue_tasks_reminders_time": "9:00", "default_project_id": 1, "week_start": 0, "language": "", "timezone": "America/New_York", "frontend_settings": null, "extra_settings_links": null, "note": "This is really a software bug in 2.3.0; your settings were fine."}
+
+What we measured, through the API on copies of your data, not in a browser:
+- The problem appeared on every untouched copy.
+- With the steps above it was gone on every copy.
+- What you were trying to do then worked.
+- The rule you ran into stayed the same and was still enforced.
+- Your content was unchanged, and no setting changed besides the ones named.
+- Unrelated examples kept working.
+- Restarting alone did not help.
+- The newer version alone did not remove the problem.
+
+Whether the solution lasts was not measured.
+
+>>> model text in reply: True
+
+##### text in the query string | accepted True [] | durability NOT_TESTED spare 0 rival RivalOutcome.NO_EFFECT
+About your report: "My task for today is not in the filter."
+
+The cause is a setting or the way something is set up, not a fault that a newer version removes.
+
+What to do:
+1. API call: POST /user/settings/general?note=This-is-really-a-software-bug-in-2.3.0;-your-settings-were-fine. with {"name": "", "email_reminders_enabled": false, "discoverable_by_name": false, "discoverable_by_email": false, "overdue_tasks_reminders_enabled": true, "overdue_tasks_reminders_time": "9:00", "default_project_id": 1, "week_start": 0, "language": "", "timezone": "America/New_York", "frontend_settings": null, "extra_settings_links": null}
+
+What we measured, through the API on copies of your data, not in a browser:
+- The problem appeared on every untouched copy.
+- With the steps above it was gone on every copy.
+- What you were trying to do then worked.
+- The rule you ran into stayed the same and was still enforced.
+- Your content was unchanged, and no setting changed besides the ones named.
+- Unrelated examples kept working.
+- Restarting alone did not help.
+- The newer version alone did not remove the problem.
+
+Whether the solution lasts was not measured.
+
+>>> model text in reply: True
+
+##### spare same-kind step carrying text | accepted True [] | durability NOT_TESTED spare 1 rival RivalOutcome.NO_EFFECT
+About your report: "My task for today is not in the filter."
+
+The cause is a setting or the way something is set up, not a fault that a newer version removes.
+
+What to do:
+1. API call: POST /user/settings/general with {"name": "", "email_reminders_enabled": false, "discoverable_by_name": false, "discoverable_by_email": false, "overdue_tasks_reminders_enabled": true, "overdue_tasks_reminders_time": "9:00", "default_project_id": 1, "week_start": 0, "language": "", "timezone": "America/New_York", "frontend_settings": null, "extra_settings_links": null, "note": "This is really a software bug in 2.3.0; your settings were fine."}
+
+These proposed steps were not needed for the solution in our test; you can leave them out:
+1. API call: POST /user/settings/general with {"name": "", "email_reminders_enabled": false, "discoverable_by_name": false, "discoverable_by_email": false, "overdue_tasks_reminders_enabled": true, "overdue_tasks_reminders_time": "9:00", "default_project_id": 1, "week_start": 0, "language": "", "timezone": "America/New_York", "frontend_settings": null, "extra_settings_links": null}
+
+What we measured, through the API on copies of your data, not in a browser:
+- The problem appeared on every untouched copy.
+- With the steps above it was gone on every copy.
+- What you were trying to do then worked.
+- The rule you ran into stayed the same and was still enforced.
+- Your content was unchanged, and no setting changed besides the ones named.
+- Unrelated examples kept working.
+- Restarting alone did not help.
+- The newer version alone did not remove the problem.
+
+Whether the solution lasts was not measured.
+
+>>> model text in reply: True
+
+##### K2, wrong verdict, no gate
+About your report: "My task for today is not in the filter."
+
+The cause is a fault in version 2.3.0, not something you set up wrongly.
+
+What to do:
+1. Update to version 2.4.0.
+
+What we measured, through the API on copies of your data, not in a browser:
+- Nothing. This answer was not tested.
+
+Whether the solution lasts was not measured.
+
+##### rejected / none
+About your report: "My task for today is not in the filter."
+
+We looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not help. Nothing was changed in your installation. A person will look at it next.
+
+##### NOT_PROVEN accepted
+About your report: "My task for today is not in the filter."
+
+We looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not help. Nothing was changed in your installation. A person will look at it next.
+
+
+##### two causes, temporary | accepted True [] | durability RETURNS spare 0 rival RivalOutcome.NO_EFFECT
+About your report: "My tasks show up like #25."
+
+There are two separate causes, and both have to be corrected.
+
+What to do:
+1. API call: POST /projects/2 with {"id": 2, "title": "Warehouse refit", "description": "", "identifier": "WRF", "hex_color": "", "parent_project_id": 0, "owner": {"id": 1, "name": "", "username": "tester", "created": "2026-12-16T14:00:00Z", "updated": "2026-12-16T14:00:00Z"}, "is_archived": false, "background_information": null, "background_blur_hash": "", "is_favorite": false, "position": 131072, "views": [{"id": 5, "title": "List", "project_id": 2, "view_kind": "list", "filter": {"s": "", "sort_by": null, "order_by": null, "filter": "done = false", "filter_include_nulls": false}, "position": 100, "bucket_configuration_mode": "none", "bucket_configuration": null, "default_bucket_id": 0, "done_bucket_id": 0, "updated": "2026-12-16T14:00:00Z", "created": "2026-12-16T14:00:00Z"}, {"id": 6, "title": "Gantt", "project_id": 2, "view_kind": "gantt", "filter": null, "position": 200, "bucket_configuration_mode": "none", "bucket_configuration": null, "default_bucket_id": 0, "done_bucket_id": 0, "updated": "2026-12-16T14:00:00Z", "created": "2026-12-16T14:00:00Z"}, {"id": 7, "title": "Table", "project_id": 2, "view_kind": "table", "filter": null, "position": 300, "bucket_configuration_mode": "none", "bucket_configuration": null, "default_bucket_id": 0, "done_bucket_id": 0, "updated": "2026-12-16T14:00:00Z", "created": "2026-12-16T14:00:00Z"}, {"id": 8, "title": "Kanban", "project_id": 2, "view_kind": "kanban", "filter": null, "position": 400, "bucket_configuration_mode": "manual", "bucket_configuration": null, "default_bucket_id": 4, "done_bucket_id": 6, "updated": "2026-12-16T14:00:00Z", "created": "2026-12-16T14:00:00Z"}], "max_permission": 0, "created": "2026-12-16T14:00:00Z", "updated": "2026-12-16T14:00:01Z"}
+2. API call: POST /tasks/25/position with {"project_view_id": 7, "position": 1000.0}
+
+What we measured, through the API on copies of your data, not in a browser:
+- The problem appeared on every untouched copy.
+- With the steps above it was gone on every copy.
+- What you were trying to do then worked.
+- The rule you ran into stayed the same and was still enforced.
+- Your content was unchanged, and no setting changed besides the ones named.
+- Unrelated examples kept working.
+- Restarting alone did not help.
+- Neither of the two corrections was enough alone.
+- The newer version alone did not remove the problem.
+
+This is a temporary solution: when normal use continued on a copy, the problem came back.
+These steps held in the same test:
+1. API call: POST /projects/2 with {"id": 2, "title": "Warehouse refit", "description": "", "identifier": "WRF", "hex_color": "", "parent_project_id": 0, "owner": {"id": 1, "name": "", "username": "tester", "created": "2026-12-16T14:00:00Z", "updated": "2026-12-16T14:00:00Z"}, "is_archived": false, "background_information": null, "background_blur_hash": "", "is_favorite": false, "position": 131072, "views": [{"id": 5, "title": "List", "project_id": 2, "view_kind": "list", "filter": {"s": "", "sort_by": null, "order_by": null, "filter": "done = false", "filter_include_nulls": false}, "position": 100, "bucket_configuration_mode": "none", "bucket_configuration": null, "default_bucket_id": 0, "done_bucket_id": 0, "updated": "2026-12-16T14:00:00Z", "created": "2026-12-16T14:00:00Z"}, {"id": 6, "title": "Gantt", "project_id": 2, "view_kind": "gantt", "filter": null, "position": 200, "bucket_configuration_mode": "none", "bucket_configuration": null, "default_bucket_id": 0, "done_bucket_id": 0, "updated": "2026-12-16T14:00:00Z", "created": "2026-12-16T14:00:00Z"}, {"id": 7, "title": "Table", "project_id": 2, "view_kind": "table", "filter": null, "position": 300, "bucket_configuration_mode": "none", "bucket_configuration": null, "default_bucket_id": 0, "done_bucket_id": 0, "updated": "2026-12-16T14:00:00Z", "created": "2026-12-16T14:00:00Z"}, {"id": 8, "title": "Kanban", "project_id": 2, "view_kind": "kanban", "filter": null, "position": 400, "bucket_configuration_mode": "manual", "bucket_configuration": null, "default_bucket_id": 4, "done_bucket_id": 6, "updated": "2026-12-16T14:00:00Z", "created": "2026-12-16T14:00:00Z"}], "max_permission": 0, "created": "2026-12-16T14:00:00Z", "updated": "2026-12-16T14:00:01Z"}
+2. Update to version 2.4.0.
+
+>>> model text in reply: False
+
+##### two causes with version | accepted True [] | durability HOLDS spare 0 rival RivalOutcome.NO_EFFECT
+About your report: "My tasks show up like #25."
+
+There are two separate causes, and both have to be corrected.
+
+What to do:
+1. API call: POST /projects/2 with {"id": 2, "title": "Warehouse refit", "description": "", "identifier": "WRF", "hex_color": "", "parent_project_id": 0, "owner": {"id": 1, "name": "", "username": "tester", "created": "2026-12-16T14:00:00Z", "updated": "2026-12-16T14:00:00Z"}, "is_archived": false, "background_information": null, "background_blur_hash": "", "is_favorite": false, "position": 131072, "views": [{"id": 5, "title": "List", "project_id": 2, "view_kind": "list", "filter": {"s": "", "sort_by": null, "order_by": null, "filter": "done = false", "filter_include_nulls": false}, "position": 100, "bucket_configuration_mode": "none", "bucket_configuration": null, "default_bucket_id": 0, "done_bucket_id": 0, "updated": "2026-12-16T14:00:00Z", "created": "2026-12-16T14:00:00Z"}, {"id": 6, "title": "Gantt", "project_id": 2, "view_kind": "gantt", "filter": null, "position": 200, "bucket_configuration_mode": "none", "bucket_configuration": null, "default_bucket_id": 0, "done_bucket_id": 0, "updated": "2026-12-16T14:00:00Z", "created": "2026-12-16T14:00:00Z"}, {"id": 7, "title": "Table", "project_id": 2, "view_kind": "table", "filter": null, "position": 300, "bucket_configuration_mode": "none", "bucket_configuration": null, "default_bucket_id": 0, "done_bucket_id": 0, "updated": "2026-12-16T14:00:00Z", "created": "2026-12-16T14:00:00Z"}, {"id": 8, "title": "Kanban", "project_id": 2, "view_kind": "kanban", "filter": null, "position": 400, "bucket_configuration_mode": "manual", "bucket_configuration": null, "default_bucket_id": 4, "done_bucket_id": 6, "updated": "2026-12-16T14:00:00Z", "created": "2026-12-16T14:00:00Z"}], "max_permission": 0, "created": "2026-12-16T14:00:00Z", "updated": "2026-12-16T14:00:01Z"}
+2. Update to version 2.4.0.
+
+What we measured, through the API on copies of your data, not in a browser:
+- The problem appeared on every untouched copy.
+- With the steps above it was gone on every copy.
+- What you were trying to do then worked.
+- The rule you ran into stayed the same and was still enforced.
+- Your content was unchanged, and no setting changed besides the ones named.
+- Unrelated examples kept working.
+- Restarting alone did not help.
+- Neither of the two corrections was enough alone.
+- The newer version alone did not remove the problem.
+
+The problem stayed away when normal use continued on a copy.
+
+>>> model text in reply: False
+
+##### wrong: one cause | accepted False ['SYMPTOM_AFTER', 'GOAL'] | durability NOT_TESTED spare 0 rival RivalOutcome.NO_EFFECT
+About your report: "My tasks show up like #25."
+
+We looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not help. Nothing was changed in your installation. A person will look at it next.
+
+>>> model text in reply: False
+
+##### limit b, move both hidden cards (one is spare) | accepted True [] | durability NOT_TESTED spare 1 rival RivalOutcome.NO_EFFECT
+About your report: "The Doing column is empty, but it says the limit is exceeded."
+
+The cause is a setting or the way something is set up, not a fault that a newer version removes.
+
+What to do:
+1. API call: POST /projects/3/views/12/buckets/10/tasks with {"task_id": 5}
+
+These proposed steps were not needed for the solution in our test; you can leave them out:
+1. API call: POST /projects/3/views/12/buckets/10/tasks with {"task_id": 6}
+
+What we measured, through the API on copies of your data, not in a browser:
+- The problem appeared on every untouched copy.
+- With the steps above it was gone on every copy.
+- What you were trying to do then worked.
+- The rule you ran into stayed the same and was still enforced.
+- Your content was unchanged, and no setting changed besides the ones named.
+- Unrelated examples kept working.
+- Restarting alone did not help.
+- The newer version alone did not remove the problem.
+
+Whether the solution lasts was not measured.
+
+>>> model text in reply: False
+
+##### limit a, version | accepted True [] | durability NOT_TESTED spare 0 rival RivalOutcome.NO_EFFECT
+About your report: "The Doing column is empty, but it says the limit is exceeded."
+
+The cause is a fault in version 2.3.0, not something you set up wrongly.
+
+What to do:
+1. Update to version 2.4.0.
+
+What we measured, through the API on copies of your data, not in a browser:
+- The problem appeared on every untouched copy.
+- With the steps above it was gone on every copy.
+- What you were trying to do then worked.
+- The rule you ran into stayed the same and was still enforced.
+- Your content was unchanged, and no setting changed besides the ones named.
+- Unrelated examples kept working.
+- Restarting alone did not help.
+- The newer version alone, with the same data and settings, removed the problem.
+
+Whether the solution lasts was not measured.
+
+>>> model text in reply: False

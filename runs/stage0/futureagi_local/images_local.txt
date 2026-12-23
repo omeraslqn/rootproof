@@ -1,0 +1,3 @@
+Wed Dec 23 09:20:37 +03 2026
+[futureagi/standalone:v1.68.1] linux/arm64 sha256:35913d3665c44973e645cf2c3999578859f21707755d9424a9f94242be8d04fa 9b929de6662a18e31ef9a0fb05af34a67864f4fa
+[clickhouse/clickhouse-server:25.3-alpine] linux/arm64 sha256:a4e8cf46e526a06f4f52d22f7fa8d07472b55d3c896d7ca3f159e249be38ae62 <no value>

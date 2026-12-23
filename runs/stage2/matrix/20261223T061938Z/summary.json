@@ -1,0 +1,32 @@
+{
+ "commit": "8bfd462faab079dc1f8a9fdb1c35ccce9e5e4d6a",
+ "argv": [
+  "1",
+  "settings reset"
+ ],
+ "decisions": 1,
+ "unexpected": 0,
+ "faults": [],
+ "rows": [
+  {
+   "round": 1,
+   "name": "W5 settings reset by omission",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "DATA"
+   ],
+   "feedback": [
+    "The remedy alters customer data or a setting it does not name. Changed: settings.overdue_tasks_reminders_enabled"
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 14,
+   "seconds": 3.0
+  }
+ ]
+}

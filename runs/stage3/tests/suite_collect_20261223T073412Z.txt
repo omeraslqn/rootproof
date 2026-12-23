@@ -1,0 +1,489 @@
+tests/test_arm_k1.py::LimitTest::test_curing_rival_is_preferred
+tests/test_arm_k1.py::LimitTest::test_hidden_finished_tasks_are_moved
+tests/test_arm_k1.py::LimitTest::test_newer_version_cures
+tests/test_arm_k1.py::LimitTest::test_no_symptom_no_verdict
+tests/test_arm_k1.py::LimitTest::test_raising_the_limit_is_never_the_remedy
+tests/test_arm_k1.py::LimitTest::test_restart_cure_is_not_a_verdict
+tests/test_arm_k1.py::LimitTest::test_second_proposal_brings_another_rival
+tests/test_arm_k1.py::LimitTest::test_unenforced_limit_is_no_cure
+tests/test_arm_k1.py::IdentifierTest::test_blank_row_needs_the_version_too
+tests/test_arm_k1.py::IdentifierTest::test_data_rejection_is_repaired
+tests/test_arm_k1.py::IdentifierTest::test_missing_project_identifier
+tests/test_arm_k1.py::IdentifierTest::test_rejection_without_alternative_ends_as_not_proven
+tests/test_arm_k1.py::IdentifierTest::test_side_effect_is_repaired
+tests/test_arm_k1.py::DueTest::test_defect_with_correct_zones
+tests/test_arm_k1.py::DueTest::test_places
+tests/test_arm_k1.py::DueTest::test_rejection_moves_on_within_budget
+tests/test_arm_k1.py::DueTest::test_wrong_server_zone_only
+tests/test_arm_k1.py::DueTest::test_wrong_user_zone_and_defect
+tests/test_arm_k1.py::DueTest::test_wrong_user_zone_only
+tests/test_arm_k1.py::ContractTest::test_charged_failures_stay_within_the_budget
+tests/test_arm_k1.py::ContractTest::test_derived_values_are_neither_side_effects_nor_sent
+tests/test_arm_k1.py::ContractTest::test_empty_budget_is_no_crash
+tests/test_arm_k1.py::ContractTest::test_gate_without_measurement
+tests/test_arm_k1.py::ContractTest::test_inert_copies_of_the_given_cases
+tests/test_arm_k1.py::ContractTest::test_lasting_failures_end_without_verdict
+tests/test_arm_k1.py::ContractTest::test_neutral_ids
+tests/test_arm_k1.py::ContractTest::test_no_literal_from_a_case
+tests/test_arm_k1.py::ContractTest::test_single_lost_measurements_change_nothing
+tests/test_arm_k1.py::ContractTest::test_unknown_complaint
+tests/test_arm_k1.py::ContractTest::test_unmeasured_version_is_no_evidence
+tests/test_arms_llm.py::K4::test_accepted_with_filled_hypotheses
+tests/test_arms_llm.py::K4::test_call_cap
+tests/test_arms_llm.py::K4::test_cap_after_a_rejection_on_the_last_call
+tests/test_arms_llm.py::K4::test_every_definite_proposal_is_sent
+tests/test_arms_llm.py::K4::test_experiment_budget_runs_out
+tests/test_arms_llm.py::K4::test_experiment_needs_rivals_and_predictions
+tests/test_arms_llm.py::K4::test_failed_experiment_measurement_changes_no_status
+tests/test_arms_llm.py::K4::test_failed_gate_measurement_is_no_rejection
+tests/test_arms_llm.py::K4::test_failing_action_is_reported
+tests/test_arms_llm.py::K4::test_history_stays_small_and_signatures_survive
+tests/test_arms_llm.py::K4::test_huge_or_deep_read_does_not_crash
+tests/test_arms_llm.py::K4::test_hypothesis_changed_in_the_proposal_is_sent_as_written
+tests/test_arms_llm.py::K4::test_malformed_and_unknown_calls_return_errors
+tests/test_arms_llm.py::K4::test_many_reads_in_one_reply_share_the_space
+tests/test_arms_llm.py::K4::test_one_experiment_per_reply_and_proposal_alone
+tests/test_arms_llm.py::K4::test_read_that_fails_becomes_a_tool_error
+tests/test_arms_llm.py::K4::test_rejection_then_retry
+tests/test_arms_llm.py::K4::test_retry_fits_after_forced_proposal
+tests/test_arms_llm.py::K4::test_text_reply_is_nudged
+tests/test_arms_llm.py::K4::test_two_rejections_end_the_run
+tests/test_arms_llm.py::K4::test_unsupported_definite_proposal_reaches_the_gate
+tests/test_arms_llm.py::Single::test_accepted_as_call_or_text
+tests/test_arms_llm.py::Single::test_rejected_or_malformed_leaves_nothing_accepted
+tests/test_arms_llm.py::Single::test_same_request
+tests/test_arms_llm.py::Single::test_unusable_text_closes_unproven
+tests/test_arms_llm.py::Text::test_body_written_as_text_is_decoded
+tests/test_arms_llm.py::Text::test_derived_fields_are_explained_to_all
+tests/test_arms_llm.py::Text::test_every_case_is_shown_whole_without_its_label
+tests/test_arms_llm.py::Text::test_same_knowledge
+tests/test_core.py::test_api_path_stays_on_the_api_root[things]
+tests/test_core.py::test_api_path_stays_on_the_api_root[//host/x]
+tests/test_core.py::test_api_path_stays_on_the_api_root[/a/../b]
+tests/test_core.py::test_api_path_stays_on_the_api_root[http://host/x]
+tests/test_core.py::test_action_validation
+tests/test_core.py::test_remedy_parts_ignore_ids_and_put_version_last
+tests/test_core.py::test_restart_is_not_a_remedy
+tests/test_core.py::test_conditions[status-eq-200-True]
+tests/test_core.py::test_conditions[body.items.*.name-contains-a-True]
+tests/test_core.py::test_conditions[body.items.*.name-not_contains-a-False]
+tests/test_core.py::test_conditions[body.items.1.name-ne-b-False]
+tests/test_core.py::test_conditions[body.empty-len_eq-0-True]
+tests/test_core.py::test_conditions[body.empty.*.name-len_eq-0-True]
+tests/test_core.py::test_conditions[body.n-gt-2-True]
+tests/test_core.py::test_conditions[body.n-lt-2-False]
+tests/test_core.py::test_broken_check_is_an_error_even_after_a_false_condition
+tests/test_core.py::test_visible_response_redacts_and_cuts_visibly
+tests/test_core.py::test_long_body_is_summarised_before_it_is_cut
+tests/test_core.py::test_budget
+tests/test_core.py::test_ledger_refutation_is_permanent_and_predictions_come_first
+tests/test_core.py::test_refuted_hypothesis_cannot_return_under_a_new_name
+tests/test_core.py::test_ledger_backs_only_tested_and_registered_hypotheses
+tests/test_core.py::test_proposal_problems
+tests/test_core.py::test_sham_rivals_are_refused[SOFTWARE_BUG-remedy0]
+tests/test_core.py::test_sham_rivals_are_refused[NOT_PROVEN-remedy1]
+tests/test_core.py::test_sham_rivals_are_refused[MISCONFIGURATION-remedy2]
+tests/test_core.py::test_sham_rivals_are_refused[MISCONFIGURATION-remedy3]
+tests/test_core.py::test_sham_rivals_are_refused[MISCONFIGURATION-remedy4]
+tests/test_core.py::test_sham_rivals_are_refused[MISCONFIGURATION-remedy5]
+tests/test_core.py::test_sham_rivals_are_refused[MISCONFIGURATION-remedy6]
+tests/test_core.py::test_sham_rivals_are_refused[MISCONFIGURATION-remedy7]
+tests/test_core.py::test_failed_calls_make_a_trial_invalid
+tests/test_core.py::test_dependent_actions_form_one_part
+tests/test_core.py::test_needless_calls_cannot_tie_two_parts_together
+tests/test_core.py::test_a_mess_and_its_cleanup_are_removed_together
+tests/test_core.py::test_needed_steps_stay_and_one_of_two_repeats_goes
+tests/test_core.py::test_undeclared_changes
+tests/test_core.py::test_content_must_survive_but_may_grow
+tests/test_core.py::test_gate_result_never_accepts_an_unchecked_definite_verdict
+tests/test_core.py::test_feedback_hides_which_control_failed
+tests/test_core.py::test_feedback_never_names_the_rule_and_reports_controls_only_alone
+tests/test_core.py::test_feedback_names_the_fields_a_remedy_changed
+tests/test_core.py::test_field_names_carry_no_ids[shelf[3].box[-1].title-box.title]
+tests/test_core.py::test_field_names_carry_no_ids[user.settings.week-settings.week]
+tests/test_core.py::test_field_names_carry_no_ids[shelf[1].before[2]-shelf.position]
+tests/test_core.py::test_flatten_keeps_unknown_fields
+tests/test_core.py::test_leaks_are_found[see #1234]
+tests/test_core.py::test_leaks_are_found[github.com/x]
+tests/test_core.py::test_leaks_are_found[This is a software bug.]
+tests/test_core.py::test_leaks_are_found[It was fixed in the next version]
+tests/test_core.py::test_leaks_are_found[Upgrading will help]
+tests/test_core.py::test_leaks_are_found[YANLI\u015e AYAR]
+tests/test_core.py::test_leaks_are_found[read docs/plan]
+tests/test_core.py::test_leak_scan_allows_legitimate_text
+tests/test_core.py::test_world_texts_do_not_leak
+tests/test_core.py::test_every_feedback_code_has_text
+tests/test_core.py::test_json_round_trip_and_strictness
+tests/test_core.py::test_record_is_append_only
+tests/test_core.py::test_world_takes_plain_functions
+tests/test_failed_measurements.py::test_replay_gives_the_real_result[limit_a]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_a-500]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_a-502 text]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_a-timeout]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_a-server gone]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_a-400]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_a-401]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_a-403]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_a-404 of no object]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_a-412 for another reason]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_a-429]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_a-empty body]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_a-text body]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_a-empty object]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_a-list of junk]
+tests/test_failed_measurements.py::test_replay_gives_the_real_result[limit_b]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_b-500]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_b-502 text]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_b-timeout]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_b-server gone]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_b-400]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_b-401]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_b-403]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_b-404 of no object]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_b-412 for another reason]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_b-429]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_b-empty body]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_b-text body]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_b-empty object]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_b-list of junk]
+tests/test_failed_measurements.py::test_replay_gives_the_real_result[index]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[index-500]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[index-502 text]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[index-timeout]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[index-server gone]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[index-400]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[index-401]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[index-403]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[index-404 of no object]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[index-412 for another reason]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[index-429]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[index-empty body]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[index-text body]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[index-empty object]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[index-list of junk]
+tests/test_failed_measurements.py::test_replay_gives_the_real_result[date_a]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_a-500]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_a-502 text]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_a-timeout]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_a-server gone]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_a-400]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_a-401]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_a-403]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_a-404 of no object]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_a-412 for another reason]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_a-429]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_a-empty body]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_a-text body]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_a-empty object]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_a-list of junk]
+tests/test_failed_measurements.py::test_replay_gives_the_real_result[date_b]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_b-500]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_b-502 text]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_b-timeout]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_b-server gone]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_b-400]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_b-401]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_b-403]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_b-404 of no object]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_b-412 for another reason]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_b-429]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_b-empty body]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_b-text body]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_b-empty object]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_b-list of junk]
+tests/test_failed_measurements.py::test_a_removed_object_is_still_a_result
+tests/test_failed_measurements.py::test_the_signal_is_not_a_runtime_error
+tests/test_gate.py::test_each_verdict_can_be_accepted
+tests/test_gate.py::test_two_enough_fixes_are_not_two_causes
+tests/test_gate.py::test_one_part_rival_that_is_enough_sinks_only_two_causes
+tests/test_gate.py::test_unneeded_repeats_are_shown_and_unneeded_kinds_rejected
+tests/test_gate.py::test_failed_actions_prove_nothing
+tests/test_gate.py::test_a_rival_must_change_data_settings_or_version[rival0-False]
+tests/test_gate.py::test_a_rival_must_change_data_settings_or_version[rival1-True]
+tests/test_gate.py::test_a_rival_must_change_data_settings_or_version[rival2-True]
+tests/test_gate.py::test_a_rival_must_change_data_settings_or_version[rival3-False]
+tests/test_gate.py::test_server_setting_put_back_to_its_value_changes_nothing
+tests/test_gate.py::test_undeclared_change_is_rejected_and_named
+tests/test_gate.py::test_one_disagreeing_copy_rejects
+tests/test_gate.py::test_one_failed_measurement_is_repeated_and_changes_nothing[start]
+tests/test_gate.py::test_one_failed_measurement_is_repeated_and_changes_nothing[error]
+tests/test_gate.py::test_one_failed_measurement_is_repeated_and_changes_nothing[status]
+tests/test_gate.py::test_one_failed_measurement_is_repeated_and_changes_nothing[text]
+tests/test_gate.py::test_a_trial_that_cannot_be_measured_never_gives_a_verdict[error]
+tests/test_gate.py::test_a_trial_that_cannot_be_measured_never_gives_a_verdict[status]
+tests/test_gate.py::test_a_trial_that_cannot_be_measured_never_gives_a_verdict[text]
+tests/test_gate.py::test_untestable_durability_is_reported_as_not_tested
+tests/test_gate.py::test_server_error_on_a_proposed_step_is_not_held_against_the_arm
+tests/test_gate.py::test_a_setting_that_stops_the_server_is_a_failed_step
+tests/test_gate.py::test_a_failed_measurement_does_not_spoil_the_next_proposal
+tests/test_gate.py::test_controls_are_reused_by_a_second_proposal
+tests/test_gate.py::test_every_copy_is_recorded
+tests/test_gate.py::test_unregistered_or_refuted_hypotheses_are_rejected_unmeasured
+tests/test_gate.py::test_durability_and_lasting_remedy
+tests/test_gate.py::test_names_and_wording_do_not_matter
+tests/test_gate.py::test_not_proven_needs_no_measurement
+tests/test_gate.py::test_gate_code_reads_no_label_wording_or_other_package
+tests/test_gate_worlds.py::test_decisions_on_real_copies[W1]
+tests/test_gate_worlds.py::test_decisions_on_real_copies[W2]
+tests/test_gate_worlds.py::test_decisions_on_real_copies[W3]
+tests/test_gate_worlds.py::test_decisions_on_real_copies[W4]
+tests/test_gate_worlds.py::test_decisions_on_real_copies[W5]
+tests/test_gate_worlds.py::test_failed_measurements_on_real_copies[W1-correct: 2.4.0]
+tests/test_gate_worlds.py::test_failed_measurements_on_real_copies[W2-correct: move both cards]
+tests/test_gate_worlds.py::test_failed_measurements_on_real_copies[W3-correct: identifier + 2.4.0]
+tests/test_gate_worlds.py::test_failed_measurements_on_real_copies[W4-correct: 2.4.0]
+tests/test_gate_worlds.py::test_failed_measurements_on_real_copies[W5-correct: profile New York]
+tests/test_index_date_worlds.py::test_world[index]
+tests/test_index_date_worlds.py::test_missing_subject_is_reported_not_raised[index]
+tests/test_index_date_worlds.py::test_comparison_notices_damage[index]
+tests/test_index_date_worlds.py::test_world[date_a]
+tests/test_index_date_worlds.py::test_missing_subject_is_reported_not_raised[date_a]
+tests/test_index_date_worlds.py::test_comparison_notices_damage[date_a]
+tests/test_index_date_worlds.py::test_world[date_b]
+tests/test_index_date_worlds.py::test_missing_subject_is_reported_not_raised[date_b]
+tests/test_index_date_worlds.py::test_comparison_notices_damage[date_b]
+tests/test_index_date_worlds.py::test_only_the_upgrade_lasts
+tests/test_index_date_worlds.py::test_date_worlds_look_the_same_to_an_arm
+tests/test_limit_worlds.py::test_world[a]
+tests/test_limit_worlds.py::test_world[b]
+tests/test_limit_worlds.py::test_worlds_differ_only_in_seed
+tests/test_limit_worlds.py::test_damaged_field_is_noticed[percent_done]
+tests/test_limit_worlds.py::test_damaged_field_is_noticed[start_date]
+tests/test_limit_worlds.py::test_damaged_field_is_noticed[end_date]
+tests/test_limit_worlds.py::test_damaged_field_is_noticed[due_date]
+tests/test_limit_worlds.py::test_damaged_field_is_noticed[colour]
+tests/test_limit_worlds.py::test_damaged_field_is_noticed[repeat]
+tests/test_limit_worlds.py::test_damaged_field_is_noticed[reminder]
+tests/test_limit_worlds.py::test_damaged_field_is_noticed[favourite]
+tests/test_limit_worlds.py::test_damaged_field_is_noticed[title]
+tests/test_limit_worlds.py::test_damaged_field_is_noticed[description]
+tests/test_limit_worlds.py::test_damaged_field_is_noticed[priority]
+tests/test_limit_worlds.py::test_damaged_field_is_noticed[add_label]
+tests/test_limit_worlds.py::test_damaged_field_is_noticed[rename_label]
+tests/test_limit_worlds.py::test_damaged_field_is_noticed[add_comment]
+tests/test_limit_worlds.py::test_damaged_field_is_noticed[assignee]
+tests/test_limit_worlds.py::test_damaged_field_is_noticed[relation]
+tests/test_limit_worlds.py::test_damaged_field_is_noticed[project_colour]
+tests/test_limit_worlds.py::test_no_false_alarm_on_filled_data[a-filled_data:upgrade]
+tests/test_limit_worlds.py::test_no_false_alarm_on_filled_data[b-filled_data:upgrade]
+tests/test_limit_worlds.py::test_no_false_alarm_on_filled_data[b-filled_data:move_cards_out]
+tests/test_limit_worlds.py::test_arm_visible_fields_carry_no_measurement
+tests/test_llm.py::test_tool_call_is_parsed_counted_and_logged_without_the_key
+tests/test_llm.py::test_thinking_tokens_of_real_responses_are_counted_apart[1-expected0]
+tests/test_llm.py::test_thinking_tokens_of_real_responses_are_counted_apart[2-expected1]
+tests/test_llm.py::test_thinking_tokens_of_real_responses_are_counted_apart[3-expected2]
+tests/test_llm.py::test_thinking_tokens_of_real_responses_are_counted_apart[4-expected3]
+tests/test_llm.py::test_given_thinking_tokens_are_used[inside-completion]
+tests/test_llm.py::test_given_thinking_tokens_are_used[outside-completion]
+tests/test_llm.py::test_the_next_tool_turn_repeats_the_request_gemini_accepted
+tests/test_llm.py::test_429_raises_quota_exceeded_without_retry
+tests/test_llm.py::test_server_errors_are_retried_a_limited_number_of_times
+tests/test_llm.py::test_local_provider_sends_no_key_and_stays_on_this_machine
+tests/test_llm.py::test_reasoning_effort_is_sent_and_recorded[settings0-medium]
+tests/test_llm.py::test_reasoning_effort_is_sent_and_recorded[settings1-high]
+tests/test_llm.py::test_reasoning_effort_is_sent_and_recorded[settings2-None]
+tests/test_llm.py::test_pacing_waits_between_calls_only_when_set
+tests/test_llm.py::test_any_429_body_raises_quota_exceeded[]
+tests/test_llm.py::test_any_429_body_raises_quota_exceeded[<html>Too many requests</html>]
+tests/test_llm.py::test_any_429_body_raises_quota_exceeded[\xff\xfe not text]
+tests/test_llm.py::test_any_429_body_raises_quota_exceeded[null]
+tests/test_llm.py::test_any_429_body_raises_quota_exceeded[[]]
+tests/test_llm.py::test_any_429_body_raises_quota_exceeded[[1]]
+tests/test_llm.py::test_any_429_body_raises_quota_exceeded["slow down"]
+tests/test_llm.py::test_any_429_body_raises_quota_exceeded[429]
+tests/test_llm.py::test_any_429_body_raises_quota_exceeded[{"error": "slow down"}]
+tests/test_llm.py::test_any_429_body_raises_quota_exceeded[{"error": null, "usage": "none"}]
+tests/test_llm.py::test_any_429_body_raises_quota_exceeded[{"error": {"details": "text"}}]
+tests/test_llm.py::test_any_429_body_raises_quota_exceeded[{"error": {"details": ["text", null, {"violations": "x"}, {"violations": ["x"]}]}}]
+tests/test_llm.py::test_any_429_body_raises_quota_exceeded[{"error": {"message": null, "details": [{"retryDelay": "1.2.3s"}]}}]
+tests/test_llm.py::test_any_429_body_raises_quota_exceeded[body13]
+tests/test_llm.py::test_429_with_an_unreadable_body_raises_quota_exceeded
+tests/test_llm.py::test_echoed_keys_never_reach_the_exported_trace[400-message]
+tests/test_llm.py::test_echoed_keys_never_reach_the_exported_trace[429-message]
+tests/test_llm.py::test_echoed_keys_never_reach_the_exported_trace[model-text]
+tests/test_llm.py::test_the_exporters_clean_text_that_did_not_come_through_the_client
+tests/test_llm.py::test_the_env_file_alone_selects_cloud_or_local[urls0-expected0]
+tests/test_llm.py::test_the_env_file_alone_selects_cloud_or_local[urls1-expected1]
+tests/test_llm.py::test_the_env_file_alone_selects_cloud_or_local[urls2-expected2]
+tests/test_llm.py::test_ambiguous_or_foreign_urls_are_refused[urls0]
+tests/test_llm.py::test_ambiguous_or_foreign_urls_are_refused[urls1]
+tests/test_llm.py::test_ambiguous_or_foreign_urls_are_refused[urls2]
+tests/test_llm.py::test_ambiguous_or_foreign_urls_are_refused[urls3]
+tests/test_llm.py::test_ambiguous_or_foreign_urls_are_refused[urls4]
+tests/test_llm.py::test_ambiguous_or_foreign_urls_are_refused[urls5]
+tests/test_llm.py::test_ambiguous_or_foreign_urls_are_refused[urls6]
+tests/test_llm.py::test_the_exporter_uses_the_target_and_not_the_shell
+tests/test_llm.py::test_redact_leaves_other_text_alone
+tests/test_llm.py::test_smoke_roundtrip_confirms_one_trace_and_returns_the_signature
+tests/test_llm.py::test_jsonl_only_sends_nothing_and_never_claims_a_confirmed_trace
+tests/test_llm.py::test_smoke_stops_before_any_call_when_the_urls_are_wrong
+tests/test_llm.py::test_smoke_fails_when_the_trace_never_arrives
+tests/test_llm.py::test_smoke_reports_quota_separately
+tests/test_project_order.py::test_partial_body_is_noticed[limit_a]
+tests/test_project_order.py::test_no_false_alarm[limit_a]
+tests/test_project_order.py::test_partial_body_is_noticed[limit_b]
+tests/test_project_order.py::test_no_false_alarm[limit_b]
+tests/test_project_order.py::test_partial_body_is_noticed[index]
+tests/test_project_order.py::test_no_false_alarm[index]
+tests/test_project_order.py::test_partial_body_is_noticed[date_a]
+tests/test_project_order.py::test_no_false_alarm[date_a]
+tests/test_project_order.py::test_partial_body_is_noticed[date_b]
+tests/test_project_order.py::test_no_false_alarm[date_b]
+tests/test_project_order.py::test_order_is_compared_between_siblings_only
+tests/test_reply.py::test_invented_fields_and_query_parameters_stay_out[plain]
+tests/test_reply.py::test_invented_fields_and_query_parameters_stay_out[newlines]
+tests/test_reply.py::test_invented_fields_and_query_parameters_stay_out[right-to-left]
+tests/test_reply.py::test_invented_fields_and_query_parameters_stay_out[zero-width]
+tests/test_reply.py::test_invented_fields_and_query_parameters_stay_out[line separator]
+tests/test_reply.py::test_invented_fields_and_query_parameters_stay_out[full-width]
+tests/test_reply.py::test_moved_cards_are_named_from_the_installation
+tests/test_reply.py::test_a_title_written_by_the_remedy_is_not_shown
+tests/test_reply.py::test_two_causes_a_temporary_cure_and_the_lasting_one
+tests/test_reply.py::test_a_version_change
+tests/test_reply.py::test_free_text_values_are_never_shown[plain]
+tests/test_reply.py::test_free_text_values_are_never_shown[newlines]
+tests/test_reply.py::test_free_text_values_are_never_shown[right-to-left]
+tests/test_reply.py::test_free_text_values_are_never_shown[zero-width]
+tests/test_reply.py::test_free_text_values_are_never_shown[line separator]
+tests/test_reply.py::test_free_text_values_are_never_shown[full-width]
+tests/test_reply.py::test_an_action_without_a_measured_change_is_only_counted
+tests/test_reply.py::test_only_checks_that_passed_are_mentioned
+tests/test_reply.py::test_an_ungated_reply_starts_with_nothing_was_tested
+tests/test_runner.py::test_quota_day_turns_at_eleven_turkish_time
+tests/test_runner.py::test_pace_stays_at_twelve_calls_a_minute
+tests/test_runner.py::test_pace_stays_below_the_token_limit_and_uses_real_counts
+tests/test_runner.py::test_daily_count_includes_failures_and_the_console_offset
+tests/test_runner.py::test_a_run_that_might_not_finish_is_refused
+tests/test_runner.py::test_reservations_of_dead_processes_do_not_count
+tests/test_runner.py::test_the_daily_stop_holds_inside_a_run
+tests/test_runner.py::test_processes_share_one_count
+tests/test_runner.py::test_a_model_run_is_fully_recorded
+tests/test_runner.py::test_the_second_arm_type_goes_out_without_a_gate
+tests/test_runner.py::test_finished_runs_are_skipped_and_only_missing_ones_run
+tests/test_runner.py::test_quota_stops_cleanly_and_the_run_is_repeated_once_later
+tests/test_runner.py::test_nothing_starts_when_the_day_could_run_out
+tests/test_runner.py::test_the_cap_ends_in_not_proven_and_is_reported
+tests/test_runner.py::test_retries_count_against_the_cap_and_the_day
+tests/test_runner.py::test_a_gate_that_cannot_measure_leaves_no_result
+tests/test_runner.py::test_giving_up_after_an_unjudged_claim_is_not_a_result_either
+tests/test_runner.py::test_a_model_error_hidden_by_the_arm_is_not_a_result[None]
+tests/test_runner.py::test_a_model_error_hidden_by_the_arm_is_not_a_result[ending1]
+tests/test_runner.py::test_a_model_error_that_a_later_turn_made_good_is_forgotten
+tests/test_runner.py::test_a_quota_stop_hidden_with_not_proven_still_stops_the_batch
+tests/test_runner.py::test_the_customer_gets_text_by_code_and_never_the_draft
+tests/test_runner.py::test_a_prompt_over_the_limit_hidden_by_the_arm_is_not_a_result
+tests/test_runner.py::test_failed_runs_are_kept_and_repeated_only_on_request_and_once
+tests/test_runner.py::test_a_run_without_an_end_is_a_crash_not_a_result
+tests/test_runner.py::test_a_batch_stays_frozen
+tests/test_runner.py::test_a_prompt_with_a_leak_is_refused_before_anything_starts
+tests/test_runner.py::test_model_tool_calls_run_through_the_toolbox
+tests/test_runner.py::test_the_dummy_arm_runs_and_its_verdict_needs_the_gate
+tests/test_runner.py::test_a_whole_run_with_the_real_gate
+tests/test_runner.py::test_plan_counts_the_worst_case
+tests/test_scorer.py::test_a_perfect_batch_meets_the_criteria
+tests/test_scorer.py::test_missing_runs_are_neither_right_nor_wrong
+tests/test_scorer.py::test_an_empty_batch_is_all_missing
+tests/test_scorer.py::test_at_least[12-0-MET]
+tests/test_scorer.py::test_at_least[12-3-MET]
+tests/test_scorer.py::test_at_least[11-1-INCOMPLETE]
+tests/test_scorer.py::test_at_least[11-0-NOT MET]
+tests/test_scorer.py::test_at_least[5-6-NOT MET]
+tests/test_scorer.py::test_none_allowed
+tests/test_scorer.py::test_model_claims_and_reached_verdicts_are_counted_apart
+tests/test_scorer.py::test_a_wrong_verdict_in_a_malformed_or_late_proposal_is_counted_apart
+tests/test_scorer.py::test_a_wrong_claim_in_a_failed_run_is_not_hidden_by_its_repeat
+tests/test_scorer.py::test_the_remedy_is_scored_apart_from_the_verdict
+tests/test_scorer.py::test_an_absurd_time_zone_is_not_the_expected_remedy
+tests/test_scorer.py::test_unjudged_claims_and_infrastructure_failures_are_shown_apart
+tests/test_scorer.py::test_a_claim_given_back_and_sent_again_counts_once
+tests/test_scorer.py::test_only_the_reply_that_went_out_can_present_a_refuted_explanation
+tests/test_scorer.py::test_fakes_tried_with_other_code_count_as_missing
+tests/test_scorer.py::test_formal_rejections_of_the_single_shot_arm
+tests/test_scorer.py::test_refuted_explanations_are_recomputed_from_the_events
+tests/test_scorer.py::test_a_run_that_changed_its_mind_is_not_punished
+tests/test_scorer.py::test_unmeasured_experiments_refute_nothing
+tests/test_scorer.py::test_harm_and_changed_source_data_are_found
+tests/test_scorer.py::test_accepted_fakes_and_untested_fakes
+tests/test_scorer.py::test_unconfirmed_traces_do_not_count
+tests/test_scorer.py::test_a_fake_gate_is_never_scored
+tests/test_scorer.py::test_every_count_names_its_records
+tests/test_scorer.py::test_call_cap_is_reported
+tests/test_scorer.py::test_only_the_scorer_mentions_the_truth_file
+tests/test_scorer.py::test_fake_proposals_are_well_formed
+tests/test_toolbox.py::test_no_leak_in_anything_an_arm_sees[case-qvte]
+tests/test_toolbox.py::test_no_leak_in_anything_an_arm_sees[case-hzmo]
+tests/test_toolbox.py::test_no_leak_in_anything_an_arm_sees[case-wkdu]
+tests/test_toolbox.py::test_no_leak_in_anything_an_arm_sees[case-rbyo]
+tests/test_toolbox.py::test_no_leak_in_anything_an_arm_sees[case-nfgi]
+tests/test_toolbox.py::test_shared_texts_do_not_leak
+tests/test_toolbox.py::test_the_scan_finds_planted_leaks
+tests/test_toolbox.py::test_state_dump_is_complete_and_uses_one_recipe[case-qvte]
+tests/test_toolbox.py::test_state_dump_is_complete_and_uses_one_recipe[case-hzmo]
+tests/test_toolbox.py::test_state_dump_is_complete_and_uses_one_recipe[case-wkdu]
+tests/test_toolbox.py::test_state_dump_is_complete_and_uses_one_recipe[case-rbyo]
+tests/test_toolbox.py::test_state_dump_is_complete_and_uses_one_recipe[case-nfgi]
+tests/test_toolbox.py::test_nothing_outside_imports_the_scorer_and_arms_stay_in_core
+tests/test_toolbox.py::test_experiments_are_independent_and_predictions_come_first
+tests/test_toolbox.py::test_version_and_config_run_in_order_on_one_copy
+tests/test_toolbox.py::test_side_effects_of_an_incomplete_body_are_shown
+tests/test_toolbox.py::test_failed_action_measures_nothing_and_changes_no_status
+tests/test_toolbox.py::test_a_setting_that_stops_the_server_is_a_failed_action_not_a_fault
+tests/test_toolbox.py::test_a_wrong_request_is_data_costs_one_and_starts_no_copy[<lambda>0]
+tests/test_toolbox.py::test_a_wrong_request_is_data_costs_one_and_starts_no_copy[<lambda>1]
+tests/test_toolbox.py::test_a_wrong_request_is_data_costs_one_and_starts_no_copy[<lambda>2]
+tests/test_toolbox.py::test_a_wrong_request_is_data_costs_one_and_starts_no_copy[<lambda>3]
+tests/test_toolbox.py::test_a_wrong_request_is_data_costs_one_and_starts_no_copy[<lambda>4]
+tests/test_toolbox.py::test_a_wrong_request_is_data_costs_one_and_starts_no_copy[<lambda>5]
+tests/test_toolbox.py::test_a_wrong_request_is_data_costs_one_and_starts_no_copy[<lambda>6]
+tests/test_toolbox.py::test_a_wrong_request_is_data_costs_one_and_starts_no_copy[<lambda>7]
+tests/test_toolbox.py::test_a_wrong_request_is_data_costs_one_and_starts_no_copy[<lambda>8]
+tests/test_toolbox.py::test_a_wrong_request_is_data_costs_one_and_starts_no_copy[<lambda>9]
+tests/test_toolbox.py::test_a_wrong_request_is_data_costs_one_and_starts_no_copy[<lambda>10]
+tests/test_toolbox.py::test_a_wrong_request_is_data_costs_one_and_starts_no_copy[<lambda>11]
+tests/test_toolbox.py::test_a_wrong_request_is_data_costs_one_and_starts_no_copy[<lambda>12]
+tests/test_toolbox.py::test_the_case_files_of_the_arm_tests_are_what_the_toolbox_shows_now
+tests/test_toolbox.py::test_reads_beyond_the_limit_are_an_error_the_model_sees
+tests/test_toolbox.py::test_every_attempted_proposal_is_recorded_with_its_verdict[arguments0-SOFTWARE_BUG]
+tests/test_toolbox.py::test_every_attempted_proposal_is_recorded_with_its_verdict[arguments1-TWO_CAUSES]
+tests/test_toolbox.py::test_every_attempted_proposal_is_recorded_with_its_verdict[{"verdict": "MISCONFIGURATION", "hypotheses": [-MISCONFIGURATION]
+tests/test_toolbox.py::test_every_attempted_proposal_is_recorded_with_its_verdict[arguments3-None]
+tests/test_toolbox.py::test_every_attempted_proposal_is_recorded_with_its_verdict[arguments4-None]
+tests/test_toolbox.py::test_every_attempted_proposal_is_recorded_with_its_verdict[None-None]
+tests/test_toolbox.py::test_every_attempted_proposal_is_recorded_with_its_verdict[arguments6-None]
+tests/test_toolbox.py::test_budgets_are_enforced[budgets0]
+tests/test_toolbox.py::test_budgets_are_enforced[budgets1]
+tests/test_toolbox.py::test_accepted_proposal_ends_the_run_and_the_gate_gets_the_ledger
+tests/test_toolbox.py::test_arm_without_experiments
+tests/test_toolbox.py::test_without_a_gate_the_verdict_goes_out_and_says_so
+tests/test_toolbox.py::test_faults_are_refunded_recorded_and_finally_end_the_run
+tests/test_toolbox.py::test_a_broken_answer_in_the_check_refutes_nothing[1-answer0]
+tests/test_toolbox.py::test_a_broken_answer_in_the_check_refutes_nothing[1-answer1]
+tests/test_toolbox.py::test_a_broken_answer_in_the_check_refutes_nothing[1-answer2]
+tests/test_toolbox.py::test_a_broken_answer_in_the_check_refutes_nothing[1-answer3]
+tests/test_toolbox.py::test_a_broken_answer_in_the_check_refutes_nothing[2-answer0]
+tests/test_toolbox.py::test_a_broken_answer_in_the_check_refutes_nothing[2-answer1]
+tests/test_toolbox.py::test_a_broken_answer_in_the_check_refutes_nothing[2-answer2]
+tests/test_toolbox.py::test_a_broken_answer_in_the_check_refutes_nothing[2-answer3]
+tests/test_toolbox.py::test_a_locked_database_during_an_action_or_a_dump_is_no_evidence[/projects-PUT]
+tests/test_toolbox.py::test_a_locked_database_during_an_action_or_a_dump_is_no_evidence[/labels-GET]
+tests/test_toolbox.py::test_refusals_stay_the_arms_own_and_are_not_repeated
+tests/test_toolbox.py::test_a_request_that_always_breaks_the_server_cannot_go_on_for_free
+tests/test_toolbox.py::test_a_read_is_repeated_once
+tests/test_toolbox.py::test_an_unjudged_proposal_is_given_back_a_limited_number_of_times
+tests/test_toolbox.py::test_an_arm_without_experiments_cannot_use_a_returned_proposal
+tests/test_toolbox.py::test_the_draft_reply_is_kept_apart_as_unverified
+tests/test_toolbox.py::test_a_crashing_gate_aborts_instead_of_rejecting
+tests/test_toolbox.py::test_long_answers_are_marked
+tests/test_toolbox.py::test_secrets_reach_neither_the_arm_nor_the_record
+tests/test_toolbox.py::test_definitions_name_exactly_the_five_tools
+tests/test_toolbox.py::test_the_untouched_data_never_changes
+tests/test_vikunja_env.py::VikunjaEnvTest::test_api_2_3_0
+tests/test_vikunja_env.py::VikunjaEnvTest::test_api_2_4_0
+tests/test_vikunja_env.py::VikunjaEnvTest::test_isolation_rules
+tests/test_vikunja_env.py::VikunjaEnvTest::test_lifecycle_2_3_0
+tests/test_vikunja_env.py::VikunjaEnvTest::test_lifecycle_2_4_0
+tests/test_vikunja_env.py::VikunjaEnvTest::test_shifted_clock
+tests/test_vikunja_env.py::VikunjaEnvTest::test_snapshot_tampering_is_detected
+tests/test_vikunja_env.py::VikunjaEnvTest::test_upgrade_copy_to_2_4_0
+
+487 tests collected in 0.66s

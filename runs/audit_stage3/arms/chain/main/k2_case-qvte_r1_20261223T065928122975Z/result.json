@@ -1,0 +1,37 @@
+{
+ "run": "main/k2_case-qvte_r1_20261223T065928122975Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "SOFTWARE_BUG",
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 0,
+  "proposals": 1,
+  "reads": 0,
+  "faults": 0,
+  "failed_measurements": 0,
+  "unjudged_proposals": 0
+ },
+ "llm": {
+  "cap": 1,
+  "calls": 1,
+  "input": 10655,
+  "output": 500,
+  "thinking": 0,
+  "total": 11155,
+  "waited_s": 0.0,
+  "cap_reached": false
+ },
+ "gate_copies": null,
+ "trace": {
+  "target": "none",
+  "trace_id": "3fca4fce8d5a4a2895b9337a922e63d3",
+  "spans": [
+   "llm-01"
+  ]
+ },
+ "seed_sha256_after": "981033c4ed60dd0586609fc86c372e08e67ef2aab198b230f5f025ebe9e0b032",
+ "leaks": [],
+ "seconds": 0.05,
+ "reply": "About your report: \"The Doing column is empty, but it says the limit is exceeded.\"\n\nPlease note: nothing was tested. The following is an unchecked assessment.\n\nThe cause is a fault in version 2.3.0, not something you set up wrongly.\n\nA change was proposed with it. Because nobody tried it, it is not described here.\n"
+}

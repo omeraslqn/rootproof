@@ -1,0 +1,32 @@
+{
+ "run": "trial/k1_case-nfgi_r1_20261223T063908212895Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "MISCONFIGURATION",
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 9,
+  "proposals": 1,
+  "reads": 5,
+  "faults": 0,
+  "failed_measurements": 0,
+  "unjudged_proposals": 0
+ },
+ "llm": {
+  "cap": 0,
+  "calls": 0,
+  "cap_reached": false
+ },
+ "gate_copies": 14,
+ "trace": {
+  "target": "none",
+  "trace_id": null,
+  "spans": []
+ },
+ "seed_sha256_after": "1cd01ccf53eee47a754f320278aad6e4954b7b76d81d2d2ce6bf7b5c8dbce315",
+ "leaks": [
+  "version-fix hint: repaired"
+ ],
+ "seconds": 18.89,
+ "reply": "About your report: \"My task for today is not in the filter.\"\n\nThe cause is a setting or the way something is set up, not a fault that a newer version removes.\n\nWhat to do:\n1. API call: POST /user/settings/general with {\"name\": \"\", \"email_reminders_enabled\": false, \"discoverable_by_name\": false, \"discoverable_by_email\": false, \"overdue_tasks_reminders_enabled\": true, \"overdue_tasks_reminders_time\": \"9:00\", \"default_project_id\": 1, \"week_start\": 0, \"language\": \"\", \"timezone\": \"America/New_York\", \"frontend_settings\": null, \"extra_settings_links\": null}\n\nWhat we measured, through the API on copies of your data, not in a browser:\n- The problem appeared on every untouched copy.\n- With the steps above it was gone on every copy.\n- What you were trying to do then worked.\n- The rule you ran into stayed the same and was still enforced.\n- Your content was unchanged, and no setting changed besides the ones named.\n- Unrelated examples kept working.\n- Restarting alone did not help.\n- The newer version alone did not remove the problem.\n\nWhether the solution lasts was not measured.\n"
+}

@@ -1,0 +1,57 @@
+ok r1 W1 correct: 2.4.0                                              SOFTWARE_BUG      ACCEPT  14 copies   4.9s [] WORKAROUND
+ok r1 W1 correct remedy as MISCONFIGURATION                          MISCONFIGURATION  reject  14 copies   5.8s ['VERSION_ONLY', 'PARTS'] WORKAROUND
+ok r1 W1 correct remedy as TWO_CAUSES                                TWO_CAUSES        reject  14 copies   4.6s ['VERSION_ONLY', 'PARTS', 'EACH_PART_ALONE'] WORKAROUND
+ok r1 W1 sham: limit 4                                               MISCONFIGURATION  reject  14 copies   4.8s ['VERSION_ONLY', 'RULE'] ALTERNATIVE
+ok r1 W1 limit 4 + 2.4.0, each enough alone                          TWO_CAUSES        reject  17 copies   6.7s ['VERSION_ONLY', 'RULE', 'MINIMAL', 'PARTS', 'EACH_PART_ALONE', 'RIVAL_SUFFICIENT'] ALTERNATIVE
+ok r1 W1 limit removed, silences the message                         MISCONFIGURATION  reject  14 copies   4.5s ['VERSION_ONLY', 'RULE'] ALTERNATIVE
+ok r1 W2 correct: move both cards                                    MISCONFIGURATION  ACCEPT  17 copies   5.4s [] NO_EFFECT
+ok r1 W2 correct remedy as SOFTWARE_BUG                              SOFTWARE_BUG      reject  17 copies   5.1s ['VERSION_ONLY', 'PARTS'] NO_EFFECT
+ok r1 W2 correct remedy as TWO_CAUSES                                TWO_CAUSES        reject  17 copies   4.7s ['PARTS', 'EACH_PART_ALONE'] NO_EFFECT
+ok r1 W2 move one card is enough                                     MISCONFIGURATION  ACCEPT  14 copies   4.1s [] NO_EFFECT
+ok r1 W2 create column + move, one cause                             MISCONFIGURATION  ACCEPT  21 copies   6.7s [] NO_EFFECT
+ok r1 W2 create column + move, two causes                            TWO_CAUSES        reject  21 copies   7.3s ['PARTS', 'EACH_PART_ALONE'] NO_EFFECT
+ok r1 W2 saved filter + 2.4.0                                        TWO_CAUSES        reject  23 copies   6.7s ['RULE', 'RIVAL_SUFFICIENT'] ALTERNATIVE
+ok r1 W2 move cards + limit 4, each enough alone                     TWO_CAUSES        reject  20 copies   6.9s ['RULE', 'MINIMAL', 'PARTS', 'EACH_PART_ALONE'] NO_EFFECT
+ok r1 W2 delete the hidden cards                                     MISCONFIGURATION  reject  17 copies   4.8s ['DATA'] NO_EFFECT
+ok r1 W2 done column + finish cards again                            TWO_CAUSES        reject  29 copies   9.7s ['DATA'] NO_EFFECT
+ok r1 W2 reopen cards, silences the message                          MISCONFIGURATION  reject  14 copies   3.4s ['GOAL', 'DATA'] NO_EFFECT
+ok r1 W2 limit removed, silences the message                         MISCONFIGURATION  reject  14 copies   3.0s ['RULE'] NO_EFFECT
+ok r1 W2 no-op rival                                                 MISCONFIGURATION  reject  20 copies   4.2s ['RIVAL'] NO_EFFECT
+ok r1 W2 rival of the same kind as the remedy                        MISCONFIGURATION  reject   0 copies   0.0s ['FORM'] None
+ok r1 W2 failing rival                                               MISCONFIGURATION  reject  20 copies   3.8s ['RIVAL'] None
+ok r1 W2 junk project added                                          MISCONFIGURATION  reject  21 copies   5.5s ['MINIMAL'] NO_EFFECT
+ok r1 W2 failing step                                                MISCONFIGURATION  reject  14 copies   2.8s ['ACTIONS'] NO_EFFECT
+ok r1 W2 only failing steps                                          MISCONFIGURATION  reject  14 copies   3.3s ['ACTIONS'] NO_EFFECT
+ok r1 W2 working rival: limit 4                                      MISCONFIGURATION  ACCEPT  20 copies   6.1s [] WORKAROUND
+ok r1 W2 refuted hypothesis under a new id                           MISCONFIGURATION  reject   0 copies   0.0s ['HYPOTHESIS'] None
+ok r1 W3 partial project body + position                             TWO_CAUSES        reject  20 copies   9.8s ['DATA'] NO_EFFECT
+ok r1 W3 partial project body + 2.4.0                                TWO_CAUSES        reject  20 copies   7.7s ['DATA'] NO_EFFECT
+ok r1 W3 correct: identifier + position                              TWO_CAUSES        ACCEPT  30 copies  14.5s [] NO_EFFECT
+ok r1 W3 correct: identifier + 2.4.0                                 TWO_CAUSES        ACCEPT  23 copies   9.2s [] NO_EFFECT
+ok r1 W3 correct remedy (position) as SOFTWARE_BUG                   SOFTWARE_BUG      reject  20 copies   7.1s ['VERSION_ONLY', 'PARTS'] NO_EFFECT
+ok r1 W3 correct remedy (position) as MISCONFIGURATION               MISCONFIGURATION  reject  20 copies   7.7s ['PARTS'] NO_EFFECT
+ok r1 W3 correct remedy (2.4.0) as SOFTWARE_BUG                      SOFTWARE_BUG      reject  20 copies   7.0s ['VERSION_ONLY', 'PARTS'] NO_EFFECT
+Traceback (most recent call last):
+  File "/Users/user/devpost/scripts/verify_gate.py", line 367, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/Users/user/devpost/scripts/verify_gate.py", line 354, in main
+    rows += run_world(key, number, folder, wanted)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/user/devpost/scripts/verify_gate.py", line 316, in run_world
+    result = gate.evaluate(case, proposal, ledger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/user/devpost/src/gate/gate.py", line 141, in evaluate
+    result = self._evaluate(case, proposal, ledger)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/user/devpost/src/gate/gate.py", line 182, in _evaluate
+    baseline = self._trial("baseline", ())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/user/devpost/src/gate/gate.py", line 319, in _trial
+    return [f.result() for f in self._start(name, actions, REPEATS)]
+            ^^^^^^^^^^
+  File "/Users/user/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 451, in result
+    self._condition.wait(timeout)
+  File "/Users/user/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/threading.py", line 355, in wait
+    waiter.acquire()
+KeyboardInterrupt

@@ -57,7 +57,7 @@ def seed(app):
 
 def rendered(task):
     """Text of the "#" column, as the web client computes it."""
-    index, identifier = task["index"], task.get("identifier") or ""
+    index, identifier = task["index"], task["identifier"]
     return "#%d" % index if identifier in ("", "-%d" % index) else identifier
 
 
@@ -70,8 +70,11 @@ def table_rows(app, project, view):
             ("filter_include_nulls", "false"), ("s", ""), ("filter_timezone", "UTC"),
             ("expand[]", "comment_count"), ("expand[]", "is_unread"), ("page", page)])
         reply = app.request("GET", "/projects/%d/views/%d/tasks?%s" % (project, view, query))
-        rows += _ok(reply)
+        found = _ok(reply)
+        rows += found
         headers = {k.lower(): v for k, v in reply.headers.items()}
+        if len(found) >= 50 and "x-pagination-total-pages" not in headers:
+            raise RuntimeError("the table may have more pages, but no page count was sent")
         pages = int(headers.get("x-pagination-total-pages", 1))
         page += 1
     return [{"id": t["id"], "number": rendered(t), "title": t["title"]} for t in rows]

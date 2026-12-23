@@ -1,0 +1,42 @@
+# failed measurement; untouched copy has the symptom
+500 {'present': False, 'error': None, 'status': {'h1': 'REFUTED', 'h2': 'SUPPORTED'}} {'experiments': 2, 'proposals': 0, 'reads': 0, 'faults': 0}
+502html {'present': False, 'error': None, 'status': {'h1': 'REFUTED', 'h2': 'SUPPORTED'}} {'experiments': 2, 'proposals': 0, 'reads': 0, 'faults': 0}
+kill {'present': None, 'error': 'environment fault; nothing was measured and nothing was charged', 'status': {'h1': 'OPEN', 'h2': 'OPEN'}} {'experiments': 1, 'proposals': 0, 'reads': 0, 'faults': 1}
+timeout {'present': None, 'error': 'environment fault; nothing was measured and nothing was charged', 'status': {'h1': 'OPEN', 'h2': 'OPEN'}} {'experiments': 1, 'proposals': 0, 'reads': 0, 'faults': 1}
+html200 {'present': False, 'error': None, 'status': {'h1': 'REFUTED', 'h2': 'SUPPORTED'}} {'experiments': 2, 'proposals': 0, 'reads': 0, 'faults': 0}
+exit-soft {'present': False, 'error': None, 'status': {'h1': 'REFUTED', 'h2': 'SUPPORTED'}} {'experiments': 2, 'proposals': 0, 'reads': 0, 'faults': 0}
+# same with an absence check over a list, GET 500
+{'present': False, 'error': None, 'status': {'h1': 'OPEN', 'h2': 'SUPPORTED'}}
+# gate says MEASUREMENT failed: is the proposal given back?
+('A measurement failed, so the proposal was not judged. This does not use up a proposal.',) left 0 finished True {'experiments': 0, 'proposals': 1, 'reads': 0, 'faults': 0}
+# budget races: 30 threads, budget 3
+{'ran': 3, 'no': 27} {'experiments': 3, 'proposals': 0, 'reads': 0, 'faults': 0}
+# isolation: destructive trials, then the seed and a new copy
+deleted [200, 200, 200] no symptom check yet; use check_symptom first
+no symptom check yet; use check_symptom first
+unchanged for next trial True installed v2.3.0 seed same True
+# paths: tricky reads
+/../info 0 {"error": "path must be relative to the API root: '/../info'"}
+/%2e%2e/info 0 {"error": "path must be relative to the API root: '/../info'"}
+/x/..%2f..%2f/info 0 {"error": "path must be relative to the API root: '/x/../..//info'"}
+/login 0 {"error": "accounts and sessions are off limits"}
+/user/export/download 405 {"message": "Method Not Allowed"}
+/tasks/1/attachments/1 404 {"code": 4011, "message": "This task attachment does not exist."}
+/projects/%00 400 {"code": 2004, "message": "Invalid model provided: Bad Request"}
+/user/settings/token/caldav 200 []
+/tokens 0 {"error": "accounts and sessions are off limits"}
+/avatar/mira 200 "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" width=\"250\" height=\"250\">\n  <rect width=\"100\" height=\"100\" fill=\"#e3f5f8\"/>\n  <text x=\"50\
+/routes 200 {"caldav": {"access": {"path": "/dav/*", "method": "ANY"}}, "filters": {"create": {"path": "/api/v1/filters", "method": "PUT"}, "delete": {"path": "/api/v1/filters/:filte
+/projects/1/background 404 {"message": "Project background not found"}
+/tasks?filter=%27%27%27 400 {"code": 4024, "message": "The filter expression ''''' is invalid: invalid quoted text \"'\""}
+/tasks?filter=bogus%20%3D%201 400 {"code": 4016, "message": "The task field 'bogus' is invalid."}
+/tasks?sort_by=nope 400 {"code": 4016, "message": "The task field 'nope' is invalid."}
+/notifications 200 []
+/webhooks/events 404 {"message": "Not Found"}
+/backgrounds/unsplash/search 404 {"message": "Not Found"}
+/migration/todoist/status 404 {"message": "Not Found"}
+/admin 404 {"message": "Not Found"}
+/metrics 404 {"message": "Not Found"}
+/test/users 404 {"message": "Not Found"}
+# outbound: webhook to a listener outside the copy
+[(404, '{"message": "Not Found"}')] hits []

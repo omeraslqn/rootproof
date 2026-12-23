@@ -163,6 +163,12 @@ class Budget:
             raise BudgetExceeded("no proposals left")
         self.proposals += 1
 
+    def refund_proposal(self) -> None:
+        """Only when the gate could not measure (`GateResult.measurement_failed`)."""
+        if self.proposals == 0:
+            raise ValueError("nothing to refund")
+        self.proposals -= 1
+
     @property
     def proposals_left(self) -> int:
         return self.max_proposals - self.proposals

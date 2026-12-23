@@ -1,0 +1,26 @@
+{
+ "run": "dummy/dummy_case-wkdu_r1_20261223T062415760247Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "NOT_PROVEN",
+ "counts": {
+  "experiments": 4,
+  "proposals": 2,
+  "reads": 1,
+  "faults": 0
+ },
+ "llm": {
+  "cap": 0,
+  "calls": 0,
+  "cap_reached": false
+ },
+ "gate_copies": 14,
+ "trace": {
+  "target": "none",
+  "trace_id": null,
+  "spans": []
+ },
+ "seed_sha256_after": "3b39289f90d4b8f5982a44511b37faa225379b41dae1da0298e719d659c12896",
+ "leaks": [],
+ "seconds": 11.65
+}

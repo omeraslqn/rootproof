@@ -1,0 +1,26 @@
+{
+ "run": "dummy/dummy_case-rbyo_r1_20261223T062428627673Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "SOFTWARE_BUG",
+ "counts": {
+  "experiments": 4,
+  "proposals": 1,
+  "reads": 1,
+  "faults": 0
+ },
+ "llm": {
+  "cap": 0,
+  "calls": 0,
+  "cap_reached": false
+ },
+ "gate_copies": 14,
+ "trace": {
+  "target": "none",
+  "trace_id": null,
+  "spans": []
+ },
+ "seed_sha256_after": "7dea813327f577eb19217976f12a8d49fe310388e78f6c17f9a66510823f3922",
+ "leaks": [],
+ "seconds": 7.48
+}

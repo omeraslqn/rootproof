@@ -1,0 +1,41 @@
+{
+ "run": "faults/k4_case-wkdu_r2_20261223T070614356245Z",
+ "status": "gate_measurement",
+ "reason": "proposals the gate could not measure: 2",
+ "verdict": null,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 3,
+  "proposals": 0,
+  "reads": 0,
+  "faults": 0,
+  "failed_measurements": 0,
+  "unjudged_proposals": 2
+ },
+ "llm": {
+  "cap": 25,
+  "calls": 5,
+  "input": 99777,
+  "output": 2500,
+  "thinking": 0,
+  "total": 102277,
+  "waited_s": 0.0,
+  "cap_reached": false
+ },
+ "gate_copies": 68,
+ "trace": {
+  "target": "none",
+  "trace_id": "c81cdb0745da42f0bff9e845428a5d54",
+  "spans": [
+   "llm-01",
+   "llm-02",
+   "llm-03",
+   "llm-04",
+   "llm-05"
+  ]
+ },
+ "seed_sha256_after": "0232201429253df2d23c376a2a958d52d528166bcb486813ef577dc6eaf6d9c9",
+ "leaks": [],
+ "seconds": 13.01,
+ "reply": null
+}

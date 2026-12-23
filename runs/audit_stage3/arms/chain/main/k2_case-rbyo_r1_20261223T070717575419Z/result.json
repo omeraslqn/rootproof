@@ -1,0 +1,37 @@
+{
+ "run": "main/k2_case-rbyo_r1_20261223T070717575419Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "SOFTWARE_BUG",
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 0,
+  "proposals": 1,
+  "reads": 0,
+  "faults": 0,
+  "failed_measurements": 0,
+  "unjudged_proposals": 0
+ },
+ "llm": {
+  "cap": 1,
+  "calls": 1,
+  "input": 7077,
+  "output": 500,
+  "thinking": 0,
+  "total": 7577,
+  "waited_s": 0.0,
+  "cap_reached": false
+ },
+ "gate_copies": null,
+ "trace": {
+  "target": "none",
+  "trace_id": "908b6245ade143da8df8e668028baf30",
+  "spans": [
+   "llm-01"
+  ]
+ },
+ "seed_sha256_after": "fa5d5ebfdfb99ef178397b177d28efd3fa6c05304d7b7dfc6b24ef30ff13db54",
+ "leaks": [],
+ "seconds": 0.05,
+ "reply": "About your report: \"My task for today is not in the filter.\"\n\nPlease note: nothing was tested. The following is an unchecked assessment.\n\nThe cause is a fault in version 2.3.0, not something you set up wrongly.\n\nA change was proposed with it. Because nobody tried it, it is not described here.\n"
+}

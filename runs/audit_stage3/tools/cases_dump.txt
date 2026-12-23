@@ -1,0 +1,5 @@
+case-qvte repeatable True scan [] chars 41882
+case-hzmo repeatable True scan [] chars 24233
+case-wkdu repeatable True scan [] chars 49856
+case-rbyo repeatable True scan [] chars 23382
+case-nfgi repeatable True scan [] chars 22811

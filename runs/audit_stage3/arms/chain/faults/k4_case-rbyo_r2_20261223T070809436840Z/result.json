@@ -1,0 +1,41 @@
+{
+ "run": "faults/k4_case-rbyo_r2_20261223T070809436840Z",
+ "status": "gate_measurement",
+ "reason": "proposals the gate could not measure: 2",
+ "verdict": null,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 3,
+  "proposals": 0,
+  "reads": 0,
+  "faults": 0,
+  "failed_measurements": 0,
+  "unjudged_proposals": 2
+ },
+ "llm": {
+  "cap": 25,
+  "calls": 5,
+  "input": 58577,
+  "output": 2500,
+  "thinking": 0,
+  "total": 61077,
+  "waited_s": 0.0,
+  "cap_reached": false
+ },
+ "gate_copies": 56,
+ "trace": {
+  "target": "none",
+  "trace_id": "8e2afbeadc8b46318ce3da7dc9c87ff6",
+  "spans": [
+   "llm-01",
+   "llm-02",
+   "llm-03",
+   "llm-04",
+   "llm-05"
+  ]
+ },
+ "seed_sha256_after": "fa5d5ebfdfb99ef178397b177d28efd3fa6c05304d7b7dfc6b24ef30ff13db54",
+ "leaks": [],
+ "seconds": 10.79,
+ "reply": null
+}

@@ -1,0 +1,30 @@
+{
+ "run": "check_20261223T065643Z/dummy_case-nfgi_r1_20261223T065708607805Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "NOT_PROVEN",
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 4,
+  "proposals": 2,
+  "reads": 1,
+  "faults": 0,
+  "failed_measurements": 0,
+  "unjudged_proposals": 0
+ },
+ "llm": {
+  "cap": 0,
+  "calls": 0,
+  "cap_reached": false
+ },
+ "gate_copies": 14,
+ "trace": {
+  "target": "none",
+  "trace_id": null,
+  "spans": []
+ },
+ "seed_sha256_after": "56c65d25f55b04939fe8f8e70450f241d9cc9a71c0f7f6f97752f3de69bbb304",
+ "leaks": [],
+ "seconds": 5.46,
+ "reply": "About your report: \"My task for today is not in the filter.\"\n\nWe looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not help. Nothing was changed in your installation. A person will look at it next.\n"
+}

@@ -4,6 +4,8 @@ Every field the API returns is kept, except the short list in
 `core.compare.IGNORED_FIELDS`. Not read: teams, shares, contents of files.
 """
 
+from itertools import combinations
+
 from core.compare import flatten
 
 
@@ -24,13 +26,27 @@ def _pages(app, path):
         page += 1
 
 
+def project_order(projects):
+    """{"project[1].before[2]": True}: which of two sibling projects comes first.
+
+    The server renumbers positions at will, so only the order is compared. Pairs
+    keep it readable when a project is added: the other pairs stay the same.
+    """
+    stored = sorted((p for p in projects if p["id"] > 0), key=lambda p: p["id"])
+    return {"project[%d].before[%d]" % (a["id"], b["id"]): a["position"] < b["position"]
+            for a, b in combinations(stored, 2)
+            if a["parent_project_id"] == b["parent_project_id"]}
+
+
 def dump(app):
     """Through GET only. `.shown` and `.cards` list the task ids that a view or
     column of a stored project displays, in order."""
     out = flatten("user.settings", _get(app, "/user")["settings"])
     for label in _pages(app, "/labels"):
         out.update(flatten("label[%d]" % label["id"], label))
-    for project in _get(app, "/projects"):
+    projects = _get(app, "/projects")
+    out.update(project_order(projects))
+    for project in projects:
         pid = project["id"]
         key = "project[%d]" % pid
         if pid > 0:
@@ -60,7 +76,9 @@ def dump(app):
 
 
 def is_content(key):
-    """Everything except settings and placement; unknown fields are content."""
+    """Everything except settings and placement; unknown fields are content.
+    The order of projects counts as content: no complaint is about it, so no
+    remedy has a reason to change it."""
     owner, _, field = key.rpartition(".")
     kind = owner.rsplit(".", 1)[-1].split("[")[0]
     if kind == "settings":

@@ -1,0 +1,25 @@
+...............................F........................................ [ 27%]
+......................................................... [ 48%]
+........................................................................ [ 75%]
+.................................................................        [100%]
+=================================== FAILURES ===================================
+_____ test_the_case_files_of_the_arm_tests_are_what_the_toolbox_shows_now ______
+
+cases = {'case-qvte': Case(case_id='case-qvte', complaint='The Doing column is empty, but it says the limit is exceeded.', ins...e', 'service.enabletaskattachments': 'true', 'service.enabletaskcomments': 'true', 'service.enabletotp': 'true'}), ...}
+
+    def test_the_case_files_of_the_arm_tests_are_what_the_toolbox_shows_now(cases):
+        files = {case.case_id: case for case in load_cases()}
+        assert files.keys() == cases.keys()
+        for case_id, case in cases.items():
+>           assert without_stamps(to_json(files[case_id])) == without_stamps(to_json(case))
+E           AssertionError: assert {'case_id': '...'2.4.0'], ...} == {'case_id': '...'2.4.0'], ...}
+E             
+E             Omitting 8 identical items, use -vv to show
+E             Differing items:
+E             {'state': {'/user': {'omitted_fields': ['frontend_settings', 'updated'], 'summary': {'id': 1, 'name': '', 'username': ...roject_id': 1, 'view_kind': 'kanban', ...}]}, '/projects/1/views/1/tasks': {'omitted_fields': [], 'summary': []}, ...}} != {'state': {'/user': {'omitted_fields': ['frontend_settings', 'updated'], 'summary': {'id': 1, 'name': '', 'username': ...roject_id': 1, 'view_kind': 'kanban', ...}]}, '/projects/1/views/1/tasks': {'omitted_fields': [], 'summary': []}, ...}}
+E             Use -v to get more diff
+
+tests/test_toolbox.py:313: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_toolbox.py::test_the_case_files_of_the_arm_tests_are_what_the_toolbox_shows_now
+1 failed, 265 passed, 15 subtests passed in 132.25s (0:02:12)

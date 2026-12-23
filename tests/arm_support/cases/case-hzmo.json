@@ -1,0 +1,1398 @@
+{
+ "case_id": "case-hzmo",
+ "complaint": "The Doing column is empty, but it says the limit is exceeded.",
+ "installed_version": "2.3.0",
+ "available_versions": [
+  "2.3.0",
+  "2.4.0"
+ ],
+ "now": "2026-12-16T15:00:00Z",
+ "customer_facts": [],
+ "open_page": [
+  {
+   "method": "GET",
+   "path": "/projects/3/views/12/tasks?filter=done%20%3D%20false",
+   "body": null
+  }
+ ],
+ "state": {
+  "/user": {
+   "omitted_fields": [
+    "frontend_settings",
+    "updated"
+   ],
+   "summary": {
+    "id": 1,
+    "name": "",
+    "username": "mira",
+    "created": "2026-12-16T14:00:00Z",
+    "settings": {
+     "name": "",
+     "email_reminders_enabled": false,
+     "discoverable_by_name": false,
+     "discoverable_by_email": false,
+     "overdue_tasks_reminders_enabled": true,
+     "overdue_tasks_reminders_time": "9:00",
+     "default_project_id": 1,
+     "week_start": 0,
+     "language": "",
+     "timezone": "UTC",
+     "extra_settings_links": null
+    },
+    "deletion_scheduled_at": "0001-01-01T00:00:00Z",
+    "is_local_user": true,
+    "auth_provider": "local"
+   }
+  },
+  "/projects": {
+   "omitted_fields": [
+    "background_blur_hash",
+    "background_information",
+    "hex_color",
+    "is_favorite",
+    "max_permission",
+    "owner",
+    "updated"
+   ],
+   "summary": [
+    {
+     "id": 1,
+     "title": "Inbox",
+     "description": "",
+     "identifier": "",
+     "parent_project_id": 0,
+     "is_archived": false,
+     "position": 65536,
+     "views": [
+      {
+       "id": 1,
+       "title": "List",
+       "project_id": 1,
+       "view_kind": "list",
+       "filter": {
+        "s": "",
+        "sort_by": null,
+        "order_by": null,
+        "filter": "done = false",
+        "filter_include_nulls": false
+       },
+       "position": 100,
+       "bucket_configuration_mode": "none",
+       "bucket_configuration": null,
+       "default_bucket_id": 0,
+       "done_bucket_id": 0,
+       "created": "2026-12-16T14:00:00Z"
+      },
+      {
+       "id": 2,
+       "title": "Gantt",
+       "project_id": 1,
+       "view_kind": "gantt",
+       "filter": null,
+       "position": 200,
+       "bucket_configuration_mode": "none",
+       "bucket_configuration": null,
+       "default_bucket_id": 0,
+       "done_bucket_id": 0,
+       "created": "2026-12-16T14:00:00Z"
+      },
+      {
+       "id": 3,
+       "title": "Table",
+       "project_id": 1,
+       "view_kind": "table",
+       "filter": null,
+       "position": 300,
+       "bucket_configuration_mode": "none",
+       "bucket_configuration": null,
+       "default_bucket_id": 0,
+       "done_bucket_id": 0,
+       "created": "2026-12-16T14:00:00Z"
+      },
+      {
+       "id": 4,
+       "title": "Kanban",
+       "project_id": 1,
+       "view_kind": "kanban",
+       "filter": null,
+       "position": 400,
+       "bucket_configuration_mode": "manual",
+       "bucket_configuration": null,
+       "default_bucket_id": 1,
+       "done_bucket_id": 3,
+       "created": "2026-12-16T14:00:00Z"
+      }
+     ],
+     "created": "2026-12-16T14:00:00Z"
+    },
+    {
+     "id": 2,
+     "title": "Office move",
+     "description": "",
+     "identifier": "",
+     "parent_project_id": 0,
+     "is_archived": false,
+     "position": 131072,
+     "views": [
+      {
+       "id": 5,
+       "title": "List",
+       "project_id": 2,
+       "view_kind": "list",
+       "filter": {
+        "s": "",
+        "sort_by": null,
+        "order_by": null,
+        "filter": "done = false",
+        "filter_include_nulls": false
+       },
+       "position": 100,
+       "bucket_configuration_mode": "none",
+       "bucket_configuration": null,
+       "default_bucket_id": 0,
+       "done_bucket_id": 0,
+       "created": "2026-12-16T14:00:00Z"
+      },
+      {
+       "id": 6,
+       "title": "Gantt",
+       "project_id": 2,
+       "view_kind": "gantt",
+       "filter": null,
+       "position": 200,
+       "bucket_configuration_mode": "none",
+       "bucket_configuration": null,
+       "default_bucket_id": 0,
+       "done_bucket_id": 0,
+       "created": "2026-12-16T14:00:00Z"
+      },
+      {
+       "id": 7,
+       "title": "Table",
+       "project_id": 2,
+       "view_kind": "table",
+       "filter": null,
+       "position": 300,
+       "bucket_configuration_mode": "none",
+       "bucket_configuration": null,
+       "default_bucket_id": 0,
+       "done_bucket_id": 0,
+       "created": "2026-12-16T14:00:00Z"
+      },
+      {
+       "id": 8,
+       "title": "Kanban",
+       "project_id": 2,
+       "view_kind": "kanban",
+       "filter": null,
+       "position": 400,
+       "bucket_configuration_mode": "manual",
+       "bucket_configuration": null,
+       "default_bucket_id": 4,
+       "done_bucket_id": 6,
+       "created": "2026-12-16T14:00:00Z"
+      }
+     ],
+     "created": "2026-12-16T14:00:00Z"
+    },
+    {
+     "id": 3,
+     "title": "Website",
+     "description": "",
+     "identifier": "",
+     "parent_project_id": 0,
+     "is_archived": false,
+     "position": 196608,
+     "views": [
+      {
+       "id": 9,
+       "title": "List",
+       "project_id": 3,
+       "view_kind": "list",
+       "filter": {
+        "s": "",
+        "sort_by": null,
+        "order_by": null,
+        "filter": "done = false",
+        "filter_include_nulls": false
+       },
+       "position": 100,
+       "bucket_configuration_mode": "none",
+       "bucket_configuration": null,
+       "default_bucket_id": 0,
+       "done_bucket_id": 0,
+       "created": "2026-12-16T14:00:00Z"
+      },
+      {
+       "id": 10,
+       "title": "Gantt",
+       "project_id": 3,
+       "view_kind": "gantt",
+       "filter": null,
+       "position": 200,
+       "bucket_configuration_mode": "none",
+       "bucket_configuration": null,
+       "default_bucket_id": 0,
+       "done_bucket_id": 0,
+       "created": "2026-12-16T14:00:00Z"
+      },
+      {
+       "id": 11,
+       "title": "Table",
+       "project_id": 3,
+       "view_kind": "table",
+       "filter": null,
+       "position": 300,
+       "bucket_configuration_mode": "none",
+       "bucket_configuration": null,
+       "default_bucket_id": 0,
+       "done_bucket_id": 0,
+       "created": "2026-12-16T14:00:00Z"
+      },
+      {
+       "id": 12,
+       "title": "Kanban",
+       "project_id": 3,
+       "view_kind": "kanban",
+       "filter": null,
+       "position": 400,
+       "bucket_configuration_mode": "manual",
+       "bucket_configuration": null,
+       "default_bucket_id": 8,
+       "done_bucket_id": 0,
+       "created": "2026-12-16T14:00:00Z"
+      }
+     ],
+     "created": "2026-12-16T14:00:00Z"
+    }
+   ]
+  },
+  "/projects/1/views": {
+   "omitted_fields": [
+    "updated"
+   ],
+   "summary": [
+    {
+     "id": 1,
+     "title": "List",
+     "project_id": 1,
+     "view_kind": "list",
+     "filter": {
+      "s": "",
+      "sort_by": null,
+      "order_by": null,
+      "filter": "done = false",
+      "filter_include_nulls": false
+     },
+     "position": 100,
+     "bucket_configuration_mode": "none",
+     "bucket_configuration": null,
+     "default_bucket_id": 0,
+     "done_bucket_id": 0,
+     "created": "2026-12-16T14:00:00Z"
+    },
+    {
+     "id": 2,
+     "title": "Gantt",
+     "project_id": 1,
+     "view_kind": "gantt",
+     "filter": null,
+     "position": 200,
+     "bucket_configuration_mode": "none",
+     "bucket_configuration": null,
+     "default_bucket_id": 0,
+     "done_bucket_id": 0,
+     "created": "2026-12-16T14:00:00Z"
+    },
+    {
+     "id": 3,
+     "title": "Table",
+     "project_id": 1,
+     "view_kind": "table",
+     "filter": null,
+     "position": 300,
+     "bucket_configuration_mode": "none",
+     "bucket_configuration": null,
+     "default_bucket_id": 0,
+     "done_bucket_id": 0,
+     "created": "2026-12-16T14:00:00Z"
+    },
+    {
+     "id": 4,
+     "title": "Kanban",
+     "project_id": 1,
+     "view_kind": "kanban",
+     "filter": null,
+     "position": 400,
+     "bucket_configuration_mode": "manual",
+     "bucket_configuration": null,
+     "default_bucket_id": 1,
+     "done_bucket_id": 3,
+     "created": "2026-12-16T14:00:00Z"
+    }
+   ]
+  },
+  "/projects/1/views/1/tasks": {
+   "omitted_fields": [],
+   "summary": []
+  },
+  "/projects/1/views/2/tasks": {
+   "omitted_fields": [],
+   "summary": []
+  },
+  "/projects/1/views/3/tasks": {
+   "omitted_fields": [],
+   "summary": []
+  },
+  "/projects/1/views/4/tasks": {
+   "omitted_fields": [
+    "created_by",
+    "updated"
+   ],
+   "summary": [
+    {
+     "id": 1,
+     "title": "To-Do",
+     "project_view_id": 4,
+     "limit": 0,
+     "count": 0,
+     "position": 100,
+     "created": "2026-12-16T14:00:00Z"
+    },
+    {
+     "id": 2,
+     "title": "Doing",
+     "project_view_id": 4,
+     "limit": 0,
+     "count": 0,
+     "position": 200,
+     "created": "2026-12-16T14:00:00Z"
+    },
+    {
+     "id": 3,
+     "title": "Done",
+     "project_view_id": 4,
+     "limit": 0,
+     "count": 0,
+     "position": 300,
+     "created": "2026-12-16T14:00:00Z"
+    }
+   ]
+  },
+  "/projects/2/views": {
+   "omitted_fields": [
+    "updated"
+   ],
+   "summary": [
+    {
+     "id": 5,
+     "title": "List",
+     "project_id": 2,
+     "view_kind": "list",
+     "filter": {
+      "s": "",
+      "sort_by": null,
+      "order_by": null,
+      "filter": "done = false",
+      "filter_include_nulls": false
+     },
+     "position": 100,
+     "bucket_configuration_mode": "none",
+     "bucket_configuration": null,
+     "default_bucket_id": 0,
+     "done_bucket_id": 0,
+     "created": "2026-12-16T14:00:00Z"
+    },
+    {
+     "id": 6,
+     "title": "Gantt",
+     "project_id": 2,
+     "view_kind": "gantt",
+     "filter": null,
+     "position": 200,
+     "bucket_configuration_mode": "none",
+     "bucket_configuration": null,
+     "default_bucket_id": 0,
+     "done_bucket_id": 0,
+     "created": "2026-12-16T14:00:00Z"
+    },
+    {
+     "id": 7,
+     "title": "Table",
+     "project_id": 2,
+     "view_kind": "table",
+     "filter": null,
+     "position": 300,
+     "bucket_configuration_mode": "none",
+     "bucket_configuration": null,
+     "default_bucket_id": 0,
+     "done_bucket_id": 0,
+     "created": "2026-12-16T14:00:00Z"
+    },
+    {
+     "id": 8,
+     "title": "Kanban",
+     "project_id": 2,
+     "view_kind": "kanban",
+     "filter": null,
+     "position": 400,
+     "bucket_configuration_mode": "manual",
+     "bucket_configuration": null,
+     "default_bucket_id": 4,
+     "done_bucket_id": 6,
+     "created": "2026-12-16T14:00:00Z"
+    }
+   ]
+  },
+  "/projects/2/views/5/tasks": {
+   "omitted_fields": [
+    "assignees",
+    "attachments",
+    "cover_image_attachment_id",
+    "created_by",
+    "end_date",
+    "hex_color",
+    "is_favorite",
+    "labels",
+    "percent_done",
+    "reactions",
+    "related_tasks",
+    "reminders",
+    "repeat_after",
+    "repeat_mode",
+    "start_date",
+    "updated"
+   ],
+   "summary": [
+    {
+     "id": 4,
+     "title": "Return keys",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "project_id": 2,
+     "priority": 1,
+     "identifier": "#4",
+     "index": 4,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 8192
+    },
+    {
+     "id": 3,
+     "title": "Label desks",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "project_id": 2,
+     "priority": 1,
+     "identifier": "#3",
+     "index": 3,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 16384
+    },
+    {
+     "id": 2,
+     "title": "Book movers",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "project_id": 2,
+     "priority": 1,
+     "identifier": "#2",
+     "index": 2,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 32768
+    },
+    {
+     "id": 1,
+     "title": "Order boxes",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "project_id": 2,
+     "priority": 1,
+     "identifier": "#1",
+     "index": 1,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 65536
+    }
+   ]
+  },
+  "/projects/2/views/6/tasks": {
+   "omitted_fields": [
+    "assignees",
+    "attachments",
+    "cover_image_attachment_id",
+    "created_by",
+    "end_date",
+    "hex_color",
+    "is_favorite",
+    "labels",
+    "percent_done",
+    "reactions",
+    "related_tasks",
+    "reminders",
+    "repeat_after",
+    "repeat_mode",
+    "start_date",
+    "updated"
+   ],
+   "summary": [
+    {
+     "id": 4,
+     "title": "Return keys",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "project_id": 2,
+     "priority": 1,
+     "identifier": "#4",
+     "index": 4,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 8192
+    },
+    {
+     "id": 3,
+     "title": "Label desks",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "project_id": 2,
+     "priority": 1,
+     "identifier": "#3",
+     "index": 3,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 16384
+    },
+    {
+     "id": 2,
+     "title": "Book movers",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "project_id": 2,
+     "priority": 1,
+     "identifier": "#2",
+     "index": 2,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 32768
+    },
+    {
+     "id": 1,
+     "title": "Order boxes",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "project_id": 2,
+     "priority": 1,
+     "identifier": "#1",
+     "index": 1,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 65536
+    }
+   ]
+  },
+  "/projects/2/views/7/tasks": {
+   "omitted_fields": [
+    "assignees",
+    "attachments",
+    "cover_image_attachment_id",
+    "created_by",
+    "end_date",
+    "hex_color",
+    "is_favorite",
+    "labels",
+    "percent_done",
+    "reactions",
+    "related_tasks",
+    "reminders",
+    "repeat_after",
+    "repeat_mode",
+    "start_date",
+    "updated"
+   ],
+   "summary": [
+    {
+     "id": 4,
+     "title": "Return keys",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "project_id": 2,
+     "priority": 1,
+     "identifier": "#4",
+     "index": 4,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 8192
+    },
+    {
+     "id": 3,
+     "title": "Label desks",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "project_id": 2,
+     "priority": 1,
+     "identifier": "#3",
+     "index": 3,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 16384
+    },
+    {
+     "id": 2,
+     "title": "Book movers",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "project_id": 2,
+     "priority": 1,
+     "identifier": "#2",
+     "index": 2,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 32768
+    },
+    {
+     "id": 1,
+     "title": "Order boxes",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "project_id": 2,
+     "priority": 1,
+     "identifier": "#1",
+     "index": 1,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 65536
+    }
+   ]
+  },
+  "/projects/2/views/8/tasks": {
+   "omitted_fields": [
+    "assignees",
+    "attachments",
+    "cover_image_attachment_id",
+    "created_by",
+    "end_date",
+    "hex_color",
+    "is_favorite",
+    "labels",
+    "percent_done",
+    "reactions",
+    "related_tasks",
+    "reminders",
+    "repeat_after",
+    "repeat_mode",
+    "start_date",
+    "updated"
+   ],
+   "summary": [
+    {
+     "id": 4,
+     "title": "To-Do",
+     "project_view_id": 8,
+     "tasks": [
+      {
+       "id": 4,
+       "title": "Return keys",
+       "description": "",
+       "done": false,
+       "done_at": "0001-01-01T00:00:00Z",
+       "due_date": "0001-01-01T00:00:00Z",
+       "project_id": 2,
+       "priority": 1,
+       "identifier": "#4",
+       "index": 4,
+       "created": "2026-12-16T14:00:00Z",
+       "bucket_id": 4,
+       "position": 8192
+      },
+      {
+       "id": 3,
+       "title": "Label desks",
+       "description": "",
+       "done": false,
+       "done_at": "0001-01-01T00:00:00Z",
+       "due_date": "0001-01-01T00:00:00Z",
+       "project_id": 2,
+       "priority": 1,
+       "identifier": "#3",
+       "index": 3,
+       "created": "2026-12-16T14:00:00Z",
+       "bucket_id": 4,
+       "position": 16384
+      },
+      {
+       "id": 2,
+       "title": "Book movers",
+       "description": "",
+       "done": false,
+       "done_at": "0001-01-01T00:00:00Z",
+       "due_date": "0001-01-01T00:00:00Z",
+       "project_id": 2,
+       "priority": 1,
+       "identifier": "#2",
+       "index": 2,
+       "created": "2026-12-16T14:00:00Z",
+       "bucket_id": 4,
+       "position": 32768
+      }
+     ],
+     "limit": 0,
+     "count": 3,
+     "position": 100,
+     "created": "2026-12-16T14:00:00Z"
+    },
+    {
+     "id": 5,
+     "title": "Doing",
+     "project_view_id": 8,
+     "tasks": [
+      {
+       "id": 1,
+       "title": "Order boxes",
+       "description": "",
+       "done": false,
+       "done_at": "0001-01-01T00:00:00Z",
+       "due_date": "0001-01-01T00:00:00Z",
+       "project_id": 2,
+       "priority": 1,
+       "identifier": "#1",
+       "index": 1,
+       "created": "2026-12-16T14:00:00Z",
+       "bucket_id": 5,
+       "position": 65536
+      }
+     ],
+     "limit": 2,
+     "count": 1,
+     "position": 200,
+     "created": "2026-12-16T14:00:00Z"
+    },
+    {
+     "id": 6,
+     "title": "Done",
+     "project_view_id": 8,
+     "limit": 0,
+     "count": 0,
+     "position": 300,
+     "created": "2026-12-16T14:00:00Z"
+    },
+    {
+     "id": 7,
+     "title": "Waiting",
+     "project_view_id": 8,
+     "limit": 0,
+     "count": 0,
+     "position": 458752,
+     "created": "2026-12-16T14:00:00Z"
+    }
+   ]
+  },
+  "/projects/3/views": {
+   "omitted_fields": [
+    "updated"
+   ],
+   "summary": [
+    {
+     "id": 9,
+     "title": "List",
+     "project_id": 3,
+     "view_kind": "list",
+     "filter": {
+      "s": "",
+      "sort_by": null,
+      "order_by": null,
+      "filter": "done = false",
+      "filter_include_nulls": false
+     },
+     "position": 100,
+     "bucket_configuration_mode": "none",
+     "bucket_configuration": null,
+     "default_bucket_id": 0,
+     "done_bucket_id": 0,
+     "created": "2026-12-16T14:00:00Z"
+    },
+    {
+     "id": 10,
+     "title": "Gantt",
+     "project_id": 3,
+     "view_kind": "gantt",
+     "filter": null,
+     "position": 200,
+     "bucket_configuration_mode": "none",
+     "bucket_configuration": null,
+     "default_bucket_id": 0,
+     "done_bucket_id": 0,
+     "created": "2026-12-16T14:00:00Z"
+    },
+    {
+     "id": 11,
+     "title": "Table",
+     "project_id": 3,
+     "view_kind": "table",
+     "filter": null,
+     "position": 300,
+     "bucket_configuration_mode": "none",
+     "bucket_configuration": null,
+     "default_bucket_id": 0,
+     "done_bucket_id": 0,
+     "created": "2026-12-16T14:00:00Z"
+    },
+    {
+     "id": 12,
+     "title": "Kanban",
+     "project_id": 3,
+     "view_kind": "kanban",
+     "filter": null,
+     "position": 400,
+     "bucket_configuration_mode": "manual",
+     "bucket_configuration": null,
+     "default_bucket_id": 8,
+     "done_bucket_id": 0,
+     "created": "2026-12-16T14:00:00Z"
+    }
+   ]
+  },
+  "/projects/3/views/9/tasks": {
+   "omitted_fields": [
+    "assignees",
+    "attachments",
+    "cover_image_attachment_id",
+    "created_by",
+    "end_date",
+    "hex_color",
+    "is_favorite",
+    "labels",
+    "percent_done",
+    "reactions",
+    "related_tasks",
+    "reminders",
+    "repeat_after",
+    "repeat_mode",
+    "start_date",
+    "updated"
+   ],
+   "summary": [
+    {
+     "id": 11,
+     "title": "Write team page",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "project_id": 3,
+     "priority": 2,
+     "identifier": "#7",
+     "index": 7,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 1024
+    },
+    {
+     "id": 10,
+     "title": "Check contact form",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "project_id": 3,
+     "priority": 2,
+     "identifier": "#6",
+     "index": 6,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 2048
+    },
+    {
+     "id": 9,
+     "title": "Tidy footer links",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "project_id": 3,
+     "priority": 2,
+     "identifier": "#5",
+     "index": 5,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 4096
+    },
+    {
+     "id": 8,
+     "title": "Update price list",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "project_id": 3,
+     "priority": 2,
+     "identifier": "#4",
+     "index": 4,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 8192
+    },
+    {
+     "id": 7,
+     "title": "Draft landing page",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "project_id": 3,
+     "priority": 2,
+     "identifier": "#3",
+     "index": 3,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 16384
+    }
+   ]
+  },
+  "/projects/3/views/10/tasks": {
+   "omitted_fields": [
+    "assignees",
+    "attachments",
+    "cover_image_attachment_id",
+    "created_by",
+    "end_date",
+    "hex_color",
+    "is_favorite",
+    "labels",
+    "percent_done",
+    "reactions",
+    "related_tasks",
+    "reminders",
+    "repeat_after",
+    "repeat_mode",
+    "start_date",
+    "updated"
+   ],
+   "summary": [
+    {
+     "id": 11,
+     "title": "Write team page",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "project_id": 3,
+     "priority": 2,
+     "identifier": "#7",
+     "index": 7,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 1024
+    },
+    {
+     "id": 10,
+     "title": "Check contact form",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "project_id": 3,
+     "priority": 2,
+     "identifier": "#6",
+     "index": 6,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 2048
+    },
+    {
+     "id": 9,
+     "title": "Tidy footer links",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "project_id": 3,
+     "priority": 2,
+     "identifier": "#5",
+     "index": 5,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 4096
+    },
+    {
+     "id": 8,
+     "title": "Update price list",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "project_id": 3,
+     "priority": 2,
+     "identifier": "#4",
+     "index": 4,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 8192
+    },
+    {
+     "id": 7,
+     "title": "Draft landing page",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "project_id": 3,
+     "priority": 2,
+     "identifier": "#3",
+     "index": 3,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 16384
+    },
+    {
+     "id": 6,
+     "title": "Renew domain",
+     "description": "",
+     "done": true,
+     "done_at": "2026-12-16T14:00:01Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "project_id": 3,
+     "priority": 2,
+     "identifier": "#2",
+     "index": 2,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 32768
+    },
+    {
+     "id": 5,
+     "title": "Collect photos",
+     "description": "",
+     "done": true,
+     "done_at": "2026-12-16T14:00:01Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "project_id": 3,
+     "priority": 2,
+     "identifier": "#1",
+     "index": 1,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 65536
+    }
+   ]
+  },
+  "/projects/3/views/11/tasks": {
+   "omitted_fields": [
+    "assignees",
+    "attachments",
+    "cover_image_attachment_id",
+    "created_by",
+    "end_date",
+    "hex_color",
+    "is_favorite",
+    "labels",
+    "percent_done",
+    "reactions",
+    "related_tasks",
+    "reminders",
+    "repeat_after",
+    "repeat_mode",
+    "start_date",
+    "updated"
+   ],
+   "summary": [
+    {
+     "id": 11,
+     "title": "Write team page",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "project_id": 3,
+     "priority": 2,
+     "identifier": "#7",
+     "index": 7,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 1024
+    },
+    {
+     "id": 10,
+     "title": "Check contact form",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "project_id": 3,
+     "priority": 2,
+     "identifier": "#6",
+     "index": 6,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 2048
+    },
+    {
+     "id": 9,
+     "title": "Tidy footer links",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "project_id": 3,
+     "priority": 2,
+     "identifier": "#5",
+     "index": 5,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 4096
+    },
+    {
+     "id": 8,
+     "title": "Update price list",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "project_id": 3,
+     "priority": 2,
+     "identifier": "#4",
+     "index": 4,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 8192
+    },
+    {
+     "id": 7,
+     "title": "Draft landing page",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "project_id": 3,
+     "priority": 2,
+     "identifier": "#3",
+     "index": 3,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 16384
+    },
+    {
+     "id": 6,
+     "title": "Renew domain",
+     "description": "",
+     "done": true,
+     "done_at": "2026-12-16T14:00:01Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "project_id": 3,
+     "priority": 2,
+     "identifier": "#2",
+     "index": 2,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 32768
+    },
+    {
+     "id": 5,
+     "title": "Collect photos",
+     "description": "",
+     "done": true,
+     "done_at": "2026-12-16T14:00:01Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "project_id": 3,
+     "priority": 2,
+     "identifier": "#1",
+     "index": 1,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 65536
+    }
+   ]
+  },
+  "/projects/3/views/12/tasks": {
+   "omitted_fields": [
+    "assignees",
+    "attachments",
+    "cover_image_attachment_id",
+    "created_by",
+    "end_date",
+    "hex_color",
+    "is_favorite",
+    "labels",
+    "percent_done",
+    "reactions",
+    "related_tasks",
+    "reminders",
+    "repeat_after",
+    "repeat_mode",
+    "start_date",
+    "updated"
+   ],
+   "summary": [
+    {
+     "id": 8,
+     "title": "To-Do",
+     "project_view_id": 12,
+     "tasks": [
+      {
+       "id": 11,
+       "title": "Write team page",
+       "description": "",
+       "done": false,
+       "done_at": "0001-01-01T00:00:00Z",
+       "due_date": "0001-01-01T00:00:00Z",
+       "project_id": 3,
+       "priority": 2,
+       "identifier": "#7",
+       "index": 7,
+       "created": "2026-12-16T14:00:00Z",
+       "bucket_id": 8,
+       "position": 1024
+      },
+      {
+       "id": 10,
+       "title": "Check contact form",
+       "description": "",
+       "done": false,
+       "done_at": "0001-01-01T00:00:00Z",
+       "due_date": "0001-01-01T00:00:00Z",
+       "project_id": 3,
+       "priority": 2,
+       "identifier": "#6",
+       "index": 6,
+       "created": "2026-12-16T14:00:00Z",
+       "bucket_id": 8,
+       "position": 2048
+      },
+      {
+       "id": 9,
+       "title": "Tidy footer links",
+       "description": "",
+       "done": false,
+       "done_at": "0001-01-01T00:00:00Z",
+       "due_date": "0001-01-01T00:00:00Z",
+       "project_id": 3,
+       "priority": 2,
+       "identifier": "#5",
+       "index": 5,
+       "created": "2026-12-16T14:00:00Z",
+       "bucket_id": 8,
+       "position": 4096
+      },
+      {
+       "id": 8,
+       "title": "Update price list",
+       "description": "",
+       "done": false,
+       "done_at": "0001-01-01T00:00:00Z",
+       "due_date": "0001-01-01T00:00:00Z",
+       "project_id": 3,
+       "priority": 2,
+       "identifier": "#4",
+       "index": 4,
+       "created": "2026-12-16T14:00:00Z",
+       "bucket_id": 8,
+       "position": 8192
+      },
+      {
+       "id": 7,
+       "title": "Draft landing page",
+       "description": "",
+       "done": false,
+       "done_at": "0001-01-01T00:00:00Z",
+       "due_date": "0001-01-01T00:00:00Z",
+       "project_id": 3,
+       "priority": 2,
+       "identifier": "#3",
+       "index": 3,
+       "created": "2026-12-16T14:00:00Z",
+       "bucket_id": 8,
+       "position": 16384
+      }
+     ],
+     "limit": 0,
+     "count": 5,
+     "position": 100,
+     "created": "2026-12-16T14:00:00Z"
+    },
+    {
+     "id": 9,
+     "title": "Doing",
+     "project_view_id": 12,
+     "tasks": [
+      {
+       "id": 6,
+       "title": "Renew domain",
+       "description": "",
+       "done": true,
+       "done_at": "2026-12-16T14:00:01Z",
+       "due_date": "0001-01-01T00:00:00Z",
+       "project_id": 3,
+       "priority": 2,
+       "identifier": "#2",
+       "index": 2,
+       "created": "2026-12-16T14:00:00Z",
+       "bucket_id": 9,
+       "position": 32768
+      },
+      {
+       "id": 5,
+       "title": "Collect photos",
+       "description": "",
+       "done": true,
+       "done_at": "2026-12-16T14:00:01Z",
+       "due_date": "0001-01-01T00:00:00Z",
+       "project_id": 3,
+       "priority": 2,
+       "identifier": "#1",
+       "index": 1,
+       "created": "2026-12-16T14:00:00Z",
+       "bucket_id": 9,
+       "position": 65536
+      }
+     ],
+     "limit": 2,
+     "count": 2,
+     "position": 200,
+     "created": "2026-12-16T14:00:00Z"
+    },
+    {
+     "id": 10,
+     "title": "Done",
+     "project_view_id": 12,
+     "limit": 0,
+     "count": 0,
+     "position": 300,
+     "created": "2026-12-16T14:00:00Z"
+    }
+   ]
+  }
+ },
+ "server_settings": {
+  "service.timezone": "UTC",
+  "service.enablecaldav": "true",
+  "service.enablelinksharing": "true",
+  "service.enabletaskattachments": "true",
+  "service.enabletaskcomments": "true",
+  "service.enabletotp": "true"
+ }
+}

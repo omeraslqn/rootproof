@@ -1,0 +1,41 @@
+{
+ "run": "faults/k4_case-qvte_r2_20261223T070020098070Z",
+ "status": "gate_measurement",
+ "reason": "proposals the gate could not measure: 2",
+ "verdict": null,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 3,
+  "proposals": 0,
+  "reads": 0,
+  "faults": 0,
+  "failed_measurements": 0,
+  "unjudged_proposals": 2
+ },
+ "llm": {
+  "cap": 25,
+  "calls": 5,
+  "input": 73149,
+  "output": 2500,
+  "thinking": 0,
+  "total": 75649,
+  "waited_s": 0.0,
+  "cap_reached": false
+ },
+ "gate_copies": 56,
+ "trace": {
+  "target": "none",
+  "trace_id": "801405c1d1484c268bd4bf0bf0fa7183",
+  "spans": [
+   "llm-01",
+   "llm-02",
+   "llm-03",
+   "llm-04",
+   "llm-05"
+  ]
+ },
+ "seed_sha256_after": "981033c4ed60dd0586609fc86c372e08e67ef2aab198b230f5f025ebe9e0b032",
+ "leaks": [],
+ "seconds": 12.12,
+ "reply": null
+}

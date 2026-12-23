@@ -1,0 +1,26 @@
+{
+ "run": "dummy/dummy_case-qvte_r1_20261223T062342760581Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "SOFTWARE_BUG",
+ "counts": {
+  "experiments": 4,
+  "proposals": 1,
+  "reads": 1,
+  "faults": 0
+ },
+ "llm": {
+  "cap": 0,
+  "calls": 0,
+  "cap_reached": false
+ },
+ "gate_copies": 14,
+ "trace": {
+  "target": "none",
+  "trace_id": null,
+  "spans": []
+ },
+ "seed_sha256_after": "8d072c43b3e0c79f3449dd3d43700df4b8420bdd066fe3a8093e045a79a6274c",
+ "leaks": [],
+ "seconds": 20.06
+}

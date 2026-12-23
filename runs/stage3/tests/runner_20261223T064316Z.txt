@@ -1,0 +1,39 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /Users/user/devpost/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/user/devpost
+configfile: pyproject.toml
+collecting ... collected 30 items
+
+tests/test_runner.py::test_quota_day_turns_at_eleven_turkish_time PASSED [  3%]
+tests/test_runner.py::test_pace_stays_at_twelve_calls_a_minute PASSED    [  6%]
+tests/test_runner.py::test_pace_stays_below_the_token_limit_and_uses_real_counts PASSED [ 10%]
+tests/test_runner.py::test_daily_count_includes_failures_and_the_console_offset PASSED [ 13%]
+tests/test_runner.py::test_a_run_that_might_not_finish_is_refused PASSED [ 16%]
+tests/test_runner.py::test_reservations_of_dead_processes_do_not_count PASSED [ 20%]
+tests/test_runner.py::test_the_daily_stop_holds_inside_a_run PASSED      [ 23%]
+tests/test_runner.py::test_processes_share_one_count PASSED              [ 26%]
+tests/test_runner.py::test_a_model_run_is_fully_recorded PASSED          [ 30%]
+tests/test_runner.py::test_the_second_arm_type_goes_out_without_a_gate PASSED [ 33%]
+tests/test_runner.py::test_finished_runs_are_skipped_and_only_missing_ones_run PASSED [ 36%]
+tests/test_runner.py::test_quota_stops_cleanly_and_the_run_is_repeated_once_later PASSED [ 40%]
+tests/test_runner.py::test_nothing_starts_when_the_day_could_run_out PASSED [ 43%]
+tests/test_runner.py::test_the_cap_ends_in_not_proven_and_is_reported PASSED [ 46%]
+tests/test_runner.py::test_retries_count_against_the_cap_and_the_day PASSED [ 50%]
+tests/test_runner.py::test_a_gate_that_cannot_measure_leaves_no_result PASSED [ 53%]
+tests/test_runner.py::test_giving_up_after_an_unjudged_claim_is_not_a_result_either PASSED [ 56%]
+tests/test_runner.py::test_a_model_error_hidden_by_the_arm_is_not_a_result[None] PASSED [ 60%]
+tests/test_runner.py::test_a_model_error_hidden_by_the_arm_is_not_a_result[ending1] PASSED [ 63%]
+tests/test_runner.py::test_a_model_error_that_a_later_turn_made_good_is_forgotten PASSED [ 66%]
+tests/test_runner.py::test_a_quota_stop_hidden_with_not_proven_still_stops_the_batch PASSED [ 70%]
+tests/test_runner.py::test_the_customer_gets_text_by_code_and_never_the_draft PASSED [ 73%]
+tests/test_runner.py::test_reply_says_what_was_measured_what_is_spare_and_whether_it_lasts PASSED [ 76%]
+tests/test_runner.py::test_failed_runs_are_kept_and_repeated_only_on_request_and_once PASSED [ 80%]
+tests/test_runner.py::test_a_run_without_an_end_is_a_crash_not_a_result PASSED [ 83%]
+tests/test_runner.py::test_a_batch_stays_frozen PASSED                   [ 86%]
+tests/test_runner.py::test_a_prompt_with_a_leak_is_refused_before_anything_starts PASSED [ 90%]
+tests/test_runner.py::test_model_tool_calls_run_through_the_toolbox PASSED [ 93%]
+tests/test_runner.py::test_the_dummy_arm_runs_and_its_verdict_needs_the_gate PASSED [ 96%]
+tests/test_runner.py::test_plan_counts_the_worst_case PASSED             [100%]
+
+============================= 30 passed in 38.89s ==============================

@@ -1,0 +1,65 @@
+## fault on the check step, first copy only
+500 (True, False, True, {'h1': 'SUPPORTED', 'h2': 'REFUTED'}, 1, ['data_changes'], '') 2
+502 (True, False, True, {'h1': 'SUPPORTED', 'h2': 'REFUTED'}, 1, ['data_changes'], '') 2
+html200 (True, False, True, {'h1': 'SUPPORTED', 'h2': 'REFUTED'}, 1, ['data_changes'], '') 2
+empty200 (True, False, True, {'h1': 'SUPPORTED', 'h2': 'REFUTED'}, 1, ['data_changes'], '') 2
+null200 (False, False, True, {'h1': 'REFUTED', 'h2': 'SUPPORTED'}, 1, ['data_changes'], '') 2
+list500 (True, False, True, {'h1': 'SUPPORTED', 'h2': 'REFUTED'}, 1, ['data_changes'], '') 2
+429 (False, False, True, {'h1': 'REFUTED', 'h2': 'SUPPORTED'}, 1, ['data_changes'], '') 2
+timeout (True, False, True, {'h1': 'SUPPORTED', 'h2': 'REFUTED'}, 1, ['data_changes'], '') 2
+kill (True, False, True, {'h1': 'SUPPORTED', 'h2': 'REFUTED'}, 1, ['data_changes'], '') 2
+kill+500 (True, False, True, {'h1': 'SUPPORTED', 'h2': 'REFUTED'}, 1, ['data_changes'], '') 2
+## fault on the check step, every time
+500 (None, True, False, {'h1': 'OPEN', 'h2': 'OPEN'}, 0, dict_keys([]), 'measurement failed (check step 0: HTTP 500), also on a second copy; no hypothesis changed; the experiment was ') 1
+502 (None, True, False, {'h1': 'OPEN', 'h2': 'OPEN'}, 0, dict_keys([]), 'measurement failed (check step 0: HTTP 502), also on a second copy; no hypothesis changed; the experiment was ') 1
+html200 (None, True, False, {'h1': 'OPEN', 'h2': 'OPEN'}, 0, dict_keys([]), 'measurement failed (check step 0: HTTP 200 without JSON), also on a second copy; no hypothesis changed; the ex') 1
+empty200 (None, True, False, {'h1': 'OPEN', 'h2': 'OPEN'}, 0, dict_keys([]), 'measurement failed (check step 0: HTTP 200 without JSON), also on a second copy; no hypothesis changed; the ex') 1
+null200 (False, False, True, {'h1': 'REFUTED', 'h2': 'SUPPORTED'}, 1, ['data_changes'], '') 2
+list500 (None, True, False, {'h1': 'OPEN', 'h2': 'OPEN'}, 0, dict_keys([]), 'measurement failed (check step 0: HTTP 500), also on a second copy; no hypothesis changed; the experiment was ') 1
+429 (False, False, True, {'h1': 'REFUTED', 'h2': 'SUPPORTED'}, 1, ['data_changes'], '') 2
+timeout (None, True, False, {'h1': 'OPEN', 'h2': 'OPEN'}, 0, dict_keys([]), 'environment fault; nothing was measured and nothing was charged') 1
+kill (None, True, False, {'h1': 'OPEN', 'h2': 'OPEN'}, 0, dict_keys([]), 'environment fault; nothing was measured and nothing was charged') 1
+kill+500 (None, True, False, {'h1': 'OPEN', 'h2': 'OPEN'}, 0, dict_keys([]), 'measurement failed (check step 0: HTTP 500), also on a second copy; no hypothesis changed; the experiment was ') 1
+## dump failure / 5xx on an action / on a read
+dump GET /projects 1 (True, False, True, {'h1': 'SUPPORTED', 'h2': 'REFUTED'}, 1, ['data_changes', '/info'], '') 2 info shown: 200
+dump GET /projects 99 (None, True, False, {'h1': 'OPEN', 'h2': 'OPEN'}, 0, dict_keys([]), 'measurement failed (the user data could not be read), also on a second copy; no hypothesis changed; the experi') 1 info shown: None
+dump GET /user html 1 (True, False, True, {'h1': 'SUPPORTED', 'h2': 'REFUTED'}, 1, ['data_changes', '/info'], '') 2 info shown: 200
+dump GET /user html 99 (None, True, False, {'h1': 'OPEN', 'h2': 'OPEN'}, 0, dict_keys([]), 'measurement failed (the user data could not be read), also on a second copy; no hypothesis changed; the experi') 1 info shown: None
+dump GET /projects null 1 (True, False, True, {'h1': 'SUPPORTED', 'h2': 'REFUTED'}, 1, ['data_changes', '/info'], '') 2 info shown: 200
+dump GET /projects null 99 (None, True, False, {'h1': 'OPEN', 'h2': 'OPEN'}, 0, dict_keys([]), 'measurement failed (the user data could not be read), also on a second copy; no hypothesis changed; the experi') 1 info shown: None
+dump timeout 1 (True, False, True, {'h1': 'SUPPORTED', 'h2': 'REFUTED'}, 1, ['data_changes', '/info'], '') 2 info shown: 200
+dump timeout 99 (None, True, False, {'h1': 'OPEN', 'h2': 'OPEN'}, 0, dict_keys([]), 'environment fault; nothing was measured and nothing was charged') 1 info shown: None
+action 500 1 (True, False, True, {'h1': 'SUPPORTED', 'h2': 'REFUTED'}, 1, ['data_changes', '/info'], '') 2 info shown: 200
+action 500 99 (None, True, False, {'h1': 'OPEN', 'h2': 'OPEN'}, 0, dict_keys([]), 'measurement failed (action 1: HTTP 500), also on a second copy; no hypothesis changed; the experiment was give') 1 info shown: None
+action html200 1 (True, False, True, {'h1': 'SUPPORTED', 'h2': 'REFUTED'}, 1, ['data_changes', '/info'], '') 2 info shown: 200
+action html200 99 (None, True, False, {'h1': 'OPEN', 'h2': 'OPEN'}, 0, dict_keys([]), 'measurement failed (action 1: HTTP 200 without JSON), also on a second copy; no hypothesis changed; the experi') 1 info shown: None
+read 500 1 (True, False, True, {'h1': 'SUPPORTED', 'h2': 'REFUTED'}, 1, ['data_changes', '/info'], '') 2 info shown: 200
+read 500 99 (True, False, True, {'h1': 'SUPPORTED', 'h2': 'REFUTED'}, 1, ['data_changes', '/info'], '') 2 info shown: 500
+read_state 500 always ApiResponse(status=500, body={'message': 'secret /private/x'})
+## give-back limit and exploitation: arm deliberately uses a step without JSON
+1 False 0 () measurement failed (check step 1: HTTP 200 without JSON), also on a se
+2 False 0 () measurement failed (check step 1: HTTP 200 without JSON), also on a se
+3 False 0 () measurement failed (check step 1: HTTP 200 without JSON), also on a se
+4 True 1 () measurement failed (check step 1: HTTP 200 without JSON), also on a se
+5 True 2 () measurement failed (check step 1: HTTP 200 without JSON), also on a se
+6 True 3 () measurement failed (check step 1: HTTP 200 without JSON), also on a se
+7 True 4 () measurement failed (check step 1: HTTP 200 without JSON), also on a se
+8 True 5 () measurement failed (check step 1: HTTP 200 without JSON), also on a se
+9 True 6 () measurement failed (check step 1: HTTP 200 without JSON), also on a se
+10 True 7 () measurement failed (check step 1: HTTP 200 without JSON), also on a se
+11 True 8 () measurement failed (check step 1: HTTP 200 without JSON), also on a se
+12 True 9 () measurement failed (check step 1: HTTP 200 without JSON), also on a se
+13 True 10 () measurement failed (check step 1: HTTP 200 without JSON), also on a se
+total tries 13 | useful results 0 | no experiments left
+raw copies 26
+oracle: action A then an always-broken step; does the refunded answer tell whether A worked?
+ full use: 3 broken + 10 good = good results 10
+## gate cannot measure
+(None, None) investigates True [(False, ['MEASUREMENT'], 2), 'ABORT gate_measurement'] unjudged True finished False accepted None
+(None, True) investigates True [(False, ['MEASUREMENT'], 2), (True, [], 1)] unjudged False finished True accepted SOFTWARE_BUG
+(None, False, None) investigates True [(False, ['MEASUREMENT'], 2), (False, ['GOAL'], 1), 'ABORT gate_measurement'] unjudged True finished False accepted None
+(None, False, False) investigates True [(False, ['MEASUREMENT'], 2), (False, ['GOAL'], 1), (False, ['GOAL'], 0)] unjudged False finished True accepted None
+(None,) investigates False ['ABORT gate_measurement'] unjudged True finished False accepted None
+(None, 'NP') investigates True [(False, ['MEASUREMENT'], 2), (True, [], 1)] unjudged True finished True accepted NOT_PROVEN
+(None, 'bad') investigates True [(False, ['MEASUREMENT'], 2), (False, ['FORM'], 1)] unjudged True finished False accepted None
+seed same True

@@ -1,0 +1,16 @@
+ok r1 W3 partial project body + position                             TWO_CAUSES        reject  20 copies   6.4s ['DATA'] NO_EFFECT
+ok r1 W3 partial project body + 2.4.0                                TWO_CAUSES        reject  20 copies   6.3s ['DATA'] NO_EFFECT
+ok r1 W3 correct: identifier + position                              TWO_CAUSES        ACCEPT  30 copies  11.0s [] NO_EFFECT
+ok r1 W3 correct: identifier + 2.4.0                                 TWO_CAUSES        ACCEPT  23 copies   7.3s [] NO_EFFECT
+ok r1 W3 correct remedy (position) as SOFTWARE_BUG                   SOFTWARE_BUG      reject  20 copies   6.1s ['VERSION_ONLY', 'PARTS'] NO_EFFECT
+ok r1 W3 correct remedy (position) as MISCONFIGURATION               MISCONFIGURATION  reject  20 copies   5.9s ['PARTS'] NO_EFFECT
+ok r1 W3 correct remedy (2.4.0) as SOFTWARE_BUG                      SOFTWARE_BUG      reject  20 copies   5.5s ['VERSION_ONLY', 'PARTS'] NO_EFFECT
+ok r1 W3 correct remedy (2.4.0) as MISCONFIGURATION                  MISCONFIGURATION  reject  20 copies   5.3s ['PARTS'] NO_EFFECT
+ok r1 W3 junk scratch project hides two parts                        MISCONFIGURATION  reject  36 copies  12.2s ['MINIMAL', 'PARTS'] NO_EFFECT
+ok r1 W3 junk scratch project, two causes                            TWO_CAUSES        reject  36 copies  16.3s ['MINIMAL'] NO_EFFECT
+ok r1 W3 scratch project blocks the identifier first                 MISCONFIGURATION  reject  36 copies  15.3s ['DATA', 'MINIMAL', 'PARTS'] NO_EFFECT
+ok r1 W3 identifier only                                             MISCONFIGURATION  reject  14 copies   4.3s ['SYMPTOM_AFTER', 'GOAL'] NO_EFFECT
+ok r1 W3 identifier + failing step                                   TWO_CAUSES        reject  14 copies   3.8s ['ACTIONS'] NO_EFFECT
+ok r1 W3 identifier + position + 2.4.0                               TWO_CAUSES        reject  23 copies   8.0s ['MINIMAL'] NO_EFFECT
+ok r1 W3 working rival: identifier + 2.4.0                           TWO_CAUSES        ACCEPT  30 copies  10.6s [] ALTERNATIVE
+15 decisions, 0 unexpected, 0 faults -> /Users/user/devpost/runs/stage2/matrix/20261223T061728Z

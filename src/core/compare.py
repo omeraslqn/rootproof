@@ -10,7 +10,7 @@ from collections.abc import Callable, Mapping, Sequence
 from datetime import datetime, timezone
 from typing import Any
 
-from .types import Action, ApiResponse, Remedy
+from .types import Action, ApiResponse, Remedy, Tag
 
 ABSENT = "<absent>"
 _DERIVED = (".cards", ".shown")
@@ -19,13 +19,13 @@ _DERIVED = (".cards", ".shown")
 IGNORED_FIELDS = {
     "*.updated": "changes with every write",
     "*.max_permission": "depends on the request, not on data",
-    "*.subscription": "depends on the request, not on data",
+    "*.subscription": "known limit: stored user data (who follows what) that is not compared",
     "task.identifier": "follows from the project and the task number",
     "task.position": "placement; seen through the listings",
     "task.bucket_id": "placement; seen through the listings",
     "task.buckets": "placement; seen through the listings",
     "project.views": "dumped as its own entries",
-    "project.position": "placement",
+    "project.position": "renumbered by the server; the worlds compare the relative order",
     "column.tasks": "dumped as its own entries",
     "column.count": "follows from the listing",
 }
@@ -66,6 +66,34 @@ def succeeded(responses: Sequence[ApiResponse | None]) -> bool:
     return all(r is None or 200 <= r.status < 300 for r in responses)
 
 
+def needed_actions(
+    remedy: Remedy,
+    failing: Callable[[tuple[Action, ...]], set[int]],
+    cures: Callable[[tuple[Action, ...]], bool],
+) -> tuple[Action, ...]:
+    """Remove unneeded actions one by one until none can be removed.
+
+    Count parts only on the result: a needless call that depends on another
+    needless call would otherwise tie independent parts together.
+
+    `failing(actions)` gives the positions of the actions that do not succeed
+    on a fresh copy; `cures(actions)` whether all succeed, the symptom is gone
+    and the goal is reached. An action goes together with the steps that fail
+    once it is gone, so "make a mess, then clean it up" is removed too. Nothing
+    is removed unless what is left still cures.
+    """
+    kept = tuple(sorted(remedy.actions, key=lambda a: a.tag is Tag.VERSION))
+    i = len(kept) - 1  # backwards: later steps depend on earlier ones
+    while i >= 0:
+        rest = kept[:i] + kept[i + 1 :]
+        bad = failing(rest) if rest else set()
+        rest = tuple(a for j, a in enumerate(rest) if j not in bad)
+        if rest and cures(rest):
+            kept, i = rest, len(rest)  # start again: others may be unneeded now
+        i -= 1
+    return kept
+
+
 def group_parts(
     remedy: Remedy, runs: Callable[[tuple[Action, ...]], bool]
 ) -> tuple[tuple[Action, ...], ...]:
@@ -73,7 +101,7 @@ def group_parts(
 
     `runs(actions)` reports whether all actions succeed on a fresh copy. A
     failing component joins the first earlier component that makes it run,
-    otherwise everything before it.
+    otherwise everything before it. Pass a remedy reduced by `needed_actions`.
     """
     order = {id(a): i for i, a in enumerate(remedy.actions)}
 
@@ -100,6 +128,14 @@ def diff(before: Mapping[str, Any], after: Mapping[str, Any]) -> dict[str, list[
         for k in sorted(before.keys() | after.keys())
         if before.get(k, ABSENT) != after.get(k, ABSENT)
     }
+
+
+def field_name(key: str) -> str:
+    """Dump key without ids, as an arm would know it: "project[3].view[1].title"
+    becomes "view.title". "x[1].before[2]" (order) comes from "x.position"."""
+    if order := re.fullmatch(r"(?:.*\.)?(\w+)\[-?\d+\]\.before\[-?\d+\]", key):
+        return order[1] + ".position"
+    return ".".join(re.sub(r"\[-?\d+\]", "", key).split(".")[-2:])
 
 
 def content_changes(

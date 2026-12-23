@@ -1,0 +1,17 @@
+
+## spare: prefix of Inbox set to a word | accepted True [] | MODEL TEXT: False | nonascii []
+About your report: "My tasks show up like #25."
+
+There are two separate causes, and both have to be corrected.
+
+What to do:
+1. Change identifier of the project "Warehouse refit" from empty to "WRF".
+2. Move the task "Set up the visitor desk" to another place in the view "Table" in "Warehouse refit".
+
+Also tried, but not needed for the solution:
+1. Change identifier of the project "Inbox" from empty to "NOTYOURBUG".
+
+What else changed on the copy:
+- In "Warehouse refit", the task "Set up the visitor desk" is no longer listed more than once.
+
+

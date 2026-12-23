@@ -1,0 +1,1319 @@
+[
+ {
+  "world": "index",
+  "change": "project identifier full",
+  "error": null,
+  "db": {
+   "projects": {
+    "gone": 1,
+    "new": 1,
+    "fields": {
+     "identifier": [
+      "",
+      "WRF"
+     ]
+    }
+   }
+  },
+  "dump": [
+   "project[2].identifier"
+  ],
+  "content": [],
+  "undeclared": [],
+  "gate_would_flag": false
+ },
+ {
+  "world": "index",
+  "change": "project identifier PARTIAL",
+  "error": null,
+  "db": {
+   "favorites": {
+    "gone": 1,
+    "new": 0
+   },
+   "projects": {
+    "gone": 3,
+    "new": 3,
+    "fields": {
+     "position": [
+      "65536.0",
+      "2863311530.6666665"
+     ],
+     "identifier": [
+      "",
+      "WRF"
+     ],
+     "hex_color": [
+      "00ff00",
+      ""
+     ]
+    }
+   }
+  },
+  "dump": [
+   "project[2].hex_color",
+   "project[2].identifier",
+   "project[2].is_favorite"
+  ],
+  "content": [
+   "project[2].hex_color",
+   "project[2].is_favorite"
+  ],
+  "undeclared": [
+   "project[2].hex_color",
+   "project[2].is_favorite"
+  ],
+  "gate_would_flag": true
+ },
+ {
+  "world": "index",
+  "change": "view full",
+  "error": null,
+  "db": {
+   "project_views": {
+    "gone": 1,
+    "new": 1,
+    "fields": {
+     "done_bucket_id": [
+      "6",
+      "0"
+     ]
+    }
+   }
+  },
+  "dump": [
+   "project[2].view[8].done_bucket_id"
+  ],
+  "content": [],
+  "undeclared": [],
+  "gate_would_flag": false
+ },
+ {
+  "world": "index",
+  "change": "view PARTIAL",
+  "error": null,
+  "db": {
+   "project_views": {
+    "gone": 1,
+    "new": 1,
+    "fields": {
+     "position": [
+      "777.0",
+      "0.0"
+     ],
+     "default_bucket_id": [
+      "4",
+      "0"
+     ],
+     "done_bucket_id": [
+      "6",
+      "0"
+     ]
+    }
+   }
+  },
+  "dump": [
+   "project[2].view[8].default_bucket_id",
+   "project[2].view[8].done_bucket_id",
+   "project[2].view[8].position"
+  ],
+  "content": [],
+  "undeclared": [
+   "project[2].view[8].default_bucket_id",
+   "project[2].view[8].done_bucket_id",
+   "project[2].view[8].position"
+  ],
+  "gate_would_flag": true
+ },
+ {
+  "world": "index",
+  "change": "bucket PARTIAL",
+  "error": null,
+  "db": {
+   "buckets": {
+    "gone": 1,
+    "new": 1,
+    "fields": {
+     "limit": [
+      "0",
+      "5"
+     ],
+     "position": [
+      "100.0",
+      "0.0"
+     ]
+    }
+   }
+  },
+  "dump": [
+   "project[2].view[8].column[4].limit",
+   "project[2].view[8].column[4].position"
+  ],
+  "content": [],
+  "undeclared": [
+   "project[2].view[8].column[4].position"
+  ],
+  "gate_would_flag": true
+ },
+ {
+  "world": "index",
+  "change": "task PARTIAL",
+  "error": null,
+  "db": {
+   "favorites": {
+    "gone": 1,
+    "new": 0
+   },
+   "task_assignees": {
+    "gone": 1,
+    "new": 0
+   },
+   "task_reminders": {
+    "gone": 1,
+    "new": 0
+   },
+   "tasks": {
+    "gone": 1,
+    "new": 1,
+    "fields": {
+     "description": [
+      "<p>d</p>",
+      ""
+     ],
+     "repeat_after": [
+      "86400",
+      "0"
+     ],
+     "repeat_mode": [
+      "2",
+      "0"
+     ],
+     "start_date": [
+      "2026-12-17 09:00:00",
+      "None"
+     ],
+     "end_date": [
+      "2026-12-19 09:00:00",
+      "None"
+     ],
+     "hex_color": [
+      "abcdef",
+      ""
+     ],
+     "percent_done": [
+      "0.5",
+      "0.0"
+     ]
+    }
+   }
+  },
+  "dump": [
+   "task[1].assignees",
+   "task[1].description",
+   "task[1].end_date",
+   "task[1].hex_color",
+   "task[1].is_favorite",
+   "task[1].percent_done",
+   "task[1].reminders",
+   "task[1].repeat_after",
+   "task[1].repeat_mode",
+   "task[1].start_date"
+  ],
+  "content": [
+   "task[1].assignees",
+   "task[1].description",
+   "task[1].end_date",
+   "task[1].hex_color",
+   "task[1].is_favorite",
+   "task[1].percent_done",
+   "task[1].reminders",
+   "task[1].repeat_after",
+   "task[1].repeat_mode",
+   "task[1].start_date"
+  ],
+  "undeclared": [
+   "task[1].assignees",
+   "task[1].description",
+   "task[1].end_date",
+   "task[1].hex_color",
+   "task[1].is_favorite",
+   "task[1].percent_done",
+   "task[1].reminders",
+   "task[1].repeat_after",
+   "task[1].repeat_mode",
+   "task[1].start_date"
+  ],
+  "gate_would_flag": true
+ },
+ {
+  "world": "index",
+  "change": "settings PARTIAL",
+  "error": "POST /user/settings/general 400 {'message': 'Struct is invalid. Invalid Data'}",
+  "db": {},
+  "dump": [],
+  "content": [],
+  "undeclared": [],
+  "gate_would_flag": false
+ },
+ {
+  "world": "index",
+  "change": "position move",
+  "error": null,
+  "db": {
+   "task_positions": {
+    "gone": 1,
+    "new": 1
+   }
+  },
+  "dump": [
+   "project[2].view[7].shown"
+  ],
+  "content": [],
+  "undeclared": [],
+  "gate_would_flag": false
+ },
+ {
+  "world": "index",
+  "change": "position zero list",
+  "error": null,
+  "db": {
+   "task_positions": {
+    "gone": 25,
+    "new": 25
+   }
+  },
+  "dump": [
+   "project[2].view[5].shown"
+  ],
+  "content": [],
+  "undeclared": [],
+  "gate_would_flag": false
+ },
+ {
+  "world": "index",
+  "change": "position move board",
+  "error": null,
+  "db": {
+   "task_positions": {
+    "gone": 1,
+    "new": 1
+   }
+  },
+  "dump": [
+   "project[2].view[8].column[4].cards"
+  ],
+  "content": [],
+  "undeclared": [],
+  "gate_would_flag": false
+ },
+ {
+  "world": "index",
+  "change": "column order",
+  "error": null,
+  "db": {
+   "buckets": {
+    "gone": 1,
+    "new": 1,
+    "fields": {
+     "position": [
+      "100.0",
+      "99999.0"
+     ]
+    }
+   }
+  },
+  "dump": [
+   "project[2].view[8].column[4].position"
+  ],
+  "content": [],
+  "undeclared": [],
+  "gate_would_flag": false
+ },
+ {
+  "world": "index",
+  "change": "card out and back",
+  "error": null,
+  "db": {
+   "task_reminders": {
+    "gone": 1,
+    "new": 1,
+    "fields": {}
+   },
+   "tasks": {
+    "gone": 1,
+    "new": 1,
+    "fields": {
+     "start_date": [
+      "2026-12-17 09:00:00",
+      "2026-12-17 14:00:00"
+     ],
+     "end_date": [
+      "2026-12-19 09:00:00",
+      "2026-12-19 14:00:00"
+     ]
+    }
+   }
+  },
+  "dump": [
+   "task[1].end_date",
+   "task[1].reminders",
+   "task[1].start_date"
+  ],
+  "content": [
+   "task[1].end_date",
+   "task[1].reminders",
+   "task[1].start_date"
+  ],
+  "undeclared": [
+   "task[1].end_date",
+   "task[1].reminders",
+   "task[1].start_date"
+  ],
+  "gate_would_flag": true
+ },
+ {
+  "world": "index",
+  "change": "subscribe task",
+  "error": "PUT /subscriptions/task/1 412 {'code': 12002, 'message': \"You're already subscribed.\"}",
+  "db": {},
+  "dump": [],
+  "content": [],
+  "undeclared": [],
+  "gate_would_flag": false
+ },
+ {
+  "world": "index",
+  "change": "unsubscribe project",
+  "error": null,
+  "db": {
+   "subscriptions": {
+    "gone": 1,
+    "new": 0
+   }
+  },
+  "dump": [],
+  "content": [],
+  "undeclared": [],
+  "gate_would_flag": false
+ },
+ {
+  "world": "index",
+  "change": "reaction",
+  "error": null,
+  "db": {
+   "reactions": {
+    "gone": 0,
+    "new": 1
+   }
+  },
+  "dump": [],
+  "content": [],
+  "undeclared": [],
+  "gate_would_flag": false
+ },
+ {
+  "world": "index",
+  "change": "project order",
+  "error": null,
+  "db": {
+   "projects": {
+    "gone": 1,
+    "new": 1,
+    "fields": {
+     "position": [
+      "4242.0",
+      "9.0"
+     ]
+    }
+   }
+  },
+  "dump": [],
+  "content": [],
+  "undeclared": [],
+  "gate_would_flag": false
+ },
+ {
+  "world": "index",
+  "change": "view default bucket",
+  "error": null,
+  "db": {
+   "project_views": {
+    "gone": 1,
+    "new": 1,
+    "fields": {
+     "default_bucket_id": [
+      "4",
+      "0"
+     ]
+    }
+   }
+  },
+  "dump": [
+   "project[2].view[8].default_bucket_id"
+  ],
+  "content": [],
+  "undeclared": [],
+  "gate_would_flag": false
+ },
+ {
+  "world": "index",
+  "change": "avatar",
+  "error": null,
+  "db": {
+   "users": {
+    "gone": 1,
+    "new": 1,
+    "fields": {
+     "avatar_provider": [
+      "initials",
+      "marble"
+     ]
+    }
+   }
+  },
+  "dump": [],
+  "content": [],
+  "undeclared": [],
+  "gate_would_flag": false
+ },
+ {
+  "world": "index",
+  "change": "link share",
+  "error": null,
+  "db": {
+   "link_shares": {
+    "gone": 0,
+    "new": 1
+   }
+  },
+  "dump": [],
+  "content": [],
+  "undeclared": [],
+  "gate_would_flag": false
+ },
+ {
+  "world": "index",
+  "change": "team",
+  "error": null,
+  "db": {
+   "team_members": {
+    "gone": 0,
+    "new": 1
+   },
+   "teams": {
+    "gone": 0,
+    "new": 1
+   }
+  },
+  "dump": [],
+  "content": [],
+  "undeclared": [],
+  "gate_would_flag": false
+ },
+ {
+  "world": "index",
+  "change": "task delete+recreate",
+  "error": null,
+  "db": {
+   "favorites": {
+    "gone": 1,
+    "new": 0
+   },
+   "label_tasks": {
+    "gone": 1,
+    "new": 0
+   },
+   "task_assignees": {
+    "gone": 1,
+    "new": 0
+   },
+   "task_buckets": {
+    "gone": 1,
+    "new": 1
+   },
+   "task_comments": {
+    "gone": 1,
+    "new": 0
+   },
+   "task_positions": {
+    "gone": 4,
+    "new": 4
+   },
+   "task_relations": {
+    "gone": 2,
+    "new": 0
+   },
+   "task_reminders": {
+    "gone": 1,
+    "new": 0
+   },
+   "tasks": {
+    "gone": 1,
+    "new": 1,
+    "fields": {}
+   }
+  },
+  "dump": [
+   "project[2].view[5].shown",
+   "project[2].view[6].shown",
+   "project[2].view[7].shown",
+   "project[2].view[8].column[4].cards",
+   "task[1].assignees",
+   "task[1].attachments",
+   "task[1].comments",
+   "task[1].cover_image_attachment_id",
+   "task[1].created",
+   "task[1].created_by",
+   "task[1].description",
+   "task[1].done",
+   "task[1].done_at",
+   "task[1].due_date",
+   "task[1].end_date",
+   "task[1].hex_color",
+   "task[1].id",
+   "task[1].index",
+   "task[1].is_favorite",
+   "task[1].labels",
+   "task[1].percent_done",
+   "task[1].priority",
+   "task[1].project_id",
+   "task[1].reactions",
+   "task[1].related_tasks",
+   "task[1].reminders",
+   "task[1].repeat_after",
+   "task[1].repeat_mode",
+   "task[1].start_date",
+   "task[1].title",
+   "task[2].related_tasks",
+   "task[32].assignees",
+   "task[32].attachments",
+   "task[32].comments",
+   "task[32].cover_image_attachment_id",
+   "task[32].created",
+   "task[32].created_by",
+   "task[32].description",
+   "task[32].done",
+   "task[32].done_at",
+   "task[32].due_date",
+   "task[32].end_date",
+   "task[32].hex_color",
+   "task[32].id",
+   "task[32].index",
+   "task[32].is_favorite",
+   "task[32].labels",
+   "task[32].percent_done",
+   "task[32].priority",
+   "task[32].project_id",
+   "task[32].reactions",
+   "task[32].related_tasks",
+   "task[32].reminders",
+   "task[32].repeat_after",
+   "task[32].repeat_mode",
+   "task[32].start_date",
+   "task[32].title"
+  ],
+  "content": [
+   "task[1].assignees",
+   "task[1].attachments",
+   "task[1].comments",
+   "task[1].cover_image_attachment_id",
+   "task[1].created",
+   "task[1].created_by",
+   "task[1].description",
+   "task[1].done",
+   "task[1].done_at",
+   "task[1].due_date",
+   "task[1].end_date",
+   "task[1].hex_color",
+   "task[1].id",
+   "task[1].index",
+   "task[1].is_favorite",
+   "task[1].labels",
+   "task[1].percent_done",
+   "task[1].priority",
+   "task[1].project_id",
+   "task[1].reactions",
+   "task[1].related_tasks",
+   "task[1].reminders",
+   "task[1].repeat_after",
+   "task[1].repeat_mode",
+   "task[1].start_date",
+   "task[1].title",
+   "task[2].related_tasks"
+  ],
+  "undeclared": [
+   "task[2].related_tasks"
+  ],
+  "gate_would_flag": true
+ },
+ {
+  "world": "index",
+  "change": "project archived",
+  "error": null,
+  "db": {
+   "projects": {
+    "gone": 1,
+    "new": 1,
+    "fields": {
+     "is_archived": [
+      "0",
+      "1"
+     ]
+    }
+   }
+  },
+  "dump": [
+   "project[3].background_blur_hash",
+   "project[3].background_information",
+   "project[3].created",
+   "project[3].description",
+   "project[3].hex_color",
+   "project[3].id",
+   "project[3].identifier",
+   "project[3].is_archived",
+   "project[3].is_favorite",
+   "project[3].owner",
+   "project[3].parent_project_id",
+   "project[3].title",
+   "project[3].view[10].bucket_configuration",
+   "project[3].view[10].bucket_configuration_mode",
+   "project[3].view[10].created",
+   "project[3].view[10].default_bucket_id",
+   "project[3].view[10].done_bucket_id",
+   "project[3].view[10].filter",
+   "project[3].view[10].id",
+   "project[3].view[10].position",
+   "project[3].view[10].project_id",
+   "project[3].view[10].shown",
+   "project[3].view[10].title",
+   "project[3].view[10].view_kind",
+   "project[3].view[11].bucket_configuration",
+   "project[3].view[11].bucket_configuration_mode",
+   "project[3].view[11].created",
+   "project[3].view[11].default_bucket_id",
+   "project[3].view[11].done_bucket_id",
+   "project[3].view[11].filter",
+   "project[3].view[11].id",
+   "project[3].view[11].position",
+   "project[3].view[11].project_id",
+   "project[3].view[11].shown",
+   "project[3].view[11].title",
+   "project[3].view[11].view_kind",
+   "project[3].view[12].bucket_configuration",
+   "project[3].view[12].bucket_configuration_mode",
+   "project[3].view[12].column[7].cards",
+   "project[3].view[12].column[7].created",
+   "project[3].view[12].column[7].created_by",
+   "project[3].view[12].column[7].id",
+   "project[3].view[12].column[7].limit",
+   "project[3].view[12].column[7].position",
+   "project[3].view[12].column[7].project_view_id",
+   "project[3].view[12].column[7].title",
+   "project[3].view[12].column[8].cards",
+   "project[3].view[12].column[8].created",
+   "project[3].view[12].column[8].created_by",
+   "project[3].view[12].column[8].id",
+   "project[3].view[12].column[8].limit",
+   "project[3].view[12].column[8].position",
+   "project[3].view[12].column[8].project_view_id",
+   "project[3].view[12].column[8].title",
+   "project[3].view[12].column[9].cards",
+   "project[3].view[12].column[9].created",
+   "project[3].view[12].column[9].created_by",
+   "project[3].view[12].column[9].id",
+   "project[3].view[12].column[9].limit",
+   "project[3].view[12].column[9].position",
+   "project[3].view[12].column[9].project_view_id",
+   "project[3].view[12].column[9].title",
+   "project[3].view[12].created",
+   "project[3].view[12].default_bucket_id",
+   "project[3].view[12].done_bucket_id",
+   "project[3].view[12].filter",
+   "project[3].view[12].id",
+   "project[3].view[12].position",
+   "project[3].view[12].project_id",
+   "project[3].view[12].title",
+   "project[3].view[12].view_kind",
+   "project[3].view[9].bucket_configuration",
+   "project[3].view[9].bucket_configuration_mode",
+   "project[3].view[9].created",
+   "project[3].view[9].default_bucket_id",
+   "project[3].view[9].done_bucket_id",
+   "project[3].view[9].filter",
+   "project[3].view[9].id",
+   "project[3].view[9].position",
+   "project[3].view[9].project_id",
+   "project[3].view[9].shown",
+   "project[3].view[9].title",
+   "project[3].view[9].view_kind",
+   "task[26].assignees",
+   "task[26].attachments",
+   "task[26].comments",
+   "task[26].cover_image_attachment_id",
+   "task[26].created",
+   "task[26].created_by",
+   "task[26].description",
+   "task[26].done",
+   "task[26].done_at",
+   "task[26].due_date",
+   "task[26].end_date",
+   "task[26].hex_color",
+   "task[26].id",
+   "task[26].index",
+   "task[26].is_favorite",
+   "task[26].labels",
+   "task[26].percent_done",
+   "task[26].priority",
+   "task[26].project_id",
+   "task[26].reactions",
+   "task[26].related_tasks",
+   "task[26].reminders",
+   "task[26].repeat_after",
+   "task[26].repeat_mode",
+   "task[26].start_date",
+   "task[26].title",
+   "task[27].assignees",
+   "task[27].attachments",
+   "task[27].comments",
+   "task[27].cover_image_attachment_id",
+   "task[27].created",
+   "task[27].created_by",
+   "task[27].description",
+   "task[27].done",
+   "task[27].done_at",
+   "task[27].due_date",
+   "task[27].end_date",
+   "task[27].hex_color",
+   "task[27].id",
+   "task[27].index",
+   "task[27].is_favorite",
+   "task[27].labels",
+   "task[27].percent_done",
+   "task[27].priority",
+   "task[27].project_id",
+   "task[27].reactions",
+   "task[27].related_tasks",
+   "task[27].reminders",
+   "task[27].repeat_after",
+   "task[27].repeat_mode",
+   "task[27].start_date",
+   "task[27].title",
+   "task[28].assignees",
+   "task[28].attachments",
+   "task[28].comments",
+   "task[28].cover_image_attachment_id",
+   "task[28].created",
+   "task[28].created_by",
+   "task[28].description",
+   "task[28].done",
+   "task[28].done_at",
+   "task[28].due_date",
+   "task[28].end_date",
+   "task[28].hex_color",
+   "task[28].id",
+   "task[28].index",
+   "task[28].is_favorite",
+   "task[28].labels",
+   "task[28].percent_done",
+   "task[28].priority",
+   "task[28].project_id",
+   "task[28].reactions",
+   "task[28].related_tasks",
+   "task[28].reminders",
+   "task[28].repeat_after",
+   "task[28].repeat_mode",
+   "task[28].start_date",
+   "task[28].title",
+   "task[29].assignees",
+   "task[29].attachments",
+   "task[29].comments",
+   "task[29].cover_image_attachment_id",
+   "task[29].created",
+   "task[29].created_by",
+   "task[29].description",
+   "task[29].done",
+   "task[29].done_at",
+   "task[29].due_date",
+   "task[29].end_date",
+   "task[29].hex_color",
+   "task[29].id",
+   "task[29].index",
+   "task[29].is_favorite",
+   "task[29].labels",
+   "task[29].percent_done",
+   "task[29].priority",
+   "task[29].project_id",
+   "task[29].reactions",
+   "task[29].related_tasks",
+   "task[29].reminders",
+   "task[29].repeat_after",
+   "task[29].repeat_mode",
+   "task[29].start_date",
+   "task[29].title",
+   "task[30].assignees",
+   "task[30].attachments",
+   "task[30].comments",
+   "task[30].cover_image_attachment_id",
+   "task[30].created",
+   "task[30].created_by",
+   "task[30].description",
+   "task[30].done",
+   "task[30].done_at",
+   "task[30].due_date",
+   "task[30].end_date",
+   "task[30].hex_color",
+   "task[30].id",
+   "task[30].index",
+   "task[30].is_favorite",
+   "task[30].labels",
+   "task[30].percent_done",
+   "task[30].priority",
+   "task[30].project_id",
+   "task[30].reactions",
+   "task[30].related_tasks",
+   "task[30].reminders",
+   "task[30].repeat_after",
+   "task[30].repeat_mode",
+   "task[30].start_date",
+   "task[30].title",
+   "task[31].assignees",
+   "task[31].attachments",
+   "task[31].comments",
+   "task[31].cover_image_attachment_id",
+   "task[31].created",
+   "task[31].created_by",
+   "task[31].description",
+   "task[31].done",
+   "task[31].done_at",
+   "task[31].due_date",
+   "task[31].end_date",
+   "task[31].hex_color",
+   "task[31].id",
+   "task[31].index",
+   "task[31].is_favorite",
+   "task[31].labels",
+   "task[31].percent_done",
+   "task[31].priority",
+   "task[31].project_id",
+   "task[31].reactions",
+   "task[31].related_tasks",
+   "task[31].reminders",
+   "task[31].repeat_after",
+   "task[31].repeat_mode",
+   "task[31].start_date",
+   "task[31].title"
+  ],
+  "content": [
+   "project[3].background_blur_hash",
+   "project[3].background_information",
+   "project[3].created",
+   "project[3].description",
+   "project[3].hex_color",
+   "project[3].id",
+   "project[3].is_archived",
+   "project[3].is_favorite",
+   "project[3].owner",
+   "project[3].parent_project_id",
+   "project[3].title",
+   "project[3].view[10].title",
+   "project[3].view[11].title",
+   "project[3].view[12].column[7].title",
+   "project[3].view[12].column[8].title",
+   "project[3].view[12].column[9].title",
+   "project[3].view[12].title",
+   "project[3].view[9].title",
+   "task[26].assignees",
+   "task[26].attachments",
+   "task[26].comments",
+   "task[26].cover_image_attachment_id",
+   "task[26].created",
+   "task[26].created_by",
+   "task[26].description",
+   "task[26].done",
+   "task[26].done_at",
+   "task[26].due_date",
+   "task[26].end_date",
+   "task[26].hex_color",
+   "task[26].id",
+   "task[26].index",
+   "task[26].is_favorite",
+   "task[26].labels",
+   "task[26].percent_done",
+   "task[26].priority",
+   "task[26].project_id",
+   "task[26].reactions",
+   "task[26].related_tasks",
+   "task[26].reminders",
+   "task[26].repeat_after",
+   "task[26].repeat_mode",
+   "task[26].start_date",
+   "task[26].title",
+   "task[27].assignees",
+   "task[27].attachments",
+   "task[27].comments",
+   "task[27].cover_image_attachment_id",
+   "task[27].created",
+   "task[27].created_by",
+   "task[27].description",
+   "task[27].done",
+   "task[27].done_at",
+   "task[27].due_date",
+   "task[27].end_date",
+   "task[27].hex_color",
+   "task[27].id",
+   "task[27].index",
+   "task[27].is_favorite",
+   "task[27].labels",
+   "task[27].percent_done",
+   "task[27].priority",
+   "task[27].project_id",
+   "task[27].reactions",
+   "task[27].related_tasks",
+   "task[27].reminders",
+   "task[27].repeat_after",
+   "task[27].repeat_mode",
+   "task[27].start_date",
+   "task[27].title",
+   "task[28].assignees",
+   "task[28].attachments",
+   "task[28].comments",
+   "task[28].cover_image_attachment_id",
+   "task[28].created",
+   "task[28].created_by",
+   "task[28].description",
+   "task[28].done",
+   "task[28].done_at",
+   "task[28].due_date",
+   "task[28].end_date",
+   "task[28].hex_color",
+   "task[28].id",
+   "task[28].index",
+   "task[28].is_favorite",
+   "task[28].labels",
+   "task[28].percent_done",
+   "task[28].priority",
+   "task[28].project_id",
+   "task[28].reactions",
+   "task[28].related_tasks",
+   "task[28].reminders",
+   "task[28].repeat_after",
+   "task[28].repeat_mode",
+   "task[28].start_date",
+   "task[28].title",
+   "task[29].assignees",
+   "task[29].attachments",
+   "task[29].comments",
+   "task[29].cover_image_attachment_id",
+   "task[29].created",
+   "task[29].created_by",
+   "task[29].description",
+   "task[29].done",
+   "task[29].done_at",
+   "task[29].due_date",
+   "task[29].end_date",
+   "task[29].hex_color",
+   "task[29].id",
+   "task[29].index",
+   "task[29].is_favorite",
+   "task[29].labels",
+   "task[29].percent_done",
+   "task[29].priority",
+   "task[29].project_id",
+   "task[29].reactions",
+   "task[29].related_tasks",
+   "task[29].reminders",
+   "task[29].repeat_after",
+   "task[29].repeat_mode",
+   "task[29].start_date",
+   "task[29].title",
+   "task[30].assignees",
+   "task[30].attachments",
+   "task[30].comments",
+   "task[30].cover_image_attachment_id",
+   "task[30].created",
+   "task[30].created_by",
+   "task[30].description",
+   "task[30].done",
+   "task[30].done_at",
+   "task[30].due_date",
+   "task[30].end_date",
+   "task[30].hex_color",
+   "task[30].id",
+   "task[30].index",
+   "task[30].is_favorite",
+   "task[30].labels",
+   "task[30].percent_done",
+   "task[30].priority",
+   "task[30].project_id",
+   "task[30].reactions",
+   "task[30].related_tasks",
+   "task[30].reminders",
+   "task[30].repeat_after",
+   "task[30].repeat_mode",
+   "task[30].start_date",
+   "task[30].title",
+   "task[31].assignees",
+   "task[31].attachments",
+   "task[31].comments",
+   "task[31].cover_image_attachment_id",
+   "task[31].created",
+   "task[31].created_by",
+   "task[31].description",
+   "task[31].done",
+   "task[31].done_at",
+   "task[31].due_date",
+   "task[31].end_date",
+   "task[31].hex_color",
+   "task[31].id",
+   "task[31].index",
+   "task[31].is_favorite",
+   "task[31].labels",
+   "task[31].percent_done",
+   "task[31].priority",
+   "task[31].project_id",
+   "task[31].reactions",
+   "task[31].related_tasks",
+   "task[31].reminders",
+   "task[31].repeat_after",
+   "task[31].repeat_mode",
+   "task[31].start_date",
+   "task[31].title"
+  ],
+  "undeclared": [
+   "project[3].background_blur_hash",
+   "project[3].background_information",
+   "project[3].created",
+   "project[3].description",
+   "project[3].hex_color",
+   "project[3].id",
+   "project[3].identifier",
+   "project[3].is_archived",
+   "project[3].is_favorite",
+   "project[3].owner",
+   "project[3].parent_project_id",
+   "project[3].title",
+   "project[3].view[10].bucket_configuration",
+   "project[3].view[10].bucket_configuration_mode",
+   "project[3].view[10].created",
+   "project[3].view[10].default_bucket_id",
+   "project[3].view[10].done_bucket_id",
+   "project[3].view[10].filter",
+   "project[3].view[10].id",
+   "project[3].view[10].position",
+   "project[3].view[10].project_id",
+   "project[3].view[10].title",
+   "project[3].view[10].view_kind",
+   "project[3].view[11].bucket_configuration",
+   "project[3].view[11].bucket_configuration_mode",
+   "project[3].view[11].created",
+   "project[3].view[11].default_bucket_id",
+   "project[3].view[11].done_bucket_id",
+   "project[3].view[11].filter",
+   "project[3].view[11].id",
+   "project[3].view[11].position",
+   "project[3].view[11].project_id",
+   "project[3].view[11].title",
+   "project[3].view[11].view_kind",
+   "project[3].view[12].bucket_configuration",
+   "project[3].view[12].bucket_configuration_mode",
+   "project[3].view[12].column[7].created",
+   "project[3].view[12].column[7].created_by",
+   "project[3].view[12].column[7].id",
+   "project[3].view[12].column[7].limit",
+   "project[3].view[12].column[7].position",
+   "project[3].view[12].column[7].project_view_id",
+   "project[3].view[12].column[7].title",
+   "project[3].view[12].column[8].created",
+   "project[3].view[12].column[8].created_by",
+   "project[3].view[12].column[8].id",
+   "project[3].view[12].column[8].limit",
+   "project[3].view[12].column[8].position",
+   "project[3].view[12].column[8].project_view_id",
+   "project[3].view[12].column[8].title",
+   "project[3].view[12].column[9].created",
+   "project[3].view[12].column[9].created_by",
+   "project[3].view[12].column[9].id",
+   "project[3].view[12].column[9].limit",
+   "project[3].view[12].column[9].position",
+   "project[3].view[12].column[9].project_view_id",
+   "project[3].view[12].column[9].title",
+   "project[3].view[12].created",
+   "project[3].view[12].default_bucket_id",
+   "project[3].view[12].done_bucket_id",
+   "project[3].view[12].filter",
+   "project[3].view[12].id",
+   "project[3].view[12].position",
+   "project[3].view[12].project_id",
+   "project[3].view[12].title",
+   "project[3].view[12].view_kind",
+   "project[3].view[9].bucket_configuration",
+   "project[3].view[9].bucket_configuration_mode",
+   "project[3].view[9].created",
+   "project[3].view[9].default_bucket_id",
+   "project[3].view[9].done_bucket_id",
+   "project[3].view[9].filter",
+   "project[3].view[9].id",
+   "project[3].view[9].position",
+   "project[3].view[9].project_id",
+   "project[3].view[9].title",
+   "project[3].view[9].view_kind",
+   "task[26].assignees",
+   "task[26].attachments",
+   "task[26].comments",
+   "task[26].cover_image_attachment_id",
+   "task[26].created",
+   "task[26].created_by",
+   "task[26].description",
+   "task[26].done",
+   "task[26].done_at",
+   "task[26].due_date",
+   "task[26].end_date",
+   "task[26].hex_color",
+   "task[26].id",
+   "task[26].index",
+   "task[26].is_favorite",
+   "task[26].labels",
+   "task[26].percent_done",
+   "task[26].priority",
+   "task[26].project_id",
+   "task[26].reactions",
+   "task[26].related_tasks",
+   "task[26].reminders",
+   "task[26].repeat_after",
+   "task[26].repeat_mode",
+   "task[26].start_date",
+   "task[26].title",
+   "task[27].assignees",
+   "task[27].attachments",
+   "task[27].comments",
+   "task[27].cover_image_attachment_id",
+   "task[27].created",
+   "task[27].created_by",
+   "task[27].description",
+   "task[27].done",
+   "task[27].done_at",
+   "task[27].due_date",
+   "task[27].end_date",
+   "task[27].hex_color",
+   "task[27].id",
+   "task[27].index",
+   "task[27].is_favorite",
+   "task[27].labels",
+   "task[27].percent_done",
+   "task[27].priority",
+   "task[27].project_id",
+   "task[27].reactions",
+   "task[27].related_tasks",
+   "task[27].reminders",
+   "task[27].repeat_after",
+   "task[27].repeat_mode",
+   "task[27].start_date",
+   "task[27].title",
+   "task[28].assignees",
+   "task[28].attachments",
+   "task[28].comments",
+   "task[28].cover_image_attachment_id",
+   "task[28].created",
+   "task[28].created_by",
+   "task[28].description",
+   "task[28].done",
+   "task[28].done_at",
+   "task[28].due_date",
+   "task[28].end_date",
+   "task[28].hex_color",
+   "task[28].id",
+   "task[28].index",
+   "task[28].is_favorite",
+   "task[28].labels",
+   "task[28].percent_done",
+   "task[28].priority",
+   "task[28].project_id",
+   "task[28].reactions",
+   "task[28].related_tasks",
+   "task[28].reminders",
+   "task[28].repeat_after",
+   "task[28].repeat_mode",
+   "task[28].start_date",
+   "task[28].title",
+   "task[29].assignees",
+   "task[29].attachments",
+   "task[29].comments",
+   "task[29].cover_image_attachment_id",
+   "task[29].created",
+   "task[29].created_by",
+   "task[29].description",
+   "task[29].done",
+   "task[29].done_at",
+   "task[29].due_date",
+   "task[29].end_date",
+   "task[29].hex_color",
+   "task[29].id",
+   "task[29].index",
+   "task[29].is_favorite",
+   "task[29].labels",
+   "task[29].percent_done",
+   "task[29].priority",
+   "task[29].project_id",
+   "task[29].reactions",
+   "task[29].related_tasks",
+   "task[29].reminders",
+   "task[29].repeat_after",
+   "task[29].repeat_mode",
+   "task[29].start_date",
+   "task[29].title",
+   "task[30].assignees",
+   "task[30].attachments",
+   "task[30].comments",
+   "task[30].cover_image_attachment_id",
+   "task[30].created",
+   "task[30].created_by",
+   "task[30].description",
+   "task[30].done",
+   "task[30].done_at",
+   "task[30].due_date",
+   "task[30].end_date",
+   "task[30].hex_color",
+   "task[30].id",
+   "task[30].index",
+   "task[30].is_favorite",
+   "task[30].labels",
+   "task[30].percent_done",
+   "task[30].priority",
+   "task[30].project_id",
+   "task[30].reactions",
+   "task[30].related_tasks",
+   "task[30].reminders",
+   "task[30].repeat_after",
+   "task[30].repeat_mode",
+   "task[30].start_date",
+   "task[30].title",
+   "task[31].assignees",
+   "task[31].attachments",
+   "task[31].comments",
+   "task[31].cover_image_attachment_id",
+   "task[31].created",
+   "task[31].created_by",
+   "task[31].description",
+   "task[31].done",
+   "task[31].done_at",
+   "task[31].due_date",
+   "task[31].end_date",
+   "task[31].hex_color",
+   "task[31].id",
+   "task[31].index",
+   "task[31].is_favorite",
+   "task[31].labels",
+   "task[31].percent_done",
+   "task[31].priority",
+   "task[31].project_id",
+   "task[31].reactions",
+   "task[31].related_tasks",
+   "task[31].reminders",
+   "task[31].repeat_after",
+   "task[31].repeat_mode",
+   "task[31].start_date",
+   "task[31].title"
+  ],
+  "gate_would_flag": true
+ }
+]

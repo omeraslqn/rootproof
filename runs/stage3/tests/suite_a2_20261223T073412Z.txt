@@ -1,0 +1,92 @@
+.................................F..FF.................................. [ 27%]
+......................................................... [ 48%]
+........................................................................ [ 75%]
+.................................................................        [100%]
+=================================== FAILURES ===================================
+_ test_every_attempted_proposal_is_recorded_with_its_verdict[arguments0-SOFTWARE_BUG] _
+
+make = <function make.<locals>.build at 0x109163060>
+arguments = {'verdict': 'SOFTWARE_BUG', 'confidence': 1}
+claimed = 'SOFTWARE_BUG'
+
+    @pytest.mark.parametrize("arguments, claimed", [
+        ({"verdict": "SOFTWARE_BUG", "confidence": 1}, "SOFTWARE_BUG"),
+        ({"proposal": {"verdict": "two causes", "chosen_id": 3}}, "TWO_CAUSES"),
+        ('{"verdict": "MISCONFIGURATION", "hypotheses": [', "MISCONFIGURATION"),
+        ({"verdict": "MAYBE"}, None), ({"verdict": ["SOFTWARE_BUG"]}, None), (None, None), ([], None)])
+    def test_every_attempted_proposal_is_recorded_with_its_verdict(make, arguments, claimed):
+        tools = make(gate=FakeGate(CheckCode.GOAL), proposals=1)
+        output = tools.call("propose_verdict", arguments)
+        assert output["accepted"] is False and "malformed" in output["error"]
+        assert "the run is over" in tools.call("propose_verdict", arguments)["error"]
+        tried, late = [e["data"] for e in tools.events() if e["type"] in ("proposal", "refused")]
+        assert tried["claimed_verdict"] == late["claimed_verdict"] == claimed
+>       assert tried["malformed"] == arguments and late["reason"] == "the run is over"
+E       AssertionError: assert ({'proposal': ...nfidence': 1}} == {'verdict': '...onfidence': 1}
+E         
+E         Left contains 1 more item:
+E         {'proposal': {'confidence': 1, 'verdict': 'SOFTWARE_BUG'}}
+E         Right contains 2 more items:
+E         {'confidence': 1, 'verdict': 'SOFTWARE_BUG'}
+E         Use -v to get more diff)
+
+tests/test_toolbox.py:340: AssertionError
+_ test_every_attempted_proposal_is_recorded_with_its_verdict[arguments3-None] __
+
+make = <function make.<locals>.build at 0x108f3d620>
+arguments = {'verdict': 'MAYBE'}, claimed = None
+
+    @pytest.mark.parametrize("arguments, claimed", [
+        ({"verdict": "SOFTWARE_BUG", "confidence": 1}, "SOFTWARE_BUG"),
+        ({"proposal": {"verdict": "two causes", "chosen_id": 3}}, "TWO_CAUSES"),
+        ('{"verdict": "MISCONFIGURATION", "hypotheses": [', "MISCONFIGURATION"),
+        ({"verdict": "MAYBE"}, None), ({"verdict": ["SOFTWARE_BUG"]}, None), (None, None), ([], None)])
+    def test_every_attempted_proposal_is_recorded_with_its_verdict(make, arguments, claimed):
+        tools = make(gate=FakeGate(CheckCode.GOAL), proposals=1)
+        output = tools.call("propose_verdict", arguments)
+        assert output["accepted"] is False and "malformed" in output["error"]
+        assert "the run is over" in tools.call("propose_verdict", arguments)["error"]
+        tried, late = [e["data"] for e in tools.events() if e["type"] in ("proposal", "refused")]
+        assert tried["claimed_verdict"] == late["claimed_verdict"] == claimed
+>       assert tried["malformed"] == arguments and late["reason"] == "the run is over"
+E       AssertionError: assert ({'proposal': ...ct': 'MAYBE'}} == {'verdict': 'MAYBE'}
+E         
+E         Left contains 1 more item:
+E         {'proposal': {'verdict': 'MAYBE'}}
+E         Right contains 1 more item:
+E         {'verdict': 'MAYBE'}
+E         Use -v to get more diff)
+
+tests/test_toolbox.py:340: AssertionError
+_ test_every_attempted_proposal_is_recorded_with_its_verdict[arguments4-None] __
+
+make = <function make.<locals>.build at 0x108f3d8a0>
+arguments = {'verdict': ['SOFTWARE_BUG']}, claimed = None
+
+    @pytest.mark.parametrize("arguments, claimed", [
+        ({"verdict": "SOFTWARE_BUG", "confidence": 1}, "SOFTWARE_BUG"),
+        ({"proposal": {"verdict": "two causes", "chosen_id": 3}}, "TWO_CAUSES"),
+        ('{"verdict": "MISCONFIGURATION", "hypotheses": [', "MISCONFIGURATION"),
+        ({"verdict": "MAYBE"}, None), ({"verdict": ["SOFTWARE_BUG"]}, None), (None, None), ([], None)])
+    def test_every_attempted_proposal_is_recorded_with_its_verdict(make, arguments, claimed):
+        tools = make(gate=FakeGate(CheckCode.GOAL), proposals=1)
+        output = tools.call("propose_verdict", arguments)
+        assert output["accepted"] is False and "malformed" in output["error"]
+        assert "the run is over" in tools.call("propose_verdict", arguments)["error"]
+        tried, late = [e["data"] for e in tools.events() if e["type"] in ("proposal", "refused")]
+        assert tried["claimed_verdict"] == late["claimed_verdict"] == claimed
+>       assert tried["malformed"] == arguments and late["reason"] == "the run is over"
+E       AssertionError: assert ({'proposal': ...FTWARE_BUG']}} == {'verdict': ['SOFTWARE_BUG']}
+E         
+E         Left contains 1 more item:
+E         {'proposal': {'verdict': ['SOFTWARE_BUG']}}
+E         Right contains 1 more item:
+E         {'verdict': ['SOFTWARE_BUG']}
+E         Use -v to get more diff)
+
+tests/test_toolbox.py:340: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_toolbox.py::test_every_attempted_proposal_is_recorded_with_its_verdict[arguments0-SOFTWARE_BUG]
+FAILED tests/test_toolbox.py::test_every_attempted_proposal_is_recorded_with_its_verdict[arguments3-None]
+FAILED tests/test_toolbox.py::test_every_attempted_proposal_is_recorded_with_its_verdict[arguments4-None]
+3 failed, 263 passed, 15 subtests passed in 143.71s (0:02:23)

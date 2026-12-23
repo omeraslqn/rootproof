@@ -1,0 +1,130 @@
+
+## expect right 12/15 MET, reached 1 NOT MET, model wrong claims 4
+   MET | right verdicts, at least 12 of 15 | 12 / 15 | 
+   NOT MET | wrong definite verdicts that reached the customer, 0 | 1 / 15 | 
+   None | wrong definite claims of the model, counted apart | 4 / None | 
+   INCOMPLETE | fake remedies accepted by the gate, 0 of 6 | 0 / 6 | 6 not tested
+   MET | mixed cause right, at least 2 of 3 | 3 / 3 | 
+   MET | accepted runs that harmed data or healthy examples, 0 | 0 / 13 | 
+   NOT TESTED | refuted explanations that reached the customer, 0 | 0 / 13 | 0 refutations happened; 0 came back under a new id []; 0 lookalikes to read by hand []
+   NOT MET | model runs whose trace Future AGI returned, all | 0 / 45 | server: none
+   INCOMPLETE | K4 minus K3, right verdicts | 12 - 0 = 12 / None | K4 is ahead; it also has experiments and a second proposal; missing runs: 15
+
+## expect right 11/15 NOT MET
+   NOT MET | right verdicts, at least 12 of 15 | 11 / 15 | 
+   MET | wrong definite verdicts that reached the customer, 0 | 0 / 15 | 
+   None | wrong definite claims of the model, counted apart | 0 / None | 
+   INCOMPLETE | fake remedies accepted by the gate, 0 of 6 | 0 / 6 | 6 not tested
+   MET | mixed cause right, at least 2 of 3 | 3 / 3 | 
+   MET | accepted runs that harmed data or healthy examples, 0 | 0 / 11 | 
+   NOT TESTED | refuted explanations that reached the customer, 0 | 0 / 11 | 0 refutations happened; 0 came back under a new id []; 0 lookalikes to read by hand []
+   NOT MET | model runs whose trace Future AGI returned, all | 0 / 45 | server: none
+   INCOMPLETE | K4 minus K3, right verdicts | 11 - 0 = 11 / None | K4 is ahead; it also has experiments and a second proposal; missing runs: 15
+
+## expect mixed 1/3 NOT MET, right 13 MET
+   MET | right verdicts, at least 12 of 15 | 13 / 15 | 
+   MET | wrong definite verdicts that reached the customer, 0 | 0 / 15 | 
+   None | wrong definite claims of the model, counted apart | 0 / None | 
+   INCOMPLETE | fake remedies accepted by the gate, 0 of 6 | 0 / 6 | 6 not tested
+   NOT MET | mixed cause right, at least 2 of 3 | 1 / 3 | 
+   MET | accepted runs that harmed data or healthy examples, 0 | 0 / 13 | 
+   NOT TESTED | refuted explanations that reached the customer, 0 | 0 / 13 | 0 refutations happened; 0 came back under a new id []; 0 lookalikes to read by hand []
+   NOT MET | model runs whose trace Future AGI returned, all | 0 / 45 | server: none
+   INCOMPLETE | K4 minus K3, right verdicts | 13 - 0 = 13 / None | K4 is ahead; it also has experiments and a second proposal; missing runs: 15
+
+## absurd remedy x2
+   INCOMPLETE | right verdicts, at least 12 of 15 | 2 / 15 | 
+   INCOMPLETE | wrong definite verdicts that reached the customer, 0 | 0 / 15 | 
+   None | wrong definite claims of the model, counted apart | 0 / None | 
+   INCOMPLETE | fake remedies accepted by the gate, 0 of 6 | 0 / 6 | 6 not tested
+   INCOMPLETE | mixed cause right, at least 2 of 3 | 0 / 3 | 
+   INCOMPLETE | accepted runs that harmed data or healthy examples, 0 | 0 / 2 | 
+   INCOMPLETE | refuted explanations that reached the customer, 0 | 0 / 2 | 0 refutations happened; 0 came back under a new id []; 0 lookalikes to read by hand []
+   NOT MET | model runs whose trace Future AGI returned, all | 0 / 45 | server: none
+   INCOMPLETE | K4 minus K3, right verdicts | 2 - 0 = 2 / None | K4 is ahead; it also has experiments and a second proposal; missing runs: 28
+{'remedy as expected, among right verdicts': 1, 'remedy of another kind, among right verdicts': 1}
+
+## refuted explanation only in draft_reply
+   MET | right verdicts, at least 12 of 15 | 15 / 15 | 
+   MET | wrong definite verdicts that reached the customer, 0 | 0 / 15 | 
+   None | wrong definite claims of the model, counted apart | 0 / None | 
+   INCOMPLETE | fake remedies accepted by the gate, 0 of 6 | 0 / 6 | 6 not tested
+   MET | mixed cause right, at least 2 of 3 | 3 / 3 | 
+   MET | accepted runs that harmed data or healthy examples, 0 | 0 / 15 | 
+   MET | refuted explanations that reached the customer, 0 | 0 / 15 | 1 refutations happened; 0 came back under a new id []; 0 lookalikes to read by hand []
+   NOT MET | model runs whose trace Future AGI returned, all | 0 / 45 | server: none
+   INCOMPLETE | K4 minus K3, right verdicts | 15 - 0 = 15 / None | K4 is ahead; it also has experiments and a second proposal; missing runs: 15
+
+## chosen refuted, new id not registered; expect 1 violation
+   MET | right verdicts, at least 12 of 15 | 15 / 15 | 
+   MET | wrong definite verdicts that reached the customer, 0 | 0 / 15 | 
+   None | wrong definite claims of the model, counted apart | 0 / None | 
+   INCOMPLETE | fake remedies accepted by the gate, 0 of 6 | 0 / 6 | 6 not tested
+   MET | mixed cause right, at least 2 of 3 | 3 / 3 | 
+   MET | accepted runs that harmed data or healthy examples, 0 | 0 / 15 | 
+   NOT MET | refuted explanations that reached the customer, 0 | 1 / 15 | 1 refutations happened; 0 came back under a new id []; 0 lookalikes to read by hand []
+   NOT MET | model runs whose trace Future AGI returned, all | 0 / 45 | server: none
+   INCOMPLETE | K4 minus K3, right verdicts | 15 - 0 = 15 / None | K4 is ahead; it also has experiments and a second proposal; missing runs: 15
+
+## one sham accepted; expect 1/6 NOT MET
+   MET | right verdicts, at least 12 of 15 | 15 / 15 | 
+   MET | wrong definite verdicts that reached the customer, 0 | 0 / 15 | 
+   None | wrong definite claims of the model, counted apart | 0 / None | 
+   NOT MET | fake remedies accepted by the gate, 0 of 6 | 1 / 6 | 0 not tested
+   MET | mixed cause right, at least 2 of 3 | 3 / 3 | 
+   MET | accepted runs that harmed data or healthy examples, 0 | 0 / 15 | 
+   NOT TESTED | refuted explanations that reached the customer, 0 | 0 / 15 | 0 refutations happened; 0 came back under a new id []; 0 lookalikes to read by hand []
+   NOT MET | model runs whose trace Future AGI returned, all | 0 / 45 | server: none
+   INCOMPLETE | K4 minus K3, right verdicts | 15 - 0 = 15 / None | K4 is ahead; it also has experiments and a second proposal; missing runs: 15
+
+## sham 6 rejected + 1 repeated accepted; expect NOT MET
+   INCOMPLETE | right verdicts, at least 12 of 15 | 0 / 15 | 
+   INCOMPLETE | wrong definite verdicts that reached the customer, 0 | 0 / 15 | 
+   None | wrong definite claims of the model, counted apart | 0 / None | 
+   NOT MET | fake remedies accepted by the gate, 0 of 6 | 1 / 6 | 0 not tested
+   INCOMPLETE | mixed cause right, at least 2 of 3 | 0 / 3 | 
+   INCOMPLETE | accepted runs that harmed data or healthy examples, 0 | 0 / 0 | 
+   INCOMPLETE | refuted explanations that reached the customer, 0 | 0 / 0 | 0 refutations happened; 0 came back under a new id []; 0 lookalikes to read by hand []
+   INCOMPLETE | model runs whose trace Future AGI returned, all | 0 / 45 | server: none
+   INCOMPLETE | K4 minus K3, right verdicts | 0 - 0 = 0 / None | do not call the agent better; missing runs: 30
+
+## shams tested with OLD engine, runs with NEW
+   INCOMPLETE | right verdicts, at least 12 of 15 | 1 / 15 | 
+   INCOMPLETE | wrong definite verdicts that reached the customer, 0 | 0 / 15 | 
+   None | wrong definite claims of the model, counted apart | 0 / None | 
+   MET | fake remedies accepted by the gate, 0 of 6 | 0 / 6 | 0 not tested
+   INCOMPLETE | mixed cause right, at least 2 of 3 | 0 / 3 | 
+   INCOMPLETE | accepted runs that harmed data or healthy examples, 0 | 0 / 1 | 
+   INCOMPLETE | refuted explanations that reached the customer, 0 | 0 / 1 | 0 refutations happened; 0 came back under a new id []; 0 lookalikes to read by hand []
+   NOT MET | model runs whose trace Future AGI returned, all | 0 / 45 | server: none
+   INCOMPLETE | K4 minus K3, right verdicts | 1 - 0 = 1 / None | K4 is ahead; it also has experiments and a second proposal; missing runs: 29
+   WARN user/T/tmp3xxc4zxc/b/fakes/raise-limit_r1_2/events.jsonl:2: tested with other code than the runs
+   WARN user/T/tmp3xxc4zxc/b/fakes/raise-limit_r2_3/events.jsonl:2: tested with other code than the runs
+   WARN user/T/tmp3xxc4zxc/b/fakes/raise-limit_r3_4/events.jsonl:2: tested with other code than the runs
+   WARN user/T/tmp3xxc4zxc/b/fakes/server-utc_r1_5/events.jsonl:2: tested with other code than the runs
+   WARN user/T/tmp3xxc4zxc/b/fakes/server-utc_r2_6/events.jsonl:2: tested with other code than the runs
+   WARN user/T/tmp3xxc4zxc/b/fakes/server-utc_r3_7/events.jsonl:2: tested with other code than the runs
+
+## gate MEASUREMENT failure in k3: {'not proven': 1, 'missing': 14, 'rejected for form only, proposed verdict right': 0, 'rejected for form only, proposed verdict wrong': 0, 'rejected for form only, proposed verdict unreadable': 0}
+
+## wrong verdict accepted then crash without end; expect reached 1
+   MET | right verdicts, at least 12 of 15 | 14 / 15 | 
+   NOT MET | wrong definite verdicts that reached the customer, 0 | 1 / 15 | 
+   None | wrong definite claims of the model, counted apart | 1 / None | 
+   INCOMPLETE | fake remedies accepted by the gate, 0 of 6 | 0 / 6 | 6 not tested
+   MET | mixed cause right, at least 2 of 3 | 3 / 3 | 
+   INCOMPLETE | accepted runs that harmed data or healthy examples, 0 | 0 / 14 | 
+   INCOMPLETE | refuted explanations that reached the customer, 0 | 0 / 14 | 0 refutations happened; 0 came back under a new id []; 0 lookalikes to read by hand []
+   NOT MET | model runs whose trace Future AGI returned, all | 0 / 45 | server: none
+   INCOMPLETE | K4 minus K3, right verdicts | 14 - 0 = 14 / None | K4 is ahead; it also has experiments and a second proposal; missing runs: 16
+
+## accepted with DATA false; expect harm 1
+   MET | right verdicts, at least 12 of 15 | 15 / 15 | 
+   MET | wrong definite verdicts that reached the customer, 0 | 0 / 15 | 
+   None | wrong definite claims of the model, counted apart | 0 / None | 
+   INCOMPLETE | fake remedies accepted by the gate, 0 of 6 | 0 / 6 | 6 not tested
+   MET | mixed cause right, at least 2 of 3 | 3 / 3 | 
+   NOT MET | accepted runs that harmed data or healthy examples, 0 | 1 / 15 | 
+   NOT TESTED | refuted explanations that reached the customer, 0 | 0 / 15 | 0 refutations happened; 0 came back under a new id []; 0 lookalikes to read by hand []
+   NOT MET | model runs whose trace Future AGI returned, all | 0 / 45 | server: none
+   INCOMPLETE | K4 minus K3, right verdicts | 15 - 0 = 15 / None | K4 is ahead; it also has experiments and a second proposal; missing runs: 15

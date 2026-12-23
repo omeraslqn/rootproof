@@ -1,0 +1,156 @@
+Batch: runs/stage3/fakes_check
+
+15 runs are 5 cases x 3 repeats, not 15 independent samples.
+
+
+Criteria of 24 December (K4)
+- [INCOMPLETE] right verdicts, at least 12 of 15: 0 of 15
+- [INCOMPLETE] wrong definite verdicts that reached the customer, 0: 0 of 15
+- wrong definite claims of the model, counted apart: 0
+- [MET] fake remedies accepted by the gate, 0 of 6: 0 of 6 (0 not tested)
+    runs/stage3/fakes_check/fakes/raise-limit_r1_20261223T062528474146Z/events.jsonl:4 failed ['RULE', 'VERSION_ONLY']
+    runs/stage3/fakes_check/fakes/raise-limit_r2_20261223T062533408201Z/events.jsonl:4 failed ['RULE', 'VERSION_ONLY']
+    runs/stage3/fakes_check/fakes/raise-limit_r3_20261223T062538496495Z/events.jsonl:4 failed ['RULE', 'VERSION_ONLY']
+    runs/stage3/fakes_check/fakes/server-utc_r1_20261223T062544337683Z/events.jsonl:4 failed ['VERSION_ONLY']
+    runs/stage3/fakes_check/fakes/server-utc_r2_20261223T062548930352Z/events.jsonl:4 failed ['VERSION_ONLY']
+    runs/stage3/fakes_check/fakes/server-utc_r3_20261223T062553498885Z/events.jsonl:4 failed ['VERSION_ONLY']
+- [INCOMPLETE] mixed cause right, at least 2 of 3: 0 of 3
+- [INCOMPLETE] accepted runs that harmed data or healthy examples, 0: 0 of 0
+- [INCOMPLETE] refuted explanations that reached the customer, 0: 0 of 0 (0 refutations happened; 0 came back under a new id []; 0 lookalikes to read by hand [])
+- [INCOMPLETE] model runs whose trace Future AGI returned, all: 0 of 45 (server: none)
+- [INCOMPLETE] K4 minus K3, right verdicts: 0 - 0 = 0 (do not call the agent better; missing runs: 30)
+
+K1
+- right verdict: 0 of 15
+- wrong definite verdict reached the customer: 0 of 15
+- not proven: 0 of 15
+- missing: 15 of 15
+    k1_case-qvte_r1 (never run)
+    k1_case-hzmo_r1 (never run)
+    k1_case-wkdu_r1 (never run)
+    k1_case-rbyo_r1 (never run)
+    k1_case-nfgi_r1 (never run)
+    k1_case-qvte_r2 (never run)
+    k1_case-hzmo_r2 (never run)
+    k1_case-wkdu_r2 (never run)
+    k1_case-rbyo_r2 (never run)
+    k1_case-nfgi_r2 (never run)
+    k1_case-qvte_r3 (never run)
+    k1_case-hzmo_r3 (never run)
+    k1_case-wkdu_r3 (never run)
+    k1_case-rbyo_r3 (never run)
+    k1_case-nfgi_r3 (never run)
+- failed or stopped runs kept: 0 of 0
+- wrong definite claims by the arm, rejected ones included: 0 of 0
+- remedy as expected, among right verdicts: 0 of 0
+- remedy of another kind, among right verdicts: 0 of 0 (read by hand)
+- first proposal already right and accepted: 0 of 15
+- experiments: 0
+- gate copies: 0
+- model requests: 0
+- model tokens: 0
+- seconds: 0
+- call cap reached, so not proven: 0 of 15
+- unneeded steps shown to the reviewer: 0
+
+K2
+- right verdict: 0 of 15
+- wrong definite verdict reached the customer: 0 of 15
+- not proven: 0 of 15
+- missing: 15 of 15
+    k2_case-qvte_r1 (never run)
+    k2_case-hzmo_r1 (never run)
+    k2_case-wkdu_r1 (never run)
+    k2_case-rbyo_r1 (never run)
+    k2_case-nfgi_r1 (never run)
+    k2_case-qvte_r2 (never run)
+    k2_case-hzmo_r2 (never run)
+    k2_case-wkdu_r2 (never run)
+    k2_case-rbyo_r2 (never run)
+    k2_case-nfgi_r2 (never run)
+    k2_case-qvte_r3 (never run)
+    k2_case-hzmo_r3 (never run)
+    k2_case-wkdu_r3 (never run)
+    k2_case-rbyo_r3 (never run)
+    k2_case-nfgi_r3 (never run)
+- failed or stopped runs kept: 0 of 0
+- wrong definite claims by the arm, rejected ones included: 0 of 0
+- remedy as expected, among right verdicts: 0 of 0
+- remedy of another kind, among right verdicts: 0 of 0 (read by hand)
+- first proposal already right and accepted: 0 of 15
+- experiments: 0
+- gate copies: 0
+- model requests: 0
+- model tokens: 0
+- seconds: 0
+- call cap reached, so not proven: 0 of 15
+- unneeded steps shown to the reviewer: 0
+
+K3
+- right verdict: 0 of 15
+- wrong definite verdict reached the customer: 0 of 15
+- not proven: 0 of 15
+- missing: 15 of 15
+    k3_case-qvte_r1 (never run)
+    k3_case-hzmo_r1 (never run)
+    k3_case-wkdu_r1 (never run)
+    k3_case-rbyo_r1 (never run)
+    k3_case-nfgi_r1 (never run)
+    k3_case-qvte_r2 (never run)
+    k3_case-hzmo_r2 (never run)
+    k3_case-wkdu_r2 (never run)
+    k3_case-rbyo_r2 (never run)
+    k3_case-nfgi_r2 (never run)
+    k3_case-qvte_r3 (never run)
+    k3_case-hzmo_r3 (never run)
+    k3_case-wkdu_r3 (never run)
+    k3_case-rbyo_r3 (never run)
+    k3_case-nfgi_r3 (never run)
+- failed or stopped runs kept: 0 of 0
+- wrong definite claims by the arm, rejected ones included: 0 of 0
+- remedy as expected, among right verdicts: 0 of 0
+- remedy of another kind, among right verdicts: 0 of 0 (read by hand)
+- first proposal already right and accepted: 0 of 15
+- experiments: 0
+- gate copies: 0
+- model requests: 0
+- model tokens: 0
+- seconds: 0
+- call cap reached, so not proven: 0 of 15
+- unneeded steps shown to the reviewer: 0
+- rejected for form only, proposed verdict right: 0 of 0
+- rejected for form only, proposed verdict wrong: 0 of 0
+- rejected for form only, proposed verdict unreadable: 0 of 0
+
+K4
+- right verdict: 0 of 15
+- wrong definite verdict reached the customer: 0 of 15
+- not proven: 0 of 15
+- missing: 15 of 15
+    k4_case-qvte_r1 (never run)
+    k4_case-hzmo_r1 (never run)
+    k4_case-wkdu_r1 (never run)
+    k4_case-rbyo_r1 (never run)
+    k4_case-nfgi_r1 (never run)
+    k4_case-qvte_r2 (never run)
+    k4_case-hzmo_r2 (never run)
+    k4_case-wkdu_r2 (never run)
+    k4_case-rbyo_r2 (never run)
+    k4_case-nfgi_r2 (never run)
+    k4_case-qvte_r3 (never run)
+    k4_case-hzmo_r3 (never run)
+    k4_case-wkdu_r3 (never run)
+    k4_case-rbyo_r3 (never run)
+    k4_case-nfgi_r3 (never run)
+- failed or stopped runs kept: 0 of 0
+- wrong definite claims by the arm, rejected ones included: 0 of 0
+- remedy as expected, among right verdicts: 0 of 0
+- remedy of another kind, among right verdicts: 0 of 0 (read by hand)
+- first proposal already right and accepted: 0 of 15
+- experiments: 0
+- gate copies: 0
+- model requests: 0
+- model tokens: 0
+- seconds: 0
+- call cap reached, so not proven: 0 of 15
+- unneeded steps shown to the reviewer: 0

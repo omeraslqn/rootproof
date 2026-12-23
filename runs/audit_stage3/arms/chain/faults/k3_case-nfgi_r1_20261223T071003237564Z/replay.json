@@ -1,0 +1,9 @@
+{
+ "case_id": "case-nfgi",
+ "installed_version": "2.3.0",
+ "clock": "2026-12-16T15:00:00Z",
+ "status": "gate_measurement",
+ "verdict": null,
+ "proposal": null,
+ "expected": []
+}

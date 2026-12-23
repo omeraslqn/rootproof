@@ -1,0 +1,56 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /Users/user/devpost/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/user/devpost
+configfile: pyproject.toml
+collecting ... collected 41 items
+
+tests/test_toolbox.py::test_no_leak_in_anything_an_arm_sees[case-qvte] PASSED [  2%]
+tests/test_toolbox.py::test_no_leak_in_anything_an_arm_sees[case-hzmo] PASSED [  4%]
+tests/test_toolbox.py::test_no_leak_in_anything_an_arm_sees[case-wkdu] PASSED [  7%]
+tests/test_toolbox.py::test_no_leak_in_anything_an_arm_sees[case-rbyo] PASSED [  9%]
+tests/test_toolbox.py::test_no_leak_in_anything_an_arm_sees[case-nfgi] PASSED [ 12%]
+tests/test_toolbox.py::test_shared_texts_do_not_leak PASSED              [ 14%]
+tests/test_toolbox.py::test_the_scan_finds_planted_leaks PASSED          [ 17%]
+tests/test_toolbox.py::test_state_dump_is_complete_and_uses_one_recipe[case-qvte] PASSED [ 19%]
+tests/test_toolbox.py::test_state_dump_is_complete_and_uses_one_recipe[case-hzmo] PASSED [ 21%]
+tests/test_toolbox.py::test_state_dump_is_complete_and_uses_one_recipe[case-wkdu] PASSED [ 24%]
+tests/test_toolbox.py::test_state_dump_is_complete_and_uses_one_recipe[case-rbyo] PASSED [ 26%]
+tests/test_toolbox.py::test_state_dump_is_complete_and_uses_one_recipe[case-nfgi] PASSED [ 29%]
+tests/test_toolbox.py::test_nothing_outside_imports_the_scorer_and_arms_stay_in_core PASSED [ 31%]
+tests/test_toolbox.py::test_experiments_are_independent_and_predictions_come_first PASSED [ 34%]
+tests/test_toolbox.py::test_version_and_config_run_in_order_on_one_copy PASSED [ 36%]
+tests/test_toolbox.py::test_failed_action_measures_nothing_and_changes_no_status PASSED [ 39%]
+tests/test_toolbox.py::test_a_setting_that_stops_the_server_is_a_failed_action_not_a_fault PASSED [ 41%]
+tests/test_toolbox.py::test_a_wrong_request_is_data_costs_one_and_starts_no_copy[<lambda>0] PASSED [ 43%]
+tests/test_toolbox.py::test_a_wrong_request_is_data_costs_one_and_starts_no_copy[<lambda>1] PASSED [ 46%]
+tests/test_toolbox.py::test_a_wrong_request_is_data_costs_one_and_starts_no_copy[<lambda>2] PASSED [ 48%]
+tests/test_toolbox.py::test_a_wrong_request_is_data_costs_one_and_starts_no_copy[<lambda>3] PASSED [ 51%]
+tests/test_toolbox.py::test_a_wrong_request_is_data_costs_one_and_starts_no_copy[<lambda>4] PASSED [ 53%]
+tests/test_toolbox.py::test_a_wrong_request_is_data_costs_one_and_starts_no_copy[<lambda>5] PASSED [ 56%]
+tests/test_toolbox.py::test_a_wrong_request_is_data_costs_one_and_starts_no_copy[<lambda>6] PASSED [ 58%]
+tests/test_toolbox.py::test_a_wrong_request_is_data_costs_one_and_starts_no_copy[<lambda>7] PASSED [ 60%]
+tests/test_toolbox.py::test_a_wrong_request_is_data_costs_one_and_starts_no_copy[<lambda>8] PASSED [ 63%]
+tests/test_toolbox.py::test_a_wrong_request_is_data_costs_one_and_starts_no_copy[<lambda>9] PASSED [ 65%]
+tests/test_toolbox.py::test_a_wrong_request_is_data_costs_one_and_starts_no_copy[<lambda>10] PASSED [ 68%]
+tests/test_toolbox.py::test_a_wrong_request_is_data_costs_one_and_starts_no_copy[<lambda>11] PASSED [ 70%]
+tests/test_toolbox.py::test_a_wrong_request_is_data_costs_one_and_starts_no_copy[<lambda>12] PASSED [ 73%]
+tests/test_toolbox.py::test_budgets_are_enforced[budgets0] PASSED        [ 75%]
+tests/test_toolbox.py::test_budgets_are_enforced[budgets1] PASSED        [ 78%]
+tests/test_toolbox.py::test_accepted_proposal_ends_the_run_and_the_gate_gets_the_ledger PASSED [ 80%]
+tests/test_toolbox.py::test_arm_without_experiments PASSED               [ 82%]
+tests/test_toolbox.py::test_without_a_gate_the_verdict_goes_out_and_says_so PASSED [ 85%]
+tests/test_toolbox.py::test_faults_are_refunded_recorded_and_finally_end_the_run PASSED [ 87%]
+tests/test_toolbox.py::test_a_crashing_gate_aborts_instead_of_rejecting PASSED [ 90%]
+tests/test_toolbox.py::test_long_answers_are_marked PASSED               [ 92%]
+tests/test_toolbox.py::test_secrets_reach_neither_the_arm_nor_the_record PASSED [ 95%]
+tests/test_toolbox.py::test_definitions_name_exactly_the_five_tools PASSED [ 97%]
+tests/test_toolbox.py::test_the_untouched_data_never_changes PASSED      [100%]
+
+============================= slowest 5 durations ==============================
+19.87s setup    tests/test_toolbox.py::test_no_leak_in_anything_an_arm_sees[case-qvte]
+0.55s call     tests/test_toolbox.py::test_experiments_are_independent_and_predictions_come_first
+0.41s call     tests/test_toolbox.py::test_a_setting_that_stops_the_server_is_a_failed_action_not_a_fault
+0.41s call     tests/test_toolbox.py::test_failed_action_measures_nothing_and_changes_no_status
+0.41s call     tests/test_toolbox.py::test_long_answers_are_marked
+============================= 41 passed in 23.75s ==============================

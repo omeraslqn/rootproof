@@ -1,0 +1,41 @@
+{
+ "run": "faults/k4_case-hzmo_r2_20261223T070252220199Z",
+ "status": "gate_measurement",
+ "reason": "proposals the gate could not measure: 2",
+ "verdict": null,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 3,
+  "proposals": 0,
+  "reads": 0,
+  "faults": 0,
+  "failed_measurements": 0,
+  "unjudged_proposals": 2
+ },
+ "llm": {
+  "cap": 25,
+  "calls": 5,
+  "input": 59566,
+  "output": 2500,
+  "thinking": 0,
+  "total": 62066,
+  "waited_s": 0.0,
+  "cap_reached": false
+ },
+ "gate_copies": 56,
+ "trace": {
+  "target": "none",
+  "trace_id": "227185a4200b4241a989cb802740a7cf",
+  "spans": [
+   "llm-01",
+   "llm-02",
+   "llm-03",
+   "llm-04",
+   "llm-05"
+  ]
+ },
+ "seed_sha256_after": "a8c561bd84cf14bc9f73c7b238a37a74eefb658a422c4fa109b5b6ce1f621ef0",
+ "leaks": [],
+ "seconds": 11.07,
+ "reply": null
+}

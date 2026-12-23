@@ -38,7 +38,13 @@ Her tekrar 2.3.0'da sıfırdan veri kurar; her deneme o verinin taze kopyasında
 - 17 alan, dolu ve boş veride birer kez bozuldu: ilerleme, başlangıç, bitiş ve son tarih, renk, tekrar, hatırlatıcı, favori, başlık, açıklama, öncelik, etiket ekleme, etiket adı, yorum, atanan, ilişki, proje rengi. **66/66 fark edildi**; bozmadan önce alarm 0. (Etiket adı yalnız dolu veride, çünkü kurulumda etiket yok.)
 - Yanlış alarm yok: 2.4.0 geçişi ve kartları taşıma, hem kurulum verisinde hem bütün bu alanlar doluyken 3/3 içerik farkı 0.
 - Bilerek alınmayanlar: sunucunun ürettiği eksi numaralı sahte projelerin kendi alanları (Favoriler ve kayıtlı filtrenin kopyası; 2.4.0'da `parent_project_id` kayboluyor, `created` her okumada değişiyor). Filtrenin kendisi karşılaştırılır. İlişkili görevler yalnız numarayla tutulur, çünkü her görevin kendi kaydı var.
-- Kapsam dışı: ekiplere ve paylaşımlara ait kayıtlar, ek dosyaların içeriği.
+- **Proje sırası (son denetimin bulgusu, düzeltildi):** `POST /projects/{p}` gövdesinde `position` yoksa sunucu onu sıfırlıyor ve proje listenin başına geçiyor. `project.position` ham sayı olarak yok sayıldığı için bu görünmüyordu. Artık aynı üst projedeki her iki projenin hangisinin önde olduğu karşılaştırılıyor (`project[1].before[2]`), ham sayı değil. ÇALIŞTIRILDI, beş dünyada birer kez (`tests/test_project_order.py`, `runs/stage1/project_order/20261223T061700Z/`): eksik gövde fark edildi; tam gövde, yeni proje açma, 2.4.0 geçişi ve doğru çare alarm vermedi. Arayüz projeyi alıp nesnenin tamamını geri gönderiyor (OKUNDU, `stores/projects.ts`).
+
+### Karşılaştırmanın bilinen sınırları
+- **Abonelikler:** `core.compare` `*.subscription` alanını "veri değil, isteğe bağlı" diye dışarıda bırakıyor. Bu gerekçe yanlış: abonelik `subscriptions` tablosunda duran kullanıcı kaydıdır. Doğru gerekçe: karşılaştırılmıyor; denetimde denenen çarelerin hiçbiri ona dokunmadı. Çekirdekteki metin henüz düzeltilmedi (dosya kapı ajanında).
+- Görev tepkileri, avatar türü, paylaşım bağlantıları, ekipler ve ek dosyaların içeriği karşılaştırılmıyor.
+- Görev sırası hiçbir görünümde karşılaştırılmıyor: `.cards` numaraya göre sıralı tutuluyor ve kapı bu anahtarları atlıyor. Yalnız `/tasks/{t}/position` çağrısı değiştiriyor; şikâyetle ilgisi yok.
+- Proje sırası yalnız kardeş projeler arasında ve yalnız saklanan projeler için karşılaştırılıyor; kayıtlı filtrelerin kenar çubuğundaki yeri değil. Projeyi bilerek taşıyan bir çare de alarm verir; hiçbir şikâyet bununla ilgili değil.
 
 ## Dünya 1: kayıtlı filtre panosu (ÇALIŞTIRILDI, her satır 3/3)
 Başlangıç: Doing'de veritabanında da 0 kart, sınır 2, 3 sütun, 412 / 10004.

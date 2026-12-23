@@ -424,6 +424,7 @@ class ProbeResult:
 
 
 class CheckCode(str, Enum):
+    MEASUREMENT = "MEASUREMENT"  # a measurement failed twice; says nothing about the proposal
     FORM = "FORM"
     HYPOTHESIS = "HYPOTHESIS"
     RIVAL = "RIVAL"
@@ -456,6 +457,8 @@ _HIDDEN = {
 }
 
 FEEDBACK_TEXT = {
+    CheckCode.MEASUREMENT: "A measurement failed, so the proposal was not judged. "
+    "This does not use up a proposal.",
     CheckCode.FORM: "The proposal is incomplete or malformed.",
     CheckCode.HYPOTHESIS: "Your recorded predictions do not back this choice: the chosen "
     "hypothesis must be supported and the rival tested, exactly as registered.",
@@ -499,7 +502,8 @@ class Durability(str, Enum):
 class GateFeedback:
     """All an arm learns from the gate. It never says which verdict would
     pass, what a control measured, or how the rival remedy behaved. VERDICT is
-    reported only when no other check failed."""
+    reported only when no other check failed. For DATA the message names the
+    fields that the arm's own remedy changed without saying so."""
 
     accepted: bool
     failed: tuple[CheckCode, ...]
@@ -517,8 +521,9 @@ class GateResult:
     migration_effect: Mapping[str, Any] | None = None
     durability: Durability = Durability.NOT_TESTED
     lasting_remedy: Remedy | None = None  # measured replacement, if RETURNS
-    spare_actions: tuple[Action, ...] = ()  # repeats the cure does not need
+    spare_actions: tuple[Action, ...] = ()  # steps the cure does not need
     remedy_changes: Mapping[str, Any] | None = None  # full before/after diff
+    changed_fields: tuple[str, ...] = ()  # why DATA failed, e.g. "project.colour"
 
     @property
     def accepted(self) -> bool:
@@ -526,6 +531,11 @@ class GateResult:
         if not self.proposed.definite:
             return True
         return bool(self.checks) and all(c.passed for c in self.checks)
+
+    @property
+    def measurement_failed(self) -> bool:
+        """Not a decision: whoever counts proposals must give this one back."""
+        return any(c.code is CheckCode.MEASUREMENT and not c.passed for c in self.checks)
 
     @property
     def final_verdict(self) -> Verdict:
@@ -536,9 +546,11 @@ class GateResult:
         if not self.accepted:
             open_codes = [c.code for c in self.checks if not c.passed and c.code not in _HIDDEN]
             failed = list(dict.fromkeys(open_codes)) or [CheckCode.VERDICT]
-        return GateFeedback(
-            self.accepted, tuple(failed), tuple(FEEDBACK_TEXT[c] for c in failed), proposals_left
-        )
+        messages = [FEEDBACK_TEXT[c] for c in failed]
+        if CheckCode.DATA in failed and self.changed_fields:
+            # Says what the arm's own request did, nothing about the verdict.
+            messages[failed.index(CheckCode.DATA)] += " Changed: " + ", ".join(self.changed_fields)
+        return GateFeedback(self.accepted, tuple(failed), tuple(messages), proposals_left)
 
 
 # --- the arm's tools --------------------------------------------------------

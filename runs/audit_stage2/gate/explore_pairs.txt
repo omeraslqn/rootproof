@@ -1,0 +1,2 @@
+38 offsets; pairs 1444 exact 54 both-needed pairs []
+server alone exact ['Asia/Kabul', 'Antarctica/Mawson'] profile alone exact ['America/Atikokan']

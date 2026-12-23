@@ -1,0 +1,6 @@
+Wed Dec 23 09:27:50 +03 2026
+GET http://localhost:3000/ 200
+GET http://localhost:8000/health/ 200
+GET http://localhost:8000/tracer/trace/00000000000000000000000000000000/ 401
+POST no keys http://localhost:4318/tracer/v1/traces 401
+wrong port for read-back: GET http://localhost:4318/tracer/trace/0/ 401

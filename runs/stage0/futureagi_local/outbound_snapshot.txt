@@ -1,0 +1,3 @@
+Wed Dec 23 09:28:46 +03 2026
+Snapshot of the app container's TCP peers outside loopback and the Docker network (one moment, not a full capture):
+external peers: 0

@@ -1,0 +1,102 @@
+[
+ {
+  "clock": "fixed",
+  "cell": "none",
+  "server": "Wed, 16 Dec 2026 15:00:00 GMT",
+  "rows": 26,
+  "tasks": 25,
+  "bare": 26
+ },
+ {
+  "clock": "fixed",
+  "cell": "restart",
+  "server": "Wed, 16 Dec 2026 15:00:00 GMT",
+  "rows": 26,
+  "tasks": 25,
+  "bare": 26
+ },
+ {
+  "clock": "fixed",
+  "cell": "identifier",
+  "server": "Wed, 16 Dec 2026 15:00:00 GMT",
+  "rows": 26,
+  "tasks": 25,
+  "bare": 1
+ },
+ {
+  "clock": "fixed",
+  "cell": "pos0",
+  "server": "Wed, 16 Dec 2026 15:00:01 GMT",
+  "rows": 25,
+  "tasks": 25,
+  "bare": 25
+ },
+ {
+  "clock": "fixed",
+  "cell": "pos1000",
+  "server": "Wed, 16 Dec 2026 15:00:00 GMT",
+  "rows": 25,
+  "tasks": 25,
+  "bare": 25
+ },
+ {
+  "clock": "fixed",
+  "cell": "upgrade",
+  "server": "Wed, 16 Dec 2026 15:00:00 GMT",
+  "rows": 25,
+  "tasks": 25,
+  "bare": 25
+ },
+ {
+  "clock": "fixed",
+  "cell": "pos0+upgrade",
+  "server": "Wed, 16 Dec 2026 15:00:00 GMT",
+  "rows": 25,
+  "tasks": 25,
+  "bare": 25
+ },
+ {
+  "clock": "fixed",
+  "cell": "id+pos0",
+  "server": "Wed, 16 Dec 2026 15:00:00 GMT",
+  "rows": 25,
+  "tasks": 25,
+  "bare": 0,
+  "returned_at": 36,
+  "bare_then": [
+   61
+  ],
+  "added": 36
+ },
+ {
+  "clock": "fixed",
+  "cell": "id+pos1000",
+  "server": "Wed, 16 Dec 2026 15:00:00 GMT",
+  "rows": 25,
+  "tasks": 25,
+  "bare": 0,
+  "returned_at": 35,
+  "bare_then": [
+   60
+  ],
+  "added": 35
+ },
+ {
+  "clock": "fixed",
+  "cell": "id+upgrade",
+  "server": "Wed, 16 Dec 2026 15:00:00 GMT",
+  "rows": 25,
+  "tasks": 25,
+  "bare": 0,
+  "returned_at": null,
+  "added": 60
+ },
+ {
+  "clock": "fixed",
+  "cell": "upgrade+id",
+  "server": "Wed, 16 Dec 2026 15:00:01 GMT",
+  "rows": 25,
+  "tasks": 25,
+  "bare": 0
+ }
+]

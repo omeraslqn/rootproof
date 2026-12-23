@@ -1,0 +1,4 @@
+{"world": "date_a", "filled": false, "cell": "nothing", "fill_failed": [], "content": [], "undeclared": [], "dump": [], "db": {}, "probe": [true, false, true, true]}
+{"world": "date_a", "filled": false, "cell": "upgrade", "fill_failed": [], "content": [], "undeclared": [], "dump": ["project[-2].view[10].shown", "project[-2].view[11].shown", "project[-2].view[9].shown"], "db": {"task_positions": {"gone": 0, "new": 4}}, "probe": [false, true, true, true]}
+{"world": "date_a", "filled": true, "cell": "nothing", "fill_failed": [], "content": [], "undeclared": [], "dump": [], "db": {}, "probe": [true, false, true, true]}
+{"world": "date_a", "filled": true, "cell": "upgrade", "fill_failed": [], "content": [], "undeclared": [], "dump": ["project[-2].view[10].shown", "project[-2].view[11].shown", "project[-2].view[9].shown"], "db": {"task_positions": {"gone": 0, "new": 4}}, "probe": [false, true, true, true]}

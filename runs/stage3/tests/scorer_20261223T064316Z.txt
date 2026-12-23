@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /Users/user/devpost/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/user/devpost
+configfile: pyproject.toml
+collecting ... collected 29 items
+
+tests/test_scorer.py::test_a_perfect_batch_meets_the_criteria PASSED     [  3%]
+tests/test_scorer.py::test_missing_runs_are_neither_right_nor_wrong PASSED [  6%]
+tests/test_scorer.py::test_an_empty_batch_is_all_missing PASSED          [ 10%]
+tests/test_scorer.py::test_at_least[12-0-MET] PASSED                     [ 13%]
+tests/test_scorer.py::test_at_least[12-3-MET] PASSED                     [ 17%]
+tests/test_scorer.py::test_at_least[11-1-INCOMPLETE] PASSED              [ 20%]
+tests/test_scorer.py::test_at_least[11-0-NOT MET] PASSED                 [ 24%]
+tests/test_scorer.py::test_at_least[5-6-NOT MET] PASSED                  [ 27%]
+tests/test_scorer.py::test_none_allowed PASSED                           [ 31%]
+tests/test_scorer.py::test_model_claims_and_reached_verdicts_are_counted_apart PASSED [ 34%]
+tests/test_scorer.py::test_a_wrong_claim_in_a_failed_run_is_not_hidden_by_its_repeat PASSED [ 37%]
+tests/test_scorer.py::test_the_remedy_is_scored_apart_from_the_verdict PASSED [ 41%]
+tests/test_scorer.py::test_an_absurd_time_zone_is_not_the_expected_remedy PASSED [ 44%]
+tests/test_scorer.py::test_unjudged_claims_and_infrastructure_failures_are_shown_apart PASSED [ 48%]
+tests/test_scorer.py::test_a_claim_given_back_and_sent_again_counts_once PASSED [ 51%]
+tests/test_scorer.py::test_only_the_reply_that_went_out_can_present_a_refuted_explanation PASSED [ 55%]
+tests/test_scorer.py::test_fakes_tried_with_other_code_count_as_missing PASSED [ 58%]
+tests/test_scorer.py::test_formal_rejections_of_the_single_shot_arm PASSED [ 62%]
+tests/test_scorer.py::test_refuted_explanations_are_recomputed_from_the_events PASSED [ 65%]
+tests/test_scorer.py::test_a_run_that_changed_its_mind_is_not_punished PASSED [ 68%]
+tests/test_scorer.py::test_unmeasured_experiments_refute_nothing PASSED  [ 72%]
+tests/test_scorer.py::test_harm_and_changed_source_data_are_found PASSED [ 75%]
+tests/test_scorer.py::test_accepted_fakes_and_untested_fakes PASSED      [ 79%]
+tests/test_scorer.py::test_unconfirmed_traces_do_not_count PASSED        [ 82%]
+tests/test_scorer.py::test_a_fake_gate_is_never_scored PASSED            [ 86%]
+tests/test_scorer.py::test_every_count_names_its_records PASSED          [ 89%]
+tests/test_scorer.py::test_call_cap_is_reported PASSED                   [ 93%]
+tests/test_scorer.py::test_only_the_scorer_mentions_the_truth_file PASSED [ 96%]
+tests/test_scorer.py::test_fake_proposals_are_well_formed PASSED         [100%]
+
+============================== 29 passed in 1.27s ==============================

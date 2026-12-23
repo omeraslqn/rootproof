@@ -1,0 +1,6 @@
+== tests/test_arms_llm.py with tools/ of room llm on the path
+.............................                                            [100%]
+29 passed in 0.20s
+== tests/test_arm_k1.py with tools/ of room k1 on the path
+..............................                                 [100%]
+30 passed, 10 subtests passed in 0.27s

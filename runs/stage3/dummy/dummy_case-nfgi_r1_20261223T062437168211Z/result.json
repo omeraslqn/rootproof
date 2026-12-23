@@ -1,0 +1,26 @@
+{
+ "run": "dummy/dummy_case-nfgi_r1_20261223T062437168211Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "NOT_PROVEN",
+ "counts": {
+  "experiments": 4,
+  "proposals": 2,
+  "reads": 1,
+  "faults": 0
+ },
+ "llm": {
+  "cap": 0,
+  "calls": 0,
+  "cap_reached": false
+ },
+ "gate_copies": 14,
+ "trace": {
+  "target": "none",
+  "trace_id": null,
+  "spans": []
+ },
+ "seed_sha256_after": "69f15d25424d9d6d0735a9deef7f711a6822f655178cd4c8c72ea11325115408",
+ "leaks": [],
+ "seconds": 8.68
+}

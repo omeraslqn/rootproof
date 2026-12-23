@@ -50,7 +50,7 @@ Neden (OKUNDU, `task_position.go`): her yeni görev en düşük konumun yarısı
 Filtre: `due_date >= now/d && due_date < now/d+1d`, kayıtlı filtrenin liste görünümü. Müşteri iki dünyada da New York'ta.
 **Belirti:** New York saatiyle bugün 20:00 görevi ("Call the venue") listede yok.
 **Amaç:** çareden sonra eklenen uç görevlerle (bugün 00:30 ve 23:30, dün 20:00, yarın 00:30) liste tam olarak müşterinin yerel günü.
-Sabit saat: 16.12.2026 15:00 UTC (veri bir saat önce kuruldu). Gerçek saat: 22.12.2026 yaklaşık 21:56 UTC (New York 16:56). **İki saatte bütün hücreler aynı.**
+Sabit saat: 16.12.2026 15:00 UTC (veri bir saat önce kuruldu). Gerçek saat: 22.12.2026 yaklaşık 22:09 UTC (New York 17:09), son koşuda. **İki saatte bütün hücreler aynı.**
 
 Dünya 4 (sunucu NY, profil NY):
 
@@ -86,7 +86,9 @@ Neden (OKUNDU, `task_collection_filter.go`): 2.3.0 gün sınırını sunucu saat
 
 ## Veri, sağlıklı örnekler, geçiş (ÇALIŞTIRILDI)
 - Bütün hücrelerde sağlıklı örnekler doğru kaldı.
-- Karşılaştırma (`src/worlds/user_data.py`) `core.compare.flatten` ile API'nin döndürdüğü bütün alanları alır; dışarıda kalanlar gerekçesiyle `IGNORED_FIELDS` içinde. Kapsam: profil ayarları, etiketler, projeler, görevler ve yorumları, filtreler, görünümler, sütunlar ve her görünümün gösterdiği görevler. Ekipler, paylaşımlar ve dosya içerikleri okunmuyor.
+- Karşılaştırma (`src/worlds/user_data.py`) `core.compare.flatten` ile API'nin döndürdüğü bütün alanları alır; dışarıda kalanlar gerekçesiyle `IGNORED_FIELDS` içinde. Kapsam: profil ayarları, etiketler, projeler, görevler ve yorumları, filtreler, görünümler, sütunlar ve her görünümün gösterdiği görevler.
+- **Proje sırası (son denetimin bulgusu, düzeltildi):** `POST /projects/{p}` gövdesinde `position` yoksa sunucu onu sıfırlıyor ve proje listenin başına geçiyor. `project.position` ham sayı olarak yok sayıldığı için bu görünmüyordu. Artık aynı üst projedeki her iki projenin hangisinin önde olduğu karşılaştırılıyor (`project[1].before[2]`), ham sayı değil. ÇALIŞTIRILDI, beş dünyada birer kez (`tests/test_project_order.py`, `runs/stage1/project_order/20261223T061700Z/`): eksik gövde fark edildi; tam gövde, yeni proje açma, 2.4.0 geçişi ve doğru çare alarm vermedi. Arayüz projeyi alıp nesnenin tamamını geri gönderiyor (OKUNDU, `stores/projects.ts`).
+- Dünya 3'ün başvuru çaresi `index_world.set_identifier` tam gövde kullanıyor ve sırayı koruyor. Yalnız `title, identifier` gönderen çare (2.4.0 ile) belirtiyi, amacı, kuralı ve sağlıklı örneği geçiyor; onu yalnız sıra karşılaştırması yakalıyor.
 - Değişen alanlar yalnız şunlar:
   - tanımlayıcı çaresi: proje tanımlayıcısı
   - profil çaresi: profil saat dilimi (yeniden NY kaydetmede fark yok)
@@ -125,6 +127,27 @@ Bunlar bizim yazdığımız kurgusal müşteri cümleleri. Ajan bunları kendisi
 | `case-nfgi` | 5 | `date_b` |
 
 ## Sınırlar
+### Karşılaştırmanın bilinen sınırları
+- **Abonelikler:** `core.compare` `*.subscription` alanını "veri değil, isteğe bağlı" diye dışarıda bırakıyor. Bu gerekçe yanlış: abonelik `subscriptions` tablosunda duran kullanıcı kaydıdır. Doğru gerekçe: karşılaştırılmıyor; denetimde denenen çarelerin hiçbiri ona dokunmadı. Çekirdekteki metin henüz düzeltilmedi (dosya kapı ajanında).
+- Görev tepkileri, avatar türü, paylaşım bağlantıları, ekipler ve ek dosyaların içeriği karşılaştırılmıyor.
+- Görev sırası `.shown` ve `.cards` içinde görünür, ama `undeclared_changes` bu anahtarları atlıyor; kapı alarm vermez.
+- Proje sırası yalnız kardeş projeler arasında ve yalnız saklanan projeler için karşılaştırılıyor; kayıtlı filtrelerin kenar çubuğundaki yeri değil. Projeyi bilerek taşıyan bir çare de alarm verir; hiçbir şikâyet bununla ilgili değil.
+
+### Ölçümün sınırları
 - New York ve UTC tarihlerinin farklı olduğu saatler denenmedi.
 - `comment_count` ve `is_unread` Dünya 3'ün tablo sorgusunda gönderildi. Ölçüm betiğinin Dünya 4 ve 5 liste sorgusunda yalnız `subtasks` var; adaptörün açık sayfa çağrısı üçünü de gönderiyor ve denenen hücrelerde aynı belirti sonucunu verdi.
 - Zamanlanmış sunucu işleri (cron) denenmedi; hücreler saniyeler sürüyor.
+
+## Ölçülemeyen denetim (beş dünya, 23 Aralık)
+- `probe` ve `recurs` üç sonuç verir: var, yok, ölçülemedi. Üçüncüsü `worlds.measuring.MeasurementError` olarak fırlatılır; `ProbeResult` dönmez. `RuntimeError` alt sınıfı değildir.
+- "Yok" sayılan tek hata yanıtı: Vikunja'nın kendi kodlu 404'ü (3001, 3014, 4002, 10001, 11001). Kart taşımada 412 / 10004 kuralın kendisidir. Diğer her durum, zaman aşımı ve bozuk gövde ölçülemedi demektir.
+- Sınır: geçerli ama yanlış bir boş liste (`[]`) hatadan ayırt edilemez.
+- `world.dump` değişmedi: 200 dışı yanıtta `RuntimeError` verir.
+- ÇALIŞTIRILDI: `tests/test_failed_measurements.py`. Gerçek yanıtlar kaydedilir, her konumda 14 tür hata tek tek yerleştirilir.
+
+## Tek seferlik HTTP 500 (Dünya 4)
+- ÇALIŞTIRILDI (`runs/stage1/http500/`): tek ve sıralı istemciyle, 2.3.0'da aynı istek (`PUT /projects/{id}/tasks`) 300 istekte 3 kez 500 verdi. Kayıtlı filtre sayısı 5 artınca 20, 30 artınca 81 kez. Görev filtreye uymayınca 0.
+- Sunucu günlüğündeki neden: `database is locked`.
+- OKUNDU (v2.3.0 `pkg/models/listeners.go`): görev açılınca sunucu, kayıtlı filtrelerin panolarını arka planda günceller. Bir sonraki yazma bu işle çakışıyor.
+- İlk olayın kendi günlüğü saklanmamıştı; aynı neden olduğu TAHMİN. Normal ölçüm düzeninde 332 kopyada (1.660 yazma) 500 çıkmadı.
+- Sessiz yeniden deneme eklenmedi.

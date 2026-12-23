@@ -1,0 +1,16 @@
+Wed Dec 23 09:26:20 +03 2026
+com.docke 69440 user  198u  IPv4 0xa7ef6cde1cbb945e      0t0  TCP 127.0.0.1:4317 (LISTEN)
+com.docke 69440 user  199u  IPv4 0xc7015b2fc7109b54      0t0  TCP 127.0.0.1:3000 (LISTEN)
+com.docke 69440 user  200u  IPv4 0x60fc69b3f59156de      0t0  TCP 127.0.0.1:8090 (LISTEN)
+com.docke 69440 user  201u  IPv4 0xe0c86ef1f7a0bbe2      0t0  TCP 127.0.0.1:9005 (LISTEN)
+com.docke 69440 user  202u  IPv4 0x12c3bbbd79ad9e09      0t0  TCP 127.0.0.1:4318 (LISTEN)
+com.docke 69440 user  203u  IPv4 0x825105fbcbb05755      0t0  TCP 127.0.0.1:8000 (LISTEN)
+futureagi-app-1 | 127.0.0.1:3000->3000/tcp, 127.0.0.1:4317-4318->4317-4318/tcp, 127.0.0.1:8000->8000/tcp, 127.0.0.1:9005->9005/tcp, 127.0.0.1:8090->8080/tcp
+futureagi-postgres-1 | 5432/tcp
+futureagi-clickhouse-1 | 8123/tcp, 9000/tcp, 9009/tcp
+LAN address port 3000: refused
+LAN address port 8000: refused
+LAN address port 8090: refused
+LAN address port 4317: refused
+LAN address port 4318: refused
+LAN address port 9005: refused

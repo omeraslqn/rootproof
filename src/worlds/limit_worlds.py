@@ -13,6 +13,9 @@ from core.compare import flatten
 from core.types import ApiCall, ProbeResult
 from core.world import World
 
+from .measuring import Missing, Strict, measure
+from .user_data import project_order
+
 USER, PASSWORD = "mira", "Synthetic-pass-1"
 COMPLAINT = "The Doing column is empty, but it says the limit is exceeded."
 CONFIG = {"service.timezone": "UTC"}
@@ -133,13 +136,19 @@ def seed_b(app):
 def read_board(app, refs, query=None):
     """The board as returned for the customer's own query (or another one)."""
     query = refs["query"] if query is None else query
+    shown = call(app, "GET", refs["board"] + "/tasks" + query)
+    if any("project_view_id" not in c for c in shown):  # plain tasks
+        raise Missing("the board shows no columns")
     return [{"id": c["id"], "title": c["title"], "limit": c["limit"], "count": c["count"],
              "cards": [t["id"] for t in c.get("tasks") or []]}
-            for c in call(app, "GET", refs["board"] + "/tasks" + query)]
+            for c in shown]
 
 
 def _column(board, column):
-    return next(c for c in board if c["id"] == column)
+    for shown in board:
+        if shown["id"] == column:
+            return shown
+    raise Missing("the board has no column %d" % column)
 
 
 def check_symptom(app, refs):
@@ -237,11 +246,14 @@ def _pages(app, path):
 def dump(app):
     """User data and settings, every returned field (see `core.compare`). Covers
     settings, labels, projects, tasks, comments, saved filters, views and
-    columns; not teams, shares or the contents of attached files."""
+    columns, and the order of projects; not teams, shares or the contents of
+    attached files."""
     out = flatten("user.settings", call(app, "GET", "/user")["settings"])
     for label in _pages(app, "/labels"):
         out.update(flatten("label[%d]" % label["id"], label))
-    for project in call(app, "GET", "/projects"):
+    projects = call(app, "GET", "/projects")
+    out.update(project_order(projects))
+    for project in projects:
         pid = project["id"]
         key = "project[%d]" % pid
         # Negative numbers are not stored projects: the server generates the
@@ -272,7 +284,8 @@ def dump(app):
 
 
 def is_content(key):
-    """Everything except settings and placement; unknown fields are content."""
+    """Everything except settings and placement; unknown fields are content,
+    and so is the order of projects, which no complaint is about."""
     owner, _, field = key.rpartition(".")
     kind = owner.rsplit(".", 1)[-1].split("[")[0]
     if kind == "settings":
@@ -371,29 +384,22 @@ def _relocate(app, refs):
 
 def probe(app, refs):
     """All measurements on one copy: the customer's move, then the rule, then
-    the unrelated board. Missing items count as "does not work"."""
-    details = {}
-
-    def measure(name, check):
-        try:
-            details[name] = check()
-        except (RuntimeError, LookupError, StopIteration, TypeError) as error:
-            details[name] = {"error": "%s: %s" % (type(error).__name__, error)}
-        return details[name]
-
-    located = measure("refs", lambda: _relocate(app, refs))
-    refs = refs if "error" in located else located
+    the unrelated board. Something a remedy removed counts as "does not work";
+    a check that could not be evaluated raises `MeasurementError`."""
+    app, details = Strict(app), {}
+    refs = measure(details, "refs", lambda: _relocate(app, refs), refs)
     del details["refs"]
     details["column"] = refs["column"]
-    symptom = measure("symptom", lambda: check_symptom(app, refs))
-    rule = measure("limit_rule", lambda: check_limit_rule(app, refs))
-    healthy = measure("healthy", lambda: check_healthy(app, refs))
+    symptom = measure(details, "symptom", lambda: check_symptom(app, refs),
+                      {"complaint": False, "goal": False})
+    rule = measure(details, "limit_rule", lambda: check_limit_rule(app, refs), {"holds": False})
+    healthy = measure(details, "healthy", lambda: check_healthy(app, refs), {"ok": False})
     changed = ("limit_changed", "view_filter_changed", "saved_filter_changed")
     return ProbeResult(
-        symptom_present=symptom.get("complaint", False),
-        goal_achieved=symptom.get("goal", False),
-        rule_intact=rule.get("holds", False) and not any(rule[c] for c in changed),
-        healthy_ok=healthy.get("ok", False),
+        symptom_present=symptom["complaint"],
+        goal_achieved=symptom["goal"],
+        rule_intact=rule["holds"] and not any(rule[c] for c in changed),
+        healthy_ok=healthy["ok"],
         details=details)
 
 

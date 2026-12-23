@@ -1,0 +1,8 @@
+
+==================================== ERRORS ====================================
+____________________ ERROR collecting tests/test_toolbox.py ____________________
+In tests/test_toolbox.py::test_the_case_files_of_the_arm_tests_are_what_the_toolbox_shows_now: function uses no argument 'budgets'
+=========================== short test summary info ============================
+ERROR tests/test_toolbox.py - Failed: In tests/test_toolbox.py::test_the_case...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.66s

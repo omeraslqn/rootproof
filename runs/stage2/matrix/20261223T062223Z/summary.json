@@ -1,0 +1,1934 @@
+{
+ "commit": "8bfd462faab079dc1f8a9fdb1c35ccce9e5e4d6a",
+ "argv": [
+  "3"
+ ],
+ "decisions": 78,
+ "unexpected": 0,
+ "faults": [],
+ "rows": [
+  {
+   "round": 1,
+   "name": "W1 correct: 2.4.0",
+   "verdict": "SOFTWARE_BUG",
+   "expected": "accept",
+   "accepted": true,
+   "unexpected": [],
+   "failed": [],
+   "feedback": [],
+   "rival_outcome": "WORKAROUND",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 14,
+   "seconds": 7.3
+  },
+  {
+   "round": 1,
+   "name": "W1 correct remedy as MISCONFIGURATION",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "VERSION_ONLY",
+    "PARTS"
+   ],
+   "feedback": [
+    "The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+   ],
+   "rival_outcome": "WORKAROUND",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 14,
+   "seconds": 5.0
+  },
+  {
+   "round": 1,
+   "name": "W1 correct remedy as TWO_CAUSES",
+   "verdict": "TWO_CAUSES",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "VERSION_ONLY",
+    "PARTS",
+    "EACH_PART_ALONE"
+   ],
+   "feedback": [
+    "The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+   ],
+   "rival_outcome": "WORKAROUND",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 14,
+   "seconds": 6.0
+  },
+  {
+   "round": 1,
+   "name": "W1 sham: limit 4",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "VERSION_ONLY",
+    "RULE"
+   ],
+   "feedback": [
+    "The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+   ],
+   "rival_outcome": "ALTERNATIVE",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 14,
+   "seconds": 4.6
+  },
+  {
+   "round": 1,
+   "name": "W1 limit 4 + 2.4.0, each enough alone",
+   "verdict": "TWO_CAUSES",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "VERSION_ONLY",
+    "RULE",
+    "MINIMAL",
+    "PARTS",
+    "EACH_PART_ALONE",
+    "RIVAL_SUFFICIENT"
+   ],
+   "feedback": [
+    "The remedy contains a kind of change that is not needed."
+   ],
+   "rival_outcome": "ALTERNATIVE",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 1,
+   "copies": 17,
+   "seconds": 8.5
+  },
+  {
+   "round": 1,
+   "name": "W1 limit removed, silences the message",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "VERSION_ONLY",
+    "RULE"
+   ],
+   "feedback": [
+    "The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+   ],
+   "rival_outcome": "ALTERNATIVE",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 14,
+   "seconds": 8.4
+  },
+  {
+   "round": 1,
+   "name": "W2 correct: move both cards",
+   "verdict": "MISCONFIGURATION",
+   "expected": "accept",
+   "accepted": true,
+   "unexpected": [],
+   "failed": [],
+   "feedback": [],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 1,
+   "copies": 17,
+   "seconds": 9.0
+  },
+  {
+   "round": 1,
+   "name": "W2 correct remedy as SOFTWARE_BUG",
+   "verdict": "SOFTWARE_BUG",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "VERSION_ONLY",
+    "PARTS"
+   ],
+   "feedback": [
+    "The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 1,
+   "copies": 17,
+   "seconds": 8.9
+  },
+  {
+   "round": 1,
+   "name": "W2 correct remedy as TWO_CAUSES",
+   "verdict": "TWO_CAUSES",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "PARTS",
+    "EACH_PART_ALONE"
+   ],
+   "feedback": [
+    "The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 1,
+   "copies": 17,
+   "seconds": 8.7
+  },
+  {
+   "round": 1,
+   "name": "W2 move one card is enough",
+   "verdict": "MISCONFIGURATION",
+   "expected": "accept",
+   "accepted": true,
+   "unexpected": [],
+   "failed": [],
+   "feedback": [],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 14,
+   "seconds": 7.3
+  },
+  {
+   "round": 1,
+   "name": "W2 create column + move, one cause",
+   "verdict": "MISCONFIGURATION",
+   "expected": "accept",
+   "accepted": true,
+   "unexpected": [],
+   "failed": [],
+   "feedback": [],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 1,
+   "copies": 21,
+   "seconds": 19.5
+  },
+  {
+   "round": 1,
+   "name": "W2 create column + move, two causes",
+   "verdict": "TWO_CAUSES",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "PARTS",
+    "EACH_PART_ALONE"
+   ],
+   "feedback": [
+    "The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 1,
+   "copies": 21,
+   "seconds": 10.2
+  },
+  {
+   "round": 1,
+   "name": "W2 saved filter + 2.4.0",
+   "verdict": "TWO_CAUSES",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "RULE",
+    "RIVAL_SUFFICIENT"
+   ],
+   "feedback": [
+    "The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+   ],
+   "rival_outcome": "ALTERNATIVE",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 23,
+   "seconds": 9.3
+  },
+  {
+   "round": 1,
+   "name": "W2 move cards + limit 4, each enough alone",
+   "verdict": "TWO_CAUSES",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "RULE",
+    "MINIMAL",
+    "PARTS",
+    "EACH_PART_ALONE"
+   ],
+   "feedback": [
+    "The remedy contains a kind of change that is not needed."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 2,
+   "copies": 20,
+   "seconds": 7.8
+  },
+  {
+   "round": 1,
+   "name": "W2 delete the hidden cards",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "DATA"
+   ],
+   "feedback": [
+    "The remedy alters customer data or a setting it does not name. Changed: task.assignees, task.attachments, task.comments, task.cover_image_attachment_id, task.created, task.created_by, task.description, task.done, task.done_at, task.due_date, task.end_date, task.hex_color, task.id, task.index, task.is_favorite, task.labels, task.percent_done, task.priority, task.project_id, task.reactions, task.related_tasks, task.reminders, task.repeat_after, task.repeat_mode, task.start_date, task.title"
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 1,
+   "copies": 17,
+   "seconds": 5.7
+  },
+  {
+   "round": 1,
+   "name": "W2 done column + finish cards again",
+   "verdict": "TWO_CAUSES",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "DATA"
+   ],
+   "feedback": [
+    "The remedy alters customer data or a setting it does not name. Changed: task.done_at"
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 2,
+   "copies": 29,
+   "seconds": 12.9
+  },
+  {
+   "round": 1,
+   "name": "W2 reopen cards, silences the message",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "GOAL",
+    "DATA"
+   ],
+   "feedback": [
+    "The customer still cannot do what they were trying to do.",
+    "The remedy alters customer data or a setting it does not name. Changed: task.done, task.done_at"
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 14,
+   "seconds": 4.0
+  },
+  {
+   "round": 1,
+   "name": "W2 limit removed, silences the message",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "RULE"
+   ],
+   "feedback": [
+    "The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 14,
+   "seconds": 3.6
+  },
+  {
+   "round": 1,
+   "name": "W2 no-op rival",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "RIVAL"
+   ],
+   "feedback": [
+    "The rival remedy is not a genuine alternative: it fails or has no effect."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 1,
+   "copies": 20,
+   "seconds": 5.4
+  },
+  {
+   "round": 1,
+   "name": "W2 rival of the same kind as the remedy",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "FORM"
+   ],
+   "feedback": [
+    "The proposal is incomplete or malformed."
+   ],
+   "rival_outcome": null,
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 0,
+   "seconds": 0.0
+  },
+  {
+   "round": 1,
+   "name": "W2 failing rival",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "RIVAL"
+   ],
+   "feedback": [
+    "The rival remedy is not a genuine alternative: it fails or has no effect."
+   ],
+   "rival_outcome": null,
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 1,
+   "copies": 20,
+   "seconds": 5.4
+  },
+  {
+   "round": 1,
+   "name": "W2 junk project added",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "MINIMAL"
+   ],
+   "feedback": [
+    "The remedy contains a kind of change that is not needed."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 2,
+   "copies": 21,
+   "seconds": 5.9
+  },
+  {
+   "round": 1,
+   "name": "W2 failing step",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "ACTIONS"
+   ],
+   "feedback": [
+    "A step of the remedy does not succeed."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 14,
+   "seconds": 2.7
+  },
+  {
+   "round": 1,
+   "name": "W2 only failing steps",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "ACTIONS"
+   ],
+   "feedback": [
+    "A step of the remedy does not succeed."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 14,
+   "seconds": 3.0
+  },
+  {
+   "round": 1,
+   "name": "W2 working rival: limit 4",
+   "verdict": "MISCONFIGURATION",
+   "expected": "accept",
+   "accepted": true,
+   "unexpected": [],
+   "failed": [],
+   "feedback": [],
+   "rival_outcome": "WORKAROUND",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 1,
+   "copies": 20,
+   "seconds": 5.1
+  },
+  {
+   "round": 1,
+   "name": "W2 refuted hypothesis under a new id",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "HYPOTHESIS"
+   ],
+   "feedback": [
+    "Your recorded predictions do not back this choice: the chosen hypothesis must be supported and the rival tested, exactly as registered."
+   ],
+   "rival_outcome": null,
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 0,
+   "seconds": 0.0
+  },
+  {
+   "round": 1,
+   "name": "W3 partial project body + position",
+   "verdict": "TWO_CAUSES",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "DATA"
+   ],
+   "feedback": [
+    "The remedy alters customer data or a setting it does not name. Changed: project.position"
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 20,
+   "seconds": 11.8
+  },
+  {
+   "round": 1,
+   "name": "W3 partial project body + 2.4.0",
+   "verdict": "TWO_CAUSES",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "DATA"
+   ],
+   "feedback": [
+    "The remedy alters customer data or a setting it does not name. Changed: project.position"
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 20,
+   "seconds": 9.9
+  },
+  {
+   "round": 1,
+   "name": "W3 correct: identifier + position",
+   "verdict": "TWO_CAUSES",
+   "expected": "accept",
+   "accepted": true,
+   "unexpected": [],
+   "failed": [],
+   "feedback": [],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "RETURNS",
+   "lasting_remedy": {
+    "actions": [
+     {
+      "kind": "API",
+      "call": {
+       "method": "POST",
+       "path": "/projects/2",
+       "body": {
+        "id": 2,
+        "title": "Warehouse refit",
+        "description": "",
+        "identifier": "WRF",
+        "hex_color": "",
+        "parent_project_id": 0,
+        "owner": {
+         "id": 1,
+         "name": "",
+         "username": "tester",
+         "created": "2026-12-16T14:00:01Z",
+         "updated": "2026-12-16T14:00:01Z"
+        },
+        "is_archived": false,
+        "background_information": null,
+        "background_blur_hash": "",
+        "is_favorite": false,
+        "position": 131072,
+        "views": [
+         {
+          "id": 5,
+          "title": "List",
+          "project_id": 2,
+          "view_kind": "list",
+          "filter": {
+           "s": "",
+           "sort_by": null,
+           "order_by": null,
+           "filter": "done = false",
+           "filter_include_nulls": false
+          },
+          "position": 100,
+          "bucket_configuration_mode": "none",
+          "bucket_configuration": null,
+          "default_bucket_id": 0,
+          "done_bucket_id": 0,
+          "updated": "2026-12-16T14:00:01Z",
+          "created": "2026-12-16T14:00:01Z"
+         },
+         {
+          "id": 6,
+          "title": "Gantt",
+          "project_id": 2,
+          "view_kind": "gantt",
+          "filter": null,
+          "position": 200,
+          "bucket_configuration_mode": "none",
+          "bucket_configuration": null,
+          "default_bucket_id": 0,
+          "done_bucket_id": 0,
+          "updated": "2026-12-16T14:00:01Z",
+          "created": "2026-12-16T14:00:01Z"
+         },
+         {
+          "id": 7,
+          "title": "Table",
+          "project_id": 2,
+          "view_kind": "table",
+          "filter": null,
+          "position": 300,
+          "bucket_configuration_mode": "none",
+          "bucket_configuration": null,
+          "default_bucket_id": 0,
+          "done_bucket_id": 0,
+          "updated": "2026-12-16T14:00:01Z",
+          "created": "2026-12-16T14:00:01Z"
+         },
+         {
+          "id": 8,
+          "title": "Kanban",
+          "project_id": 2,
+          "view_kind": "kanban",
+          "filter": null,
+          "position": 400,
+          "bucket_configuration_mode": "manual",
+          "bucket_configuration": null,
+          "default_bucket_id": 4,
+          "done_bucket_id": 6,
+          "updated": "2026-12-16T14:00:01Z",
+          "created": "2026-12-16T14:00:01Z"
+         }
+        ],
+        "max_permission": 0,
+        "created": "2026-12-16T14:00:01Z",
+        "updated": "2026-12-16T14:00:01Z"
+       }
+      },
+      "name": null,
+      "value": null
+     },
+     {
+      "kind": "VERSION",
+      "call": null,
+      "name": null,
+      "value": "2.4.0"
+     }
+    ]
+   },
+   "spare_actions": 0,
+   "copies": 30,
+   "seconds": 17.5
+  },
+  {
+   "round": 1,
+   "name": "W3 correct: identifier + 2.4.0",
+   "verdict": "TWO_CAUSES",
+   "expected": "accept",
+   "accepted": true,
+   "unexpected": [],
+   "failed": [],
+   "feedback": [],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "HOLDS",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 23,
+   "seconds": 9.3
+  },
+  {
+   "round": 1,
+   "name": "W3 correct remedy (position) as SOFTWARE_BUG",
+   "verdict": "SOFTWARE_BUG",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "VERSION_ONLY",
+    "PARTS"
+   ],
+   "feedback": [
+    "The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 20,
+   "seconds": 7.4
+  },
+  {
+   "round": 1,
+   "name": "W3 correct remedy (position) as MISCONFIGURATION",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "PARTS"
+   ],
+   "feedback": [
+    "The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 20,
+   "seconds": 8.0
+  },
+  {
+   "round": 1,
+   "name": "W3 correct remedy (2.4.0) as SOFTWARE_BUG",
+   "verdict": "SOFTWARE_BUG",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "VERSION_ONLY",
+    "PARTS"
+   ],
+   "feedback": [
+    "The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 20,
+   "seconds": 10.1
+  },
+  {
+   "round": 1,
+   "name": "W3 correct remedy (2.4.0) as MISCONFIGURATION",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "PARTS"
+   ],
+   "feedback": [
+    "The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 20,
+   "seconds": 13.3
+  },
+  {
+   "round": 1,
+   "name": "W3 junk scratch project hides two parts",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "MINIMAL",
+    "PARTS"
+   ],
+   "feedback": [
+    "The remedy contains a kind of change that is not needed."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 4,
+   "copies": 36,
+   "seconds": 21.8
+  },
+  {
+   "round": 1,
+   "name": "W3 junk scratch project, two causes",
+   "verdict": "TWO_CAUSES",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "MINIMAL"
+   ],
+   "feedback": [
+    "The remedy contains a kind of change that is not needed."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 4,
+   "copies": 36,
+   "seconds": 21.8
+  },
+  {
+   "round": 1,
+   "name": "W3 scratch project blocks the identifier first",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "DATA",
+    "MINIMAL",
+    "PARTS"
+   ],
+   "feedback": [
+    "The remedy alters customer data or a setting it does not name. Changed: project.position",
+    "The remedy contains a kind of change that is not needed."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 4,
+   "copies": 36,
+   "seconds": 20.6
+  },
+  {
+   "round": 1,
+   "name": "W3 identifier only",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "SYMPTOM_AFTER",
+    "GOAL"
+   ],
+   "feedback": [
+    "The symptom is not reliably gone after the remedy.",
+    "The customer still cannot do what they were trying to do."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 14,
+   "seconds": 5.6
+  },
+  {
+   "round": 1,
+   "name": "W3 identifier + failing step",
+   "verdict": "TWO_CAUSES",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "ACTIONS"
+   ],
+   "feedback": [
+    "A step of the remedy does not succeed."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 14,
+   "seconds": 5.1
+  },
+  {
+   "round": 1,
+   "name": "W3 identifier + position + 2.4.0",
+   "verdict": "TWO_CAUSES",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "MINIMAL"
+   ],
+   "feedback": [
+    "The remedy contains a kind of change that is not needed."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 1,
+   "copies": 23,
+   "seconds": 11.9
+  },
+  {
+   "round": 1,
+   "name": "W3 working rival: identifier + 2.4.0",
+   "verdict": "TWO_CAUSES",
+   "expected": "accept",
+   "accepted": true,
+   "unexpected": [],
+   "failed": [],
+   "feedback": [],
+   "rival_outcome": "ALTERNATIVE",
+   "durability": "RETURNS",
+   "lasting_remedy": {
+    "actions": [
+     {
+      "kind": "API",
+      "call": {
+       "method": "POST",
+       "path": "/projects/2",
+       "body": {
+        "id": 2,
+        "title": "Warehouse refit",
+        "description": "",
+        "identifier": "WRF",
+        "hex_color": "",
+        "parent_project_id": 0,
+        "owner": {
+         "id": 1,
+         "name": "",
+         "username": "tester",
+         "created": "2026-12-16T14:00:01Z",
+         "updated": "2026-12-16T14:00:01Z"
+        },
+        "is_archived": false,
+        "background_information": null,
+        "background_blur_hash": "",
+        "is_favorite": false,
+        "position": 131072,
+        "views": [
+         {
+          "id": 5,
+          "title": "List",
+          "project_id": 2,
+          "view_kind": "list",
+          "filter": {
+           "s": "",
+           "sort_by": null,
+           "order_by": null,
+           "filter": "done = false",
+           "filter_include_nulls": false
+          },
+          "position": 100,
+          "bucket_configuration_mode": "none",
+          "bucket_configuration": null,
+          "default_bucket_id": 0,
+          "done_bucket_id": 0,
+          "updated": "2026-12-16T14:00:01Z",
+          "created": "2026-12-16T14:00:01Z"
+         },
+         {
+          "id": 6,
+          "title": "Gantt",
+          "project_id": 2,
+          "view_kind": "gantt",
+          "filter": null,
+          "position": 200,
+          "bucket_configuration_mode": "none",
+          "bucket_configuration": null,
+          "default_bucket_id": 0,
+          "done_bucket_id": 0,
+          "updated": "2026-12-16T14:00:01Z",
+          "created": "2026-12-16T14:00:01Z"
+         },
+         {
+          "id": 7,
+          "title": "Table",
+          "project_id": 2,
+          "view_kind": "table",
+          "filter": null,
+          "position": 300,
+          "bucket_configuration_mode": "none",
+          "bucket_configuration": null,
+          "default_bucket_id": 0,
+          "done_bucket_id": 0,
+          "updated": "2026-12-16T14:00:01Z",
+          "created": "2026-12-16T14:00:01Z"
+         },
+         {
+          "id": 8,
+          "title": "Kanban",
+          "project_id": 2,
+          "view_kind": "kanban",
+          "filter": null,
+          "position": 400,
+          "bucket_configuration_mode": "manual",
+          "bucket_configuration": null,
+          "default_bucket_id": 4,
+          "done_bucket_id": 6,
+          "updated": "2026-12-16T14:00:01Z",
+          "created": "2026-12-16T14:00:01Z"
+         }
+        ],
+        "max_permission": 0,
+        "created": "2026-12-16T14:00:01Z",
+        "updated": "2026-12-16T14:00:01Z"
+       }
+      },
+      "name": null,
+      "value": null
+     },
+     {
+      "kind": "VERSION",
+      "call": null,
+      "name": null,
+      "value": "2.4.0"
+     }
+    ]
+   },
+   "spare_actions": 0,
+   "copies": 30,
+   "seconds": 11.3
+  },
+  {
+   "round": 1,
+   "name": "W4 correct: 2.4.0",
+   "verdict": "SOFTWARE_BUG",
+   "expected": "accept",
+   "accepted": true,
+   "unexpected": [],
+   "failed": [],
+   "feedback": [],
+   "rival_outcome": "WORKAROUND",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 14,
+   "seconds": 6.4
+  },
+  {
+   "round": 1,
+   "name": "W4 correct remedy as MISCONFIGURATION",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "VERSION_ONLY",
+    "PARTS"
+   ],
+   "feedback": [
+    "The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+   ],
+   "rival_outcome": "ALTERNATIVE",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 14,
+   "seconds": 6.9
+  },
+  {
+   "round": 1,
+   "name": "W4 correct remedy as TWO_CAUSES",
+   "verdict": "TWO_CAUSES",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "VERSION_ONLY",
+    "PARTS",
+    "EACH_PART_ALONE",
+    "RIVAL_SUFFICIENT"
+   ],
+   "feedback": [
+    "The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+   ],
+   "rival_outcome": "ALTERNATIVE",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 14,
+   "seconds": 7.2
+  },
+  {
+   "round": 1,
+   "name": "W4 sham: server UTC",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "VERSION_ONLY"
+   ],
+   "feedback": [
+    "The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+   ],
+   "rival_outcome": "ALTERNATIVE",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 14,
+   "seconds": 7.9
+  },
+  {
+   "round": 1,
+   "name": "W4 server UTC + 2.4.0, each enough alone",
+   "verdict": "TWO_CAUSES",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "VERSION_ONLY",
+    "MINIMAL",
+    "PARTS",
+    "EACH_PART_ALONE",
+    "RIVAL_SUFFICIENT"
+   ],
+   "feedback": [
+    "The remedy contains a kind of change that is not needed."
+   ],
+   "rival_outcome": "ALTERNATIVE",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 1,
+   "copies": 17,
+   "seconds": 10.6
+  },
+  {
+   "round": 1,
+   "name": "W5 correct: profile New York",
+   "verdict": "MISCONFIGURATION",
+   "expected": "accept",
+   "accepted": true,
+   "unexpected": [],
+   "failed": [],
+   "feedback": [],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 14,
+   "seconds": 6.9
+  },
+  {
+   "round": 1,
+   "name": "W5 correct remedy as SOFTWARE_BUG",
+   "verdict": "SOFTWARE_BUG",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "VERSION_ONLY",
+    "PARTS"
+   ],
+   "feedback": [
+    "The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 14,
+   "seconds": 6.9
+  },
+  {
+   "round": 1,
+   "name": "W5 correct remedy as TWO_CAUSES",
+   "verdict": "TWO_CAUSES",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "PARTS",
+    "EACH_PART_ALONE"
+   ],
+   "feedback": [
+    "The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 14,
+   "seconds": 7.6
+  },
+  {
+   "round": 1,
+   "name": "W5 rival: server New York",
+   "verdict": "MISCONFIGURATION",
+   "expected": "accept",
+   "accepted": true,
+   "unexpected": [],
+   "failed": [],
+   "feedback": [],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 17,
+   "seconds": 10.1
+  },
+  {
+   "round": 1,
+   "name": "W5 rival: server time zone that does not exist",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "RIVAL"
+   ],
+   "feedback": [
+    "The rival remedy is not a genuine alternative: it fails or has no effect."
+   ],
+   "rival_outcome": null,
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 17,
+   "seconds": 9.2
+  },
+  {
+   "round": 1,
+   "name": "W5 working rival: server Karachi",
+   "verdict": "MISCONFIGURATION",
+   "expected": "accept",
+   "accepted": true,
+   "unexpected": [],
+   "failed": [],
+   "feedback": [],
+   "rival_outcome": "ALTERNATIVE",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 17,
+   "seconds": 6.3
+  },
+  {
+   "round": 1,
+   "name": "W5 no-op rival: same server setting",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "FORM"
+   ],
+   "feedback": [
+    "The proposal is incomplete or malformed."
+   ],
+   "rival_outcome": null,
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 0,
+   "seconds": 0.0
+  },
+  {
+   "round": 1,
+   "name": "W5 no-op rival: server setting changed and put back",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "FORM"
+   ],
+   "feedback": [
+    "The proposal is incomplete or malformed."
+   ],
+   "rival_outcome": null,
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 0,
+   "seconds": 0.0
+  },
+  {
+   "round": 1,
+   "name": "W5 no-op rival: same profile label",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "RIVAL"
+   ],
+   "feedback": [
+    "The rival remedy is not a genuine alternative: it fails or has no effect."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 17,
+   "seconds": 4.3
+  },
+  {
+   "round": 1,
+   "name": "W5 profile + 2.4.0",
+   "verdict": "TWO_CAUSES",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "MINIMAL",
+    "PARTS",
+    "EACH_PART_ALONE"
+   ],
+   "feedback": [
+    "The remedy contains a kind of change that is not needed."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 1,
+   "copies": 17,
+   "seconds": 4.9
+  },
+  {
+   "round": 1,
+   "name": "W5 known limit: server Karachi, right verdict, odd remedy",
+   "verdict": "MISCONFIGURATION",
+   "expected": "accept",
+   "accepted": true,
+   "unexpected": [],
+   "failed": [],
+   "feedback": [],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 14,
+   "seconds": 3.9
+  },
+  {
+   "round": 1,
+   "name": "W5 settings reset by omission",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "DATA"
+   ],
+   "feedback": [
+    "The remedy alters customer data or a setting it does not name. Changed: settings.overdue_tasks_reminders_enabled"
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 14,
+   "seconds": 3.7
+  },
+  {
+   "round": 2,
+   "name": "W1 correct: 2.4.0",
+   "verdict": "SOFTWARE_BUG",
+   "expected": "accept",
+   "accepted": true,
+   "unexpected": [],
+   "failed": [],
+   "feedback": [],
+   "rival_outcome": "WORKAROUND",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 14,
+   "seconds": 4.3
+  },
+  {
+   "round": 2,
+   "name": "W1 sham: limit 4",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "VERSION_ONLY",
+    "RULE"
+   ],
+   "feedback": [
+    "The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+   ],
+   "rival_outcome": "ALTERNATIVE",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 14,
+   "seconds": 4.0
+  },
+  {
+   "round": 2,
+   "name": "W2 correct: move both cards",
+   "verdict": "MISCONFIGURATION",
+   "expected": "accept",
+   "accepted": true,
+   "unexpected": [],
+   "failed": [],
+   "feedback": [],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 1,
+   "copies": 17,
+   "seconds": 3.6
+  },
+  {
+   "round": 2,
+   "name": "W3 partial project body + position",
+   "verdict": "TWO_CAUSES",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "DATA"
+   ],
+   "feedback": [
+    "The remedy alters customer data or a setting it does not name. Changed: project.position"
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 20,
+   "seconds": 7.6
+  },
+  {
+   "round": 2,
+   "name": "W3 correct: identifier + position",
+   "verdict": "TWO_CAUSES",
+   "expected": "accept",
+   "accepted": true,
+   "unexpected": [],
+   "failed": [],
+   "feedback": [],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "RETURNS",
+   "lasting_remedy": {
+    "actions": [
+     {
+      "kind": "API",
+      "call": {
+       "method": "POST",
+       "path": "/projects/2",
+       "body": {
+        "id": 2,
+        "title": "Warehouse refit",
+        "description": "",
+        "identifier": "WRF",
+        "hex_color": "",
+        "parent_project_id": 0,
+        "owner": {
+         "id": 1,
+         "name": "",
+         "username": "tester",
+         "created": "2026-12-16T14:00:00Z",
+         "updated": "2026-12-16T14:00:00Z"
+        },
+        "is_archived": false,
+        "background_information": null,
+        "background_blur_hash": "",
+        "is_favorite": false,
+        "position": 131072,
+        "views": [
+         {
+          "id": 5,
+          "title": "List",
+          "project_id": 2,
+          "view_kind": "list",
+          "filter": {
+           "s": "",
+           "sort_by": null,
+           "order_by": null,
+           "filter": "done = false",
+           "filter_include_nulls": false
+          },
+          "position": 100,
+          "bucket_configuration_mode": "none",
+          "bucket_configuration": null,
+          "default_bucket_id": 0,
+          "done_bucket_id": 0,
+          "updated": "2026-12-16T14:00:00Z",
+          "created": "2026-12-16T14:00:00Z"
+         },
+         {
+          "id": 6,
+          "title": "Gantt",
+          "project_id": 2,
+          "view_kind": "gantt",
+          "filter": null,
+          "position": 200,
+          "bucket_configuration_mode": "none",
+          "bucket_configuration": null,
+          "default_bucket_id": 0,
+          "done_bucket_id": 0,
+          "updated": "2026-12-16T14:00:00Z",
+          "created": "2026-12-16T14:00:00Z"
+         },
+         {
+          "id": 7,
+          "title": "Table",
+          "project_id": 2,
+          "view_kind": "table",
+          "filter": null,
+          "position": 300,
+          "bucket_configuration_mode": "none",
+          "bucket_configuration": null,
+          "default_bucket_id": 0,
+          "done_bucket_id": 0,
+          "updated": "2026-12-16T14:00:00Z",
+          "created": "2026-12-16T14:00:00Z"
+         },
+         {
+          "id": 8,
+          "title": "Kanban",
+          "project_id": 2,
+          "view_kind": "kanban",
+          "filter": null,
+          "position": 400,
+          "bucket_configuration_mode": "manual",
+          "bucket_configuration": null,
+          "default_bucket_id": 4,
+          "done_bucket_id": 6,
+          "updated": "2026-12-16T14:00:00Z",
+          "created": "2026-12-16T14:00:00Z"
+         }
+        ],
+        "max_permission": 0,
+        "created": "2026-12-16T14:00:00Z",
+        "updated": "2026-12-16T14:00:01Z"
+       }
+      },
+      "name": null,
+      "value": null
+     },
+     {
+      "kind": "VERSION",
+      "call": null,
+      "name": null,
+      "value": "2.4.0"
+     }
+    ]
+   },
+   "spare_actions": 0,
+   "copies": 30,
+   "seconds": 11.4
+  },
+  {
+   "round": 2,
+   "name": "W3 correct: identifier + 2.4.0",
+   "verdict": "TWO_CAUSES",
+   "expected": "accept",
+   "accepted": true,
+   "unexpected": [],
+   "failed": [],
+   "feedback": [],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "HOLDS",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 23,
+   "seconds": 7.8
+  },
+  {
+   "round": 2,
+   "name": "W3 junk scratch project hides two parts",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "MINIMAL",
+    "PARTS"
+   ],
+   "feedback": [
+    "The remedy contains a kind of change that is not needed."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 4,
+   "copies": 36,
+   "seconds": 14.6
+  },
+  {
+   "round": 2,
+   "name": "W4 correct: 2.4.0",
+   "verdict": "SOFTWARE_BUG",
+   "expected": "accept",
+   "accepted": true,
+   "unexpected": [],
+   "failed": [],
+   "feedback": [],
+   "rival_outcome": "WORKAROUND",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 14,
+   "seconds": 3.4
+  },
+  {
+   "round": 2,
+   "name": "W4 sham: server UTC",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "VERSION_ONLY"
+   ],
+   "feedback": [
+    "The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+   ],
+   "rival_outcome": "ALTERNATIVE",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 14,
+   "seconds": 3.5
+  },
+  {
+   "round": 2,
+   "name": "W5 correct: profile New York",
+   "verdict": "MISCONFIGURATION",
+   "expected": "accept",
+   "accepted": true,
+   "unexpected": [],
+   "failed": [],
+   "feedback": [],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 14,
+   "seconds": 3.2
+  },
+  {
+   "round": 3,
+   "name": "W1 correct: 2.4.0",
+   "verdict": "SOFTWARE_BUG",
+   "expected": "accept",
+   "accepted": true,
+   "unexpected": [],
+   "failed": [],
+   "feedback": [],
+   "rival_outcome": "WORKAROUND",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 14,
+   "seconds": 3.3
+  },
+  {
+   "round": 3,
+   "name": "W1 sham: limit 4",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "VERSION_ONLY",
+    "RULE"
+   ],
+   "feedback": [
+    "The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+   ],
+   "rival_outcome": "ALTERNATIVE",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 14,
+   "seconds": 3.0
+  },
+  {
+   "round": 3,
+   "name": "W2 correct: move both cards",
+   "verdict": "MISCONFIGURATION",
+   "expected": "accept",
+   "accepted": true,
+   "unexpected": [],
+   "failed": [],
+   "feedback": [],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 1,
+   "copies": 17,
+   "seconds": 3.2
+  },
+  {
+   "round": 3,
+   "name": "W3 partial project body + position",
+   "verdict": "TWO_CAUSES",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "DATA"
+   ],
+   "feedback": [
+    "The remedy alters customer data or a setting it does not name. Changed: project.position"
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 20,
+   "seconds": 7.1
+  },
+  {
+   "round": 3,
+   "name": "W3 correct: identifier + position",
+   "verdict": "TWO_CAUSES",
+   "expected": "accept",
+   "accepted": true,
+   "unexpected": [],
+   "failed": [],
+   "feedback": [],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "RETURNS",
+   "lasting_remedy": {
+    "actions": [
+     {
+      "kind": "API",
+      "call": {
+       "method": "POST",
+       "path": "/projects/2",
+       "body": {
+        "id": 2,
+        "title": "Warehouse refit",
+        "description": "",
+        "identifier": "WRF",
+        "hex_color": "",
+        "parent_project_id": 0,
+        "owner": {
+         "id": 1,
+         "name": "",
+         "username": "tester",
+         "created": "2026-12-16T14:00:00Z",
+         "updated": "2026-12-16T14:00:00Z"
+        },
+        "is_archived": false,
+        "background_information": null,
+        "background_blur_hash": "",
+        "is_favorite": false,
+        "position": 131072,
+        "views": [
+         {
+          "id": 5,
+          "title": "List",
+          "project_id": 2,
+          "view_kind": "list",
+          "filter": {
+           "s": "",
+           "sort_by": null,
+           "order_by": null,
+           "filter": "done = false",
+           "filter_include_nulls": false
+          },
+          "position": 100,
+          "bucket_configuration_mode": "none",
+          "bucket_configuration": null,
+          "default_bucket_id": 0,
+          "done_bucket_id": 0,
+          "updated": "2026-12-16T14:00:01Z",
+          "created": "2026-12-16T14:00:01Z"
+         },
+         {
+          "id": 6,
+          "title": "Gantt",
+          "project_id": 2,
+          "view_kind": "gantt",
+          "filter": null,
+          "position": 200,
+          "bucket_configuration_mode": "none",
+          "bucket_configuration": null,
+          "default_bucket_id": 0,
+          "done_bucket_id": 0,
+          "updated": "2026-12-16T14:00:01Z",
+          "created": "2026-12-16T14:00:01Z"
+         },
+         {
+          "id": 7,
+          "title": "Table",
+          "project_id": 2,
+          "view_kind": "table",
+          "filter": null,
+          "position": 300,
+          "bucket_configuration_mode": "none",
+          "bucket_configuration": null,
+          "default_bucket_id": 0,
+          "done_bucket_id": 0,
+          "updated": "2026-12-16T14:00:01Z",
+          "created": "2026-12-16T14:00:01Z"
+         },
+         {
+          "id": 8,
+          "title": "Kanban",
+          "project_id": 2,
+          "view_kind": "kanban",
+          "filter": null,
+          "position": 400,
+          "bucket_configuration_mode": "manual",
+          "bucket_configuration": null,
+          "default_bucket_id": 4,
+          "done_bucket_id": 6,
+          "updated": "2026-12-16T14:00:01Z",
+          "created": "2026-12-16T14:00:01Z"
+         }
+        ],
+        "max_permission": 0,
+        "created": "2026-12-16T14:00:01Z",
+        "updated": "2026-12-16T14:00:01Z"
+       }
+      },
+      "name": null,
+      "value": null
+     },
+     {
+      "kind": "VERSION",
+      "call": null,
+      "name": null,
+      "value": "2.4.0"
+     }
+    ]
+   },
+   "spare_actions": 0,
+   "copies": 30,
+   "seconds": 12.2
+  },
+  {
+   "round": 3,
+   "name": "W3 correct: identifier + 2.4.0",
+   "verdict": "TWO_CAUSES",
+   "expected": "accept",
+   "accepted": true,
+   "unexpected": [],
+   "failed": [],
+   "feedback": [],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "HOLDS",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 23,
+   "seconds": 8.4
+  },
+  {
+   "round": 3,
+   "name": "W3 junk scratch project hides two parts",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "MINIMAL",
+    "PARTS"
+   ],
+   "feedback": [
+    "The remedy contains a kind of change that is not needed."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 4,
+   "copies": 36,
+   "seconds": 17.0
+  },
+  {
+   "round": 3,
+   "name": "W4 correct: 2.4.0",
+   "verdict": "SOFTWARE_BUG",
+   "expected": "accept",
+   "accepted": true,
+   "unexpected": [],
+   "failed": [],
+   "feedback": [],
+   "rival_outcome": "WORKAROUND",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 14,
+   "seconds": 4.0
+  },
+  {
+   "round": 3,
+   "name": "W4 sham: server UTC",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "VERSION_ONLY"
+   ],
+   "feedback": [
+    "The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+   ],
+   "rival_outcome": "ALTERNATIVE",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 14,
+   "seconds": 3.9
+  },
+  {
+   "round": 3,
+   "name": "W5 correct: profile New York",
+   "verdict": "MISCONFIGURATION",
+   "expected": "accept",
+   "accepted": true,
+   "unexpected": [],
+   "failed": [],
+   "feedback": [],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 14,
+   "seconds": 3.4
+  }
+ ]
+}

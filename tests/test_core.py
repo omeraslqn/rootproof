@@ -9,7 +9,7 @@ from core import (
     read_record, symptom_present, to_json, visible_response,
 )
 from core.compare import (
-    content_changes, flatten, group_parts, succeeded, undeclared_changes,
+    content_changes, field_name, flatten, group_parts, needed_actions, succeeded, undeclared_changes,
 )
 from core.leaks import find_leaks
 from core.world import World
@@ -202,6 +202,62 @@ def test_dependent_actions_form_one_part():
     assert group_parts(Remedy((create, other)), lambda a: True) == ((create,), (other,))
 
 
+def simulated(needs, cure):
+    """`needs`: action signature -> actions that must have succeeded before."""
+    def failing(actions):
+        done, bad = [], set()
+        for i, action in enumerate(actions):
+            if all(n in done for n in needs.get(action.signature, ())):
+                done.append(action)
+            else:
+                bad.add(i)
+        return bad
+
+    return failing, lambda actions: not failing(actions) and cure(actions)
+
+
+def test_needless_calls_cannot_tie_two_parts_together():
+    name = Action.api("POST", "/shelves/1", {"title": "n"})
+    place = Action.api("POST", "/things/5/place", {"at": 1})
+    create = Action.api("PUT", "/shelves", {})
+    rename = Action.api("POST", "/shelves/9", {})
+    fill = Action.api("PUT", "/shelves/9/things", {})
+    move = Action.api("POST", "/things/8/place", {})
+    failing, cures = simulated(
+        {rename.signature: [create], fill.signature: [create], move.signature: [fill]},
+        lambda done: name in done and place in done)
+
+    def runs(actions):
+        return not failing(actions)
+
+    junk = Remedy((create, name, rename, fill, place, move))
+    assert len(group_parts(junk, runs)) == 1  # what went wrong before
+    needed = needed_actions(junk, failing, cures)
+    assert needed == (name, place)
+    assert group_parts(Remedy(needed), runs) == ((name,), (place,))
+
+
+def test_a_mess_and_its_cleanup_are_removed_together():
+    cure = Action.api("POST", "/shelves/1", {})
+    mess, cleanup = Action.api("PUT", "/shelves", {}), Action.api("DELETE", "/shelves/9")
+    failing, cures = simulated(
+        {cleanup.signature: [mess]},
+        lambda done: cure in done and (mess not in done or cleanup in done))
+    assert needed_actions(Remedy((mess, cleanup, cure)), failing, cures) == (cure,)
+
+
+def test_needed_steps_stay_and_one_of_two_repeats_goes():
+    create = Action.api("PUT", "/shelves", {})
+    one, two = (Action.api("POST", "/shelves/5/things", {"id": n}) for n in (1, 2))
+    failing, cures = simulated({one.signature: [create], two.signature: [create]},
+                               lambda done: one in done or two in done)
+    assert needed_actions(Remedy((create, one, two)), failing, cures) == (create, one)
+    newer = Action.version("2")
+    both = simulated({}, lambda done: len(done) == 2)
+    assert needed_actions(Remedy((newer, one)), *both) == (one, newer)
+    assert needed_actions(Remedy((one,)), *simulated({}, lambda done: True)) == (one,)
+
+
 def test_undeclared_changes():
     before = {"shelf[5].title": "a", "shelf[5].size": 2, "shelf[5].place": 3,
               "user.settings.lang": "en", "user.settings.week": 1, "shelf[5].cards": [1]}
@@ -253,6 +309,27 @@ def test_feedback_never_names_the_rule_and_reports_controls_only_alone():
     assert failed(CheckCode.SYMPTOM_AFTER) == failed(
         CheckCode.SYMPTOM_AFTER, CheckCode.RULE, CheckCode.VERSION_ONLY)
     assert failed(CheckCode.RULE) == failed(CheckCode.VERSION_ONLY) == (CheckCode.VERDICT,)
+
+
+def test_feedback_names_the_fields_a_remedy_changed():
+    result = GateResult(Verdict.TWO_CAUSES, (GateCheck(CheckCode.DATA, False, "secret"),
+                                             GateCheck(CheckCode.PARTS, False)),
+                        changed_fields=("shelf.size",))
+    feedback = result.feedback(1)
+    assert feedback.failed == (CheckCode.DATA,)
+    assert feedback.messages[0].endswith("Changed: shelf.size")
+    assert "secret" not in str(feedback)
+    hidden = GateResult(Verdict.TWO_CAUSES, (GateCheck(CheckCode.PARTS, False),),
+                        changed_fields=("shelf.size",)).feedback(1)
+    assert "shelf" not in str(hidden)
+
+
+@pytest.mark.parametrize("key,name", [
+    ("shelf[3].box[-1].title", "box.title"), ("user.settings.week", "settings.week"),
+    ("shelf[1].before[2]", "shelf.position"),
+])
+def test_field_names_carry_no_ids(key, name):
+    assert field_name(key) == name
 
 
 def test_flatten_keeps_unknown_fields():

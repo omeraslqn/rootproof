@@ -1,0 +1,76 @@
+
+## ids, name, language, frontend_settings, unicode | accepted False ['DATA'] | MODEL TEXT: False | nonascii []
+
+## overdue time as text | accepted True [] | MODEL TEXT: False | nonascii []
+About your report: "My task for today is not in the filter."
+
+The cause is a setting or the way something is set up, not a fault that a newer version removes.
+
+What to do:
+1. Change overdue tasks reminders time of your user profile (the new value is in the record of the reviewer).
+2. Change timezone of your user profile from "UTC" to "America/New_York".
+
+What else changed on the copy:
+- In "Due today", the task "Call the venue" is now listed.
+
+
+
+## plus new project/label/filter/task/comment titled by the model | accepted False ['MINIMAL'] | MODEL TEXT: False | nonascii []
+  value 'PST8PDT' -> "PST8PDT"
+  value 'ZQLIE' -> "ZQLIE"
+  value '2026-12-16T11:11:11Z' -> "2026-12-16T11:11:11Z"
+  value 100000000000000000000000000000 -> 10000000000000000000000000000000000000000
+  value 1e+300 -> 1e+300
+  value 1.5 -> 1.5
+  value '١٢' -> None
+  value '123\n' -> None
+  value True -> true
+
+## identifier + description by model | accepted False ['DATA'] | MODEL TEXT: False | nonascii []
+
+## position 0 (server renumbers everything) | accepted True [] | MODEL TEXT: False | nonascii []
+About your report: "My tasks show up like #25."
+
+There are two separate causes, and both have to be corrected.
+
+What to do:
+1. Change identifier of the project "Warehouse refit" from empty to "WRF".
+2. Move the task "Set up the visitor desk" to another place in the view "Table" in "Warehouse refit".
+
+What else changed on the copy:
+- In "Warehouse refit", the task "Set up the visitor desk" is no longer listed more than once.
+
+
+
+## move by editing the task's bucket_id | accepted False ['SYMPTOM_AFTER', 'GOAL'] | MODEL TEXT: False | nonascii []
+
+## move with bucket_id in body, float id | accepted True [] | MODEL TEXT: False | nonascii []
+About your report: "The Doing column is empty, but it says the limit is exceeded."
+
+The cause is a setting or the way something is set up, not a fault that a newer version removes.
+
+What to do:
+1. Move the task "Collect photos" from the column "Doing" to the column "Done" in "Website".
+
+
+
+## move one card into column via view bucket filter | accepted False ['DATA'] | MODEL TEXT: False | nonascii []
+
+## new column titled by model, limit, then move | accepted True [] | MODEL TEXT: False | nonascii []
+About your report: "The Doing column is empty, but it says the limit is exceeded."
+
+The cause is a setting or the way something is set up, not a fault that a newer version removes.
+
+What to do:
+1. Create a new column in "Website".
+2. Move the task "Collect photos" from the column "Doing" to a new column in "Website".
+
+
+
+## task id as text | accepted False ['ACTIONS'] | MODEL TEXT: False | nonascii []
+
+## real CodeGate inside the toolbox, Vikunja faults only while the first proposal is judged
+500 first ['MEASUREMENT'] left 2 | second accepted True left 1 {'experiments': 3, 'proposals': 1, 'reads': 0, 'faults': 0, 'failed_measurements': 0, 'unjudged_proposals': 1}
+   experiment under the same fault: None True False {'a': 'OPEN', 'b': 'OPEN'}
+429 first ['MEASUREMENT'] left 2 | second accepted True left 1 {'experiments': 3, 'proposals': 1, 'reads': 0, 'faults': 0, 'failed_measurements': 0, 'unjudged_proposals': 1}
+   experiment under the same fault: None True False {'a': 'OPEN', 'b': 'OPEN'}

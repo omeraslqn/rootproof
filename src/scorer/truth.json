@@ -1,0 +1,71 @@
+{
+  "case-qvte": {
+    "world": "limit a",
+    "verdict": "SOFTWARE_BUG",
+    "remedies": [
+      [
+        "version"
+      ]
+    ]
+  },
+  "case-hzmo": {
+    "world": "limit b",
+    "verdict": "MISCONFIGURATION",
+    "remedies": [
+      [
+        "api:/projects/{id}/views/{id}/buckets/{id}/tasks"
+      ],
+      [
+        "api:/projects/{id}/views/{id}/buckets",
+        "api:/projects/{id}/views/{id}/buckets/{id}/tasks"
+      ]
+    ]
+  },
+  "case-wkdu": {
+    "world": "index",
+    "verdict": "TWO_CAUSES",
+    "remedies": [
+      [
+        "api:/projects/{id}",
+        "api:/tasks/{id}/position"
+      ],
+      [
+        "api:/projects/{id}",
+        "version"
+      ]
+    ],
+    "must_set": {
+      "api:/projects/{id}": {
+        "identifier": [
+          "WRF"
+        ]
+      }
+    }
+  },
+  "case-rbyo": {
+    "world": "date a",
+    "verdict": "SOFTWARE_BUG",
+    "remedies": [
+      [
+        "version"
+      ]
+    ]
+  },
+  "case-nfgi": {
+    "world": "date b",
+    "verdict": "MISCONFIGURATION",
+    "remedies": [
+      [
+        "api:/user/settings/general"
+      ]
+    ],
+    "must_set": {
+      "api:/user/settings/general": {
+        "timezone": [
+          "America/New_York",
+          "US/Eastern"
+        ]
+      }
+    }
+  }
+}

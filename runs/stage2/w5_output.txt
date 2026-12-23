@@ -1,0 +1,13 @@
+ok r1 W5 correct: profile New York                                   MISCONFIGURATION  ACCEPT  14 copies   4.8s [] NO_EFFECT
+ok r1 W5 correct remedy as SOFTWARE_BUG                              SOFTWARE_BUG      reject  14 copies   7.2s ['VERSION_ONLY', 'PARTS'] NO_EFFECT
+ok r1 W5 correct remedy as TWO_CAUSES                                TWO_CAUSES        reject  14 copies   8.0s ['PARTS', 'EACH_PART_ALONE'] NO_EFFECT
+ok r1 W5 rival: server New York                                      MISCONFIGURATION  ACCEPT  17 copies   9.4s [] NO_EFFECT
+ok r1 W5 rival: server time zone that does not exist                 MISCONFIGURATION  reject  17 copies   8.8s ['RIVAL'] None
+ok r1 W5 working rival: server Karachi                               MISCONFIGURATION  ACCEPT  17 copies   9.8s [] ALTERNATIVE
+ok r1 W5 no-op rival: same server setting                            MISCONFIGURATION  reject   0 copies   0.0s ['FORM'] None
+ok r1 W5 no-op rival: server setting changed and put back            MISCONFIGURATION  reject   0 copies   0.0s ['FORM'] None
+ok r1 W5 no-op rival: same profile label                             MISCONFIGURATION  reject  17 copies   9.8s ['RIVAL'] NO_EFFECT
+ok r1 W5 profile + 2.4.0                                             TWO_CAUSES        reject  17 copies  12.8s ['MINIMAL', 'PARTS', 'EACH_PART_ALONE'] NO_EFFECT
+ok r1 W5 known limit: server Karachi, right verdict, odd remedy      MISCONFIGURATION  ACCEPT  14 copies   8.4s [] NO_EFFECT
+ok r1 W5 settings reset by omission                                  MISCONFIGURATION  reject  14 copies   7.2s ['DATA'] NO_EFFECT
+12 decisions, 0 unexpected, 0 faults -> /Users/user/devpost/runs/stage2/matrix/20261223T062044Z

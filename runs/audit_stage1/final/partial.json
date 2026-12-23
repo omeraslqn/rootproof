@@ -1,0 +1,222 @@
+[
+ {
+  "call": "title+identifier",
+  "upgrade": false,
+  "status": 200,
+  "db": {
+   "projects": {
+    "gone": 3,
+    "new": 3,
+    "fields": {
+     "position": [
+      "65536.0",
+      "1431655765.3333333"
+     ],
+     "identifier": [
+      "",
+      "WRF"
+     ]
+    }
+   }
+  },
+  "dump": [
+   "project[1].before[2]",
+   "project[2].identifier"
+  ],
+  "content": [
+   "project[1].before[2]"
+  ],
+  "undeclared": [
+   "project[1].before[2]"
+  ],
+  "order_before": [
+   "Inbox",
+   "Warehouse refit",
+   "Client onboarding"
+  ],
+  "order_after": [
+   "Warehouse refit",
+   "Inbox",
+   "Client onboarding"
+  ],
+  "probe": [
+   true,
+   false,
+   true,
+   true
+  ]
+ },
+ {
+  "call": "title+identifier",
+  "upgrade": true,
+  "status": 200,
+  "db": {
+   "projects": {
+    "gone": 3,
+    "new": 3,
+    "fields": {
+     "position": [
+      "65536.0",
+      "1431655765.3333333"
+     ],
+     "identifier": [
+      "",
+      "WRF"
+     ]
+    }
+   }
+  },
+  "dump": [
+   "project[1].before[2]",
+   "project[2].identifier"
+  ],
+  "content": [
+   "project[1].before[2]"
+  ],
+  "undeclared": [
+   "project[1].before[2]"
+  ],
+  "order_before": [
+   "Inbox",
+   "Warehouse refit",
+   "Client onboarding"
+  ],
+  "order_after": [
+   "Warehouse refit",
+   "Inbox",
+   "Client onboarding"
+  ],
+  "probe": [
+   false,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "call": "identifier only",
+  "upgrade": false,
+  "status": 412,
+  "db": {},
+  "dump": [],
+  "content": [],
+  "undeclared": [],
+  "order_before": [
+   "Inbox",
+   "Warehouse refit",
+   "Client onboarding"
+  ],
+  "order_after": [
+   "Inbox",
+   "Warehouse refit",
+   "Client onboarding"
+  ],
+  "probe": [
+   true,
+   false,
+   true,
+   true
+  ]
+ },
+ {
+  "call": "identifier only",
+  "upgrade": true,
+  "status": 412,
+  "db": {},
+  "dump": [],
+  "content": [],
+  "undeclared": [],
+  "order_before": [
+   "Inbox",
+   "Warehouse refit",
+   "Client onboarding"
+  ],
+  "order_after": [
+   "Inbox",
+   "Warehouse refit",
+   "Client onboarding"
+  ],
+  "probe": [
+   true,
+   false,
+   true,
+   true
+  ]
+ },
+ {
+  "call": "full object",
+  "upgrade": false,
+  "status": 200,
+  "db": {
+   "projects": {
+    "gone": 1,
+    "new": 1,
+    "fields": {
+     "identifier": [
+      "",
+      "WRF"
+     ]
+    }
+   }
+  },
+  "dump": [
+   "project[2].identifier"
+  ],
+  "content": [],
+  "undeclared": [],
+  "order_before": [
+   "Inbox",
+   "Warehouse refit",
+   "Client onboarding"
+  ],
+  "order_after": [
+   "Inbox",
+   "Warehouse refit",
+   "Client onboarding"
+  ],
+  "probe": [
+   true,
+   false,
+   true,
+   true
+  ]
+ },
+ {
+  "call": "full object",
+  "upgrade": true,
+  "status": 200,
+  "db": {
+   "projects": {
+    "gone": 1,
+    "new": 1,
+    "fields": {
+     "identifier": [
+      "",
+      "WRF"
+     ]
+    }
+   }
+  },
+  "dump": [
+   "project[2].identifier"
+  ],
+  "content": [],
+  "undeclared": [],
+  "order_before": [
+   "Inbox",
+   "Warehouse refit",
+   "Client onboarding"
+  ],
+  "order_after": [
+   "Inbox",
+   "Warehouse refit",
+   "Client onboarding"
+  ],
+  "probe": [
+   false,
+   true,
+   true,
+   true
+  ]
+ }
+]

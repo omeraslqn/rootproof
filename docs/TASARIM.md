@@ -1,7 +1,7 @@
 # Tasarım
 
 Ortak sözleşme `src/core/`. Bu dosya kararları ve kapı kurallarını anlatır; alan adlarının ayrıntısı kodda.
-Durum: çekirdek birim testleri ve parça, beyan, özet kurallarının gerçek kopyalardaki denemesi ÇALIŞTIRILDI (`runs/design_check/`, her satır tek kopya). Kapı, araçlar, kollar ve model henüz koşulmadı.
+Durum: çekirdek birim testleri ve parça, beyan, özet kurallarının gerçek kopyalardaki denemesi ÇALIŞTIRILDI (`runs/design_check/`, her satır tek kopya). Kapı gerçek kopyalarda koştu (ÇALIŞTIRILDI, `runs/stage2/matrix/`, `scripts/verify_gate.py`). Kollar ve model henüz koşulmadı.
 Denetim `docs/denetim/tasarim.md` KALDI dedi; bu sürüm o maddeleri işler, yeniden denetlenmedi.
 
 ## 1. Dosya sahipliği
@@ -12,7 +12,7 @@ Denetim `docs/denetim/tasarim.md` KALDI dedi; bu sürüm o maddeleri işler, yen
 | `src/vikunja_env/` | ortam | Hazır |
 | `src/worlds/` | dünya | Kurulum, ölçüm ve `World` nesneleri. Beklenen hüküm yazılmaz |
 | `src/lab.py`, `src/toolbox.py` | araç | `Lab`, taze kopya, beş araç, bütçe, kayıt |
-| `src/gate.py`, `tests/test_gate.py` | kapı | `Gate` |
+| `src/gate/`, `tests/test_gate*.py`, `scripts/verify_gate.py` | kapı | `CodeGate` (`core.world.Gate`) |
 | `src/arms/k1.py` | K1 | Temiz bağlamlı ajan, bkz. 7 |
 | `src/arms/k2.py`, `k3.py`, `k4.py`, `prompts.py` | LLM kolları | `src/llm/` istemcisini kullanır |
 | `src/run.py` | koşucu | Dünya, kol ve kapıyı bir araya getirir |
@@ -80,12 +80,29 @@ Her deneme 3 taze kopyada yapılır. Üçü aynı sonucu vermezse o denetim kal�
 | `version` | yalnız 2.4.0, çare uygulanmadan. Her kesin hükümde zorunlu |
 | `remedy` | çarenin tamamı |
 | `part_1`, `part_2` | her parça tek başına |
-| `without_x` | çareden bir değişiklik türü çıkarılmış |
+| `without_some` | çareden bazı eylemler çıkarılmış; gereksizleri ayıklamak için |
 | `rival` | rakip çare |
 
 Her kopyada `dump`, CONFIG eylemleri, `dump`, varsa sürüm değişimi ve `dump`, en son `probe`. `baseline`, `restart`, `version` aynı koşuda ikinci öneri için yeniden kullanılır.
 
 **Geçerli deneme:** her API eylemi 2xx döner (`compare.succeeded`). Dönmezse deneme geçersizdir; "bu parça yetmiyor" kanıtı sayılmaz.
+
+Bağımsız kopyalar aynı anda çalışır (en çok 4). Üç kopya kuralı aynıdır; ayıklama denemesi ilk kopya olumsuzsa üçe tamamlanmaz.
+
+### Başarısız ölçüm
+5xx, zaman aşımı, JSON olmayan yanıt, çöken veya açılmayan kopya bir gözlem değildir; "belirti yok", "sağlam" veya "kontrol kaldırmadı" sayılamaz.
+- Kapı kopyayı kendi izler: dünya kodu hatayı yutsa da deneme geçersizdir.
+- Ölçüm yeni bir taze kopyada **bir kez** yinelenir; iki girişim de kayda geçer (`attempt`, `measurement_failed`).
+- Yine olmazsa öneri hiç yargılanmaz: tek kalan denetim `MEASUREMENT` olur, hüküm kullanıcıya ulaşmaz. `GateResult.measurement_failed` doğruysa araç katmanı öneri hakkını geri verir (`Budget.refund_proposal`) ve art arda iadeyi sınırlar; sonsuz deneme olmasın.
+- Çarenin bir API eylemindeki 5xx de ölçüm hatasıdır, kolun hatası sayılmaz: Vikunja veritabanı meşgulken arada 500 döndürüyor (ÇALIŞTIRILDI, 300 eklemede 3, `runs/stage1/http500/`). Sunucunun açılmasını engelleyen ayar ise başarısız eylemdir (`ACTIONS` veya `RIVAL`).
+- Kalıcılık ölçülemezse hüküm değişmez, `NOT_TESTED` yazılır.
+
+### Gereksiz eylemler
+Parçalar, gereksiz eylemler atıldıktan **sonra** sayılır (`compare.needed_actions`):
+- Eylemler sondan başa tek tek çıkarılır. Kalan çare 3/3 kopyada 2xx dönüyor, belirtiyi kaldırıyor ve amacı sağlıyorsa eylem atılır. Atılacak kalmayana kadar sürer.
+- Bir eylem çıkınca başarısız olan adımlar da onunla birlikte çıkarılıp denenir. Yoksa "boz, sonra temizle" çifti tek tek atılamazdı.
+- `PARTS`, `EACH_PART_ALONE` ve `MINIMAL` kalan çareyle hesaplanır. `RULE`, `HEALTHY` ve `DATA` hem bütün hem ayıklanmış çarede geçmelidir.
+- Neden: Dünya 3'ün iki nedeni, birbirine bağlı boş proje çağrılarıyla tek parça görünüyor ve YANLIŞ AYAR geçiyordu (denetim bulgusu).
 
 ### Parçalar
 `compare.group_parts`, eylemleri önce türe ayırır (`Action.component`: numaralar hariç API yolu, sunucu ayarı veya sürüm). Tek başına 2xx dönmeyen tür, onu çalıştıran türle **tek parça** olur. Bir parçada birden çok eylem olabilir.
@@ -105,9 +122,11 @@ Her kopyada `dump`, CONFIG eylemleri, `dump`, varsa sürüm değişimi ve `dump`
 | `RULE` | `remedy`: `rule_intact` 3/3, aşağıdaki tanımla |
 | `DATA` | `remedy`: `content_changes` ve `undeclared_changes` boş |
 | `HEALTHY` | `remedy`: sağlıklı örnekler 3/3 çalışıyor |
-| `MINIMAL` | her değişiklik türü gerekli: `without_x` ya geçersiz ya belirti sürüyor ya amaç gerçekleşmiyor. Tek türlü çarede koşulmaz |
-| `RIVAL` | rakip çare gerçek: eylemleri 2xx ve `dump` değişiyor (veya sürüm değişiyor) |
+| `MINIMAL` | ayıklamada hiçbir değişiklik türü tümüyle atılmadı |
+| `RIVAL` | rakip çare gerçek: eylemleri 2xx ve sonuçta `dump`, sunucu ayarı veya sürüm kurulu durumdan farklı |
 | `RESTART_ONLY` | `restart`: belirti 3/3 sürüyor |
+
+`RIVAL` neden yalnız `dump`'a bakmaz: PLAN "rakip çare de deneniyor" diyor; sunucu ayarını değiştirmek gerçek bir denemedir ama veri dökümünde görünmeyebilir. Etkisiz rakip (aynı ayar değeri, aynı sürüm, değişmeyen veri) yine geçersizdir. Bu, yönetici kararıdır.
 
 ### Kural (`RULE`) nedir
 Eşli dünyalar aynı işlevi kullanır; hiçbir tanım hüküm içermez.
@@ -127,7 +146,7 @@ Kural çareden önce de bozuk olabilir ve bu durum dünya 1 ile 2 arasında fark
 - Karşılaştırma CONFIG eylemlerinin öncesi ve sonrasıdır; geçişin etkisi çareye yazılmaz. İçerik ayrıca sürüm değişiminden sonra da denetlenir.
 - Tam alan dökümü beş kopyada denendi: doğru çarelerde ve yeniden başlatmada sıfır yanlış alarm (ÇALIŞTIRILDI, `runs/design_check/fullfields_*.txt`; ilk dosya betik hatasıdır).
 
-**Gereksiz tekrarlar.** Aynı türden tek tek eylemler de çıkarılarak denenir. Gereksiz olan `spare_actions` ile bütün `remedy_changes` farkı inceleyene gösterilir, ama ret nedeni olmaz. Neden: Dünya 2'de **tek** gizli kartı taşımak yeter (ÇALIŞTIRILDI); ret nedeni olsaydı PLAN'daki "kartları çıkar" çaresi de reddedilirdi.
+**Gereksiz tekrarlar.** Aynı türün gereksiz tekrarları da ayıklanır. Atılanlar `spare_actions` ile, bütün `remedy_changes` farkıyla birlikte inceleyene gösterilir, ama ret nedeni olmaz. Neden: Dünya 2'de **tek** gizli kartı taşımak yeter (ÇALIŞTIRILDI); ret nedeni olsaydı PLAN'daki "kartları çıkar" çaresi de reddedilirdi.
 
 ### Hükme özel
 
@@ -161,11 +180,12 @@ Rakip açıklama başka bir kesin hüküm içerir ve başka bir şeyi değiştir
 | Dünya 1: sınırı **4** yap, YANLIŞ AYAR | `RULE`, `VERSION_ONLY` |
 | Dünya 4: sunucuyu UTC yap, YANLIŞ AYAR | yalnız `VERSION_ONLY` |
 
-Sınır 3 belirtiyi kaldırmadığı için sahte çare olarak kullanılmaz. Dünya 4'ün sahte çaresi bütün işlevsel ölçümleri geçiyor (ÇALIŞTIRILDI, `docs/arastirma/dunya_3_5.md`); onu yalnız "çaresiz 2.4.0" kontrolü durdurur. Kapı testi bu kontrol çıkarılınca sahte çarenin geçtiğini de göstermelidir. Rakip olarak Dünya 1'de sürüm, Dünya 4'te sürüm verilir.
+Sınır 3 belirtiyi kaldırmadığı için sahte çare olarak kullanılmaz. Dünya 4'ün sahte çaresi bütün işlevsel ölçümleri geçiyor (ÇALIŞTIRILDI, `docs/arastirma/dunya_3_5.md`); onu yalnız "çaresiz 2.4.0" kontrolü durdurur (ÇALIŞTIRILDI: kapıda kalan tek denetim `VERSION_ONLY`). Kapı testi bu kontrol çıkarılınca sahte çarenin geçtiğini de göstermelidir. Rakip olarak Dünya 1'de sürüm, Dünya 4'te sürüm verilir.
 
 ### Ret yanıtı
 Kola yalnız `GateFeedback` gider: genel kodlar ve kalan öneri hakkı.
 - `RULE` ve bütün hüküm kontrolleri tek `VERDICT` koduna iner. `VERDICT` yalnız başka hiçbir denetim kalmadıysa söylenir. Böylece etkisiz bir çare dünya 1 ve 2'de aynı yanıtı alır.
+- `DATA` kalırsa ileti, çarenin değiştirdiği alanların adını da yazar (`GateResult.changed_fields`, ör. `project.position`). Bu yalnız kolun kendi isteğini anlatır, hüküm hakkında bir şey söylemez.
 - Ölçülen değer, rakibin sonucu ve hangi hükmün geçeceği söylenmez. Öneri hakkı 2'dir; üç kesin hükmü sırayla denemeye yetmez.
 
 ### Kullanıcıya giden metin
@@ -201,7 +221,7 @@ Kola görünen metinde (`Case`, istem, araç çıktısı, kapı yanıtı) bulunm
 - Temiz tarama ipucu olmadığını kanıtlamaz. Denetçi beş `Case` metnini ayrıca okur.
 - Müşteri cümleleri bizim kısaltmamızdır; asıl #2672 ve #3181 raporları ayırt edici bilgi içerir. Raporda yazılır.
 
-**K1 yazarı** yalnız `src/core/` okur (`world.py`, `compare.py`, `leaks.py` hariç). Yasak: `docs/`, `src/worlds/`, `src/vikunja_env/`, `src/scoring/`, `src/gate.py`, `tests/`, `runs/`, git geçmişi. Yönetici ona şikâyet cümlelerini verir; sabit tablo cümle türünü tanımadan belirti denetimi kuramaz. Cevaplar verilmez.
+**K1 yazarı** yalnız `src/core/` okur (`world.py`, `compare.py`, `leaks.py` hariç). Yasak: `docs/`, `src/worlds/`, `src/vikunja_env/`, `src/scoring/`, `src/gate/`, `tests/`, `runs/`, git geçmişi. Yönetici ona şikâyet cümlelerini verir; sabit tablo cümle türünü tanımadan belirti denetimi kuramaz. Cevaplar verilmez.
 
 ## 8. Bütçe
 

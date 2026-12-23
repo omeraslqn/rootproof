@@ -6,7 +6,6 @@ customer says. No expected verdict is kept here.
 """
 
 from datetime import datetime, timezone
-from types import SimpleNamespace
 from urllib.parse import urlencode
 
 from core.types import ApiCall, ProbeResult
@@ -14,6 +13,7 @@ from core.world import World
 
 from . import date_worlds as dates
 from . import index_world as index
+from .measuring import MeasurementError, Strict, measure
 from .user_data import dump, is_content
 
 VERSIONS = ("2.3.0", "2.4.0")
@@ -24,19 +24,6 @@ SEED_CLOCK = CLOCK - 3600  # `seed` runs one hour earlier; same date
 
 # --- shared ------------------------------------------------------------------
 
-class _WithHeaders:
-    """The interface promises only status and body; `index_world` also reads
-    the paging header. Without it a table is read up to its first 50 rows."""
-
-    def __init__(self, app):
-        self._app = app
-
-    def request(self, method, path, body=None):
-        reply = self._app.request(method, path, body)
-        return SimpleNamespace(status=reply.status, body=reply.body,
-                               headers=getattr(reply, "headers", None) or {})
-
-
 def _get(app, path):
     reply = app.request("GET", path)
     if reply.status != 200:
@@ -44,17 +31,7 @@ def _get(app, path):
     return reply.body
 
 
-def _measure(details, name, check, missing):
-    """Run one check. If a remedy removed what it looks for (HTTP 4xx), record
-    that and return `missing`. Anything else is a fault and is raised."""
-    try:
-        details[name] = check()
-        return details[name]
-    except RuntimeError as error:
-        if not str(error).startswith("HTTP 4"):
-            raise
-        details[name] = {"error": str(error)}
-        return missing
+_WithHeaders = Strict  # the name scripts/verify_gate.py uses
 
 
 # --- numbering ---------------------------------------------------------------
@@ -77,17 +54,21 @@ def _numbers_kept(app, refs):
 
 
 def _probe_index(app, refs):
-    app, details = _WithHeaders(app), {}
-    symptom = _measure(details, "symptom", lambda: index.check(app, refs), {"symptom": True})
-    rule = _measure(details, "numbers_kept", lambda: _numbers_kept(app, refs), False)
-    healthy = _measure(details, "healthy", lambda: index.healthy(app, refs), False)
-    goal = _measure(details, "goal", lambda: index.goal(app, refs), False)  # adds a task
+    app, details = Strict(app), {}
+    symptom = measure(details, "symptom", lambda: index.check(app, refs), {"symptom": True})
+    rule = measure(details, "numbers_kept", lambda: _numbers_kept(app, refs), False)
+    healthy = measure(details, "healthy", lambda: index.healthy(app, refs), False)
+    goal = measure(details, "goal", lambda: index.goal(app, refs), False)  # adds a task
     return ProbeResult(symptom["symptom"], goal, rule, healthy, details)
 
 
 def _index_recurs(app, refs):
     """Whether bare numbers come back while up to 60 tasks are added."""
-    return index.durability(_WithHeaders(app), refs)["symptom_returned"]
+    app = Strict(app)
+    found = measure({}, "recurs", lambda: index.durability(app, refs), None)
+    if found is None:  # only asked about a cured copy, so nothing may be gone
+        raise MeasurementError("recurs: the project or its table is gone")
+    return found["symptom_returned"]
 
 
 # --- dates -------------------------------------------------------------------
@@ -116,11 +97,11 @@ def _filter_kept(app, refs):
 
 
 def _probe_dates(app, refs):
-    details = {}
-    symptom = _measure(details, "symptom", lambda: dates.check(app, refs), {"symptom": True})
-    rule = _measure(details, "filter_kept", lambda: _filter_kept(app, refs), False)
-    healthy = _measure(details, "healthy", lambda: dates.healthy(app, refs), False)
-    goal = _measure(details, "goal", lambda: dates.goal(app, refs), {"exact": False})  # adds tasks
+    app, details = Strict(app), {}
+    symptom = measure(details, "symptom", lambda: dates.check(app, refs), {"symptom": True})
+    rule = measure(details, "filter_kept", lambda: _filter_kept(app, refs), False)
+    healthy = measure(details, "healthy", lambda: dates.healthy(app, refs), False)
+    goal = measure(details, "goal", lambda: dates.goal(app, refs), {"exact": False})  # adds tasks
     return ProbeResult(symptom["symptom"], goal["exact"], rule, healthy, details)
 
 

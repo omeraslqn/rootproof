@@ -1,0 +1,42 @@
+{
+ "run": "main/k4_case-wkdu_r2_20261223T070503033820Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "TWO_CAUSES",
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 4,
+  "proposals": 2,
+  "reads": 0,
+  "faults": 0,
+  "failed_measurements": 0,
+  "unjudged_proposals": 0
+ },
+ "llm": {
+  "cap": 25,
+  "calls": 6,
+  "input": 129408,
+  "output": 3000,
+  "thinking": 0,
+  "total": 132408,
+  "waited_s": 0.01,
+  "cap_reached": false
+ },
+ "gate_copies": 34,
+ "trace": {
+  "target": "none",
+  "trace_id": "99013548727e4636859377c04609f044",
+  "spans": [
+   "llm-01",
+   "llm-02",
+   "llm-03",
+   "llm-04",
+   "llm-05",
+   "llm-06"
+  ]
+ },
+ "seed_sha256_after": "0232201429253df2d23c376a2a958d52d528166bcb486813ef577dc6eaf6d9c9",
+ "leaks": [],
+ "seconds": 35.56,
+ "reply": "About your report: \"My tasks show up like #25.\"\n\nThere are two separate causes, and both have to be corrected.\n\nWhat to do:\n1. Change identifier of the project \"Warehouse refit\" from empty to \"WRF\".\n2. Update to version 2.4.0.\n\nWhat else changed on the copy:\n- In \"Warehouse refit\", the task \"Set up the visitor desk\" is no longer listed more than once.\n\nWhat we measured, through the API on copies of your data, not in a browser:\n- The problem appeared on every untouched copy.\n- With the steps above it was gone on every copy.\n- What you were trying to do then worked.\n- The rule you ran into stayed the same and was still enforced.\n- Your content was unchanged, and no setting changed besides the ones named.\n- Unrelated examples kept working.\n- Restarting alone did not help.\n- Neither of the two corrections was enough alone.\n- The newer version alone did not remove the problem.\n\nThe problem stayed away when normal use continued on a copy.\n"
+}

@@ -1,0 +1,32 @@
+429 in 2nd: False {'k3_case-rbyo_r1': [('completed', 'SOFTWARE_BUG')], 'k3_case-rbyo_r2': [('quota', None)]} requests 2
+resume: True {'k3_case-rbyo_r1': [('completed', 'SOFTWARE_BUG')], 'k3_case-rbyo_r2': [('quota', None), ('completed', 'SOFTWARE_BUG')], 'k3_case-rbyo_r3': [('completed', 'SOFTWARE_BUG')]} requests 4
+old files untouched: True
+quota stop twice, then a third day: True {'k3_case-rbyo_r1': [('quota', None), ('quota', None)]}
+  with --retry-failed: True {'k3_case-rbyo_r1': [('quota', None), ('quota', None)]}
+drop: {'k3_case-rbyo_r1': [('llm_error', None)]} http 1 counted 1
+arm swallows LLMError: {'k4_case-rbyo_r1': [('llm_error', None)]} http 3 counted 3
+arm swallows 429 with BaseException and proposes NOT_PROVEN: {'k4_case-rbyo_r1': [('quota', None)]} http 1
+live: {'k3_case-rbyo_r1': [('running', None)]}
+second runner meanwhile: {'k3_case-rbyo_r1': [('running', None)]}
+after kill -9: {'k3_case-rbyo_r1': [('crashed', None)]}
+rerun, no flag: {'k3_case-rbyo_r1': [('crashed', None)]}
+rerun --retry-failed: {'k3_case-rbyo_r1': [('crashed', None), ('completed', 'SOFTWARE_BUG')]}
+start keys {'arm': 'k3', 'case_id': 'case-rbyo', 'repeat': 1, 'run': 'a/k3_case-rbyo_r1_20261223T070001508770Z', 'attempt': 1, 'repeats': [], 'pid': 97345, 'commit': '8bfd462faab079dc1f8a9fdb1c35ccce9e5e4d6a', 'uncommitted_source': True, 'frozen': '..', 'clock': '2026-12-16T15:00:00Z', 'seed_sha256': 'e634816f0ecb938a8f2e501a7bd880678843cf07b248505e2e7c7093be1ad33c', 'case_sha256': '048b34f8d24ec4848e885e5e3d3602c4d79ed25345fa5828a2e31e08368642f6', 'trace_target': 'none'}
+spans label OpenTelemetry JSONL span; local file, not a Future AGI trace | target none
+files with 'Future AGI': ['spans.jsonl']
+replay.json {
+ "case_id": "case-rbyo",
+ "installed_version": "2.3.0",
+ "clock": "2026-12-16T15:00:00Z",
+ "status": "completed",
+ "verdict": "SOFTWARE_BUG",
+ "proposal": {
+  "verdict": "SOFTWARE_BUG",
+  "hypotheses": [
+   {
+    "id": "h1",
+    "statement": "one",
+    "implies": "SOFTWARE_BUG",
+    "remedy": {
+  
+overwrite refused

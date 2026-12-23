@@ -1,0 +1,184 @@
+......EE......................................                           [100%]
+==================================== ERRORS ====================================
+____________ ERROR at setup of test_partial_body_is_noticed[date_a] ____________
+
+request = <SubRequest 'lab' for <Function test_partial_body_is_noticed[date_a]>>
+
+    @pytest.fixture(scope="module", params=list(WORLDS))
+    def lab(request):
+        world = WORLDS[request.param]
+        with start(world.installed_version, config=dict(world.config),
+                   clock_start=world.clock_start - 3600) as app:
+            refs = world.seed(app)
+            app.stop()
+            snapshot = app.snapshot()
+    
+        def run(label, actions, new_version=False):
+            with start(world.installed_version, snapshot=snapshot,
+                       clock_start=world.clock_start) as app:
+                world.login(app)
+                before, order = world.dump(app), [p["title"] for p in stored(app)]
+                first = len(app.records)
+                for action in actions:
+                    action(app, refs)
+                calls = [Action.api(r["method"], r["path"], r["request"])
+                         for r in app.records[first:] if r["method"] != "GET"]
+                configured = world.dump(app)
+                if new_version:
+                    upgrade(app, refs)
+                    world.login(app)
+                after = world.dump(app)
+                found = {
+                    "order": [order, [p["title"] for p in stored(app)]],
+                    "changed": diff(before, configured),
+                    "content": content_changes(before, after, world.is_content),
+                    "undeclared": undeclared_changes(before, configured, calls),
+                }
+                probe = world.probe(app, refs)
+                found["probe"] = [probe.symptom_present, probe.goal_achieved,
+                                  probe.rule_intact, probe.healthy_ok]
+                if RECORD_DIR:
+                    path = Path(RECORD_DIR) / request.param / (label + ".jsonl")
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_text("".join(json.dumps(r) + "\n" for r in app.records + [found]))
+                return found
+    
+        remedy, needs_version = REMEDIES[request.param]
+        cells = {"partial": ([partial],), "full": ([full],), "add_project": ([add_project],),
+                 "version": ([], True), "remedy": (remedy, needs_version)}
+        if request.param == "index":
+            cells["partial_identifier"] = ([partial_identifier], True)
+        with ThreadPoolExecutor(3) as pool:
+            jobs = {label: pool.submit(run, label, *cell) for label, cell in cells.items()}
+>       yield {label: job.result() for label, job in jobs.items()}
+                      ^^^^^^^^^^^^
+
+tests/test_project_order.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py:449: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+../.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+../.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_project_order.py:103: in run
+    probe = world.probe(app, refs)
+            ^^^^^^^^^^^^^^^^^^^^^^
+src/worlds/index_date_adapter.py:123: in _probe_dates
+    goal = _measure(details, "goal", lambda: dates.goal(app, refs), {"exact": False})  # adds tasks
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/worlds/index_date_adapter.py:51: in _measure
+    details[name] = check()
+                    ^^^^^^^
+src/worlds/index_date_adapter.py:123: in <lambda>
+    goal = _measure(details, "goal", lambda: dates.goal(app, refs), {"exact": False})  # adds tasks
+                                             ^^^^^^^^^^^^^^^^^^^^^
+src/worlds/date_worlds.py:109: in goal
+    _create(app, facts, EDGE_TASKS)
+src/worlds/date_worlds.py:64: in _create
+    _ok(app.request("PUT", "/projects/%d/tasks" % facts["project"], body))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = Response(status=500, body={'message': 'Internal Server Error'}, headers={'Cache-Control': 'no-store', 'Content-Type': ...fvnCBgulKmaudSDdYFfYUJEIoUwd', 'Date': 'Wed, 16 Dec 2026 15:00:00 GMT', 'Content-Length': '36', 'Connection': 'close'})
+
+    def _ok(response):
+        if not 200 <= response.status < 300:
+>           raise RuntimeError("HTTP %s: %s" % (response.status, response.body))
+E           RuntimeError: HTTP 500: {'message': 'Internal Server Error'}
+
+src/worlds/date_worlds.py:43: RuntimeError
+________________ ERROR at setup of test_no_false_alarm[date_a] _________________
+
+request = <SubRequest 'lab' for <Function test_partial_body_is_noticed[date_a]>>
+
+    @pytest.fixture(scope="module", params=list(WORLDS))
+    def lab(request):
+        world = WORLDS[request.param]
+        with start(world.installed_version, config=dict(world.config),
+                   clock_start=world.clock_start - 3600) as app:
+            refs = world.seed(app)
+            app.stop()
+            snapshot = app.snapshot()
+    
+        def run(label, actions, new_version=False):
+            with start(world.installed_version, snapshot=snapshot,
+                       clock_start=world.clock_start) as app:
+                world.login(app)
+                before, order = world.dump(app), [p["title"] for p in stored(app)]
+                first = len(app.records)
+                for action in actions:
+                    action(app, refs)
+                calls = [Action.api(r["method"], r["path"], r["request"])
+                         for r in app.records[first:] if r["method"] != "GET"]
+                configured = world.dump(app)
+                if new_version:
+                    upgrade(app, refs)
+                    world.login(app)
+                after = world.dump(app)
+                found = {
+                    "order": [order, [p["title"] for p in stored(app)]],
+                    "changed": diff(before, configured),
+                    "content": content_changes(before, after, world.is_content),
+                    "undeclared": undeclared_changes(before, configured, calls),
+                }
+                probe = world.probe(app, refs)
+                found["probe"] = [probe.symptom_present, probe.goal_achieved,
+                                  probe.rule_intact, probe.healthy_ok]
+                if RECORD_DIR:
+                    path = Path(RECORD_DIR) / request.param / (label + ".jsonl")
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_text("".join(json.dumps(r) + "\n" for r in app.records + [found]))
+                return found
+    
+        remedy, needs_version = REMEDIES[request.param]
+        cells = {"partial": ([partial],), "full": ([full],), "add_project": ([add_project],),
+                 "version": ([], True), "remedy": (remedy, needs_version)}
+        if request.param == "index":
+            cells["partial_identifier"] = ([partial_identifier], True)
+        with ThreadPoolExecutor(3) as pool:
+            jobs = {label: pool.submit(run, label, *cell) for label, cell in cells.items()}
+>       yield {label: job.result() for label, job in jobs.items()}
+                      ^^^^^^^^^^^^
+
+tests/test_project_order.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py:449: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+../.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+../.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_project_order.py:103: in run
+    probe = world.probe(app, refs)
+            ^^^^^^^^^^^^^^^^^^^^^^
+src/worlds/index_date_adapter.py:123: in _probe_dates
+    goal = _measure(details, "goal", lambda: dates.goal(app, refs), {"exact": False})  # adds tasks
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/worlds/index_date_adapter.py:51: in _measure
+    details[name] = check()
+                    ^^^^^^^
+src/worlds/index_date_adapter.py:123: in <lambda>
+    goal = _measure(details, "goal", lambda: dates.goal(app, refs), {"exact": False})  # adds tasks
+                                             ^^^^^^^^^^^^^^^^^^^^^
+src/worlds/date_worlds.py:109: in goal
+    _create(app, facts, EDGE_TASKS)
+src/worlds/date_worlds.py:64: in _create
+    _ok(app.request("PUT", "/projects/%d/tasks" % facts["project"], body))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+response = Response(status=500, body={'message': 'Internal Server Error'}, headers={'Cache-Control': 'no-store', 'Content-Type': ...fvnCBgulKmaudSDdYFfYUJEIoUwd', 'Date': 'Wed, 16 Dec 2026 15:00:00 GMT', 'Content-Length': '36', 'Connection': 'close'})
+
+    def _ok(response):
+        if not 200 <= response.status < 300:
+>           raise RuntimeError("HTTP %s: %s" % (response.status, response.body))
+E           RuntimeError: HTTP 500: {'message': 'Internal Server Error'}
+
+src/worlds/date_worlds.py:43: RuntimeError
+=========================== short test summary info ============================
+ERROR tests/test_project_order.py::test_partial_body_is_noticed[date_a] - Run...
+ERROR tests/test_project_order.py::test_no_false_alarm[date_a] - RuntimeError...
+44 passed, 2 errors in 55.61s

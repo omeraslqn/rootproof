@@ -1,0 +1,65 @@
+{
+ "case_id": "case-rbyo",
+ "installed_version": "2.3.0",
+ "clock": "2026-12-16T15:00:00Z",
+ "status": "completed",
+ "verdict": "MISCONFIGURATION",
+ "proposal": {
+  "verdict": "MISCONFIGURATION",
+  "hypotheses": [
+   {
+    "id": "h2",
+    "statement": "h2",
+    "implies": "MISCONFIGURATION",
+    "remedy": {
+     "actions": [
+      {
+       "kind": "SERVER_SETTING",
+       "call": null,
+       "name": "service.timezone",
+       "value": "UTC"
+      }
+     ]
+    },
+    "replaces": null
+   },
+   {
+    "id": "h1",
+    "statement": "h1",
+    "implies": "SOFTWARE_BUG",
+    "remedy": {
+     "actions": [
+      {
+       "kind": "VERSION",
+       "call": null,
+       "name": null,
+       "value": "2.4.0"
+      }
+     ]
+    },
+    "replaces": null
+   }
+  ],
+  "chosen_id": "h2",
+  "rival_id": "h1",
+  "symptom_check": {
+   "description": "missing",
+   "steps": [
+    {
+     "method": "GET",
+     "path": "/projects/-2/views/9/tasks?sort_by%5B%5D=position&order_by%5B%5D=asc&filter=&filter_include_nulls=false&s=&filter_timezone=America%2FNew_York&expand%5B%5D=subtasks&expand%5B%5D=comment_count&expand%5B%5D=is_unread&page=1",
+     "body": null
+    }
+   ],
+   "present_when": [
+    {
+     "step": 0,
+     "path": "body.*.title",
+     "op": "not_contains",
+     "value": "Call the venue"
+    }
+   ]
+  }
+ },
+ "expected": []
+}

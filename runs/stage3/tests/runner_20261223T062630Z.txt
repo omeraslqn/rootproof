@@ -1,0 +1,31 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /Users/user/devpost/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/user/devpost
+configfile: pyproject.toml
+collecting ... collected 22 items
+
+tests/test_runner.py::test_quota_day_turns_at_eleven_turkish_time PASSED [  4%]
+tests/test_runner.py::test_pace_stays_at_twelve_calls_a_minute PASSED    [  9%]
+tests/test_runner.py::test_pace_stays_below_the_token_limit_and_uses_real_counts PASSED [ 13%]
+tests/test_runner.py::test_daily_count_includes_failures_and_the_console_offset PASSED [ 18%]
+tests/test_runner.py::test_a_run_that_might_not_finish_is_refused PASSED [ 22%]
+tests/test_runner.py::test_reservations_of_dead_processes_do_not_count PASSED [ 27%]
+tests/test_runner.py::test_the_daily_stop_holds_inside_a_run PASSED      [ 31%]
+tests/test_runner.py::test_processes_share_one_count PASSED              [ 36%]
+tests/test_runner.py::test_a_model_run_is_fully_recorded PASSED          [ 40%]
+tests/test_runner.py::test_the_second_arm_type_goes_out_without_a_gate PASSED [ 45%]
+tests/test_runner.py::test_finished_runs_are_skipped_and_only_missing_ones_run PASSED [ 50%]
+tests/test_runner.py::test_quota_stops_cleanly_and_the_run_is_repeated_once_later PASSED [ 54%]
+tests/test_runner.py::test_nothing_starts_when_the_day_could_run_out PASSED [ 59%]
+tests/test_runner.py::test_the_cap_ends_in_not_proven_and_is_reported PASSED [ 63%]
+tests/test_runner.py::test_retries_count_against_the_cap_and_the_day PASSED [ 68%]
+tests/test_runner.py::test_failed_runs_are_kept_and_repeated_only_on_request_and_once PASSED [ 72%]
+tests/test_runner.py::test_a_run_without_an_end_is_a_crash_not_a_result PASSED [ 77%]
+tests/test_runner.py::test_a_batch_stays_frozen PASSED                   [ 81%]
+tests/test_runner.py::test_a_prompt_with_a_leak_is_refused_before_anything_starts PASSED [ 86%]
+tests/test_runner.py::test_model_tool_calls_run_through_the_toolbox PASSED [ 90%]
+tests/test_runner.py::test_the_dummy_arm_runs_and_its_verdict_needs_the_gate PASSED [ 95%]
+tests/test_runner.py::test_plan_counts_the_worst_case PASSED             [100%]
+
+============================= 22 passed in 32.83s ==============================

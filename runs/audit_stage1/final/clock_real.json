@@ -1,0 +1,102 @@
+[
+ {
+  "clock": "real",
+  "cell": "none",
+  "server": "Wed, 23 Dec 2026 06:13:20 GMT",
+  "rows": 26,
+  "tasks": 25,
+  "bare": 26
+ },
+ {
+  "clock": "real",
+  "cell": "restart",
+  "server": "Wed, 23 Dec 2026 06:13:20 GMT",
+  "rows": 26,
+  "tasks": 25,
+  "bare": 26
+ },
+ {
+  "clock": "real",
+  "cell": "identifier",
+  "server": "Wed, 23 Dec 2026 06:13:20 GMT",
+  "rows": 26,
+  "tasks": 25,
+  "bare": 1
+ },
+ {
+  "clock": "real",
+  "cell": "pos0",
+  "server": "Wed, 23 Dec 2026 06:13:21 GMT",
+  "rows": 25,
+  "tasks": 25,
+  "bare": 25
+ },
+ {
+  "clock": "real",
+  "cell": "pos1000",
+  "server": "Wed, 23 Dec 2026 06:13:21 GMT",
+  "rows": 25,
+  "tasks": 25,
+  "bare": 25
+ },
+ {
+  "clock": "real",
+  "cell": "upgrade",
+  "server": "Wed, 23 Dec 2026 06:13:21 GMT",
+  "rows": 25,
+  "tasks": 25,
+  "bare": 25
+ },
+ {
+  "clock": "real",
+  "cell": "pos0+upgrade",
+  "server": "Wed, 23 Dec 2026 06:13:22 GMT",
+  "rows": 25,
+  "tasks": 25,
+  "bare": 25
+ },
+ {
+  "clock": "real",
+  "cell": "id+pos0",
+  "server": "Wed, 23 Dec 2026 06:13:22 GMT",
+  "rows": 25,
+  "tasks": 25,
+  "bare": 0,
+  "returned_at": 36,
+  "bare_then": [
+   61
+  ],
+  "added": 36
+ },
+ {
+  "clock": "real",
+  "cell": "id+pos1000",
+  "server": "Wed, 23 Dec 2026 06:13:23 GMT",
+  "rows": 25,
+  "tasks": 25,
+  "bare": 0,
+  "returned_at": 35,
+  "bare_then": [
+   60
+  ],
+  "added": 35
+ },
+ {
+  "clock": "real",
+  "cell": "id+upgrade",
+  "server": "Wed, 23 Dec 2026 06:13:24 GMT",
+  "rows": 25,
+  "tasks": 25,
+  "bare": 0,
+  "returned_at": null,
+  "added": 60
+ },
+ {
+  "clock": "real",
+  "cell": "upgrade+id",
+  "server": "Wed, 23 Dec 2026 06:13:25 GMT",
+  "rows": 25,
+  "tasks": 25,
+  "bare": 0
+ }
+]

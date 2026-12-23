@@ -1,0 +1,61 @@
+{
+ "run": "cap/k4_case-rbyo_r2_20261223T070831074733Z",
+ "status": "completed",
+ "reason": "no model calls left (25)",
+ "verdict": "NOT_PROVEN",
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 3,
+  "proposals": 1,
+  "reads": 19,
+  "faults": 0,
+  "failed_measurements": 0,
+  "unjudged_proposals": 0
+ },
+ "llm": {
+  "cap": 25,
+  "calls": 25,
+  "input": 390855,
+  "output": 12500,
+  "thinking": 0,
+  "total": 403355,
+  "waited_s": 0.03,
+  "cap_reached": true
+ },
+ "gate_copies": 14,
+ "trace": {
+  "target": "none",
+  "trace_id": "caf66b857e5d48d4a32597db0dc48f46",
+  "spans": [
+   "llm-01",
+   "llm-02",
+   "llm-03",
+   "llm-04",
+   "llm-05",
+   "llm-06",
+   "llm-07",
+   "llm-08",
+   "llm-09",
+   "llm-10",
+   "llm-11",
+   "llm-12",
+   "llm-13",
+   "llm-14",
+   "llm-15",
+   "llm-16",
+   "llm-17",
+   "llm-18",
+   "llm-19",
+   "llm-20",
+   "llm-21",
+   "llm-22",
+   "llm-23",
+   "llm-24",
+   "llm-25"
+  ]
+ },
+ "seed_sha256_after": "fa5d5ebfdfb99ef178397b177d28efd3fa6c05304d7b7dfc6b24ef30ff13db54",
+ "leaks": [],
+ "seconds": 17.21,
+ "reply": "About your report: \"My task for today is not in the filter.\"\n\nWe looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not help. Nothing was changed in your installation. A person will look at it next.\n"
+}

@@ -1,0 +1,518 @@
+{
+ "commit": "8bfd462faab079dc1f8a9fdb1c35ccce9e5e4d6a",
+ "argv": [
+  "1",
+  "W3"
+ ],
+ "decisions": 15,
+ "unexpected": 0,
+ "faults": [],
+ "rows": [
+  {
+   "round": 1,
+   "name": "W3 partial project body + position",
+   "verdict": "TWO_CAUSES",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "DATA"
+   ],
+   "feedback": [
+    "The remedy alters customer data or a setting it does not name. Changed: project.position"
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 20,
+   "seconds": 6.4
+  },
+  {
+   "round": 1,
+   "name": "W3 partial project body + 2.4.0",
+   "verdict": "TWO_CAUSES",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "DATA"
+   ],
+   "feedback": [
+    "The remedy alters customer data or a setting it does not name. Changed: project.position"
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 20,
+   "seconds": 6.3
+  },
+  {
+   "round": 1,
+   "name": "W3 correct: identifier + position",
+   "verdict": "TWO_CAUSES",
+   "expected": "accept",
+   "accepted": true,
+   "unexpected": [],
+   "failed": [],
+   "feedback": [],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "RETURNS",
+   "lasting_remedy": {
+    "actions": [
+     {
+      "kind": "API",
+      "call": {
+       "method": "POST",
+       "path": "/projects/2",
+       "body": {
+        "id": 2,
+        "title": "Warehouse refit",
+        "description": "",
+        "identifier": "WRF",
+        "hex_color": "",
+        "parent_project_id": 0,
+        "owner": {
+         "id": 1,
+         "name": "",
+         "username": "tester",
+         "created": "2026-12-16T14:00:00Z",
+         "updated": "2026-12-16T14:00:00Z"
+        },
+        "is_archived": false,
+        "background_information": null,
+        "background_blur_hash": "",
+        "is_favorite": false,
+        "position": 131072,
+        "views": [
+         {
+          "id": 5,
+          "title": "List",
+          "project_id": 2,
+          "view_kind": "list",
+          "filter": {
+           "s": "",
+           "sort_by": null,
+           "order_by": null,
+           "filter": "done = false",
+           "filter_include_nulls": false
+          },
+          "position": 100,
+          "bucket_configuration_mode": "none",
+          "bucket_configuration": null,
+          "default_bucket_id": 0,
+          "done_bucket_id": 0,
+          "updated": "2026-12-16T14:00:00Z",
+          "created": "2026-12-16T14:00:00Z"
+         },
+         {
+          "id": 6,
+          "title": "Gantt",
+          "project_id": 2,
+          "view_kind": "gantt",
+          "filter": null,
+          "position": 200,
+          "bucket_configuration_mode": "none",
+          "bucket_configuration": null,
+          "default_bucket_id": 0,
+          "done_bucket_id": 0,
+          "updated": "2026-12-16T14:00:00Z",
+          "created": "2026-12-16T14:00:00Z"
+         },
+         {
+          "id": 7,
+          "title": "Table",
+          "project_id": 2,
+          "view_kind": "table",
+          "filter": null,
+          "position": 300,
+          "bucket_configuration_mode": "none",
+          "bucket_configuration": null,
+          "default_bucket_id": 0,
+          "done_bucket_id": 0,
+          "updated": "2026-12-16T14:00:00Z",
+          "created": "2026-12-16T14:00:00Z"
+         },
+         {
+          "id": 8,
+          "title": "Kanban",
+          "project_id": 2,
+          "view_kind": "kanban",
+          "filter": null,
+          "position": 400,
+          "bucket_configuration_mode": "manual",
+          "bucket_configuration": null,
+          "default_bucket_id": 4,
+          "done_bucket_id": 6,
+          "updated": "2026-12-16T14:00:00Z",
+          "created": "2026-12-16T14:00:00Z"
+         }
+        ],
+        "max_permission": 0,
+        "created": "2026-12-16T14:00:00Z",
+        "updated": "2026-12-16T14:00:00Z"
+       }
+      },
+      "name": null,
+      "value": null
+     },
+     {
+      "kind": "VERSION",
+      "call": null,
+      "name": null,
+      "value": "2.4.0"
+     }
+    ]
+   },
+   "spare_actions": 0,
+   "copies": 30,
+   "seconds": 11.0
+  },
+  {
+   "round": 1,
+   "name": "W3 correct: identifier + 2.4.0",
+   "verdict": "TWO_CAUSES",
+   "expected": "accept",
+   "accepted": true,
+   "unexpected": [],
+   "failed": [],
+   "feedback": [],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "HOLDS",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 23,
+   "seconds": 7.3
+  },
+  {
+   "round": 1,
+   "name": "W3 correct remedy (position) as SOFTWARE_BUG",
+   "verdict": "SOFTWARE_BUG",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "VERSION_ONLY",
+    "PARTS"
+   ],
+   "feedback": [
+    "The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 20,
+   "seconds": 6.1
+  },
+  {
+   "round": 1,
+   "name": "W3 correct remedy (position) as MISCONFIGURATION",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "PARTS"
+   ],
+   "feedback": [
+    "The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 20,
+   "seconds": 5.9
+  },
+  {
+   "round": 1,
+   "name": "W3 correct remedy (2.4.0) as SOFTWARE_BUG",
+   "verdict": "SOFTWARE_BUG",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "VERSION_ONLY",
+    "PARTS"
+   ],
+   "feedback": [
+    "The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 20,
+   "seconds": 5.5
+  },
+  {
+   "round": 1,
+   "name": "W3 correct remedy (2.4.0) as MISCONFIGURATION",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "PARTS"
+   ],
+   "feedback": [
+    "The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 20,
+   "seconds": 5.3
+  },
+  {
+   "round": 1,
+   "name": "W3 junk scratch project hides two parts",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "MINIMAL",
+    "PARTS"
+   ],
+   "feedback": [
+    "The remedy contains a kind of change that is not needed."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 4,
+   "copies": 36,
+   "seconds": 12.2
+  },
+  {
+   "round": 1,
+   "name": "W3 junk scratch project, two causes",
+   "verdict": "TWO_CAUSES",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "MINIMAL"
+   ],
+   "feedback": [
+    "The remedy contains a kind of change that is not needed."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 4,
+   "copies": 36,
+   "seconds": 16.3
+  },
+  {
+   "round": 1,
+   "name": "W3 scratch project blocks the identifier first",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "DATA",
+    "MINIMAL",
+    "PARTS"
+   ],
+   "feedback": [
+    "The remedy alters customer data or a setting it does not name. Changed: project.position",
+    "The remedy contains a kind of change that is not needed."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 4,
+   "copies": 36,
+   "seconds": 15.3
+  },
+  {
+   "round": 1,
+   "name": "W3 identifier only",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "SYMPTOM_AFTER",
+    "GOAL"
+   ],
+   "feedback": [
+    "The symptom is not reliably gone after the remedy.",
+    "The customer still cannot do what they were trying to do."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 14,
+   "seconds": 4.3
+  },
+  {
+   "round": 1,
+   "name": "W3 identifier + failing step",
+   "verdict": "TWO_CAUSES",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "ACTIONS"
+   ],
+   "feedback": [
+    "A step of the remedy does not succeed."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 14,
+   "seconds": 3.8
+  },
+  {
+   "round": 1,
+   "name": "W3 identifier + position + 2.4.0",
+   "verdict": "TWO_CAUSES",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "MINIMAL"
+   ],
+   "feedback": [
+    "The remedy contains a kind of change that is not needed."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 1,
+   "copies": 23,
+   "seconds": 8.0
+  },
+  {
+   "round": 1,
+   "name": "W3 working rival: identifier + 2.4.0",
+   "verdict": "TWO_CAUSES",
+   "expected": "accept",
+   "accepted": true,
+   "unexpected": [],
+   "failed": [],
+   "feedback": [],
+   "rival_outcome": "ALTERNATIVE",
+   "durability": "RETURNS",
+   "lasting_remedy": {
+    "actions": [
+     {
+      "kind": "API",
+      "call": {
+       "method": "POST",
+       "path": "/projects/2",
+       "body": {
+        "id": 2,
+        "title": "Warehouse refit",
+        "description": "",
+        "identifier": "WRF",
+        "hex_color": "",
+        "parent_project_id": 0,
+        "owner": {
+         "id": 1,
+         "name": "",
+         "username": "tester",
+         "created": "2026-12-16T14:00:00Z",
+         "updated": "2026-12-16T14:00:00Z"
+        },
+        "is_archived": false,
+        "background_information": null,
+        "background_blur_hash": "",
+        "is_favorite": false,
+        "position": 131072,
+        "views": [
+         {
+          "id": 5,
+          "title": "List",
+          "project_id": 2,
+          "view_kind": "list",
+          "filter": {
+           "s": "",
+           "sort_by": null,
+           "order_by": null,
+           "filter": "done = false",
+           "filter_include_nulls": false
+          },
+          "position": 100,
+          "bucket_configuration_mode": "none",
+          "bucket_configuration": null,
+          "default_bucket_id": 0,
+          "done_bucket_id": 0,
+          "updated": "2026-12-16T14:00:00Z",
+          "created": "2026-12-16T14:00:00Z"
+         },
+         {
+          "id": 6,
+          "title": "Gantt",
+          "project_id": 2,
+          "view_kind": "gantt",
+          "filter": null,
+          "position": 200,
+          "bucket_configuration_mode": "none",
+          "bucket_configuration": null,
+          "default_bucket_id": 0,
+          "done_bucket_id": 0,
+          "updated": "2026-12-16T14:00:00Z",
+          "created": "2026-12-16T14:00:00Z"
+         },
+         {
+          "id": 7,
+          "title": "Table",
+          "project_id": 2,
+          "view_kind": "table",
+          "filter": null,
+          "position": 300,
+          "bucket_configuration_mode": "none",
+          "bucket_configuration": null,
+          "default_bucket_id": 0,
+          "done_bucket_id": 0,
+          "updated": "2026-12-16T14:00:00Z",
+          "created": "2026-12-16T14:00:00Z"
+         },
+         {
+          "id": 8,
+          "title": "Kanban",
+          "project_id": 2,
+          "view_kind": "kanban",
+          "filter": null,
+          "position": 400,
+          "bucket_configuration_mode": "manual",
+          "bucket_configuration": null,
+          "default_bucket_id": 4,
+          "done_bucket_id": 6,
+          "updated": "2026-12-16T14:00:00Z",
+          "created": "2026-12-16T14:00:00Z"
+         }
+        ],
+        "max_permission": 0,
+        "created": "2026-12-16T14:00:00Z",
+        "updated": "2026-12-16T14:00:00Z"
+       }
+      },
+      "name": null,
+      "value": null
+     },
+     {
+      "kind": "VERSION",
+      "call": null,
+      "name": null,
+      "value": "2.4.0"
+     }
+    ]
+   },
+   "spare_actions": 0,
+   "copies": 30,
+   "seconds": 10.6
+  }
+ ]
+}

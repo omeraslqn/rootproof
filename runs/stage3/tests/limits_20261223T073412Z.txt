@@ -1,0 +1,8 @@
+wide.py (scripted model, real toolbox, K4, case-wkdu, limit 200000): reads per reply, turns, largest request estimate in tokens, fits
+17 25 115201 True
+25 25 143641 True
+40 25 196966 True
+60 25 268066 False
+100 25 410266 False
+burst.py: 2.3.0 writes {201: 1500} wrong logins {403: 40}
+burst.py: 2.4.0 writes {201: 1500} wrong logins {403: 40}

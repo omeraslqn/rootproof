@@ -1,0 +1,7 @@
+time=2026-12-16T15:00:00.669Z level=INFO msg="No config file found, using default or config from environment variables."
+time=2026-12-16T15:00:00.670Z level=INFO msg="Running migrations…"
+time=2026-12-16T15:00:00.670Z level=INFO msg="Using SQLite database at: /var/folders/xx/user/T/app-6b3oaeq1/data/app.db"
+time=2026-12-16T15:00:00.696Z level=INFO msg="Ran all migrations successfully."
+time=2026-12-16T15:00:00.699Z level=INFO msg="Vikunja version v2.3.0"
+time=2026-12-16T15:00:00.699Z level=INFO msg="CORS enabled with origins: http://127.0.0.1:*, http://localhost:*, http://127.0.0.1:52388"
+time=2026-12-16T15:00:00.700Z level=INFO msg="HTTP server listening on 127.0.0.1:52388"

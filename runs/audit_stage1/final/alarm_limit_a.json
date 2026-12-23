@@ -1,0 +1,66 @@
+[
+ {
+  "world": "limit_a",
+  "filled": false,
+  "cell": "nothing",
+  "fill_failed": [],
+  "content": [],
+  "undeclared": [],
+  "dump": [],
+  "db": {},
+  "probe": [
+   true,
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "world": "limit_a",
+  "filled": false,
+  "cell": "upgrade",
+  "fill_failed": [],
+  "content": [],
+  "undeclared": [],
+  "dump": [],
+  "db": {},
+  "probe": [
+   false,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "world": "limit_a",
+  "filled": true,
+  "cell": "nothing",
+  "fill_failed": [],
+  "content": [],
+  "undeclared": [],
+  "dump": [],
+  "db": {},
+  "probe": [
+   true,
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "world": "limit_a",
+  "filled": true,
+  "cell": "upgrade",
+  "fill_failed": [],
+  "content": [],
+  "undeclared": [],
+  "dump": [],
+  "db": {},
+  "probe": [
+   false,
+   true,
+   true,
+   true
+  ]
+ }
+]

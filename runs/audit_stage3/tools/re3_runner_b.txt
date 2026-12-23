@@ -1,0 +1,29 @@
+retry window start
+K3 unmeasured | (['gate_measurement'], None, 'no reply', 'proposals the gate could not measure: 1') | quota_left True
+  rerun without flag | (['gate_measurement'], None, 'no reply', 'proposals the gate could not measure: 1') | quota_left True
+  with --retry-failed | (['gate_measurement', 'completed'], 'SOFTWARE_BUG', 'reply', 'arm finished') | quota_left True
+K4 unmeasured twice | (['gate_measurement'], None, 'no reply', 'proposals the gate could not measure: 2') | quota_left True
+K4 unmeasured then ok | (['completed'], 'SOFTWARE_BUG', 'reply', 'arm finished') | quota_left True
+K4 unmeasured then NOT_PROVEN | (['gate_measurement'], None, 'no reply', 'the last claim was never judged') | quota_left True
+K4 swallows aborts | (['gate_measurement'], None, 'no reply', 'proposals the gate could not measure: 2') | quota_left True
+LLM 500 swallowed | (['llm_error'], None, 'no reply', 'LLMError: HTTP 500: quota') | quota_left True
+LLM 500 then NOT_PROVEN | (['llm_error'], None, 'no reply', 'LLMError: HTTP 500: quota') | quota_left True
+429 swallowed + NOT_PROVEN | (['quota'], None, 'no reply', 'HTTP 429, quota exceeded: quota') | quota_left False
+LLM error, then recovers | (['completed'], 'NOT_PROVEN', 'reply', 'arm finished') | quota_left True
+   (arm swallowed RequestTooLarge )
+prompt over the pace limit, swallowed | (['arm_error'], None, 'no reply', 'RequestTooLarge: one request of about 304035 tokens exceeds ') | quota_left True
+K2 | (['completed'], 'SOFTWARE_BUG', 'reply', 'arm finished') | quota_left True
+{'spans.jsonl': False, 'result.json': False, 'llm.jsonl': False, 'replay.json': False, 'events.jsonl': True, 'gate.jsonl': False, 'raw.jsonl': False}
+About your report: "My task for today is not in the filter."
+
+Please note: nothing was tested. The following is an unchecked assessment.
+
+The cause is a fault in version 2.3.0, not something you set up wrongly.
+
+A change was proposed with it. Because nobody tried it, it is not described here.
+
+K4 rejected twice | (['completed'], 'NOT_PROVEN', 'reply', 'arm finished') | quota_left True
+About your report: "My task for today is not in the filter."
+
+We looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not help. Nothing was changed in your installation. A person will look at it next.
+

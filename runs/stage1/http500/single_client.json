@@ -1,0 +1,59 @@
+[
+ {
+  "extra_filters": 0,
+  "matching": true,
+  "requests": 300,
+  "http500": 3,
+  "locked_lines": 56,
+  "sample": [
+   "time=2026-12-16T15:00:01.819Z level=ERROR msg=\"Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=170.267341ms\" component=events",
+   "time=2026-12-16T15:00:01.825Z level=ERROR msg=\"Error occurred, retrying: database is locked, retry_no=1, max_retries=5, wait_time=69.812877ms\" component=events"
+  ]
+ },
+ {
+  "extra_filters": 0,
+  "matching": false,
+  "requests": 300,
+  "http500": 0,
+  "locked_lines": 0,
+  "sample": []
+ },
+ {
+  "extra_filters": 5,
+  "matching": true,
+  "requests": 300,
+  "http500": 20,
+  "locked_lines": 20,
+  "sample": [
+   "time=2026-12-16T15:00:01.286Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=546.583\u00b5s err=\"database is locked\"",
+   "time=2026-12-16T15:00:01.500Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=525.75\u00b5s err=\"database is locked\""
+  ]
+ },
+ {
+  "extra_filters": 5,
+  "matching": false,
+  "requests": 300,
+  "http500": 0,
+  "locked_lines": 0,
+  "sample": []
+ },
+ {
+  "extra_filters": 30,
+  "matching": true,
+  "requests": 300,
+  "http500": 81,
+  "locked_lines": 456,
+  "sample": [
+   "time=2026-12-16T15:00:01.684Z level=ERROR msg=\"Error occurred, retrying: database is locked, wait_time=36.545551ms, retry_no=1, max_retries=5\" component=events",
+   "time=2026-12-16T15:00:01.689Z level=ERROR component=http remote_ip=127.0.0.1 method=PUT uri=/api/v1/projects/2/tasks status=500 latency=520.791\u00b5s err=\"database is locked\""
+  ]
+ },
+ {
+  "extra_filters": 30,
+  "matching": false,
+  "requests": 300,
+  "http500": 0,
+  "locked_lines": 0,
+  "sample": []
+ }
+]
