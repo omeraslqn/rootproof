@@ -1,0 +1,9 @@
+* limit 0 + always-500 step | ledger {'h1': 'SUPPORTED', 'h2': 'SUPPORTED'}
+    ['MEASUREMENT'] left 2 () ()
+    RunAborted gate_measurement: proposals the gate could not measure: 2
+* limit 0 | ledger {'h1': 'SUPPORTED', 'h2': 'SUPPORTED'}
+    ['VERDICT'] left 1 () ()
+    ['VERDICT'] left 0 () ()
+* limit 3 (weak) + always-500 | ledger {'h1': 'SUPPORTED', 'h2': 'SUPPORTED'}
+    ['MEASUREMENT'] left 2 () ()
+    RunAborted gate_measurement: proposals the gate could not measure: 2

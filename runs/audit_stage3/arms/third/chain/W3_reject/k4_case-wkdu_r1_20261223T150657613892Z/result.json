@@ -1,0 +1,45 @@
+{
+ "run": "W3_reject/k4_case-wkdu_r1_20261223T150657613892Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "TWO_CAUSES",
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 5,
+  "proposals": 2,
+  "reads": 2,
+  "failed_measurements": 0,
+  "turned_back": 0,
+  "unjudged_proposals": 0
+ },
+ "llm": {
+  "cap": 25,
+  "calls": 8,
+  "http_attempts": 8,
+  "input": 163288,
+  "output": 4000,
+  "thinking": 0,
+  "total": 167288,
+  "waited_s": 0.0,
+  "cap_reached": false
+ },
+ "gate_copies": 43,
+ "trace": {
+  "target": "none",
+  "trace_id": "bc113a9f713e4b1a9a31af5cede645dc",
+  "spans": [
+   "llm-01",
+   "llm-02",
+   "llm-03",
+   "llm-04",
+   "llm-05",
+   "llm-06",
+   "llm-07",
+   "llm-08"
+  ]
+ },
+ "seed_sha256_after": "9b63f6bafa0c2f03611582d8a3c3e12d5f78ff5252316cf4ee182d5a56ccd40c",
+ "leaks": [],
+ "seconds": 28.63,
+ "reply": "About your report: \"My tasks show up like #25.\"\n\nThere are two separate causes, and both have to be corrected.\n\nWhat to do:\n1. Change identifier of the project \"Warehouse refit\" from empty to \"WRF\".\n2. Move the task \"Set up the visitor desk\" to another place in the view \"Table\" in \"Warehouse refit\".\n\nWhat else changed on the copy:\n- In \"Warehouse refit\", the task \"Set up the visitor desk\" is no longer listed more than once.\n\nWhat we measured, through the API on copies of your data, not in a browser:\n- The problem appeared on every untouched copy.\n- With the steps above it was gone on every copy.\n- What you were trying to do then worked.\n- The rule you ran into stayed the same and was still enforced.\n- Your content was unchanged, and no setting changed besides the ones named.\n- Unrelated examples kept working.\n- Restarting alone did not help.\n- Neither of the two corrections was enough alone.\n- The newer version alone did not remove the problem.\n\nThis is a temporary solution: when normal use continued on a copy, the problem came back.\nThese steps held in the same test:\n1. Change identifier of the project \"Warehouse refit\" from empty to \"WRF\".\n2. Update to version 2.4.0.\n"
+}

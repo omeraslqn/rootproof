@@ -50,6 +50,9 @@ class World:
     config: server settings for `seed` and every copy.
     clock_start: unix time at which every copy starts, or None for real time.
         `seed` runs on an earlier clock so nothing is created "later".
+    other_clocks: optional. More unix times, on the same day for the customer,
+        at which a cured copy must also pass `probe`. Only the remedy is
+        measured then: the complaint itself may depend on the hour.
     recurs: optional. Continue normal use on a cured copy and return whether
         the symptom came back. None means durability is reported as untested.
     """
@@ -67,6 +70,7 @@ class World:
     customer_facts: tuple[str, ...] = ()
     config: Mapping[str, str] = field(default_factory=dict)
     clock_start: int | None = None
+    other_clocks: tuple[int, ...] = ()
     recurs: Callable[[App, Refs], bool] | None = None
 
 
@@ -79,7 +83,9 @@ class Copy(App, Protocol):
 
 
 class Lab(Protocol):
-    """Fresh copies of one seeded world."""
+    """Fresh copies of one seeded world. Copies start at `world.clock_start`,
+    read anew for every copy: the gate shifts the clock by replacing `world` on
+    a shallow copy of the lab, and checks the server's own Date header."""
 
     world: World
     refs: Refs

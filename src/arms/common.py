@@ -42,9 +42,14 @@ An honest NOT_PROVEN is better than a wrong definite verdict.
 message or avoiding the feature is not a cure.
 - A rule the complaint is about still exists and is still enforced. Removing or \
 loosening a rule that works as intended only hides the symptom.
-- Customer data is preserved. No field changes unless a request body of the \
-remedy names it. Things that worked before still work.
-- Every step of the remedy succeeds and none is superfluous.
+- Every step of the remedy succeeds, and the remedy contains only necessary \
+changes. The gate removes each action and restores each changed field in turn. If \
+the remedy still works without it, the proposal is rejected. Unneeded changed \
+fields are named; for an unneeded action you only learn that something in the \
+remedy is not needed. An action that is interchangeable with a needed one is \
+fine.
+- The remedy holds at any time of day.
+- Data otherwise stays unchanged. Things that worked before still work.
 - There is a rival: another hypothesis that implies a different definite \
 verdict, changes something else, and whose remedy can be carried out and really \
 changes something.
@@ -91,7 +96,10 @@ every item of a list. With "*" the result is a list, so use contains, \
 not_contains or len_eq on it. contains looks for an exact list item, or for a \
 part of a text. Other operators: eq, ne, lt, gt.
 - A condition on a missing key cannot be evaluated. Choose paths that exist \
-both with and without the symptom; the status always exists.
+both with and without the symptom; the status always exists. A check that is \
+rejected before anything runs comes back as an error that names the field and is \
+not charged, up to 10 times per run. One that turns out not to be evaluable after \
+actions have run is charged.
 - Check the result the customer cares about, not only an error message: a \
 silent failure is still a failure.
 - "body" is a JSON object, not text. Write request bodies out in full.
@@ -133,8 +141,11 @@ What support knows about the customer: {facts}
 Calls of the customer's open page, in order: {page}
 Server settings: {settings}
 
-State of the untouched installation, API path -> response body. Fields listed \
-under "omitted_fields" exist but are not shown. "same as" means an identical body.
+State of the untouched installation, API path -> response body. The paths you see \
+are exactly the paths that checks and reads use; a leading "/" is optional. In \
+the result of a read, a note "fields left out: ..." beside the body names fields \
+that exist but are not shown. \
+"same as" means an identical body.
 {state}
 """
 
@@ -164,7 +175,12 @@ def case_message(case: Case) -> str:
     first: dict[str, str] = {}
     lines = []
     for path, body in case.state.items():
-        text = compact(body)
+        if isinstance(body, dict) and body.keys() == {"omitted_fields", "summary"}:
+            text = compact(body["summary"])  # older form of the dump: body plus note
+            if body["omitted_fields"]:
+                text += f" (fields left out: {', '.join(body['omitted_fields'])})"
+        else:
+            text = compact(body)
         if text in first and len(text) > 60:
             text = f"same as {first[text]}"
         else:
@@ -271,6 +287,7 @@ _ALWAYS_KEPT = {
     "experiment_id", "symptom_present", "hypothesis_status", "error", "status",
     "accepted", "failed", "messages", "proposals_left", "budget_left",
     "model_calls_left", "notice", "measurement_failed", "charged",
+    "unneeded_fields", "changed_fields",
 }
 SHORTENED_NOTE = (
     "Shortened to save space; every gap is marked. Use read_state on a narrower "

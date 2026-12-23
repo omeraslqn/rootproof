@@ -15,9 +15,10 @@ read. One engine, the same for all categories, then runs the experiments:
 "Cure" means that the check is negative *and* the whole reply looks right
 (every row, the limit still enforced, no foreign task in the list). A remedy
 with a side effect in `data_changes` is repaired once by naming the old value.
-A failed measurement is no evidence and is repeated at most twice,
-by the gate once.
-A rejected proposal is repaired (DATA), gets another rival (RIVAL) or makes the
+A failed measurement is no evidence and is repeated once,
+at most twice in a run.
+A rejected proposal is repaired (DATA), loses a field the
+gate calls unneeded or an action it turns out not to need, gets another rival (RIVAL) or makes the
 search go on after the rejected remedy.
 
 Categories: column limit, task identifiers, "due today/tomorrow" filters.
@@ -72,8 +73,8 @@ PROMPTS: dict[str, str] = {}
 MAX_EXPERIMENTS = 10
 MAX_TASK_READS = 200
 MAX_GUESSED_MOVES = 25
-MAX_REPEATS = 2  # of one failed experiment
-MAX_REPEATS_PER_RUN = 6
+MAX_REPEATS = 1  # of one failed experiment; each costs budget
+MAX_REPEATS_PER_RUN = 2
 DERIVED = ("shown", "cards")  # display values in data_changes, not stored data
 BUG, CONFIG, TWO = Verdict.SOFTWARE_BUG, Verdict.MISCONFIGURATION, Verdict.TWO_CAUSES
 VERSION_KEY = "version"
@@ -89,6 +90,8 @@ def unwrap(body: Any) -> Any:
             body = body["summary"]
         elif isinstance(body, dict) and "items" in body and "note" in body:
             body = body["items"]
+        elif isinstance(body, dict) and "body" in body and body.keys() & {"note", "omitted_fields"}:
+            body = body["body"]
     return body
 
 
@@ -247,7 +250,7 @@ def plan_limit(case: Case, reader: Reader) -> Plan | None:
         replies = result.check_responses
         if len(replies) == 1:
             return True
-        after = [b for b in dicts(result.reads.get(f"{base}/buckets", _EMPTY).body)]
+        after = [b for b in dicts(read_body(result, f"{base}/buckets"))]
         same_limit = all(b.get("limit") == limit for b in after if b.get("id") == target)
         enforced = not can_overfill or replies[-1].status == 412
         return ok(replies[1].status) and same_limit and enforced
@@ -708,11 +711,10 @@ class Outcome:
         return self.result.symptom_present is not None
 
 
-class _Empty:
-    body = None
-
-
-_EMPTY = _Empty()
+def read_body(result: ExperimentResult, path: str) -> Any:
+    """The leading "/" of a read path is optional."""
+    reply = result.reads.get(path) or result.reads.get(path.lstrip("/"))
+    return getattr(reply, "body", None)
 
 
 def field_leaf(name: str) -> str:
@@ -1100,25 +1102,117 @@ class Engine:
                         return feedback.accepted
                     if CheckCode.RIVAL not in feedback.failed or len(feedback.failed) > 1:
                         break
-                keys = self.after_data_rejection(keys, feedback)
+                keys = self.after_rejection(keys, feedback)
         return False
 
-    def after_data_rejection(self, keys: tuple[str, ...], feedback: Any) -> tuple[str, ...]:
-        """A remedy that now names what it had reset, or nothing."""
-        if feedback is None or CheckCode.DATA not in feedback.failed:
+    def after_rejection(self, keys: tuple[str, ...], feedback: Any) -> tuple[str, ...]:
+        """The remedy without what the gate named, tested again, or nothing.
+        A field reset by omission is named in the request (DATA); an unneeded
+        action or field is dropped. Any other reason, such as a remedy that does
+        not hold at another time of day, sends the search on."""
+        if feedback is None:
             return ()
-        text = " ".join(feedback.messages)
-        changes = self.outcomes[keys].result.reads.get("data_changes", [])
-        named = [
-            c
-            for c in (changes if isinstance(changes, (list, tuple)) else [])
-            if isinstance(c, dict) and field_leaf(str(c.get("field", "?"))) in text
-        ]
-        if not self.repair(keys, named):
-            return ()
-        better = self.repaired_keys(keys)
-        outcome = self.attempt(better)
+        changed = names_in(feedback, "messages") + "\n" + names_in(feedback, "changed_fields")
+        listed = self.outcomes[keys].result.reads.get("data_changes", [])
+        listed = listed if isinstance(listed, (list, tuple)) else []
+        changes = [c for c in listed if isinstance(c, dict)]
+        named = [c for c in changes if mentions(changed, field_leaf(str(c.get("field", "?"))))]
+        better: tuple[str, ...] = ()
+        if CheckCode.DATA in feedback.failed and self.repair(keys, named):
+            better = self.repaired_keys(keys)
+        else:
+            unneeded = names_in(feedback, "unneeded_fields")
+            better = self.without_named(keys, unneeded, changes)
+            if not better and CheckCode.MINIMAL in feedback.failed:
+                return self.without_spare_actions(keys)
+        outcome = self.attempt(better) if better else None
         return better if outcome and outcome.cured else ()
+
+    def without_spare_actions(self, keys: tuple[str, ...]) -> tuple[str, ...]:
+        """The gate does not say which action is spare: leave out one at a time
+        and keep it out if the remedy still works. A part with one action is
+        needed or was tested alone already."""
+        best = keys
+        for position, key in enumerate(keys):
+            if key == VERSION_KEY:
+                continue
+            for index, action in enumerate(self.by_key[key].actions):
+                current = self.by_key[best[position]]
+                if len(current.actions) < 2 or self.room() < 1:
+                    break
+                shorter = tuple(a for a in current.actions if a != action)
+                new_key = f"{key}-without-{index}"
+                self.by_key[new_key] = replace(current, key=new_key, actions=shorter)
+                trial = (*best[:position], new_key, *best[position + 1 :])
+                outcome = self.attempt(trial)
+                if outcome and outcome.cured:
+                    best = trial
+        return best if best != keys else ()
+
+    def without_named(
+        self, keys: tuple[str, ...], text: str, changes: list[dict]
+    ) -> tuple[str, ...]:
+        """New keys for the remedy without the named fields. Nothing
+        if none is named or if a whole part would go: that was tested alone."""
+        found = []
+        changed = False
+        for key in keys:
+            if key == VERSION_KEY:
+                found.append(key)
+                continue
+            actions = self.by_key[key].actions
+            kept = tuple(
+                slim
+                for action in actions
+                if not moves_named_task(text, action)
+                and (slim := without_fields(action, text, changes))
+            )
+            if not kept:
+                return ()
+            if kept == actions:
+                found.append(key)
+                continue
+            changed = True
+            new_key = f"{key}-reduced"
+            if new_key in self.by_key:
+                return ()
+            self.by_key[new_key] = replace(self.by_key[key], key=new_key, actions=kept)
+            found.append(new_key)
+        return tuple(found) if changed else ()
+
+
+def names_in(feedback: Any, name: str) -> str:
+    value = getattr(feedback, name, None) or ()
+    return value if isinstance(value, str) else "\n".join(str(v) for v in value)
+
+
+def mentions(text: str, word: str) -> bool:
+    return bool(re.search(rf"(?<!\w){re.escape(word)}(?!\w)", text))
+
+
+def moves_named_task(text: str, action: Action) -> bool:
+    """Is the named field the column of the task that this action moves?"""
+    body = action.call.body if action.call else None
+    task = body.get("task_id") if isinstance(body, dict) else None
+    return task is not None and bool(re.search(rf"\btasks?\[{task}\]", text))
+
+
+def without_fields(action: Action, text: str, changes: list[dict]) -> Action | None:
+    """The action with every named field back at its old value; None if that
+    leaves nothing to change. Only fields the remedy really changed count."""
+    body = action.call.body if action.call else None
+    if not isinstance(body, dict):
+        return action
+    changed = {field_leaf(str(c.get("field", ""))): c for c in changes}
+    changed = {k: c for k, c in changed.items() if k in body and k not in DERIVED}
+    named = {k for k in changed if mentions(text, k)}
+    if not named:
+        return action
+    if named == set(changed):
+        return None
+    slim = {k: changed[k].get("before") if k in named else v for k, v in body.items()}
+    slim = {k: v for k, v in slim.items() if v != "<absent>"}
+    return Action.api(action.call.method, action.call.path, slim)
 
 
 def gate_unmeasured(feedback: Any) -> bool:
@@ -1137,6 +1231,8 @@ def number(version: str) -> tuple[int, ...]:
 
 def run(case: Case, tools: Any, llm: Any) -> None:
     try:
+        state = {"/" + path.lstrip("/"): body for path, body in case.state.items()}
+        case = replace(case, state=state)
         plan = make_plan(case, Reader(case, tools))
         if plan and Engine(case, tools, plan).run():
             return

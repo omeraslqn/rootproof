@@ -1,0 +1,26 @@
+Wed Dec 23 10:46:37 +03 2026
+k2_case-hzmo_r1: llm_error - in 1.94s (1 model calls) runs/pilot/k2_case-hzmo_r1_20261223T074639255969Z
+k3_case-hzmo_r1: completed NOT_PROVEN in 22.42s (1 model calls) runs/pilot/k3_case-hzmo_r1_20261223T074641275053Z
+1 runs without a result
+  k2_case-hzmo_r1
+exit 1
+Wed Dec 23 10:47:03 +03 2026
+Wed Dec 23 10:47:09 +03 2026
+k2_case-hzmo_r1: completed NOT_PROVEN in 20.51s (1 model calls) runs/pilot/k2_case-hzmo_r1_20261223T074710522122Z
+0 runs without a result
+exit 0
+k4_case-hzmo_r1: llm_error - in 44.47s (7 model calls) runs/pilot/k4_case-hzmo_r1_20261223T074731997906Z
+1 runs without a result
+  k4_case-hzmo_r1
+exit 1
+Wed Dec 23 10:48:16 +03 2026
+Wed Dec 23 10:49:57 +03 2026
+k4_case-hzmo_r1: completed NOT_PROVEN in 111.94s (17 model calls) runs/pilot/k4_case-hzmo_r1_20261223T074958331067Z
+0 runs without a result
+exit 0
+Wed Dec 23 10:51:50 +03 2026
+Wed Dec 23 10:51:57 +03 2026
+k4_case-wkdu_r1: completed NOT_PROVEN in 215.09s (19 model calls) runs/pilot/k4_case-wkdu_r1_20261223T075158352804Z
+0 runs without a result
+exit 0
+Wed Dec 23 10:55:33 +03 2026

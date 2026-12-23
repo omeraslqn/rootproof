@@ -3,7 +3,8 @@
 import ast
 import threading
 from contextlib import contextmanager
-from dataclasses import replace
+from dataclasses import dataclass, field, replace
+from email.utils import formatdate
 from pathlib import Path
 
 import pytest
@@ -25,6 +26,11 @@ def put(name, value=1):
     return Action.api("POST", f"/{name}/1", {name: value})
 
 
+@dataclass(frozen=True)
+class Reply(ApiResponse):
+    headers: dict = field(default_factory=dict)
+
+
 def inside(copy):
     """The fake behind the gate's wrapper, which only passes requests on."""
     return copy._copy
@@ -39,8 +45,12 @@ class FakeCopy:
         if self.lab.broken(self) and path != "/dump":
             if self.lab.kind == "error":
                 raise TimeoutError("no answer")
+            if self.lab.kind == "refuse":
+                return ApiResponse(412)
             return ApiResponse(200, "<html>") if self.lab.kind == "text" else ApiResponse(500)
-        return ApiResponse(200, dict(self.state))
+        if self.state.get("closed") and path != "/dump":
+            return ApiResponse(412)
+        return Reply(200, dict(self.state), {"Date": formatdate(self.now, usegmt=True)})
 
     def apply(self, action):
         self.applied.append(action)
@@ -60,7 +70,9 @@ class FakeLab:
     """`present(state, version)` says whether the symptom shows."""
 
     def __init__(self, present, recurs=None, side_effect=None, unstable=False,
-                 broken=lambda copy: False, kind="status"):
+                 broken=lambda copy: False, kind="status",
+                 honest=True):
+        self.honest = honest
         self.broken, self.kind = broken, kind
         self.refs, self.started, self.side_effect = {}, 0, side_effect or {}
         self._lock, self._unstable, self._present = threading.Lock(), unstable, present
@@ -74,10 +86,13 @@ class FakeLab:
         return {f"thing[1].{k}": v for k, v in copy.request("GET", "/dump").body.items()}
 
     def probe(self, copy, refs):
-        if copy.request("GET", "/thing").status != 200:  # a world that swallows errors
+        reply = copy.request("GET", "/thing")
+        if reply.status == 412:
+            raise ValueError("the check needs another answer")
+        if reply.status != 200:  # a world that swallows errors
             return ProbeResult(False, True, True, True)
         copy = inside(copy)
-        present = self._present(copy.state, copy.version)
+        present = self._present({**copy.state, "now": copy.now}, copy.version)
         if self._unstable and copy.number % REPEATS == 0:
             present = True
         return ProbeResult(present, not present, True, True)
@@ -88,6 +103,7 @@ class FakeLab:
         with self._lock:
             self.started += 1
             copy.number = self.started
+        copy.now = (self.world.clock_start or 0) if self.honest else 1000
         if self.kind == "start" and self.broken(copy):
             raise OSError("did not start")
         yield copy
@@ -128,7 +144,7 @@ def test_each_verdict_can_be_accepted():
 def test_two_enough_fixes_are_not_two_causes():
     lab = FakeLab(lambda s, v: not (s["a"] or s["b"]))
     result = CodeGate(lab).evaluate(CASE, propose(TWO, [put("a"), put("b")]), None)
-    assert {"MINIMAL", "PARTS", "EACH_PART_ALONE"} <= failed(result)
+    assert failed(result) == {"PARTS", "EACH_PART_ALONE"}
 
 
 def test_one_part_rival_that_is_enough_sinks_only_two_causes():
@@ -140,13 +156,146 @@ def test_one_part_rival_that_is_enough_sinks_only_two_causes():
     assert one.accepted and one.rival_outcome is RivalOutcome.ALTERNATIVE
 
 
-def test_unneeded_repeats_are_shown_and_unneeded_kinds_rejected():
-    repeat = CodeGate(FakeLab(needs_a)).evaluate(
-        CASE, propose(SETTING, [put("a"), put("a", 2)]), None)
-    assert repeat.accepted and len(repeat.spare_actions) == 1
-    junk = CodeGate(FakeLab(needs_a)).evaluate(
-        CASE, propose(SETTING, [put("a"), put("c")]), None)
-    assert failed(junk) == {"MINIMAL"}
+def test_an_extra_step_passes_only_if_it_could_replace_a_needed_one():
+    def decide(present, *extra):
+        remedy = [put("a"), *extra]
+        return CodeGate(FakeLab(present)).evaluate(CASE, propose(SETTING, remedy), None)
+
+    same = decide(needs_a, put("a", 2))
+    assert same.accepted and len(same.spare_actions) == 1
+    other_kind = decide(lambda s, v: not (s["a"] or s["b"]), put("b"))
+    assert other_kind.accepted and len(other_kind.spare_actions) == 1
+    assert failed(decide(needs_a, put("c"))) == {"MINIMAL"}
+    # The same kind of change, but of something the complaint is not about.
+    elsewhere = Action.api("POST", "/a/1", {"c": 1})
+    assert failed(decide(needs_a, elsewhere)) == {"MINIMAL"}
+
+
+def test_a_changed_field_must_be_needed_even_if_the_body_names_it():
+    whole = Action.api("POST", "/a/1", {"a": 1, "b": 0, "c": 0})
+    assert CodeGate(FakeLab(needs_a)).evaluate(CASE, propose(SETTING, [whole]), None).accepted
+    more = Action.api("POST", "/a/1", {"a": 1, "b": 7, "c": 0})
+    result = CodeGate(FakeLab(needs_a)).evaluate(CASE, propose(SETTING, [more]), None)
+    assert failed(result) == {"MINIMAL"} and result.unneeded_fields == ("thing.b",)
+    assert result.feedback(1).messages[0].endswith("Not needed: thing.b")
+    both = CodeGate(FakeLab(needs_both)).evaluate(CASE, propose(SETTING, [more]), None)
+    assert both.accepted
+
+
+class SloppyCopy(FakeCopy):
+    """Reads field names in any case, resets `b` if it is left out, and creates
+    objects with a limit of their own."""
+
+    def apply(self, action):
+        self.applied.append(action)
+        if action.call is None:
+            self.version = action.value if action == NEWER else self.version
+            return None
+        body = {k.lower(): v for k, v in action.call.body.items()}
+        if action.call.method == "PUT":
+            if "name" not in body:
+                return ApiResponse(400)
+            self.state.update({"new.name": body["name"], "new.limit": body.get("limit", 0)})
+            return ApiResponse(200)
+        self.state.update({"b": 0, **{k: v for k, v in body.items() if k in self.state}})
+        self.state.update(self.lab.side_effect)
+        return ApiResponse(200)
+
+
+class SloppyLab(FakeLab):
+    @contextmanager
+    def fresh_copy(self):
+        with super().fresh_copy() as copy:
+            copy.__class__ = SloppyCopy
+            copy.state["b"] = 5
+            yield copy
+
+    def dump(self, copy):
+        return {k.replace("thing[1].new.", "thing[2]."): v for k, v in super().dump(copy).items()}
+
+
+def test_every_measured_change_is_traced_and_shown_to_be_needed():
+    def decide(body, **options):
+        remedy = [Action.api("POST", "/a/1", body)]
+        return CodeGate(SloppyLab(needs_a, **options)).evaluate(
+            CASE, propose(SETTING, remedy), None)
+
+    assert decide({"a": 1, "b": 5}).accepted
+    hidden = decide({"a": 1, "b": 5, "C": 3})
+    assert failed(hidden) == {"MINIMAL"} and hidden.unneeded_fields == ("thing.c",)
+    both_spellings = decide({"a": 1, "b": 5, "c": 0, "C": 3})
+    assert failed(both_spellings) == {"MINIMAL"}
+    # Left out, so reset; naming it inside something else does not count.
+    reset = decide({"a": 1, "x": {"b": 5}})
+    assert failed(reset) == {"DATA"} and reset.changed_fields == ("thing.b",)
+    # The server changes `c` whatever is sent: it cannot be undone.
+    stuck = decide({"a": 1, "b": 5, "c": 0}, side_effect={"c": 4})
+    assert failed(stuck) == {"MINIMAL"} and stuck.unneeded_fields == ("thing.c",)
+
+
+def test_a_new_object_must_be_as_bare_as_possible():
+    def decide(body):
+        create = Action.api("PUT", "/things", body)
+        return CodeGate(SloppyLab(lambda s, v: "new.name" not in s)).evaluate(
+            CASE, propose(SETTING, [create]), None)
+
+    assert decide({"name": "x"}).accepted and decide({"name": "x", "limit": 0}).accepted
+    result = decide({"name": "x", "LIMIT": 7})
+    assert failed(result) == {"MINIMAL"} and result.unneeded_fields == ("thing.limit",)
+
+
+@pytest.mark.parametrize("present", [
+    needs_a, needs_both, needs_version, lambda s, v: not s["a"] or s["now"] > 40_000,
+    lambda s, v: not (s["a"] or s["b"]), lambda s, v: v == "1" and not s["a"]])
+@pytest.mark.parametrize("remedy", [
+    [put("a")], [put("b")], [NEWER], [put("a"), put("b")], [put("a"), NEWER],
+    [put("a"), put("c")], [put("a"), put("title", "x")], [put("a"), put("fail")],
+    [put("a"), put("closed")], [Action.api("POST", "/a/1", {"a": 1, "b": 0, "c": 3})]])
+def test_an_answer_never_depends_on_the_proposed_verdict(present, remedy):
+    """Whatever an arm is told about a remedy, it is told under every verdict.
+    So no answer can reveal that the verdict was right."""
+    answers = set()
+    for verdict in (BUG, SETTING, TWO):
+        lab = FakeLab(present)
+        lab.world = replace(lab.world, clock_start=1000, other_clocks=(50_000,))
+        proposal = propose(verdict, remedy, [put("c", 9)])
+        result = CodeGate(lab).evaluate(CASE, proposal, None)
+        feedback = result.feedback(1)
+        told = set(feedback.failed) - {CheckCode.VERDICT}
+        assert not told or CheckCode.VERDICT not in feedback.failed
+        answers.add((frozenset(told), feedback.messages if told else ()))
+    assert len(answers) == 1
+
+
+def test_a_rival_that_cannot_be_measured_is_no_alternative():
+    for verdict in (SETTING, TWO):
+        result = CodeGate(FakeLab(needs_both)).evaluate(
+            CASE, propose(verdict, [put("a"), put("b")], [put("closed")]), None)
+        assert "RIVAL" in failed(result) and result.rival_outcome is None
+
+
+def test_remedy_must_work_at_every_given_time():
+    def decide(present, honest=True):
+        lab = FakeLab(present, honest=honest)
+        lab.world = replace(lab.world, clock_start=1000, other_clocks=(50_000,))
+        return CodeGate(lab).evaluate(CASE, propose(SETTING, [put("a")]), None)
+
+    assert decide(needs_a).accepted
+    morning_only = decide(lambda s, v: not s["a"] or s["now"] > 40_000)
+    assert failed(morning_only) == {"OTHER_TIMES"}
+    # A lab that ignores the wanted time must not look like a passed trial.
+    assert failed(decide(needs_a, honest=False)) == {"MEASUREMENT"}
+
+
+def test_a_refusal_by_the_application_is_a_result_about_the_remedy(tmp_path):
+    closes = propose(SETTING, [put("a"), put("closed")])
+    result, copies = run_recorded(FakeLab(needs_a), closes, tmp_path / "g.jsonl")
+    assert not result.measurement_failed and "GOAL" in failed(result)
+    assert [c["attempt"] for c in copies if c["trial"] == "remedy"] == [1, 2] * REPEATS
+    # An untouched copy that refuses is still a failed measurement.
+    result, _ = run_recorded(FakeLab(needs_a, broken=lambda c: not c.applied, kind="refuse"),
+                             propose(SETTING, [put("a")]), tmp_path / "h.jsonl")
+    assert failed(result) == {"MEASUREMENT"}
 
 
 def test_failed_actions_prove_nothing():

@@ -224,9 +224,10 @@ class Remedy:
     The gate groups actions into parts by `Action.component`. A component that
     cannot run without another one (its calls fail alone) is a dependent step
     and joins that part. One part fits a single-cause verdict and two parts fit
-    TWO_CAUSES. Every call must succeed. Leave out steps that are not needed;
-    an unneeded kind of change is rejected, and so is any setting that changes
-    without being named in a request body (for example reset by omission).
+    TWO_CAUSES. Every call must succeed. Leave out every step and every changed
+    field that is not needed: they are rejected, and so is any setting that
+    changes without being named in a request body (for example reset by
+    omission). An extra step is fine only if it could replace a needed one.
     Config actions are applied before a version change.
     """
 
@@ -430,6 +431,7 @@ class CheckCode(str, Enum):
     RIVAL = "RIVAL"
     ACTIONS = "ACTIONS"
     MINIMAL = "MINIMAL"
+    OTHER_TIMES = "OTHER_TIMES"
     SYMPTOM_BEFORE = "SYMPTOM_BEFORE"
     SYMPTOM_AFTER = "SYMPTOM_AFTER"
     GOAL = "GOAL"
@@ -464,7 +466,8 @@ FEEDBACK_TEXT = {
     "hypothesis must be supported and the rival tested, exactly as registered.",
     CheckCode.RIVAL: "The rival remedy is not a genuine alternative: it fails or has no effect.",
     CheckCode.ACTIONS: "A step of the remedy does not succeed.",
-    CheckCode.MINIMAL: "The remedy contains a kind of change that is not needed.",
+    CheckCode.MINIMAL: "The remedy contains a change that is not needed.",
+    CheckCode.OTHER_TIMES: "The remedy does not work at other times of the same day.",
     CheckCode.SYMPTOM_BEFORE: "The symptom could not be reproduced reliably before the remedy.",
     CheckCode.SYMPTOM_AFTER: "The symptom is not reliably gone after the remedy.",
     CheckCode.GOAL: "The customer still cannot do what they were trying to do.",
@@ -502,8 +505,8 @@ class Durability(str, Enum):
 class GateFeedback:
     """All an arm learns from the gate. It never says which verdict would
     pass, what a control measured, or how the rival remedy behaved. VERDICT is
-    reported only when no other check failed. For DATA the message names the
-    fields that the arm's own remedy changed without saying so."""
+    reported only when no other check failed. For DATA and MINIMAL the
+    message names the fields that the arm's own remedy should have left alone."""
 
     accepted: bool
     failed: tuple[CheckCode, ...]
@@ -521,9 +524,10 @@ class GateResult:
     migration_effect: Mapping[str, Any] | None = None
     durability: Durability = Durability.NOT_TESTED
     lasting_remedy: Remedy | None = None  # measured replacement, if RETURNS
-    spare_actions: tuple[Action, ...] = ()  # steps the cure does not need
+    spare_actions: tuple[Action, ...] = ()  # accepted extras: each could replace a needed step
     remedy_changes: Mapping[str, Any] | None = None  # full before/after diff
     changed_fields: tuple[str, ...] = ()  # why DATA failed, e.g. "project.colour"
+    unneeded_fields: tuple[str, ...] = ()  # why MINIMAL failed, if a field was the reason
 
     @property
     def accepted(self) -> bool:
@@ -547,9 +551,12 @@ class GateResult:
             open_codes = [c.code for c in self.checks if not c.passed and c.code not in _HIDDEN]
             failed = list(dict.fromkeys(open_codes)) or [CheckCode.VERDICT]
         messages = [FEEDBACK_TEXT[c] for c in failed]
-        if CheckCode.DATA in failed and self.changed_fields:
-            # Says what the arm's own request did, nothing about the verdict.
-            messages[failed.index(CheckCode.DATA)] += " Changed: " + ", ".join(self.changed_fields)
+        # Say what the arm's own request did; this tells nothing about the verdict.
+        for code, label, names in ((CheckCode.DATA, "Changed", self.changed_fields),
+                                   (CheckCode.MINIMAL, "Not needed", self.unneeded_fields)):
+            if code in failed and names:
+                more = f" and {len(names) - 10} more" if len(names) > 10 else ""
+                messages[failed.index(code)] += f" {label}: {', '.join(names[:10])}{more}"
         return GateFeedback(self.accepted, tuple(failed), tuple(messages), proposals_left)
 
 
@@ -560,9 +567,12 @@ class Toolbox(Protocol):
     """The only five tools an arm has. The toolbox writes the run record and
     counts the budget; arms do neither.
 
-    One experiment = one fresh copy the arm asks for = one budget unit. Failed
-    calls cost a unit too; only an environment fault is refunded. Reading state
-    is free. Each submitted proposal costs one proposal unit. When a budget is
+    One experiment = one budget unit, spent before its fresh copy starts and
+    never given back. A failed measurement is repeated once on another copy at
+    no cost; if that fails too, the unit stays spent. Only a request turned back
+    before anything runs is free, a limited number of times. Reading state is
+    free, also up to a limit. Each submitted proposal costs one proposal unit,
+    which is given back only if the gate could not measure. When a budget is
     empty the tool raises `BudgetExceeded`.
 
     `hypotheses` registers new hypotheses; `predictions` is recorded before the

@@ -1,0 +1,39 @@
+== k4_case-hzmo_r1_20261223T074731997906Z
+read_state 200
+read_state 200
+read_state 200
+check_symptom (None, 'free', 'malformed request: hypotheses[0].statement: missing, but required; hypotheses[1].statement: missing, but required. Nothing was measured or registered; the experiment was not charged')
+{'experiments': 0, 'proposals': 0, 'reads': 3, 'faults': 0, 'failed_measurements': 0, 'turned_back': 1, 'unjudged_proposals': 0}
+== k4_case-hzmo_r1_20261223T074958331067Z
+check_symptom (None, 'free', 'the check cannot be evaluated: check.present_when[0].path: received "body.summary.1.tasks"; in the HTTP 200 answer of step 0, body is a list of 3 (indexes 0 to 2), so there is no "summary". Nothing was measured or registered; the experiment was not charged')
+check_symptom (None, 'free', 'the check cannot be evaluated: check.present_when[0].path: received "body.summary.1.tasks"; in the HTTP 200 answer of step 0, body is a list of 3 (indexes 0 to 2), so there is no "summary". Nothing was measured or registered; the experiment was not charged')
+try_version_or_restart (None, 'free', 'malformed request: hypotheses[1].remedy.actions[0].value: received an unknown field, allowed with kind API: kind, call; hypotheses[1].remedy.actions[0].call: missing, but required. Nothing was measured or registered; the experiment was not charged')
+read_state 200
+read_state 200
+read_state 200
+read_state 200
+read_state 200
+try_version_or_restart (None, 'free', 'malformed request: hypotheses[1].remedy.actions[0].value: received an unknown field, allowed with kind API: kind, call; hypotheses[1].remedy.actions[0].call: missing, but required. Nothing was measured or registered; the experiment was not charged')
+check_symptom (None, 'free', 'the check cannot be evaluated: check.present_when[0].path: received "body.1.tasks"; in the HTTP 200 answer of step 0, body.1 is an object with the keys id, title, project_view_id, limit, count, position, created, updated, created_by, so there is no "tasks". Nothing was measured or registered; the experiment was not charged')
+try_version_or_restart (None, 'free', 'malformed request: hypotheses[1].remedy.actions[0].value: received an unknown field, allowed with kind API: kind, call; hypotheses[1].remedy.actions[0].call: missing, but required. Nothing was measured or registered; the experiment was not charged')
+try_version_or_restart (None, 'free', 'no symptom check yet; use check_symptom first. Nothing was measured or registered; the experiment was not charged')
+check_symptom (True, 'charged', None)
+try_version_or_restart (True, 'charged', None)
+try_version_or_restart (True, 'charged', None)
+{'experiments': 3, 'proposals': 0, 'reads': 5, 'faults': 0, 'failed_measurements': 0, 'turned_back': 7, 'unjudged_proposals': 0}
+== k4_case-wkdu_r1_20261223T075158352804Z
+check_symptom (None, 'free', 'the check cannot be evaluated: check.present_when[0].path: received "body.summary.*.identifier"; in the HTTP 200 answer of step 0, body is a list of 26 (indexes 0 to 25), so there is no "summary". Nothing was measured or registered; the experiment was not charged')
+check_symptom (False, 'charged', None)
+check_symptom (None, 'free', 'malformed request: check.present_when[0].step: missing, but required. Nothing was measured or registered; the experiment was not charged')
+check_symptom (False, 'charged', None)
+check_symptom (True, 'charged', None)
+try_actions (True, 'charged', None)
+read_state 200
+read_state 200
+read_state 200
+read_state 200
+try_version_or_restart (False, 'charged', None)
+check_symptom (None, 'free', 'hypotheses[0].id: received "h_misconfig", which is registered with other content; allowed: an id not yet in use (in use: h_misconfig, h_bug), or the registered content unchanged. Nothing was measured or registered; the experiment was not charged')
+check_symptom (True, 'charged', None)
+try_actions (False, 'charged', None)
+{'experiments': 7, 'proposals': 0, 'reads': 4, 'faults': 0, 'failed_measurements': 0, 'turned_back': 3, 'unjudged_proposals': 0}

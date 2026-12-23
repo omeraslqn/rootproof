@@ -14,17 +14,28 @@ and after. An update with an incomplete body can change more than it names.
 
 A server error, an answer without JSON or unreadable user data is not an
 observation (measured cause: "database is locked", runs/stage1/http500/). The
-experiment is then repeated once on another copy at no cost. If that fails too,
-no hypothesis changes, the experiment is given back and the result says
-`measurement_failed`. A gate that could not measure answers with the code
-MEASUREMENT and gives the proposal back. A 4xx is the arm's own.
+experiment is then repeated once on another copy at no cost, and the result says
+`repeated`. If that fails too, the result says `measurement_failed`: no hypothesis
+changes, and the experiment stays charged, because a refund would tell the arm
+something for free. A copy that does not even start ends the run as a failure of
+the environment. A gate that could not measure answers with the code MEASUREMENT
+and gives the proposal back. A 4xx is the arm's own.
+
+A request is turned back only before anything runs: for its form, or because a
+condition path does not exist in the untouched state this arm has already been
+shown. That registers nothing, tells nothing new and is not charged, for at most
+MAX_TURNED_BACK times per run. Whatever ran is charged, also if the check then
+cannot be evaluated or the measurement fails. Nothing is ever refunded.
 """
 
 from __future__ import annotations
 
+import copy as copying
 import re
+import sys
 import time
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Iterator, Mapping, Sequence
+from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import Any
 from urllib.parse import unquote
@@ -32,48 +43,70 @@ from urllib.parse import unquote
 from core.compare import diff
 from core.logic import Budget, BudgetExceeded, CheckError, HypothesisLedger
 from core.logic import symptom_present as evaluate
-from core.record import RunRecord, from_json, to_json
+from core.record import RunRecord, to_json
 from core.types import (
-    Action, ApiCall, ApiResponse, Case, CheckCode, ExperimentResult, FEEDBACK_TEXT, GateFeedback, GateResult,
-    Hypothesis, Prediction, Proposal, SymptomCheck, Tag, Verdict, action_problem,
+    Action, ApiCall, ApiResponse, Case, CheckCode, ExperimentResult, FEEDBACK_TEXT, GateFeedback,
+    GateResult, Hypothesis, Prediction, Proposal, SymptomCheck, Tag, Verdict, action_problem,
 )
 from core.world import Gate
 from llm.secrets import redact
 
 from worlds.measuring import MeasurementError
 
-from .case import visible
+from .case import clean_error, visible
 from .lab import EnvironmentFault, SeededLab
+from .parsing import (
+    check_problems, path_problem, read_arguments, unreadable, unreadable_in_state, with_slash,
+)
 
 TOOL_NAMES = (
     "read_state", "check_symptom", "try_actions", "try_version_or_restart", "propose_verdict",
 )
 ATTEMPTS = 2  # a failed measurement is repeated once, free, on another fresh copy
-MAX_FAULTS = 3  # refunded environment faults before the run is given up
-MAX_REFUNDS = 3  # experiments given back because the application answered badly;
-# later ones are charged, so a request that always breaks the server cannot go on forever
+MAX_NAMES = 10  # as in GateResult.feedback
+MAX_TURNED_BACK = 10  # requests turned back without charge; later ones cost an experiment
 MAX_READS = 100  # per run. A model's history keeps a trace of every read, so endless reads
 # would make its next request too large to send, and the run would end without a result
 MAX_UNJUDGED = 2  # proposals the gate could not measure before the run is given up
 # Key in `ExperimentResult.reads`; paths start with "/", so it cannot collide.
 CHANGES = "data_changes"
-FAULT_TEXT = "environment fault; nothing was measured and nothing was charged"
 READS_TEXT = (f"not read: this run has used its {MAX_READS} reads; go on with what you have read, "
               "run an experiment or propose a verdict")
-FAILED_TEXT = "measurement failed ({}), also on a second copy; no hypothesis changed"
+FAILED_TEXT = "measurement failed, also on a second copy; no hypothesis changed"
+FAILED_READ = "the read failed, also on a second copy"
 
 
 @dataclass(frozen=True)
 class ToolResult(ExperimentResult):
     """What every experiment tool returns, the same for all arms.
 
-    measurement_failed: the environment or the application failed, also on a
-        second copy. The result is no evidence and no hypothesis changed.
-    charged: False when the experiment was given back to the budget.
+    measurement_failed: the application failed, also on a second copy. The
+        result is no evidence and no hypothesis changed.
+    charged: False only when the request was turned back before anything ran.
+    repeated: the first copy gave no measurement; this is the second one.
     """
 
     measurement_failed: bool = False
     charged: bool = True
+    repeated: bool = False
+
+
+@dataclass(frozen=True)
+class ToolFeedback(GateFeedback):
+    """The gate's answer, with the names in its messages also as lists. They say
+    only what the arm's own remedy changed: `changed_fields` when DATA failed,
+    `unneeded_fields` when MINIMAL failed because of a field."""
+
+    changed_fields: tuple[str, ...] = ()
+    unneeded_fields: tuple[str, ...] = ()
+
+
+def _feedback(result: GateResult, left: int) -> ToolFeedback:
+    told = result.feedback(left)
+    return ToolFeedback(
+        told.accepted, told.failed, told.messages, told.proposals_left,
+        result.changed_fields[:MAX_NAMES] if CheckCode.DATA in told.failed else (),
+        result.unneeded_fields[:MAX_NAMES] if CheckCode.MINIMAL in told.failed else ())
 
 
 class RunAborted(BaseException):
@@ -87,7 +120,7 @@ class RunAborted(BaseException):
 
 
 class _Invalid(Exception):
-    """The arm asked for something that cannot be run."""
+    """The arm asked for something that is refused before anything runs."""
 
 
 class _MeasurementFailed(Exception):
@@ -133,9 +166,9 @@ class ArmToolbox:
         self._check: SymptomCheck | None = None
         self._started = 0  # experiment numbers, never reused after a refund
         self._reads = 0
-        self._faults = 0
         self._failed_measurements = 0
-        self._refunds = 0
+        self._turned_back = 0
+        self._known: dict[str, Any] = dict(case.state)  # untouched state the arm has seen
         self._unjudged = 0
         self._open_claim = False
         self._aborted: RunAborted | None = None
@@ -173,8 +206,9 @@ class ArmToolbox:
     @property
     def counts(self) -> dict[str, int]:
         return {"experiments": self._budget.experiments, "proposals": self._budget.proposals,
-                "reads": self._reads, "faults": self._faults,
+                "reads": self._reads,
                 "failed_measurements": self._failed_measurements,
+                "turned_back": self._turned_back,
                 "unjudged_proposals": self._unjudged}
 
     # --- the five tools ---------------------------------------------------
@@ -192,17 +226,20 @@ class ArmToolbox:
         try:
             call = _get(path, self._case)
             for attempt in range(1, ATTEMPTS + 1):
-                with self._copy(name, attempt) as copy:
-                    reply = copy.request("GET", call.path)
-                    shown = visible(copy, reply)
+                try:
+                    with self._copy(name, attempt) as copy:
+                        reply = copy.request("GET", call.path)
+                        shown = visible(copy, reply)
+                except EnvironmentFault as error:  # it started, but broke down
+                    self._note_failure(name, attempt, str(error))
+                    shown = ApiResponse(0, {"error": FAILED_READ})
+                    continue
                 if not (trouble := _broken(reply)):
+                    self._known[call.path] = shown.body
                     break
                 self._note_failure(name, attempt, trouble)  # the last one is shown as it is
         except _Invalid as error:
-            shown = ApiResponse(0, {"error": str(error)})
-        except EnvironmentFault as error:
-            self._fault(name, error)
-            shown = ApiResponse(0, {"error": FAULT_TEXT})
+            shown = ApiResponse(0, {"error": clean_error(str(error))})
         self._events.append("read", {
             "path": path, "response": shown, "seconds": round(time.monotonic() - started, 3)})
         return shown
@@ -249,7 +286,7 @@ class ArmToolbox:
         if not isinstance(proposal, Proposal):
             return self._refuse_proposal(left)
         if self._gate is None or not proposal.verdict.definite:
-            result, feedback = None, GateFeedback(True, (), (), left)
+            result, feedback = None, ToolFeedback(True, (), (), left)
         else:
             started = time.monotonic()
             try:
@@ -265,7 +302,7 @@ class ArmToolbox:
             if result.measurement_failed:
                 return self._not_judged(result)
             self._open_claim = False
-            feedback = result.feedback(left)
+            feedback = _feedback(result, left)
         if feedback.accepted:
             self._accepted, self._accepted_result = proposal, result
         self._finished = feedback.accepted or left == 0
@@ -281,7 +318,7 @@ class ArmToolbox:
         self._budget.refund_proposal()
         self._unjudged += 1
         self._open_claim = True
-        feedback = result.feedback(self._budget.proposals_left)
+        feedback = _feedback(result, self._budget.proposals_left)
         self._events.append("gate_feedback", {
             "number": number, "gated": True, "refunded": True, "feedback": feedback})
         if not self._investigates or self._unjudged >= MAX_UNJUDGED:
@@ -292,8 +329,8 @@ class ArmToolbox:
     # --- plain JSON for language models -------------------------------------
 
     def call(self, name: str, arguments: Mapping[str, Any] | None) -> dict[str, Any]:
-        """Run a tool by name. Never raises for a mistake of the model; a
-        malformed request costs what a well-formed one would."""
+        """Run a tool by name. Never raises for a mistake of the model. A malformed
+        proposal costs a proposal, a malformed experiment is turned back."""
         try:
             if name not in TOOL_NAMES:
                 self._open()
@@ -310,23 +347,14 @@ class ArmToolbox:
         return output
 
     def _call(self, name: str, arguments: Any) -> dict[str, Any]:
-        kinds, required = _PARAMETERS[name]
         try:
-            if not isinstance(arguments, Mapping):
-                raise ValueError("the arguments are not a JSON object")
-            if name == "propose_verdict" and "proposal" not in arguments:
-                arguments = {"proposal": arguments}
-            if unknown := set(arguments) - set(kinds):
-                raise ValueError(f"unknown arguments: {sorted(unknown)}")
-            if missing := set(required) - set(arguments):
-                raise ValueError(f"missing arguments: {sorted(missing)}")
-            parsed = {k: from_json(kinds[k], v) for k, v in arguments.items()}
-        except (ValueError, TypeError, AttributeError, KeyError) as error:
+            parsed = read_arguments(name, arguments)
+        except (ValueError, TypeError) as error:
             return self._malformed(name, arguments, str(error))
         return to_json(getattr(self, name)(**parsed))
 
     def _malformed(self, name: str, arguments: Any, problem: str) -> dict[str, Any]:
-        problem = f"malformed request: {problem}"
+        problem = clean_error(f"malformed request: {problem}")
         if name == "propose_verdict":
             claimed = claimed_verdict(arguments)
             self._spend_proposal(claimed)
@@ -347,7 +375,7 @@ class ArmToolbox:
 
     def _refuse_proposal(self, left: int) -> GateFeedback:
         code = CheckCode.FORM
-        feedback = GateFeedback(False, (code,), (FEEDBACK_TEXT[code],), left)
+        feedback = ToolFeedback(False, (code,), (FEEDBACK_TEXT[code],), left)
         self._finished = left == 0
         self._events.append("gate_feedback", {
             "number": self._budget.proposals, "gated": self._gate is not None,
@@ -362,22 +390,24 @@ class ArmToolbox:
         malformed: Any = None,
     ) -> ToolResult:
         self._open()
-        self._spend(self._budget.spend_experiment, tool)
+        if self._budget.experiments >= self._budget.max_experiments:
+            self._spend(self._budget.spend_experiment, tool)  # refuses
         self._started += 1
         name, started = f"e{self._started}", time.monotonic()
         check = new_check or self._check
-        present, error, charged, failed, fault = None, None, True, False, None
+        present, error, charged, failed = None, None, True, False
+        failures = self._failed_measurements
         done: list[ApiResponse] = []
         seen: list[ApiResponse] = []
         shown_reads: dict[str, ApiResponse] = {}
         try:
             try:
                 plan()
-                actions, reads = tuple(actions), tuple(reads)
+                actions, reads = tuple(actions), tuple(with_slash(r) for r in reads)
                 self._validate(actions, reads, check)
-                for hypothesis in hypotheses:
-                    self._ledger.add(hypothesis)
-                self._ledger.predict(name, tuple(predictions))
+                if new_check and (problem := unreadable_in_state(new_check, self._known)):
+                    raise _Invalid(f"check.{problem}")
+                ledger = self._registered(name, tuple(hypotheses), tuple(predictions))
             except (ValueError, TypeError, AttributeError) as problem:
                 raise _Invalid(str(problem)) from problem
             finally:
@@ -387,48 +417,75 @@ class ArmToolbox:
                     "hypotheses": _plain(hypotheses), "predictions": _plain(predictions),
                     "reads": _plain(reads), "check": _plain(check),
                     **({"malformed": malformed} if malformed is not None else {})})
+            self._budget.spend_experiment()  # before anything runs, and for good
+            self._ledger = ledger
             present, error = self._measure(
                 name, actions, reads, check, done, seen, shown_reads)
         except _Invalid as problem:
-            error = str(problem)
-        except EnvironmentFault as problem:
-            error, fault, failed, charged = FAULT_TEXT, problem, True, False
-        except _MeasurementFailed as problem:
-            failed, charged = True, self._refunds >= MAX_REFUNDS
-            self._refunds += 1
-            error = FAILED_TEXT.format(problem) + (
-                "; the experiment was charged" if charged else "; the experiment was given back")
-        if not charged:
-            self._budget.refund_experiment()
+            if charged := self._turned_back >= MAX_TURNED_BACK:
+                self._budget.spend_experiment()
+            self._turned_back += 1
+            error = f"{problem}. Nothing was run or registered; " + (
+                "the experiment was charged" if charged else "the experiment was not charged")
+        except _MeasurementFailed:  # the record has the detail
+            failed, error = True, FAILED_TEXT
         self._ledger.observe(name, present)
         if new_check is not None and present is not None:
             self._check = new_check
         result = ToolResult(
             name, actions if isinstance(actions, tuple) else (), present, tuple(done),
-            tuple(seen), shown_reads, self._ledger.status, error,
-            measurement_failed=failed, charged=charged)
+            tuple(seen), shown_reads, self._ledger.status, error and clean_error(error),
+            measurement_failed=failed, charged=charged,
+            repeated=self._failed_measurements > failures)
         self._events.append("experiment", {
             "tool": tool, "result": result,
             "seconds": round(time.monotonic() - started, 3)})
-        if fault:
-            self._fault(name, fault)
         return result
 
+    def _registered(self, name: str, hypotheses: tuple, predictions: tuple) -> HypothesisLedger:
+        """The ledger with these entries. The present one stays as it is, so a
+        request that is turned back leaves nothing behind."""
+        ledger = copying.deepcopy(self._ledger)
+        for number, new in enumerate(hypotheses):
+            known = ledger.hypotheses
+            if new.id in known and known[new.id] != new:
+                raise _Invalid(
+                    f"hypotheses[{number}].id: already registered with other content; "
+                    "allowed: an id not yet in use (in use: "
+                    f"{', '.join(known)}), or the registered content unchanged")
+            if new.replaces is not None and new.replaces not in known:
+                raise _Invalid(f"hypotheses[{number}].replaces: unknown id, "
+                               f"allowed: a registered id ({', '.join(known) or 'none yet'})")
+            ledger.add(new)
+        for number, prediction in enumerate(predictions):
+            if prediction.hypothesis_id not in ledger.hypotheses:
+                raise _Invalid(
+                    f"predictions[{number}].hypothesis_id: unknown id, allowed: a registered id "
+                    f"({', '.join(ledger.hypotheses) or 'none yet'})")
+        try:
+            ledger.predict(name, predictions)
+        except ValueError:
+            raise _Invalid("predictions: two for the same hypothesis or for two with "
+                           "the same verdict and remedy, allowed: one") from None
+        return ledger
+
     def _validate(self, actions: tuple, reads: tuple, check: SymptomCheck | None) -> None:
-        for number, action in enumerate(actions, 1):
-            problem = action_problem(action, self._case)
-            if action.call is not None:
-                problem = _path_problem(action.call.path, self._case) or problem
-            if problem:
-                raise _Invalid(f"action {number}: {problem}")
-        for path in reads:
-            _get(path, self._case)
-        for number, step in enumerate(check.steps if check else ()):
+        for number, action in enumerate(actions):
+            if problem := _action_problem(action, self._case):
+                raise _Invalid(f"action {number + 1} of {len(actions)}, {problem}")
+        for number, path in enumerate(reads):
+            if problem := _path_problem(path, self._case):
+                raise _Invalid(f"reads[{number}]: {problem}")
+        if check is None:
+            raise _Invalid("no symptom check yet; use check_symptom first")
+        for number, step in enumerate(check.steps):
             if problem := _path_problem(step.path, self._case):
-                raise _Invalid(f"check step {number}: {problem}")
+                raise _Invalid(f"check.steps[{number}].path: {problem}")
+        if problems := check_problems(check):
+            raise _Invalid(f"check.{problems[0]}")
 
     def _measure(
-        self, name: str, actions: tuple, reads: tuple, check: SymptomCheck | None,
+        self, name: str, actions: tuple, reads: tuple, check: SymptomCheck,
         done: list, seen: list, shown_reads: dict,
     ) -> tuple[bool | None, str | None]:
         """Run on a fresh copy and, if that fails, once more on another one."""
@@ -442,7 +499,7 @@ class ArmToolbox:
                 for kept in (done, seen, shown_reads):
                     kept.clear()
                 if last:
-                    raise
+                    raise _MeasurementFailed(str(error)) from error
         raise AssertionError("unreachable")
 
     def _note_failure(self, name: str, attempt: int, trouble: str) -> None:
@@ -452,7 +509,7 @@ class ArmToolbox:
             "repeated": attempt < ATTEMPTS})
 
     def _run(
-        self, copy: Any, actions: tuple, reads: tuple, check: SymptomCheck | None,
+        self, copy: Any, actions: tuple, reads: tuple, check: SymptomCheck,
         done: list, seen: list, shown_reads: dict, last: bool,
     ) -> tuple[bool | None, str | None]:
         config = [a for a in actions if a.tag is Tag.CONFIG]
@@ -468,8 +525,6 @@ class ArmToolbox:
             if not last and (trouble := _broken(reply)):
                 raise _MeasurementFailed(f"read {path}: {trouble}")
             shown_reads[path] = visible(copy, reply)  # broken twice: shown as it is
-        if check is None:
-            return None, "no symptom check yet; use check_symptom first"
         full = []
         for number, step in enumerate(check.steps):
             reply = copy.request(step.method, step.path, step.body)
@@ -479,8 +534,8 @@ class ArmToolbox:
             seen.append(visible(copy, reply))
         try:
             return evaluate(check, full), None
-        except CheckError as problem:
-            return None, f"the check cannot be evaluated: {problem}"
+        except CheckError:
+            return None, f"the check ran but cannot be evaluated: check.{unreadable(check, full)}"
 
     def _apply(self, copy: Any, actions: Sequence[Action], total: int, done: list) -> str | None:
         """Apply until one fails. Config actions always come first."""
@@ -504,8 +559,28 @@ class ArmToolbox:
             # The arm sees no detail; the raw record has every answer.
             raise _MeasurementFailed("the user data could not be read") from error
 
-    def _copy(self, name: str, attempt: int) -> Any:
-        return _RecordedCopy(self._lab, self._raw, name, attempt)
+    @contextmanager
+    def _copy(self, name: str, attempt: int) -> Iterator[Any]:
+        """A fresh copy whose raw traffic is kept, whatever happens. If it does not
+        start, also not at the second try, the run ends: no arm did that."""
+        for start in range(1, ATTEMPTS + 1):
+            context = self._lab.fresh_copy()
+            try:
+                copy = context.__enter__()
+                break
+            except EnvironmentFault as error:
+                self._events.append("fault", {"during": name, "detail": str(error)})
+                if start == ATTEMPTS:
+                    raise self._abort("environment_fault", f"no copy starts: {error}") from error
+        try:
+            yield copy
+        except BaseException:
+            self._raw.append("copy", {"for": name, "attempt": attempt, "requests": copy.records})
+            if not context.__exit__(*sys.exc_info()):
+                raise
+        else:
+            self._raw.append("copy", {"for": name, "attempt": attempt, "requests": copy.records})
+            context.__exit__(None, None, None)
 
     def _open(self) -> None:
         if self._aborted:
@@ -530,33 +605,10 @@ class ArmToolbox:
             self._events.append("refused", {"tool": tool, "reason": str(error)})
             raise
 
-    def _fault(self, name: str, error: Exception) -> None:
-        self._faults += 1
-        self._events.append("fault", {"during": name, "detail": str(error)})
-        if self._faults >= MAX_FAULTS:
-            raise self._abort("environment_fault", f"{self._faults} faults") from error
-
     def _abort(self, reason: str, detail: str) -> RunAborted:
         self._aborted = RunAborted(reason, detail)
         self._events.append("abort", {"reason": reason, "detail": detail})
         return self._aborted
-
-
-class _RecordedCopy:
-    """A fresh copy whose raw traffic is kept, whatever happens."""
-
-    def __init__(self, lab: SeededLab, raw: SafeRecord, name: str, attempt: int) -> None:
-        self._context, self._raw = lab.fresh_copy(), raw
-        self._name, self._attempt = name, attempt
-
-    def __enter__(self) -> Any:
-        self._copy = self._context.__enter__()
-        return self._copy
-
-    def __exit__(self, *exc: Any) -> Any:
-        self._raw.append("copy", {
-            "for": self._name, "attempt": self._attempt, "requests": self._copy.records})
-        return self._context.__exit__(*exc)
 
 
 def _changes(copy: Any, before: Mapping[str, Any], after: Mapping[str, Any]) -> Any:
@@ -570,18 +622,35 @@ def _changes(copy: Any, before: Mapping[str, Any], after: Mapping[str, Any]) -> 
 
 
 def _path_problem(path: str, case: Case) -> str | None:
-    if not isinstance(path, str) or not re.fullmatch(r"[!-~]+", path) or "#" in path:
-        return "percent-encode spaces, '#' and special characters in the path"
+    if problem := path_problem(path):
+        return problem
     plain = unquote(path.split("?")[0])
     try:
         return action_problem(Action.api("POST", plain), case)
-    except ValueError as error:
-        return str(error)
+    except ValueError:
+        return "wrong form, allowed: a path relative to the API root"
+
+
+def _action_problem(action: Action, case: Case) -> str | None:
+    """`core.action_problem` with the field and what is allowed."""
+    if action.call is not None:
+        problem = _path_problem(action.call.path, case)
+        return problem and f"call.path: {problem}"
+    problem = action_problem(action, case)
+    if problem and action.tag is Tag.VERSION:
+        allowed = [v for v in case.available_versions if v != case.installed_version]
+        return f"value: {problem}, allowed: {', '.join(allowed)}"
+    if problem and action.name not in case.server_settings:
+        return f"name: {problem}, allowed: {', '.join(case.server_settings)}"
+    if problem:
+        return f"value: {problem}, allowed: another value"
+    return None
 
 
 def _get(path: Any, case: Case) -> ApiCall:
+    path = with_slash(path)
     if problem := _path_problem(path, case):
-        raise _Invalid(problem)
+        raise _Invalid(f"path: {problem}")
     return ApiCall("GET", path)
 
 
@@ -606,17 +675,3 @@ def _plain(value: Any) -> Any:
         return to_json(tuple(value) if isinstance(value, (list, tuple)) else value)
     except TypeError:
         return repr(value)
-
-
-_H, _P, _R = tuple[Hypothesis, ...], tuple[Prediction, ...], tuple[str, ...]
-_PARAMETERS: dict[str, tuple[dict[str, Any], tuple[str, ...]]] = {
-    "read_state": ({"path": str}, ("path",)),
-    "check_symptom": ({"check": SymptomCheck, "hypotheses": _H}, ("check",)),
-    "try_actions": (
-        {"actions": tuple[Action, ...], "hypotheses": _H, "predictions": _P, "reads": _R},
-        ("actions",)),
-    "try_version_or_restart": (
-        {"step": Action, "config_actions": tuple[Action, ...], "hypotheses": _H,
-         "predictions": _P, "reads": _R}, ("step",)),
-    "propose_verdict": ({"proposal": Proposal}, ("proposal",)),
-}

@@ -7,7 +7,7 @@ from dataclasses import dataclass
 class Policy:
     experiments: int
     proposals: int
-    llm_calls: int  # hard cap on HTTP attempts per run, retries included
+    llm_calls: int  # hard cap on calls per run; retries after a server error are extra
     gated: bool
 
 

@@ -19,6 +19,10 @@ from .user_data import dump, is_content
 VERSIONS = ("2.3.0", "2.4.0")
 # 10:00 in New York, the same date in UTC, far from midnight in both.
 CLOCK = int(datetime(2026, 12, 16, 15, 0, tzinfo=timezone.utc).timestamp())
+# 09:00, 14:00, 21:00 and 23:30 of the same day in New York. In the evening UTC
+# is already one day ahead. Measured first, see runs/stage2/hours/.
+OTHER_CLOCKS = tuple(int(datetime(2026, 12, day, hour, minute, tzinfo=timezone.utc).timestamp())
+                     for day, hour, minute in ((16, 14, 0), (16, 19, 0), (17, 2, 0), (17, 4, 30)))
 SEED_CLOCK = CLOCK - 3600  # `seed` runs one hour earlier; same date
 
 
@@ -112,7 +116,7 @@ def _date_world(case_id, world):
         installed_version=VERSIONS[0], available_versions=VERSIONS,
         seed=_seed_dates(world), login=lambda app: app.login(dates.USER, dates.PASSWORD),
         open_page=_filter_page, dump=dump, is_content=is_content, probe=_probe_dates,
-        config=dates.config(world), clock_start=CLOCK)
+        config=dates.config(world), clock_start=CLOCK, other_clocks=OTHER_CLOCKS)
 
 
 WORLDS = {

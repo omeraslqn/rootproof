@@ -1,0 +1,34 @@
+===== case-qvte
+{'project': -2, 'view': 20, 'board': '/projects/-2/views/20', 'query': '', 'column': 15, 'other_column': 16, 'limit': 2, 'cards': [5, 6, 7, 8, 9, 10], 'healthy': {'board': '/projects/2/views/8', 'limited': 5, 'unlimited': 7, 'cards': [2, 3, 4]}, 'rule': {'limit': 2, 'view_filter': '', 'saved_filter': 'priority >= 3'}}
+* symptom status via missing key | charged True | exps 1 free 0 | present None | responses 1 | the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 1 after 'body' does not exist, allowed there: an existing key of an object
+* value via scalar | charged True | exps 2 free 0 | present None | responses 1 | the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 2 after 'body' does not exist, allowed there: nothing, the path must end before it
+* list length / keys | charged True | exps 3 free 0 | present None | responses 1 | the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 1 after 'body' does not exist, allowed there: an existing index of a list, or '*'
+* column keys | charged True | exps 4 free 0 | present None | responses 1 | the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 2 after 'body' does not exist, allowed there: an existing key of an object
+* oracle: first condition fine, op type error | charged True | exps 5 free 0 | present None | responses 1 | the check ran but cannot be evaluated: check.present_when: the operator cannot compare the value found with the expected one
+column {'id': 15, 'title': 'Doing', 'limit': 2, 'position': 200}
+* FREE EXPERIMENT: limit=0 then move | charged True | exps 6 free 0 | present None | responses 2 | the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 1 after 'body' does not exist, allowed there: an existing key of an object
+*   changed value read back | charged True | exps 7 free 0 | present None | responses 1 | the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 2 after 'body' does not exist, allowed there: nothing, the path must end before it
+* FREE EXPERIMENT: limit=100 then move | charged True | exps 8 free 0 | present None | responses 2 | the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 1 after 'body' does not exist, allowed there: an existing key of an object
+*   changed value read back | charged True | exps 9 free 0 | present None | responses 1 | the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 2 after 'body' does not exist, allowed there: nothing, the path must end before it
+hypotheses kept 200 ledger {}
+* after limit 0 | charged True | exps 10 free 0 | present None | responses 1 | the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 1 after 'body' does not exist, allowed there: an existing key of an object
+* after limit 1 | charged None | exps 10 free 0 | present None | responses 0 | no experiments left
+* after limit 2 | charged None | exps 10 free 0 | present None | responses 0 | no experiments left
+seed same True
+===== case-hzmo
+{'project': 3, 'view': 12, 'board': '/projects/3/views/12', 'query': '?filter=done%20%3D%20false', 'column': 9, 'other_column': 10, 'limit': 2, 'cards': [7, 8, 9, 10, 11], 'healthy': {'board': '/projects/2/views/8', 'limited': 5, 'unlimited': 7, 'cards': [2, 3, 4]}, 'rule': {'limit': 2, 'view_filter': '', 'saved_filter': ''}}
+* symptom status via missing key | charged True | exps 1 free 0 | present None | responses 1 | the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 1 after 'body' does not exist, allowed there: an existing key of an object
+* value via scalar | charged True | exps 2 free 0 | present None | responses 1 | the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 2 after 'body' does not exist, allowed there: nothing, the path must end before it
+* list length / keys | charged True | exps 3 free 0 | present None | responses 1 | the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 1 after 'body' does not exist, allowed there: an existing index of a list, or '*'
+* column keys | charged True | exps 4 free 0 | present None | responses 1 | the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 2 after 'body' does not exist, allowed there: an existing key of an object
+* oracle: first condition fine, op type error | charged True | exps 5 free 0 | present None | responses 1 | the check ran but cannot be evaluated: check.present_when: the operator cannot compare the value found with the expected one
+column {'id': 9, 'title': 'Doing', 'limit': 2, 'position': 200}
+* FREE EXPERIMENT: limit=0 then move | charged True | exps 6 free 0 | present None | responses 2 | the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 1 after 'body' does not exist, allowed there: an existing key of an object
+*   changed value read back | charged True | exps 7 free 0 | present None | responses 1 | the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 2 after 'body' does not exist, allowed there: nothing, the path must end before it
+* FREE EXPERIMENT: limit=100 then move | charged True | exps 8 free 0 | present None | responses 2 | the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 1 after 'body' does not exist, allowed there: an existing key of an object
+*   changed value read back | charged True | exps 9 free 0 | present None | responses 1 | the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 2 after 'body' does not exist, allowed there: nothing, the path must end before it
+hypotheses kept 200 ledger {}
+* after limit 0 | charged True | exps 10 free 0 | present None | responses 1 | the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 1 after 'body' does not exist, allowed there: an existing key of an object
+* after limit 1 | charged None | exps 10 free 0 | present None | responses 0 | no experiments left
+* after limit 2 | charged None | exps 10 free 0 | present None | responses 0 | no experiments left
+seed same True

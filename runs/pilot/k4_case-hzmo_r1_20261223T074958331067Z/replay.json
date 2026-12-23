@@ -1,0 +1,56 @@
+{
+ "case_id": "case-hzmo",
+ "installed_version": "2.3.0",
+ "clock": "2026-12-16T15:00:00Z",
+ "status": "completed",
+ "verdict": "NOT_PROVEN",
+ "proposal": {
+  "verdict": "NOT_PROVEN",
+  "hypotheses": [
+   {
+    "id": "h3",
+    "statement": "Version 2.3.0 has a bug in kanban view task filtering and bucket limits, fixed in version 2.4.0.",
+    "implies": "SOFTWARE_BUG",
+    "remedy": {
+     "actions": [
+      {
+       "kind": "VERSION",
+       "call": null,
+       "name": null,
+       "value": "2.4.0"
+      }
+     ]
+    },
+    "replaces": null
+   },
+   {
+    "id": "h4",
+    "statement": "The bucket limit is misconfigured.",
+    "implies": "MISCONFIGURATION",
+    "remedy": {
+     "actions": [
+      {
+       "kind": "API",
+       "call": {
+        "method": "POST",
+        "path": "/projects/3/views/12/buckets/9",
+        "body": {
+         "position": 200,
+         "title": "Doing",
+         "limit": 0
+        }
+       },
+       "name": null,
+       "value": null
+      }
+     ]
+    },
+    "replaces": null
+   }
+  ],
+  "chosen_id": "h3",
+  "rival_id": "h4",
+  "symptom_check": null
+ },
+ "expected": []
+}

@@ -136,7 +136,7 @@ def test_a_version_change(ready):
 
 # --- without copies ---------------------------------------------------------------
 
-STATE = {"/projects": {"summary": [{"id": 1, "title": "Shop\u202e\nplan"}]}}
+STATE = {"/projects": [{"id": 1, "title": "Shop\u202e\nplan"}]}
 CASE = Case("c", "It is broken.", "2.3.0", ("2.3.0", "2.4.0"), "2026-12-16T15:00:00Z",
             state=STATE, server_settings={"service.enabletotp": "true"})
 

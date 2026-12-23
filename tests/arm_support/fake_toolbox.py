@@ -15,15 +15,18 @@ To script something else, pass
     changes(actions) -> list                content of reads["data_changes"]
     rejections=[("GOAL",), ("VERDICT",)]    codes for the first, second proposal
 
-Budgets, hypothesis status, check evaluation and refusals follow the real tools.
-Paging notes, shortened bodies and environment faults are not imitated.
+Budgets, hypothesis status, check evaluation and refusals follow the real tools,
+and results have the real types. Here every experiment is charged, also one that
+the real tools turn back unrun. Paging notes, shortened bodies and failed
+measurements are not imitated.
 """
 
 from core import (
     FEEDBACK_TEXT, ActionKind, ApiCall, ApiResponse, Budget, BudgetExceeded, Case,
-    CheckCode, CheckError, ExperimentResult, GateFeedback, HypothesisLedger, Tag, action_problem,
+    CheckCode, CheckError, HypothesisLedger, Tag, action_problem,
     symptom_present,
 )
+from toolbox import ToolFeedback, ToolResult
 
 
 def demo_case() -> Case:
@@ -49,10 +52,10 @@ class FakeToolbox:
     def _from_state(self, call, actions):
         if call.method != "GET":
             return ApiResponse(200, {})
-        if call.path not in self.case.state:
-            return ApiResponse(404, {"message": "not found"})
-        body = self.case.state[call.path]
-        return ApiResponse(200, body.get("summary", body) if isinstance(body, dict) else body)
+        for path, body in self.case.state.items():
+            if path.lstrip("/") == call.path.lstrip("/"):
+                return ApiResponse(200, body)
+        return ApiResponse(404, {"message": "not found"})
 
     def _open(self):
         if self.finished:
@@ -126,8 +129,8 @@ class FakeToolbox:
         if new_check is not None and present is not None:
             self._check = new_check
         self.log.append((tool, actions, present, error))
-        return ExperimentResult(name, actions, present, tuple(done), tuple(seen), shown,
-                                self.ledger.status, error)
+        return ToolResult(name, actions, present, tuple(done), tuple(seen), shown,
+                          self.ledger.status, error)
 
     def propose_verdict(self, proposal):
         self._open()
@@ -144,4 +147,4 @@ class FakeToolbox:
             self.accepted = proposal
         self.finished = not codes or left == 0
         self.log.append(("propose_verdict", proposal, codes))
-        return GateFeedback(not codes, codes, tuple(FEEDBACK_TEXT[c] for c in codes), left)
+        return ToolFeedback(not codes, codes, tuple(FEEDBACK_TEXT[c] for c in codes), left)

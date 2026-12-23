@@ -1,0 +1,49 @@
+................................F....................................... [ 52%]
+..................................................................       [100%]
+=================================== FAILURES ===================================
+___________________ test_the_schema_probe_makes_one_request ____________________
+
+batch = <function batch.<locals>.go at 0x10cb29ee0>
+model = namespace(replies=[], requests=2, url='http://127.0.0.1:62162/v1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10c7a7860>
+tmp_path = PosixPath('/private/var/folders/xx/user/T/pytest-of-user/pytest-100/test_the_schema_probe_makes_on0')
+capsys = <_pytest.capture.CaptureFixture object at 0x10c7a57f0>
+
+    def test_the_schema_probe_makes_one_request(batch, model, monkeypatch, tmp_path, capsys):
+        monkeypatch.setattr("runner.__main__._environment", lambda: {"GEMINI_API_KEY": "none"})
+        monkeypatch.setattr("runner.__main__.LEDGER", tmp_path / "probe.jsonl")
+        monkeypatch.setattr("runner.__main__.CountingClient", lambda _, api_key, **options:
+                            CountingClient("local", base_url=model.url, **options))
+        call = {"id": "c", "type": "function", "function": {"name": "try_actions", "arguments": json.dumps(
+            {"actions": [{"kind": "API", "call": {"method": "POST", "path": "/labels", "body": {}}}]})}}
+        model.replies = [(200, {"role": "assistant", "content": "", "tool_calls": [call]}),
+                         (400, "unknown keyword anyOf")]
+        out = tmp_path / "probed"
+        assert main(["probe", "--out", str(out)]) == 0 and model.requests == 1
+        assert "arguments fit the schema" in capsys.readouterr().out
+        assert main(["probe", "--out", str(out)]) == 1 and model.requests == 2
+        assert "anyOf" in capsys.readouterr().err
+        assert attempts(out) == {}  # not a run
+>       assert len(read_record(out / "schema_probe.jsonl")) == 2
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_runner.py:428: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/private/var/folders/xx/user/T/pytest-of-user/pytest-100/test_the_schema_probe_makes_on0/probed/schema_probe.jsonl')
+
+    def read_record(path: Path) -> list[dict[str, Any]]:
+        """Read a record; reject missing or reordered lines.
+    
+        Lines cut off at the end cannot be noticed here: a finished run must end
+        with an "end" event, and readers must check for it.
+        """
+        events = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+>       if [e["seq"] for e in events] != list(range(len(events))):
+            ^^^^^^^^
+E       KeyError: 'seq'
+
+src/core/record.py:117: KeyError
+=========================== short test summary info ============================
+FAILED tests/test_runner.py::test_the_schema_probe_makes_one_request - KeyErr...
+1 failed, 137 passed in 51.95s

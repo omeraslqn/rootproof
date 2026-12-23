@@ -115,8 +115,7 @@ class _Names:
 
     def __init__(self, case: Case) -> None:
         self.titles: dict[Entity, str] = {}
-        for path, stored in case.state.items():
-            items = stored.get("summary") if isinstance(stored, Mapping) else None
+        for path, items in case.state.items():
             if path.startswith("/filters/"):
                 self._add("filter", [items])
             elif path == "/projects":

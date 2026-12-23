@@ -17,8 +17,8 @@ from core import (
 from gate import CodeGate
 from runner import POLICIES, Arm, DailyLimit, QuotaLedger, dummy_arm, run_batch
 from runner.__main__ import all_worlds, main
-from runner.batch import Refused, Settings, Slot, attempts, worst_case
-from runner.llm import CountingClient
+from runner.batch import Refused, Settings, Slot, attempts, own_action_failed, worst_case
+from runner.llm import BACKOFF_S, CountingClient
 from runner.quota import quota_day
 
 CASE = "case-rbyo"
@@ -203,7 +203,7 @@ def model():
 
 @pytest.fixture
 def batch(tmp_path, model, monkeypatch):
-    monkeypatch.setattr("llm.client.time.sleep", lambda _: None)
+    monkeypatch.setattr("runner.llm.BACKOFF_S", (0.0, 0.0, 0.0))
     clock = FakeClock()
     ledger = QuotaLedger(tmp_path / "quota" / "q.jsonl", clock, clock.sleep)
 
@@ -232,7 +232,7 @@ def test_a_model_run_is_fully_recorded(batch, model):
     end, start = run["end"], run["start"]
     assert end["verdict"] == "SOFTWARE_BUG" and end["leaks"] == []
     assert end["llm"] | {"waited_s": 0} == {
-        "cap": 1, "calls": 1, "input": 10, "output": 5, "thinking": 3, "total": 18,
+        "cap": 1, "calls": 1, "http_attempts": 1, "input": 10, "output": 5, "thinking": 3, "total": 18,
         "waited_s": 0, "cap_reached": False}
     assert start["frozen"]["model"] == MODEL and len(start["frozen"]["prompt_sha256"]) == 64
     assert start["frozen"]["policy"]["llm_calls"] == 1
@@ -302,14 +302,58 @@ def test_the_cap_ends_in_not_proven_and_is_reported(batch, model):
     assert model.requests == 25
 
 
-def test_retries_count_against_the_cap_and_the_day(batch, model):
-    model.replies = [(503, "busy"), (503, "busy")]
-    _, (run,) = batch("k4", one_call)
-    assert run["status"] == "completed" and run["end"]["llm"]["calls"] == 3
-    assert batch.ledger.used_today() == 3
-    model.replies = [(503, "busy")]
-    _, (run,) = batch("k3", one_call)  # one call only, so no retry
-    assert run["status"] == "llm_error" and batch.ledger.used_today() == 4
+def test_retries_are_part_of_the_reservation(batch, model):
+    held = []
+
+    def looks(case, tools, llm):
+        held.append(batch.ledger.reserved())
+        one_call(case, tools, llm)
+
+    batch("k3", looks), batch("k4", looks)
+    assert held == [4, 100]  # every call may need four attempts
+    batch.ledger.set_console_count(380, "test")
+    done, runs = batch("k4", looks, repeats=2)
+    assert not done and model.requests == 2  # 380 + 100 is not below 480
+
+
+def test_retries_count_against_the_day_but_not_against_the_cap(batch, model):
+    model.replies = [(503, "busy"), (500, "busy"), (529, "busy")]
+    _, (run,) = batch("k3", one_call)  # an arm with one call
+    end = run["end"]["llm"]
+    assert run["status"] == "completed" and (end["calls"], end["http_attempts"]) == (1, 4)
+    assert batch.ledger.used_today() == model.requests == 4 and batch.ledger.reserved() == 0
+
+
+def test_after_four_server_errors_the_run_can_be_repeated(batch, model):
+    model.replies = [(503, "busy")] * 4
+    _, (run,) = batch("k3", one_call)
+    assert run["status"] == "llm_error" and "503" in run["end"]["reason"]
+    assert run["end"]["verdict"] is None and batch.ledger.used_today() == 4
+    assert len(batch("k3", one_call)[1]) == 1  # only on request
+    _, runs = batch("k3", one_call, retry_failed=True)
+    assert [r["status"] for r in runs] == ["llm_error", "completed"]
+
+
+def test_retries_wait_longer_each_time_and_stop_at_the_daily_limit(tmp_path, model, monkeypatch):
+    pauses = []
+    monkeypatch.setattr("runner.llm.time.sleep", pauses.append)
+    ledger, _ = ledger_with(tmp_path)
+    client = CountingClient("local", base_url=model.url, ledger=ledger, run="r", cap=1)
+    model.replies = [(503, "busy")] * 3
+    assert client.chat([]).text == "ok"
+    assert pauses == list(BACKOFF_S) and pauses == sorted(set(pauses)) and len(pauses) == 3
+    ledger.set_console_count(478, "test")
+    model.replies = [(503, "busy")] * 4
+    client = CountingClient("local", base_url=model.url, ledger=ledger, run="r", cap=1)
+    with pytest.raises(DailyLimit):
+        client.chat([])
+    assert ledger.used_today() == 479 and client.calls == 1
+
+
+def test_a_quota_answer_during_the_retries_stops_the_batch(batch, model):
+    model.replies = [(503, "busy"), (429, "quota")]
+    done, (run,) = batch("k4", one_call, repeats=2)
+    assert not done and run["status"] == "quota" and model.requests == 2
 
 
 def test_a_gate_that_cannot_measure_leaves_no_result(batch):
@@ -320,7 +364,68 @@ def test_a_gate_that_cannot_measure_leaves_no_result(batch):
     _, runs = batch("k3", one_call, retry_failed=True)
     assert [r["status"] for r in runs] == ["gate_measurement", "completed"]
     assert runs[1]["start"]["repeats"] == [
-        {"run": runs[0]["folder"].name, "status": "gate_measurement"}]
+        {"run": runs[0]["folder"].name, "status": "gate_measurement",
+         "reason": runs[0]["end"]["reason"]}]
+
+
+def test_an_action_of_the_arm_that_always_breaks_is_a_result(batch):
+    """Otherwise --retry-failed would give the arm another chance."""
+    upload = Hypothesis("h2", "two", Verdict.MISCONFIGURATION,
+                        Remedy((Action.api("PUT", "/user/settings/avatar/upload", {}),)))
+    proposal = replace(PROPOSAL, verdict=Verdict.MISCONFIGURATION, chosen_id="h2", rival_id="h1",
+                       hypotheses=(PROPOSAL.hypotheses[0], upload))
+    arm = lambda case, tools, llm: tools.propose_verdict(proposal)  # noqa: E731
+    gate = lambda lab, rec: CodeGate(lab, rec, workers=3)  # noqa: E731
+    _, (run,) = batch("k3", arm, gate=gate)
+    assert (run["status"], run["end"]["verdict"]) == ("completed", "NOT_PROVEN")
+    assert run["end"]["own_action_failed"] is True
+    assert len(batch("k3", arm, gate=gate, retry_failed=True)[1]) == 1
+
+
+API = {"kind": "API"}
+
+
+@pytest.mark.parametrize("copies, own", [
+    ([("remedy", [API], [500]), ("remedy", [API], [500])], True),
+    ([("rival", [API, API], [200, 500]), ("rival", [API, API], [200, 500])], True),
+    ([("remedy", [API], []), ("remedy", [API], [])], True),  # no answer to the action
+    ([("remedy", [API, API], [500, 200]), ("remedy", [API, API], [200, 500])], False),
+    ([("remedy", [API], [500]), ("remedy", [API], None)], False),  # one copy never got there
+    ([("remedy", [API], [200]), ("remedy", [API], [200])], False),  # broke in the measurement
+    ([("remedy", [{"kind": "VERSION"}], []), ("remedy", [{"kind": "VERSION"}], [])], False),
+    ([("baseline", [], []), ("baseline", [], [])], False),
+    ([("remedy", [API], [500]), ("remedy", [API], [500]),
+      ("baseline", [], []), ("baseline", [], [])], False),
+    ([("remedy", [API], [500])], False),  # only once
+    ([("remedy", [API], [500]), ("remedy", [API], [500]),
+      ("arm_check_after", [API], [200]), ("arm_check_after", [API], [200])], True),
+])
+def test_whose_failure_a_lost_measurement_is(copies, own):
+    events = [{"type": "gate_copy", "data": {
+        "trial": trial, "repeat": 0, "actions": actions, "measurement_failed": "x",
+        **({} if statuses is None else
+           {"responses": [{"status": s, "body": {}} for s in statuses]})}}
+        for trial, actions, statuses in copies]
+    assert own_action_failed(events) is own
+    assert not own_action_failed([*events, {"type": "gate_start", "data": {}}])  # last one counts
+
+
+def test_the_schema_probe_makes_one_request(batch, model, monkeypatch, tmp_path, capsys):
+    monkeypatch.setattr("runner.__main__._environment", lambda: {"GEMINI_API_KEY": "none"})
+    monkeypatch.setattr("runner.__main__.LEDGER", tmp_path / "probe.jsonl")
+    monkeypatch.setattr("runner.__main__.CountingClient", lambda _, api_key, **options:
+                        CountingClient("local", base_url=model.url, **options))
+    call = {"id": "c", "type": "function", "function": {"name": "try_actions", "arguments": json.dumps(
+        {"actions": [{"kind": "API", "call": {"method": "POST", "path": "/labels", "body": {}}}]})}}
+    model.replies = [(200, {"role": "assistant", "content": "", "tool_calls": [call]}),
+                     (400, "unknown keyword anyOf")]
+    out = tmp_path / "probed"
+    assert main(["probe", "--out", str(out)]) == 0 and model.requests == 1
+    assert "arguments fit the schema" in capsys.readouterr().out
+    assert main(["probe", "--out", str(out)]) == 1 and model.requests == 2
+    assert "anyOf" in capsys.readouterr().err
+    assert attempts(out) == {}  # not a run
+    assert len((out / "schema_probe.jsonl").read_text().splitlines()) == 2
 
 
 def test_giving_up_after_an_unjudged_claim_is_not_a_result_either(batch):
@@ -334,7 +439,7 @@ def test_giving_up_after_an_unjudged_claim_is_not_a_result_either(batch):
 
 @pytest.mark.parametrize("ending", [None, Proposal(Verdict.NOT_PROVEN)])
 def test_a_model_error_hidden_by_the_arm_is_not_a_result(batch, model, ending):
-    model.replies = [(503, "busy")] * 3
+    model.replies = [(503, "busy")] * 4
 
     def hides(case, tools, llm):
         try:
@@ -349,7 +454,7 @@ def test_a_model_error_hidden_by_the_arm_is_not_a_result(batch, model, ending):
 
 
 def test_a_model_error_that_a_later_turn_made_good_is_forgotten(batch, model):
-    model.replies = [(503, "busy")] * 3
+    model.replies = [(503, "busy")] * 4
 
     def tries_again(case, tools, llm):
         try:
@@ -457,7 +562,7 @@ def test_model_tool_calls_run_through_the_toolbox(batch, model):
 
     _, (run,) = batch("k4", agent)
     assert outputs[0]["body"]["version"] == "v2.3.0"
-    assert "malformed" in outputs[1]["error"] and outputs[1]["budget_left"]["experiments"] == 9
+    assert "malformed" in outputs[1]["error"] and outputs[1]["budget_left"]["experiments"] == 10
     assert outputs[2]["accepted"] and run["end"]["verdict"] == "NOT_PROVEN"
     spans = [json.loads(line)["span"] for line in (run["folder"] / "spans.jsonl").open()]
     assert {s["context"]["trace_id"].removeprefix("0x") for s in spans} == {
@@ -482,6 +587,6 @@ def test_plan_counts_the_worst_case(tmp_path, capsys):
     plan = worst_case(["k1", "k2", "k3", "k4"], all_worlds(), 3, tmp_path / "none")
     assert {a: r["requests"] for a, r in plan.items()} == {"k1": 0, "k2": 15, "k3": 15, "k4": 375}
     assert main(["plan", "--out", str(tmp_path / "none")]) == 0
-    assert "at most 405 model requests" in capsys.readouterr().out
+    assert "at most 405 model requests without retries, 1620 if" in capsys.readouterr().out
     assert POLICIES["k1"].experiments == POLICIES["k4"].experiments
     assert POLICIES["k1"].proposals == POLICIES["k4"].proposals

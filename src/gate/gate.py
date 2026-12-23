@@ -8,6 +8,7 @@ Rules: docs/TASARIM.md, section 5.
 
 from __future__ import annotations
 
+import copy as copying
 import hashlib
 import json
 import threading
@@ -15,11 +16,12 @@ import time
 from collections.abc import Callable, Mapping
 from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import dataclass, replace
+from email.utils import parsedate_to_datetime
 from typing import Any
 
 from core.compare import (
-    content_changes, diff, field_name, group_parts, needed_actions, succeeded,
-    undeclared_changes,
+    ABSENT, content_changes, diff, field_name, group_parts, is_derived, needed_actions,
+    succeeded, undeclared_changes, with_field,
 )
 from core.logic import CheckError, HypothesisLedger, symptom_present
 from core.record import RunRecord, to_json
@@ -30,6 +32,7 @@ from core.types import (
 from core.world import Copy, Lab
 
 REPEATS = 3  # every repeat must agree; there is no majority vote
+CLOCK_TOLERANCE_S = 600
 ATTEMPTS = 2  # a failed measurement is repeated once on another fresh copy
 
 Actions = tuple[Action, ...]
@@ -39,13 +42,19 @@ Dump = Mapping[str, Any]
 @dataclass(frozen=True)
 class _Observation:
     """One fresh copy. When an action failed, nothing else was measured: a
-    failed action proves nothing and refutes nothing."""
+    failed action proves nothing and refutes nothing.
+
+    `refused`: the actions succeeded, but then the application itself refused,
+    twice, what the measurement needs (an archived project, for example). That
+    is a result about the remedy, though never "the symptom is gone".
+    """
 
     failed: frozenset[int]  # positions of the actions that did not succeed
     before: Dump | None = None
     configured: Dump | None = None  # after the config actions
     after: Dump | None = None  # after a version change or restart too
     probe: ProbeResult | None = None
+    refused: str = ""
 
     @property
     def valid(self) -> bool:
@@ -61,8 +70,10 @@ class _Observation:
         return self.valid and not self.probe.symptom_present and self.probe.goal_achieved
 
     def __str__(self) -> str:
-        if not self.valid:
+        if self.failed:
             return f"failed actions {sorted(self.failed)}"
+        if not self.valid:
+            return f"refused: {self.refused}"
         p = self.probe
         return (f"symptom={p.symptom_present} goal={p.goal_achieved} "
                 f"rule={p.rule_intact} healthy={p.healthy_ok}")
@@ -82,6 +93,8 @@ class _Watched:
     def __init__(self, copy: Copy) -> None:
         self._copy = copy
         self.trouble = ""
+        self.refusal = ""  # the latest answer, if it was a lasting kind of "no"
+        self.date = ""
 
     def request(self, method: str, path: str, body: Any = None) -> Any:
         try:
@@ -90,6 +103,10 @@ class _Watched:
             self.trouble = self.trouble or f"{type(error).__name__}: {error}"
             raise
         self.trouble = self.trouble or _broken(reply)
+        no = 400 <= reply.status < 500 and reply.status not in (401, 408, 429)
+        self.refusal = f"{method} {path} -> HTTP {reply.status}" if no else ""
+        headers = getattr(reply, "headers", None) or {}
+        self.date = next((v for k, v in headers.items() if k.lower() == "date"), "")
         return reply
 
     def apply(self, action: Action) -> ApiResponse | None:
@@ -179,47 +196,81 @@ class CodeGate:
         if proposal.symptom_check:
             self._compare_arm_check(proposal.symptom_check, remedy)
 
+        # First everything an arm may be told: is the remedy enough, and clean?
+        # None of it depends on the proposed verdict or on a verdict control.
         baseline = self._trial("baseline", ())
         check(CheckCode.SYMPTOM_BEFORE,
               all(o.symptom and o.probe.healthy_ok for o in baseline), baseline)
+        rivals = self._trial("rival", rival)
+        changes_server = _changes_server(rival, case)
+        # A rival after which the application refuses to be measured proves nothing.
+        check(CheckCode.RIVAL,
+              all(o.valid and (changes_server or o.before != o.after) for o in rivals), rivals)
+        treated = self._trial("remedy", remedy)
+        check(CheckCode.ACTIONS, all(not o.failed for o in treated), treated)
+        result = GateResult(verdict, tuple(checks))
+        if any(o.failed for o in treated):
+            return result  # nothing was measured that the other checks could use
+
+        upgraded = self._trial("version", newer)
+        outcome = self._rival_outcome(verdict, rival, rivals)
+        result = replace(
+            result, rival_outcome=outcome,
+            migration_effect=diff(upgraded[0].configured, upgraded[0].after),
+            remedy_changes=diff(treated[0].before, treated[0].after))
+        check(CheckCode.GOAL, all(o.valid and o.probe.goal_achieved for o in treated), treated)
+        if not all(o.valid for o in treated):
+            damage = {k for o in treated for k in self._damage(o, remedy)}
+            check(CheckCode.DATA, not damage, sorted(damage)[:20])
+            return replace(result, checks=tuple(checks), changed_fields=_names(damage))
+        check(CheckCode.SYMPTOM_AFTER, all(not o.symptom for o in treated), treated)
+
+        works = all(o.cured for o in treated)
+        later: Trial = []
+        if works and (times := self._lab.world.other_clocks):
+            at = {t: self._start("remedy", remedy, REPEATS, clock=t) for t in times}
+            seen = [(t, f.result()) for t, futures in at.items() for f in futures]
+            check(CheckCode.OTHER_TIMES,
+                  all(o.cured and o.probe.healthy_ok for _, o in seen),
+                  [f"{t}: {o}" for t, o in seen])
+            later = [o for _, o in seen if o.valid]
+        needed, extra = remedy, ()
+        if works:
+            needed = needed_actions(Remedy(remedy), self._failing, self._cures)
+            extra = _without(remedy, needed)
+        # Without its extra steps the remedy must be just as clean.
+        core = self._trial("needed", needed)
+        both = [(o, remedy) for o in treated + later] + [(o, needed) for o in core]
+        rule_intact = all(o.probe.rule_intact for o, _ in both)
+        check(CheckCode.HEALTHY, all(o.probe.healthy_ok for o in treated + core), treated)
+        damage = {k for o, actions in both for k in self._damage(o, actions)}
+        check(CheckCode.DATA, not damage, sorted(damage)[:20])
+
+        useless, unneeded = [], set()
+        if works:  # otherwise GOAL or SYMPTOM_AFTER has failed: nothing can be "needed"
+            migrated = set.intersection(*(set(diff(o.configured, o.after)) for o in upgraded))
+            replaceable = [needed]
+            for action in extra:
+                swapped = self._swapped(remedy, needed, action)
+                if swapped is None:
+                    useless.append(action)
+                    break  # one is enough to reject
+                replaceable.append(swapped)
+            if not useless:
+                unneeded = self._unneeded_changes(remedy, replaceable, migrated) - damage
+            check(CheckCode.MINIMAL, not useless and not unneeded,
+                  [a.signature for a in useless] + sorted(unneeded))
+
+        # From here on the controls that decide between verdicts. An arm only
+        # hears VERDICT, and only if nothing above has failed.
+        check(CheckCode.RULE, rule_intact, treated)
         restarted = self._trial("restart", restart)
         check(CheckCode.RESTART_ONLY, all(o.symptom for o in restarted), restarted)
-        upgraded = self._trial("version", newer)
         if verdict is Verdict.SOFTWARE_BUG:
             gone = all(o.valid and not o.symptom for o in upgraded)
             check(CheckCode.VERSION_ONLY, gone, upgraded)
         else:
             check(CheckCode.VERSION_ONLY, all(o.symptom for o in upgraded), upgraded)
-
-        rivals = self._trial("rival", rival)
-        changes_server = _changes_server(rival, case)
-        check(CheckCode.RIVAL,
-              all(o.valid and (changes_server or o.before != o.after) for o in rivals), rivals)
-        outcome = self._rival_outcome(verdict, rival, rivals)
-
-        treated = self._trial("remedy", remedy)
-        check(CheckCode.ACTIONS, all(o.valid for o in treated), treated)
-        result = GateResult(
-            verdict, tuple(checks), rival_outcome=outcome,
-            migration_effect=diff(upgraded[0].configured, upgraded[0].after))
-        if not all(o.valid for o in treated):
-            return result  # nothing was measured that the other checks could use
-
-        check(CheckCode.SYMPTOM_AFTER, all(not o.symptom for o in treated), treated)
-        check(CheckCode.GOAL, all(o.probe.goal_achieved for o in treated), treated)
-        needed = remedy
-        if all(o.cured for o in treated):
-            needed = needed_actions(Remedy(remedy), self._failing, self._cures)
-        # Without its unneeded steps the remedy must be just as clean.
-        core = self._trial("needed", needed)
-        both = [(o, remedy) for o in treated] + [(o, needed) for o in core]
-        check(CheckCode.RULE, all(o.probe.rule_intact for o, _ in both), treated)
-        check(CheckCode.HEALTHY, all(o.probe.healthy_ok for o, _ in both), treated)
-        damage = {k for o, actions in both for k in self._damage(o, actions)}
-        check(CheckCode.DATA, not damage, sorted(damage)[:20])
-
-        unneeded = set(Remedy(remedy).components()) - set(Remedy(needed).components())
-        check(CheckCode.MINIMAL, not unneeded, sorted(unneeded))
         parts = group_parts(Remedy(needed), self._runs)
         self._log("gate_parts", {"needed": needed, "parts": parts})
         if verdict is Verdict.TWO_CAUSES:
@@ -234,12 +285,8 @@ class CodeGate:
             tags = [{a.tag for a in part} for part in parts]
             check(CheckCode.PARTS, tags == [{only}], f"{len(parts)} parts")
 
-        spare = list(remedy)
-        for action in needed:
-            spare.remove(action)
-        result = replace(result, checks=tuple(checks), spare_actions=tuple(spare),
-                         remedy_changes=diff(treated[0].before, treated[0].after),
-                         changed_fields=tuple(sorted({field_name(k) for k in damage})))
+        result = replace(result, checks=tuple(checks), spare_actions=extra,
+                         changed_fields=_names(damage), unneeded_fields=_names(unneeded))
         if result.accepted and self._lab.world.recurs:
             result = self._with_durability(result, remedy, parts, newer)
         return result
@@ -259,11 +306,94 @@ class CodeGate:
         return (o.cured and o.probe.rule_intact and o.probe.healthy_ok
                 and not self._damage(o, actions))
 
+    def _swapped(self, remedy: Actions, needed: Actions, extra: Action) -> Actions | None:
+        """The needed steps with one of them replaced by `extra`, if that is a
+        clean cure without any superfluous step. Then the extra step is just
+        another way to do the same thing."""
+        for i in range(len(needed)):
+            rest = needed[:i] + needed[i + 1 :]
+            left = _without(remedy, (*rest, extra))
+            option = _without(remedy, left)
+            if self._every("swapped", option, lambda o: self._clean_cure(o, option)):
+                if needed_actions(Remedy(option), self._failing, self._cures) == option:
+                    return option
+        return None
+
+    def _unneeded_changes(
+        self, remedy: Actions, options: list[Actions], migrated: set[str]
+    ) -> set[str]:
+        """Changed fields that no trial shows to be needed. An API that wants
+        whole objects back names every field, so being named in a request does
+        not make a change necessary. Whatever cannot be traced counts as
+        unneeded. `options` are the needed steps and their replacements."""
+        traced: set[str] = set()
+        unneeded: set[str] = set()
+        for actions in options:
+            changes = self._changes(actions, migrated)
+            traced |= changes.keys()
+            created = {k for k, change in changes.items() if change[0] == ABSENT}
+            if created:
+                unneeded |= created & self._beyond_bare_creation(actions)
+            trials = {}
+            for key in changes.keys() - created:
+                trials[key] = with_field(actions, key, changes[key][0])
+                self._start("without_change", trials[key], 1)
+            unneeded |= {key for key, option in trials.items()
+                         if not self._shown_needed(key, option, key in migrated)}
+        return unneeded | (self._changes(remedy, migrated).keys() - traced)
+
+    def _changes(self, actions: Actions, migrated: set[str]) -> dict[str, list[Any]]:
+        """Every difference on any copy, except what views display and what the
+        version change alone does as well."""
+        found: dict[str, list[Any]] = {}
+        moves = any(a.tag is Tag.VERSION for a in actions)
+        for o in self._trial("needed", actions):
+            late = {k: [o.before.get(k, ABSENT), change[1]]
+                    for k, change in diff(o.configured, o.after).items()
+                    if not (moves and k in migrated)}
+            found = {**late, **diff(o.before, o.configured), **found}
+        return {k: change for k, change in found.items() if not is_derived(k)}
+
+    def _shown_needed(self, key: str, option: Actions, migrated: bool) -> bool:
+        """With the field measurably back at its original value, and nothing
+        else wrong, the remedy no longer works."""
+        def fails(o: _Observation) -> bool:
+            if not o.valid:
+                return False
+            ends = [o.configured] if migrated else [o.configured, o.after]
+            back = all(d.get(key, ABSENT) == o.before.get(key, ABSENT) for d in ends)
+            return back and not (o.cured and o.probe.rule_intact and o.probe.healthy_ok)
+
+        return self._every("without_change", option, fails)
+
+    def _beyond_bare_creation(self, actions: Actions) -> set[str]:
+        """What differs once every request field that the remedy can do without
+        is left out of the steps. A new object has no original value to go back
+        to, so it is compared with the barest one that still works."""
+        full = self._trial("needed", actions)
+        if any(a.call and a.call.body and not _has_fields(a) for a in actions):
+            return {k for o in full for k in o.after}  # a list cannot be taken apart
+        bare = actions
+        for i, action in enumerate(actions):
+            for name in action.call.body if _has_fields(action) else ():
+                body = {n: v for n, v in bare[i].call.body.items() if n != name}
+                shorter = Action.api(action.call.method, action.call.path, body)
+                option = (*bare[:i], shorter, *bare[i + 1 :])
+                if self._every("bare_creation", option,
+                               lambda o, a=option: self._clean_cure(o, a)):
+                    bare = option
+        if bare == actions:
+            return set()
+        least = self._trial("bare_creation", bare)
+        # The moment of creation differs between any two copies.
+        return {k for a in full for b in least for k in diff(a.after, b.after)
+                if not k.endswith(".created")}
+
     def _rival_outcome(
         self, verdict: Verdict, actions: Actions, trial: Trial
     ) -> RivalOutcome | None:
         if not all(o.valid for o in trial):
-            return None
+            return None  # RIVAL has failed
         if all(o.symptom for o in trial):
             return RivalOutcome.NO_EFFECT
         clean = {self._clean_cure(o, actions) for o in trial}
@@ -305,12 +435,14 @@ class CodeGate:
 
     # --- measurements -------------------------------------------------------
 
-    def _start(self, name: str, actions: Actions, count: int) -> list[Future[_Observation]]:
+    def _start(
+        self, name: str, actions: Actions, count: int, clock: int | None = None
+    ) -> list[Future[_Observation]]:
         """Make sure `count` copies of this trial are running or done. The same
         actions are measured once per proposal, whatever the trial is called."""
-        trial = self._trials.setdefault(_key(actions), [])
+        trial = self._trials.setdefault(_key(actions) + str(clock or ""), [])
         for repeat in range(len(trial), count):
-            trial.append(self._pool.submit(self._measure, name, repeat, actions))
+            trial.append(self._pool.submit(self._measure, name, repeat, actions, clock))
         return trial
 
     def _trial(self, name: str, actions: Actions) -> Trial:
@@ -330,9 +462,11 @@ class CodeGate:
         return self._every("without_some", actions, lambda o: o.cured)
 
     def _runs(self, actions: Actions) -> bool:
-        return self._every("runs_alone", actions, lambda o: o.valid)
+        return self._every("runs_alone", actions, lambda o: not o.failed)
 
-    def _measure(self, name: str, repeat: int, actions: Actions) -> _Observation:
+    def _measure(
+        self, name: str, repeat: int, actions: Actions, clock: int | None
+    ) -> _Observation:
         world = self._lab.world
 
         def measure(copy: _Watched, note: dict[str, Any]) -> _Observation:
@@ -350,10 +484,19 @@ class CodeGate:
             after = world.dump(copy)
             configured = after if configured is None else configured
             note["configured"], note["after"] = self._keep(configured), self._keep(after)
+            seen.update(before=before, configured=configured, after=after)
             note["probe"] = probe = world.probe(copy, self._lab.refs)
             return _Observation(frozenset(), before, configured, after, probe)
 
-        return self._on_fresh_copy(name, repeat, actions, measure)
+        def refused(answer: str) -> _Observation | None:
+            """Only actions can make the application refuse; an untouched or
+            merely restarted copy that refuses is a failed measurement."""
+            if seen and any(a.tag is Tag.CONFIG for a in actions):
+                return _Observation(frozenset(), refused=answer, **seen)
+            return None
+
+        seen: dict[str, Dump] = {}
+        return self._on_fresh_copy(name, repeat, actions, measure, clock, refused)
 
     def _returns(self, actions: Actions) -> bool:
         """Whether the symptom comes back on any cured copy in normal use."""
@@ -387,27 +530,42 @@ class CodeGate:
 
     def _on_fresh_copy(
         self, trial: str, repeat: int, actions: Actions,
-        measure: Callable[[_Watched, dict[str, Any]], Any],
+        measure: Callable[[_Watched, dict[str, Any]], Any], clock: int | None = None,
+        refused: Callable[[str], Any] = lambda answer: None,
     ) -> Any:
         """Run `measure` on a fresh copy, and once more on another one if the
-        measurement failed. Every attempt is recorded."""
-        trouble = ""
+        measurement failed. Every attempt is recorded. `refused` may turn a
+        measurement that ended twice in the same refusal into a result."""
+        lab, trouble, refusals = self._lab, "", []
+        if clock is not None:
+            lab = copying.copy(lab)
+            lab.world = replace(lab.world, clock_start=clock)
         for attempt in range(1, ATTEMPTS + 1):
             with self._lock:
                 self.copies += 1
             note: dict[str, Any] = {
                 "trial": trial, "repeat": repeat, "attempt": attempt, "actions": actions}
-            result = None
+            result = copy = None
             try:
-                with self._lab.fresh_copy() as real:
+                with lab.fresh_copy() as real:
                     copy = _Watched(real)
                     result = measure(copy, note)
+                    if clock is not None:
+                        note["clock"], note["server_date"] = clock, copy.date
+                        started = parsedate_to_datetime(copy.date).timestamp()
+                        if not 0 <= started - clock < CLOCK_TOLERANCE_S:
+                            raise RuntimeError("the copy does not run at the wanted time")
                 trouble = copy.trouble
             except Exception as error:  # whatever went wrong, nothing was measured
                 trouble = f"{type(error).__name__}: {error}"
+                if copy is not None and copy.refusal and not copy.trouble:
+                    refusals.append(copy.refusal)
             note["measurement_failed"] = trouble or None
             self._log("gate_copy", note)
             if not trouble:
+                return result
+        if len(refusals) == ATTEMPTS and len(set(refusals)) == 1:
+            if (result := refused(refusals[0])) is not None:
                 return result
         raise MeasurementFailed(f"{trial}, copy {repeat + 1}: {trouble}")
 
@@ -433,6 +591,20 @@ class CodeGate:
 def _ordered(actions: Actions) -> Actions:
     """Config first, then the version change."""
     return tuple(sorted(actions, key=lambda a: a.tag is Tag.VERSION))
+
+
+def _without(actions: Actions, taken: Actions) -> Actions:
+    """`actions` minus `taken`, in order; a repeated action counts each time."""
+    left = list(taken)
+    return tuple(a for a in actions if a not in left or left.remove(a))
+
+
+def _has_fields(action: Action) -> bool:
+    return action.call is not None and isinstance(action.call.body, Mapping)
+
+
+def _names(keys: set[str]) -> tuple[str, ...]:
+    return tuple(sorted({field_name(k) for k in keys}))
 
 
 def _key(actions: Actions) -> str:

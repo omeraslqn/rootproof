@@ -59,8 +59,9 @@ both parts together if neither was enough.
 contradicts one, drop it, or register a new one with "replaces" and test that. \
 Do not defend a refuted explanation. symptom_present null means that nothing was \
 measured: read "error", correct the request and repeat it. measurement_failed true means \
-that the environment failed: the result is evidence for nothing and changes no \
-hypothesis. charged false means that the experiment was given back.
+that the measurement failed, also in an automatic rerun: the result is evidence \
+for nothing and changes no hypothesis, but the experiment is charged. Your own \
+request may be the reason, so check it before you repeat it.
 6. Look at "data_changes" after your remedy. If it lists a field you did not \
 mean to change, send the object complete. Consider whether the remedy corrects \
 the cause or only hides the symptom, and whether ordinary use would bring the \
@@ -92,14 +93,17 @@ PROMPTS = {
     "establishes, or NOT_PROVEN.",
     "no_experiments": "No experiments are left. Propose what the recorded evidence "
     "establishes, or NOT_PROVEN.",
-    "rejected": "The gate rejected this proposal. Investigate the reasons it gives with the "
+    "rejected": "The gate rejected this proposal. 'failed' lists the checks that did not pass; "
+    "OTHER_TIMES means that the remedy does not hold at another time of day. "
+    "'unneeded_fields', if present, names parts the remedy does not need, and "
+    "'changed_fields' names unwanted data changes. Investigate the reasons it gives with the "
     "remaining experiments before you propose again. If they cannot be resolved, propose "
     "NOT_PROVEN.",
     "gate_measurement": "The gate's measurement failed. This is no evidence for or against "
     "your proposal, and the proposal was given back. You may send it again.",
-    "experiment_measurement": "The measurement failed. This is no evidence, and no hypothesis "
-    "changes status because of it.",
-    "given_back": "The experiment was given back.",
+    "experiment_measurement": "The measurement failed, also in an automatic rerun. This is "
+    "no evidence, and no hypothesis changes status because of it. The experiment was charged.",
+    "not_charged": "This request was not charged.",
     "tool_failed": "The tool failed, so there is no result. The answer may have been too large: "
     "ask for less, for example a single object or a narrower query.",
     "one_experiment": "Not run and not charged: only one experiment per reply. Read the "
@@ -203,7 +207,7 @@ class _Agent:
         if result.get("measurement_failed") is True:
             notices.append(PROMPTS["experiment_measurement"])
         if result.get("charged") is False:
-            notices.append(PROMPTS["given_back"])
+            notices.append(PROMPTS["not_charged"])
         if left <= LAST_CALLS:
             notices.append(PROMPTS["last_replies"])
         elif self.budget.get("experiments") == 0:

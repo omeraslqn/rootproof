@@ -1,0 +1,10 @@
+* version typed False 1 {} | action 1 of 1, value: received "9.9", allowed: 2.4.0 (this version is not available). Nothing was measured or registered; the experiment was not charged 
+   json False 1 | action 1 of 1, value: received "9.9", allowed: 2.4.0 (this version is not available). Nothing was measured or registered; the experiment was not charged
+* setting name typed False 1 {} | action 1 of 1, name: received "no.such", allowed: service.timezone, service.enablecaldav, service.enablelinksharing, service.enabletaskattachments, service.enabletaskcomments, service.enabletotp (unknown server setting). Nothing was measured or registered; the experiment was not charged 
+   json False 1 | action 1 of 1, name: received "no.such", allowed: service.timezone, service.enablecaldav, service.enablelinksharing, service.enabletaskattachments, service.enabletaskcomments, service.enabletotp (unknown server setting). Nothing was measured or registered; the experiment was not charged
+* path typed False 1 {} | action 1 of 1, call.path: received "/a b", allowed: a path with spaces, '#' and special characters percent-encoded. Nothing was measured or registered; the experiment was not charged 
+   json False 1 | malformed request: actions[0].call.path: received "/a b", allowed: a path with spaces, '#' and special characters percent-encoded. Nothing was measured or registered; the experiment was not charged
+typed charged sequence [False, False, False, False, False, False, False, False, False, False, True, True] {'experiments': 3, 'proposals': 0, 'reads': 0, 'faults': 0, 'failed_measurements': 0, 'turned_back': 12, 'unjudged_proposals': 0}
+json charged sequence [False, False, False, False, False, False, False, False, False, False, True, True] {'experiments': 3, 'proposals': 0, 'reads': 0, 'faults': 0, 'failed_measurements': 0, 'turned_back': 12, 'unjudged_proposals': 0}
+no check yet: False no symptom check yet; use check_symptom first. Nothing was measured or registered; the experiment was not charged {}
+raw copies for that: 0

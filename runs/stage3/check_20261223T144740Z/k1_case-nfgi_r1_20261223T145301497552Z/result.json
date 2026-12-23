@@ -1,0 +1,30 @@
+{
+ "run": "check_20261223T144740Z/k1_case-nfgi_r1_20261223T145301497552Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "MISCONFIGURATION",
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 5,
+  "proposals": 1,
+  "reads": 5,
+  "failed_measurements": 0,
+  "turned_back": 0,
+  "unjudged_proposals": 0
+ },
+ "llm": {
+  "cap": 0,
+  "calls": 0,
+  "cap_reached": false
+ },
+ "gate_copies": 27,
+ "trace": {
+  "target": "none",
+  "trace_id": null,
+  "spans": []
+ },
+ "seed_sha256_after": "cb2c0349e03b3d1dc54e1160b51c4d04ccb544f90110ad19e945e811774b5c7f",
+ "leaks": [],
+ "seconds": 9.34,
+ "reply": "About your report: \"My task for today is not in the filter.\"\n\nThe cause is a setting or the way something is set up, not a fault that a newer version removes.\n\nWhat to do:\n1. Change timezone of your user profile from \"UTC\" to \"America/New_York\".\n\nWhat else changed on the copy:\n- In \"Due today\", the task \"Call the venue\" is now listed.\n\nWhat we measured, through the API on copies of your data, not in a browser:\n- The problem appeared on every untouched copy.\n- With the steps above it was gone on every copy.\n- What you were trying to do then worked.\n- The rule you ran into stayed the same and was still enforced.\n- Your content was unchanged, and no setting changed besides the ones named.\n- Unrelated examples kept working.\n- Restarting alone did not help.\n- The newer version alone did not remove the problem.\n\nWhether the solution lasts was not measured.\n"
+}

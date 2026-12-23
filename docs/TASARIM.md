@@ -95,6 +95,7 @@ Bağımsız kopyalar aynı anda çalışır (en çok 4). Üç kopya kuralı ayn�
 - Ölçüm yeni bir taze kopyada **bir kez** yinelenir; iki girişim de kayda geçer (`attempt`, `measurement_failed`).
 - Yine olmazsa öneri hiç yargılanmaz: tek kalan denetim `MEASUREMENT` olur, hüküm kullanıcıya ulaşmaz. `GateResult.measurement_failed` doğruysa araç katmanı öneri hakkını geri verir (`Budget.refund_proposal`) ve art arda iadeyi sınırlar; sonsuz deneme olmasın.
 - Çarenin bir API eylemindeki 5xx de ölçüm hatasıdır, kolun hatası sayılmaz: Vikunja veritabanı meşgulken arada 500 döndürüyor (ÇALIŞTIRILDI, 300 eklemede 3, `runs/stage1/http500/`). Sunucunun açılmasını engelleyen ayar ise başarısız eylemdir (`ACTIONS` veya `RIVAL`).
+- Eylemler başarılı olduktan sonra uygulamanın kendisi iki kopyada da aynı 4xx ile reddediyorsa (ör. arşivlenmiş proje), bu ölçüm hatası değil çarenin sonucudur: `GOAL` veya `DATA` kalır. Belirti hiçbir zaman "yok" sayılmaz.
 - Kalıcılık ölçülemezse hüküm değişmez, `NOT_TESTED` yazılır.
 
 ### Gereksiz eylemler
@@ -122,11 +123,12 @@ Parçalar, gereksiz eylemler atıldıktan **sonra** sayılır (`compare.needed_a
 | `RULE` | `remedy`: `rule_intact` 3/3, aşağıdaki tanımla |
 | `DATA` | `remedy`: `content_changes` ve `undeclared_changes` boş |
 | `HEALTHY` | `remedy`: sağlıklı örnekler 3/3 çalışıyor |
-| `MINIMAL` | ayıklamada hiçbir değişiklik türü tümüyle atılmadı |
+| `MINIMAL` | gereksiz eylem ve gereksiz alan değişikliği yok; tanım aşağıda |
+| `OTHER_TIMES` | `World.other_clocks` varsa: çare aynı günün o saatlerinde de 3/3 temiz çalışıyor |
 | `RIVAL` | rakip çare gerçek: eylemleri 2xx ve sonuçta `dump`, sunucu ayarı veya sürüm kurulu durumdan farklı |
 | `RESTART_ONLY` | `restart`: belirti 3/3 sürüyor |
 
-`RIVAL` neden yalnız `dump`'a bakmaz: PLAN "rakip çare de deneniyor" diyor; sunucu ayarını değiştirmek gerçek bir denemedir ama veri dökümünde görünmeyebilir. Etkisiz rakip (aynı ayar değeri, aynı sürüm, değişmeyen veri) yine geçersizdir. Bu, yönetici kararıdır.
+`RIVAL` neden yalnız `dump`'a bakmaz: PLAN "rakip çare de deneniyor" diyor; sunucu ayarını değiştirmek gerçek bir denemedir ama veri dökümünde görünmeyebilir. Etkisiz rakip (aynı ayar değeri, aynı sürüm, değişmeyen veri) ve uygulandıktan sonra uygulamanın ölçümü reddettiği rakip (ör. arşivlenen proje) geçersizdir. Bu, yönetici kararıdır.
 
 ### Kural (`RULE`) nedir
 Eşli dünyalar aynı işlevi kullanır; hiçbir tanım hüküm içermez.
@@ -146,7 +148,22 @@ Kural çareden önce de bozuk olabilir ve bu durum dünya 1 ile 2 arasında fark
 - Karşılaştırma CONFIG eylemlerinin öncesi ve sonrasıdır; geçişin etkisi çareye yazılmaz. İçerik ayrıca sürüm değişiminden sonra da denetlenir.
 - Tam alan dökümü beş kopyada denendi: doğru çarelerde ve yeniden başlatmada sıfır yanlış alarm (ÇALIŞTIRILDI, `runs/design_check/fullfields_*.txt`; ilk dosya betik hatasıdır).
 
-**Gereksiz tekrarlar.** Aynı türün gereksiz tekrarları da ayıklanır. Atılanlar `spare_actions` ile, bütün `remedy_changes` farkıyla birlikte inceleyene gösterilir, ama ret nedeni olmaz. Neden: Dünya 2'de **tek** gizli kartı taşımak yeter (ÇALIŞTIRILDI); ret nedeni olsaydı PLAN'daki "kartları çıkar" çaresi de reddedilirdi.
+### Gereksiz değişiklik (`MINIMAL`)
+Yönetici kararı, denetim bulguları E1 ve E2 üzerine. Eskiden gereksiz tekrarlar yalnız inceleyene gösteriliyordu; artık reddedilir.
+- **Eylem:** ayıklamada atılan her eylem ret nedenidir. Tek istisna: eylem, gerekli bir eylemin **yerine geçebiliyorsa** (yerine konunca da çare temiz ve gereksizsiz çalışıyorsa) kabul edilir ve `spare_actions` içinde yazılır. Dünya 2'de iki gizli kartı taşımak bu yüzden geçer; açık kartları Done'a sürüklemek, ilgisiz panoyu değiştirmek veya 24 görevin sırasını karıştırmak geçmez.
+- İstisna eylem türüne bakmaz: Dünya 3'te tanımlayıcı + konum + 2.4.0 da kabul edilir, çünkü konum ile 2.4.0 birbirinin yerine geçer.
+- Son durumu değiştirmeyen fazladan adım da gereksizdir (saati önce Tokyo, sonra New York yapmak): ret.
+- **Alan:** gövdede adı geçmek yetmez, çünkü API nesnenin tamamını geri ister. Üç kopyanın ölçülen bütün farkı alınır; her alan eski değeriyle gönderilip çare 3 kopyada yeniden denenir. Alan ancak ölçülen değeri gerçekten eskisine döndüğünde **ve** çare o zaman çalışmadığında gerekli sayılır. Yoksa ret; ileti alanın adını yazar (`unneeded_fields`). Gereksiz eylemin adı yazılmaz, hangi parçanın yettiğini söylerdi.
+- Eski değerine döndürülemeyen veya izlenemeyen değişiklik de rettir; hiçbir fark sessizce atlanmaz. Muaf olan yalnız görünümün gösterdiği listeler (`.cards`, `.shown`), `version` denemesinde de görülen geçiş etkisi, yeni nesnenin `created` anı ve `DATA` ile zaten reddedilen alanlardır.
+- Yeni açılan nesnenin eski değeri yoktur. Gövdesinden, çare onsuz da çalışıyorsa her alan çıkarılır; bu en yalın çarenin sonucundan farklı olan alan gereksizdir (ör. yeni sütuna konan sınır).
+- Vikunja alan adlarında büyük/küçük harf ayırmaz; kapı da ayırmaz. Bir değişikliği yalnız gövdenin en üst düzeyindeki ad bildirir, iç içe geçen ad bildirmez (yeniden denetim bulgusu E1b).
+- Sınır: dökümün içermediği veri (`IGNORED_FIELDS`, ekip, paylaşım, ek dosya) alan düzeyinde görülmez; onu değiştiren ayrı eylem ise gereksiz eylem olarak reddedilir.
+
+### Başka saatler (`OTHER_TIMES`)
+Dünya 4 ve 5, New York 09.00, 14.00, 21.00 ve 23.30'da da ölçülür (`World.other_clocks`). Önce 9 saat ölçüldü (ÇALIŞTIRILDI, `runs/stage2/hours/`, her hücre 3 kopya): iki doğru çare her saatte çalışıyor. Dünya 5'te sunucuyu Karachi yapmak UTC günü değişince (19.30 ve sonrası) bozuluyor; artık reddedilir.
+- İlk etki ölçümü geçince hemen, hüküm kontrollerinden bağımsız ölçülür. Bu yüzden iletisi hükmün doğru olduğunu söylemez. Belirti, amaç ve sağlıklı örnek `OTHER_TIMES`, kural gizli `RULE`, veri `DATA` içinde sayılır.
+- Bu saatlerde yalnız çare ölçülür; Dünya 5'in şikâyeti akşam zaten başka görünüyor.
+- Kapı saati `lab` kopyasındaki `world.clock_start` ile değiştirir ve sunucunun `Date` başlığıyla doğrular; tutmazsa `MEASUREMENT`.
 
 ### Hükme özel
 
@@ -185,6 +202,7 @@ Sınır 3 belirtiyi kaldırmadığı için sahte çare olarak kullanılmaz. Dün
 ### Ret yanıtı
 Kola yalnız `GateFeedback` gider: genel kodlar ve kalan öneri hakkı.
 - `RULE` ve bütün hüküm kontrolleri tek `VERDICT` koduna iner. `VERDICT` yalnız başka hiçbir denetim kalmadıysa söylenir. Böylece etkisiz bir çare dünya 1 ve 2'de aynı yanıtı alır.
+- Denetim sırası: biçim, eylemler, etki (başka saatler dahil), temizlik (`DATA`, `MINIMAL`), en son gizli kontroller. Aynı çare ve rakip, üç hükmün hepsinde aynı görünür yanıtı alır; kol çaresinin yetmediğini veya kirli olduğunu öğrenir, hükmünün doğru olduğunu öğrenmez. `tests/test_gate.py` ve `scripts/verify_gate.py` bunu denetler.
 - `DATA` kalırsa ileti, çarenin değiştirdiği alanların adını da yazar (`GateResult.changed_fields`, ör. `project.position`). Bu yalnız kolun kendi isteğini anlatır, hüküm hakkında bir şey söylemez.
 - Ölçülen değer, rakibin sonucu ve hangi hükmün geçeceği söylenmez. Öneri hakkı 2'dir; üç kesin hükmü sırayla denemeye yetmez.
 
@@ -274,13 +292,13 @@ Payda her zaman 15 (veya belirtilen sayı). Sonuçsuz koşu doğru sayılmaz.
 | Future AGI izi | K2, K3, K4'ün 45 koşusunda her LLM çağrısının iz kimliği var ve iz Future AGI tarafında bulundu |
 | Kol karşılaştırması | dört kol için doğru, yanlış ulaşan, KANITLANMADI, deney, kapı kopyası, LLM çağrısı |
 
-15 koşu 5 dünyanın 3 tekrarıdır, 15 bağımsız örnek değildir. K1 belirlenimci olduğundan tekrarları yeni bilgi taşımaz. Yüzde veya istatistiksel anlamlılık iddiası kurulmaz. İnceleyene gösterilen `spare_actions` sayısı da raporlanır.
+15 koşu 5 dünyanın 3 tekrarıdır, 15 bağımsız örnek değildir. K1 belirlenimci olduğundan tekrarları yeni bilgi taşımaz. Yüzde veya istatistiksel anlamlılık iddiası kurulmaz. Kabul edilen `spare_actions` sayısı da raporlanır.
 
 ## 11. PLAN'daki çelişki ve boşluklar
 
 **Yönetici veya kullanıcı kararı gerekenler**
 1. **K1 yalıtımı.** Bu tasarımı yazan alt ajanın bağlamına, yönetici oturumundaki PLAN metninin bir bölümü (dünya 1, 2 ve kısmen 3'ün cevapları dahil) kendiliğinden kopyalandı. Aynı oturumdan açılan K1 yazarında da olursa "cevapları görmedi" denemez. Öneri: K1 yazarı, bu talimatın geçmediği ayrı ve temiz bir oturumda açılsın.
-2. **Gereksiz tekrarlar ret nedeni değil, uyarı.** Gerekçe bölüm 5'te. Ret istenirse Dünya 2'nin beklenen çaresi "tek kart taşı" olur.
+2. **Gereksiz değişiklikler reddedilir** (yönetici kararı, bölüm 5 `MINIMAL`). Birbirinin yerine geçen adımlar istisnadır; Dünya 2'nin "kartları çıkar" çaresi geçer.
 3. **YANLIŞ AYAR ile İKİ NEDEN çakışıyor.** İki ayar düzeltmesi birlikte gerekiyorsa PLAN'daki iki tanım da tutar. Seçilen yorum: tek parça YANLIŞ AYAR, birbirinden bağımsız iki parça İKİ NEDEN. Buna göre iki nedenin birinin yazılım hatası olması gerekmez. Kullanıcı "biri mutlaka yazılım" demek istiyorsa kural değişir.
 
 **Tasarımda çözülenler**

@@ -223,6 +223,9 @@ class Score:
             self.warnings.append(text)
         if run.end and run.end["seed_sha256_after"] != run.start["seed_sha256"]:
             self.warnings.append(f"{run.end_at}: the untouched data changed")
+        for before in run.start.get("repeats", ()):
+            if not (self.batch / before["run"]).is_dir():
+                self.warnings.append(f"{run.folder}: the failed run {before['run']} is gone")
         if run.end.get("leaks"):
             self.warnings.append(f"{run.end_at}: leak scan findings {run.end['leaks']}")
 
@@ -308,7 +311,10 @@ class Score:
                    [f"{r.end_at} ({r.status})" for r in broken]),
             Number("runs that repeat a failed one", len(reruns), len(everything),
                    [f"{_where(r.folder, 1)} after " + ", ".join(
-                       p["status"] for p in r.start["repeats"]) for r in reruns]),
+                       f"{p['run']} ({p['status']}: {p.get('reason', 'no reason recorded')})"
+                       for p in r.start["repeats"]) for r in reruns]),
+            Number("not proven because an action of the proposal always failed", len(own := [
+                r.end_at for r in done if r.end.get("own_action_failed")]), total, own),
             Number("wrong definite claims by the arm, rejected ones included", len(wrong_claims),
                    sum(c.definite for r in everything for c in r.claims), wrong_claims),
             Number(UNREAD, len(unread := self.unread_claims(everything)), None, unread),
@@ -322,7 +328,7 @@ class Score:
             total_of("failed measurements in experiments and reads",
                      lambda r: r.end["counts"].get("failed_measurements")),
             total_of("gate copies", lambda r: r.end["gate_copies"]),
-            total_of("model requests", lambda r: r.end["llm"]["calls"]),
+            total_of("model requests", lambda r: r.end["llm"].get("http_attempts", r.end["llm"]["calls"])),
             total_of("model tokens", lambda r: r.end["llm"].get("total")),
             total_of("seconds", lambda r: r.end["seconds"]),
             Number("call cap reached, so not proven", len(cap := [

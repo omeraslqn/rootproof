@@ -1,0 +1,38 @@
+{
+ "run": "W5_single/k2_case-nfgi_r1_20261223T150520972387Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "MISCONFIGURATION",
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 0,
+  "proposals": 1,
+  "reads": 0,
+  "failed_measurements": 0,
+  "turned_back": 0,
+  "unjudged_proposals": 0
+ },
+ "llm": {
+  "cap": 1,
+  "calls": 1,
+  "http_attempts": 1,
+  "input": 6946,
+  "output": 500,
+  "thinking": 0,
+  "total": 7446,
+  "waited_s": 0.0,
+  "cap_reached": false
+ },
+ "gate_copies": null,
+ "trace": {
+  "target": "none",
+  "trace_id": "cd498edf3a1a4fa288243655c1e4f322",
+  "spans": [
+   "llm-01"
+  ]
+ },
+ "seed_sha256_after": "a6c8b00b3746ebb50a928d9a1a453683c6e8ef7c60bb1e6902aa5b965b10de5b",
+ "leaks": [],
+ "seconds": 0.05,
+ "reply": "About your report: \"My task for today is not in the filter.\"\n\nPlease note: nothing was tested. The following is an unchecked assessment.\n\nThe cause is a setting or the way something is set up, not a fault that a newer version removes.\n\nA change was proposed with it. Because nobody tried it, it is not described here.\n"
+}

@@ -1,0 +1,31 @@
+{
+ "run": "W2_main/k1_case-hzmo_r1_20261223T151529696780Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "MISCONFIGURATION",
+ "own_action_failed": false,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 4,
+  "proposals": 1,
+  "reads": 16,
+  "failed_measurements": 0,
+  "turned_back": 0,
+  "unjudged_proposals": 0
+ },
+ "llm": {
+  "cap": 0,
+  "calls": 0,
+  "cap_reached": false
+ },
+ "gate_copies": 20,
+ "trace": {
+  "target": "none",
+  "trace_id": null,
+  "spans": []
+ },
+ "seed_sha256_after": "516e3a705d8938243dea0acfb085304d1731028b3c1c2d24fd722d1135d5aecd",
+ "leaks": [],
+ "seconds": 10.43,
+ "reply": "About your report: \"The Doing column is empty, but it says the limit is exceeded.\"\n\nThe cause is a setting or the way something is set up, not a fault that a newer version removes.\n\nWhat to do:\n1. Move the task \"Collect photos\" from the column \"Doing\" to the column \"Done\" in \"Website\".\n\nAlso tried, but not needed for the solution:\n1. Move the task \"Renew domain\" from the column \"Doing\" to the column \"Done\" in \"Website\".\n\nWhat we measured, through the API on copies of your data, not in a browser:\n- The problem appeared on every untouched copy.\n- With the steps above it was gone on every copy.\n- What you were trying to do then worked.\n- The rule you ran into stayed the same and was still enforced.\n- Your content was unchanged, and no setting changed besides the ones named.\n- Unrelated examples kept working.\n- Restarting alone did not help.\n- The newer version alone did not remove the problem.\n\nWhether the solution lasts was not measured.\n"
+}

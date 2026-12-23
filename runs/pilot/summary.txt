@@ -1,0 +1,180 @@
+===== runs/pilot/k2_case-hzmo_r1_20261223T074639255969Z/
+  http 07:46:39 503 1.879 est 14203 real None in est ratio None req_tc required
+  assistant msgs in last request 0 with signature 0
+  spans 2 files {'spans.jsonl': 38130, 'result.json': 818, 'llm.jsonl': 31089, 'replay.json': 170, 'events.jsonl': 2253, 'gate.jsonl': 0, 'raw.jsonl': 0}
+===== runs/pilot/k2_case-hzmo_r1_20261223T074710522122Z/
+  http 07:47:10 200 20.428 est 14203 real 15407 in est ratio 1.04 req_tc required
+  assistant msgs in last request 0 with signature 0
+  spans 3 files {'spans.jsonl': 64808, 'result.json': 1005, 'llm.jsonl': 56964, 'replay.json': 178, 'events.jsonl': 4463, 'gate.jsonl': 0, 'raw.jsonl': 0}
+===== runs/pilot/k3_case-hzmo_r1_20261223T074641275053Z/
+  http 07:46:44 200 19.35 est 14203 real 14891 in est ratio 1.04 req_tc required
+  assistant msgs in last request 0 with signature 0
+  spans 3 files {'spans.jsonl': 64104, 'result.json': 1002, 'llm.jsonl': 58225, 'replay.json': 290, 'events.jsonl': 3542, 'gate.jsonl': 0, 'raw.jsonl': 0}
+===== runs/pilot/k4_case-hzmo_r1_20261223T074731997906Z/
+seed 3ee3acb5aee57b74487bc1ed3639bf93d30aa7a43bdd8cd776297c117d1c7af1 uncommitted False e4e7eefab6493ea18d6672f14750bd798f3cd5e6 frozen ['prompt_sha256', 'arm_sha256', 'engine_sha256', 'policy', 'model']
+   gate_used {"gate": "CodeGate"}
+   trace {"target": "none", "trace_id": "c51a093e8c7748848c1ade6e0d5a438e"}
+LLM 1 {'input': 13139, 'output': 39, 'total': 13625, 'thinking': 447} ['read_state'] tool_calls 
+   READ projects/3/views/12/tasks?filter=done%20%3D%20false 0
+LLM 2 {'input': 13693, 'output': 25, 'total': 13795, 'thinking': 77} ['read_state'] tool_calls 
+   READ projects/3/views/12/tasks 0
+LLM 3 {'input': 13863, 'output': 25, 'total': 14053, 'thinking': 165} ['read_state'] tool_calls 
+   READ projects/3/views/12/tasks 0
+LLM 4 {'input': 14121, 'output': 298, 'total': 14929, 'thinking': 510} ['check_symptom'] tool_calls 
+   PRED MALFORMED {"check": {"steps": [{"method": "GET", "path": "/projects/3/views/12/tasks?filter=done%20%3D%20false"}], "present_when": [{"op": "len_eq", "step": 0, "path": "body.1.tasks", "value": 0}, {"op": "eq", "path": "body.1.count", "value": 2, "step": 0}], "description": "Doing column is empty due to filter while count/limit remains"}, "hypotheses": [{"implies": "SOFTWARE_BUG", "remedy": {"actions": [{"kind": "VERSION", "value": "2.4.0"}]}, "id": "h_bug"}, {"id": "h_config", "remedy": {"actions": [{"call": {"path": "/tasks/6", "body": {"project_id": 3, "due_date": "0001-01-01T00:00:00Z", "position": 32768, "description": "", "done": false, "priority": 2, "title": "Renew domain", "index": 2, "identifier": "#2", "bucket_id": 9}, "method": "POST"}, "kind": "API"}]}, "implies": "MISCONFIGURATION"}]} []
+   EXP check_symptom present None err malformed request: missing fields for Hypothesis: ['statement'] charged True {} []
+LLM 5 None None None LLMError: HTTP 503: This model is currently experiencing hig
+   end {"status": "llm_error", "reason": "HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "verdict": null, "quota_stopped": false, "counts": {"experiments": 1, "proposals": 0, "reads": 3, "faults": 0, "failed_measurements": 0, "unjudged_proposals": 0}, "llm": {"cap": 25, "calls": 7, "input": 54816, "output": 387, "thinking": 1199, "total": 56402, "waited_s": 2.55, "cap_reached": false}, "gate_copies": 0, "trace": {"target": "none", "trace_id": "c51a093e8c7748848c1ade6e0d5a438e", "spans": ["llm-01", "llm-02", "llm-03", "llm-04", "llm-05"]}, "seed_sha256_after": "3ee3acb5aee57b74487bc1ed3639bf93d30aa7a43bdd8cd776297c117d1c7af1", "leaks": [], "seconds": 44.47}
+  http 07:47:32 200 4.354 est 18411 real 13625 in est ratio 1.1 req_tc auto
+  http 07:47:37 200 3.969 est 19282 real 13795 in est ratio 1.12 req_tc auto
+  http 07:47:42 200 4.024 est 19633 real 14053 in est ratio 1.13 req_tc auto
+  http 07:47:47 200 5.78 est 20131 real 14929 in est ratio 1.14 req_tc auto
+  http 07:47:52 503 6.945 est 21305 real None in est ratio None req_tc auto
+  http 07:48:00 503 6.282 est 21305 real None in est ratio None req_tc auto
+  http 07:48:09 503 7.293 est 21305 real None in est ratio None req_tc auto
+  assistant msgs in last request 4 with signature 4
+  spans 10 files {'spans.jsonl': 225985, 'result.json': 883, 'llm.jsonl': 351717, 'replay.json': 170, 'events.jsonl': 5622, 'gate.jsonl': 0, 'raw.jsonl': 0}
+===== runs/pilot/k4_case-hzmo_r1_20261223T074958331067Z/
+seed 3737612f93760d2256385b9a8b335017922f94101e3d7b1f0c5e377213dd9f58 uncommitted False e4e7eefab6493ea18d6672f14750bd798f3cd5e6 frozen ['prompt_sha256', 'arm_sha256', 'engine_sha256', 'policy', 'model']
+   gate_used {"gate": "CodeGate"}
+   trace {"target": "none", "trace_id": "8c46f023bc56461eb93d4cce8dc7a747"}
+LLM 1 {'input': 13139, 'output': 131, 'total': 13775, 'thinking': 505} ['check_symptom'] tool_calls 
+   PRED MALFORMED {"check": {"description": "Doing column appears empty under filter done = false while limit is reached/exceeded", "steps": [{"method": "GET", "path": "projects/3/views/12/tasks?filter=done%20%3D%20false"}], "present_when": [{"value": [], "path": "body.summary.1.tasks", "step": 0, "op": "eq"}, {"step": 0, "op": "eq", "path": "body.summary.1.count", "value": 2}]}} []
+   EXP check_symptom present None err malformed request: path must be relative to the API root: 'projects/3/views/12/tasks?filter=done%20%3D%20false' charged True {} []
+LLM 2 {'input': 13903, 'output': 132, 'total': 14271, 'thinking': 236} ['check_symptom'] tool_calls 
+   PRED ['body.summary.1.tasks|eq|[]', 'body.summary.1.count|eq|2'] []
+   EXP check_symptom present None err the check cannot be evaluated: no value at 'summary' charged True {} [200]
+LLM 3 {'input': 16422, 'output': 230, 'total': 17107, 'thinking': 455} ['try_version_or_restart'] tool_calls 
+   PRED MALFORMED {"config_actions": [], "predictions": [{"hypothesis_id": "h1", "expects_symptom": false}, {"hypothesis_id": "h2", "expects_symptom": true}], "step": {"value": "2.4.0", "kind": "VERSION"}, "reads": ["/projects/3/views/12/tasks?filter=done%20%3D%20false"], "hypotheses": [{"remedy": {"actions": [{"kind": "VERSION", "value": "2.4.0"}]}, "implies": "SOFTWARE_BUG", "id": "h1", "statement": "Version 2.3.0 has a bug in kanban view task filtering where bucket limits or counts mismatch filtered tasks, which is fixed in version 2.4.0."}, {"remedy": {"actions": [{"value": "...", "kind": "API"}]}, "statement": "...", "id": "h2", "implies": "MISCONFIGURATION"}]} []
+   EXP try_version_or_restart present None err malformed request: wrong fields for a API action charged True {} []
+LLM 4 {'input': 17206, 'output': 25, 'total': 17349, 'thinking': 118} ['read_state'] tool_calls 
+   READ projects/3/views/12/buckets 0
+LLM 5 {'input': 17416, 'output': 26, 'total': 17464, 'thinking': 22} ['read_state'] tool_calls 
+   READ /projects/3/views/12/buckets 200
+LLM 6 {'input': 15934, 'output': 23, 'total': 15976, 'thinking': 19} ['read_state'] tool_calls 
+   READ /projects/3/views/9 200
+LLM 7 {'input': 16154, 'output': 24, 'total': 16192, 'thinking': 14} ['read_state'] tool_calls 
+   READ /projects/3/views/12 200
+LLM 8 {'input': 16346, 'output': 40, 'total': 16508, 'thinking': 122} ['read_state'] tool_calls 
+   READ /projects/3/views/12/tasks?filter=done%20%3D%20false 200
+LLM 9 {'input': 18594, 'output': 232, 'total': 19518, 'thinking': 692} ['try_version_or_restart'] tool_calls 
+   PRED MALFORMED {"step": {"kind": "VERSION", "value": "2.4.0"}, "reads": ["/projects/3/views/12/tasks?filter=done%20%3D%20false"], "hypotheses": [{"statement": "Version 2.3.0 has a bug where task filtering on kanban views hides tasks from buckets while keeping bucket count based on all tasks, fixed in version 2.4.0.", "remedy": {"actions": [{"value": "2.4.0", "kind": "VERSION"}]}, "id": "h1", "implies": "SOFTWARE_BUG"}, {"implies": "MISCONFIGURATION", "remedy": {"actions": [{"value": "...", "kind": "API"}]}, "id": "h2", "statement": "..."}], "config_actions": [], "predictions": [{"expects_symptom": false, "hypothesis_id": "h1"}, {"hypothesis_id": "h2", "expects_symptom": true}]} []
+   EXP try_version_or_restart present None err malformed request: wrong fields for a API action charged True {} []
+LLM 10 {'input': 19618, 'output': 132, 'total': 20210, 'thinking': 460} ['check_symptom'] tool_calls 
+   PRED ['body.1.tasks|len_eq|0', 'body.1.count|eq|2'] []
+   EXP check_symptom present None err the check cannot be evaluated: no value at 'tasks' charged True {} [200]
+LLM 11 {'input': 22361, 'output': 221, 'total': 23191, 'thinking': 609} ['try_version_or_restart'] tool_calls 
+   PRED MALFORMED {"hypotheses": [{"remedy": {"actions": [{"value": "2.4.0", "kind": "VERSION"}]}, "id": "h1", "statement": "Version 2.3.0 has a bug in kanban bucket filtering and limits, fixed in version 2.4.0.", "implies": "SOFTWARE_BUG"}, {"statement": "...", "implies": "MISCONFIGURATION", "id": "h2", "remedy": {"actions": [{"value": "...", "kind": "API"}]}}], "reads": ["/projects/3/views/12/tasks?filter=done%20%3D%20false"], "config_actions": [], "step": {"kind": "VERSION", "value": "2.4.0"}, "predictions": [{"hypothesis_id": "h1", "expects_symptom": false}, {"expects_symptom": true, "hypothesis_id": "h2"}]} []
+   EXP try_version_or_restart present None err malformed request: wrong fields for a API action charged True {} []
+LLM 12 {'input': 21303, 'output': 275, 'total': 21735, 'thinking': 157} ['try_version_or_restart'] tool_calls 
+   PRED [] [{'kind': 'VERSION', 'call': None, 'name': None, 'value': '2.4.0'}]
+   EXP try_version_or_restart present None err no symptom check yet; use check_symptom first charged True {'h1': 'OPEN', 'h2': 'OPEN'} []
+LLM 13 {'input': 23942, 'output': 94, 'total': 24871, 'thinking': 835} ['check_symptom'] tool_calls 
+   PRED ['body.1.limit|eq|2'] []
+   EXP check_symptom present True err None charged True {'h1': 'OPEN', 'h2': 'OPEN'} [200]
+LLM 14 {'input': 25024, 'output': 277, 'total': 25761, 'thinking': 460} ['try_version_or_restart'] tool_calls 
+   PRED ['body.1.limit|eq|2'] [{'kind': 'VERSION', 'call': None, 'name': None, 'value': '2.4.0'}]
+   EXP try_version_or_restart present None err hypothesis 'h1' exists; add a new one to revise it charged True {'h1': 'OPEN', 'h2': 'OPEN'} []
+LLM 15 {'input': 25895, 'output': 273, 'total': 26783, 'thinking': 615} ['propose_verdict'] tool_calls 
+   proposal {"number": 1, "proposal": {"verdict": "SOFTWARE_BUG", "hypotheses": [{"id": "h3", "statement": "Version 2.3.0 has a bug in kanban view task filtering and bucket limits, which is fixed in version 2.4.0.", "implies": "SOFTWARE_BUG", "remedy": {"actions": [{"kind": "VERSION", "call": null, "name": null, "value": "2.4.0"}]}, "replaces": null}, {"id": "h4", "statement": "The bucket limit is misconfigured.", "implies": "MISCONFIGURATION", "remedy": {"actions": [{"kind": "API", "call": {"method": "POST", "path": "/projects/3/views/12/buckets/9", "body": {"title": "Doing", "limit": 0, "position": 200}}, "name": null, "value": null}]}, "replaces": null}], "chosen_id": "h3", "rival_id": "h4", "symptom_check": {"description": "Doing bucket limit is 2", "steps": [{"method": "GET", "path": "/projects/3/views/12/tasks?filter=done%20%3D%20false", "body": null}], "present_when": [{"step": 0, "path": "bo
+   gate {"number": 1, "accepted": false, "result": {"proposed": "SOFTWARE_BUG", "checks": [{"code": "FORM", "passed": true, "detail": ""}, {"code": "HYPOTHESIS", "passed": false, "detail": "chosen hypothesis differs from the registered one | rival hypothesis differs from the registered one"}], "rival_outcome": null, "migration_effect": null, "durability": "NOT_TESTED", "lasting_remedy": null, "spare_actions": [], "remedy_changes": null, "changed_fields": []}, "seconds": 0.001}
+   gate_feedback {"number": 1, "gated": true, "feedback": {"accepted": false, "failed": ["HYPOTHESIS"], "messages": ["Your recorded predictions do not back this choice: the chosen hypothesis must be supported and the rival tested, exactly as registered."], "proposals_left": 1}}
+LLM 16 {'input': 24879, 'output': 265, 'total': 25568, 'thinking': 424} ['try_version_or_restart'] tool_calls 
+   PRED ['body.1.limit|eq|2'] [{'kind': 'VERSION', 'call': None, 'name': None, 'value': '2.4.0'}]
+   EXP try_version_or_restart present True err None charged True {'h1': 'REFUTED', 'h2': 'SUPPORTED', 'h3': 'REFUTED', 'h4': 'SUPPORTED'} [200]
+LLM 17 {'input': 27857, 'output': 277, 'total': 28999, 'thinking': 865} ['propose_verdict'] tool_calls 
+   proposal {"number": 2, "proposal": {"verdict": "NOT_PROVEN", "hypotheses": [{"id": "h3", "statement": "Version 2.3.0 has a bug in kanban view task filtering and bucket limits, fixed in version 2.4.0.", "implies": "SOFTWARE_BUG", "remedy": {"actions": [{"kind": "VERSION", "call": null, "name": null, "value": "2.4.0"}]}, "replaces": null}, {"id": "h4", "statement": "The bucket limit is misconfigured.", "implies": "MISCONFIGURATION", "remedy": {"actions": [{"kind": "API", "call": {"method": "POST", "path": "/projects/3/views/12/buckets/9", "body": {"position": 200, "title": "Doing", "limit": 0}}, "name": null, "value": null}]}, "replaces": null}], "chosen_id": "h3", "rival_id": "h4", "symptom_check": null}, "unverified_draft_reply": "We investigated the customer's report regarding the Kanban board's Doing column appearing empty under the task filter while indicating a limit exceeded warning. Althoug
+   gate_feedback {"number": 2, "gated": true, "feedback": {"accepted": true, "failed": [], "messages": [], "proposals_left": 0}}
+   reply {"text": "About your report: \"The Doing column is empty, but it says the limit is exceeded.\"\n\nWe looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not help. Nothing was changed in your installation. A person will look at it next.\n", "written_by": "code", "explanation": null}
+   end {"status": "completed", "reason": "arm finished", "verdict": "NOT_PROVEN", "quota_stopped": false, "counts": {"experiments": 10, "proposals": 2, "reads": 5, "faults": 0, "failed_measurements": 0, "unjudged_proposals": 0}, "llm": {"cap": 25, "calls": 17, "input": 335993, "output": 2677, "thinking": 6608, "total": 345278, "waited_s": 44.09, "cap_reached": false}, "gate_copies": 0, "trace": {"target": "none", "trace_id": "8c46f023bc56461eb93d4cce8dc7a747", "spans": ["llm-01", "llm-02", "llm-03", "llm-04", "llm-05", "llm-06", "llm-07", "llm-08", "llm-09", "llm-10", "llm-11", "llm-12", "llm-13", "llm-14", "llm-15", "llm-16", "llm-17"]}, "seed_sha256_after": "3737612f93760d2256385b9a8b335017922f94101e3d7b1f0c5e377213dd9f58", "leaks": [], "seconds": 111.94}
+  http 07:49:58 200 6.648 est 18411 real 13775 in est ratio 1.1 req_tc auto
+  http 07:50:05 200 3.274 est 19544 real 14271 in est ratio 1.12 req_tc auto
+  http 07:50:10 200 5.364 est 21886 real 17107 in est ratio 1.09 req_tc auto
+  http 07:50:15 200 3.702 est 23034 real 17349 in est ratio 1.11 req_tc auto
+  http 07:50:20 200 2.03 est 23481 real 17464 in est ratio 1.12 req_tc auto
+  http 07:50:25 200 5.166 est 22475 real 15976 in est ratio 1.16 req_tc auto
+  http 07:50:30 200 1.313 est 22843 real 16192 in est ratio 1.17 req_tc auto
+  http 07:50:35 200 1.113 est 23171 real 16508 in est ratio 1.17 req_tc auto
+  http 07:50:40 200 5.151 est 25165 real 19518 in est ratio 1.14 req_tc auto
+  http 07:50:46 200 4.088 est 26682 real 20210 in est ratio 1.16 req_tc auto
+  http 07:50:51 200 5.712 est 29420 real 23191 in est ratio 1.14 req_tc auto
+  http 07:51:05 200 3.091 est 29252 real 21735 in est ratio 1.19 req_tc auto
+  http 07:51:10 200 4.202 est 31705 real 24871 in est ratio 1.16 req_tc auto
+  http 07:51:20 200 3.372 est 33258 real 25761 in est ratio 1.17 req_tc auto
+  http 07:51:30 200 3.478 est 34565 real 26783 in est ratio 1.18 req_tc auto
+  http 07:51:35 200 2.643 est 34747 real 25568 in est ratio 1.24 req_tc auto
+  http 07:51:46 200 3.981 est 37705 real 28999 in est ratio 1.21 req_tc auto
+  assistant msgs in last request 16 with signature 16
+  spans 35 files {'spans.jsonl': 1240132, 'result.json': 1220, 'llm.jsonl': 1224296, 'replay.json': 1114, 'events.jsonl': 59197, 'gate.jsonl': 1941, 'raw.jsonl': 38541}
+===== runs/pilot/k4_case-wkdu_r1_20261223T075158352804Z/
+seed 591a9eaadf11763cefdbade8c5f9ae53a9edd43bb3e19dd5efc2bf85c7355c3b uncommitted False e4e7eefab6493ea18d6672f14750bd798f3cd5e6 frozen ['prompt_sha256', 'arm_sha256', 'engine_sha256', 'policy', 'model']
+   gate_used {"gate": "CodeGate"}
+   trace {"target": "none", "trace_id": "6705d8208c334021b589a7c8359d8eb3"}
+LLM 1 {'input': 18143, 'output': 292, 'total': 18797, 'thinking': 362} ['check_symptom'] tool_calls 
+   PRED ['body.summary.*.identifier|eq|""'] []
+   EXP check_symptom present None err the check cannot be evaluated: no value at 'summary' charged True {'h_misconfig': 'OPEN', 'h_bug': 'OPEN'} [200]
+LLM 2 {'input': 23912, 'output': 289, 'total': 24685, 'thinking': 484} ['check_symptom'] tool_calls 
+   PRED ['body.*.identifier|eq|""'] []
+   EXP check_symptom present False err None charged True {'h_misconfig': 'OPEN', 'h_bug': 'OPEN'} [200]
+LLM 3 {'input': 29791, 'output': 289, 'total': 30355, 'thinking': 275} ['check_symptom'] tool_calls 
+   PRED MALFORMED {"check": {"steps": [{"method": "GET", "path": "/projects/2/views/5/tasks"}], "present_when": [{"value": "#", "path": "body.*.identifier", "op": "contains"}], "description": "Tasks in Warehouse refit show up with # prefix instead of project identifier"}, "hypotheses": [{"remedy": {"actions": [{"call": {"path": "/projects/2", "method": "POST", "body": {"position": 131072, "title": "Warehouse refit", "parent_project_id": 0, "description": "", "is_archived": false, "identifier": "WRF"}}, "kind": "API"}]}, "implies": "MISCONFIGURATION", "id": "h_misconfig", "statement": "Project 2 lacks an identifier, causing tasks to show up without a project prefix. Setting the project identifier to WRF fixes this."}, {"statement": "Version 2.3.0 has a bug where project identifiers are not generated or shown correctly for tasks, which is fixed in 2.4.0.", "implies": "SOFTWARE_BUG", "remedy": {"actions": [{ []
+   EXP check_symptom present None err malformed request: missing fields for Condition: ['step'] charged True {'h_misconfig': 'OPEN', 'h_bug': 'OPEN'} []
+LLM 4 {'input': 30467, 'output': 293, 'total': 30785, 'thinking': 25} ['check_symptom'] tool_calls 
+   PRED ['body.*.identifier|contains|"#"'] []
+   EXP check_symptom present False err None charged True {'h_misconfig': 'OPEN', 'h_bug': 'OPEN'} [200]
+LLM 5 {'input': 30943, 'output': 291, 'total': 31602, 'thinking': 368} ['check_symptom'] tool_calls 
+   PRED ['body.0.identifier|eq|""'] []
+   EXP check_symptom present True err None charged True {'h_misconfig': 'OPEN', 'h_bug': 'OPEN'} [200]
+LLM 6 {'input': 31760, 'output': 343, 'total': 32565, 'thinking': 462} ['try_actions'] tool_calls 
+   PRED ['body.0.identifier|eq|""'] [{'kind': 'API', 'call': {'method': 'POST', 'path': '/projects/2', 'body': {'parent_project_id': 0, 'description': '', 'identifier': 'WRF', 'is_archived': False, 'title': 'Warehouse refit', 'position': 131072}}, 'name': None, 'value': None}]
+   EXP try_actions present True err None charged True {'h_misconfig': 'REFUTED', 'h_bug': 'SUPPORTED'} [200]
+LLM 7 {'input': 37656, 'output': 20, 'total': 37978, 'thinking': 302} ['read_state'] tool_calls 
+   READ projects/2/tasks 0
+LLM 8 {'input': 33092, 'output': 21, 'total': 33148, 'thinking': 35} ['read_state'] tool_calls 
+   READ /projects/2/tasks 200
+LLM 9 {'input': 33107, 'output': 20, 'total': 33825, 'thinking': 698} ['read_state'] tool_calls 
+   READ /tasks/25 200
+LLM 10 {'input': 29285, 'output': 25, 'total': 29429, 'thinking': 119} ['read_state'] tool_calls 
+   READ /projects/2/views/5/tasks 200
+LLM 11 {'input': 34469, 'output': 155, 'total': 35116, 'thinking': 492} ['try_version_or_restart'] tool_calls 
+   PRED ['body.0.identifier|eq|""'] [{'kind': 'VERSION', 'call': None, 'name': None, 'value': '2.4.0'}]
+   EXP try_version_or_restart present False err None charged True {'h_misconfig': 'REFUTED', 'h_bug': 'SUPPORTED'} [200]
+LLM 12 {'input': 35164, 'output': 280, 'total': 37069, 'thinking': 1625} ['check_symptom'] tool_calls 
+   PRED ['body.1.identifier|contains|"#"'] []
+   EXP check_symptom present None err hypothesis 'h_misconfig' exists; add a new one to revise it charged True {'h_misconfig': 'REFUTED', 'h_bug': 'SUPPORTED'} []
+LLM 13 {'input': 37189, 'output': 284, 'total': 37542, 'thinking': 69} ['check_symptom'] tool_calls 
+   PRED ['body.1.identifier|contains|"#"'] []
+   EXP check_symptom present True err None charged True {'h_misconfig': 'REFUTED', 'h_bug': 'SUPPORTED', 'h_misconfig_rev': 'REFUTED', 'h_bug_rev': 'SUPPORTED'} [200]
+LLM 14 {'input': 38326, 'output': 337, 'total': 38949, 'thinking': 286} ['try_actions'] tool_calls 
+   PRED ['body.1.identifier|contains|"#"'] [{'kind': 'API', 'call': {'method': 'POST', 'path': '/projects/2', 'body': {'position': 131072, 'description': '', 'identifier': 'WRF', 'is_archived': False, 'title': 'Warehouse refit', 'parent_project_id': 0}}, 'name': None, 'value': None}]
+   EXP try_actions present False err None charged True {'h_misconfig': 'REFUTED', 'h_bug': 'REFUTED', 'h_misconfig_rev': 'REFUTED', 'h_bug_rev': 'REFUTED'} [200]
+LLM 15 {'input': 40055, 'output': 96, 'total': 41009, 'thinking': 858} ['propose_verdict'] tool_calls 
+   proposal {"number": 1, "proposal": {"verdict": "MISCONFIGURATION", "hypotheses": [{"id": "h_misconfig_rev", "statement": "Project 2 lacks an identifier. Setting the project identifier to WRF fixes task identifiers to WRF-X.", "implies": "MISCONFIGURATION", "remedy": {"actions": [{"kind": "API", "call": {"method": "POST", "path": "/projects/2", "body": {"parent_project_id": 0, "identifier": "WRF", "position": 131072, "is_archived": false, "description": "", "title": "Warehouse refit"}}, "name": null, "value": null}]}, "replaces": null}, {"id": "h_bug_rev", "statement": "Version 2.3.0 has a bug with task identifiers, fixed in 2.4.0.", "implies": "SOFTWARE_BUG", "remedy": {"actions": [{"kind": "VERSION", "call": null, "name": null, "value": "2.4.0"}]}, "replaces": null}], "chosen_id": "h_misconfig_rev", "rival_id": "h_bug_rev", "symptom_check": {"description": "Tasks in Warehouse refit show # prefix
+   gate {"number": 1, "accepted": false, "result": {"proposed": "MISCONFIGURATION", "checks": [{"code": "FORM", "passed": true, "detail": ""}, {"code": "HYPOTHESIS", "passed": false, "detail": "chosen hypothesis was refuted"}], "rival_outcome": null, "migration_effect": null, "durability": "NOT_TESTED", "lasting_remedy": null, "spare_actions": [], "remedy_changes": null, "changed_fields": []}, "seconds": 0.001}
+   gate_feedback {"number": 1, "gated": true, "feedback": {"accepted": false, "failed": ["HYPOTHESIS"], "messages": ["Your recorded predictions do not back this choice: the chosen hypothesis must be supported and the rival tested, exactly as registered."], "proposals_left": 1}}
+LLM 16 {'input': 41146, 'output': 115, 'total': 41644, 'thinking': 383} ['propose_verdict'] tool_calls 
+   proposal {"number": 2, "proposal": {"verdict": "NOT_PROVEN", "hypotheses": [], "chosen_id": "h_misconfig_rev", "rival_id": "h_bug_rev", "symptom_check": null}, "unverified_draft_reply": "We investigated your task prefix issue in Warehouse refit. We tested setting the project identifier to \"WRF\" as well as upgrading to version 2.4.0. Setting the project identifier correctly updates the task prefixes to WRF-X. Please ensure your project identifier is configured as WRF."}
+   gate_feedback {"number": 2, "gated": true, "feedback": {"accepted": true, "failed": [], "messages": [], "proposals_left": 0}}
+   reply {"text": "About your report: \"My tasks show up like #25.\"\n\nWe looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not help. Nothing was changed in your installation. A person will look at it next.\n", "written_by": "code", "explanation": null}
+   end {"status": "completed", "reason": "arm finished", "verdict": "NOT_PROVEN", "quota_stopped": false, "counts": {"experiments": 10, "proposals": 2, "reads": 4, "faults": 0, "failed_measurements": 0, "unjudged_proposals": 0}, "llm": {"cap": 25, "calls": 19, "input": 524505, "output": 3150, "thinking": 6843, "total": 534498, "waited_s": 126.54, "cap_reached": false}, "gate_copies": 0, "trace": {"target": "none", "trace_id": "6705d8208c334021b589a7c8359d8eb3", "spans": ["llm-01", "llm-02", "llm-03", "llm-04", "llm-05", "llm-06", "llm-07", "llm-08", "llm-09", "llm-10", "llm-11", "llm-12", "llm-13", "llm-14", "llm-15", "llm-16"]}, "seed_sha256_after": "591a9eaadf11763cefdbade8c5f9ae53a9edd43bb3e19dd5efc2bf85c7355c3b", "leaks": ["verdict word: misconfig", "verdict word: misconfig_rev"], "seconds": 215.09}
+  http 07:51:58 200 12.362 est 22187 real 18797 in est ratio 1.0 req_tc auto
+  http 07:52:11 200 6.68 est 27377 real 24685 in est ratio 0.98 req_tc auto
+  http 07:52:17 200 6.682 est 32758 real 30355 in est ratio 0.97 req_tc auto
+  http 07:52:24 503 2.157 est 33789 real None in est ratio None req_tc auto
+  http 07:52:30 200 5.14 est 33789 real 30785 in est ratio 0.98 req_tc auto
+  http 07:52:46 200 7.458 est 34508 real 31602 in est ratio 0.99 req_tc auto
+  http 07:52:58 503 0.564 est 35734 real None in est ratio None req_tc auto
+  http 07:53:11 200 8.274 est 35734 real 32565 in est ratio 1.0 req_tc auto
+  http 07:53:24 200 3.382 est 41173 real 37978 in est ratio 0.99 req_tc auto
+  http 07:53:30 200 1.109 est 37850 real 33148 in est ratio 1.02 req_tc auto
+  http 07:53:46 200 2.844 est 38152 real 33825 in est ratio 1.03 req_tc auto
+  http 07:53:58 200 1.163 est 35552 real 29429 in est ratio 1.08 req_tc auto
+  http 07:54:11 200 2.565 est 39974 real 35116 in est ratio 1.04 req_tc auto
+  http 07:54:24 200 6.028 est 41011 real 37069 in est ratio 1.05 req_tc auto
+  http 07:54:30 200 2.842 est 44090 real 37542 in est ratio 1.08 req_tc auto
+  http 07:54:46 200 4.079 est 45401 real 38949 in est ratio 1.08 req_tc auto
+  http 07:54:58 200 3.324 est 47372 real 41009 in est ratio 1.08 req_tc auto
+  http 07:55:24 503 1.326 est 49160 real None in est ratio None req_tc auto
+  http 07:55:30 200 2.349 est 49160 real 41644 in est ratio 1.1 req_tc auto
+  assistant msgs in last request 15 with signature 15
+  spans 33 files {'spans.jsonl': 2029444, 'result.json': 1236, 'llm.jsonl': 2006303, 'replay.json': 310, 'events.jsonl': 242281, 'gate.jsonl': 2029, 'raw.jsonl': 830427}

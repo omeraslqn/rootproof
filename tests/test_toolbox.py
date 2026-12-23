@@ -7,7 +7,7 @@ import ast
 import json
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
-from dataclasses import replace
+from dataclasses import fields, replace
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -15,13 +15,13 @@ import pytest
 
 from arm_support.case_files import load_cases, without_stamps
 from core import (
-    API_REFERENCE, FEEDBACK_TEXT, Action, ApiCall, Budget, BudgetExceeded, CheckCode, Condition,
+    API_REFERENCE, FEEDBACK_TEXT, Action, ApiCall, ApiResponse, Budget, BudgetExceeded, CheckCode, Condition,
     GateCheck, GateResult, Hypothesis, HypothesisStatus, Op, Prediction, Proposal, Remedy,
     RunRecord, SymptomCheck, Verdict, read_record, to_json,
 )
 from llm.secrets import add_secrets
 from toolbox import (
-    MAX_FAULTS, MAX_REFUNDS, TOOL_NAMES, ArmToolbox, EnvironmentFault, RunAborted, SeededLab, build_case,
+    MAX_TURNED_BACK, TOOL_NAMES, ArmToolbox, EnvironmentFault, RunAborted, SeededLab, build_case,
     tool_definitions,
 )
 from toolbox.leakscan import notes, scan
@@ -150,7 +150,8 @@ def everything_an_arm_can_see(lab, case, folder):
         seen.append(tools.try_version_or_restart(step, (), (), predictions, (*page, "/info")))
     seen.append(tools.call("try_actions", {"actions": 3}))
     seen.append(tools.call("no_such_tool", {}))
-    seen.append(tools.call("propose_verdict", {"verdict": "NOPE"}))
+    named = tools.call("propose_verdict", {"verdict": "NOPE"})  # lists the allowed verdicts
+    assert scan(named, case_text=False, docs=notes()) == []
     return seen, tools.propose_verdict(PROPOSAL), tools
 
 
@@ -198,7 +199,7 @@ def test_state_dump_is_complete_and_uses_one_recipe(case_id, cases):
     assert '"truncated"' not in text and "one page of" not in text
     assert case.now == "2026-12-16T15:00:00Z"
     assert set(case.server_settings) == set(cases["case-qvte"].server_settings)
-    views = sum(len(v["summary"]) for k, v in case.state.items() if k.endswith("/views"))
+    views = sum(len(v) for k, v in case.state.items() if k.endswith("/views"))
     assert views == sum(k.endswith("/tasks") for k in case.state) > 0
 
 
@@ -242,18 +243,20 @@ def test_experiments_are_independent_and_predictions_come_first(make):
 
 def test_version_and_config_run_in_order_on_one_copy(make):
     tools = make()
+    tools.check_symptom(ALWAYS)
     result = tools.try_version_or_restart(
         Action.version("2.4.0"), (Action.api("PUT", "/projects", {"title": "Kept"}),),
         reads=("/info", "/projects"))
     assert result.reads["/info"].body["version"] == "v2.4.0"
     assert "Kept" in json.dumps(result.reads["/projects"].body)
-    assert result.symptom_present is None and "check_symptom" in result.error
+    assert result.symptom_present is True
 
 
 def test_side_effects_of_an_incomplete_body_are_shown(make):
     tools = make("case-wkdu")
     project = next(p for p in tools.read_state("/projects").body if p["identifier"] == "CLI")
     path = f"/projects/{project['id']}"
+    tools.check_symptom(ALWAYS)
     result = tools.try_actions((Action.api("POST", path, {"title": "Renamed"}),))
     changes = {c["field"]: (c["before"], c["after"]) for c in result.reads["data_changes"]}
     assert changes[f"project[{project['id']}].title"] == ("Client onboarding", "Renamed")
@@ -276,9 +279,10 @@ def test_failed_action_measures_nothing_and_changes_no_status(make):
 
 def test_a_setting_that_stops_the_server_is_a_failed_action_not_a_fault(make):
     tools = make()
+    tools.check_symptom(ALWAYS)
     result = tools.try_actions((Action.server_setting("service.timezone", "Mars/Base"),))
-    assert result.action_responses[0].status == 400
-    assert tools.counts["experiments"] == 1 and tools.counts["faults"] == 0
+    assert result.action_responses[0].status == 400 and result.charged
+    assert tools.counts["experiments"] == 2
 
 
 @pytest.mark.parametrize("ask", [
@@ -291,17 +295,19 @@ def test_a_setting_that_stops_the_server_is_a_failed_action_not_a_fault(make):
     lambda t: t.try_actions((), predictions=(Prediction("unknown", True),)),
     lambda t: t.try_version_or_restart(Action.api("DELETE", "/tasks/1")),
     lambda t: t.try_version_or_restart(Action.version("2.3.0")),
+    lambda t: t.try_actions((Action.server_setting("service.enabletotp", "false"),)),
+    lambda t: t.check_symptom(replace(ALWAYS, present_when=(Condition(0, "summary", Op.EQ, 1),))),
     lambda t: t.check_symptom("not a check"),
     lambda t: t.call("try_actions", None),
     lambda t: t.call("try_actions", {"actions": [{"kind": "WISH"}]}),
     lambda t: t.call("check_symptom", {"chekc": {}}),
 ])
-def test_a_wrong_request_is_data_costs_one_and_starts_no_copy(make, ask):
+def test_a_wrong_request_is_turned_back_before_a_copy_starts(make, ask):
     tools = make()
     result = to_json(ask(tools))
     assert result["error"] and result["symptom_present"] is None
-    assert result["charged"] and not result["measurement_failed"]
-    assert tools.counts["experiments"] == 1
+    assert not result["charged"] and not result["measurement_failed"]
+    assert (tools.counts["experiments"], tools.counts["turned_back"]) == (0, 1)
     assert tools.raw() == []
     assert [e["type"] for e in tools.events()] == ["prediction", "experiment"]
 
@@ -344,8 +350,8 @@ def test_every_attempted_proposal_is_recorded_with_its_verdict(make, arguments, 
 @pytest.mark.parametrize("budgets", [(10, 2), (3, 1)])
 def test_budgets_are_enforced(make, budgets):
     tools = make(gate=FakeGate(CheckCode.GOAL), experiments=budgets[0], proposals=budgets[1])
-    for _ in range(budgets[0]):
-        tools.call("try_actions", {})  # malformed: costs the same
+    for _ in range(MAX_TURNED_BACK + budgets[0]):
+        tools.call("try_actions", {})  # malformed: at first free, then charged
     with pytest.raises(BudgetExceeded):
         tools.check_symptom(ALWAYS)
     assert "no experiments left" in tools.call("try_actions", {"actions": []})["error"]
@@ -385,19 +391,48 @@ def test_without_a_gate_the_verdict_goes_out_and_says_so(make):
     assert tools.events()[-1]["data"]["gated"] is False
 
 
-def test_faults_are_refunded_recorded_and_finally_end_the_run(make):
+@pytest.mark.parametrize("ask", [lambda t: t.check_symptom(ALWAYS),
+                                 lambda t: t.read_state("/user")])
+def test_a_copy_that_never_starts_ends_the_run_as_infrastructure(make, ask):
     tools = make(lab=BrokenLab())
-    result = tools.try_actions(())
-    assert result.measurement_failed and not result.charged
-    assert result.symptom_present is None and "secret-place" not in json.dumps(to_json(result))
-    assert tools.counts["experiments"] == 0
-    for _ in range(MAX_FAULTS - 2):
-        tools.read_state("/user")
-    with pytest.raises(RunAborted):
-        tools.read_state("/user")
+    with pytest.raises(RunAborted) as error:
+        ask(tools)
+    assert error.value.reason == "environment_fault"
     with pytest.raises(RunAborted):  # stays that way
         tools.propose_verdict(PROPOSAL)
-    assert sum(e["type"] == "fault" for e in tools.events()) == MAX_FAULTS
+    kinds = [e["type"] for e in tools.events()]
+    assert kinds.count("fault") == 2 and kinds[-1] == "abort" and "experiment" not in kinds
+
+
+def test_a_copy_that_starts_at_the_second_try_costs_nothing_extra(make, labs):
+    class LateLab(BrokenLab):
+        world, refs, failures = labs["case-rbyo"].world, labs["case-rbyo"].refs, 1
+
+        def fresh_copy(self):
+            self.failures -= 1
+            return super().fresh_copy() if self.failures == 0 else labs["case-rbyo"].fresh_copy()
+
+    result = make(lab=LateLab()).check_symptom(ALWAYS)
+    assert result.symptom_present is True and result.charged and not result.repeated
+
+
+def test_a_copy_that_breaks_down_after_an_action_is_a_paid_failure(make, labs):
+    """What an arm's request can cause must not come back as a refund."""
+    class DyingLab(FlakyLab):
+        @contextmanager
+        def fresh_copy(self):
+            with self.lab.fresh_copy() as copy:
+                def apply(action):
+                    raise EnvironmentFault("server exited: /private/tmp/secret-place")
+                copy.apply = apply
+                yield copy
+
+    tools = make(lab=DyingLab(labs["case-rbyo"], "", LOCKED, 0))
+    tools.check_symptom(ALWAYS, (VERSION,))
+    result = tools.try_version_or_restart(Action.restart(), (), (), (Prediction("h1", True),))
+    assert result.measurement_failed and result.charged and tools.counts["experiments"] == 2
+    assert result.hypothesis_status == {"h1": HypothesisStatus.OPEN}
+    assert "secret-place" not in json.dumps(to_json(result)) and tools.aborted is None
 
 
 # --- failed measurements --------------------------------------------------------
@@ -416,7 +451,7 @@ def test_a_broken_answer_in_the_check_refutes_nothing(make, labs, answer, times)
                                (Prediction("h1", True), Prediction("h2", False)))
     failed = [e["data"] for e in tools.events() if e["type"] == "measurement_failed"]
     last = tools.events()[-1]["data"]
-    assert len(failed) == times and failed[0]["repeated"]
+    assert len(failed) == times and failed[0]["repeated"] and result.repeated
     assert [(e["data"]["for"], e["data"]["attempt"]) for e in tools.raw()[1:]] == [
         ("e2", 1), ("e2", 2)]
     if times == 1:  # the free second copy gave a real answer
@@ -427,9 +462,9 @@ def test_a_broken_answer_in_the_check_refutes_nothing(make, labs, answer, times)
     else:
         assert result.symptom_present is None and "measurement failed" in result.error
         assert set(result.hypothesis_status.values()) == {HypothesisStatus.OPEN}
-        assert tools.counts["experiments"] == 1  # given back
-        assert result.measurement_failed and not result.charged
-        assert last["result"]["measurement_failed"] and not last["result"]["charged"]
+        assert tools.counts["experiments"] == 2  # never given back
+        assert result.measurement_failed and result.charged
+        assert last["result"]["measurement_failed"] and last["result"]["charged"]
         assert scan(result) == []
 
 
@@ -444,28 +479,34 @@ def test_a_locked_database_during_an_action_or_a_dump_is_no_evidence(make, labs,
         lab.left = times
         result = tools.try_actions(create, (), (Prediction("h1", times == 1),))
         assert (result.symptom_present, tools.counts["experiments"]) == (
-            (True, 2) if times == 1 else (None, 2))
+            (True, 2) if times == 1 else (None, 3))
         assert ("data_changes" in result.reads) == (times == 1)
     assert result.hypothesis_status == {"h1": HypothesisStatus.SUPPORTED}
 
 
 def test_refusals_stay_the_arms_own_and_are_not_repeated(make):
     tools = make()
+    tools.check_symptom(ALWAYS)
     result = tools.try_actions((Action.api("PUT", "/projects", {}),))
     assert 400 <= result.action_responses[0].status < 500
-    assert tools.counts["experiments"] == 1 and len(tools.raw()) == 1
+    assert tools.counts["experiments"] == 2 and len(tools.raw()) == 2
     assert result.charged and not result.measurement_failed
 
 
-def test_a_request_that_always_breaks_the_server_cannot_go_on_for_free(make, labs):
+def test_a_request_that_always_breaks_the_server_is_paid_every_time(make, labs):
     tools = make(lab=FlakyLab(labs["case-rbyo"], "/user", LOCKED, 99), experiments=2)
-    for _ in range(MAX_REFUNDS):
-        assert "given back" in tools.check_symptom(ALWAYS).error
-    result = tools.check_symptom(ALWAYS)
-    assert result.measurement_failed and result.charged
-    tools.check_symptom(ALWAYS)
+    for used in (1, 2):
+        result = tools.check_symptom(ALWAYS)
+        assert result.measurement_failed and result.charged
+        assert tools.counts["experiments"] == used
     with pytest.raises(BudgetExceeded):
         tools.check_symptom(ALWAYS)
+
+
+def test_no_experiment_is_ever_refunded():
+    for path in (ROOT / "src").rglob("*.py"):
+        if path.name != "logic.py":
+            assert "refund_experiment" not in path.read_text(encoding="utf-8"), path
 
 
 def test_a_read_is_repeated_once(make, labs):
@@ -522,12 +563,14 @@ def test_long_answers_are_marked(make):
     tools = make()
     body = tools.read_state("/docs.json").body
     assert body["truncated"] is True and body["total_chars"] > 20_000
-    assert "one page of" in tools.read_state("/projects/2/tasks?per_page=2").body["note"]
+    page = tools.read_state("/projects/2/tasks?per_page=2")
+    assert isinstance(page.body, list) and "one page of" in page.notes[0]
 
 
 def test_secrets_reach_neither_the_arm_nor_the_record(make, tmp_path):
     add_secrets("s3cr3t-synthetic-value")
     tools = make()
+    tools.check_symptom(ALWAYS)
     result = tools.try_actions(
         (Action.api("PUT", "/projects", {"title": "s3cr3t-synthetic-value"}),),
         reads=("/projects",))
@@ -544,3 +587,54 @@ def test_definitions_name_exactly_the_five_tools():
 def test_the_untouched_data_never_changes(labs, sights):
     for lab in labs.values():
         assert lab.current_fingerprint() == lab.fingerprint
+
+
+# --- what the arms read -----------------------------------------------------
+
+def test_gate_details_reach_the_arm_as_fields(make):
+    """The names K1 and K4 read, from the real toolbox and GateResult."""
+    checks = tuple(GateCheck(c, False) for c in
+                   (CheckCode.DATA, CheckCode.MINIMAL, CheckCode.OTHER_TIMES))
+    result = GateResult(Verdict.SOFTWARE_BUG, checks, changed_fields=("project.position",),
+                        unneeded_fields=("project.title",))
+
+    class Gate:
+        def evaluate(self, case, proposal, ledger):
+            return result
+
+    output = make(gate=Gate()).call("propose_verdict", to_json(PROPOSAL))
+    assert output["failed"] == ["DATA", "MINIMAL", "OTHER_TIMES"]
+    assert output["changed_fields"] == ["project.position"]
+    assert output["unneeded_fields"] == ["project.title"]
+    result = replace(result, checks=(GateCheck(CheckCode.GOAL, False),))
+    output = make.again(gate=Gate()).call("propose_verdict", to_json(PROPOSAL))
+    assert output["changed_fields"] == output["unneeded_fields"] == []
+
+
+def test_the_arms_read_only_names_that_the_tools_deliver():
+    from arms.common import _ALWAYS_KEPT
+    from toolbox import ToolFeedback, ToolResult
+
+    told = {f.name for kind in (ToolResult, ToolFeedback, ApiResponse) for f in fields(kind)}
+    own = {"budget_left", "model_calls_left", "notice"}  # call() and K4 add these
+    assert _ALWAYS_KEPT - own <= told
+
+
+def test_a_breakdown_that_depends_on_the_remedy_is_no_free_oracle(make, labs):
+    """Audit E6: a task's assignees answer 500 only if the task exists, so the check
+    breaks exactly when the remedy works."""
+    refs = labs["case-hzmo"].refs
+    with labs["case-hzmo"].fresh_copy() as copy:
+        new = max(t["id"] for t in copy.request("GET", "/tasks?per_page=200").body) + 1
+    project = refs["board"].split("/")[2]
+    check = SymptomCheck("no new card", (
+        ApiCall("PUT", f"/projects/{project}/tasks", {"title": "x", "bucket_id": refs["column"]}),
+        ApiCall("GET", f"/tasks/{new}/assignees")), (Condition(0, "status", Op.NE, 201),))
+    raised = Action.api("POST", f"{refs['board']}/buckets/{refs['column']}",
+                        {"title": "Doing", "position": 200, "limit": 0})
+    tools = make("case-hzmo")
+    assert tools.check_symptom(check).symptom_present is True
+    for used in (2, 3):
+        result = tools.try_actions((raised,))
+        assert result.measurement_failed and result.charged and result.repeated
+        assert result.symptom_present is None and tools.counts["experiments"] == used

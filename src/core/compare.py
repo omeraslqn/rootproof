@@ -145,27 +145,53 @@ def content_changes(
     return {k: v for k, v in diff(before, after).items() if v[0] != ABSENT and is_content(k)}
 
 
-def _names(body: Any) -> set[str]:
-    if isinstance(body, Mapping):
-        return set(body) | {n for v in body.values() for n in _names(v)}
-    return {n for v in body for n in _names(v)} if isinstance(body, list) else set()
+def _sets(action: Action, key: str) -> bool:
+    """Whether the call writes to the very object that `key` belongs to."""
+    if action.call is None or not isinstance(action.call.body, Mapping):
+        return False
+    path = action.call.path.split("?")[0]
+    if key.startswith("user."):
+        return path.startswith("/user")
+    return _path_ids(path) == re.findall(r"\[(-?\d+)\]", key)
+
+
+def _path_ids(path: str) -> list[str]:
+    return re.findall(r"/(-?\d+)(?=/|$)", path)
+
+
+def _same_name(a: str, b: str) -> bool:
+    """The application ignores upper and lower case in field names."""
+    return a.casefold() == b.casefold()
 
 
 def _declares(action: Action, key: str, change: list[Any]) -> bool:
     if action.call is None:
         return False
-    path = action.call.path.split("?")[0]
-    path_ids = re.findall(r"/(-?\d+)(?=/|$)", path)
-    key_ids = re.findall(r"\[(-?\d+)\]", key)
     if change[0] == ABSENT:
         return action.call.method == "PUT"
     if change[1] == ABSENT:
-        return action.call.method == "DELETE" and key_ids[: len(path_ids)] == path_ids
-    if key.startswith("user."):
-        same_object = path.startswith("/user")
-    else:
-        same_object = path_ids == key_ids
-    return same_object and key.rsplit(".", 1)[-1] in _names(action.call.body)
+        ids = _path_ids(action.call.path.split("?")[0])
+        key_ids = re.findall(r"\[(-?\d+)\]", key)
+        return action.call.method == "DELETE" and key_ids[: len(ids)] == ids
+    name = key.rsplit(".", 1)[-1]
+    return _sets(action, key) and any(_same_name(n, name) for n in action.call.body)
+
+
+def with_field(actions: Sequence[Action], key: str, value: Any) -> tuple[Action, ...]:
+    """The same actions, but every call that writes to the object of `key` sends
+    `value` for that field, also if it left the field out. This is only an
+    attempt: whether the field ends at `value` has to be measured."""
+    name = key.rsplit(".", 1)[-1]
+    return tuple(
+        Action.api(a.call.method, a.call.path, {
+            **{n: v for n, v in a.call.body.items() if not _same_name(n, name)}, name: value})
+        if _sets(a, key) else a
+        for a in actions)
+
+
+def is_derived(key: str) -> bool:
+    """What a view or column displays. It follows from the stored data."""
+    return key.endswith(_DERIVED)
 
 
 def undeclared_changes(
@@ -179,5 +205,5 @@ def undeclared_changes(
     return {
         k: change
         for k, change in diff(before, after).items()
-        if not k.endswith(_DERIVED) and not any(_declares(a, k, change) for a in actions)
+        if not is_derived(k) and not any(_declares(a, k, change) for a in actions)
     }

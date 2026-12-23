@@ -147,3 +147,54 @@ Bütün koşularda tahmin satırı deney satırından önce, kaynak veri özeti 
 
 ## Doğrulanamayan
 Gerçek Gemini davranışı, gerçek token sayısı, Future AGI izi (bu denemelerde kapalıydı).
+
+# Üçüncü denetim: ikinci pilottan önce son kollar
+
+23 Aralık 2026. **Hüküm: GEÇTİ.** Engelleyici bulgu yok. K1 sonuçları geçicidir ve kol yazarlarına verilmemelidir.
+Ham kayıt: `runs/audit_stage3/arms/third/`. Model SAHTE (yerel HTTP, yazılı senaryo); araç kutusu, kapı ve kopyalar gerçek; en çok 2 kopya. `src/gate/` ayrı denetimde, burada hakkında hüküm verilmedi.
+
+## 1. Değişiklikler bir cevaba işaret ediyor mu?
+- `git diff e4e7eef -- src/arms`: yalnız `common.py`, `k1.py`, `k4.py`. Depodaki beş dosya yazar odalarındakiyle bayt bayt aynı.
+- Yazarlara giden altı ara mesaj okundu: hepsi sözleşme bilgisi; dünya, cevap veya pilot sonucu yok. Sonraki erişimler yalnız kendi odalarında, web yok.
+- Gerekli değişiklik kuralı hükümler arasında tarafsız. K2, K3 ve K4 aynı metni alıyor; K2 = K3 istemi birebir aynı.
+- Gün içi saat kuralı hiçbir hükmü öne çıkarmıyor ve saat diliminden söz etmiyor. Yalnız tarih dünyalarında (4 ve 5) ayırt edici. Kaynağı pilot değil, Aşama 2 kapı denetimindeki Karachi bulgusu; yani bir test dünyasından doğdu. **Raporda açıklanmalı.**
+- Pilot kaynaklı değişiklikler (gövde zarfı, baştaki eğik çizgi, ücretsiz biçim hatası) `docs/pilot.md` içinde protokol kusuru olarak yazılı. Pilotta kapının ret nedeni HYPOTHESIS idi; yeni iki kural oradan çıkmıyor.
+- Sızıntı taraması boş (`text.txt`).
+
+## 2. Cümleler gerçek kodla uyuşuyor mu?
+| Konu | Kanıt |
+|---|---|
+| Çalışmadan reddedilen kontrol ücretsiz, 10 kez | 11 denemede 10 ücretsiz, 11. ücretli |
+| Çalıştıktan sonra değerlendirilemeyen kontrol ücretli | 10 -> 9 |
+| İki kez bozulan ölçüm ücretli, kanıt değil | `repeated`, `measurement_failed`, `charged` doğru |
+| Gereksiz alan adlandırılıyor, gereksiz eylem adlandırılmıyor | Dünya 5 dört alan adı; Dünya 2 adsız |
+| Baştaki eğik çizgi isteğe bağlı | çizgisiz okuma çalıştı |
+| Dışarıda bırakılan alan notu yalnız okumada | `toolbox/case.py`; ayrıca doğrudan çağrı |
+| Yerine geçebilen eylem kabul, MEASUREMENT önerisi iade | yalnız kod okundu; iade ikinci denetimde çalıştırılmıştı |
+
+## 3. Zincir
+| Dünya | K4 ret türü | Sonra |
+|---|---|---|
+| 2 | MINIMAL, gereksiz eylem (iki ayrı öneri) | düzeltildi, kabul |
+| 3 | DATA, `changed_fields` | düzeltildi, kabul |
+| 5 | OTHER_TIMES | düzeltildi, kabul |
+| 5 | MINIMAL, `unneeded_fields` | düzeltildi, kabul |
+| 5 | DATA, `changed_fields` | düzeltildi, kabul |
+
+- K3 de OTHER_TIMES ile reddedildi ve NOT_PROVEN kaydedildi. K2 kapısız olduğu için aynı yanlış çareyle bitti (beklenen).
+- K1 gerçek kopyada 2, 3 ve 5'te tamamlandı, önerileri kabul edildi. **K1 hiç gerçek ret almadı**; ret onarımı yalnız sahte araçla sınandı.
+- Tohum özeti bütün koşularda değişmedi, çıktı sızıntısı yok.
+- **Başarısız koşular:** ilk denemede (`chain3_stdout.txt`) Dünya 5'in beş koşusu `gate_error` (RecursionError) verdi. Neden benim `FlakyLab` sarmalayıcımdı: kapı laboratuvarı kopyalayınca sonsuz özyineleme oluyordu. Sarmalayıcı düzeltildi, Dünya 5 yeniden koşuldu (`chain3b_stdout.txt`). Eski kayıtlar duruyor.
+- Dünya 1 ve 4 bu turda koşulmadı.
+
+## 4. Testler
+- `pytest tests/test_arm_k1.py tests/test_arms_llm.py`: 70 geçti, 17 alt test geçti. Beş dünya dosyası artık depoda; eksikse test düşüyor (E3 bu iki dosya için kapandı). Bütün test takımı bu turda koşulmadı.
+- Geçici kopyada 9 bilinçli bozma: 7'si yakalandı, 2'si yakalanmadı (`mutations.txt`).
+
+## Küçük bulgular
+1. K1'in `unneeded_fields` okuması ve durum yollarına eğik çizgi eklemesi bozulunca hiçbir test düşmüyor.
+2. Kapı diğer saatleri yalnız Dünya 4 ve 5'te ölçüyor. İstem bunu bir koşul olarak söylüyor, ölçüldüğünü iddia etmiyor; raporda belirtilmeli.
+3. Kapı denetiminin bulduğu, geri alınamayan alanların sessizce atlanması bu denetim sürerken değiştirildi; düzeltmenin yeterliliğine burada hüküm verilmedi.
+
+## Denetim sırasında değişen kod
+İlk zincirden sonra `gate.py`, `core/compare.py`, `core/types.py`, runner ve puanlayıcı değişti; `src/arms/` değişmedi. Bu yüzden yeni kopyada (`src_sha256_c.txt`) üç dünyanın bütün zinciri yeniden koşuldu: `chain3c_stdout.txt`, `chain3c.jsonl`, `chain_c/`. Kabul ve ret sonuçları aynı çıktı; tek fark, OTHER_TIMES reddinde artık HEALTHY de düşüyor. İki kol test dosyası yeni kodla da geçti (70). **Bu koşu biterken `gate.py` bir kez daha değişti** (şimdiki özet `3b39aceb8614...`, koşulan `b63e208c5087...`). Son hâliyle zincir KOŞULMADI. Kapı donunca `chain3c.py` yeniden koşulmalı.

@@ -169,19 +169,42 @@ class K4(unittest.TestCase):
         self.assertIs(tools.accepted.verdict, Verdict.SOFTWARE_BUG)
 
     def test_failed_experiment_measurement_changes_no_status(self):
-        for charged in (True, False):
-            def patch(call, run):
-                result = json.loads(run(call))
-                if call.name == "try_version_or_restart":
-                    result |= {"symptom_present": None, "measurement_failed": True,
-                               "charged": charged,
-                               "hypothesis_status": {"h1": "REFUTED", "h2": "OPEN"}}
-                return json.dumps(result)
-            _, llm = self.patched([START, TRY_NEW, propose("NOT_PROVEN")], patch)
-            result = self.results(llm)[1]
-            self.assertEqual(result["hypothesis_status"], {"h1": "OPEN", "h2": "OPEN"})
-            self.assertIn(k4.PROMPTS["experiment_measurement"], result["notice"])
-            self.assertEqual(k4.PROMPTS["given_back"] in result["notice"], not charged)
+        def patch(call, run):
+            result = json.loads(run(call))
+            if call.name == "try_version_or_restart":
+                result |= {"symptom_present": None, "measurement_failed": True, "charged": True,
+                           "hypothesis_status": {"h1": "REFUTED", "h2": "OPEN"}}
+            return json.dumps(result)
+        _, llm = self.patched([START, TRY_NEW, propose("NOT_PROVEN")], patch)
+        result = self.results(llm)[1]
+        self.assertEqual(result["hypothesis_status"], {"h1": "OPEN", "h2": "OPEN"})
+        self.assertEqual(result["notice"], k4.PROMPTS["experiment_measurement"])
+
+    def test_uncharged_check_error_is_passed_on(self):
+        def patch(call, run):
+            if call.name != "check_symptom":
+                return run(call)
+            return json.dumps({"error": "no value at 'x'", "charged": False,
+                               "budget_left": {"experiments": 10, "proposals": 2}})
+        _, llm = self.patched([START, propose("NOT_PROVEN")], patch)
+        result = self.results(llm)[0]
+        self.assertEqual(result["error"], "no value at 'x'")
+        self.assertEqual(result["notice"], k4.PROMPTS["not_charged"])
+
+    def test_gate_details_reach_the_model(self):
+        details = {"failed": ["MINIMAL", "DATA", "OTHER_TIMES"], "unneeded_fields": ["a"],
+                   "changed_fields": ["b"]}
+
+        def patch(call, run):
+            result = json.loads(run(call))
+            if result.get("accepted") is False:
+                result |= details
+            return json.dumps(result)
+        _, llm = self.patched([START, propose("SOFTWARE_BUG", "h1", "h2"), propose("NOT_PROVEN")],
+                              patch)
+        result = self.results(llm)[1]
+        self.assertEqual({k: result[k] for k in details}, details)
+        self.assertIn("another time of day", result["notice"])
 
     def test_read_that_fails_becomes_a_tool_error(self):
         def patch(call, run):
@@ -215,7 +238,7 @@ class K4(unittest.TestCase):
             propose("NOT_PROVEN")])
         self.assertTrue(all("error" in r for r in self.results(llm)))
         self.assertIs(tools.accepted.verdict, Verdict.NOT_PROVEN)
-        self.assertEqual(tools.budget.experiments, 3)
+        self.assertEqual(tools.budget.experiments, 0)  # turned back, not charged
 
     def test_failing_action_is_reported(self):
         def respond(call, actions):
@@ -377,6 +400,17 @@ class Text(unittest.TestCase):
             for name, body in case.state.items():
                 self.assertIn(f"\n{name} -> ", text)
                 self.assertIn(common.compact(body), text)
+            self.assertNotIn("omitted_fields", text)
+
+    def test_direct_body_is_shown_as_it_is(self):
+        body = {"id": 1, "note": "fields left out: owner"}
+        text = common.case_message(replace(demo_case(), state={"/a": body, "/b": [body]}))
+        self.assertIn(f"/a -> {common.compact(body)}\n/b -> {common.compact([body])}", text)
+
+    def test_gate_rule_is_shared(self):
+        for arm in (k2, k3, k4):
+            self.assertIn("restores each changed field in turn", arm.PROMPTS["system"])
+            self.assertIn("holds at any time of day", arm.PROMPTS["system"])
 
 
 if __name__ == "__main__":

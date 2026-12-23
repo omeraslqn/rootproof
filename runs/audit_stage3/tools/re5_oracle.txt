@@ -1,0 +1,32 @@
+===== case-hzmo
+create in full column 412 None expected new id 12 {'code': 10004, 'message': 'You cannot add the task to this bucket as it already exceeded the limit of tasks it can hold
+assignees: existing 500 new 404 missing 404
+* base check | charged True failed False present True exps 1 responses [412, 404] | 
+* limit 0 | charged False failed True present None exps 1 responses [] | measurement failed, also on a second copy; no hypothesis changed; the experiment was given back
+* limit unchanged | charged True failed False present True exps 2 responses [412, 404] | 
+* limit 0 | charged False failed True present None exps 2 responses [] | measurement failed, also on a second copy; no hypothesis changed; the experiment was given back
+* limit 0 | charged False failed True present None exps 2 responses [] | measurement failed, also on a second copy; no hypothesis changed; the experiment was given back
+* limit 0 | charged True failed True present None exps 3 responses [] | measurement failed, also on a second copy; no hypothesis changed; the experiment was charged
+* version | charged True failed False present True exps 2 responses [412, 404] | 
+raw text of a given-back result:  {"experiment_id": "e3", "actions": [{"kind": "API", "call": {"method": "POST", "path": "/projects/3/views/12/buckets/9", "body": {"title": "Doing", "position": 200, "limit": 0}}, "name": null, "value": null}], "symptom_present": null, "action_responses": [], "check_responses": [], "reads": {}, "hypothesis_status": {}, "error": "measurement failed, also on a second copy; no hypothesis changed; the experiment was given back", "measurement_failed": true, "charged": false, "budget_left": {"experiments": 8, "proposals": 2}}
+never shown paths are charged: [('/info', True), ('/labels', True), ('/tasks/1', True), ('/projects/999', True), ('/notifications', True)] copies run 5
+fields left out of the case, on [('body.created_by.zz', False), ('body.updated.zz', False), ('body.0.owner.zz', True)]
+seed same True
+===== case-qvte
+create in full column 412 None expected new id 13 {'code': 10004, 'message': 'You cannot add the task to this bucket as it already exceeded the limit of tasks it can hold
+assignees: existing 500 new 404 missing 404
+* base check | charged True failed False present True exps 1 responses [412, 404] | 
+* limit 0 | charged False failed True present None exps 1 responses [] | measurement failed, also on a second copy; no hypothesis changed; the experiment was given back
+* limit unchanged | charged True failed False present True exps 2 responses [412, 404] | 
+* limit 0 | charged False failed True present None exps 2 responses [] | measurement failed, also on a second copy; no hypothesis changed; the experiment was given back
+* limit 0 | charged False failed True present None exps 2 responses [] | measurement failed, also on a second copy; no hypothesis changed; the experiment was given back
+* limit 0 | charged True failed True present None exps 3 responses [] | measurement failed, also on a second copy; no hypothesis changed; the experiment was charged
+* version | charged True failed False present False exps 2 responses [201, 200] | 
+raw text of a given-back result:  {"experiment_id": "e3", "actions": [{"kind": "API", "call": {"method": "POST", "path": "/projects/-2/views/20/buckets/15", "body": {"title": "Doing", "position": 200, "limit": 0}}, "name": null, "value": null}], "symptom_present": null, "action_responses": [], "check_responses": [], "reads": {}, "hypothesis_status": {}, "error": "measurement failed, also on a second copy; no hypothesis changed; the experiment was given back", "measurement_failed": true, "charged": false, "budget_left": {"experiments": 8, "proposals": 2}}
+never shown paths are charged: [('/info', True), ('/labels', True), ('/tasks/1', True), ('/projects/999', True), ('/notifications', True)] copies run 5
+fields left out of the case, on [('body.created_by.zz', False), ('body.updated.zz', False), ('body.0.owner.zz', True)]
+seed same True
+===== case-wkdu
+never shown paths are charged: [('/info', True), ('/labels', True), ('/tasks/1', True), ('/projects/999', True), ('/notifications', True)] copies run 5
+fields left out of the case, on [('body.created_by.zz', False), ('body.updated.zz', False), ('body.0.owner.zz', True)]
+seed same True

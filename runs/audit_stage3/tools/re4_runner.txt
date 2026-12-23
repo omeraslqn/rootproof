@@ -1,0 +1,28 @@
+# K3 503 then ok
+   {'k3_case-rbyo_r1': [('completed', 'SOFTWARE_BUG')]} | http 2 ledger attempts 2 used 2 held 0 open 0 peak/60s 2 | pauses [5.0] | statuses {503: 1, 200: 1} | returned True
+# K2 503x3 then ok
+   {'k2_case-rbyo_r1': [('completed', 'SOFTWARE_BUG')]} | http 4 ledger attempts 4 used 4 held 0 open 0 peak/60s 3 | pauses [5.0, 15.0, 45.0] | statuses {503: 3, 200: 1} | returned True
+# K3 503x4 -> infrastructure
+   {'k3_case-rbyo_r1': [('llm_error', None)]} | http 4 ledger attempts 4 used 4 held 0 open 0 peak/60s 3 | pauses [5.0, 15.0, 45.0] | statuses {503: 4} | returned True
+   rerun without flag / with flag
+   {'k3_case-rbyo_r1': [('llm_error', None)]} | http 0 ledger attempts 4 used 4 held 0 open 0 peak/60s 3 | pauses [] | statuses {503: 4} | returned True
+   {'k3_case-rbyo_r1': [('llm_error', None), ('completed', 'SOFTWARE_BUG')]} | http 1 ledger attempts 5 used 5 held 0 open 0 peak/60s 3 | pauses [] | statuses {503: 4, 200: 1} | returned True
+# 503 then 429: batch of 3 stops
+   {'k3_case-rbyo_r1': [('quota', None)]} | http 2 ledger attempts 2 used 2 held 0 open 0 peak/60s 2 | pauses [5.0] | statuses {503: 1, 429: 1} | returned False
+# plain 429
+   {'k3_case-rbyo_r1': [('quota', None)]} | http 1 ledger attempts 1 used 1 held 0 open 0 peak/60s 1 | pauses [] | statuses {429: 1} | returned False
+# 503 then dropped connection
+   {'k3_case-rbyo_r1': [('llm_error', None)]} | http 2 ledger attempts 2 used 2 held 0 open 0 peak/60s 2 | pauses [5.0] | statuses {503: 1, None: 1} | returned True
+# K4 25 turns, each with one 503
+   K4 turns answered 25 calls_left 0
+   {'k4_case-rbyo_r1': [('completed', 'NOT_PROVEN')]} | http 50 ledger attempts 50 used 50 held 0 open 0 peak/60s 12 | pauses [5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0] | statuses {503: 25, 200: 25} | returned True
+# K4 25 turns, each 3x503 then ok (worst that survives)
+   K4 turns answered 25 calls_left 0
+   {'k4_case-rbyo_r1': [('completed', 'NOT_PROVEN')]} | http 100 ledger attempts 100 used 100 held 0 open 0 peak/60s 4 | pauses [5.0, 15.0, 45.0, 5.0, 15.0, 45.0, 5.0, 15.0, 45.0] | statuses {503: 75, 200: 25} | returned True
+# near the stop: 477 used, K3 503 forever
+   {'k3_case-rbyo_r1': [('quota', None)]} | http 2 ledger attempts 2 used 479 held 0 open 0 peak/60s 2 | pauses [5.0, 15.0] | statuses {503: 2} | returned False
+# near the stop: 453 used, K4 with a 503 per turn
+   {'k4_case-rbyo_r1': [('quota', None)]} | http 26 ledger attempts 26 used 479 held 0 open 0 peak/60s 12 | pauses [5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0] | statuses {503: 13, 200: 13} | returned False
+# two processes/threads near the stop: A retries into the reservation of B
+   A (9, 'DailyLimit', '479 requests used today') used 479
+   B (0, 'DailyLimit', '479 requests used today') used 479 (limit <480)

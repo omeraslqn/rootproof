@@ -1,0 +1,11 @@
+case-qvte state paths 28 leaf paths true in a check 1629 failed bodies 0 [] | scan case [] | scan reads [] | envelopes 0 | chars 36913 | notes []
+case-hzmo state paths 17 leaf paths true in a check 949 failed bodies 0 [] | scan case [] | scan reads [] | envelopes 0 | chars 21572 | notes []
+case-wkdu state paths 17 leaf paths true in a check 2060 failed bodies 0 [] | scan case [] | scan reads [] | envelopes 0 | chars 47195 | notes ['fields left out: assignees, attachments, cover_image_attachm']
+case-rbyo state paths 18 leaf paths true in a check 865 failed bodies 0 [] | scan case [] | scan reads [] | envelopes 0 | chars 20653 | notes []
+case-nfgi state paths 18 leaf paths true in a check 865 failed bodies 0 [] | scan case [] | scan reads [] | envelopes 0 | chars 20082 | notes []
+=== pair case-qvte case-hzmo same top keys True same complaint True same facts True now True settings True n paths 28 17
+ path shapes only in one: ['/filters/N']
+ keys only in one: {'/projects/N/views': ['body.filter.filter', 'body.filter.filter_include_nulls', 'body.filter.order_by', 'body.filter.s', 'body.filter.sort_by']}
+=== pair case-rbyo case-nfgi same top keys True same complaint True same facts True now True settings False n paths 18 18
+ path shapes only in one: []
+ keys only in one: {}

@@ -1,0 +1,40 @@
+........................................................................ [ 41%]
+.............................................................F................F......................                             [100%]
+=================================== FAILURES ===================================
+__________ ContractTest.test_charged_failures_stay_within_the_budget ___________
+
+self = <test_arm_k1.ContractTest testMethod=test_charged_failures_stay_within_the_budget>
+
+    def test_charged_failures_stay_within_the_budget(self):
+        tools = Flaky(LISTING, respond=list_world(True), lost=[1, 3, 5, 7, 9])
+        k1.run(LISTING, tools, None)
+>       self.assertIs(tools.accepted.verdict, Verdict.TWO_CAUSES)
+E       AssertionError: <Verdict.NOT_PROVEN: 'NOT_PROVEN'> is not <Verdict.TWO_CAUSES: 'TWO_CAUSES'>
+
+tests/test_arm_k1.py:379: AssertionError
+___________ K4.test_failed_experiment_measurement_changes_no_status ____________
+
+self = <test_arms_llm.K4 testMethod=test_failed_experiment_measurement_changes_no_status>
+
+    def test_failed_experiment_measurement_changes_no_status(self):
+        for charged in (True, False):
+            def patch(call, run):
+                result = json.loads(run(call))
+                if call.name == "try_version_or_restart":
+                    result |= {"symptom_present": None, "measurement_failed": True,
+                               "charged": charged,
+                               "hypothesis_status": {"h1": "REFUTED", "h2": "OPEN"}}
+                return json.dumps(result)
+            _, llm = self.patched([START, TRY_NEW, propose("NOT_PROVEN")], patch)
+            result = self.results(llm)[1]
+            self.assertEqual(result["hypothesis_status"], {"h1": "OPEN", "h2": "OPEN"})
+            self.assertIn(k4.PROMPTS["experiment_measurement"], result["notice"])
+>           self.assertEqual(k4.PROMPTS["given_back"] in result["notice"], not charged)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 'given_back'
+
+tests/test_arms_llm.py:184: KeyError
+=========================== short test summary info ============================
+FAILED tests/test_arm_k1.py::ContractTest::test_charged_failures_stay_within_the_budget
+FAILED tests/test_arms_llm.py::K4::test_failed_experiment_measurement_changes_no_status
+2 failed, 171 passed, 15 subtests passed in 58.88s

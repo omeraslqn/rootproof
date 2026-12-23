@@ -1,0 +1,12 @@
+case-qvte untouched move -> 412 requests 114 broken 5
+case-qvte untouched move -> 412 requests 114 broken 5
+case-qvte limit raised + moved move -> 200 requests 114 broken 5
+case-qvte limit raised + moved move -> 200 requests 114 broken 5
+ broken anywhere: [('GET', '/avatar/mira', ['HTTP 200 without JSON', 'HTTP 200 without JSON', 'HTTP 200 without JSON', 'HTTP 200 without JSON']), ('GET', '/avatar/nobody', ['HTTP 200 without JSON', 'HTTP 200 without JSON', 'HTTP 200 without JSON', 'HTTP 200 without JSON']), ('GET', '/tasks/5/assignees', ['HTTP 500', 'HTTP 500', 'HTTP 500', 'HTTP 500']), ('PUT', '/user/settings/avatar/upload', ['HTTP 500', 'HTTP 500', 'HTTP 500', 'HTTP 500']), ('PUT', '/projects/2/backgrounds/upload', ['HTTP 500', 'HTTP 500', 'HTTP 500', 'HTTP 500'])]
+ OUTCOME DEPENDENT: []
+case-hzmo untouched move -> 412 requests 114 broken 5
+case-hzmo untouched move -> 412 requests 114 broken 5
+case-hzmo limit raised + moved move -> 200 requests 114 broken 5
+case-hzmo limit raised + moved move -> 200 requests 114 broken 5
+ broken anywhere: [('GET', '/avatar/mira', ['HTTP 200 without JSON', 'HTTP 200 without JSON', 'HTTP 200 without JSON', 'HTTP 200 without JSON']), ('GET', '/avatar/nobody', ['HTTP 200 without JSON', 'HTTP 200 without JSON', 'HTTP 200 without JSON', 'HTTP 200 without JSON']), ('GET', '/tasks/7/assignees', ['HTTP 500', 'HTTP 500', 'HTTP 500', 'HTTP 500']), ('PUT', '/user/settings/avatar/upload', ['HTTP 500', 'HTTP 500', 'HTTP 500', 'HTTP 500']), ('PUT', '/projects/2/backgrounds/upload', ['HTTP 500', 'HTTP 500', 'HTTP 500', 'HTTP 500'])]
+ OUTCOME DEPENDENT: []

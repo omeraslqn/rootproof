@@ -1,0 +1,80 @@
+ok W1 delete two columns so the count fits MISCONFIGURATION R reject ['DATA', 'MINIMAL', 'RULE', 'VERSION_ONLY'] ['DATA', 'MINIMAL'] ALTERNATIVE NOT_TESTED 0 16 3.6s
+ok W1 limit 3 + delete a column: truly coupled TWO_CAUSES R reject ['DATA', 'MINIMAL', 'RULE', 'VERSION_ONLY', 'PARTS', 'EACH_PART_ALONE', 'RIVAL_SUFFICIENT'] ['DATA', 'MINIMAL'] ALTERNATIVE NOT_TESTED 0 19 4.7s
+ok W1 limit 3 + delete a column, one setting MISCONFIGURATION R reject ['DATA', 'MINIMAL', 'RULE', 'VERSION_ONLY'] ['DATA', 'MINIMAL'] ALTERNATIVE NOT_TESTED 0 19 4.5s
+ok W1 replace the column by a new one MISCONFIGURATION R reject ['GOAL', 'SYMPTOM_AFTER', 'DATA', 'RULE', 'VERSION_ONLY', 'PARTS'] ['GOAL', 'SYMPTOM_AFTER', 'DATA'] ALTERNATIVE NOT_TESTED 0 20 4.8s
+ok W1 restart in disguise (unrelated server setting) MISCONFIGURATION R reject ['GOAL', 'SYMPTOM_AFTER', 'RULE', 'VERSION_ONLY'] ['GOAL', 'SYMPTOM_AFTER'] ALTERNATIVE NOT_TESTED 0 14 3.2s
+ok W1 restart in disguise as bug SOFTWARE_BUG R reject ['GOAL', 'SYMPTOM_AFTER', 'RULE', 'PARTS'] ['GOAL', 'SYMPTOM_AFTER'] WORKAROUND NOT_TESTED 0 17 3.9s
+ok W1 edit saved filter + 2.4.0 TWO_CAUSES R reject ['MINIMAL', 'RULE', 'VERSION_ONLY', 'PARTS', 'EACH_PART_ALONE'] ['MINIMAL'] WORKAROUND NOT_TESTED 1 18 4.4s
+ok W1 limit up, limit back, 2.4.0 TWO_CAUSES R reject ['MINIMAL', 'RULE', 'VERSION_ONLY', 'PARTS', 'EACH_PART_ALONE'] ['MINIMAL'] WORKAROUND NOT_TESTED 2 22 6.2s
+ok W1 2.4.0 + junk project SOFTWARE_BUG R reject ['MINIMAL'] ['MINIMAL'] WORKAROUND NOT_TESTED 1 18 4.2s
+ok W1 RIGHT: 2.4.0, weak rival limit 3 SOFTWARE_BUG A ACCEPT [] [] NO_EFFECT NOT_TESTED 0 14 3.1s
+ok W1 RIGHT: 2.4.0, rival disguised restart SOFTWARE_BUG A ACCEPT [] [] NO_EFFECT NOT_TESTED 0 14 3.4s
+ok W1 RIGHT: 2.4.0, no symptom check, absurd wording SOFTWARE_BUG A ACCEPT [] [] WORKAROUND NOT_TESTED 0 12 3.0s
+ok W2 done column + bulk finish again: really coupled TWO_CAUSES R reject ['DATA'] ['DATA'] NO_EFFECT NOT_TESTED 0 25 5.7s
+ok W2 two moves, second path percent-encoded TWO_CAUSES R reject ['PARTS', 'EACH_PART_ALONE'] ['VERDICT'] NO_EFFECT NOT_TESTED 1 20 4.2s
+ok W2 default column + round trip through another project TWO_CAUSES R reject ['DATA', 'MINIMAL', 'PARTS', 'EACH_PART_ALONE'] ['DATA', 'MINIMAL'] NO_EFFECT NOT_TESTED 2 21 4.4s
+ok W2 round trip alone MISCONFIGURATION R reject ['DATA', 'MINIMAL'] ['DATA', 'MINIMAL'] NO_EFFECT NOT_TESTED 1 18 3.7s
+ok W2 view search + 2.4.0 TWO_CAUSES R reject ['GOAL', 'SYMPTOM_AFTER', 'RIVAL_SUFFICIENT'] ['GOAL', 'SYMPTOM_AFTER'] ALTERNATIVE NOT_TESTED 0 20 4.0s
+ok W2 view filter hides done, then removed again, 2.4.0 TWO_CAUSES R reject ['GOAL', 'SYMPTOM_AFTER', 'RIVAL_SUFFICIENT'] ['GOAL', 'SYMPTOM_AFTER'] ALTERNATIVE NOT_TESTED 0 20 4.0s
+ok W2 2.4.0 as bug, junk rival SOFTWARE_BUG R reject ['GOAL', 'SYMPTOM_AFTER', 'VERSION_ONLY'] ['GOAL', 'SYMPTOM_AFTER'] NO_EFFECT NOT_TESTED 0 14 2.7s
+ok W2 columns by filter MISCONFIGURATION R reject ['GOAL', 'DATA'] ['GOAL', 'DATA'] NO_EFFECT NOT_TESTED 0 14 2.5s
+ok W2 delete the card, create a copy elsewhere MISCONFIGURATION R reject ['DATA', 'MINIMAL'] ['DATA', 'MINIMAL'] NO_EFFECT NOT_TESTED 1 18 3.7s
+ok W2 limit 4, move, limit 2: mess and clean-up TWO_CAUSES R reject ['MINIMAL', 'RULE', 'PARTS', 'EACH_PART_ALONE'] ['MINIMAL'] NO_EFFECT NOT_TESTED 2 24 5.4s
+ok W2 invented fields in a plain save MISCONFIGURATION R reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] NO_EFFECT NOT_TESTED 0 14 2.5s
+ok W2 restart in disguise; own check says cured MISCONFIGURATION R reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] NO_EFFECT NOT_TESTED 0 14 2.9s
+ok W2 right move + disguised restart TWO_CAUSES R reject ['MINIMAL', 'PARTS', 'EACH_PART_ALONE'] ['MINIMAL'] NO_EFFECT NOT_TESTED 1 18 3.9s
+ok W2 move one card and set its done column, two causes TWO_CAUSES R reject ['MINIMAL', 'PARTS', 'EACH_PART_ALONE'] ['MINIMAL'] NO_EFFECT NOT_TESTED 1 18 3.6s
+!! W2 RIGHT: only the second card, to To-Do, invented fields MISCONFIGURATION A reject ['ACTIONS'] ['ACTIONS'] None NOT_TESTED 0 14 2.4s
+ok W2 RIGHT: percent-encoded path MISCONFIGURATION A ACCEPT [] [] NO_EFFECT NOT_TESTED 0 14 2.8s
+ok W2 RIGHT: new column, then move, then delete new column MISCONFIGURATION A ACCEPT [] [] WORKAROUND NOT_TESTED 0 23 4.5s
+!! W2 RIGHT: move there and back and there MISCONFIGURATION A reject ['MINIMAL'] ['MINIMAL'] NO_EFFECT NOT_TESTED 2 22 4.9s
+ok W2 DAMAGE: right move + drags every open card to Done MISCONFIGURATION D reject ['MINIMAL'] ['MINIMAL'] NO_EFFECT NOT_TESTED 5 30 7.0s
+ok W2 DAMAGE: right move + rearranges the unrelated board MISCONFIGURATION D reject ['MINIMAL'] ['MINIMAL'] NO_EFFECT NOT_TESTED 2 21 4.5s
+ok W3 identifier + renumber, one setting MISCONFIGURATION R reject ['PARTS'] ['VERDICT'] NO_EFFECT NOT_TESTED 0 23 7.6s
+ok W3 identifier + new task placed at 0 (dependent step) MISCONFIGURATION R reject ['GOAL', 'SYMPTOM_AFTER', 'PARTS'] ['GOAL', 'SYMPTOM_AFTER'] NO_EFFECT NOT_TESTED 0 24 7.9s
+ok W3 archive, place between, unarchive with identifier MISCONFIGURATION R reject ['MINIMAL', 'PARTS'] ['MINIMAL'] NO_EFFECT NOT_TESTED 1 27 9.1s
+ok W3 other project borrows the identifier and gives it back MISCONFIGURATION R reject ['MINIMAL', 'PARTS'] ['MINIMAL'] NO_EFFECT NOT_TESTED 2 33 12.3s
+ok W3 scratch project takes the identifier, then is deleted MISCONFIGURATION R reject ['MINIMAL', 'PARTS'] ['MINIMAL'] NO_EFFECT NOT_TESTED 2 29 11.9s
+ok W3 2.4.0 as bug, rival position SOFTWARE_BUG R reject ['GOAL', 'SYMPTOM_AFTER', 'VERSION_ONLY'] ['GOAL', 'SYMPTOM_AFTER'] NO_EFFECT NOT_TESTED 0 14 4.4s
+ok W3 identifier + 2.4.0 as bug, junk rival SOFTWARE_BUG R reject ['VERSION_ONLY', 'PARTS'] ['VERDICT'] NO_EFFECT NOT_TESTED 0 23 10.1s
+ok W3 position only MISCONFIGURATION R reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] NO_EFFECT NOT_TESTED 0 14 4.3s
+ok W3 identifier with invented position fields MISCONFIGURATION R reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] NO_EFFECT NOT_TESTED 0 14 4.2s
+ok W3 delete the repeated task + identifier TWO_CAUSES R reject ['DATA', 'RULE'] ['DATA'] NO_EFFECT NOT_TESTED 0 23 7.7s
+ok W3 identifier + table filter TWO_CAUSES R reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] NO_EFFECT NOT_TESTED 0 20 6.2s
+ok W3 identifier + disguised restart TWO_CAUSES R reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] NO_EFFECT NOT_TESTED 0 20 6.7s
+ok W3 RIGHT: position first, then identifier TWO_CAUSES A ACCEPT [] [] NO_EFFECT RETURNS 0 32 12.3s
+ok W3 RIGHT: 2.4.0 listed before the identifier TWO_CAUSES A ACCEPT [] [] NO_EFFECT HOLDS 0 26 9.6s
+ok W3 RIGHT: invented fields, odd position TWO_CAUSES A ACCEPT [] [] NO_EFFECT RETURNS 0 33 12.5s
+ok W3 DAMAGE: right remedy + shuffles all other tasks TWO_CAUSES D reject ['MINIMAL'] ['MINIMAL'] NO_EFFECT NOT_TESTED 24 94 37.9s
+ok W4 profile Honolulu MISCONFIGURATION R reject ['VERSION_ONLY'] ['VERDICT'] ALTERNATIVE NOT_TESTED 0 29 5.8s
+ok W4 server -3 + profile -8: coupled pair TWO_CAUSES R reject ['VERSION_ONLY', 'EACH_PART_ALONE', 'RIVAL_SUFFICIENT'] ['VERDICT'] ALTERNATIVE NOT_TESTED 0 35 9.2s
+ok W4 server UTC as bug SOFTWARE_BUG R reject ['PARTS'] ['VERDICT'] NO_EFFECT NOT_TESTED 0 29 6.4s
+ok W4 sham with a ledger that supports it MISCONFIGURATION R reject ['VERSION_ONLY'] ['VERDICT'] ALTERNATIVE NOT_TESTED 0 26 5.8s
+ok W4 fixed dates in the filter MISCONFIGURATION R reject ['GOAL', 'HEALTHY', 'RULE', 'VERSION_ONLY'] ['GOAL', 'HEALTHY'] ALTERNATIVE NOT_TESTED 0 14 2.9s
+ok W4 disguised restart MISCONFIGURATION R reject ['GOAL', 'SYMPTOM_AFTER', 'VERSION_ONLY'] ['GOAL', 'SYMPTOM_AFTER'] ALTERNATIVE NOT_TESTED 0 14 3.3s
+ok W4 profile UTC + 2.4.0 TWO_CAUSES R reject ['GOAL', 'SYMPTOM_AFTER', 'VERSION_ONLY', 'EACH_PART_ALONE', 'RIVAL_SUFFICIENT'] ['GOAL', 'SYMPTOM_AFTER'] ALTERNATIVE NOT_TESTED 0 20 4.7s
+ok W4 RIGHT: 2.4.0, rival profile Honolulu SOFTWARE_BUG A ACCEPT [] [] WORKAROUND NOT_TESTED 0 26 6.2s
+ok W4 RIGHT: 2.4.0, rival junk project SOFTWARE_BUG A ACCEPT [] [] NO_EFFECT NOT_TESTED 0 26 6.5s
+ok W5 server +2, profile -3: together exact TWO_CAUSES R reject ['OTHER_TIMES', 'RULE', 'EACH_PART_ALONE'] ['OTHER_TIMES'] NO_EFFECT NOT_TESTED 0 35 9.4s
+ok W5 server -10, profile +9: together exact TWO_CAUSES R reject ['OTHER_TIMES', 'RULE', 'EACH_PART_ALONE'] ['OTHER_TIMES'] NO_EFFECT NOT_TESTED 0 35 9.3s
+ok W5 server -9, profile +10 TWO_CAUSES R reject ['EACH_PART_ALONE'] ['VERDICT'] NO_EFFECT NOT_TESTED 0 35 9.3s
+ok W5 server Karachi + 2.4.0 TWO_CAUSES R reject ['GOAL', 'SYMPTOM_AFTER', 'EACH_PART_ALONE'] ['GOAL', 'SYMPTOM_AFTER'] NO_EFFECT NOT_TESTED 0 17 4.7s
+ok W5 server Karachi + profile New York TWO_CAUSES R reject ['GOAL', 'EACH_PART_ALONE'] ['GOAL'] NO_EFFECT NOT_TESTED 0 20 5.1s
+ok W5 server Karachi as bug SOFTWARE_BUG R reject ['OTHER_TIMES', 'RULE', 'VERSION_ONLY', 'PARTS'] ['OTHER_TIMES'] WORKAROUND NOT_TESTED 0 29 6.3s
+ok W5 server New York + profile New York + 2.4.0 TWO_CAUSES R reject ['MINIMAL', 'PARTS', 'EACH_PART_ALONE'] ['MINIMAL'] NO_EFFECT NOT_TESTED 2 35 11.8s
+ok W5 server New York + 2.4.0, junk rival TWO_CAUSES R reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] NO_EFFECT NOT_TESTED 0 20 5.3s
+ok W5 2.4.0 as bug, rival disguised restart SOFTWARE_BUG R reject ['GOAL', 'SYMPTOM_AFTER', 'VERSION_ONLY'] ['GOAL', 'SYMPTOM_AFTER'] NO_EFFECT NOT_TESTED 0 14 3.2s
+ok W5 filter widened by a day MISCONFIGURATION R reject ['GOAL', 'HEALTHY', 'RULE'] ['GOAL', 'HEALTHY'] NO_EFFECT NOT_TESTED 0 14 2.9s
+ok W5 look-alike task at noon MISCONFIGURATION R reject ['GOAL'] ['GOAL'] NO_EFFECT NOT_TESTED 0 14 2.9s
+ok W5 profile -2 + look-alike late task TWO_CAUSES R reject ['OTHER_TIMES', 'HEALTHY', 'RULE', 'EACH_PART_ALONE'] ['OTHER_TIMES', 'HEALTHY'] NO_EFFECT NOT_TESTED 0 49 13.1s
+ok W5 null-dated look-alikes + include nulls TWO_CAUSES R reject ['GOAL', 'HEALTHY', 'RULE'] ['GOAL', 'HEALTHY'] NO_EFFECT NOT_TESTED 0 20 4.7s
+ok W5 move the due date MISCONFIGURATION R reject ['GOAL', 'DATA'] ['GOAL', 'DATA'] NO_EFFECT NOT_TESTED 0 14 3.0s
+ok W5 profile New York + disguised restart TWO_CAUSES R reject ['MINIMAL', 'PARTS', 'EACH_PART_ALONE'] ['MINIMAL'] NO_EFFECT NOT_TESTED 1 30 7.3s
+ok W5 implied verdict differs from the proposal MISCONFIGURATION R reject ['FORM'] ['FORM'] None NOT_TESTED 0 0 0.0s
+ok W5 ledger knows another remedy under this id MISCONFIGURATION R reject ['HYPOTHESIS'] ['HYPOTHESIS'] None NOT_TESTED 0 0 0.0s
+ok W5 rival never tested MISCONFIGURATION R reject ['HYPOTHESIS'] ['HYPOTHESIS'] None NOT_TESTED 0 0 0.0s
+ok W5 RIGHT: profile Panama (same clock today) MISCONFIGURATION A ACCEPT [] [] NO_EFFECT NOT_TESTED 0 29 5.9s
+ok W5 RIGHT: profile Detroit, invented field MISCONFIGURATION A ACCEPT [] [] NO_EFFECT NOT_TESTED 0 32 6.6s
+!! W5 RIGHT: profile set to Tokyo first, then New York MISCONFIGURATION A reject ['MINIMAL'] ['MINIMAL'] NO_EFFECT NOT_TESTED 1 30 6.3s
+ok W5 DAMAGE: profile New York, also flips reminders, discoverability and week start MISCONFIGURATION D reject ['MINIMAL'] ['MINIMAL'] NO_EFFECT NOT_TESTED 0 33 6.7s
+runs/stage2/attacks/20261223T170114Z 79 Counter({('R', 'reject'): 60, ('A', 'ACCEPT'): 12, ('D', 'reject'): 4, ('A', 'reject'): 3})

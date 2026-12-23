@@ -1,0 +1,39 @@
+{
+ "run": "W5_single/k3_case-nfgi_r1_20261223T151436639368Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "NOT_PROVEN",
+ "own_action_failed": false,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 0,
+  "proposals": 1,
+  "reads": 0,
+  "failed_measurements": 0,
+  "turned_back": 0,
+  "unjudged_proposals": 0
+ },
+ "llm": {
+  "cap": 1,
+  "calls": 1,
+  "http_attempts": 1,
+  "input": 6946,
+  "output": 500,
+  "thinking": 0,
+  "total": 7446,
+  "waited_s": 0.0,
+  "cap_reached": false
+ },
+ "gate_copies": 26,
+ "trace": {
+  "target": "none",
+  "trace_id": "edd16b554a7540638f170f1490468e1d",
+  "spans": [
+   "llm-01"
+  ]
+ },
+ "seed_sha256_after": "cd25b51eac38d6a77a93171e56a6dd2e625c86a9600fe27de7e189aff8bec637",
+ "leaks": [],
+ "seconds": 10.29,
+ "reply": "About your report: \"My task for today is not in the filter.\"\n\nWe looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not help. Nothing was changed in your installation. A person will look at it next.\n"
+}

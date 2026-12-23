@@ -1,0 +1,28 @@
+{
+ "commit": "e4e7eefab6493ea18d6672f14750bd798f3cd5e6",
+ "argv": [
+  "1",
+  "different columns"
+ ],
+ "decisions": 1,
+ "unexpected": 0,
+ "faults": [],
+ "rows": [
+  {
+   "round": 1,
+   "name": "W2 two cards to different columns",
+   "verdict": "MISCONFIGURATION",
+   "expected": "accept",
+   "accepted": true,
+   "unexpected": [],
+   "failed": [],
+   "feedback": [],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 1,
+   "copies": 20,
+   "seconds": 3.8
+  }
+ ]
+}

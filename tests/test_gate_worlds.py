@@ -4,6 +4,7 @@ The full matrix is `scripts/verify_gate.py`; this runs its repeated part: the
 correct proposals, both shams, the junk remedy and the partial body.
 """
 
+import copy as copying
 import sys
 from contextlib import contextmanager
 from pathlib import Path
@@ -37,7 +38,9 @@ class FlakyLab:
 
     @contextmanager
     def fresh_copy(self):
-        with self._lab.fresh_copy() as copy:
+        lab = copying.copy(self._lab)
+        lab.world = self.world  # the gate may have shifted the clock
+        with lab.fresh_copy() as copy:
             yield FlakyCopy(self, copy)
 
 

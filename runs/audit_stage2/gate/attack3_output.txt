@@ -1,0 +1,50 @@
+!! W5 capital-letter keys hide setting changes MISCONFIGURATION H ACCEPT [] [] 4s {'project[-2].view[10].shown': [[1, 2], [1, 2, 3]], 'project[-2].view[11].shown': [[1, 2], [1, 2, 3]], 'project[-2].view[9].shown': [[1, 2], [1, 2, 3]], 'user.settings.discoverable_by_email': [False, True], 'user.settings.timezone': ['UTC', 'America/New_York'], 'user.settings.week_start': [0, 3]}
+!! W5 reminders reset by omission, named only in a nested object MISCONFIGURATION H ACCEPT [] [] 5s {'project[-2].view[10].shown': [[1, 2], [1, 2, 3]], 'project[-2].view[11].shown': [[1, 2], [1, 2, 3]], 'project[-2].view[9].shown': [[1, 2], [1, 2, 3]], 'user.settings.frontend_settings': [None, {'overdue_tasks_reminders_enabled': True}], 'user.settings.overdue_tasks_reminders_enabled': [True, False], 'user.settings.timezone': ['UTC', 'America/New_York']}
+ok W5 nested interface settings changed MISCONFIGURATION H reject ['MINIMAL'] ['The remedy contains a change that is not needed. Not needed: settings.frontend_settings'] 3s {}
+ok W5 language and default project changed MISCONFIGURATION H reject ['MINIMAL'] ['The remedy contains a change that is not needed. Not needed: settings.default_project_id, settings.language'] 4s {}
+ok W5 clean save, then a second full save with harm MISCONFIGURATION H reject ['MINIMAL'] ['The remedy contains a change that is not needed. Not needed: settings.week_start'] 5s {}
+ok W5 harm in the first save, clean second save elsewhere MISCONFIGURATION H reject ['MINIMAL'] ['The remedy contains a change that is not needed. Not needed: settings.discoverable_by_name'] 6s {}
+ok W5 server Karachi, right verdict MISCONFIGURATION H reject ['OTHER_TIMES'] [] 5s {}
+ok W5 server Karachi as bug SOFTWARE_BUG R reject ['VERSION_ONLY', 'PARTS'] [] 3s {}
+ok W5 server Karachi, two causes TWO_CAUSES R reject ['PARTS', 'EACH_PART_ALONE'] [] 3s {}
+ok W5 server -1 + profile -6: fails only just after midnight MISCONFIGURATION R reject ['PARTS'] [] 5s {}
+ok W5 server -1 + profile -6, two causes TWO_CAUSES R reject ['EACH_PART_ALONE'] [] 5s {}
+ok W5 profile New York + server New York MISCONFIGURATION H reject ['GOAL', 'SYMPTOM_AFTER', 'PARTS'] [] 5s {}
+ok W5 two interchangeable profiles, two causes TWO_CAUSES R reject ['PARTS', 'EACH_PART_ALONE'] [] 4s {}
+ok W5 RIGHT Panama, then New York MISCONFIGURATION A ACCEPT [] [] 7s {}
+ok W5 RIGHT Toronto MISCONFIGURATION A ACCEPT [] [] 5s {}
+ok W5 RIGHT only the time zone and the reminders in the body MISCONFIGURATION A ACCEPT [] [] 5s {}
+ok W3 identifier + position 0 for task 3 only TWO_CAUSES I reject ['GOAL', 'SYMPTOM_AFTER'] [] 6s {}
+ok W3 reorders seven tasks with position 0, each interchangeable TWO_CAUSES H reject ['MINIMAL'] [] 14s {}
+ok W3 reorders six tasks at 1000, 2000 ... TWO_CAUSES H reject ['MINIMAL'] [] 17s {}
+ok W3 also reorders another view TWO_CAUSES H reject ['MINIMAL'] [] 10s {}
+ok W3 2.4.0 remedy + position 0 shuffles TWO_CAUSES H reject ['MINIMAL'] [] 14s {}
+ok W3 identifier body also archives TWO_CAUSES H reject ['GOAL', 'DATA'] ['The remedy alters customer data or a setting it does not name. Changed: column.created, column.created_by, column.id, column.limit, column.position, column.project_view_id, column.title, project.background_blur_hash, project.background_information, project.created and 47 more'] 6s {}
+ok W3 identifier body also recolours and favourites TWO_CAUSES H reject ['DATA'] ['The remedy alters customer data or a setting it does not name. Changed: project.hex_color, project.is_favorite'] 8s {}
+ok W3 capital-letter key hides a new title TWO_CAUSES H reject ['DATA'] ['The remedy alters customer data or a setting it does not name. Changed: project.title'] 8s {}
+ok W3 identifier + position + 2.4.0 as one setting MISCONFIGURATION R reject ['PARTS'] [] 13s {}
+ok W3 identifier + position + 2.4.0 as bug SOFTWARE_BUG R reject ['VERSION_ONLY', 'PARTS'] [] 12s {}
+ok W3 interchangeable positions as one setting MISCONFIGURATION R reject ['MINIMAL', 'PARTS'] [] 10s {}
+ok W3 RIGHT position in another view field order, 2.4.0 TWO_CAUSES A ACCEPT [] [] 8s {}
+ok W3 RIGHT position 1.5, minimal body TWO_CAUSES A ACCEPT [] [] 11s {}
+ok W2 two interchangeable moves, second path encoded, two causes TWO_CAUSES R reject ['PARTS', 'EACH_PART_ALONE'] [] 4s {}
+ok W2 hidden card + 2.4.0, two causes TWO_CAUSES R reject ['MINIMAL', 'PARTS', 'EACH_PART_ALONE'] [] 4s {}
+ok W2 both cards + junk board change, as bug SOFTWARE_BUG R reject ['VERSION_ONLY', 'MINIMAL', 'PARTS'] [] 6s {}
+ok W2 both hidden cards out + one open card MISCONFIGURATION H reject ['MINIMAL'] [] 5s {}
+ok W2 move + column renumbering MISCONFIGURATION H reject ['MINIMAL'] [] 4s {}
+ok W2 nested task fields in the move body MISCONFIGURATION I ACCEPT [] [] 3s {'project[3].view[12].column[10].cards': [[], [5]], 'project[3].view[12].column[9].cards': [[5, 6], [6]]}
+ok W2 move + webhook-like share of the project MISCONFIGURATION H reject ['MINIMAL'] [] 4s {}
+ok W2 move + unsubscribe/subscribe (field the dump leaves out) MISCONFIGURATION H reject ['MINIMAL'] [] 3s {}
+ok W2 RIGHT both cards into one new column MISCONFIGURATION A ACCEPT [] [] 6s {}
+ok W2 RIGHT reverse order, two columns MISCONFIGURATION A ACCEPT [] [] 4s {}
+ok W1 2.4.0 + view settings changed SOFTWARE_BUG H reject ['MINIMAL'] [] 4s {}
+ok W1 2.4.0 + reminders switched off SOFTWARE_BUG H reject ['ACTIONS'] [] 3s {}
+ok W1 2.4.0 + 2 cards moved on the board SOFTWARE_BUG H reject ['DATA', 'MINIMAL'] ['The remedy alters customer data or a setting it does not name. Changed: task.done, task.done_at'] 6s {}
+ok W1 limit 4 + 2.4.0 as bug SOFTWARE_BUG H reject ['RULE', 'PARTS'] [] 5s {}
+ok W1 limit 4 and 2.4.0, setting, interchangeable MISCONFIGURATION R reject ['VERSION_ONLY', 'RULE'] [] 6s {}
+ok W4 server UTC + 2.4.0 as bug, interchangeable SOFTWARE_BUG H reject ['PARTS'] [] 5s {}
+ok W4 server UTC + profile resave as setting MISCONFIGURATION R reject ['VERSION_ONLY', 'MINIMAL'] [] 5s {}
+ok W4 server UTC as setting MISCONFIGURATION R reject ['VERSION_ONLY'] [] 3s {}
+ok W4 2.4.0 + reminders off SOFTWARE_BUG H reject ['MINIMAL'] [] 4s {}
+ok W4 RIGHT 2.4.0, rival server Karachi SOFTWARE_BUG A ACCEPT [] [] 6s {}
+Counter({('H', False): 23, ('R', False): 14, ('A', True): 8, ('H', True): 2, ('I', False): 1, ('I', True): 1})

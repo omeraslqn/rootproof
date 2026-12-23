@@ -1,0 +1,37 @@
+{
+ "run": "pilot/k2_case-hzmo_r1_20261223T074639255969Z",
+ "status": "llm_error",
+ "reason": "HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+ "verdict": null,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 0,
+  "proposals": 0,
+  "reads": 0,
+  "faults": 0,
+  "failed_measurements": 0,
+  "unjudged_proposals": 0
+ },
+ "llm": {
+  "cap": 1,
+  "calls": 1,
+  "input": 0,
+  "output": 0,
+  "thinking": 0,
+  "total": 0,
+  "waited_s": 0.0,
+  "cap_reached": false
+ },
+ "gate_copies": null,
+ "trace": {
+  "target": "none",
+  "trace_id": "4cbae77a546a430ea92bd9529c21e9b5",
+  "spans": [
+   "llm-01"
+  ]
+ },
+ "seed_sha256_after": "e9076ac779a76bf34821685f28d80f0246bf1592e614b15804fe610e8830d93a",
+ "leaks": [],
+ "seconds": 1.94,
+ "reply": null
+}

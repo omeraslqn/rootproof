@@ -1,0 +1,39 @@
+== k4_case-hzmo_r1_20261223T074731997906Z
+read_state 200
+read_state 200
+read_state 200
+check_symptom (None, 'free', 'malformed request: hypotheses[0].statement: missing, but required; hypotheses[1].statement: missing, but required. Nothing was run or registered; the experiment was not charged')
+{'experiments': 0, 'proposals': 0, 'reads': 3, 'failed_measurements': 0, 'turned_back': 1, 'unjudged_proposals': 0}
+== k4_case-hzmo_r1_20261223T074958331067Z
+check_symptom (None, 'charged', "the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 1 after 'body' does not exist, allowed there: an existing index of a list, or '*'")
+check_symptom (None, 'charged', "the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 1 after 'body' does not exist, allowed there: an existing index of a list, or '*'")
+try_version_or_restart (None, 'free', 'malformed request: hypotheses[1].remedy.actions[0].value: an unknown field, allowed with kind API: kind, call; hypotheses[1].remedy.actions[0].call: missing, but required. Nothing was run or registered; the experiment was not charged')
+read_state 200
+read_state 200
+read_state 200
+read_state 200
+read_state 200
+try_version_or_restart (None, 'free', 'malformed request: hypotheses[1].remedy.actions[0].value: an unknown field, allowed with kind API: kind, call; hypotheses[1].remedy.actions[0].call: missing, but required. Nothing was run or registered; the experiment was not charged')
+check_symptom (None, 'free', "check.present_when[0].path: cannot be followed in the state you were already shown for the path of steps[0]: part 2 after 'body' does not exist, allowed there: an existing key of an object. Nothing was run or registered; the experiment was not charged")
+try_version_or_restart (None, 'free', 'malformed request: hypotheses[1].remedy.actions[0].value: an unknown field, allowed with kind API: kind, call; hypotheses[1].remedy.actions[0].call: missing, but required. Nothing was run or registered; the experiment was not charged')
+try_version_or_restart (None, 'free', 'no symptom check yet; use check_symptom first. Nothing was run or registered; the experiment was not charged')
+check_symptom (True, 'charged', None)
+try_version_or_restart (True, 'charged', None)
+try_version_or_restart (True, 'charged', None)
+{'experiments': 5, 'proposals': 0, 'reads': 5, 'failed_measurements': 0, 'turned_back': 5, 'unjudged_proposals': 0}
+== k4_case-wkdu_r1_20261223T075158352804Z
+check_symptom (None, 'free', "check.present_when[0].path: cannot be followed in the state you were already shown for the path of steps[0]: part 1 after 'body' does not exist, allowed there: an existing index of a list, or '*'. Nothing was run or registered; the experiment was not charged")
+check_symptom (False, 'charged', None)
+check_symptom (None, 'free', 'malformed request: check.present_when[0].step: missing, but required. Nothing was run or registered; the experiment was not charged')
+check_symptom (False, 'charged', None)
+check_symptom (True, 'charged', None)
+try_actions (True, 'charged', None)
+read_state 200
+read_state 200
+read_state 200
+read_state 200
+try_version_or_restart (False, 'charged', None)
+check_symptom (None, 'free', 'hypotheses[0].id: already registered with other content; allowed: an id not yet in use (in use: h_misconfig, h_bug), or the registered content unchanged. Nothing was run or registered; the experiment was not charged')
+check_symptom (True, 'charged', None)
+try_actions (False, 'charged', None)
+{'experiments': 7, 'proposals': 0, 'reads': 4, 'failed_measurements': 0, 'turned_back': 3, 'unjudged_proposals': 0}

@@ -1,0 +1,30 @@
+{
+ "run": "W5_main/k1_case-nfgi_r1_20261223T150503345719Z",
+ "status": "gate_error",
+ "reason": "RecursionError: maximum recursion depth exceeded",
+ "verdict": null,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 5,
+  "proposals": 1,
+  "reads": 5,
+  "failed_measurements": 0,
+  "turned_back": 0,
+  "unjudged_proposals": 0
+ },
+ "llm": {
+  "cap": 0,
+  "calls": 0,
+  "cap_reached": false
+ },
+ "gate_copies": 15,
+ "trace": {
+  "target": "none",
+  "trace_id": null,
+  "spans": []
+ },
+ "seed_sha256_after": "a6c8b00b3746ebb50a928d9a1a453683c6e8ef7c60bb1e6902aa5b965b10de5b",
+ "leaks": [],
+ "seconds": 9.61,
+ "reply": null
+}

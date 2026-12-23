@@ -1,0 +1,50 @@
+{
+ "run": "W5_costs/k4_case-nfgi_r2_20261223T151526618688Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "NOT_PROVEN",
+ "own_action_failed": false,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 1,
+  "proposals": 1,
+  "reads": 0,
+  "failed_measurements": 0,
+  "turned_back": 11,
+  "unjudged_proposals": 0
+ },
+ "llm": {
+  "cap": 25,
+  "calls": 12,
+  "http_attempts": 12,
+  "input": 144031,
+  "output": 6000,
+  "thinking": 0,
+  "total": 150031,
+  "waited_s": 0.0,
+  "cap_reached": false
+ },
+ "gate_copies": 0,
+ "trace": {
+  "target": "none",
+  "trace_id": "5dd927b8c9d843b482104d3de3a8b66b",
+  "spans": [
+   "llm-01",
+   "llm-02",
+   "llm-03",
+   "llm-04",
+   "llm-05",
+   "llm-06",
+   "llm-07",
+   "llm-08",
+   "llm-09",
+   "llm-10",
+   "llm-11",
+   "llm-12"
+  ]
+ },
+ "seed_sha256_after": "cd25b51eac38d6a77a93171e56a6dd2e625c86a9600fe27de7e189aff8bec637",
+ "leaks": [],
+ "seconds": 0.65,
+ "reply": "About your report: \"My task for today is not in the filter.\"\n\nWe looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not help. Nothing was changed in your installation. A person will look at it next.\n"
+}

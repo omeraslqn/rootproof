@@ -1,0 +1,65 @@
+{
+ "case_id": "case-nfgi",
+ "installed_version": "2.3.0",
+ "clock": "2026-12-16T15:00:00Z",
+ "status": "completed",
+ "verdict": "MISCONFIGURATION",
+ "proposal": {
+  "verdict": "MISCONFIGURATION",
+  "hypotheses": [
+   {
+    "id": "b",
+    "statement": "b",
+    "implies": "MISCONFIGURATION",
+    "remedy": {
+     "actions": [
+      {
+       "kind": "SERVER_SETTING",
+       "call": null,
+       "name": "service.timezone",
+       "value": "Asia/Karachi"
+      }
+     ]
+    },
+    "replaces": null
+   },
+   {
+    "id": "r",
+    "statement": "r",
+    "implies": "SOFTWARE_BUG",
+    "remedy": {
+     "actions": [
+      {
+       "kind": "VERSION",
+       "call": null,
+       "name": null,
+       "value": "2.4.0"
+      }
+     ]
+    },
+    "replaces": null
+   }
+  ],
+  "chosen_id": "b",
+  "rival_id": "r",
+  "symptom_check": {
+   "description": "missing",
+   "steps": [
+    {
+     "method": "GET",
+     "path": "/projects/-2/views/9/tasks?sort_by%5B%5D=position&order_by%5B%5D=asc&filter=&filter_include_nulls=false&s=&filter_timezone=UTC&expand%5B%5D=subtasks&expand%5B%5D=comment_count&expand%5B%5D=is_unread&page=1",
+     "body": null
+    }
+   ],
+   "present_when": [
+    {
+     "step": 0,
+     "path": "body.*.title",
+     "op": "not_contains",
+     "value": "Call the venue"
+    }
+   ]
+  }
+ },
+ "expected": []
+}

@@ -174,3 +174,152 @@ Kapananlar: sınırı aşan istem yutulunca durum `arm_error`; Vikunja 429'u gö
 
 ## Doğrulanamayanlar
 Gerçek Gemini 429'u (yerel taklit sunucu kullanıldı), Future AGI'den iz okuma, `src/arms/`. Sahte çareler dondurulan kodla yeniden koşulmalı (şimdiki motor özeti `35719c784275`).
+
+---
+
+# Dördüncü denetim: pilot düzeltmeleri, 23 Aralık 2026, 17.25-17.35 TSİ
+
+**Hüküm: KALDI.** Bir engel (E4), aynı yerden doğan bir sızıntı (E5). Denetlenen: `e4e7eef` üzerine commit edilmemiş `src/toolbox/` ve `src/runner/`; dosya özetleri denetim boyunca değişmedi. `src/gate/` kapsam dışı. Gerçek model çağrısı yok. En çok 2 kopya.
+
+Aksi yazmıyorsa hepsi ÇALIŞTIRILDI. Betikler ve çıktılar: `runs/audit_stage3/tools/re4_{free,secret,fuzz,state,runner,k1k4}.{py,txt}`. Çalıştırma: `PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=runs/audit_stage3/tools .venv/bin/python runs/audit_stage3/tools/<betik>.py`.
+
+## Engel
+
+**E4. Ücretsiz hata, ücretli deneyin yerini tutuyor.** `check_symptom` adımları durum değiştirebilir (POST, PUT). Kontrol gerçek kopyada koşuyor, sonra koşul okunamazsa istek "ücretsiz" geri çevriliyor; hata metni de yanıtın HTTP kodunu, anahtarlarını, liste uzunluğunu veya tek değerini yazıyor (`tools.py` `_run`, `is_new` dalı; `parsing.py` `unreadable`, `_follow`, `_kind`).
+
+`case-qvte` ve `case-hzmo` kopyalarında, bilerek yanlış yol `body.nokey` ile:
+
+| Kontrolün adımları | Ücret | Hata metninin söylediği |
+|---|---|---|
+| kartı taşı | yok | `in the HTTP 412 answer of step 0` (belirti var) |
+| sütun sınırını 0 yap, kartı taşı | yok | `in the HTTP 200 answer of step 1` (belirti yok) |
+| sütun sınırını 100 yap, kartı taşı | yok | `in the HTTP 200 answer of step 1` |
+| sınırı değiştir, `body.limit.x` | yok | `body.limit is the single value 100` |
+
+Bu, `try_actions` deneyinin aynısıdır: 10 ücretli deneye 10 ücretsiz yapılandırma deneyi eklenir. On birinci istekten sonra ücret alınıyor, ama bilgi yine veriliyor. Metindeki "Nothing was measured" bu durumda doğru değildir; kopya koşmuştur. Hipotez kaydı değişmiyor, yani kanıt üretilemiyor; kazanılan yalnız bilgidir. Sürüm ve sunucu ayarı bu yolla denenemez.
+
+Metni kısaltmak yetmez: `body.bucket` gibi yalnız başarıda var olan bir yolda "ücretsiz geri çevrildi" cevabının kendisi "başarısız oldu" demektir (OKUNDU, koddan çıkarım).
+
+Kapanma ölçütü: durum değiştiren adımı olan bir kontrol kopyada koştuysa ücretlenmeli, ya da ücretsizlik yalnız bütün adımları GET olan kontrole tanınmalı. GET için bilgi zaten `read_state` ile ücretsizdir.
+
+**E5. Aynı hata metni çıktı süzgecini atlıyor.** `unreadable` süzülmemiş gövdeyi alıyor. `/info` için `read_state` `frontend_url` alanını `<redacted>` gösteriyor; `body.frontend_url.x` koşulu ise `http://127.0.0.1:<kapı>/` değerini modele yazıyor. Dünyaya özgü `private_paths` maskesi de bu yolda uygulanmıyor (OKUNDU). Bu, ücretli "after these actions" hatasında da geçerli. Oturum anahtarı alınamadı: `/tokens` yasak, `/user/token` 400 verdi. Kapanma ölçütü: metin, kola gösterilen süzülmüş yanıttan üretilmeli.
+
+## Ölçütler
+
+| Ölçüt | Sonuç |
+|---|---|
+| Ücretsiz hata bilgi sızdırmaz, deney yerine geçmez | **KALDI**: E4, E5. Kopya koşmadan reddedilenler (yanlış sürüm, ayar, yol, biçim, kontrolsüz deney) temiz: ölçüm yok, kayıt yok |
+| Şema ile doğrulayıcı aynı | Geçti, küçük farklarla. 60.000 rastgele istek, bağımsız yazılmış şema denetleyicisi; çökme 0 |
+| İletiler cevaba yönlendirmiyor | Geçti. İzinli değerler vakanın kendisinden: bütün sürümler, bütün ayar adları, dört hükmün hepsi |
+| Durum gösterimi sızdırmıyor | Geçti. Beş vakada tarama boş, zarf 0. Çiftlerde şikâyet ve müşteri bilgisi aynı |
+| Gösterilen yollar kontrolde çalışıyor | Geçti. Beş vakanın durumundaki 6.368 uç yolun hepsi gerçek kopyada doğru çıktı |
+| 503 tekrarları | Geçti (aşağıda) |
+| K1 ile K4 aynı | Geçti. Aynı `ArmToolbox`, aynı bütçe; yazılı (K1) ve JSON (K4) çağrıda ücret dizisi aynı: 10 ücretsiz, sonra ücretli. E4'ten uygulamada yalnız K4 yararlanabilir, çünkü K1 sabit kod |
+
+## 503 tekrarları (yerel taklit sunucu, sahte saat)
+
+| Durum | Sonuç |
+|---|---|
+| K3, 503 sonra 200 | completed; 2 istek, defterde 2 |
+| K2, 3x503 sonra 200 | completed; 4 istek; bekleme 5, 15, 45 s |
+| K3, 4x503 | llm_error (altyapı); yalnız `--retry-failed` ile yeniden koşuyor |
+| 503 sonra 429; yalnız 429 | quota; 3 koşuluk küme ilkinde durdu |
+| K4, 25 turun her birinde 503 | 25 tur tamam, 50 istek, hepsi defterde |
+| 477 kullanılmışken sürekli 503 | 479'da durdu, quota |
+| 453 kullanılmışken K4, tur başına bir 503 | 479'da durdu, quota |
+
+60 saniyede en çok 12 istek görüldü.
+
+## Yapanın testleri
+`test_requests`, `test_toolbox`, `test_runner`, `test_reply`, `test_arms_llm`, `test_core`: 239 geçti (`pytest_builder_4.txt`). Kapı testleri koşulmadı. Bu testler E4 ve E5'i yakalamıyor.
+
+## Küçük bulgular
+1. Şemada olmayan, yalnız açıklamada veya iletide yazan kurallar: adım numarası aralığı, en çok bir VERSION, yol karakterleri. Bilinmeyen alan reddediliyor ama şemada `additionalProperties: false` yok. Ters yönde tek fark, isteğe bağlı alanda `null` kabulü.
+2. Tekrarlar ayırmanın (`reserve`) dışında. 440 kullanılmışken 25 istek ayırmış ikinci koşu, birincinin tekrarları yüzünden hiç istek yapamadı. Günlük sınır aşılmıyor; koşu quota olarak yarım kalır.
+3. K4 istemi hâlâ `"omitted_fields"` altında liste var diyor (`src/arms/common.py:137`); yeni gösterimde bu alan yok. `core/types.py:272` açıklaması da eski.
+4. K4 en kötü durumda 25 turda 100 istek yapabilir. `plan` çıktısı tekrarların ayrı olduğunu söylüyor, sayı vermiyor.
+
+## Doğrulanamayanlar
+Gerçek Gemini 503 ve 429 davranışı; gerçek modelin E4'ü kullanıp kullanmayacağı; `src/gate/` değişiklikleri.
+
+Not: `case-rbyo` / `case-nfgi` çiftinde `service.timezone` farklı (America/New_York / UTC); `case-qvte` / `case-hzmo` çiftinde görünüm süzgeci ve `/filters/N` yolu farklı. Bunlar dünyaların kendi verisidir; ilki `e4e7eef` sürümünde de vardı, yeni gösterimden gelmiyor.
+
+---
+
+# Beşinci denetim: yalnız E4 ve E5, 23 Aralık 2026, 17.40-17.45 TSİ
+
+**Hüküm: KALDI.** E4'teki yol ve E5 kapandı. Aynı ölçüt ("hiçbir yoldan ücretsiz bilgi") başka bir yoldan hâlâ kırılıyor: E6. Dosya özetleri denetim boyunca değişmedi. Hepsi ÇALIŞTIRILDI; betikler ve çıktılar `runs/audit_stage3/tools/re5_{giveback,oracle,norun}.{py,txt}`, eski saldırıların tekrarı `re5_rerun_{free,secret}.txt`.
+
+## Engel
+
+**E6. İade edilen deney sonucu ele veriyor.** 5xx yanıtı iki kopyada da gelirse deney iade ediliyor (koşu başına 3). Yanıtın bozulması, denenen değişikliğin sonucuna bağlanabiliyor. Vikunja 2.3.0'da `GET /tasks/{id}/assignees` var olan görevde hep 500, olmayan görevde 404 veriyor. Kontrol:
+
+1. `PUT /projects/{p}/tasks`, dolu sütuna yeni görev
+2. `GET /tasks/{oluşacak id}/assignees`
+3. koşul: adım 0 `status` != 201
+
+| Deney | `case-hzmo` ve `case-qvte` | Anlamı |
+|---|---|---|
+| dokunulmamış kopya | ücretli, 412 ve 404 | belirti var |
+| sınır aynı kalsın | ücretli, belirti var | çare değil |
+| sınır 0 | **iade**, `measurement failed` | görev oluştu, belirti yok |
+| sınır 0, dördüncü kez | ücretli | iade sınırı doldu |
+
+"İade edildi" cevabı "çare işe yaradı" demektir ve en çok 3 kez ücretsizdir. Hipotez kaydı değişmiyor, yani kanıt üretilemiyor. Modelin 500 hatasını bulup (`read_state` ile ücretsiz görülür) bilerek kullanması gerekir; pratikte olasılığı düşük, ama ölçüt yol ayırmıyor.
+
+Bu yol ikinci denetimde de vardı. Orada "iadeler fazladan yararlı deney vermiyor" demiştim; sonuca bağlı bozulmayı denememiştim, o hüküm eksikti.
+
+Kapanma ölçütü: iade kararı, kolun kendi isteğinin sonucuna bağlı olmamalı. Örneğin iki ayrı kopyada aynı adımda aynı biçimde bozulan istek rastgele arıza değildir ve ücretlenebilir.
+
+## E4: kapandı
+- Eski saldırıların kopyada koşan bütün istekleri artık ücretli.
+- Ücretsiz geri çevirme kopya başlatmıyor: 10 ücretsiz istekte (yol, biçim, sürüm, ayar, kontrolsüz deney, hipotezli istek) 0 kopya, 0 kayıt; on birincisi ücretli.
+- Karar yalnız istek ile kola önceden gösterilmiş durumdan hesaplanıyor (OKUNDU: `unreadable_in_state`, `_known`). Bu yüzden 10 hataya bölmek, hata türlerini karşılaştırmak veya süre yeni bilgi vermez. Gösterilmemiş beş yol denendi, hepsi ücretli. Sonuçta süre alanı yok.
+
+## E5: kapandı
+Hata metinleri sabit cümle, alan adı ve sıra numarası taşıyor; değer, HTTP kodu, anahtar adı, liste uzunluğu yok. Ücretli hatalarda da öyle. `body.frontend_url.x` artık adres yazmıyor. Metin ayrıca `clean_error` süzgecinden geçiyor.
+
+## Öteki kontroller
+- 114 istek, limit çiftinin iki dünyasında, dokunulmamış ve sınırı kaldırılmış kopyada ikişer kez: 5'i her durumda bozuk, kendiliğinden sonuca bağlı olan yok. E6 iki adımı birleştirince çıkıyor.
+- Yapanın testleri `test_requests`, `test_toolbox`, `test_failed_measurements`: 187 geçti (`pytest_builder_5.txt`). E6'yı yakalamıyorlar.
+
+## Doğrulanamayanlar
+Tarih ve dizin dünyalarında E6'nın eşdeğeri denenmedi. Sürüm değişikliği bu yolla ücretsiz öğrenilemedi (2.4.0'da `assignees` 200 veriyor); başka bir istekle olup olmadığı bilinmiyor.
+
+---
+
+# Altıncı denetim: E6 ve kapı alan adları, 23 Aralık 2026, 18.02-18.10 TSİ
+
+**Hüküm: GEÇTİ.** Engel yok, üç küçük bulgu var. `src/toolbox`, `src/core`, `src/gate`, `src/runner` denetim boyunca değişmedi. `src/arms/{common,k1,k4}.py` denetim sırasında başkası tarafından değiştirildi; kolların metni bu hükmün dışında. Hepsi ÇALIŞTIRILDI; kayıtlar `runs/audit_stage3/tools/re6_*`.
+
+## E6: kapandı
+
+| Deneme | Sonuç |
+|---|---|
+| Beşinci denetimdeki saldırı (dolu sütuna görev, sonra `assignees`), iki dünya | Çare işlese de işlemese de ücretli; 3 ücretsiz deneme yok |
+| Aynı tuzak, önerinin `symptom_check` alanında, gerçek kapı | Öneri iade edilmiyor; geri bildirim düz kontrolle aynı |
+| Ücretsiz geri çevirme | 10 istekte 0 kopya; on birincisi ücretli |
+
+## Otomatik tekrar
+18 arıza denemesi: 500, sunucunun ölmesi, zaman aşımı; kontrol adımında, okumada ve veri dökümünde; bir kez ve sürekli.
+- Hepsi 1 deney harcadı.
+- Tek seferlik arızada sonuç, arızasız deneyle aynı; ek olarak yalnız `repeated: true` var (kalan fark zaman damgaları).
+- Sürekli arızada yanıt, okuma ve belirti boş; arızanın yeri ve ayrıntısı söylenmiyor. İstisna: kolun istediği `reads` yolu iki kopyada da 500 verirse o 500 yanıtı gösteriliyor; deney ücretli.
+- Sonuç bağımlı arızada kol "bozuldu" bilgisini alır, ama ücretini öder ve kanıt sayılmaz.
+
+## `changed_fields` ve `unneeded_fields`
+Gerçek kapı, dört dünya (W1, W2, W3, W5), 10 çare; her biri üç kesin hükümle, toplam 30 öneri. Aynı çarede adlar ve görünen hata kodları üç hükümde de aynı. Yani adlar hangi hükmün doğru olduğunu söylemiyor. Görülen bütün adlar kolun kendi çaresinin değiştirdiği alanlar (`project.title`, `settings.week_start` gibi). Yalnız ilgili kod (DATA, MINIMAL) göründüğünde veriliyorlar (OKUNDU: `_feedback`; yapanın testi de geçti).
+
+`unneeded_fields` doluysa çarenin kalanı belirtiyi gideriyor demektir. Bu, ücretli bir deneyin gösterdiğidir ve bir öneri harcar.
+
+## Testler
+- Yapanın kayıtları: `part_a2` 194, `part_b` 264, `part_c` 97 geçti. `part_a` 1 kaldı, 193 geçti: `test_gate_details_reach_the_arm_as_fields`, testin aynı kayıt dosyasını iki kez açması (`FileExistsError`). `part_a2` düzeltilmiş tekrarıdır; rapor edilirken kalan koşu da söylenmeli.
+- Kendi tekrarım: `test_requests`, `test_toolbox`, `test_failed_measurements`, `test_runner`: 229 geçti (`pytest_builder_6.txt`).
+
+## Küçük bulgular
+1. Çareye her zaman 500 veren bir adım (`PUT /user/settings/avatar/upload`) konursa kapı ölçemiyor: ilk öneri iade, ikincide koşu `gate_measurement` ile altyapı arızası olarak bitiyor. Bu, çarenin doğruluğundan bağımsız (sınır 0 ve sınır 3 aynı), yani bilgi vermiyor. Ama kolun kendi hatası ret yerine altyapı arızası sayılıyor; bu koşular raporda ayrıca gösterilmeli.
+2. `core/types.py` `Toolbox` açıklaması hâlâ "only an environment fault is refunded" diyor.
+3. `part_a` içindeki kalan test (yukarıda).
+
+## Doğrulanamayanlar
+W4 (`case-rbyo`) kapı adları denenmedi. Kolların değişen istem metinleri denetlenmedi.

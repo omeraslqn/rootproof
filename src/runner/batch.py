@@ -35,6 +35,7 @@ from llm.tracing import TraceTarget, confirm_trace, start_tracing
 from toolbox import ArmToolbox, RunAborted, SafeRecord, SeededLab, prepare, tool_definitions
 from toolbox.leakscan import ROOT, notes, scan
 
+from .llm import MAX_ATTEMPTS as MAX_ATTEMPTS_PER_CALL
 from .llm import ArmLLM, CallCapReached
 from .policy import POLICIES, Policy
 from .quota import DailyLimit, QuotaLedger, _alive
@@ -157,6 +158,36 @@ def why_skip(runs: list[dict[str, Any]], retry_failed: bool) -> str | None:
     return None
 
 
+def own_action_failed(gate_events: Iterable[Mapping[str, Any]]) -> bool:
+    """Whether the gate's last evaluation could not measure only because an API
+    action of the proposal itself broke at the same step on both copies. That is
+    the arm's failure; anything else that breaks is the environment's."""
+    steps: dict[tuple, list[int | None]] = {}
+    for event in gate_events:
+        note = event["data"]
+        if event["type"] == "gate_start":
+            steps = {}
+        elif event["type"] == "gate_copy" and note["measurement_failed"] \
+                and not note["trial"].startswith("arm_check"):  # those decide nothing
+            key = (note["trial"], note["repeat"], json.dumps(note["actions"]), note.get("clock"))
+            steps.setdefault(key, []).append(_broken_step(note))
+    lost = [found for found in steps.values() if len(found) > 1]
+    return bool(lost) and all(None not in found and len(set(found)) == 1 for found in lost)
+
+
+def _broken_step(note: Mapping[str, Any]) -> int | None:
+    """The first API action that got a broken answer, or none at all."""
+    if "responses" not in note:
+        return None  # it broke before the first action
+    actions, replies = note["actions"], note["responses"]
+    for step, (action, reply) in enumerate(zip(actions, replies)):
+        if action["kind"] == "API" and reply and (reply["status"] >= 500 or (
+                reply["status"] < 300 and reply["body"] and isinstance(reply["body"], str))):
+            return step
+    step = len(replies)
+    return step if step < len(actions) and actions[step]["kind"] == "API" else None
+
+
 # --- one run ---------------------------------------------------------------------------
 
 @dataclass
@@ -222,7 +253,7 @@ def run_one(slot: Slot, arm: Arm, lab: SeededLab, case: Case, settings: Settings
         folder = settings.out / f"{slot}_{stamp}"
         run = f"{settings.out.name}/{folder.name}"
         if policy.llm_calls and settings.ledger:
-            settings.ledger.reserve(run, policy.llm_calls)
+            settings.ledger.reserve(run, policy.llm_calls * MAX_ATTEMPTS_PER_CALL)
         folder.mkdir()
         events_file = RunRecord(folder / "events.jsonl")
         events = SafeRecord(events_file)
@@ -230,7 +261,8 @@ def run_one(slot: Slot, arm: Arm, lab: SeededLab, case: Case, settings: Settings
         events.append("start", {
             "arm": arm.name, "case_id": slot.case_id, "repeat": slot.repeat, "run": run,
             "attempt": len(known.get(slot, [])) + 1,
-            "repeats": [{"run": r["folder"].name, "status": r["status"]}
+            "repeats": [{"run": r["folder"].name, "status": r["status"],
+                         "reason": (r["end"] or {}).get("reason", "no end record")}
                         for r in known.get(slot, [])], "pid": os.getpid(), **_commit(),
             "frozen": frozen, "clock": case.now, "seed_sha256": lab.fingerprint,
             "case_sha256": _sha(case), "trace_target": target.name if target else "none"})
@@ -297,6 +329,10 @@ def _execute(slot: Slot, arm: Arm, policy: Policy, lab: SeededLab, case: Case,
             status, reason = "gate_measurement", "the last claim was never judged"
         elif llm and llm.failed:
             status, reason = llm.failed
+    own_failure = status == "gate_measurement" and own_action_failed(
+        read_events(folder / "gate.jsonl"))
+    if own_failure:  # a result like any other, so it is not repeated
+        status, reason = "completed", "an action of the proposal itself fails every time"
     usage = llm.usage() if llm else {"cap": policy.llm_calls, "calls": 0}
     cap_reached = bool(llm) and (llm.cap_refused or (
         policy.llm_calls > 1 and usage["calls"] >= policy.llm_calls and not accepted))
@@ -304,6 +340,7 @@ def _execute(slot: Slot, arm: Arm, policy: Policy, lab: SeededLab, case: Case,
         "status": status, "reason": reason,
         "verdict": (accepted.verdict if accepted else Verdict.NOT_PROVEN).value
         if status == "completed" else None,
+        "own_action_failed": own_failure,
         "quota_stopped": bool(llm and llm.stopped),
         "counts": tools.counts if tools else {}, "llm": {**usage, "cap_reached": cap_reached},
         "gate_copies": getattr(gate, "copies", None),
@@ -351,6 +388,10 @@ def _output_leaks(folder: Path, case: Case) -> list[str]:
     for event in read_events(folder / "events.jsonl"):
         if event["type"] in ("read", "experiment"):
             shown = event["data"].get("response", event["data"].get("result"))
+            if event["type"] == "experiment":  # an error may list the allowed verdicts
+                shown = {**shown, "error": None}
+                error = event["data"]["result"]["error"] or ""
+                found |= set(scan(error, case=case, case_text=False, docs=docs))
             found |= set(scan(shown, case=case, docs=docs))
         elif event["type"] == "gate_feedback":
             found |= set(scan(event["data"]["feedback"], case_text=False, docs=docs))
@@ -413,7 +454,8 @@ def run_batch(arms: Mapping[str, Arm], worlds: Mapping[str, Any], repeats: int,
 
 def worst_case(arms: Iterable[str], cases: Iterable[str], repeats: int, out: Path,
                retry_failed: bool = False) -> dict[str, dict[str, int]]:
-    """Planned runs and the most model requests they can make, per arm."""
+    """Planned runs and the most model calls they can make, per arm, without
+    retries after server errors."""
     known, plan = attempts(out) if out.exists() else {}, {}
     for slot in slots(arms, cases, repeats):
         row = plan.setdefault(slot.arm, {"runs": 0, "requests": 0})

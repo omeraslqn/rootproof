@@ -1,0 +1,5 @@
+works: limit 0 | symptom_check trap | ['VERDICT'] left 1
+works: limit 0 | symptom_check plain | ['VERDICT'] left 1
+useless: limit 1 | symptom_check trap | ['GOAL', 'SYMPTOM_AFTER'] left 1
+useless: limit 1 | symptom_check plain | ['GOAL', 'SYMPTOM_AFTER'] left 1
+two equal runs equal apart from times and id/budget: True

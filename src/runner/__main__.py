@@ -4,6 +4,9 @@
     PYTHONPATH=src .venv/bin/python -m runner run    --out runs/stage4/main
     PYTHONPATH=src .venv/bin/python -m runner quota  [--console-count 14]
     PYTHONPATH=src .venv/bin/python -m runner traces --out runs/stage4/main
+    PYTHONPATH=src .venv/bin/python -m runner probe  --out runs/stage4/main
+
+`probe` asks the model for one tool call, to see that it accepts the tool schemas.
 
 `run` continues a batch: finished runs are skipped. Exit status: 0 done,
 75 stopped by the quota (run the same command later), 1 refused or incomplete.
@@ -17,17 +20,23 @@ from pathlib import Path
 
 from dotenv import dotenv_values
 
+from llm import LLMError, QuotaExceeded
 from llm.client import DEFAULT_REASONING_EFFORT, GEMINI_MODEL
 from llm.secrets import add_secrets
 from llm.tracing import trace_target
+from toolbox import tool_definitions
 from toolbox.leakscan import ROOT
+from toolbox.parsing import read_arguments
 
 from .batch import Refused, Settings, attempts, check_trace, load_arm, run_batch, slots, worst_case
-from .llm import CountingClient
+from .llm import MAX_ATTEMPTS, CountingClient
 from .policy import POLICIES
-from .quota import DAILY_STOP, QuotaLedger, quota_day
+from .quota import DAILY_STOP, DailyLimit, QuotaLedger, quota_day
 
 LEDGER = ROOT / "runs" / "stage3" / "quota" / f"{GEMINI_MODEL}.jsonl"
+
+PROBE = ("This is a test of the tool format. Call try_actions once: one API action, POST /labels "
+         "with the body {\"title\": \"sample\"}, no hypotheses, no predictions, no reads.")
 
 
 def all_worlds() -> dict:
@@ -70,6 +79,33 @@ def _run(args, worlds) -> int:
     return 75 if not quota_left else 1 if undone else 0
 
 
+def _probe(args) -> int:
+    """One model call with all tool schemas, about no case at all."""
+    key = _environment().get("GEMINI_API_KEY")
+    if not key:
+        raise Refused("GEMINI_API_KEY is missing in .env")
+    args.out.mkdir(parents=True, exist_ok=True)
+    client = CountingClient("gemini", api_key=key, log_path=args.out / "schema_probe.jsonl",
+                            ledger=QuotaLedger(LEDGER), run=f"{args.out.name}/schema_probe", cap=1)
+    try:
+        reply = client.chat([{"role": "user", "content": PROBE}], tool_definitions(),
+                            tool_choice="auto")
+    except (LLMError, DailyLimit) as error:
+        print(f"probe failed after {client.calls} requests: {error}", file=sys.stderr)
+        return 75 if isinstance(error, (QuotaExceeded, DailyLimit)) else 1
+    print(f"tool schemas accepted ({client.calls} requests)")
+    if not reply.tool_calls:
+        print("but the model called no tool")
+        return 1
+    for call in reply.tool_calls:
+        try:
+            read_arguments(call.name, call.arguments)
+            print(f"{call.name}: arguments fit the schema")
+        except (ValueError, TypeError) as error:  # a mistake of the model, not of the schema
+            print(f"{call.name}: arguments do not fit: {error}")
+    return 0
+
+
 def _plan(args, worlds) -> int:
     plan = worst_case(args.arms, worlds, args.repeats, args.out, args.retry_failed)
     for arm, row in plan.items():
@@ -77,9 +113,11 @@ def _plan(args, worlds) -> int:
     total = sum(row["requests"] for row in plan.values())
     ledger = QuotaLedger(LEDGER)
     used, held = ledger.used_today(), ledger.reserved()
-    print(f"total: at most {total} model requests; nothing was started")
+    print(f"total: at most {total} model requests without retries, {total * MAX_ATTEMPTS} "
+          "if the server fails every time it can; nothing was started")
+    print(f"a run starts only if {MAX_ATTEMPTS} attempts for each of its calls still fit today")
     print(f"today: {used} used, {held} held; the count must stay below {DAILY_STOP}, so the "
-          f"whole plan {'fits' if used + held + total < DAILY_STOP else 'does NOT fit'} today")
+          f"whole plan {'fits' if used + held + total < DAILY_STOP else 'does NOT fit'} today without retries")
     return 0
 
 
@@ -109,10 +147,10 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="runner", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("run", "plan", "traces"):
+    for name in ("run", "plan", "traces", "probe"):
         sub = commands.add_parser(name)
         sub.add_argument("--out", type=Path, required=True)
-        if name != "traces":
+        if name in ("run", "plan"):
             sub.add_argument("--arms", nargs="+", default=["k1", "k2", "k3", "k4"],
                              choices=list(POLICIES))
             sub.add_argument("--cases", nargs="+", help="case ids; default: all")
@@ -128,6 +166,8 @@ def main(argv: list[str] | None = None) -> int:
             return _quota(args)
         if args.command == "traces":
             return _traces(args)
+        if args.command == "probe":
+            return _probe(args)
         worlds = all_worlds()
         if args.cases:
             worlds = {c: worlds[c] for c in args.cases}

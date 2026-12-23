@@ -7,14 +7,15 @@ them says how a real case behaves.
 import json
 import re
 import unittest
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from types import SimpleNamespace
 from zoneinfo import ZoneInfo
 
 from arms import k1
 from core import (
-    ActionKind, ApiCall, ApiResponse, BudgetExceeded, Case, ExperimentResult, GateFeedback,
+    Action, ActionKind, ApiCall, ApiResponse, BudgetExceeded, Case, ExperimentResult, GateFeedback,
     Verdict,
 )
 from arm_support.case_files import load_cases
@@ -54,23 +55,19 @@ class Reported(ExperimentResult):
 
 
 class Flaky(FakeToolbox):
-    """Loses measurements and gate answers. Three lost experiments are given
-    back, later ones are charged; a second lost gate answer ends the run."""
+    """Loses measurements, which are charged, and gate answers, which are given
+    back once; a second lost gate answer ends the run."""
 
     def __init__(self, *args, lost=(), gate_lost=0, **options):
         super().__init__(*args, **options)
         self.lost, self.gate_lost, self.asked, self.gate_asked = set(lost), gate_lost, 0, 0
-        self.given_back = 0
 
     def _experiment(self, *args, **options):
         self.asked += 1
         if self.asked in self.lost:
             self._open()
-            self.given_back += 1
-            charged = self.given_back > 3
-            if charged:
-                self.budget.spend_experiment()
-            return Reported("e0", (), None, error="x", measurement_failed=True, charged=charged)
+            self.budget.spend_experiment()
+            return Reported("e0", (), None, error="x", measurement_failed=True)
         return super()._experiment(*args, **options)
 
     def propose_verdict(self, proposal):
@@ -81,6 +78,22 @@ class Flaky(FakeToolbox):
             left = self.budget.proposals_left
             return GateFeedback(False, ("MEASUREMENT",), ("Not measured.",), left)
         return super().propose_verdict(proposal)
+
+
+def with_names(tools, failed=None, **names):
+    """The gate's first rejection also carries these fields."""
+    real = tools.propose_verdict
+
+    def propose(proposal):
+        reply = real(proposal)
+        if reply.accepted:
+            return reply
+        return SimpleNamespace(accepted=False, failed=failed or reply.failed,
+                               messages=reply.messages, proposals_left=reply.proposals_left,
+                               **names)
+
+    tools.propose_verdict = propose
+    return tools
 
 
 def upgraded(actions):
@@ -171,6 +184,30 @@ class LimitTest(unittest.TestCase):
         rivals = [e[1].rival_id for e in tools.log if e[0] == "propose_verdict"]
         self.assertEqual(len(set(rivals)), 2)
 
+    def test_unneeded_action_is_dropped(self):
+        """Found by trying when no name is given, or by the named field."""
+        for names in ((), ("task[91].bucket_id",)):
+            with self.subTest(names):
+                tools = with_names(FakeToolbox(BOARD, respond=Board(), rejections=[("MINIMAL",)]),
+                                   unneeded_fields=names)
+                k1.run(BOARD, tools, None)
+                self.assertIs(tools.accepted.verdict, Verdict.MISCONFIGURATION)
+                moved = [a.call.body["task_id"] for a in tools.accepted.chosen.remedy.actions]
+                self.assertEqual(moved, [92])
+                self.assertLessEqual(tools.budget.experiments, 10)
+
+    def test_every_action_needed(self):
+        tools = play(BOARD, Board(limit=1), rejections=[("MINIMAL",)])
+        self.assertIs(tools.accepted.verdict, Verdict.NOT_PROVEN)
+        self.assertLessEqual(tools.budget.experiments, 10)
+
+    def test_needed_action_called_unneeded_is_not_proposed_again(self):
+        world = Board(limit=1)  # one task left behind still fills the column
+        tools = with_names(FakeToolbox(BOARD, respond=world, rejections=[("MINIMAL",)]),
+                           unneeded_fields=("task[92].bucket_id",))
+        k1.run(BOARD, tools, None)
+        self.assertIs(tools.accepted.verdict, Verdict.NOT_PROVEN)
+
     def test_restart_cure_is_not_a_verdict(self):
         tools = play(BOARD, Board(restart_cures=True))
         self.assertIs(tools.accepted.verdict, Verdict.NOT_PROVEN)
@@ -230,6 +267,30 @@ class IdentifierTest(unittest.TestCase):
         tools = play(LISTING, list_world(True))
         self.assertIs(tools.accepted.verdict, Verdict.TWO_CAUSES)
         self.assertEqual(len(tools.accepted.chosen.remedy.components()), 2)
+
+    def test_unneeded_field_is_restored(self):
+        action = Action.api("POST", "/projects/4", {"identifier": "SHP", "title": "New"})
+        changes = [{"field": "project[4].identifier", "before": "", "after": "SHP"},
+                   {"field": "project[4].title", "before": "Shop", "after": "New"}]
+        slim = k1.without_fields(action, "unneeded: project.title", changes)
+        self.assertEqual(slim.call.body, {"identifier": "SHP", "title": "Shop"})
+        self.assertIsNone(k1.without_fields(action, "project.title, project.identifier", changes))
+        self.assertIs(k1.without_fields(action, "nothing", changes), action)
+
+    def test_state_paths_without_slash_and_direct_bodies(self):
+        case = replace(LISTING, state={"projects/4/views/40/tasks": []})
+        self.assertIs(play(case, list_world(False)).accepted.verdict, Verdict.MISCONFIGURATION)
+
+    def test_changed_field_named_by_the_gate_is_kept(self):
+        def changes(actions):
+            body = calls(actions)[0].body or {}
+            old = {"field": "project[4].count", "before": 5, "after": 0}
+            return [] if "count" in body else [old]
+
+        tools = with_names(FakeToolbox(LISTING, respond=list_world(False), changes=changes,
+                                       rejections=[("DATA",)]), changed_fields=("project.count",))
+        k1.run(LISTING, tools, None)
+        self.assertEqual(tools.accepted.chosen.remedy.actions[0].call.body["count"], 5)
 
     def test_side_effect_is_repaired(self):
         def changes(actions):
@@ -345,6 +406,15 @@ class DueTest(unittest.TestCase):
         self.assertIsNotNone(tools.accepted)
         self.assertLessEqual(tools.budget.experiments, 10)
 
+    def test_remedy_for_one_time_of_day_is_replaced(self):
+        world = due_world("UTC", "UTC", lambda a: "page" if upgraded(a) else "server")
+        tools = with_names(FakeToolbox(due_case("UTC"), respond=world,
+                                       rejections=[("VERDICT",)]), failed=("OTHER_TIMES",))
+        k1.run(tools.case, tools, None)
+        first, second = [e[1] for e in tools.log if e[0] == "propose_verdict"]
+        self.assertNotEqual(first.chosen, second.chosen)
+        self.assertTrue(second.verdict.definite)
+
     def test_places(self):
         for text, expected in (("I live in New York.", "America/New_York"),
                                ("we are in Munich", "Europe/Berlin"),
@@ -374,7 +444,7 @@ class ContractTest(unittest.TestCase):
         self.assertIs(tools.accepted.verdict, Verdict.NOT_PROVEN)
 
     def test_charged_failures_stay_within_the_budget(self):
-        tools = Flaky(LISTING, respond=list_world(True), lost=[1, 3, 5, 7, 9])
+        tools = Flaky(LISTING, respond=list_world(True), lost=[1, 3])
         k1.run(LISTING, tools, None)
         self.assertIs(tools.accepted.verdict, Verdict.TWO_CAUSES)
         self.assertEqual(tools.budget.experiments, 6 + 2)  # six needed, two charged

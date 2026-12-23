@@ -238,7 +238,7 @@ def test_unjudged_claims_and_infrastructure_failures_are_shown_apart(batch):
     batch.add("k3", "case-qvte", 1, [(good, ())], repeats=[{"run": "x", "status": "gate_measurement"}])
     table = numbers(batch, "k3")
     assert table["right verdict"].value == 1 and table["runs that repeat a failed one"].value == 1
-    assert "after gate_measurement" in table["runs that repeat a failed one"].records[0]
+    assert "after x (gate_measurement: no reason" in table["runs that repeat a failed one"].records[0]
 
 
 def test_a_claim_given_back_and_sent_again_counts_once(batch):

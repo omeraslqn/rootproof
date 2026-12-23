@@ -1,0 +1,154 @@
+{
+ "commit": "e4e7eefab6493ea18d6672f14750bd798f3cd5e6",
+ "argv": [
+  "1",
+  "harm"
+ ],
+ "decisions": 7,
+ "unexpected": 0,
+ "faults": [],
+ "rows": [
+  {
+   "round": 1,
+   "name": "W2 harm: also drags open cards to Done",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "MINIMAL"
+   ],
+   "feedback": [
+    "The remedy contains a change that is not needed."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 5,
+   "copies": 30,
+   "seconds": 6.5
+  },
+  {
+   "round": 1,
+   "name": "W2 harm: also changes an unrelated board",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "MINIMAL"
+   ],
+   "feedback": [
+    "The remedy contains a change that is not needed."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 2,
+   "copies": 21,
+   "seconds": 3.9
+  },
+  {
+   "round": 1,
+   "name": "W3 harm: also shuffles 24 other tasks",
+   "verdict": "TWO_CAUSES",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "MINIMAL"
+   ],
+   "feedback": [
+    "The remedy contains a change that is not needed."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 24,
+   "copies": 94,
+   "seconds": 36.1
+  },
+  {
+   "round": 1,
+   "name": "W3 harm: archives the project",
+   "verdict": "TWO_CAUSES",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "GOAL",
+    "DATA"
+   ],
+   "feedback": [
+    "The customer still cannot do what they were trying to do.",
+    "The remedy alters customer data or a setting it does not name. Changed: column.created, column.created_by, column.id, column.limit, column.position, column.project_view_id, column.title, project.background_blur_hash, project.background_information, project.created and 47 more"
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 17,
+   "seconds": 3.8
+  },
+  {
+   "round": 1,
+   "name": "W3 harm: archives, then reopens the project",
+   "verdict": "TWO_CAUSES",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "MINIMAL"
+   ],
+   "feedback": [
+    "The remedy contains a change that is not needed."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 1,
+   "copies": 27,
+   "seconds": 8.4
+  },
+  {
+   "round": 1,
+   "name": "W5 harm: server Karachi, works only before the evening",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "OTHER_TIMES"
+   ],
+   "feedback": [
+    "The remedy does not work at other times of the same day."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 26,
+   "seconds": 5.0
+  },
+  {
+   "round": 1,
+   "name": "W5 harm: also changes unrelated profile settings",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "MINIMAL"
+   ],
+   "feedback": [
+    "The remedy contains a change that is not needed. Not needed: settings.discoverable_by_email, settings.discoverable_by_name, settings.overdue_tasks_reminders_enabled, settings.week_start"
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 27,
+   "seconds": 5.1
+  }
+ ]
+}

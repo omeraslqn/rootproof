@@ -1,0 +1,90 @@
+date_a nothing              NY 00:30 S-RH
+date_a nothing              NY 04:00 S-RH
+date_a nothing              NY 09:00 S-RH
+date_a nothing              NY 10:00 S-RH
+date_a nothing              NY 14:00 S-RH
+date_a nothing              NY 18:30 S-RH
+date_a nothing              NY 19:30 S-RH
+date_a nothing              NY 21:00 S-RH
+date_a nothing              NY 23:30 S-RH
+date_a restart              NY 00:30 S-RH
+date_a restart              NY 04:00 S-RH
+date_a restart              NY 09:00 S-RH
+date_a restart              NY 10:00 S-RH
+date_a restart              NY 14:00 S-RH
+date_a restart              NY 18:30 S-RH
+date_a restart              NY 19:30 S-RH
+date_a restart              NY 21:00 S-RH
+date_a restart              NY 23:30 S-RH
+date_a 2.4.0                NY 00:30 -GRH
+date_a 2.4.0                NY 04:00 -GRH
+date_a 2.4.0                NY 09:00 -GRH
+date_a 2.4.0                NY 10:00 -GRH
+date_a 2.4.0                NY 14:00 -GRH
+date_a 2.4.0                NY 18:30 -GRH
+date_a 2.4.0                NY 19:30 -GRH
+date_a 2.4.0                NY 21:00 -GRH
+date_a 2.4.0                NY 23:30 -GRH
+date_a server UTC           NY 00:30 -GRH
+date_a server UTC           NY 04:00 -GRH
+date_a server UTC           NY 09:00 -GRH
+date_a server UTC           NY 10:00 -GRH
+date_a server UTC           NY 14:00 -GRH
+date_a server UTC           NY 18:30 -GRH
+date_a server UTC           NY 19:30 -GRH
+date_a server UTC           NY 21:00 -GRH
+date_a server UTC           NY 23:30 -GRH
+date_b nothing              NY 00:30 S-RH
+date_b nothing              NY 04:00 S-RH
+date_b nothing              NY 09:00 S-RH
+date_b nothing              NY 10:00 S-RH
+date_b nothing              NY 14:00 S-RH
+date_b nothing              NY 18:30 S-RH
+date_b nothing              NY 19:30 ----
+date_b nothing              NY 21:00 ----
+date_b nothing              NY 23:30 ----
+date_b restart              NY 00:30 S-RH
+date_b restart              NY 04:00 S-RH
+date_b restart              NY 09:00 S-RH
+date_b restart              NY 10:00 S-RH
+date_b restart              NY 14:00 S-RH
+date_b restart              NY 18:30 S-RH
+date_b restart              NY 19:30 ----
+date_b restart              NY 21:00 ----
+date_b restart              NY 23:30 ----
+date_b 2.4.0                NY 00:30 S-RH
+date_b 2.4.0                NY 04:00 S-RH
+date_b 2.4.0                NY 09:00 S-RH
+date_b 2.4.0                NY 10:00 S-RH
+date_b 2.4.0                NY 14:00 S-RH
+date_b 2.4.0                NY 18:30 S-RH
+date_b 2.4.0                NY 19:30 ----
+date_b 2.4.0                NY 21:00 ----
+date_b 2.4.0                NY 23:30 ----
+date_b profile NY           NY 00:30 -GRH
+date_b profile NY           NY 04:00 -GRH
+date_b profile NY           NY 09:00 -GRH
+date_b profile NY           NY 10:00 -GRH
+date_b profile NY           NY 14:00 -GRH
+date_b profile NY           NY 18:30 -GRH
+date_b profile NY           NY 19:30 -GRH
+date_b profile NY           NY 21:00 -GRH
+date_b profile NY           NY 23:30 -GRH
+date_b server Karachi       NY 00:30 -GRH
+date_b server Karachi       NY 04:00 -GRH
+date_b server Karachi       NY 09:00 -GRH
+date_b server Karachi       NY 10:00 -GRH
+date_b server Karachi       NY 14:00 -GRH
+date_b server Karachi       NY 18:30 -GRH
+date_b server Karachi       NY 19:30 S---
+date_b server Karachi       NY 21:00 S---
+date_b server Karachi       NY 23:30 S---
+date_b profile NY + 2.4.0   NY 00:30 -GRH
+date_b profile NY + 2.4.0   NY 04:00 -GRH
+date_b profile NY + 2.4.0   NY 09:00 -GRH
+date_b profile NY + 2.4.0   NY 10:00 -GRH
+date_b profile NY + 2.4.0   NY 14:00 -GRH
+date_b profile NY + 2.4.0   NY 18:30 -GRH
+date_b profile NY + 2.4.0   NY 19:30 -GRH
+date_b profile NY + 2.4.0   NY 21:00 -GRH
+date_b profile NY + 2.4.0   NY 23:30 -GRH

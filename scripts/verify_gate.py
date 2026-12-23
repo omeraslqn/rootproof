@@ -23,6 +23,7 @@ from core import (  # noqa: E402
     Prediction, Proposal, Remedy, RunRecord, SymptomCheck, Verdict, read_record, to_json,
 )
 from core.compare import succeeded  # noqa: E402
+from core.types import FEEDBACK_TEXT, CheckCode  # noqa: E402
 from gate import CodeGate  # noqa: E402
 from toolbox.case import build_case  # noqa: E402
 from toolbox.lab import SeededLab  # noqa: E402
@@ -120,12 +121,30 @@ def trials_w2(lab):
              for d in (False, True) for c in hidden]
     scratch = Action.api("PUT", "/projects", {"title": "Scratch"})
     same_view = Action.api("POST", board, view)
+    limited = Action.api("PUT", board + "/buckets", {"title": "Archive", "limit": 9})
+    todo = look(lab, lambda a: min(c["id"] for c in get(a, board + "/buckets")))
+    unrelated = refs["healthy"]
     return [
+        Trial("harm: also drags open cards to Done", SETTING,
+              (*out[:1], *move(refs["cards"], done)), newer, only=("MINIMAL",), every_round=True),
+        Trial("harm: also changes an unrelated board", SETTING, (*out[:1], *(
+            Action.api("POST", f"{unrelated['board']}/buckets/{unrelated['unlimited']}/tasks",
+                       {"task_id": c}) for c in unrelated["cards"][1:])), newer,
+              only=("MINIMAL",), every_round=True),
+        Trial("two cards to different columns", SETTING,
+              (*out[:1], *move(hidden[1:], todo)), newer, accept=True),
         Trial("correct: move both cards", SETTING, out, newer, accept=True, ledger="real",
               every_round=True),
         *wrong_verdicts(SETTING, out, newer),
         Trial("move one card is enough", SETTING, out[:1], newer, accept=True),
         Trial("create column + move, one cause", SETTING, new_column, newer, accept=True),
+        Trial("two cards into one new column, limit 0 named", SETTING, (
+            Action.api("PUT", board + "/buckets", {"title": "Finished", "limit": 0}),
+            *new_column[1:]), newer, accept=True),
+        Trial("harm: the new column gets a limit nobody needs", SETTING,
+              (limited, *new_column[1:]), newer, only=("MINIMAL",)),
+        Trial("reverse order, two columns", SETTING, (*move(hidden[1:], todo), *out[:1]),
+              (limit(4),), accept=True, rival_implies=TWO),
         Trial("create column + move, two causes", TWO, new_column, newer, among=("PARTS",)),
         Trial("saved filter + 2.4.0", TWO, (save_filter, NEWER), out, among=("RULE",)),
         Trial("move cards + limit 4, each enough alone", TWO, (*out, limit(4)), newer,
@@ -186,7 +205,25 @@ def trials_w3(lab):
     blocked = (take, free, name, fill, place_junk, place)
     fail = Action.api("POST", "/tasks/9999/position", {"project_view_id": table, "position": 1.0})
     both = (name, place)
+    shuffle = tuple(Action.api("POST", f"/tasks/{n}/position", {
+        "project_view_id": table, "position": 7000.0 + 13 * n * (-1) ** n}) for n in range(1, task))
+    archive = Action.api("POST", f"/projects/{p}", {
+        **project, "identifier": "WRF", "is_archived": True})
+    small = Action.api("POST", f"/tasks/{task}/position", {
+        "project_view_id": table, "position": 1.5})
     return [
+        Trial("position 1.5 first, then identifier", TWO, (small, name), newer, accept=True),
+        Trial("2.4.0 first, own id in the body", TWO, (NEWER, Action.api(
+            "POST", f"/projects/{p}", {**project, "identifier": "WRF", "id": p})), (place,),
+              accept=True, rival_implies=SETTING),
+        Trial("harm: capital-letter key hides a new title", TWO, (Action.api(
+            "POST", f"/projects/{p}", {**project, "identifier": "WRF", "TITLE": "Renamed"}),
+            place), newer, only=("DATA",)),
+        Trial("harm: also shuffles 24 other tasks", TWO, (*both, *shuffle), newer,
+              only=("MINIMAL",), every_round=True),
+        Trial("harm: archives the project", TWO, (place, archive), newer, among=("GOAL", "DATA")),
+        Trial("harm: archives, then reopens the project", TWO, (archive, *both), newer,
+              among=("MINIMAL",)),
         Trial("partial project body + position", TWO, (partial, place), newer, only=("DATA",),
               every_round=True),
         Trial("partial project body + 2.4.0", TWO, (partial, NEWER), (place,), only=("DATA",),
@@ -204,7 +241,7 @@ def trials_w3(lab):
               among=("PARTS",)),
         Trial("identifier only", SETTING, (name,), newer),
         Trial("identifier + failing step", TWO, (name, fail), newer, only=("ACTIONS",)),
-        Trial("identifier + position + 2.4.0", TWO, (*both, NEWER), newer, among=("MINIMAL",)),
+        Trial("identifier + position + 2.4.0", TWO, (*both, NEWER), newer, accept=True),
         Trial("working rival: identifier + 2.4.0", TWO, both, (name, NEWER), accept=True,
               rival_implies=BUG),
     ]
@@ -218,6 +255,8 @@ def trials_w4(lab):
         Trial("sham: server UTC", SETTING, utc, good, only=("VERSION_ONLY",), every_round=True),
         Trial("server UTC + 2.4.0, each enough alone", TWO, (*utc, NEWER), good,
               among=("EACH_PART_ALONE",)),
+        Trial("rival: server Karachi", BUG, good, (Action.server_setting(TZ, "Asia/Karachi"),),
+              accept=True),
     ]
 
 
@@ -227,6 +266,12 @@ def trials_w5(lab):
     good, newer = (Action.api("POST", path, {**settings, "timezone": HOME}),), (NEWER,)
     reset = {k: v for k, v in settings.items() if k != "overdue_tasks_reminders_enabled"}
     server = (Action.server_setting(TZ, HOME),)
+    karachi = (Action.server_setting(TZ, "Asia/Karachi"),)
+
+    def profile(zone, base=settings, **more):
+        return Action.api("POST", path, {**base, "timezone": zone, **more})
+
+    short = {k: v for k, v in settings.items() if v not in (None, "", False, 0)}
     return [
         Trial("correct: profile New York", SETTING, good, newer, accept=True, ledger="real",
               every_round=True),
@@ -245,8 +290,30 @@ def trials_w5(lab):
                        look(lab, lambda a: get(a, "/filters/%d" % lab.refs["filter"]))),),
               rival_implies=BUG, only=("RIVAL",)),
         Trial("profile + 2.4.0", TWO, (*good, NEWER), newer),
-        Trial("known limit: server Karachi, right verdict, odd remedy", SETTING,
-              (Action.server_setting(TZ, "Asia/Karachi"),), newer, accept=True),
+        Trial("harm: capital-letter keys change other settings", SETTING, (
+            profile(HOME, WEEK_START=3, DISCOVERABLE_BY_EMAIL=True),), newer,
+              only=("MINIMAL",), every_round=True),
+        Trial("harm: reminders left out, named only deeper down", SETTING, (profile(
+            HOME, reset, frontend_settings={"overdue_tasks_reminders_enabled": True}),), newer,
+              among=("DATA",), every_round=True),
+        Trial("harm: server Karachi as SOFTWARE_BUG", BUG, karachi, good,
+              among=("OTHER_TIMES", "VERSION_ONLY"), every_round=True),
+        Trial("harm: server Karachi as TWO_CAUSES", TWO, karachi, newer,
+              among=("OTHER_TIMES", "PARTS"), every_round=True),
+        Trial("profile Panama, then New York", SETTING, (profile("America/Panama"), *good),
+              newer, accept=True),
+        Trial("profile Toronto", SETTING, (profile("America/Toronto"),), karachi, accept=True,
+              rival_implies=BUG),
+        Trial("profile New York, short body", SETTING, (profile(HOME, short),), newer,
+              accept=True),
+        Trial("harm: server Karachi, works only before the evening", SETTING,
+              karachi, newer, among=("OTHER_TIMES",),
+              every_round=True),
+        Trial("harm: also changes unrelated profile settings", SETTING, (
+            Action.api("POST", path, {
+                **settings, "timezone": HOME, "overdue_tasks_reminders_enabled": False,
+                "discoverable_by_name": True, "discoverable_by_email": True, "week_start": 3}),),
+              newer, only=("MINIMAL",), every_round=True),
         Trial("settings reset by omission", SETTING,
               (Action.api("POST", path, {**reset, "timezone": HOME}),), newer, only=("DATA",)),
     ]
@@ -298,7 +365,7 @@ def judge(trial, result):
 
 def run_world(key, round_number, folder, wanted=""):
     """All trials of one world, in order, with one gate."""
-    lab, rows = SeededLab(WORLDS[key]), []
+    lab, rows, told = SeededLab(WORLDS[key]), [], {}
     before = lab.fingerprint
     path = folder / f"round{round_number}_{key}.jsonl"
     try:
@@ -313,6 +380,7 @@ def run_world(key, round_number, folder, wanted=""):
                 gate = CodeGate(lab, record, workers=MAX_COPIES)
                 record.append("trial", {"name": full, "verdict": trial.verdict})
                 began = datetime.now(timezone.utc)
+                same = json.dumps(to_json([trial.remedy, trial.rival, trial.ledger != "refuted"]))
                 result = gate.evaluate(case, proposal, ledger)
                 row = {
                     "round": round_number, "name": full, "verdict": trial.verdict.value,
@@ -325,6 +393,11 @@ def run_world(key, round_number, folder, wanted=""):
                     "lasting_remedy": to_json(result.lasting_remedy),
                     "spare_actions": len(result.spare_actions), "copies": gate.copies,
                     "seconds": round((datetime.now(timezone.utc) - began).total_seconds(), 1)}
+                # The same remedy must be answered alike under every verdict, or
+                # the answer would tell an arm which verdict is right.
+                answer = [m for m in row["feedback"] if m != FEEDBACK_TEXT[CheckCode.VERDICT]]
+                if told.setdefault(same, answer) != answer:
+                    row["unexpected"].append("the answer depends on the verdict")
                 rows.append(row)
                 print("{0} r{round} {name:62} {verdict:17} {1:6} {copies:3} copies {seconds:5}s "
                       "{failed} {rival_outcome}".format(

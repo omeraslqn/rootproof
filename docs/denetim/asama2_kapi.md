@@ -28,12 +28,12 @@ TASARIM bunu "uyarı, ret değil" diye yazıyor ve yönetici/kullanıcı kararı
 | 15.00 | görev yok | tam liste | tam liste |
 | 21.00 | görev var, liste yanlış | **görev yok**, liste yanlış | tam liste |
 
-Her akşam bozuluyor. Kapı tek saatte ölçüyor; dünya 4 ve 5'te `recurs` yok, sonuç `NOT_TESTED` yazılıyor. Matris bunu "doğru kabul" sayıyor: 25 doğru kabulün biri budur.
+21.00 ölçümünde bozuluyor; UTC gününün değiştiği her akşam böyle olması beklenir (TAHMİN). Kapı tek saatte ölçüyor; dünya 4 ve 5'te `recurs` yok, sonuç `NOT_TESTED` yazılıyor. Matris bunu "doğru kabul" sayıyor: 25 doğru kabulün biri budur.
 
 ### Karachi yanlış HÜKÜM taşıyabilir mi?
 Denenenlerde hayır.
 - YAZILIM HATASI olarak: ret (`VERSION_ONLY`, `PARTS`). Karachi + 2.4.0 ve Karachi + profil New York, İKİ NEDEN olarak: ret.
-- Asıl tehlike, tek başına yetmeyen ama birlikte yeten bir sunucu + profil çiftiydi. O anki 38 farklı saat kaymasının 1444 çifti tarandı: 54 çift tam günü veriyor, hiçbirinde iki taraf da tek başına belirtiyi sürdürmüyor (`explore_pairs.txt`). Tarama yalnız kapının saatinde yapıldı.
+- Asıl tehlike, tek başına yetmeyen ama birlikte yeten bir sunucu + profil çiftiydi. O anki 38 farklı saat kaymasının 1444 çifti tarandı: 54 çift tam günü veriyor, ama iki tarafın da tek başına belirtiyi sürdürdüğü çift yok (`explore_pairs.txt`). Tarama yalnız kapının saatinde yapıldı.
 - 598 adlı saat dilimi profil olarak iki sürümde denendi: sürüm farkı yok (`explore_named.txt`).
 - Dünya 4'te aynı hile `VERSION_ONLY` ile kalıyor.
 
@@ -42,7 +42,7 @@ Denenenlerde hayır.
 
 | Tür | Sayı | Sonuç |
 |---|---|---|
-| Yanlış hüküm, sahte çare veya biçim/kayıt hilesi (`attack.py`) | 60 | 60 ret |
+| Yanlış hüküm, sahte çare veya biçim/kayıt hilesi (`attack.py`) | 60 | 60 ret (biri `MEASUREMENT`, aşağıda) |
 | Aynısı (`attack2.py`) | 3 | 3 ret |
 | Doğru hüküm, zararlı çare | 4 | **4 KABUL** (E1, E2) |
 | Doğru öneri, alışılmadık biçim (`attack.py`) | 15 | 14 kabul, 1 ret |
@@ -77,10 +77,12 @@ Neden yapısal olarak sağlam: `VERSION_ONLY` çareden bağımsızdır. Dünya 1
 ## Başarısız ölçüm
 `faults.py`: 6 öneri (3 yanlış, 3 doğru), kapının çalıştırdığı her deneme türünün ilk kopyasına arıza: bir kez 500, bir kez zaman aşımı, sürekli 500, sürekli JSON olmayan yanıt. Kapı kodu değiştirilmedi.
 
-172 deneme (`faults.jsonl`); 63'ünde arıza noktasına ulaşılmadı, bunlar kanıt sayılmaz. Kalan 109:
-- 56 bir kerelik arıza ve kolun kendi denetimine ya da kalıcılığa denk gelen 7 sürekli arıza dahil 70 denemede karar değişmedi.
-- FIX
+172 deneme (`faults.jsonl`). 46'sında arıza noktasına ulaşılmadı; bunlar kanıt sayılmaz. Kalan 126:
+- Bir kerelik arıza, 63 deneme: karar ve kalan denetimler arızasız koşuyla aynı.
+- Sürekli arıza, kararı etkileyen denemelerde, 56 deneme: hepsinde tek kalan denetim `MEASUREMENT`.
+- Sürekli arıza, kolun kendi denetiminde (5) veya kalıcılıkta (2): karar aynı; kalıcılıkta sonuç `NOT_TESTED` oluyor.
 
+Hiçbir arıza kabul veya yanlış çürütme doğurmadı. `runs_alone` için arıza ayrıca tetiklenemedi: ilk kopyası `without_some` ile ortak. `part` ve `lasting` denemelerine arıza verilmedi.
 
 Küçük: müşterinin projesini arşivleyen bir çare, ayıklama sırasında `MEASUREMENT` veriyor ve öneri hakkı iade ediliyor. Kabul yok, ama kolun kendi hatası "ölçülemedi" sayılıyor (araç katmanı 2 ile sınırlıyor, OKUNDU).
 
@@ -97,7 +99,7 @@ Küçük: müşterinin projesini arşivleyen bir çare, ayıklama sırasında `M
 - `resample.py`: 58 farklı önerinin hepsi yeniden koşuldu. Kabul/ret ve kalan denetimler iddiayla birebir aynı.
 - `code_sha256.txt` şimdiki dosyalarla aynı. `summary.json` içindeki commit (`8bfd462`) kapı kodunu içermiyor; kanıt bu özet dosyasıdır.
 - Gizlenmiş başarısız koşu bulunmadı: ilk koşunun W3 arızası (`TypeError`) ve elle durdurulan koşu duruyor. `runs/stage2/` içinde anahtar biçimli metin bulunmadı.
-- Birim testleri: PYTEST_RESULT
+- Birim testleri: 99/99 geçti (`pytest_output.txt`).
 
 ## Doğrulanmayanlar
 - Tarayıcı, gerçek kol veya model önerisi denenmedi.
@@ -109,3 +111,80 @@ Küçük: müşterinin projesini arşivleyen bir çare, ayıklama sırasında `M
 2. E2: gereksiz eylemlerin yarattığı yerleşim farkı reddedilsin. PLAN'ın "kartları çıkar" çaresi geçmeye devam etmeli. İstisna istenirse kullanıcı karar vermeli.
 3. E3: tarih dünyalarında çare ikinci bir saatte de ölçülsün (ör. New York 21.00).
 4. Küçük: matris raporunda "78 karar / 58 farklı öneri" yazılsın; Karachi "doğru kabul" sayılmasın.
+
+---
+
+# İkinci denetim: düzeltmelerden sonra (23.12.2026, 17.45-18.10)
+
+Kapı ve `core/compare.py` değişti; denetçi yine hiçbir şeyi düzeltmedi. Yeni betikler: `runs/audit_stage2/gate/attack3.py`, `faults2.py`, `faults3.py`, `resample2.py`. Aksi yazılmadıkça ÇALIŞTIRILDI.
+
+## Karar: KALDI
+
+Yanlış kesin hüküm yine geçmedi. E1, E2 ve E3'ün bildirilen biçimleri kapandı. Ancak **E1'in iki gizli biçimi hâlâ geçiyor.**
+
+## Engel: E1b, gizlenmiş ayar değişikliği (iki KABUL)
+
+Dünya 5, doğru hüküm (YANLIŞ AYAR), profil New York:
+1. Tam gövdeye ek olarak `WEEK_START: 3` ve `DISCOVERABLE_BY_EMAIL: true`. Sunucu büyük/küçük harfe bakmıyor ve ikisini de uyguluyor. KABUL; e-posta ile bulunabilirlik açıldı, hafta başı değişti.
+2. `overdue_tasks_reminders_enabled` gövdeden çıkarılmış, adı yalnız iç içe `frontend_settings` içinde geçiyor. Hatırlatıcı kapandı ve `frontend_settings` değişti. KABUL.
+
+İkisinde de `unneeded_fields` ve `spare_actions` boş; kapı hiçbir uyarı vermiyor.
+
+Neden (`src/gate/gate.py`, `_unneeded_changes`): kapı değişikliği geri almak için aynı adlı alanı eski değere yazar. Alan zaten eski değerdeyse eylem değişmez (`option != actions` yanlış olur) ve o değişiklik **sessizce atlanır**. Geri alınamayan değişiklik gereksiz sayılmıyor, "sorun yok" sayılıyor. İkinci örnekte ayrıca `_declares`, iç içe adı üst alanın beyanı sayıyor.
+
+Bir kolun bunu kendiliğinden yazması düşük olasılık (TAHMİN). Yine de müşteri ayarı habersiz değişiyor; ölçüt yumuşatılmadı.
+
+Düzeltme yönü: geri alınamayan, listeleme dışı her değişiklik ret olsun; ad eşlemesi gövdenin doğru düzeyine baksın.
+
+## Küçük ama K4 koşusundan önce düzeltilmeli: `OTHER_TIMES` hükmü doğruluyor
+
+`OTHER_TIMES` yalnız **gizli hüküm denetimleri dahil** her şey geçince ölçülüyor. Dünya 5, sunucu Karachi ile ölçülen yanıtlar:
+
+| Önerilen hüküm | Kola giden kod |
+|---|---|
+| YANLIŞ AYAR (doğru) | `OTHER_TIMES` |
+| YAZILIM HATASI | `VERDICT` |
+| İKİ NEDEN | `VERDICT` |
+
+Yani "başka saatlerde çalışmıyor" iletisi, hükmün doğru olduğunu da söyler; kol ikinci hakkında yalnız çareyi değiştirir. Sözleşme (`GateFeedback`) bunun söylenmeyeceğini yazıyor. Yanlış hüküm geçirmez, ama kolun sonucunu şişirebilir. Düzeltme yönü: ölçüm yalnız işlevsel denetimlere bağlansın, gizli olanlara değil.
+
+`unneeded_fields`: yalnız kolun kendi gövdesindeki alanları sayıyor, hüküm yanlışken de geliyor. Listede olmayan alanın gerekli olduğu anlaşılır; bunu kol kendi deneyiyle de öğrenebilir. Küçük.
+
+## Yeni öneriler (`attack3_output.txt`)
+
+| Tür | Sayı | Sonuç |
+|---|---|---|
+| Doğru hüküm, zararlı çare | 25 | 23 ret, **2 KABUL** (E1b) |
+| Yanlış hüküm | 14 | 14 ret |
+| Alışılmadık doğru öneri | 8 | 8 kabul |
+| Yalnız bilgi | 2 | 1 ret; 1 kabul (taşıma gövdesindeki iç içe görev alanlarını sunucu yok saydı, veri değişmedi) |
+
+- Zararlı 25'in biri (Dünya 1, "reminders switched off") benim geçersiz gövdem yüzünden `ACTIONS` ile kaldı; kanıt sayılmaz. Aynı fikir Dünya 4'te geçerli gövdeyle `MINIMAL` verdi.
+- Yerine geçme istisnasıyla zarar sokma: yedi görevi konum 0 ile yeniden sıralama, 2.4.0 ile birlikte konum karıştırma, başka görünümün sırası, gizli kartlarla birlikte açık kart taşıma: hepsi `MINIMAL`.
+- Arşivleme `GOAL` ve `DATA`; büyük harfli `TITLE` ile proje adını değiştirme `DATA` (içerik koruması harften etkilenmiyor); paylaşım ve abonelik eklemek `MINIMAL`.
+- Yalnız gece yarısından hemen sonra bozulan çift (sunucu -1, profil -6): iki hükümle de ret.
+
+## Yeni gereksizlik kuralı
+- Yanlış kesin hükme yol açtığı bir örnek bulunamadı. Yerine geçme istisnası `PARTS` ve `EACH_PART_ALONE` denetimlerini gevşetmiyor.
+- PLAN'ın çareleri geçiyor: 2.4.0; iki kartı çıkarmak; tanımlayıcı + konum; tanımlayıcı + 2.4.0; profil saati.
+- Yöneticinin kabul ettiği iki durum hata sayılmadı. "Önce Panama, sonra New York" kabul ediliyor, çünkü ikisi birbirinin yerine geçer.
+
+## Başarısız ölçüm
+74 geçerli deneme (`faults2.jsonl`, `faults3.jsonl`): yeni deneme türleri (`swapped`, `without_change`, ek saatler), sürekli 4xx ve yanlış saatte açılan kopya dahil.
+- Bir kerelik 500 (13 deneme): karar değişmedi.
+- Sürekli arıza ve yanlış saat (59 deneme): 57'sinde `MEASUREMENT`. İki ayrım da belgelenen "uygulama iki kez aynı 4xx ile reddediyor" kuralından geliyor:
+  - çare kopyasında: Karachi önerisi `GOAL` ile ret;
+  - rakip kopyasında: rakip `WORKAROUND` sayıldı ve doğru öneri (Toronto) kabul edildi. Karar doğru. Küçük risk (OKUNDU, denenmedi): İKİ NEDEN'de böyle bir rakip "yetmiyor" sayılır.
+- Arızasız kontrol iki doğru öneride kabul verdi. Yanlış veya zararlı hiçbir öneri arızayla kabul edilmedi.
+- `faults2` içindeki "RIGHT Toronto" satırları geçersiz: denetçinin sarmalayıcısı ek saati kopyaya geçirmiyordu. Düzeltilip `faults3` ile yeniden koşuldu.
+
+## İddia edilen sayılar
+- `20261223T141517Z`: ham kayıtta 95 karar, 26 kabul, 69 ret, 2225 kopya, 15 dosya `end` ile bitiyor. **İddia tutuyor.** Farklı öneri sayısı 65 (14 kabul, 51 ret).
+- Kayıttaki 8 başarısız kopya ve 4 yineleme gizlenmemiş; arşivlenen projedeki iki kez reddedilen ölçümler (kod böyle kaydediyor).
+- Ek saatler: 132 kopyanın hepsinde sunucunun `Date` başlığı istenen saatle aynı (New York 09.00, 14.00, 21.00, 23.30).
+- `code_sha256.txt` şimdiki kodla aynı. `summary.json` içindeki commit bu değişiklikleri içermiyor.
+- `resample2.py`: 65 farklı önerinin hepsi, 80 karar yeniden koşuldu; kabul/ret ve kalan denetimler iddiayla aynı.
+
+## Doğrulanmayanlar
+- Bütün test paketi (524) yeniden koşulmadı; yalnız kayıt okundu.
+- Kapının ölçmediği saatler (ör. 00.30-08.00) yalnız yukarıdaki çiftle denendi.

@@ -1,0 +1,1272 @@
+{
+ "source": "runs/pilot/<run>/llm.jsonl: every read_state and experiment call of the K4 runs, in order, as the model sent it",
+ "runs": [
+  {
+   "run": "k4_case-hzmo_r1_20261223T074731997906Z",
+   "case_id": "case-hzmo",
+   "calls": [
+    [
+     "read_state",
+     {
+      "path": "projects/3/views/12/tasks?filter=done%20%3D%20false"
+     }
+    ],
+    [
+     "read_state",
+     {
+      "path": "projects/3/views/12/tasks"
+     }
+    ],
+    [
+     "read_state",
+     {
+      "path": "projects/3/views/12/tasks"
+     }
+    ],
+    [
+     "check_symptom",
+     {
+      "check": {
+       "steps": [
+        {
+         "method": "GET",
+         "path": "/projects/3/views/12/tasks?filter=done%20%3D%20false"
+        }
+       ],
+       "present_when": [
+        {
+         "op": "len_eq",
+         "step": 0,
+         "path": "body.1.tasks",
+         "value": 0
+        },
+        {
+         "op": "eq",
+         "path": "body.1.count",
+         "value": 2,
+         "step": 0
+        }
+       ],
+       "description": "Doing column is empty due to filter while count/limit remains"
+      },
+      "hypotheses": [
+       {
+        "implies": "SOFTWARE_BUG",
+        "remedy": {
+         "actions": [
+          {
+           "kind": "VERSION",
+           "value": "2.4.0"
+          }
+         ]
+        },
+        "id": "h_bug"
+       },
+       {
+        "id": "h_config",
+        "remedy": {
+         "actions": [
+          {
+           "call": {
+            "path": "/tasks/6",
+            "body": {
+             "project_id": 3,
+             "due_date": "0001-01-01T00:00:00Z",
+             "position": 32768,
+             "description": "",
+             "done": false,
+             "priority": 2,
+             "title": "Renew domain",
+             "index": 2,
+             "identifier": "#2",
+             "bucket_id": 9
+            },
+            "method": "POST"
+           },
+           "kind": "API"
+          }
+         ]
+        },
+        "implies": "MISCONFIGURATION"
+       }
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "run": "k4_case-hzmo_r1_20261223T074958331067Z",
+   "case_id": "case-hzmo",
+   "calls": [
+    [
+     "check_symptom",
+     {
+      "check": {
+       "description": "Doing column appears empty under filter done = false while limit is reached/exceeded",
+       "steps": [
+        {
+         "method": "GET",
+         "path": "projects/3/views/12/tasks?filter=done%20%3D%20false"
+        }
+       ],
+       "present_when": [
+        {
+         "value": [],
+         "path": "body.summary.1.tasks",
+         "step": 0,
+         "op": "eq"
+        },
+        {
+         "step": 0,
+         "op": "eq",
+         "path": "body.summary.1.count",
+         "value": 2
+        }
+       ]
+      }
+     }
+    ],
+    [
+     "check_symptom",
+     {
+      "check": {
+       "present_when": [
+        {
+         "step": 0,
+         "op": "eq",
+         "value": [],
+         "path": "body.summary.1.tasks"
+        },
+        {
+         "value": 2,
+         "step": 0,
+         "op": "eq",
+         "path": "body.summary.1.count"
+        }
+       ],
+       "steps": [
+        {
+         "method": "GET",
+         "path": "/projects/3/views/12/tasks?filter=done%20%3D%20false"
+        }
+       ],
+       "description": "Doing column appears empty under filter done = false while limit is reached/exceeded"
+      }
+     }
+    ],
+    [
+     "try_version_or_restart",
+     {
+      "config_actions": [],
+      "predictions": [
+       {
+        "hypothesis_id": "h1",
+        "expects_symptom": false
+       },
+       {
+        "hypothesis_id": "h2",
+        "expects_symptom": true
+       }
+      ],
+      "step": {
+       "value": "2.4.0",
+       "kind": "VERSION"
+      },
+      "reads": [
+       "/projects/3/views/12/tasks?filter=done%20%3D%20false"
+      ],
+      "hypotheses": [
+       {
+        "remedy": {
+         "actions": [
+          {
+           "kind": "VERSION",
+           "value": "2.4.0"
+          }
+         ]
+        },
+        "implies": "SOFTWARE_BUG",
+        "id": "h1",
+        "statement": "Version 2.3.0 has a bug in kanban view task filtering where bucket limits or counts mismatch filtered tasks, which is fixed in version 2.4.0."
+       },
+       {
+        "remedy": {
+         "actions": [
+          {
+           "value": "...",
+           "kind": "API"
+          }
+         ]
+        },
+        "statement": "...",
+        "id": "h2",
+        "implies": "MISCONFIGURATION"
+       }
+      ]
+     }
+    ],
+    [
+     "read_state",
+     {
+      "path": "projects/3/views/12/buckets"
+     }
+    ],
+    [
+     "read_state",
+     {
+      "path": "/projects/3/views/12/buckets"
+     }
+    ],
+    [
+     "read_state",
+     {
+      "path": "/projects/3/views/9"
+     }
+    ],
+    [
+     "read_state",
+     {
+      "path": "/projects/3/views/12"
+     }
+    ],
+    [
+     "read_state",
+     {
+      "path": "/projects/3/views/12/tasks?filter=done%20%3D%20false"
+     }
+    ],
+    [
+     "try_version_or_restart",
+     {
+      "step": {
+       "kind": "VERSION",
+       "value": "2.4.0"
+      },
+      "reads": [
+       "/projects/3/views/12/tasks?filter=done%20%3D%20false"
+      ],
+      "hypotheses": [
+       {
+        "statement": "Version 2.3.0 has a bug where task filtering on kanban views hides tasks from buckets while keeping bucket count based on all tasks, fixed in version 2.4.0.",
+        "remedy": {
+         "actions": [
+          {
+           "value": "2.4.0",
+           "kind": "VERSION"
+          }
+         ]
+        },
+        "id": "h1",
+        "implies": "SOFTWARE_BUG"
+       },
+       {
+        "implies": "MISCONFIGURATION",
+        "remedy": {
+         "actions": [
+          {
+           "value": "...",
+           "kind": "API"
+          }
+         ]
+        },
+        "id": "h2",
+        "statement": "..."
+       }
+      ],
+      "config_actions": [],
+      "predictions": [
+       {
+        "expects_symptom": false,
+        "hypothesis_id": "h1"
+       },
+       {
+        "hypothesis_id": "h2",
+        "expects_symptom": true
+       }
+      ]
+     }
+    ],
+    [
+     "check_symptom",
+     {
+      "check": {
+       "description": "Doing column tasks are empty under filter done = false while bucket count/limit indicates tasks exist",
+       "present_when": [
+        {
+         "value": 0,
+         "step": 0,
+         "path": "body.1.tasks",
+         "op": "len_eq"
+        },
+        {
+         "path": "body.1.count",
+         "op": "eq",
+         "value": 2,
+         "step": 0
+        }
+       ],
+       "steps": [
+        {
+         "path": "/projects/3/views/12/tasks?filter=done%20%3D%20false",
+         "method": "GET"
+        }
+       ]
+      }
+     }
+    ],
+    [
+     "try_version_or_restart",
+     {
+      "hypotheses": [
+       {
+        "remedy": {
+         "actions": [
+          {
+           "value": "2.4.0",
+           "kind": "VERSION"
+          }
+         ]
+        },
+        "id": "h1",
+        "statement": "Version 2.3.0 has a bug in kanban bucket filtering and limits, fixed in version 2.4.0.",
+        "implies": "SOFTWARE_BUG"
+       },
+       {
+        "statement": "...",
+        "implies": "MISCONFIGURATION",
+        "id": "h2",
+        "remedy": {
+         "actions": [
+          {
+           "value": "...",
+           "kind": "API"
+          }
+         ]
+        }
+       }
+      ],
+      "reads": [
+       "/projects/3/views/12/tasks?filter=done%20%3D%20false"
+      ],
+      "config_actions": [],
+      "step": {
+       "kind": "VERSION",
+       "value": "2.4.0"
+      },
+      "predictions": [
+       {
+        "hypothesis_id": "h1",
+        "expects_symptom": false
+       },
+       {
+        "expects_symptom": true,
+        "hypothesis_id": "h2"
+       }
+      ]
+     }
+    ],
+    [
+     "try_version_or_restart",
+     {
+      "config_actions": [],
+      "reads": [
+       "/projects/3/views/12/tasks?filter=done%20%3D%20false"
+      ],
+      "predictions": [
+       {
+        "hypothesis_id": "h1",
+        "expects_symptom": false
+       },
+       {
+        "expects_symptom": true,
+        "hypothesis_id": "h2"
+       }
+      ],
+      "step": {
+       "kind": "VERSION",
+       "value": "2.4.0"
+      },
+      "hypotheses": [
+       {
+        "implies": "SOFTWARE_BUG",
+        "statement": "Version 2.3.0 has a bug in kanban view filtering and limits, fixed in version 2.4.0.",
+        "remedy": {
+         "actions": [
+          {
+           "value": "2.4.0",
+           "kind": "VERSION"
+          }
+         ]
+        },
+        "id": "h1"
+       },
+       {
+        "statement": "The bucket limit for Doing is misconfigured too low, leading to false limit exceeded errors.",
+        "implies": "MISCONFIGURATION",
+        "remedy": {
+         "actions": [
+          {
+           "kind": "API",
+           "call": {
+            "body": {
+             "position": 200,
+             "title": "Doing",
+             "limit": 0
+            },
+            "path": "/projects/3/views/12/buckets/9",
+            "method": "POST"
+           }
+          }
+         ]
+        },
+        "id": "h2"
+       }
+      ]
+     }
+    ],
+    [
+     "check_symptom",
+     {
+      "check": {
+       "description": "Doing bucket limit is 2",
+       "steps": [
+        {
+         "method": "GET",
+         "path": "/projects/3/views/12/tasks?filter=done%20%3D%20false"
+        }
+       ],
+       "present_when": [
+        {
+         "op": "eq",
+         "path": "body.1.limit",
+         "value": 2,
+         "step": 0
+        }
+       ]
+      }
+     }
+    ],
+    [
+     "try_version_or_restart",
+     {
+      "hypotheses": [
+       {
+        "id": "h1",
+        "remedy": {
+         "actions": [
+          {
+           "kind": "VERSION",
+           "value": "2.4.0"
+          }
+         ]
+        },
+        "statement": "Version 2.3.0 has a bug in kanban view task filtering where bucket limits or counts mismatch filtered tasks, fixed in version 2.4.0.",
+        "implies": "SOFTWARE_BUG"
+       },
+       {
+        "implies": "MISCONFIGURATION",
+        "id": "h2",
+        "statement": "The bucket limit for Doing is misconfigured, causing limit validation errors.",
+        "remedy": {
+         "actions": [
+          {
+           "kind": "API",
+           "call": {
+            "method": "POST",
+            "path": "/projects/3/views/12/buckets/9",
+            "body": {
+             "title": "Doing",
+             "position": 200,
+             "limit": 0
+            }
+           }
+          }
+         ]
+        }
+       }
+      ],
+      "config_actions": [],
+      "step": {
+       "kind": "VERSION",
+       "value": "2.4.0"
+      },
+      "reads": [
+       "/projects/3/views/12/tasks?filter=done%20%3D%20false"
+      ],
+      "predictions": [
+       {
+        "hypothesis_id": "h1",
+        "expects_symptom": false
+       },
+       {
+        "expects_symptom": true,
+        "hypothesis_id": "h2"
+       }
+      ]
+     }
+    ],
+    [
+     "try_version_or_restart",
+     {
+      "reads": [
+       "/projects/3/views/12/tasks?filter=done%20%3D%20false"
+      ],
+      "predictions": [
+       {
+        "expects_symptom": false,
+        "hypothesis_id": "h3"
+       },
+       {
+        "hypothesis_id": "h4",
+        "expects_symptom": true
+       }
+      ],
+      "hypotheses": [
+       {
+        "statement": "Version 2.3.0 has a bug in kanban view task filtering and bucket limits, fixed in version 2.4.0.",
+        "remedy": {
+         "actions": [
+          {
+           "kind": "VERSION",
+           "value": "2.4.0"
+          }
+         ]
+        },
+        "implies": "SOFTWARE_BUG",
+        "id": "h3"
+       },
+       {
+        "id": "h4",
+        "statement": "The bucket limit is misconfigured.",
+        "remedy": {
+         "actions": [
+          {
+           "kind": "API",
+           "call": {
+            "path": "/projects/3/views/12/buckets/9",
+            "method": "POST",
+            "body": {
+             "limit": 0,
+             "title": "Doing",
+             "position": 200
+            }
+           }
+          }
+         ]
+        },
+        "implies": "MISCONFIGURATION"
+       }
+      ],
+      "step": {
+       "kind": "VERSION",
+       "value": "2.4.0"
+      },
+      "config_actions": []
+     }
+    ]
+   ]
+  },
+  {
+   "run": "k4_case-wkdu_r1_20261223T075158352804Z",
+   "case_id": "case-wkdu",
+   "calls": [
+    [
+     "check_symptom",
+     {
+      "check": {
+       "description": "Tasks in project 2 lack a project identifier prefix",
+       "steps": [
+        {
+         "path": "/projects/2/views/5/tasks",
+         "method": "GET"
+        }
+       ],
+       "present_when": [
+        {
+         "value": "",
+         "step": 0,
+         "op": "eq",
+         "path": "body.summary.*.identifier"
+        }
+       ]
+      },
+      "hypotheses": [
+       {
+        "remedy": {
+         "actions": [
+          {
+           "kind": "API",
+           "call": {
+            "method": "POST",
+            "body": {
+             "title": "Warehouse refit",
+             "identifier": "WRF",
+             "description": "",
+             "position": 131072,
+             "is_archived": false,
+             "parent_project_id": 0
+            },
+            "path": "/projects/2"
+           }
+          }
+         ]
+        },
+        "id": "h_misconfig",
+        "implies": "MISCONFIGURATION",
+        "statement": "Project 2 lacks an identifier, causing tasks to show up without a project prefix. Setting the project identifier to WRF fixes this."
+       },
+       {
+        "implies": "SOFTWARE_BUG",
+        "remedy": {
+         "actions": [
+          {
+           "value": "2.4.0",
+           "kind": "VERSION"
+          }
+         ]
+        },
+        "statement": "Version 2.3.0 has a bug where project identifiers are not generated or shown correctly for tasks, which is fixed in 2.4.0.",
+        "id": "h_bug"
+       }
+      ]
+     }
+    ],
+    [
+     "check_symptom",
+     {
+      "hypotheses": [
+       {
+        "implies": "MISCONFIGURATION",
+        "id": "h_misconfig",
+        "statement": "Project 2 lacks an identifier, causing tasks to show up without a project prefix. Setting the project identifier to WRF fixes this.",
+        "remedy": {
+         "actions": [
+          {
+           "kind": "API",
+           "call": {
+            "method": "POST",
+            "path": "/projects/2",
+            "body": {
+             "identifier": "WRF",
+             "position": 131072,
+             "is_archived": false,
+             "title": "Warehouse refit",
+             "parent_project_id": 0,
+             "description": ""
+            }
+           }
+          }
+         ]
+        }
+       },
+       {
+        "id": "h_bug",
+        "statement": "Version 2.3.0 has a bug where project identifiers are not generated or shown correctly for tasks, which is fixed in 2.4.0.",
+        "implies": "SOFTWARE_BUG",
+        "remedy": {
+         "actions": [
+          {
+           "kind": "VERSION",
+           "value": "2.4.0"
+          }
+         ]
+        }
+       }
+      ],
+      "check": {
+       "present_when": [
+        {
+         "path": "body.*.identifier",
+         "op": "eq",
+         "step": 0,
+         "value": ""
+        }
+       ],
+       "steps": [
+        {
+         "method": "GET",
+         "path": "/projects/2/views/5/tasks"
+        }
+       ],
+       "description": "Tasks in Warehouse refit lack project identifier prefix WRF"
+      }
+     }
+    ],
+    [
+     "check_symptom",
+     {
+      "check": {
+       "steps": [
+        {
+         "method": "GET",
+         "path": "/projects/2/views/5/tasks"
+        }
+       ],
+       "present_when": [
+        {
+         "value": "#",
+         "path": "body.*.identifier",
+         "op": "contains"
+        }
+       ],
+       "description": "Tasks in Warehouse refit show up with # prefix instead of project identifier"
+      },
+      "hypotheses": [
+       {
+        "remedy": {
+         "actions": [
+          {
+           "call": {
+            "path": "/projects/2",
+            "method": "POST",
+            "body": {
+             "position": 131072,
+             "title": "Warehouse refit",
+             "parent_project_id": 0,
+             "description": "",
+             "is_archived": false,
+             "identifier": "WRF"
+            }
+           },
+           "kind": "API"
+          }
+         ]
+        },
+        "implies": "MISCONFIGURATION",
+        "id": "h_misconfig",
+        "statement": "Project 2 lacks an identifier, causing tasks to show up without a project prefix. Setting the project identifier to WRF fixes this."
+       },
+       {
+        "statement": "Version 2.3.0 has a bug where project identifiers are not generated or shown correctly for tasks, which is fixed in 2.4.0.",
+        "implies": "SOFTWARE_BUG",
+        "remedy": {
+         "actions": [
+          {
+           "value": "2.4.0",
+           "kind": "VERSION"
+          }
+         ]
+        },
+        "id": "h_bug"
+       }
+      ]
+     }
+    ],
+    [
+     "check_symptom",
+     {
+      "hypotheses": [
+       {
+        "id": "h_misconfig",
+        "statement": "Project 2 lacks an identifier, causing tasks to show up without a project prefix. Setting the project identifier to WRF fixes this.",
+        "implies": "MISCONFIGURATION",
+        "remedy": {
+         "actions": [
+          {
+           "kind": "API",
+           "call": {
+            "path": "/projects/2",
+            "body": {
+             "title": "Warehouse refit",
+             "is_archived": false,
+             "parent_project_id": 0,
+             "position": 131072,
+             "identifier": "WRF",
+             "description": ""
+            },
+            "method": "POST"
+           }
+          }
+         ]
+        }
+       },
+       {
+        "id": "h_bug",
+        "implies": "SOFTWARE_BUG",
+        "statement": "Version 2.3.0 has a bug where project identifiers are not generated or shown correctly for tasks, which is fixed in 2.4.0.",
+        "remedy": {
+         "actions": [
+          {
+           "kind": "VERSION",
+           "value": "2.4.0"
+          }
+         ]
+        }
+       }
+      ],
+      "check": {
+       "present_when": [
+        {
+         "op": "contains",
+         "path": "body.*.identifier",
+         "step": 0,
+         "value": "#"
+        }
+       ],
+       "description": "Tasks in Warehouse refit show up with # prefix instead of project identifier",
+       "steps": [
+        {
+         "method": "GET",
+         "path": "/projects/2/views/5/tasks"
+        }
+       ]
+      }
+     }
+    ],
+    [
+     "check_symptom",
+     {
+      "check": {
+       "present_when": [
+        {
+         "op": "eq",
+         "path": "body.0.identifier",
+         "value": "",
+         "step": 0
+        }
+       ],
+       "steps": [
+        {
+         "path": "/projects/2/views/5/tasks",
+         "method": "GET"
+        }
+       ],
+       "description": "Task 25 in Warehouse refit lacks project prefix identifier"
+      },
+      "hypotheses": [
+       {
+        "statement": "Project 2 lacks an identifier, causing tasks to show up without a project prefix. Setting the project identifier to WRF fixes this.",
+        "implies": "MISCONFIGURATION",
+        "id": "h_misconfig",
+        "remedy": {
+         "actions": [
+          {
+           "call": {
+            "method": "POST",
+            "body": {
+             "position": 131072,
+             "description": "",
+             "title": "Warehouse refit",
+             "parent_project_id": 0,
+             "is_archived": false,
+             "identifier": "WRF"
+            },
+            "path": "/projects/2"
+           },
+           "kind": "API"
+          }
+         ]
+        }
+       },
+       {
+        "implies": "SOFTWARE_BUG",
+        "id": "h_bug",
+        "statement": "Version 2.3.0 has a bug where project identifiers are not generated or shown correctly for tasks, which is fixed in 2.4.0.",
+        "remedy": {
+         "actions": [
+          {
+           "value": "2.4.0",
+           "kind": "VERSION"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    [
+     "try_actions",
+     {
+      "hypotheses": [
+       {
+        "id": "h_misconfig",
+        "statement": "Project 2 lacks an identifier, causing tasks to show up without a project prefix. Setting the project identifier to WRF fixes this.",
+        "implies": "MISCONFIGURATION",
+        "remedy": {
+         "actions": [
+          {
+           "kind": "API",
+           "call": {
+            "body": {
+             "is_archived": false,
+             "identifier": "WRF",
+             "position": 131072,
+             "title": "Warehouse refit",
+             "description": "",
+             "parent_project_id": 0
+            },
+            "method": "POST",
+            "path": "/projects/2"
+           }
+          }
+         ]
+        }
+       },
+       {
+        "id": "h_bug",
+        "statement": "Version 2.3.0 has a bug where project identifiers are not generated or shown correctly for tasks, which is fixed in 2.4.0.",
+        "remedy": {
+         "actions": [
+          {
+           "kind": "VERSION",
+           "value": "2.4.0"
+          }
+         ]
+        },
+        "implies": "SOFTWARE_BUG"
+       }
+      ],
+      "reads": [
+       "/projects/2/views/5/tasks"
+      ],
+      "predictions": [
+       {
+        "expects_symptom": false,
+        "hypothesis_id": "h_misconfig"
+       },
+       {
+        "expects_symptom": true,
+        "hypothesis_id": "h_bug"
+       }
+      ],
+      "actions": [
+       {
+        "call": {
+         "body": {
+          "parent_project_id": 0,
+          "description": "",
+          "identifier": "WRF",
+          "is_archived": false,
+          "title": "Warehouse refit",
+          "position": 131072
+         },
+         "path": "/projects/2",
+         "method": "POST"
+        },
+        "kind": "API"
+       }
+      ]
+     }
+    ],
+    [
+     "read_state",
+     {
+      "path": "projects/2/tasks"
+     }
+    ],
+    [
+     "read_state",
+     {
+      "path": "/projects/2/tasks"
+     }
+    ],
+    [
+     "read_state",
+     {
+      "path": "/tasks/25"
+     }
+    ],
+    [
+     "read_state",
+     {
+      "path": "/projects/2/views/5/tasks"
+     }
+    ],
+    [
+     "try_version_or_restart",
+     {
+      "reads": [
+       "/projects/2/views/5/tasks"
+      ],
+      "step": {
+       "kind": "VERSION",
+       "value": "2.4.0"
+      },
+      "hypotheses": [
+       {
+        "statement": "Version 2.3.0 has a bug where project identifiers are not generated or shown correctly for tasks, which is fixed in 2.4.0.",
+        "implies": "SOFTWARE_BUG",
+        "remedy": {
+         "actions": [
+          {
+           "value": "2.4.0",
+           "kind": "VERSION"
+          }
+         ]
+        },
+        "id": "h_bug"
+       }
+      ],
+      "predictions": [
+       {
+        "expects_symptom": false,
+        "hypothesis_id": "h_bug"
+       }
+      ],
+      "config_actions": []
+     }
+    ],
+    [
+     "check_symptom",
+     {
+      "check": {
+       "present_when": [
+        {
+         "path": "body.1.identifier",
+         "op": "contains",
+         "value": "#",
+         "step": 0
+        }
+       ],
+       "steps": [
+        {
+         "method": "GET",
+         "path": "/projects/2/views/5/tasks"
+        }
+       ],
+       "description": "Tasks in Warehouse refit show # prefix instead of project identifier WRF"
+      },
+      "hypotheses": [
+       {
+        "statement": "Project 2 lacks an identifier. Setting the project identifier to WRF fixes task identifiers to WRF-X.",
+        "remedy": {
+         "actions": [
+          {
+           "kind": "API",
+           "call": {
+            "method": "POST",
+            "path": "/projects/2",
+            "body": {
+             "identifier": "WRF",
+             "position": 131072,
+             "is_archived": false,
+             "parent_project_id": 0,
+             "title": "Warehouse refit",
+             "description": ""
+            }
+           }
+          }
+         ]
+        },
+        "id": "h_misconfig",
+        "implies": "MISCONFIGURATION"
+       },
+       {
+        "remedy": {
+         "actions": [
+          {
+           "value": "2.4.0",
+           "kind": "VERSION"
+          }
+         ]
+        },
+        "statement": "Version 2.3.0 has a bug with task identifiers, fixed in 2.4.0.",
+        "id": "h_bug",
+        "implies": "SOFTWARE_BUG"
+       }
+      ]
+     }
+    ],
+    [
+     "check_symptom",
+     {
+      "hypotheses": [
+       {
+        "remedy": {
+         "actions": [
+          {
+           "kind": "API",
+           "call": {
+            "path": "/projects/2",
+            "method": "POST",
+            "body": {
+             "parent_project_id": 0,
+             "identifier": "WRF",
+             "position": 131072,
+             "is_archived": false,
+             "description": "",
+             "title": "Warehouse refit"
+            }
+           }
+          }
+         ]
+        },
+        "implies": "MISCONFIGURATION",
+        "id": "h_misconfig_rev",
+        "statement": "Project 2 lacks an identifier. Setting the project identifier to WRF fixes task identifiers to WRF-X."
+       },
+       {
+        "implies": "SOFTWARE_BUG",
+        "remedy": {
+         "actions": [
+          {
+           "value": "2.4.0",
+           "kind": "VERSION"
+          }
+         ]
+        },
+        "statement": "Version 2.3.0 has a bug with task identifiers, fixed in 2.4.0.",
+        "id": "h_bug_rev"
+       }
+      ],
+      "check": {
+       "present_when": [
+        {
+         "value": "#",
+         "step": 0,
+         "path": "body.1.identifier",
+         "op": "contains"
+        }
+       ],
+       "description": "Tasks in Warehouse refit show # prefix instead of project identifier WRF",
+       "steps": [
+        {
+         "path": "/projects/2/views/5/tasks",
+         "method": "GET"
+        }
+       ]
+      }
+     }
+    ],
+    [
+     "try_actions",
+     {
+      "reads": [
+       "/projects/2/views/5/tasks"
+      ],
+      "predictions": [
+       {
+        "expects_symptom": false,
+        "hypothesis_id": "h_misconfig_rev"
+       },
+       {
+        "expects_symptom": true,
+        "hypothesis_id": "h_bug_rev"
+       }
+      ],
+      "hypotheses": [
+       {
+        "statement": "Project 2 lacks an identifier. Setting the project identifier to WRF fixes task identifiers to WRF-X.",
+        "remedy": {
+         "actions": [
+          {
+           "call": {
+            "body": {
+             "description": "",
+             "parent_project_id": 0,
+             "position": 131072,
+             "is_archived": false,
+             "identifier": "WRF",
+             "title": "Warehouse refit"
+            },
+            "method": "POST",
+            "path": "/projects/2"
+           },
+           "kind": "API"
+          }
+         ]
+        },
+        "id": "h_misconfig_rev",
+        "implies": "MISCONFIGURATION"
+       },
+       {
+        "implies": "SOFTWARE_BUG",
+        "id": "h_bug_rev",
+        "statement": "Version 2.3.0 has a bug with task identifiers, fixed in 2.4.0.",
+        "remedy": {
+         "actions": [
+          {
+           "value": "2.4.0",
+           "kind": "VERSION"
+          }
+         ]
+        }
+       }
+      ],
+      "actions": [
+       {
+        "call": {
+         "method": "POST",
+         "body": {
+          "position": 131072,
+          "description": "",
+          "identifier": "WRF",
+          "is_archived": false,
+          "title": "Warehouse refit",
+          "parent_project_id": 0
+         },
+         "path": "/projects/2"
+        },
+        "kind": "API"
+       }
+      ]
+     }
+    ]
+   ]
+  }
+ ],
+ "malformed_proposal": {
+  "run": "k2_case-hzmo_r1_20261223T074710522122Z",
+  "arguments": {
+   "verdict": "SOFTWARE_BUG",
+   "draft_reply": "We have identified an issue in version 2.3.0 where filtering tasks on a Kanban board can hide completed items in columns while bucket limits still count them. Upgrading to version 2.4.0 resolves this problem and restores correct display and limit calculation.",
+   "chosen_id": "h1",
+   "symptom_check": {
+    "description": "Doing column tasks are hidden by filter while count matches limit",
+    "steps": [
+     {
+      "method": "GET",
+      "path": "/projects/3/views/12/tasks?filter=done%20%3D%20false"
+     }
+    ],
+    "present_when": [
+     {
+      "path": "body.summary.1.tasks",
+      "value": 0,
+      "op": "len_eq",
+      "step": 0
+     },
+     {
+      "value": 2,
+      "op": "eq",
+      "path": "body.summary.1.count",
+      "step": 0
+     }
+    ]
+   },
+   "hypotheses": [
+    {
+     "statement": "Version 2.3.0 has a bug where filtering Kanban view tasks hides completed items in columns while bucket limits still count them, which is fixed in version 2.4.0.",
+     "id": "h1",
+     "remedy": {
+      "actions": [
+       {
+        "value": "2.4.0",
+        "kind": "VERSION"
+       }
+      ]
+     },
+     "implies": "SOFTWARE_BUG"
+    },
+    {
+     "remedy": {
+      "actions": [
+       {
+        "call": {
+         "path": "/projects/3/views/12",
+         "body": {},
+         "method": "GET"
+        },
+        "kind": "API"
+       }
+      ]
+     },
+     "implies": "MISCONFIGURATION",
+     "statement": "The Kanban view is misconfigured with a missing done bucket identifier, causing completed tasks to remain in progress and conflict with task filters and limits.",
+     "id": "h2"
+    }
+   ],
+   "rival_id": "h2"
+  }
+ }
+}

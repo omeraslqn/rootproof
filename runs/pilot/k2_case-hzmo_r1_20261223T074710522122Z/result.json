@@ -1,0 +1,37 @@
+{
+ "run": "pilot/k2_case-hzmo_r1_20261223T074710522122Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "NOT_PROVEN",
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 0,
+  "proposals": 1,
+  "reads": 0,
+  "faults": 0,
+  "failed_measurements": 0,
+  "unjudged_proposals": 0
+ },
+ "llm": {
+  "cap": 1,
+  "calls": 1,
+  "input": 9810,
+  "output": 393,
+  "thinking": 5204,
+  "total": 15407,
+  "waited_s": 0.0,
+  "cap_reached": false
+ },
+ "gate_copies": null,
+ "trace": {
+  "target": "none",
+  "trace_id": "842ee325feb84041a8d8333dfdab52cc",
+  "spans": [
+   "llm-01"
+  ]
+ },
+ "seed_sha256_after": "2c7c6697d1d5d3f538b722fa1866db1517c36ddf4714a827efecabbddc18e489",
+ "leaks": [],
+ "seconds": 20.51,
+ "reply": "About your report: \"The Doing column is empty, but it says the limit is exceeded.\"\n\nWe looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not help. Nothing was changed in your installation. A person will look at it next.\n"
+}

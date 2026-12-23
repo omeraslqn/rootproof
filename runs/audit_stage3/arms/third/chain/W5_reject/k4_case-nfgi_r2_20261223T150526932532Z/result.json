@@ -1,0 +1,45 @@
+{
+ "run": "W5_reject/k4_case-nfgi_r2_20261223T150526932532Z",
+ "status": "gate_error",
+ "reason": "RecursionError: maximum recursion depth exceeded",
+ "verdict": null,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 5,
+  "proposals": 2,
+  "reads": 2,
+  "failed_measurements": 0,
+  "turned_back": 0,
+  "unjudged_proposals": 0
+ },
+ "llm": {
+  "cap": 25,
+  "calls": 8,
+  "http_attempts": 8,
+  "input": 104109,
+  "output": 4000,
+  "thinking": 0,
+  "total": 108109,
+  "waited_s": 0.0,
+  "cap_reached": false
+ },
+ "gate_copies": 33,
+ "trace": {
+  "target": "none",
+  "trace_id": "672e85c7493c438d920e61f928273179",
+  "spans": [
+   "llm-01",
+   "llm-02",
+   "llm-03",
+   "llm-04",
+   "llm-05",
+   "llm-06",
+   "llm-07",
+   "llm-08"
+  ]
+ },
+ "seed_sha256_after": "a6c8b00b3746ebb50a928d9a1a453683c6e8ef7c60bb1e6902aa5b965b10de5b",
+ "leaks": [],
+ "seconds": 14.63,
+ "reply": null
+}

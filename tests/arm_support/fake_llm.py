@@ -7,13 +7,11 @@
 """
 
 import json
-from collections.abc import Mapping
 from dataclasses import dataclass, field
 
-from core import (
-    Action, BudgetExceeded, Hypothesis, Prediction, Proposal, SymptomCheck, from_json, to_json,
-)
-from toolbox import tool_definitions
+from core import BudgetExceeded, to_json
+from toolbox import TOOL_NAMES, tool_definitions
+from toolbox.parsing import read_arguments
 
 
 @dataclass
@@ -43,18 +41,6 @@ def reply(text="", calls=()):
     return Reply(message, text, made, "tool_calls" if made else "stop")
 
 
-_H, _P, _R = tuple[Hypothesis, ...], tuple[Prediction, ...], tuple[str, ...]
-_PARAMETERS = {
-    "read_state": ({"path": str}, {"path"}),
-    "check_symptom": ({"check": SymptomCheck, "hypotheses": _H}, {"check"}),
-    "try_actions": ({"actions": tuple[Action, ...], "hypotheses": _H, "predictions": _P,
-                     "reads": _R}, {"actions"}),
-    "try_version_or_restart": ({"step": Action, "config_actions": tuple[Action, ...],
-                                "hypotheses": _H, "predictions": _P, "reads": _R}, {"step"}),
-    "propose_verdict": ({"proposal": Proposal}, {"proposal"}),
-}
-
-
 class FakeLLM:
     def __init__(self, tools, replies, max_calls=25):
         self._tools, self._replies = tools, list(replies)
@@ -80,22 +66,13 @@ class FakeLLM:
         return json.dumps(output, ensure_ascii=False)
 
     def _run(self, name, arguments):
-        if name not in _PARAMETERS:
-            return {"error": f"unknown tool; the tools are {', '.join(_PARAMETERS)}"}
-        kinds, required = _PARAMETERS[name]
+        if name not in TOOL_NAMES:
+            return {"error": f"unknown tool; the tools are {', '.join(TOOL_NAMES)}"}
         try:
-            if not isinstance(arguments, Mapping):
-                raise ValueError("the arguments are not a JSON object")
-            if name == "propose_verdict" and "proposal" not in arguments:
-                arguments = {"proposal": arguments}
-            if set(arguments) - set(kinds) or required - set(arguments):
-                raise ValueError("unknown or missing arguments")
-            parsed = {k: from_json(kinds[k], v) for k, v in arguments.items()}
-        except (ValueError, TypeError, AttributeError, KeyError) as error:
+            parsed = read_arguments(name, arguments)
+        except (ValueError, TypeError) as error:
             if name == "propose_verdict":
                 self._tools.budget.spend_proposal()
                 self._tools.finished = self._tools.budget.proposals_left == 0
-            elif name != "read_state":
-                self._tools.budget.spend_experiment()
-            return {"error": f"malformed request: {error}"}
+            return {"error": f"malformed request: {error}"}  # experiments: not charged
         return to_json(getattr(self._tools, name)(**parsed))

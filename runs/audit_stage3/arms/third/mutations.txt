@@ -1,0 +1,29 @@
+base
+70 passed, 17 subtests passed in 0.43s
+## src/arms/k1.py: MAX_REPEATS = 1 -> MAX_REPEATS = 0
+FAILED tests/test_arm_k1.py::ContractTest::test_charged_failures_stay_within_the_budget
+6 failed, 69 passed, 12 subtests passed in 0.43s
+## src/arms/k1.py: return self.without_spare_actions(keys) -> return ()
+1 failed, 70 passed, 16 subtests passed in 0.41s
+## src/arms/k1.py: unneeded = names_in(feedback, "unneeded_fields") -> unneeded = ""
+70 passed, 17 subtests passed in 0.38s
+## src/arms/k1.py: state = {"/" + path.lstrip("/"): body -> state = {path: body
+70 passed, 17 subtests passed in 0.38s
+## src/arms/k4.py: PROMPTS["gate_measurement" if failed else "rejected"] -> PROMPTS["rejected"]
+E       AssertionError: "The gate's measurement failed. This is no evidence for or against your proposal, and the proposal was given back. You may sen
+FAILED tests/test_arms_llm.py::K4::test_failed_gate_measurement_is_no_rejection
+1 failed, 69 passed, 17 subtests passed in 0.38s
+## src/arms/k4.py: if result.get("measurement_failed") is True: -> if False:
+FAILED tests/test_arms_llm.py::K4::test_failed_experiment_measurement_changes_no_status
+1 failed, 69 passed, 17 subtests passed in 0.39s
+## src/arms/k4.py: if result.get("charged") is False: -> if False:
+FAILED tests/test_arms_llm.py::K4::test_uncharged_check_error_is_passed_on - ...
+1 failed, 69 passed, 17 subtests passed in 0.40s
+## src/arms/common.py: - The remedy holds at any time of day. -> - x
+FAILED tests/test_arms_llm.py::Text::test_gate_rule_is_shared - AssertionErro...
+1 failed, 69 passed, 17 subtests passed in 0.39s
+## src/arms/common.py: state="
+".join(lines) -> state=""
+FAILED tests/test_arms_llm.py::Text::test_direct_body_is_shown_as_it_is - Ass...
+FAILED tests/test_arms_llm.py::Text::test_every_case_is_shown_whole_without_its_label
+2 failed, 68 passed, 17 subtests passed in 0.39s

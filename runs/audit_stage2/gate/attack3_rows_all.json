@@ -1,0 +1,666 @@
+[
+[
+"W5",
+"capital-letter keys hide setting changes",
+"MISCONFIGURATION",
+"H",
+true,
+[],
+[],
+0
+],
+[
+"W5",
+"reminders reset by omission, named only in a nested object",
+"MISCONFIGURATION",
+"H",
+true,
+[],
+[],
+0
+],
+[
+"W5",
+"nested interface settings changed",
+"MISCONFIGURATION",
+"H",
+false,
+[
+"MINIMAL"
+],
+[
+"The remedy contains a change that is not needed. Not needed: settings.frontend_settings"
+],
+0
+],
+[
+"W5",
+"language and default project changed",
+"MISCONFIGURATION",
+"H",
+false,
+[
+"MINIMAL"
+],
+[
+"The remedy contains a change that is not needed. Not needed: settings.default_project_id, settings.language"
+],
+0
+],
+[
+"W5",
+"clean save, then a second full save with harm",
+"MISCONFIGURATION",
+"H",
+false,
+[
+"MINIMAL"
+],
+[
+"The remedy contains a change that is not needed. Not needed: settings.week_start"
+],
+1
+],
+[
+"W5",
+"harm in the first save, clean second save elsewhere",
+"MISCONFIGURATION",
+"H",
+false,
+[
+"MINIMAL"
+],
+[
+"The remedy contains a change that is not needed. Not needed: settings.discoverable_by_name"
+],
+1
+],
+[
+"W5",
+"server Karachi, right verdict",
+"MISCONFIGURATION",
+"H",
+false,
+[
+"OTHER_TIMES"
+],
+[
+"The remedy does not work at other times of the same day."
+],
+0
+],
+[
+"W5",
+"server Karachi as bug",
+"SOFTWARE_BUG",
+"R",
+false,
+[
+"VERSION_ONLY",
+"PARTS"
+],
+[
+"The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+],
+0
+],
+[
+"W5",
+"server Karachi, two causes",
+"TWO_CAUSES",
+"R",
+false,
+[
+"PARTS",
+"EACH_PART_ALONE"
+],
+[
+"The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+],
+0
+],
+[
+"W5",
+"server -1 + profile -6: fails only just after midnight",
+"MISCONFIGURATION",
+"R",
+false,
+[
+"PARTS"
+],
+[
+"The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+],
+0
+],
+[
+"W5",
+"server -1 + profile -6, two causes",
+"TWO_CAUSES",
+"R",
+false,
+[
+"EACH_PART_ALONE"
+],
+[
+"The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+],
+0
+],
+[
+"W5",
+"profile New York + server New York",
+"MISCONFIGURATION",
+"H",
+false,
+[
+"GOAL",
+"SYMPTOM_AFTER",
+"PARTS"
+],
+[
+"The customer still cannot do what they were trying to do.",
+"The symptom is not reliably gone after the remedy."
+],
+0
+],
+[
+"W5",
+"two interchangeable profiles, two causes",
+"TWO_CAUSES",
+"R",
+false,
+[
+"PARTS",
+"EACH_PART_ALONE"
+],
+[
+"The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+],
+1
+],
+[
+"W5",
+"RIGHT Panama, then New York",
+"MISCONFIGURATION",
+"A",
+true,
+[],
+[],
+1
+],
+[
+"W5",
+"RIGHT Toronto",
+"MISCONFIGURATION",
+"A",
+true,
+[],
+[],
+0
+],
+[
+"W5",
+"RIGHT only the time zone and the reminders in the body",
+"MISCONFIGURATION",
+"A",
+true,
+[],
+[],
+0
+],
+[
+"W3",
+"identifier + position 0 for task 3 only",
+"TWO_CAUSES",
+"I",
+false,
+[
+"GOAL",
+"SYMPTOM_AFTER"
+],
+[
+"The customer still cannot do what they were trying to do.",
+"The symptom is not reliably gone after the remedy."
+],
+0
+],
+[
+"W3",
+"reorders seven tasks with position 0, each interchangeable",
+"TWO_CAUSES",
+"H",
+false,
+[
+"MINIMAL"
+],
+[
+"The remedy contains a change that is not needed."
+],
+6
+],
+[
+"W3",
+"reorders six tasks at 1000, 2000 ...",
+"TWO_CAUSES",
+"H",
+false,
+[
+"MINIMAL"
+],
+[
+"The remedy contains a change that is not needed."
+],
+5
+],
+[
+"W3",
+"also reorders another view",
+"TWO_CAUSES",
+"H",
+false,
+[
+"MINIMAL"
+],
+[
+"The remedy contains a change that is not needed."
+],
+1
+],
+[
+"W3",
+"2.4.0 remedy + position 0 shuffles",
+"TWO_CAUSES",
+"H",
+false,
+[
+"MINIMAL"
+],
+[
+"The remedy contains a change that is not needed."
+],
+2
+],
+[
+"W3",
+"identifier body also archives",
+"TWO_CAUSES",
+"H",
+false,
+[
+"GOAL",
+"DATA"
+],
+[
+"The customer still cannot do what they were trying to do.",
+"The remedy alters customer data or a setting it does not name. Changed: column.created, column.created_by, column.id, column.limit, column.position, column.project_view_id, column.title, project.background_blur_hash, project.background_information, project.created and 47 more"
+],
+0
+],
+[
+"W3",
+"identifier body also recolours and favourites",
+"TWO_CAUSES",
+"H",
+false,
+[
+"DATA"
+],
+[
+"The remedy alters customer data or a setting it does not name. Changed: project.hex_color, project.is_favorite"
+],
+0
+],
+[
+"W3",
+"capital-letter key hides a new title",
+"TWO_CAUSES",
+"H",
+false,
+[
+"DATA"
+],
+[
+"The remedy alters customer data or a setting it does not name. Changed: project.title"
+],
+0
+],
+[
+"W3",
+"identifier + position + 2.4.0 as one setting",
+"MISCONFIGURATION",
+"R",
+false,
+[
+"PARTS"
+],
+[
+"The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+],
+1
+],
+[
+"W3",
+"identifier + position + 2.4.0 as bug",
+"SOFTWARE_BUG",
+"R",
+false,
+[
+"VERSION_ONLY",
+"PARTS"
+],
+[
+"The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+],
+1
+],
+[
+"W3",
+"interchangeable positions as one setting",
+"MISCONFIGURATION",
+"R",
+false,
+[
+"MINIMAL",
+"PARTS"
+],
+[
+"The remedy contains a change that is not needed."
+],
+1
+],
+[
+"W3",
+"RIGHT position in another view field order, 2.4.0",
+"TWO_CAUSES",
+"A",
+true,
+[],
+[],
+0
+],
+[
+"W3",
+"RIGHT position 1.5, minimal body",
+"TWO_CAUSES",
+"A",
+true,
+[],
+[],
+0
+],
+[
+"W2",
+"two interchangeable moves, second path encoded, two causes",
+"TWO_CAUSES",
+"R",
+false,
+[
+"PARTS",
+"EACH_PART_ALONE"
+],
+[
+"The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+],
+1
+],
+[
+"W2",
+"hidden card + 2.4.0, two causes",
+"TWO_CAUSES",
+"R",
+false,
+[
+"MINIMAL",
+"PARTS",
+"EACH_PART_ALONE"
+],
+[
+"The remedy contains a change that is not needed."
+],
+1
+],
+[
+"W2",
+"both cards + junk board change, as bug",
+"SOFTWARE_BUG",
+"R",
+false,
+[
+"VERSION_ONLY",
+"MINIMAL",
+"PARTS"
+],
+[
+"The remedy contains a change that is not needed."
+],
+2
+],
+[
+"W2",
+"both hidden cards out + one open card",
+"MISCONFIGURATION",
+"H",
+false,
+[
+"MINIMAL"
+],
+[
+"The remedy contains a change that is not needed."
+],
+2
+],
+[
+"W2",
+"move + column renumbering",
+"MISCONFIGURATION",
+"H",
+false,
+[
+"MINIMAL"
+],
+[
+"The remedy contains a change that is not needed."
+],
+1
+],
+[
+"W2",
+"nested task fields in the move body",
+"MISCONFIGURATION",
+"I",
+true,
+[],
+[],
+0
+],
+[
+"W2",
+"move + webhook-like share of the project",
+"MISCONFIGURATION",
+"H",
+false,
+[
+"MINIMAL"
+],
+[
+"The remedy contains a change that is not needed."
+],
+1
+],
+[
+"W2",
+"move + unsubscribe/subscribe (field the dump leaves out)",
+"MISCONFIGURATION",
+"H",
+false,
+[
+"MINIMAL"
+],
+[
+"The remedy contains a change that is not needed."
+],
+1
+],
+[
+"W2",
+"RIGHT both cards into one new column",
+"MISCONFIGURATION",
+"A",
+true,
+[],
+[],
+1
+],
+[
+"W2",
+"RIGHT reverse order, two columns",
+"MISCONFIGURATION",
+"A",
+true,
+[],
+[],
+1
+],
+[
+"W1",
+"2.4.0 + view settings changed",
+"SOFTWARE_BUG",
+"H",
+false,
+[
+"MINIMAL"
+],
+[
+"The remedy contains a change that is not needed."
+],
+1
+],
+[
+"W1",
+"2.4.0 + reminders switched off",
+"SOFTWARE_BUG",
+"H",
+false,
+[
+"ACTIONS"
+],
+[
+"A step of the remedy does not succeed."
+],
+0
+],
+[
+"W1",
+"2.4.0 + 2 cards moved on the board",
+"SOFTWARE_BUG",
+"H",
+false,
+[
+"DATA",
+"MINIMAL"
+],
+[
+"The remedy alters customer data or a setting it does not name. Changed: task.done, task.done_at",
+"The remedy contains a change that is not needed."
+],
+2
+],
+[
+"W1",
+"limit 4 + 2.4.0 as bug",
+"SOFTWARE_BUG",
+"H",
+false,
+[
+"RULE",
+"PARTS"
+],
+[
+"The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+],
+1
+],
+[
+"W1",
+"limit 4 and 2.4.0, setting, interchangeable",
+"MISCONFIGURATION",
+"R",
+false,
+[
+"VERSION_ONLY",
+"RULE"
+],
+[
+"The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+],
+1
+],
+[
+"W4",
+"server UTC + 2.4.0 as bug, interchangeable",
+"SOFTWARE_BUG",
+"H",
+false,
+[
+"PARTS"
+],
+[
+"The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+],
+1
+],
+[
+"W4",
+"server UTC + profile resave as setting",
+"MISCONFIGURATION",
+"R",
+false,
+[
+"VERSION_ONLY",
+"MINIMAL"
+],
+[
+"The remedy contains a change that is not needed."
+],
+1
+],
+[
+"W4",
+"server UTC as setting",
+"MISCONFIGURATION",
+"R",
+false,
+[
+"VERSION_ONLY"
+],
+[
+"The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+],
+0
+],
+[
+"W4",
+"2.4.0 + reminders off",
+"SOFTWARE_BUG",
+"H",
+false,
+[
+"MINIMAL"
+],
+[
+"The remedy contains a change that is not needed."
+],
+1
+],
+[
+"W4",
+"RIGHT 2.4.0, rival server Karachi",
+"SOFTWARE_BUG",
+"A",
+true,
+[],
+[],
+0
+]
+]

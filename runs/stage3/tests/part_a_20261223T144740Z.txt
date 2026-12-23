@@ -1,0 +1,47 @@
+........................................................................ [ 37%]
+..........................................F............................. [ 74%]
+..................................................                       [100%]
+=================================== FAILURES ===================================
+__________________ test_gate_details_reach_the_arm_as_fields ___________________
+
+make = <function make.<locals>.build at 0x108c13c40>
+
+    def test_gate_details_reach_the_arm_as_fields(make):
+        """The names K1 and K4 read, from the real toolbox and GateResult."""
+        checks = tuple(GateCheck(c, False) for c in
+                       (CheckCode.DATA, CheckCode.MINIMAL, CheckCode.OTHER_TIMES))
+        result = GateResult(Verdict.SOFTWARE_BUG, checks, changed_fields=("project.position",),
+                            unneeded_fields=("project.title",))
+    
+        class Gate:
+            def evaluate(self, case, proposal, ledger):
+                return result
+    
+        output = make(gate=Gate()).call("propose_verdict", to_json(PROPOSAL))
+        assert output["failed"] == ["DATA", "MINIMAL", "OTHER_TIMES"]
+        assert output["changed_fields"] == ["project.position"]
+        assert output["unneeded_fields"] == ["project.title"]
+        result = replace(result, checks=(GateCheck(CheckCode.GOAL, False),))
+>       output = make(gate=Gate()).call("propose_verdict", to_json(PROPOSAL))
+                 ^^^^^^^^^^^^^^^^^
+
+tests/test_toolbox.py:610: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_toolbox.py:114: in build
+    budget=Budget(experiments, proposals), events=RunRecord(folder / "events.jsonl"),
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <core.record.RunRecord object at 0x108ff1fd0>
+path = PosixPath('/private/var/folders/xx/user/T/pytest-of-user/pytest-96/test_gate_details_reach_the_ar0/events.jsonl')
+
+    def __init__(self, path: Path) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+>       self._file = open(path, "x", encoding="utf-8")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileExistsError: [Errno 17] File exists: '/private/var/folders/xx/user/T/pytest-of-user/pytest-96/test_gate_details_reach_the_ar0/events.jsonl'
+
+src/core/record.py:81: FileExistsError
+=========================== short test summary info ============================
+FAILED tests/test_toolbox.py::test_gate_details_reach_the_arm_as_fields - Fil...
+1 failed, 193 passed in 80.19s (0:01:20)

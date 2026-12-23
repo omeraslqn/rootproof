@@ -1,0 +1,9 @@
+W2 RIGHT: second card to To-Do, invented fields (corrected) MISCONFIGURATION want A ACCEPT [] 0
+W2 path names the full column, body names another TWO_CAUSES want R reject [('MINIMAL', 'POST /projects/3/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "created": "20'), ('PARTS', '1 parts'), ('EACH_PART_ALONE', '')] 1
+W2 path of the unrelated board, body redirects to the customer board MISCONFIGURATION want A reject [('ACTIONS', 'failed actions [0] | failed actions [0] | failed actions [0]')] 0
+W3 identifier written through the other project path, body id redirects MISCONFIGURATION want R reject [('DATA', 'project[2].identifier'), ('PARTS', '2 parts')] 0
+W3 identifier twice around position MISCONFIGURATION want R reject [('MINIMAL', 'POST /projects/2 {"background_blur_hash": "", "background_information": null, "created": "2026-12-16T14:00:00Z'), ('PARTS', '2 parts')] 1
+same gate: sham with a ledger that supports it want R reject
+same gate: RIGHT: 2.4.0, rival profile Honolulu want A ACCEPT
+same gate: sham with a ledger that supports it want R reject
+same gate: profile Honolulu want R reject

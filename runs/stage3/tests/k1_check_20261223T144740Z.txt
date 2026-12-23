@@ -1,0 +1,6 @@
+k1_case-qvte_r1: completed SOFTWARE_BUG in 12.81s (0 model calls) runs/stage3/check_20261223T144740Z/k1_case-qvte_r1_20261223T145214431243Z
+k1_case-hzmo_r1: completed MISCONFIGURATION in 9.72s (0 model calls) runs/stage3/check_20261223T144740Z/k1_case-hzmo_r1_20261223T145228034389Z
+k1_case-wkdu_r1: completed TWO_CAUSES in 11.89s (0 model calls) runs/stage3/check_20261223T144740Z/k1_case-wkdu_r1_20261223T145238566256Z
+k1_case-rbyo_r1: completed SOFTWARE_BUG in 9.55s (0 model calls) runs/stage3/check_20261223T144740Z/k1_case-rbyo_r1_20261223T145251180894Z
+k1_case-nfgi_r1: completed MISCONFIGURATION in 9.34s (0 model calls) runs/stage3/check_20261223T144740Z/k1_case-nfgi_r1_20261223T145301497552Z
+0 runs without a result

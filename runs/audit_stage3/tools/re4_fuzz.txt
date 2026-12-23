@@ -1,0 +1,17 @@
+keywords {'type': 157, 'properties': 45, 'description': 49, 'required': 45, 'items': 18, 'enum': 33, 'minItems': 8, 'anyOf': 7}
+additionalProperties stated to the model: False
+(schema ok, ok incl. unknown fields refused, accepted) {(True, True, True): 27596, (True, False, False): 9995, (False, False, False): 14941, (True, True, False): 7413, (False, False, True): 55}
+schema-valid but refused:
+   1757 check.present_when[i].step: received _, allowed: 0 to 0
+   1149 check.present_when[i].step: received _, allowed: 0 to 1
+   806 symptom_check.present_when[i].step: received _, allowed: 0 to 0
+   712  received _, allowed: 'status', 'body', or 'body.' plus dot-separated keys, list indexes or '*'
+   651 hypotheses[i].remedy.actions: received _, allowed: at most 1
+   576 eceived _, allowed: a path relative to the API root, without '//' at the start and without '..'
+   514 symptom_check.present_when[i].step: received _, allowed: 0 to 1
+   493 ps[i].path: received _, allowed: a path with spaces, '#' and special characters percent-encoded
+   339 .call.path: received _, allowed: a path with spaces, '#' and special characters percent-encoded
+   227 reads[i]: received _, allowed: a path with spaces, '#' and special characters percent-encoded
+   189 path: received _, allowed: a path with spaces, '#' and special characters percent-encoded
+accepted but not schema-valid: {'null for optional': 55}
+   null for optional ["try_version_or_restart", {"step": {"kind": "VERSION", "value": "h2"}, "config_actions": [{"kind": "API", "call": {"method": "PUT", "path": "/tasks", "body": {"title": "x", "n": null}}}], "hypotheses": [{"id": "", "statement": "text", "implies": "NOT_PROVEN", "remedy": {"actions": [{"kind": "SERVER

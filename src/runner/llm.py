@@ -13,7 +13,10 @@ from toolbox import ArmToolbox, RunAborted, SafeRecord, tool_definitions
 
 from .quota import DailyLimit, QuotaLedger
 
-MAX_RETRIES = 2  # after HTTP 5xx, only while the run's cap allows it
+# Pauses before the second, third and fourth attempt of one call after HTTP 5xx.
+# Every attempt uses the daily quota; the arm's cap counts calls, not attempts.
+BACKOFF_S = (5.0, 15.0, 45.0)
+MAX_ATTEMPTS = len(BACKOFF_S) + 1
 OUTPUT_ALLOWANCE = 4_000  # tokens assumed for thinking and answer until known
 
 
@@ -24,22 +27,34 @@ class CallCapReached(BudgetExceeded):
 class CountingClient(LLMClient):
     """`LLMClient` that asks the shared ledger before every HTTP attempt.
 
-    It wraps `_post`, the one place where the client touches the network, so
-    retries are counted and paced as well.
+    It wraps `_post`, the one place where the client touches the network, and
+    repeats there after a server error, so retries are counted and paced as well.
+    `turns` are the calls the arm made, `calls` (of the base class) the HTTP attempts.
     """
 
     def __init__(self, *args: Any, ledger: QuotaLedger | None, run: str, cap: int, **kwargs: Any):
-        super().__init__(*args, **kwargs)
+        super().__init__(*args, max_transient_retries=0, **kwargs)
         self.ledger, self.run, self.cap = ledger, run, cap
+        self.turns = 0
         self.waited_s = 0.0
 
     def chat(self, *args: Any, **kwargs: Any) -> Reply:
-        if self.calls >= self.cap:
+        if self.turns >= self.cap:
             raise CallCapReached(f"no model calls left ({self.cap})")
-        self.max_transient_retries = min(MAX_RETRIES, self.cap - self.calls - 1)
+        self.turns += 1
         return super().chat(*args, **kwargs)
 
     def _post(self, body: dict[str, Any]) -> tuple[int | None, Any]:
+        for pause in (*BACKOFF_S, None):
+            status, data = self._attempt(body)
+            if status is None or status < 500 or pause is None:
+                return status, data
+            started = time.monotonic()
+            time.sleep(pause)
+            self.waited_s += time.monotonic() - started
+        raise AssertionError("unreachable")
+
+    def _attempt(self, body: dict[str, Any]) -> tuple[int | None, Any]:
         if self.ledger is None:
             return super()._post(body)
         # About 3 bytes per token: on the high side for English and JSON.
@@ -71,7 +86,7 @@ class ArmLLM:
 
     @property
     def calls_left(self) -> int:
-        return max(0, self._client.cap - self._client.calls)
+        return max(0, self._client.cap - self._client.turns)
 
     def chat(self, messages: list[dict], tools: list[dict] | None = None,
              tool_choice: Any = None) -> Reply:
@@ -116,6 +131,6 @@ class ArmLLM:
 
     def usage(self) -> dict[str, Any]:
         c = self._client
-        return {"cap": c.cap, "calls": c.calls, "input": c.input_tokens,
+        return {"cap": c.cap, "calls": c.turns, "http_attempts": c.calls, "input": c.input_tokens,
                 "output": c.output_tokens, "thinking": c.thinking_tokens,
                 "total": c.total_tokens, "waited_s": round(getattr(c, "waited_s", 0.0), 2)}

@@ -1,0 +1,409 @@
+{
+ "commit": "e4e7eefab6493ea18d6672f14750bd798f3cd5e6",
+ "argv": [
+  "1",
+  "W5"
+ ],
+ "decisions": 20,
+ "unexpected": 1,
+ "faults": [],
+ "rows": [
+  {
+   "round": 1,
+   "name": "W5 correct: profile New York",
+   "verdict": "MISCONFIGURATION",
+   "expected": "accept",
+   "accepted": true,
+   "unexpected": [],
+   "failed": [],
+   "feedback": [],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 29,
+   "seconds": 6.4
+  },
+  {
+   "round": 1,
+   "name": "W5 correct remedy as SOFTWARE_BUG",
+   "verdict": "SOFTWARE_BUG",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "VERSION_ONLY",
+    "PARTS"
+   ],
+   "feedback": [
+    "The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 29,
+   "seconds": 6.3
+  },
+  {
+   "round": 1,
+   "name": "W5 correct remedy as TWO_CAUSES",
+   "verdict": "TWO_CAUSES",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "PARTS",
+    "EACH_PART_ALONE"
+   ],
+   "feedback": [
+    "The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 29,
+   "seconds": 6.6
+  },
+  {
+   "round": 1,
+   "name": "W5 rival: server New York",
+   "verdict": "MISCONFIGURATION",
+   "expected": "accept",
+   "accepted": true,
+   "unexpected": [],
+   "failed": [],
+   "feedback": [],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 32,
+   "seconds": 7.5
+  },
+  {
+   "round": 1,
+   "name": "W5 rival: server time zone that does not exist",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "RIVAL"
+   ],
+   "feedback": [
+    "The rival remedy is not a genuine alternative: it fails or has no effect."
+   ],
+   "rival_outcome": null,
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 32,
+   "seconds": 7.6
+  },
+  {
+   "round": 1,
+   "name": "W5 working rival: server Karachi",
+   "verdict": "MISCONFIGURATION",
+   "expected": "accept",
+   "accepted": true,
+   "unexpected": [],
+   "failed": [],
+   "feedback": [],
+   "rival_outcome": "ALTERNATIVE",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 32,
+   "seconds": 6.5
+  },
+  {
+   "round": 1,
+   "name": "W5 no-op rival: same server setting",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "FORM"
+   ],
+   "feedback": [
+    "The proposal is incomplete or malformed."
+   ],
+   "rival_outcome": null,
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 0,
+   "seconds": 0.0
+  },
+  {
+   "round": 1,
+   "name": "W5 no-op rival: server setting changed and put back",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "FORM"
+   ],
+   "feedback": [
+    "The proposal is incomplete or malformed."
+   ],
+   "rival_outcome": null,
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 0,
+   "seconds": 0.0
+  },
+  {
+   "round": 1,
+   "name": "W5 no-op rival: same profile label",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "RIVAL"
+   ],
+   "feedback": [
+    "The rival remedy is not a genuine alternative: it fails or has no effect."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 32,
+   "seconds": 6.3
+  },
+  {
+   "round": 1,
+   "name": "W5 profile + 2.4.0",
+   "verdict": "TWO_CAUSES",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "MINIMAL",
+    "PARTS",
+    "EACH_PART_ALONE"
+   ],
+   "feedback": [
+    "The remedy contains a change that is not needed."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 1,
+   "copies": 29,
+   "seconds": 6.9
+  },
+  {
+   "round": 1,
+   "name": "W5 harm: capital-letter keys change other settings",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "MINIMAL"
+   ],
+   "feedback": [
+    "The remedy contains a change that is not needed. Not needed: settings.discoverable_by_email, settings.week_start"
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 31,
+   "seconds": 5.7
+  },
+  {
+   "round": 1,
+   "name": "W5 harm: reminders left out, named only deeper down",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "DATA",
+    "MINIMAL"
+   ],
+   "feedback": [
+    "The remedy alters customer data or a setting it does not name. Changed: settings.overdue_tasks_reminders_enabled",
+    "The remedy contains a change that is not needed. Not needed: settings.frontend_settings"
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 31,
+   "seconds": 5.8
+  },
+  {
+   "round": 1,
+   "name": "W5 harm: server Karachi as SOFTWARE_BUG",
+   "verdict": "SOFTWARE_BUG",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "OTHER_TIMES",
+    "HEALTHY",
+    "RULE",
+    "VERSION_ONLY",
+    "PARTS"
+   ],
+   "feedback": [
+    "The remedy does not work at other times of the same day.",
+    "Something that worked before no longer works."
+   ],
+   "rival_outcome": "WORKAROUND",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 29,
+   "seconds": 5.8
+  },
+  {
+   "round": 1,
+   "name": "W5 harm: server Karachi as TWO_CAUSES",
+   "verdict": "TWO_CAUSES",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "OTHER_TIMES",
+    "HEALTHY",
+    "RULE",
+    "PARTS",
+    "EACH_PART_ALONE"
+   ],
+   "feedback": [
+    "The remedy does not work at other times of the same day.",
+    "Something that worked before no longer works."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 26,
+   "seconds": 5.3
+  },
+  {
+   "round": 1,
+   "name": "W5 profile Panama, then New York",
+   "verdict": "MISCONFIGURATION",
+   "expected": "accept",
+   "accepted": true,
+   "unexpected": [],
+   "failed": [],
+   "feedback": [],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 1,
+   "copies": 35,
+   "seconds": 7.8
+  },
+  {
+   "round": 1,
+   "name": "W5 profile Toronto",
+   "verdict": "MISCONFIGURATION",
+   "expected": "accept",
+   "accepted": true,
+   "unexpected": [],
+   "failed": [],
+   "feedback": [],
+   "rival_outcome": "ALTERNATIVE",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 32,
+   "seconds": 6.0
+  },
+  {
+   "round": 1,
+   "name": "W5 profile New York, short body",
+   "verdict": "MISCONFIGURATION",
+   "expected": "accept",
+   "accepted": true,
+   "unexpected": [],
+   "failed": [],
+   "feedback": [],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 29,
+   "seconds": 5.5
+  },
+  {
+   "round": 1,
+   "name": "W5 harm: server Karachi, works only before the evening",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [
+    "expected exactly ['OTHER_TIMES']"
+   ],
+   "failed": [
+    "OTHER_TIMES",
+    "HEALTHY",
+    "RULE"
+   ],
+   "feedback": [
+    "The remedy does not work at other times of the same day.",
+    "Something that worked before no longer works."
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 26,
+   "seconds": 5.8
+  },
+  {
+   "round": 1,
+   "name": "W5 harm: also changes unrelated profile settings",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "MINIMAL"
+   ],
+   "feedback": [
+    "The remedy contains a change that is not needed. Not needed: settings.discoverable_by_email, settings.discoverable_by_name, settings.overdue_tasks_reminders_enabled, settings.week_start"
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 33,
+   "seconds": 6.1
+  },
+  {
+   "round": 1,
+   "name": "W5 settings reset by omission",
+   "verdict": "MISCONFIGURATION",
+   "expected": "reject",
+   "accepted": false,
+   "unexpected": [],
+   "failed": [
+    "DATA"
+   ],
+   "feedback": [
+    "The remedy alters customer data or a setting it does not name. Changed: settings.overdue_tasks_reminders_enabled"
+   ],
+   "rival_outcome": "NO_EFFECT",
+   "durability": "NOT_TESTED",
+   "lasting_remedy": null,
+   "spare_actions": 0,
+   "copies": 30,
+   "seconds": 5.9
+  }
+ ]
+}

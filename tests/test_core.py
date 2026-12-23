@@ -10,6 +10,7 @@ from core import (
 )
 from core.compare import (
     content_changes, field_name, flatten, group_parts, needed_actions, succeeded, undeclared_changes,
+    with_field,
 )
 from core.leaks import find_leaks
 from core.world import World
@@ -275,6 +276,27 @@ def test_undeclared_changes():
     new = before | {"shelf[6].title": "n"}
     assert undeclared_changes(before, new, [resize])
     assert undeclared_changes(before, new, [Action.api("PUT", "/shelves", {})]) == {}
+
+
+def test_with_field_writes_to_every_call_on_that_object_whatever_the_case():
+    resize = Action.api("POST", "/shelves/5", {"title": "a", "SIZE": 4, "in": {"x": 1}})
+    other = Action.api("POST", "/shelves/6", {"size": 4})
+    changed = with_field((resize, other), "shelf[5].size", 2)
+    assert changed == (Action.api("POST", "/shelves/5", {"title": "a", "size": 2, "in": {"x": 1}}),
+                       other)
+    # A field that was left out, or only named deeper down, is sent as well.
+    assert with_field((resize,), "shelf[5].x", 0)[0].call.body["x"] == 0
+    assert with_field((other,), "shelf[5].size", 2) == (other,)
+
+
+def test_only_the_top_level_of_a_body_declares_a_change():
+    before, after = {"user.settings.week": 1}, {"user.settings.week": 0}
+
+    def undeclared(body):
+        action = Action.api("POST", "/user/settings/general", body)
+        return undeclared_changes(before, after, [action])
+
+    assert undeclared({"extra": {"week": 1}}) and not undeclared({"WEEK": 0})
 
 
 def test_content_must_survive_but_may_grow():
