@@ -58,7 +58,7 @@ Kapının kabul ettiği, hükmü doğru ama çaresi listede olmayan koşu 'tart�
 ## 6. Önceden yazılmış kararlar
 | Durum | Karar |
 |---|---|
-| Ü - T tutmadı (C - T tutsa bile) | **KULLANICI ONAYI BEKLİYOR:** ajan, tablonun kapsamadığı şikâyetler için üründe kalır, hükmü kapı verir. Üstünlük iddiası yapılmaz, ölçülen sonuç açıkça yazılır |
+| Ü - T tutmadı (C - T tutsa bile) | **Kullanıcı onayladı (24.12.2026):** ajan, tablonun kapsamadığı şikâyetler için üründe kalır, hükmü kapı verir. Üstünlük iddiası yapılmaz, ölçülen sonuç açıkça yazılır |
 | Yalnız Ü - T tuttu | "Araştırma paketi daha iyi" denmez. Ü üründe kalır (**aynı onaya bağlı**); C'nin sonucu yanında yazılır |
 | İkisi de tuttu | Ü gönderilir; "bu 8 dünyada" kaydıyla ajan denir |
 | Yanlış hüküm veya sahte çare geçti | Koşular durur, kapı düzeltilir. Koşulmuş dünyalar artık görülmemiş sayılmaz; yeni kapı yeni dünya ister. Yetişmezse "0 yanlış" denmez, olay raporlanır |
@@ -100,7 +100,7 @@ Bonus üç kanıt ister: tam bir iz, küçük test kümesinde puanlar, bunlarla 
 
 ## 10. Kullanıcı kararları
 1. **KARARLAŞTI (24 Aralık):** 8 dünya.
-2. **KULLANICI ONAYI BEKLİYOR:** Ü - T tutmazsa ajan, üstünlük iddiası olmadan ve ölçülen sonuç açıkça yazılarak üründe kalsın mı? Önerim evet: yarışma ajan istiyor. Önceki onay bu şart okunmadan verilmişti. Sürüm 1'deki "ucuz olan C gönderilir" kuralı da ajan şartıyla çeliştiği için bu onaya bağlandı.
+2. **ONAYLANDI (24.12.2026):** Ü, T'ye yeterince katkı yapmazsa veya C'den iyi çıkmazsa da araştıran ajan (Ü) üründe kalır. Üstünlük iddiası yapılmaz, ölçülen sonuç açıkça yazılır. Gerekçe: yarışma ajan istiyor. Sürüm 1'deki "ucuz olan C gönderilir" kuralı kalktı.
 3. **KARARLAŞTI (24 Aralık):** 1 Ocak akşamı bitmeyen test için eksik iddialar düşer, teslim hazırlığına geçilir.
 
 ## Değişiklik listesi
