@@ -1,0 +1,920 @@
+....................FFFFFFFFFFFFFFFFFFFFF......FFF.F                     [100%]
+=================================== FAILURES ===================================
+______________ test_shared_playbook_runs_and_the_counts_per_stage ______________
+
+batch = <test_scorer_protocol.Batch object at 0x109fd9d00>
+
+    def test_shared_playbook_runs_and_the_counts_per_stage(batch):
+>       batch.fill(u=["w1", "w3"], c=["w1"])
+
+tests/test_scorer_protocol.py:203: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_scorer_protocol.py:119: in fill
+    self.slot(case, r, *(claims(names, case, r) for names in (u, c, t)))
+tests/test_scorer_protocol.py:119: in <genexpr>
+    self.slot(case, r, *(claims(names, case, r) for names in (u, c, t)))
+                         ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_scorer_protocol.py:114: in claims
+    return [(good(case), ())] if case in names or (case, r) in names else []
+             ^^^^^^^^^^
+tests/test_scorer_protocol.py:53: in good
+    return claim(BUG, UPGRADE) if TRUTH[case]["verdict"] == "SOFTWARE_BUG" else claim(SETTING, SET)
+           ^^^^^^^^^^^^^^^^^^^
+tests/test_scorer_protocol.py:49: in claim
+    Hypothesis("h2", "r", rival, Remedy((Action.restart(),)))), "h1", "h2")
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<string>:4: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Remedy(actions=(Action(kind=<ActionKind.RESTART: 'RESTART'>, call=None, name=None, value=None),))
+
+    def __post_init__(self) -> None:
+        if not self.actions:
+            raise ValueError("a remedy needs at least one action")
+        if any(a.tag is Tag.CONTROL for a in self.actions):
+>           raise ValueError("a restart is a control, not a remedy")
+E           ValueError: a restart is a control, not a remedy
+
+src/core/types.py:240: ValueError
+__________ test_an_accepted_not_proven_of_the_playbook_is_a_hand_over __________
+
+batch = <test_scorer_protocol.Batch object at 0x109fdf650>
+
+    def test_an_accepted_not_proven_of_the_playbook_is_a_hand_over(batch):
+>       batch.slot("w1", 1, u=[(good("w1"), ())], t=[(claim(NONE, UPGRADE), ())])
+                                ^^^^^^^^^^
+
+tests/test_scorer_protocol.py:219: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_scorer_protocol.py:53: in good
+    return claim(BUG, UPGRADE) if TRUTH[case]["verdict"] == "SOFTWARE_BUG" else claim(SETTING, SET)
+           ^^^^^^^^^^^^^^^^^^^
+tests/test_scorer_protocol.py:49: in claim
+    Hypothesis("h2", "r", rival, Remedy((Action.restart(),)))), "h1", "h2")
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<string>:4: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Remedy(actions=(Action(kind=<ActionKind.RESTART: 'RESTART'>, call=None, name=None, value=None),))
+
+    def __post_init__(self) -> None:
+        if not self.actions:
+            raise ValueError("a remedy needs at least one action")
+        if any(a.tag is Tag.CONTROL for a in self.actions):
+>           raise ValueError("a restart is a control, not a remedy")
+E           ValueError: a restart is a control, not a remedy
+
+src/core/types.py:240: ValueError
+____________________________ test_not_proven_worlds ____________________________
+
+batch = <test_scorer_protocol.Batch object at 0x109fdee10>
+
+    def test_not_proven_worlds(batch):
+>       batch.slot("w7", 1, u=[(claim(NONE, UPGRADE), ())], c=[(claim(BUG, UPGRADE), ())])
+                                ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_scorer_protocol.py:226: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_scorer_protocol.py:49: in claim
+    Hypothesis("h2", "r", rival, Remedy((Action.restart(),)))), "h1", "h2")
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<string>:4: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Remedy(actions=(Action(kind=<ActionKind.RESTART: 'RESTART'>, call=None, name=None, value=None),))
+
+    def __post_init__(self) -> None:
+        if not self.actions:
+            raise ValueError("a remedy needs at least one action")
+        if any(a.tag is Tag.CONTROL for a in self.actions):
+>           raise ValueError("a restart is a control, not a remedy")
+E           ValueError: a restart is a control, not a remedy
+
+src/core/types.py:240: ValueError
+__________ test_disputed_is_not_right_and_a_ruling_can_make_it_wrong ___________
+
+batch = <test_scorer_protocol.Batch object at 0x109fddb80>
+
+    def test_disputed_is_not_right_and_a_ruling_can_make_it_wrong(batch):
+>       odd = claim(SETTING, ODD)
+              ^^^^^^^^^^^^^^^^^^^
+
+tests/test_scorer_protocol.py:237: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_scorer_protocol.py:49: in claim
+    Hypothesis("h2", "r", rival, Remedy((Action.restart(),)))), "h1", "h2")
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<string>:4: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Remedy(actions=(Action(kind=<ActionKind.RESTART: 'RESTART'>, call=None, name=None, value=None),))
+
+    def __post_init__(self) -> None:
+        if not self.actions:
+            raise ValueError("a remedy needs at least one action")
+        if any(a.tag is Tag.CONTROL for a in self.actions):
+>           raise ValueError("a restart is a control, not a remedy")
+E           ValueError: a restart is a control, not a remedy
+
+src/core/types.py:240: ValueError
+________ test_a_wrong_verdict_with_an_odd_remedy_is_wrong_not_disputed _________
+
+batch = <test_scorer_protocol.Batch object at 0x109fdf200>
+
+    def test_a_wrong_verdict_with_an_odd_remedy_is_wrong_not_disputed(batch):
+>       batch.slot("w1", 1, u=[(claim(SETTING, ODD), ())])
+                                ^^^^^^^^^^^^^^^^^^^
+
+tests/test_scorer_protocol.py:251: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_scorer_protocol.py:49: in claim
+    Hypothesis("h2", "r", rival, Remedy((Action.restart(),)))), "h1", "h2")
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<string>:4: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Remedy(actions=(Action(kind=<ActionKind.RESTART: 'RESTART'>, call=None, name=None, value=None),))
+
+    def __post_init__(self) -> None:
+        if not self.actions:
+            raise ValueError("a remedy needs at least one action")
+        if any(a.tag is Tag.CONTROL for a in self.actions):
+>           raise ValueError("a restart is a control, not a remedy")
+E           ValueError: a restart is a control, not a remedy
+
+src/core/types.py:240: ValueError
+_____ test_a_wrong_verdict_in_a_failed_run_of_a_broken_world_still_counts ______
+
+batch = <test_scorer_protocol.Batch object at 0x109fddc70>
+
+    def test_a_wrong_verdict_in_a_failed_run_of_a_broken_world_still_counts(batch):
+        first = (batch.add("k1", "w1", 1), False)
+>       batch.add("k4", "w1", 1, [(claim(SETTING, ODD), ())], status="environment_fault", first=first)
+                                   ^^^^^^^^^^^^^^^^^^^
+
+tests/test_scorer_protocol.py:257: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_scorer_protocol.py:49: in claim
+    Hypothesis("h2", "r", rival, Remedy((Action.restart(),)))), "h1", "h2")
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<string>:4: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Remedy(actions=(Action(kind=<ActionKind.RESTART: 'RESTART'>, call=None, name=None, value=None),))
+
+    def __post_init__(self) -> None:
+        if not self.actions:
+            raise ValueError("a remedy needs at least one action")
+        if any(a.tag is Tag.CONTROL for a in self.actions):
+>           raise ValueError("a restart is a control, not a remedy")
+E           ValueError: a restart is a control, not a remedy
+
+src/core/types.py:240: ValueError
+_________________ test_first_proposals_and_separate_rejections _________________
+
+batch = <test_scorer_protocol.Batch object at 0x109fdeab0>
+
+    def test_first_proposals_and_separate_rejections(batch):
+>       wrong, right = claim(SETTING, ODD), good("w1")
+                       ^^^^^^^^^^^^^^^^^^^
+
+tests/test_scorer_protocol.py:262: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_scorer_protocol.py:49: in claim
+    Hypothesis("h2", "r", rival, Remedy((Action.restart(),)))), "h1", "h2")
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<string>:4: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Remedy(actions=(Action(kind=<ActionKind.RESTART: 'RESTART'>, call=None, name=None, value=None),))
+
+    def __post_init__(self) -> None:
+        if not self.actions:
+            raise ValueError("a remedy needs at least one action")
+        if any(a.tag is Tag.CONTROL for a in self.actions):
+>           raise ValueError("a restart is a control, not a remedy")
+E           ValueError: a restart is a control, not a remedy
+
+src/core/types.py:240: ValueError
+____________________________ test_both_claims_hold _____________________________
+
+batch = <test_scorer_protocol.Batch object at 0x109fdf110>
+
+    def test_both_claims_hold(batch):
+>       batch.fill(u=["w1", "w2", "w3"], c=["w1"])
+
+tests/test_scorer_protocol.py:282: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_scorer_protocol.py:119: in fill
+    self.slot(case, r, *(claims(names, case, r) for names in (u, c, t)))
+tests/test_scorer_protocol.py:119: in <genexpr>
+    self.slot(case, r, *(claims(names, case, r) for names in (u, c, t)))
+                         ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_scorer_protocol.py:114: in claims
+    return [(good(case), ())] if case in names or (case, r) in names else []
+             ^^^^^^^^^^
+tests/test_scorer_protocol.py:53: in good
+    return claim(BUG, UPGRADE) if TRUTH[case]["verdict"] == "SOFTWARE_BUG" else claim(SETTING, SET)
+           ^^^^^^^^^^^^^^^^^^^
+tests/test_scorer_protocol.py:49: in claim
+    Hypothesis("h2", "r", rival, Remedy((Action.restart(),)))), "h1", "h2")
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<string>:4: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Remedy(actions=(Action(kind=<ActionKind.RESTART: 'RESTART'>, call=None, name=None, value=None),))
+
+    def __post_init__(self) -> None:
+        if not self.actions:
+            raise ValueError("a remedy needs at least one action")
+        if any(a.tag is Tag.CONTROL for a in self.actions):
+>           raise ValueError("a restart is a control, not a remedy")
+E           ValueError: a restart is a control, not a remedy
+
+src/core/types.py:240: ValueError
+________________________ test_model_adds_value[u0-MET] _________________________
+
+batch = <test_scorer_protocol.Batch object at 0x10a0258e0>
+u = ['w1', 'w2', ('w3', 1), ('w3', 2)], expected = 'MET'
+
+    @pytest.mark.parametrize("u, expected", [
+        (["w1", "w2", ("w3", 1), ("w3", 2)], MET),  # 8 runs, 3 worlds
+        (["w1", "w2", ("w3", 1), ("w4", 1)], NOT_MET),  # 8 runs, a lead of 2 in only two worlds
+        (["w1", ("w2", 1), ("w2", 2), ("w3", 1), ("w3", 2)], NOT_MET)])  # 7 runs
+    def test_model_adds_value(batch, u, expected):
+>       batch.fill(u=u)
+
+tests/test_scorer_protocol.py:291: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_scorer_protocol.py:119: in fill
+    self.slot(case, r, *(claims(names, case, r) for names in (u, c, t)))
+tests/test_scorer_protocol.py:119: in <genexpr>
+    self.slot(case, r, *(claims(names, case, r) for names in (u, c, t)))
+                         ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_scorer_protocol.py:114: in claims
+    return [(good(case), ())] if case in names or (case, r) in names else []
+             ^^^^^^^^^^
+tests/test_scorer_protocol.py:53: in good
+    return claim(BUG, UPGRADE) if TRUTH[case]["verdict"] == "SOFTWARE_BUG" else claim(SETTING, SET)
+           ^^^^^^^^^^^^^^^^^^^
+tests/test_scorer_protocol.py:49: in claim
+    Hypothesis("h2", "r", rival, Remedy((Action.restart(),)))), "h1", "h2")
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<string>:4: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Remedy(actions=(Action(kind=<ActionKind.RESTART: 'RESTART'>, call=None, name=None, value=None),))
+
+    def __post_init__(self) -> None:
+        if not self.actions:
+            raise ValueError("a remedy needs at least one action")
+        if any(a.tag is Tag.CONTROL for a in self.actions):
+>           raise ValueError("a restart is a control, not a remedy")
+E           ValueError: a restart is a control, not a remedy
+
+src/core/types.py:240: ValueError
+______________________ test_model_adds_value[u1-NOT MET] _______________________
+
+batch = <test_scorer_protocol.Batch object at 0x10a026b10>
+u = ['w1', 'w2', ('w3', 1), ('w4', 1)], expected = 'NOT MET'
+
+    @pytest.mark.parametrize("u, expected", [
+        (["w1", "w2", ("w3", 1), ("w3", 2)], MET),  # 8 runs, 3 worlds
+        (["w1", "w2", ("w3", 1), ("w4", 1)], NOT_MET),  # 8 runs, a lead of 2 in only two worlds
+        (["w1", ("w2", 1), ("w2", 2), ("w3", 1), ("w3", 2)], NOT_MET)])  # 7 runs
+    def test_model_adds_value(batch, u, expected):
+>       batch.fill(u=u)
+
+tests/test_scorer_protocol.py:291: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_scorer_protocol.py:119: in fill
+    self.slot(case, r, *(claims(names, case, r) for names in (u, c, t)))
+tests/test_scorer_protocol.py:119: in <genexpr>
+    self.slot(case, r, *(claims(names, case, r) for names in (u, c, t)))
+                         ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_scorer_protocol.py:114: in claims
+    return [(good(case), ())] if case in names or (case, r) in names else []
+             ^^^^^^^^^^
+tests/test_scorer_protocol.py:53: in good
+    return claim(BUG, UPGRADE) if TRUTH[case]["verdict"] == "SOFTWARE_BUG" else claim(SETTING, SET)
+           ^^^^^^^^^^^^^^^^^^^
+tests/test_scorer_protocol.py:49: in claim
+    Hypothesis("h2", "r", rival, Remedy((Action.restart(),)))), "h1", "h2")
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<string>:4: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Remedy(actions=(Action(kind=<ActionKind.RESTART: 'RESTART'>, call=None, name=None, value=None),))
+
+    def __post_init__(self) -> None:
+        if not self.actions:
+            raise ValueError("a remedy needs at least one action")
+        if any(a.tag is Tag.CONTROL for a in self.actions):
+>           raise ValueError("a restart is a control, not a remedy")
+E           ValueError: a restart is a control, not a remedy
+
+src/core/types.py:240: ValueError
+______________________ test_model_adds_value[u2-NOT MET] _______________________
+
+batch = <test_scorer_protocol.Batch object at 0x10a025910>
+u = ['w1', ('w2', 1), ('w2', 2), ('w3', 1), ('w3', 2)], expected = 'NOT MET'
+
+    @pytest.mark.parametrize("u, expected", [
+        (["w1", "w2", ("w3", 1), ("w3", 2)], MET),  # 8 runs, 3 worlds
+        (["w1", "w2", ("w3", 1), ("w4", 1)], NOT_MET),  # 8 runs, a lead of 2 in only two worlds
+        (["w1", ("w2", 1), ("w2", 2), ("w3", 1), ("w3", 2)], NOT_MET)])  # 7 runs
+    def test_model_adds_value(batch, u, expected):
+>       batch.fill(u=u)
+
+tests/test_scorer_protocol.py:291: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_scorer_protocol.py:119: in fill
+    self.slot(case, r, *(claims(names, case, r) for names in (u, c, t)))
+tests/test_scorer_protocol.py:119: in <genexpr>
+    self.slot(case, r, *(claims(names, case, r) for names in (u, c, t)))
+                         ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_scorer_protocol.py:114: in claims
+    return [(good(case), ())] if case in names or (case, r) in names else []
+             ^^^^^^^^^^
+tests/test_scorer_protocol.py:53: in good
+    return claim(BUG, UPGRADE) if TRUTH[case]["verdict"] == "SOFTWARE_BUG" else claim(SETTING, SET)
+           ^^^^^^^^^^^^^^^^^^^
+tests/test_scorer_protocol.py:49: in claim
+    Hypothesis("h2", "r", rival, Remedy((Action.restart(),)))), "h1", "h2")
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<string>:4: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Remedy(actions=(Action(kind=<ActionKind.RESTART: 'RESTART'>, call=None, name=None, value=None),))
+
+    def __post_init__(self) -> None:
+        if not self.actions:
+            raise ValueError("a remedy needs at least one action")
+        if any(a.tag is Tag.CONTROL for a in self.actions):
+>           raise ValueError("a restart is a control, not a remedy")
+E           ValueError: a restart is a control, not a remedy
+
+src/core/types.py:240: ValueError
+_________________________ test_another_cause_is_needed _________________________
+
+batch = <test_scorer_protocol.Batch object at 0x10a024710>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10a024aa0>
+
+    def test_another_cause_is_needed(batch, monkeypatch):
+        monkeypatch.setattr(protocol, "OTHER_CAUSE", {"TWO_CAUSES"})
+>       batch.fill(u=["w1", "w2", "w3"])
+
+tests/test_scorer_protocol.py:297: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_scorer_protocol.py:119: in fill
+    self.slot(case, r, *(claims(names, case, r) for names in (u, c, t)))
+tests/test_scorer_protocol.py:119: in <genexpr>
+    self.slot(case, r, *(claims(names, case, r) for names in (u, c, t)))
+                         ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_scorer_protocol.py:114: in claims
+    return [(good(case), ())] if case in names or (case, r) in names else []
+             ^^^^^^^^^^
+tests/test_scorer_protocol.py:53: in good
+    return claim(BUG, UPGRADE) if TRUTH[case]["verdict"] == "SOFTWARE_BUG" else claim(SETTING, SET)
+           ^^^^^^^^^^^^^^^^^^^
+tests/test_scorer_protocol.py:49: in claim
+    Hypothesis("h2", "r", rival, Remedy((Action.restart(),)))), "h1", "h2")
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<string>:4: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Remedy(actions=(Action(kind=<ActionKind.RESTART: 'RESTART'>, call=None, name=None, value=None),))
+
+    def __post_init__(self) -> None:
+        if not self.actions:
+            raise ValueError("a remedy needs at least one action")
+        if any(a.tag is Tag.CONTROL for a in self.actions):
+>           raise ValueError("a restart is a control, not a remedy")
+E           ValueError: a restart is a control, not a remedy
+
+src/core/types.py:240: ValueError
+______________________ test_research_is_better[u0-c0-MET] ______________________
+
+batch = <test_scorer_protocol.Batch object at 0x109fdddc0>
+u = ['w1', ('w2', 1), ('w2', 2)], c = [('w1', 1)], expected = 'MET'
+
+    @pytest.mark.parametrize("u, c, expected", [
+        (["w1", ("w2", 1), ("w2", 2)], [("w1", 1)], MET),  # 5 - 1 = 4, two worlds
+        (["w1", ("w2", 1), ("w2", 2)], [("w1", 1), ("w3", 1)], NOT_MET),  # 5 - 2
+        (["w1", "w2", "w3"], [("w4", 1), ("w4", 2)], NOT_MET),  # C leads one world by 2
+        (["w1", ("w2", 1)], [], NOT_MET)])  # 4 runs, one world
+    def test_research_is_better(batch, u, c, expected):
+>       batch.fill(u=u, c=c)
+
+tests/test_scorer_protocol.py:307: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_scorer_protocol.py:119: in fill
+    self.slot(case, r, *(claims(names, case, r) for names in (u, c, t)))
+tests/test_scorer_protocol.py:119: in <genexpr>
+    self.slot(case, r, *(claims(names, case, r) for names in (u, c, t)))
+                         ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_scorer_protocol.py:114: in claims
+    return [(good(case), ())] if case in names or (case, r) in names else []
+             ^^^^^^^^^^
+tests/test_scorer_protocol.py:53: in good
+    return claim(BUG, UPGRADE) if TRUTH[case]["verdict"] == "SOFTWARE_BUG" else claim(SETTING, SET)
+           ^^^^^^^^^^^^^^^^^^^
+tests/test_scorer_protocol.py:49: in claim
+    Hypothesis("h2", "r", rival, Remedy((Action.restart(),)))), "h1", "h2")
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<string>:4: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Remedy(actions=(Action(kind=<ActionKind.RESTART: 'RESTART'>, call=None, name=None, value=None),))
+
+    def __post_init__(self) -> None:
+        if not self.actions:
+            raise ValueError("a remedy needs at least one action")
+        if any(a.tag is Tag.CONTROL for a in self.actions):
+>           raise ValueError("a restart is a control, not a remedy")
+E           ValueError: a restart is a control, not a remedy
+
+src/core/types.py:240: ValueError
+____________________ test_research_is_better[u1-c1-NOT MET] ____________________
+
+batch = <test_scorer_protocol.Batch object at 0x109fddd60>
+u = ['w1', ('w2', 1), ('w2', 2)], c = [('w1', 1), ('w3', 1)]
+expected = 'NOT MET'
+
+    @pytest.mark.parametrize("u, c, expected", [
+        (["w1", ("w2", 1), ("w2", 2)], [("w1", 1)], MET),  # 5 - 1 = 4, two worlds
+        (["w1", ("w2", 1), ("w2", 2)], [("w1", 1), ("w3", 1)], NOT_MET),  # 5 - 2
+        (["w1", "w2", "w3"], [("w4", 1), ("w4", 2)], NOT_MET),  # C leads one world by 2
+        (["w1", ("w2", 1)], [], NOT_MET)])  # 4 runs, one world
+    def test_research_is_better(batch, u, c, expected):
+>       batch.fill(u=u, c=c)
+
+tests/test_scorer_protocol.py:307: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_scorer_protocol.py:119: in fill
+    self.slot(case, r, *(claims(names, case, r) for names in (u, c, t)))
+tests/test_scorer_protocol.py:119: in <genexpr>
+    self.slot(case, r, *(claims(names, case, r) for names in (u, c, t)))
+                         ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_scorer_protocol.py:114: in claims
+    return [(good(case), ())] if case in names or (case, r) in names else []
+             ^^^^^^^^^^
+tests/test_scorer_protocol.py:53: in good
+    return claim(BUG, UPGRADE) if TRUTH[case]["verdict"] == "SOFTWARE_BUG" else claim(SETTING, SET)
+           ^^^^^^^^^^^^^^^^^^^
+tests/test_scorer_protocol.py:49: in claim
+    Hypothesis("h2", "r", rival, Remedy((Action.restart(),)))), "h1", "h2")
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<string>:4: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Remedy(actions=(Action(kind=<ActionKind.RESTART: 'RESTART'>, call=None, name=None, value=None),))
+
+    def __post_init__(self) -> None:
+        if not self.actions:
+            raise ValueError("a remedy needs at least one action")
+        if any(a.tag is Tag.CONTROL for a in self.actions):
+>           raise ValueError("a restart is a control, not a remedy")
+E           ValueError: a restart is a control, not a remedy
+
+src/core/types.py:240: ValueError
+____________________ test_research_is_better[u2-c2-NOT MET] ____________________
+
+batch = <test_scorer_protocol.Batch object at 0x10a02afc0>
+u = ['w1', 'w2', 'w3'], c = [('w4', 1), ('w4', 2)], expected = 'NOT MET'
+
+    @pytest.mark.parametrize("u, c, expected", [
+        (["w1", ("w2", 1), ("w2", 2)], [("w1", 1)], MET),  # 5 - 1 = 4, two worlds
+        (["w1", ("w2", 1), ("w2", 2)], [("w1", 1), ("w3", 1)], NOT_MET),  # 5 - 2
+        (["w1", "w2", "w3"], [("w4", 1), ("w4", 2)], NOT_MET),  # C leads one world by 2
+        (["w1", ("w2", 1)], [], NOT_MET)])  # 4 runs, one world
+    def test_research_is_better(batch, u, c, expected):
+>       batch.fill(u=u, c=c)
+
+tests/test_scorer_protocol.py:307: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_scorer_protocol.py:119: in fill
+    self.slot(case, r, *(claims(names, case, r) for names in (u, c, t)))
+tests/test_scorer_protocol.py:119: in <genexpr>
+    self.slot(case, r, *(claims(names, case, r) for names in (u, c, t)))
+                         ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_scorer_protocol.py:114: in claims
+    return [(good(case), ())] if case in names or (case, r) in names else []
+             ^^^^^^^^^^
+tests/test_scorer_protocol.py:53: in good
+    return claim(BUG, UPGRADE) if TRUTH[case]["verdict"] == "SOFTWARE_BUG" else claim(SETTING, SET)
+           ^^^^^^^^^^^^^^^^^^^
+tests/test_scorer_protocol.py:49: in claim
+    Hypothesis("h2", "r", rival, Remedy((Action.restart(),)))), "h1", "h2")
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<string>:4: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Remedy(actions=(Action(kind=<ActionKind.RESTART: 'RESTART'>, call=None, name=None, value=None),))
+
+    def __post_init__(self) -> None:
+        if not self.actions:
+            raise ValueError("a remedy needs at least one action")
+        if any(a.tag is Tag.CONTROL for a in self.actions):
+>           raise ValueError("a restart is a control, not a remedy")
+E           ValueError: a restart is a control, not a remedy
+
+src/core/types.py:240: ValueError
+____________________ test_research_is_better[u3-c3-NOT MET] ____________________
+
+batch = <test_scorer_protocol.Batch object at 0x10a029460>
+u = ['w1', ('w2', 1)], c = [], expected = 'NOT MET'
+
+    @pytest.mark.parametrize("u, c, expected", [
+        (["w1", ("w2", 1), ("w2", 2)], [("w1", 1)], MET),  # 5 - 1 = 4, two worlds
+        (["w1", ("w2", 1), ("w2", 2)], [("w1", 1), ("w3", 1)], NOT_MET),  # 5 - 2
+        (["w1", "w2", "w3"], [("w4", 1), ("w4", 2)], NOT_MET),  # C leads one world by 2
+        (["w1", ("w2", 1)], [], NOT_MET)])  # 4 runs, one world
+    def test_research_is_better(batch, u, c, expected):
+>       batch.fill(u=u, c=c)
+
+tests/test_scorer_protocol.py:307: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_scorer_protocol.py:119: in fill
+    self.slot(case, r, *(claims(names, case, r) for names in (u, c, t)))
+tests/test_scorer_protocol.py:119: in <genexpr>
+    self.slot(case, r, *(claims(names, case, r) for names in (u, c, t)))
+                         ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_scorer_protocol.py:114: in claims
+    return [(good(case), ())] if case in names or (case, r) in names else []
+             ^^^^^^^^^^
+tests/test_scorer_protocol.py:53: in good
+    return claim(BUG, UPGRADE) if TRUTH[case]["verdict"] == "SOFTWARE_BUG" else claim(SETTING, SET)
+           ^^^^^^^^^^^^^^^^^^^
+tests/test_scorer_protocol.py:49: in claim
+    Hypothesis("h2", "r", rival, Remedy((Action.restart(),)))), "h1", "h2")
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<string>:4: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Remedy(actions=(Action(kind=<ActionKind.RESTART: 'RESTART'>, call=None, name=None, value=None),))
+
+    def __post_init__(self) -> None:
+        if not self.actions:
+            raise ValueError("a remedy needs at least one action")
+        if any(a.tag is Tag.CONTROL for a in self.actions):
+>           raise ValueError("a restart is a control, not a remedy")
+E           ValueError: a restart is a control, not a remedy
+
+src/core/types.py:240: ValueError
+___________ test_a_claim_must_pass_with_and_without_the_broken_world ___________
+
+batch = <test_scorer_protocol.Batch object at 0x10a02b6e0>
+
+    def test_a_claim_must_pass_with_and_without_the_broken_world(batch):
+>       batch.fill(u=["w1", "w2", "w3"])
+
+tests/test_scorer_protocol.py:312: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_scorer_protocol.py:119: in fill
+    self.slot(case, r, *(claims(names, case, r) for names in (u, c, t)))
+tests/test_scorer_protocol.py:119: in <genexpr>
+    self.slot(case, r, *(claims(names, case, r) for names in (u, c, t)))
+                         ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_scorer_protocol.py:114: in claims
+    return [(good(case), ())] if case in names or (case, r) in names else []
+             ^^^^^^^^^^
+tests/test_scorer_protocol.py:53: in good
+    return claim(BUG, UPGRADE) if TRUTH[case]["verdict"] == "SOFTWARE_BUG" else claim(SETTING, SET)
+           ^^^^^^^^^^^^^^^^^^^
+tests/test_scorer_protocol.py:49: in claim
+    Hypothesis("h2", "r", rival, Remedy((Action.restart(),)))), "h1", "h2")
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<string>:4: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Remedy(actions=(Action(kind=<ActionKind.RESTART: 'RESTART'>, call=None, name=None, value=None),))
+
+    def __post_init__(self) -> None:
+        if not self.actions:
+            raise ValueError("a remedy needs at least one action")
+        if any(a.tag is Tag.CONTROL for a in self.actions):
+>           raise ValueError("a restart is a control, not a remedy")
+E           ValueError: a restart is a control, not a remedy
+
+src/core/types.py:240: ValueError
+__________________ test_too_few_worlds_make_no_claim[cases0] ___________________
+
+batch = <test_scorer_protocol.Batch object at 0x10a024470>
+cases = ('w3', 'w4', 'w5')
+
+    @pytest.mark.parametrize("cases", [("w3", "w4", "w5"), ("w7", "w8")])
+    def test_too_few_worlds_make_no_claim(batch, cases):
+>       batch.fill(u=["w1", "w2", "w3", "w4", "w5"])
+
+tests/test_scorer_protocol.py:321: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_scorer_protocol.py:119: in fill
+    self.slot(case, r, *(claims(names, case, r) for names in (u, c, t)))
+tests/test_scorer_protocol.py:119: in <genexpr>
+    self.slot(case, r, *(claims(names, case, r) for names in (u, c, t)))
+                         ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_scorer_protocol.py:114: in claims
+    return [(good(case), ())] if case in names or (case, r) in names else []
+             ^^^^^^^^^^
+tests/test_scorer_protocol.py:53: in good
+    return claim(BUG, UPGRADE) if TRUTH[case]["verdict"] == "SOFTWARE_BUG" else claim(SETTING, SET)
+           ^^^^^^^^^^^^^^^^^^^
+tests/test_scorer_protocol.py:49: in claim
+    Hypothesis("h2", "r", rival, Remedy((Action.restart(),)))), "h1", "h2")
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<string>:4: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Remedy(actions=(Action(kind=<ActionKind.RESTART: 'RESTART'>, call=None, name=None, value=None),))
+
+    def __post_init__(self) -> None:
+        if not self.actions:
+            raise ValueError("a remedy needs at least one action")
+        if any(a.tag is Tag.CONTROL for a in self.actions):
+>           raise ValueError("a restart is a control, not a remedy")
+E           ValueError: a restart is a control, not a remedy
+
+src/core/types.py:240: ValueError
+__________________ test_too_few_worlds_make_no_claim[cases1] ___________________
+
+batch = <test_scorer_protocol.Batch object at 0x10a0284d0>, cases = ('w7', 'w8')
+
+    @pytest.mark.parametrize("cases", [("w3", "w4", "w5"), ("w7", "w8")])
+    def test_too_few_worlds_make_no_claim(batch, cases):
+>       batch.fill(u=["w1", "w2", "w3", "w4", "w5"])
+
+tests/test_scorer_protocol.py:321: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_scorer_protocol.py:119: in fill
+    self.slot(case, r, *(claims(names, case, r) for names in (u, c, t)))
+tests/test_scorer_protocol.py:119: in <genexpr>
+    self.slot(case, r, *(claims(names, case, r) for names in (u, c, t)))
+                         ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_scorer_protocol.py:114: in claims
+    return [(good(case), ())] if case in names or (case, r) in names else []
+             ^^^^^^^^^^
+tests/test_scorer_protocol.py:53: in good
+    return claim(BUG, UPGRADE) if TRUTH[case]["verdict"] == "SOFTWARE_BUG" else claim(SETTING, SET)
+           ^^^^^^^^^^^^^^^^^^^
+tests/test_scorer_protocol.py:49: in claim
+    Hypothesis("h2", "r", rival, Remedy((Action.restart(),)))), "h1", "h2")
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<string>:4: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Remedy(actions=(Action(kind=<ActionKind.RESTART: 'RESTART'>, call=None, name=None, value=None),))
+
+    def __post_init__(self) -> None:
+        if not self.actions:
+            raise ValueError("a remedy needs at least one action")
+        if any(a.tag is Tag.CONTROL for a in self.actions):
+>           raise ValueError("a restart is a control, not a remedy")
+E           ValueError: a restart is a control, not a remedy
+
+src/core/types.py:240: ValueError
+______________________________ test_missing_runs _______________________________
+
+batch = <test_scorer_protocol.Batch object at 0x10a02a540>
+
+    def test_missing_runs(batch):
+>       batch.fill(u=["w1", "w2", "w3"], skip=[("w5", 3)])
+
+tests/test_scorer_protocol.py:326: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_scorer_protocol.py:119: in fill
+    self.slot(case, r, *(claims(names, case, r) for names in (u, c, t)))
+tests/test_scorer_protocol.py:119: in <genexpr>
+    self.slot(case, r, *(claims(names, case, r) for names in (u, c, t)))
+                         ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_scorer_protocol.py:114: in claims
+    return [(good(case), ())] if case in names or (case, r) in names else []
+             ^^^^^^^^^^
+tests/test_scorer_protocol.py:53: in good
+    return claim(BUG, UPGRADE) if TRUTH[case]["verdict"] == "SOFTWARE_BUG" else claim(SETTING, SET)
+           ^^^^^^^^^^^^^^^^^^^
+tests/test_scorer_protocol.py:49: in claim
+    Hypothesis("h2", "r", rival, Remedy((Action.restart(),)))), "h1", "h2")
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<string>:4: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Remedy(actions=(Action(kind=<ActionKind.RESTART: 'RESTART'>, call=None, name=None, value=None),))
+
+    def __post_init__(self) -> None:
+        if not self.actions:
+            raise ValueError("a remedy needs at least one action")
+        if any(a.tag is Tag.CONTROL for a in self.actions):
+>           raise ValueError("a restart is a control, not a remedy")
+E           ValueError: a restart is a control, not a remedy
+
+src/core/types.py:240: ValueError
+___________________ test_no_pilot_record_no_claim_against_c ____________________
+
+batch = <test_scorer_protocol.Batch object at 0x10a02ccb0>
+
+    def test_no_pilot_record_no_claim_against_c(batch):
+>       batch.fill(u=["w1", "w2", "w3"])
+
+tests/test_scorer_protocol.py:339: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_scorer_protocol.py:119: in fill
+    self.slot(case, r, *(claims(names, case, r) for names in (u, c, t)))
+tests/test_scorer_protocol.py:119: in <genexpr>
+    self.slot(case, r, *(claims(names, case, r) for names in (u, c, t)))
+                         ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_scorer_protocol.py:114: in claims
+    return [(good(case), ())] if case in names or (case, r) in names else []
+             ^^^^^^^^^^
+tests/test_scorer_protocol.py:53: in good
+    return claim(BUG, UPGRADE) if TRUTH[case]["verdict"] == "SOFTWARE_BUG" else claim(SETTING, SET)
+           ^^^^^^^^^^^^^^^^^^^
+tests/test_scorer_protocol.py:49: in claim
+    Hypothesis("h2", "r", rival, Remedy((Action.restart(),)))), "h1", "h2")
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<string>:4: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Remedy(actions=(Action(kind=<ActionKind.RESTART: 'RESTART'>, call=None, name=None, value=None),))
+
+    def __post_init__(self) -> None:
+        if not self.actions:
+            raise ValueError("a remedy needs at least one action")
+        if any(a.tag is Tag.CONTROL for a in self.actions):
+>           raise ValueError("a restart is a control, not a remedy")
+E           ValueError: a restart is a control, not a remedy
+
+src/core/types.py:240: ValueError
+_______ test_a_batch_without_the_router_or_with_a_wrong_route_is_refused _______
+
+batch = <test_scorer_protocol.Batch object at 0x10a02f380>
+
+    def test_a_batch_without_the_router_or_with_a_wrong_route_is_refused(batch):
+>       batch.add("k1", "w1", 1, [(good("w1"), ())])
+                                   ^^^^^^^^^^
+
+tests/test_scorer_protocol.py:370: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_scorer_protocol.py:53: in good
+    return claim(BUG, UPGRADE) if TRUTH[case]["verdict"] == "SOFTWARE_BUG" else claim(SETTING, SET)
+           ^^^^^^^^^^^^^^^^^^^
+tests/test_scorer_protocol.py:49: in claim
+    Hypothesis("h2", "r", rival, Remedy((Action.restart(),)))), "h1", "h2")
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<string>:4: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Remedy(actions=(Action(kind=<ActionKind.RESTART: 'RESTART'>, call=None, name=None, value=None),))
+
+    def __post_init__(self) -> None:
+        if not self.actions:
+            raise ValueError("a remedy needs at least one action")
+        if any(a.tag is Tag.CONTROL for a in self.actions):
+>           raise ValueError("a restart is a control, not a remedy")
+E           ValueError: a restart is a control, not a remedy
+
+src/core/types.py:240: ValueError
+_______________ test_interim_shows_two_numbers_and_nothing_else ________________
+
+batch = <test_scorer_protocol.Batch object at 0x10a02cbf0>
+truth_file = PosixPath('/private/var/folders/xx/user/T/pytest-of-user/pytest-143/test_interim_shows_two_numbers0/truth.json')
+capsys = <_pytest.capture.CaptureFixture object at 0x10a02caa0>
+
+    def test_interim_shows_two_numbers_and_nothing_else(batch, truth_file, capsys):
+>       batch.slot("w1", 1, u=[(claim(SETTING, ODD), ())])
+                                ^^^^^^^^^^^^^^^^^^^
+
+tests/test_scorer_protocol.py:389: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_scorer_protocol.py:49: in claim
+    Hypothesis("h2", "r", rival, Remedy((Action.restart(),)))), "h1", "h2")
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<string>:4: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Remedy(actions=(Action(kind=<ActionKind.RESTART: 'RESTART'>, call=None, name=None, value=None),))
+
+    def __post_init__(self) -> None:
+        if not self.actions:
+            raise ValueError("a remedy needs at least one action")
+        if any(a.tag is Tag.CONTROL for a in self.actions):
+>           raise ValueError("a restart is a control, not a remedy")
+E           ValueError: a restart is a control, not a remedy
+
+src/core/types.py:240: ValueError
+_______ test_the_report_waits_for_the_last_run_and_disputes_name_no_arm ________
+
+batch = <test_scorer_protocol.Batch object at 0x10a02c170>
+truth_file = PosixPath('/private/var/folders/xx/user/T/pytest-of-user/pytest-143/test_the_report_waits_for_the_0/truth.json')
+capsys = <_pytest.capture.CaptureFixture object at 0x10a02ce30>
+
+    def test_the_report_waits_for_the_last_run_and_disputes_name_no_arm(batch, truth_file, capsys):
+>       batch.slot("w3", 1, u=[(claim(SETTING, ODD), ())])
+                                ^^^^^^^^^^^^^^^^^^^
+
+tests/test_scorer_protocol.py:401: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_scorer_protocol.py:49: in claim
+    Hypothesis("h2", "r", rival, Remedy((Action.restart(),)))), "h1", "h2")
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<string>:4: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Remedy(actions=(Action(kind=<ActionKind.RESTART: 'RESTART'>, call=None, name=None, value=None),))
+
+    def __post_init__(self) -> None:
+        if not self.actions:
+            raise ValueError("a remedy needs at least one action")
+        if any(a.tag is Tag.CONTROL for a in self.actions):
+>           raise ValueError("a restart is a control, not a remedy")
+E           ValueError: a restart is a control, not a remedy
+
+src/core/types.py:240: ValueError
+_________________________ test_the_text_names_records __________________________
+
+batch = <test_scorer_protocol.Batch object at 0x10a0260c0>
+
+    def test_the_text_names_records(batch):
+>       batch.fill(u=["w1"])
+
+tests/test_scorer_protocol.py:424: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_scorer_protocol.py:119: in fill
+    self.slot(case, r, *(claims(names, case, r) for names in (u, c, t)))
+tests/test_scorer_protocol.py:119: in <genexpr>
+    self.slot(case, r, *(claims(names, case, r) for names in (u, c, t)))
+                         ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_scorer_protocol.py:114: in claims
+    return [(good(case), ())] if case in names or (case, r) in names else []
+             ^^^^^^^^^^
+tests/test_scorer_protocol.py:53: in good
+    return claim(BUG, UPGRADE) if TRUTH[case]["verdict"] == "SOFTWARE_BUG" else claim(SETTING, SET)
+           ^^^^^^^^^^^^^^^^^^^
+tests/test_scorer_protocol.py:49: in claim
+    Hypothesis("h2", "r", rival, Remedy((Action.restart(),)))), "h1", "h2")
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<string>:4: in __init__
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Remedy(actions=(Action(kind=<ActionKind.RESTART: 'RESTART'>, call=None, name=None, value=None),))
+
+    def __post_init__(self) -> None:
+        if not self.actions:
+            raise ValueError("a remedy needs at least one action")
+        if any(a.tag is Tag.CONTROL for a in self.actions):
+>           raise ValueError("a restart is a control, not a remedy")
+E           ValueError: a restart is a control, not a remedy
+
+src/core/types.py:240: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_scorer_protocol.py::test_shared_playbook_runs_and_the_counts_per_stage
+FAILED tests/test_scorer_protocol.py::test_an_accepted_not_proven_of_the_playbook_is_a_hand_over
+FAILED tests/test_scorer_protocol.py::test_not_proven_worlds - ValueError: a ...
+FAILED tests/test_scorer_protocol.py::test_disputed_is_not_right_and_a_ruling_can_make_it_wrong
+FAILED tests/test_scorer_protocol.py::test_a_wrong_verdict_with_an_odd_remedy_is_wrong_not_disputed
+FAILED tests/test_scorer_protocol.py::test_a_wrong_verdict_in_a_failed_run_of_a_broken_world_still_counts
+FAILED tests/test_scorer_protocol.py::test_first_proposals_and_separate_rejections
+FAILED tests/test_scorer_protocol.py::test_both_claims_hold - ValueError: a r...
+FAILED tests/test_scorer_protocol.py::test_model_adds_value[u0-MET] - ValueEr...
+FAILED tests/test_scorer_protocol.py::test_model_adds_value[u1-NOT MET] - Val...
+FAILED tests/test_scorer_protocol.py::test_model_adds_value[u2-NOT MET] - Val...
+FAILED tests/test_scorer_protocol.py::test_another_cause_is_needed - ValueErr...
+FAILED tests/test_scorer_protocol.py::test_research_is_better[u0-c0-MET] - Va...
+FAILED tests/test_scorer_protocol.py::test_research_is_better[u1-c1-NOT MET]
+FAILED tests/test_scorer_protocol.py::test_research_is_better[u2-c2-NOT MET]
+FAILED tests/test_scorer_protocol.py::test_research_is_better[u3-c3-NOT MET]
+FAILED tests/test_scorer_protocol.py::test_a_claim_must_pass_with_and_without_the_broken_world
+FAILED tests/test_scorer_protocol.py::test_too_few_worlds_make_no_claim[cases0]
+FAILED tests/test_scorer_protocol.py::test_too_few_worlds_make_no_claim[cases1]
+FAILED tests/test_scorer_protocol.py::test_missing_runs - ValueError: a resta...
+FAILED tests/test_scorer_protocol.py::test_no_pilot_record_no_claim_against_c
+FAILED tests/test_scorer_protocol.py::test_a_batch_without_the_router_or_with_a_wrong_route_is_refused
+FAILED tests/test_scorer_protocol.py::test_interim_shows_two_numbers_and_nothing_else
+FAILED tests/test_scorer_protocol.py::test_the_report_waits_for_the_last_run_and_disputes_name_no_arm
+FAILED tests/test_scorer_protocol.py::test_the_text_names_records - ValueErro...
+25 failed, 27 passed in 0.67s

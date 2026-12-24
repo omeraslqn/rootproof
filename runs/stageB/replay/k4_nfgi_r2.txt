@@ -1,0 +1,25 @@
+replay of k4_case-nfgi_r2_20261223T195645230120Z; not a result
+before:
+  e1 check present=True charged=True {'h1': 'OPEN', 'h2': 'OPEN'} 
+  e2 check present=None charged=False {'h1': 'OPEN', 'h2': 'OPEN'} malformed request: hypotheses[0].statement: missing, but required; hypotheses[1].statement: missing, but required. Nothing was run or registered; the experiment was not charged
+  e3 SERVER_SETTING present=None charged=False {'h1': 'OPEN', 'h2': 'OPEN'} hypotheses[0].id: already registered with other content; allowed: an id not yet in use (in use: h1, h2), or the registered content unchanged. Nothing was run or registered; the experiment was not charged
+  e4 SERVER_SETTING present=True charged=True {'h1': 'REFUTED', 'h2': 'SUPPORTED'} 
+  e5 VERSION present=True charged=True {'h1': 'REFUTED', 'h2': 'REFUTED', 'h3': 'REFUTED'} 
+  e6 API present=True charged=True {'h1': 'REFUTED', 'h2': 'REFUTED', 'h3': 'REFUTED', 'h4': 'REFUTED'} 
+  e7 API present=True charged=True {'h1': 'REFUTED', 'h2': 'REFUTED', 'h3': 'REFUTED', 'h4': 'REFUTED', 'h5': 'REFUTED'} 
+  e8 check present=True charged=True {'h1': 'REFUTED', 'h2': 'REFUTED', 'h3': 'REFUTED', 'h4': 'REFUTED', 'h5': 'REFUTED', 'h6': 'REFUTED', 'h7': 'REFUTED'} 
+  e9 API present=False charged=True {'h1': 'REFUTED', 'h2': 'REFUTED', 'h3': 'REFUTED', 'h4': 'REFUTED', 'h5': 'REFUTED', 'h6': 'REFUTED', 'h7': 'REFUTED'} 
+  e10 VERSION present=True charged=True {'h1': 'REFUTED', 'h2': 'REFUTED', 'h3': 'REFUTED', 'h4': 'REFUTED', 'h5': 'REFUTED', 'h6': 'REFUTED', 'h7': 'REFUTED', 'h8': 'REFUTED', 'h9': 'REFUTED'} 
+  e11 API present=False charged=True {'h1': 'REFUTED', 'h2': 'REFUTED', 'h3': 'REFUTED', 'h4': 'REFUTED', 'h5': 'REFUTED', 'h6': 'REFUTED', 'h7': 'REFUTED', 'h8': 'REFUTED', 'h9': 'REFUTED'} 
+  e12 API present=False charged=True {'h1': 'REFUTED', 'h2': 'REFUTED', 'h3': 'REFUTED', 'h4': 'REFUTED', 'h5': 'REFUTED', 'h6': 'REFUTED', 'h7': 'REFUTED', 'h8': 'REFUTED', 'h9': 'REFUTED', 'h10': 'REFUTED', 'h11': 'REFUTED'} 
+now:
+  e1 check present=None charged=False {} check.present_when[0]: not_contains looks for text in a list whose entries are each a JSON object, so it gives the same answer whatever the values are, allowed: a value of the same kind, or a path that ends in the field to compare
+  e2 check present=None charged=False {} malformed request: hypotheses[0].statement: missing, but required; hypotheses[1].statement: missing, but required. Nothing was run or registered; the experiment was not charged
+  e3 SERVER_SETTING present=None charged=False {} no symptom check yet; use check_symptom first. Nothing was run or registered; the experiment was not charged
+  e4 check present=True charged=True {'h6': 'OPEN', 'h7': 'OPEN'} (check does not count yet) 
+  e5 API present=False charged=True {'h6': 'SUPPORTED', 'h7': 'REFUTED'} 
+  e6 VERSION present=True charged=True {'h6': 'REFUTED', 'h7': 'REFUTED', 'h8': 'REFUTED', 'h9': 'REFUTED'} 
+  proposal: accepted=False ['HYPOTHESIS'] ['Your recorded predictions do not back this choice: the chosen hypothesis must be supported and the rival tested, exactly as registered. chosen hypothesis was refuted']
+  e7 API present=False charged=True {'h6': 'REFUTED', 'h7': 'REFUTED', 'h8': 'REFUTED', 'h9': 'REFUTED'} 
+  e8 API present=False charged=True {'h6': 'REFUTED', 'h7': 'REFUTED', 'h8': 'REFUTED', 'h9': 'REFUTED', 'h10': 'REFUTED', 'h11': 'REFUTED'} 
+  proposal: accepted=False ['HYPOTHESIS'] ['Your recorded predictions do not back this choice: the chosen hypothesis must be supported and the rival tested, exactly as registered. chosen hypothesis was refuted']

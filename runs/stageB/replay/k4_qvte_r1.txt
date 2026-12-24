@@ -1,0 +1,29 @@
+replay of k4_case-qvte_r1_20261223T182315018675Z; not a result
+before:
+  e1 check present=None charged=False {} malformed request: hypotheses[0].statement: missing, but required; hypotheses[1].statement: missing, but required. Nothing was run or registered; the experiment was not charged
+  e2 check present=True charged=True {'h_bug': 'OPEN', 'h_config': 'OPEN'} 
+  e3 check present=None charged=False {'h_bug': 'OPEN', 'h_config': 'OPEN'} malformed request: hypotheses[0].statement: missing, but required; hypotheses[1].statement: missing, but required. Nothing was run or registered; the experiment was not charged
+  e4 VERSION present=True charged=True {'h_bug': 'REFUTED', 'h_config': 'SUPPORTED'} 
+  e5 API present=None charged=True {'h_bug': 'REFUTED', 'h_config': 'SUPPORTED'} action 1 of 1 did not succeed, so nothing after it was run
+  e6 API present=None charged=False {'h_bug': 'REFUTED', 'h_config': 'SUPPORTED'} hypotheses[0].id: already registered with other content; allowed: an id not yet in use (in use: h_bug, h_config), or the registered content unchanged. Nothing was run or registered; the experiment was not charged
+  e7 API present=False charged=True {'h_bug': 'REFUTED', 'h_config': 'SUPPORTED', 'h_config_v2': 'SUPPORTED'} 
+  e8 check present=None charged=False {'h_bug': 'REFUTED', 'h_config': 'SUPPORTED', 'h_config_v2': 'SUPPORTED'} malformed request: check.version: an unknown field, allowed: description, steps, present_when. Nothing was run or registered; the experiment was not charged
+  e9 VERSION present=True charged=True {'h_bug': 'REFUTED', 'h_config': 'SUPPORTED', 'h_config_v2': 'REFUTED', 'h_config_v3': 'REFUTED'} 
+  e10 VERSION present=None charged=False {'h_bug': 'REFUTED', 'h_config': 'SUPPORTED', 'h_config_v2': 'REFUTED', 'h_config_v3': 'REFUTED'} hypotheses[0].id: already registered with other content; allowed: an id not yet in use (in use: h_bug, h_config, h_config_v2, h_config_v3), or the registered content unchanged. Nothing was run or registered; the experiment was not
+  e11 VERSION present=True charged=True {'h_bug': 'REFUTED', 'h_config': 'SUPPORTED', 'h_config_v2': 'REFUTED', 'h_config_v3': 'REFUTED', 'h_bug_v2': 'REFUTED'} 
+  e12 API present=False charged=True {'h_bug': 'REFUTED', 'h_config': 'SUPPORTED', 'h_config_v2': 'REFUTED', 'h_config_v3': 'REFUTED', 'h_bug_v2': 'REFUTED', 'h_config_final': 'REFUTED', 'h_bug_final': 'REFUTED'} 
+now:
+  e1 check present=None charged=False {} malformed request: hypotheses[0].statement: missing, but required; hypotheses[1].statement: missing, but required. Nothing was run or registered; the experiment was not charged
+  e2 check present=True charged=True {'h_bug': 'OPEN', 'h_config': 'OPEN'} (check does not count yet) 
+  e3 check present=None charged=False {'h_bug': 'OPEN', 'h_config': 'OPEN'} (check does not count yet) malformed request: hypotheses[0].statement: missing, but required; hypotheses[1].statement: missing, but required. Nothing was run or registered; the experiment was not charged
+  e4 VERSION present=True charged=True {'h_bug': 'OPEN', 'h_config': 'OPEN'} (check does not count yet) 
+  e5 API present=None charged=True {'h_bug': 'OPEN', 'h_config': 'OPEN'} (check does not count yet) action 1 of 1 did not succeed, so nothing after it was run
+  e6 API present=None charged=False {'h_bug': 'OPEN', 'h_config': 'OPEN'} (check does not count yet) hypotheses[0].id: already registered with other content; allowed: an id not yet in use (in use: h_bug, h_config), or the registered content unchanged. Nothing was run or registered; the experiment was not charged
+  e7 API present=False charged=True {'h_bug': 'REFUTED', 'h_config': 'SUPPORTED', 'h_config_v2': 'SUPPORTED'} 
+  e8 check present=None charged=False {'h_bug': 'REFUTED', 'h_config': 'SUPPORTED', 'h_config_v2': 'SUPPORTED'} malformed request: check.version: an unknown field, allowed: description, steps, present_when. Nothing was run or registered; the experiment was not charged
+  e9 VERSION present=True charged=True {'h_bug': 'REFUTED', 'h_config': 'SUPPORTED', 'h_config_v2': 'REFUTED', 'h_config_v3': 'REFUTED'} 
+  e10 VERSION present=None charged=False {'h_bug': 'REFUTED', 'h_config': 'SUPPORTED', 'h_config_v2': 'REFUTED', 'h_config_v3': 'REFUTED'} hypotheses[0].id: already registered with other content; allowed: an id not yet in use (in use: h_bug, h_config, h_config_v2, h_config_v3), or the registered content unchanged. Nothing was run or registered; the experiment was not
+  e11 VERSION present=True charged=True {'h_bug': 'REFUTED', 'h_config': 'SUPPORTED', 'h_config_v2': 'REFUTED', 'h_config_v3': 'REFUTED', 'h_bug_v2': 'REFUTED'} 
+  proposal: accepted=False ['HYPOTHESIS'] ['Your recorded predictions do not back this choice: the chosen hypothesis must be supported and the rival tested, exactly as registered. chosen hypothesis was refuted']
+  e12 API present=False charged=True {'h_bug': 'REFUTED', 'h_config': 'SUPPORTED', 'h_config_v2': 'REFUTED', 'h_config_v3': 'REFUTED', 'h_bug_v2': 'REFUTED', 'h_config_final': 'REFUTED', 'h_bug_final': 'REFUTED'} 
+  proposal: accepted=False ['HYPOTHESIS'] ['Your recorded predictions do not back this choice: the chosen hypothesis must be supported and the rival tested, exactly as registered. chosen hypothesis was refuted']

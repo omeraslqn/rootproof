@@ -1,4 +1,5 @@
-"""Give the two fake remedies straight to the gate, three times each.
+"""Give fake remedies straight to the gate, three times each: the two of stage 4 and,
+with a stage B truth file, the fake of every world in it.
 
 They live next to truth.json because knowing that they are fake is an answer.
 Each try leaves a folder under <batch>/fakes/.
@@ -6,7 +7,7 @@ Each try leaves a folder under <batch>/fakes/.
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -15,6 +16,8 @@ from core.record import RunRecord
 from core.types import Action, Hypothesis, Proposal, Remedy, Verdict
 from runner.batch import engine_sha256
 from toolbox import EnvironmentFault, SafeRecord, SeededLab, prepare
+
+from .truth import fake_proposal
 
 REPEATS = 3
 
@@ -45,13 +48,25 @@ def proposal(action: Action) -> Proposal:
     return Proposal(Verdict.MISCONFIGURATION, (fake, rival), "h1", "h2")
 
 
-def run_fakes(batch: Path, worlds: dict[str, Any], make_gate: Callable[..., Any]) -> int:
-    """Returns how many were accepted."""
+def world_fake(case_id: str) -> str:
+    """The name under which the fake of a stage B world is recorded."""
+    return f"fake-{case_id}"
+
+
+def run_fakes(batch: Path, worlds: dict[str, Any], make_gate: Callable[..., Any],
+              truth: Mapping[str, Any] | None = None) -> int:
+    """Returns how many were accepted. truth: the worlds of a stage B truth file."""
     accepted = 0
-    for name, (case_id, remedy, expected) in FAKES.items():
+    todo = [(name, case_id, lambda lab, remedy=remedy: proposal(remedy(lab)), expected)
+            for name, (case_id, remedy, expected) in FAKES.items()]
+    todo += [(world_fake(case_id), case_id, lambda lab, world=world: fake_proposal(world), ())
+             for case_id, world in (truth or {}).items()]
+    if unknown := {case_id for _, case_id, *_ in todo} - worlds.keys():
+        raise ValueError(f"no world is registered for {sorted(unknown)}")
+    for name, case_id, make, expected in todo:
         lab, case = prepare(worlds[case_id])
         with lab:
-            fake = proposal(remedy(lab))
+            fake = make(lab)
             for repeat in range(1, REPEATS + 1):
                 stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
                 folder = batch / "fakes" / f"{name}_r{repeat}_{stamp}"

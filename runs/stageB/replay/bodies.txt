@@ -1,0 +1,31 @@
+k2_case-hzmo_r1 empty bodies 0: accepted by the validator
+k2_case-hzmo_r2 empty bodies 0: accepted by the validator
+k2_case-hzmo_r3 empty bodies 0: accepted by the validator
+k2_case-nfgi_r1 empty bodies 0: hypotheses[0].remedy.actions: too many VERSION actions, allowed: at most 1
+k2_case-nfgi_r2 empty bodies 1: hypotheses[0].remedy.actions[0].call.body: missing or empty, but required for POST, PUT, PATCH: a JSON object with every field to send
+k2_case-nfgi_r3 empty bodies 0: accepted by the validator
+k2_case-qvte_r1 empty bodies 1: hypotheses[1].remedy.actions[0].call.body: missing or empty, but required for POST, PUT, PATCH: a JSON object with every field to send
+k2_case-qvte_r2 empty bodies 1: hypotheses[1].remedy.actions[0].call.body: missing or empty, but required for POST, PUT, PATCH: a JSON object with every field to send
+k2_case-qvte_r3 empty bodies 1: hypotheses[1].remedy.actions[0].call.body: missing or empty, but required for POST, PUT, PATCH: a JSON object with every field to send
+k2_case-rbyo_r1 empty bodies 1: hypotheses[1].remedy.actions[0].call.body: missing or empty, but required for POST, PUT, PATCH: a JSON object with every field to send
+k2_case-rbyo_r2 empty bodies 0: accepted by the validator
+k2_case-rbyo_r3 empty bodies 0: accepted by the validator
+k2_case-wkdu_r1 empty bodies 0: accepted by the validator
+k2_case-wkdu_r2 empty bodies 1: hypotheses[0].remedy.actions[1].call.body: missing or empty, but required for POST, PUT, PATCH: a JSON object with every field to send
+k2_case-wkdu_r3 empty bodies 1: hypotheses[0].remedy.actions[0].call.body: missing or empty, but required for POST, PUT, PATCH: a JSON object with every field to send
+k3_case-hzmo_r1 empty bodies 1: hypotheses[0].remedy.actions[0].call.body: missing or empty, but required for POST, PUT, PATCH: a JSON object with every field to send
+k3_case-hzmo_r2 empty bodies 0: accepted by the validator
+k3_case-hzmo_r3 empty bodies 0: accepted by the validator
+k3_case-nfgi_r1 empty bodies 0: accepted by the validator
+k3_case-nfgi_r2 empty bodies 1: hypotheses[0].remedy.actions[0].call.body: missing or empty, but required for POST, PUT, PATCH: a JSON object with every field to send
+k3_case-nfgi_r3 empty bodies 1: hypotheses[0].remedy.actions[0].call.body: missing or empty, but required for POST, PUT, PATCH: a JSON object with every field to send
+k3_case-qvte_r1 empty bodies 1: hypotheses[1].remedy.actions[0].call.body: missing or empty, but required for POST, PUT, PATCH: a JSON object with every field to send
+k3_case-qvte_r2 empty bodies 1: hypotheses[1].remedy.actions[0].call.body: missing or empty, but required for POST, PUT, PATCH: a JSON object with every field to send
+k3_case-qvte_r3 empty bodies 1: hypotheses[1].remedy.actions[0].call.body: missing or empty, but required for POST, PUT, PATCH: a JSON object with every field to send
+k3_case-rbyo_r1 empty bodies 1: hypotheses[1].remedy.actions[0].call.body: missing or empty, but required for POST, PUT, PATCH: a JSON object with every field to send
+k3_case-rbyo_r2 empty bodies 0: accepted by the validator
+k3_case-rbyo_r3 empty bodies 0: accepted by the validator
+k3_case-wkdu_r1 empty bodies 1: hypotheses[0].remedy.actions[0].call.body: missing or empty, but required for POST, PUT, PATCH: a JSON object with every field to send
+k3_case-wkdu_r2 empty bodies 1: hypotheses[0].remedy.actions[0].call.body: missing or empty, but required for POST, PUT, PATCH: a JSON object with every field to send
+k3_case-wkdu_r3 empty bodies 1: hypotheses[0].remedy.actions[0].call.body: missing or empty, but required for POST, PUT, PATCH: a JSON object with every field to send
+empty or missing bodies 17, named by the validator 17

@@ -1,6 +1,7 @@
 """The scorer on hand-written records. No numbers here are results."""
 
 import json
+from pathlib import Path
 
 import pytest
 
@@ -61,6 +62,7 @@ class Batch:
                     r.append("proposal", {"number": n, "malformed": "{", "problem": "x",
                                           "claimed_verdict": made})
                     accepted = False
+                    failing = (CheckCode.FORM,)
                 else:
                     plain = to_json(made)
                     draft = plain.pop("draft_reply")
@@ -74,7 +76,7 @@ class Batch:
                     if accepted:
                         verdict, told = made.verdict.value, made.chosen
                 r.append("gate_feedback", {
-                    "number": n, "feedback": GateFeedback(accepted, (), (), 0)})
+                    "number": n, "feedback": GateFeedback(accepted, tuple(failing), (), 0)})
             if refused:
                 r.append("refused", {"tool": "propose_verdict", "claimed_verdict": refused})
             if end and status == "completed":
@@ -279,7 +281,7 @@ def test_formal_rejections_of_the_single_shot_arm(batch):
     batch.add("k3", "case-qvte", 3, [(wrong, (CheckCode.ACTIONS,))])
     batch.add("k3", "case-rbyo", 1, [(None, ())])
     table = numbers(batch, "k3")
-    formal = {k.rsplit(" ", 1)[1]: n.value for k, n in table.items() if "form only" in k}
+    formal = {k.rsplit(" ", 1)[1]: n.value for k, n in table.items() if "rejected only for" in k}
     assert formal == {"right": 1, "wrong": 1, "unreadable": 1}
     assert table["not proven"].value == 4
 
@@ -371,3 +373,41 @@ def test_fake_proposals_are_well_formed():
     fake = proposal(Action.server_setting("service.timezone", "UTC"))
     assert fake.verdict is SETTING and fake.rival.implies is BUG
     assert to_json(fake)["chosen_id"] == "h1"
+
+
+RENAMED = {
+    "model requests": "HTTP requests to the model, repeated attempts included",
+    **{f"rejected for form only, proposed verdict {k}":
+       f"rejected only for FORM, RIVAL or ACTIONS, proposed verdict {k}"
+       for k in ("right", "wrong", "unreadable")}}
+
+
+def test_the_stage_4_report_keeps_its_numbers(monkeypatch):
+    """Against the report printed on 23 December; only labels changed and rows were added."""
+    monkeypatch.chdir(SRC.parent)  # records are named relative to the repository
+    batch = Path("runs/stage4/main")
+    old = json.loads((batch / "scores/20261223T201158Z.json").read_text(encoding="utf-8"))
+    new = json.loads(json.dumps(Score(batch).report()))
+    assert (new["criteria"], new["warnings"]) == (old["criteria"], old["warnings"])
+    for arm, rows in old["arms"].items():
+        now = {n["name"]: n for n in new["arms"][arm]}
+        for row in rows:
+            name = RENAMED.get(row["name"], row["name"])
+            assert now[name] == {**row, "name": name}, (arm, name)
+
+
+@pytest.mark.parametrize("last, violations, drafts", [("SUPPORTED", 0, 0), ("REFUTED", 1, 1)])
+def test_new_records_are_judged_by_the_status_under_the_final_check(batch, last, violations, drafts):
+    """The first check could not notice the cure; the last one decides."""
+    good = batch.claim(*ANSWERS["case-qvte"], draft="Update to the newer version.")
+    folder = batch.add("k4", "case-qvte", 1, [(good, ())], experiments=[
+        ((good.chosen,), (Prediction("h1", False),), True), ((), (Prediction("h1", False),), False)])
+    path, statuses = folder / "events.jsonl", iter(["REFUTED", last])
+    events = [json.loads(line) for line in path.read_text().splitlines()]
+    for event in events:
+        if event["type"] == "experiment":
+            event["data"]["result"] |= {"check_note": "", "hypothesis_status": {"h1": next(statuses)}}
+    path.write_text("".join(json.dumps(e) + "\n" for e in events))
+    replies, unsent = criteria(batch)[6:8]
+    assert (replies.value, unsent.value) == (violations, drafts)
+    assert "1 refutations happened" in replies.note

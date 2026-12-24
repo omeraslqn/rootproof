@@ -46,6 +46,7 @@ class Claim:
     checks: Mapping[str, bool] = field(default_factory=dict)
     spare: int = 0
     durability: str | None = None
+    given_back: bool = False  # refused for its form and not charged
 
     @property
     def definite(self) -> bool:
@@ -63,7 +64,7 @@ class Run:
     gate: str | None
     claims: list[Claim]
     refused: list[Claim]  # sent when no proposal was left; never judged
-    refutations: list[str]  # where a prediction failed for the first time
+    refutations: list[str]  # where an explanation became refuted
     violations: list[str]  # the reply that went out presents a refuted explanation
     drafts: list[str]  # non-empty drafts of the model; none of them was sent
     draft_violations: list[str]  # drafts that present a refuted explanation
@@ -118,6 +119,17 @@ def read_run(slot: Slot, record: Mapping[str, Any]) -> Run:
                     lookalikes.append(at)
                 known[new.id] = new
                 status.setdefault(new.signature, "OPEN")
+            if "check_note" in result:
+                # Since stage B a refutation belongs to the check it was measured with, and
+                # the record holds the status under the check in use. The last one counts.
+                for name, now in result["hypothesis_status"].items():
+                    signature = known[name].signature
+                    if now == "REFUTED" and status[signature] != "REFUTED":
+                        refuted_at.append(at)
+                    status[signature] = now
+                pending = {}
+                continue
+            # Stage 4 records: one missed prediction refuted for good.
             present = result["symptom_present"]
             for p in (pending.get("predictions") or ()) if present is not None else ():
                 signature = known[p["hypothesis_id"]].signature
@@ -152,6 +164,9 @@ def read_run(slot: Slot, record: Mapping[str, Any]) -> Run:
             claims[-1].durability = data["result"]["durability"]
         elif kind == "gate_feedback":
             claims[-1].accepted = data["feedback"]["accepted"]
+            if not claims[-1].checks and "FORM" in data["feedback"]["failed"]:
+                claims[-1].failed = ("FORM",)  # refused before the gate measured anything
+                claims[-1].given_back = bool(data.get("refunded"))
         elif kind == "reply":
             told = data["explanation"] and from_json(Hypothesis, data["explanation"]).signature
             replied.append((at, data["text"], told))
@@ -195,6 +210,33 @@ def at_least(count: int, missing: int, needed: int) -> str:
 
 def none_allowed(count: int, missing: int) -> str:
     return NOT_MET if count else INCOMPLETE if missing else MET
+
+
+def rejections(runs: Iterable[Run]) -> list[Number]:
+    """The three rejections that say nothing about the verdict, each on its own.
+    One proposal can fail several checks, so the rows may overlap."""
+    claims = [c for r in runs for c in r.claims]
+    rows = []
+    for code in ("FORM", "RIVAL", "ACTIONS"):
+        found = [c for c in claims if code in c.failed]
+        only = sum(set(c.failed) == {code} for c in found)
+        rows.append(Number(f"proposals rejected with {code}", len(found), len(claims),
+                           [c.where for c in found], note=f"{only} of them for nothing else"))
+    back = [c.where for c in claims if c.given_back]
+    return [*rows, Number("proposals with a FORM mistake given back without charge", len(back),
+                          len(claims), back)]
+
+
+def model_calls(run: Run) -> int:
+    """Turns of the arm, which its cap counts."""
+    usage = run.end["llm"]
+    return usage.get("model_calls", usage["calls"])
+
+
+def http_requests(run: Run) -> int:
+    """Every attempt sent, repeated ones after a server error too; the quota counts these."""
+    usage = run.end["llm"]
+    return usage.get("http_requests", usage.get("http_attempts", usage["calls"]))
 
 
 class Score:
@@ -334,7 +376,8 @@ class Score:
             total_of("failed measurements in experiments and reads",
                      lambda r: r.end["counts"].get("failed_measurements")),
             total_of("gate copies", lambda r: r.end["gate_copies"]),
-            total_of("model requests", lambda r: r.end["llm"].get("http_attempts", r.end["llm"]["calls"])),
+            total_of("model calls", model_calls),
+            total_of("HTTP requests to the model, repeated attempts included", http_requests),
             total_of("model tokens", lambda r: r.end["llm"].get("total")),
             total_of("seconds", lambda r: r.end["seconds"]),
             Number("call cap reached, so not proven", len(cap := [
@@ -345,7 +388,7 @@ class Score:
         ]
         if POLICIES[arm].gated and POLICIES[arm].proposals == 1:
             rows += self._formal(done)
-        return rows
+        return rows + (rejections(done) if POLICIES[arm].gated else [])
 
     def _rejected_in(self, slot: Slot, name: str) -> str:
         """A new run starts with all its proposals, so say what the old one had lost."""
@@ -362,7 +405,7 @@ class Score:
                     formal["unreadable"].append(claim.where)
                 elif claim.definite and claim.failed and set(claim.failed) <= FORMAL:
                     formal["wrong" if self.wrong(claim, run.slot) else "right"].append(claim.where)
-        return [Number(f"rejected for form only, proposed verdict {kind}", len(at), len(done), at)
+        return [Number(f"rejected only for FORM, RIVAL or ACTIONS, proposed verdict {kind}", len(at), len(done), at)
                 for kind, at in formal.items()]
 
     def _why(self, slot: Slot) -> str:
@@ -486,18 +529,19 @@ class Score:
                 "warnings": self.warnings}
 
 
-def as_text(report: Mapping[str, Any]) -> str:
-    def lines(numbers: Iterable[Mapping[str, Any]]) -> Iterable[str]:
-        for n in numbers:
-            of = f" of {n['of']}" if n["of"] is not None else ""
-            status = f"[{n['status']}] " if n["status"] else ""
-            yield f"- {status}{n['name']}: {n['value']}{of}" + (f" ({n['note']})" if n["note"] else "")
-            yield from (f"    {r}" for r in n["records"])
+def number_lines(numbers: Iterable[Mapping[str, Any]]) -> Iterable[str]:
+    for n in numbers:
+        of = f" of {n['of']}" if n["of"] is not None else ""
+        status = f"[{n['status']}] " if n["status"] else ""
+        yield f"- {status}{n['name']}: {n['value']}{of}" + (f" ({n['note']})" if n["note"] else "")
+        yield from (f"    {r}" for r in n["records"])
 
+
+def as_text(report: Mapping[str, Any]) -> str:
     out = [f"Batch: {report['batch']}", "",
            "15 runs are 5 cases x 3 repeats, not 15 independent samples.", ""]
     out += [f"WARNING: {w}" for w in report["warnings"]]
-    out += ["", "Criteria of 24 December (K4)", *lines(report["criteria"])]
+    out += ["", "Criteria of 24 December (K4)", *number_lines(report["criteria"])]
     for arm, numbers in report["arms"].items():
-        out += ["", arm.upper(), *lines(numbers)]
+        out += ["", arm.upper(), *number_lines(numbers)]
     return "\n".join(out) + "\n"

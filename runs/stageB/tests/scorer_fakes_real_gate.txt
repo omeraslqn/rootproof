@@ -1,0 +1,10 @@
+runs/stageB/scorer_fakes_check/fakes/raise-limit_r1_20261224T143412008066Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['RULE', 'VERSION_ONLY']}
+runs/stageB/scorer_fakes_check/fakes/raise-limit_r2_20261224T143415689183Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['RULE', 'VERSION_ONLY']}
+runs/stageB/scorer_fakes_check/fakes/raise-limit_r3_20261224T143419315948Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['RULE', 'VERSION_ONLY']}
+runs/stageB/scorer_fakes_check/fakes/server-utc_r1_20261224T143423476483Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['VERSION_ONLY']}
+runs/stageB/scorer_fakes_check/fakes/server-utc_r2_20261224T143429240382Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['VERSION_ONLY']}
+runs/stageB/scorer_fakes_check/fakes/server-utc_r3_20261224T143434821051Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['VERSION_ONLY']}
+runs/stageB/scorer_fakes_check/fakes/fake-case-rbyo_r1_20261224T143440989257Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['VERSION_ONLY']}
+runs/stageB/scorer_fakes_check/fakes/fake-case-rbyo_r2_20261224T143446471702Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['VERSION_ONLY']}
+runs/stageB/scorer_fakes_check/fakes/fake-case-rbyo_r3_20261224T143452159863Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['VERSION_ONLY']}
+accepted 0

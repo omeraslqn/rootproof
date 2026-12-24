@@ -1,0 +1,19 @@
+replay of k4_case-rbyo_r3_20261223T200731086053Z; not a result
+before:
+  e1 check present=True charged=True {'h1': 'OPEN', 'h2': 'OPEN'} 
+  e2 check present=None charged=False {'h1': 'OPEN', 'h2': 'OPEN'} malformed request: hypotheses[0].hypothesis_id: an unknown field, allowed: id, statement, implies, remedy, replaces; hypotheses[0].expects_symptom: an unknown field, allowed: id, statement, implies, remedy, replaces; hypotheses[0]
+  e3 VERSION present=True charged=True {'h1': 'REFUTED', 'h2': 'SUPPORTED'} 
+  e4 check present=True charged=True {'h1': 'REFUTED', 'h2': 'SUPPORTED'} 
+  e5 VERSION present=False charged=True {'h1': 'REFUTED', 'h2': 'REFUTED'} 
+  e6 RESTART present=True charged=True {'h1': 'REFUTED', 'h2': 'REFUTED', 'h3': 'REFUTED', 'h4': 'REFUTED'} 
+  e7 SERVER_SETTING present=False charged=True {'h1': 'REFUTED', 'h2': 'REFUTED', 'h3': 'REFUTED', 'h4': 'REFUTED', 'h5': 'REFUTED', 'h6': 'REFUTED'} 
+now:
+  e1 check present=None charged=True {'h1': 'OPEN', 'h2': 'OPEN'} the check ran but cannot be evaluated: check.present_when[0]: not_contains looks for text in a list whose entries are each a JSON object, so it gives the same answer whatever the values are, allowed: a value of the same kind, or a
+  e2 check present=None charged=False {'h1': 'OPEN', 'h2': 'OPEN'} malformed request: hypotheses[0].hypothesis_id: an unknown field, allowed: id, statement, implies, remedy, replaces; hypotheses[0].expects_symptom: an unknown field, allowed: id, statement, implies, remedy, replaces; hypotheses[0]
+  e3 VERSION present=None charged=False {'h1': 'OPEN', 'h2': 'OPEN'} no symptom check yet; use check_symptom first. Nothing was run or registered; the experiment was not charged
+  e4 check present=True charged=True {'h1': 'OPEN', 'h2': 'OPEN'} (check does not count yet) 
+  e5 VERSION present=False charged=True {'h1': 'SUPPORTED', 'h2': 'REFUTED'} 
+  e6 RESTART present=True charged=True {'h1': 'SUPPORTED', 'h2': 'REFUTED', 'h3': 'SUPPORTED', 'h4': 'REFUTED'} 
+  e7 SERVER_SETTING present=False charged=True {'h1': 'REFUTED', 'h2': 'REFUTED', 'h3': 'REFUTED', 'h4': 'REFUTED', 'h5': 'REFUTED', 'h6': 'REFUTED'} 
+  proposal: accepted=False ['FORM'] ['The proposal is incomplete or malformed. malformed request: verdict: missing, but required']
+  proposal: accepted=False ['HYPOTHESIS'] ['Your recorded predictions do not back this choice: the chosen hypothesis must be supported and the rival tested, exactly as registered. chosen hypothesis differs from the registered one; rival hypothesis differs from the registered one']

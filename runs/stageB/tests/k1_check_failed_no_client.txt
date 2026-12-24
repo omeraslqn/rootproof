@@ -1,0 +1,10 @@
+k1_case-qvte_r1: completed SOFTWARE_BUG in 12.53s (0 model calls, 0 HTTP requests) runs/stageB/k1_check/k1_case-qvte_r1_20261224T141757333577Z
+Traceback (most recent call last):
+  File "/Users/user/devpost/runs/stageB/tests/k1_check.py", line 20, in <module>
+    run_batch(arms, {c: all_worlds()[c] for c in OLD}, 1, settings)
+  File "/Users/user/devpost/src/runner/batch.py", line 640, in run_batch
+    end = run_one(slot, arms[slot.arm], *lab_of(slot), settings, retry_failed, playbook)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/user/devpost/src/runner/batch.py", line 313, in run_one
+    raise Refused("this arm needs a model client")
+runner.batch.Refused: this arm needs a model client
