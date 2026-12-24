@@ -1,4 +1,4 @@
-# Eksik Şart (working title)
+# RootProof (working title)
 
 A customer says "it is broken". Is it a software bug, a wrong setting, or both? This project runs controlled experiments on throwaway copies of the application, and a **code gate, not the model,** decides whether a verdict may reach the customer.
 

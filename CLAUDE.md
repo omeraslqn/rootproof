@@ -1,4 +1,4 @@
-# Eksik Şart: çalışma kuralları
+# RootProof (eski çalışma adı: Eksik Şart): çalışma kuralları
 
 Yeni oturum önce `docs/DURUM.md` dosyasını okur ve oradan devam eder. Tam talimat `docs/PLAN.md` içindedir.
 
