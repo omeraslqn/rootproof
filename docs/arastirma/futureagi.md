@@ -50,4 +50,4 @@ Kaynak: https://docs.futureagi.com/docs/billing/reference/pricing ve https://fut
 - Anahtarsız: açık mesaj, çıkış kodu 2. ÇALIŞTIRILDI (`.env` olmayan kopyada): `runs/stage0/no_key_exit.txt`
 - Sahte sunucuyla: gerçek OTLP dışa aktarma, geri okuma, kayıp iz (çıkış 1) ve 429 (çıkış 3) denendi. Yankılanan anahtarın dışa giden iz gövdesine girmediği de denetlendi. ÇALIŞTIRILDI: `runs/stage0/test_llm.txt`
 - Bulut/yerel seçimi, `--jsonl-only` ve OpenTelemetry JSONL kopyası sahte sunucuyla denendi. ÇALIŞTIRILDI: `runs/stage0/futureagi_local/test_llm.txt`
-- Gerçek Gemini ve yerel Future AGI ile: API geri okumasıyla doğrulandı. ÇALIŞTIRILDI: `futureagi_yerel.md`. Future AGI bulutu 24.12.2026 17:02 TSİ: bir iz API geri okumasıyla doğrulandı. ÇALIŞTIRILDI: `runs/stage0/smoke_trace_20261224T140154Z.json`. Bulut arayüzü DOĞRULANMADI.
+- Gerçek Gemini ve yerel Future AGI ile: API geri okumasıyla doğrulandı. ÇALIŞTIRILDI: `futureagi_yerel.md`. Future AGI bulutu 24.12.2026 17:02 TSİ: bir iz API geri okumasıyla doğrulandı. ÇALIŞTIRILDI: `runs/stage0/smoke_trace_20261224T140154Z.json`. Bulut arayüzünde kullanıcı gördüğünü bildirdi (24.12.2026, kullanıcı beyanı).
