@@ -137,7 +137,7 @@ def main():
 
 
 def run(client, roundtrip, target, spans_path):
-    provider, tracer = start_tracing("eksik-sart-smoke", target, spans_path)
+    provider, tracer = start_tracing("rootproof-smoke", target, spans_path)
     messages = [{"role": "user", "content": "Use the tool to add 19 and 23."}]
     try:
         with tracer.start_as_current_span(

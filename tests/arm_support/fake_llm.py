@@ -72,7 +72,11 @@ class FakeLLM:
             parsed = read_arguments(name, arguments)
         except (ValueError, TypeError) as error:
             if name == "propose_verdict":
-                self._tools.budget.spend_proposal()
+                if self._tools.form_repairs:
+                    self._tools.form_repairs -= 1
+                else:
+                    self._tools.budget.spend_proposal()
                 self._tools.finished = self._tools.budget.proposals_left == 0
+                return {"accepted": False, "failed": ["FORM"], "error": f"malformed request: {error}"}
             return {"error": f"malformed request: {error}"}  # experiments: not charged
         return to_json(getattr(self._tools, name)(**parsed))

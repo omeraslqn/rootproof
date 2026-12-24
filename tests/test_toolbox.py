@@ -14,6 +14,9 @@ from types import SimpleNamespace
 import pytest
 
 from arm_support.case_files import load_cases, without_stamps
+from arm_support.fake_llm import reply
+from arms import k3b, k4
+from arms.common import FORM_RULE, MALFORMED, REJECTED
 from core import (
     API_REFERENCE, FEEDBACK_TEXT, Action, ApiCall, ApiResponse, Budget, BudgetExceeded, CheckCode, Condition,
     GateCheck, GateResult, Hypothesis, HypothesisStatus, Op, Prediction, Proposal, Remedy,
@@ -21,6 +24,7 @@ from core import (
 )
 from gate import CodeGate
 from llm.secrets import add_secrets
+from runner import POLICIES
 from toolbox import (
     MAX_TURNED_BACK, TOOL_NAMES, ArmToolbox, EnvironmentFault, RunAborted, SeededLab, build_case,
     tool_definitions,
@@ -36,10 +40,17 @@ NEVER = SymptomCheck("the profile cannot be read", (ApiCall("GET", "/user"),),
                      (Condition(0, "status", Op.NE, 200),))
 ALWAYS = SymptomCheck("the profile can be read", (ApiCall("GET", "/user"),),
                       (Condition(0, "status", Op.EQ, 200),))
+OLD_VERSION = SymptomCheck("the old version runs", (ApiCall("GET", "/info"),),
+                           (Condition(0, "body.version", Op.CONTAINS, "2.3.0"),))
 VERSION = Hypothesis("h1", "one", Verdict.SOFTWARE_BUG, Remedy((Action.version("2.4.0"),)))
 SETTING = Hypothesis("h2", "two", Verdict.MISCONFIGURATION,
                      Remedy((Action.server_setting("service.timezone", "Asia/Tokyo"),)))
 PROPOSAL = Proposal(Verdict.SOFTWARE_BUG, (VERSION, SETTING), "h1", "h2")
+
+
+def no_project(title):
+    return SymptomCheck("a project is missing", (ApiCall("GET", "/projects"),),
+                        (Condition(0, "body.*.title", Op.NOT_CONTAINS, title),))
 
 
 class FakeGate:
@@ -229,10 +240,10 @@ def test_nothing_outside_imports_the_scorer_and_arms_stay_in_core():
 
 def test_experiments_are_independent_and_predictions_come_first(make):
     tools = make()
-    first = tools.check_symptom(ALWAYS, (VERSION, SETTING))
+    first = tools.check_symptom(no_project("Brand new"), (VERSION, SETTING))
     assert first.symptom_present is True and first.error is None
     create = Action.api("PUT", "/projects", {"title": "Brand new"})
-    result = tools.try_actions((create,), (), (Prediction("h1", True), Prediction("h2", False)),
+    result = tools.try_actions((create,), (), (Prediction("h1", False), Prediction("h2", True)),
                                ("/projects",))
     assert "Brand new" in json.dumps(to_json(result.reads["/projects"]))
     assert result.hypothesis_status == {"h1": HypothesisStatus.SUPPORTED,
@@ -444,10 +455,7 @@ def test_a_copy_that_breaks_down_after_an_action_is_a_paid_failure(make, labs):
 def test_a_broken_answer_in_the_check_refutes_nothing(make, labs, answer, times):
     lab = FlakyLab(labs["case-rbyo"], "/info", answer, 0)
     tools = make(lab=lab)
-    check = SymptomCheck("version", (ApiCall("GET", "/info"),),
-                         (Condition(0, "status", Op.EQ, 200),
-                          Condition(0, "body", Op.CONTAINS, "version")))
-    tools.check_symptom(check, (VERSION, SETTING))
+    tools.check_symptom(OLD_VERSION, (VERSION, SETTING))
     lab.left = times
     result = tools.try_actions(SETTING.remedy.actions, (),
                                (Prediction("h1", True), Prediction("h2", False)))
@@ -458,8 +466,9 @@ def test_a_broken_answer_in_the_check_refutes_nothing(make, labs, answer, times)
         ("e2", 1), ("e2", 2)]
     if times == 1:  # the free second copy gave a real answer
         assert result.symptom_present is True and tools.counts["experiments"] == 2
-        assert result.hypothesis_status == {"h1": HypothesisStatus.SUPPORTED,
-                                            "h2": HypothesisStatus.REFUTED}
+        later = tools.try_version_or_restart(Action.version("2.4.0"))  # now the check counts
+        assert later.hypothesis_status == {"h1": HypothesisStatus.SUPPORTED,
+                                           "h2": HypothesisStatus.REFUTED}
         assert result.charged and not result.measurement_failed
     else:
         assert result.symptom_present is None and "measurement failed" in result.error
@@ -475,13 +484,13 @@ def test_a_locked_database_during_an_action_or_a_dump_is_no_evidence(make, labs,
     """/labels is only read by the world's dump of the user data."""
     lab = FlakyLab(labs["case-rbyo"], path, LOCKED, 0, method)
     tools = make(lab=lab)
-    tools.check_symptom(ALWAYS, (VERSION,))
+    tools.check_symptom(no_project("New one"), (VERSION,))
     create = (Action.api("PUT", "/projects", {"title": "New one"}),)
     for times in (1, 2):
         lab.left = times
-        result = tools.try_actions(create, (), (Prediction("h1", times == 1),))
+        result = tools.try_actions(create, (), (Prediction("h1", times != 1),))
         assert (result.symptom_present, tools.counts["experiments"]) == (
-            (True, 2) if times == 1 else (None, 3))
+            (False, 2) if times == 1 else (None, 3))
         assert ("data_changes" in result.reads) == (times == 1)
     assert result.hypothesis_status == {"h1": HypothesisStatus.SUPPORTED}
 
@@ -693,6 +702,90 @@ def test_form_texts_exist_exactly_when_the_form_is_wrong(cases):
         assert form_problems(_proposal(verdict=verdict, hypotheses=(one, two)), case) == [
             "hypotheses[1].implies: allowed for the rival hypothesis: a definite value "
             "other than verdict"]
+
+
+def test_form_repairs_give_back_only_what_the_gate_never_measured(make):
+    options = {"experiments": 0, "investigates": False, "form_repairs": 2}
+    tools = make(gate=CodeGate(None), **options)
+    same = _proposal(hypotheses=(VERSION, SAME), rival_id="h3")
+    typed = tools.propose_verdict(same)
+    assert typed.failed == (CheckCode.FORM,) and typed.proposals_left == 2
+    assert "changes the same thing" in typed.messages[0]
+    output = tools.call("propose_verdict", {"verdict": "SOFTWARE_BUG", "hypotheses": "x"})
+    assert output["budget_left"]["proposals"] == 2 and "received text" in output["error"]
+    assert tools.propose_verdict(same).proposals_left == 1  # no repair left: it counts
+    assert tools.counts["form_repairs"] == 2
+    told = [e["data"] for e in tools.events() if e["type"] == "gate_feedback"]
+    assert [t.get("refunded", False) for t in told] == [True, True, False]
+    assert len([e for e in tools.events() if e["type"] == "proposal"]) == 3  # every claim is kept
+    tools = make.again(gate=FakeGate(CheckCode.GOAL), **options)
+    assert tools.propose_verdict(PROPOSAL).proposals_left == 1  # a measured rejection counts
+
+
+class ScriptedModel:
+    """FAKE model in front of the real toolbox, with the call limit of the arm."""
+
+    def __init__(self, tools, replies, calls):
+        self.tools, self.replies, self.calls_left = tools, list(replies), calls
+        self.tool_definitions, self.asked = tool_definitions(), []
+
+    def chat(self, messages, tools=None, tool_choice=None):
+        self.asked, self.calls_left = messages, self.calls_left - 1
+        return self.replies.pop(0)
+
+    def run_tool(self, call):
+        return json.dumps(self.tools.call(call.name, call.arguments))
+
+
+GOOD = to_json(PROPOSAL)
+EMPTY = {**GOOD, "hypotheses": [GOOD["hypotheses"][0], {**GOOD["hypotheses"][1], "remedy": {
+    "actions": [{"kind": "API", "call": {"method": "POST", "path": "/user", "body": {}}}]}}]}
+MISTAKES = [
+    EMPTY, {"verdict": "MAYBE"}, "text", to_json(_proposal(hypotheses=(VERSION, SAME), rival_id="h3")),
+    {**GOOD, "confidence": 1}, {**GOOD, "chosen_id": "h9"}, EMPTY]
+
+
+@pytest.mark.parametrize("sent, left, repairs", [
+    (MISTAKES, [2, 2, 2, 2, 1, 0], 4),  # four are free, then each costs a proposal
+    ([EMPTY, GOOD, *MISTAKES[1:4], GOOD], [2, 1, 1, 1, 1, 0], 4),  # content always costs one
+    ([GOOD, EMPTY, GOOD], [1, 1, 0], 1)])
+def test_k3b_and_k4_account_for_the_same_proposals_in_the_same_way(make, sent, left, repairs):
+    seen = {}
+    for name, arm, build in (("k3b", k3b, make), ("k4", k4, make.again)):
+        policy, gate = POLICIES[name], FakeGate(CheckCode.GOAL)
+        tools = build(gate=gate, experiments=policy.experiments, proposals=policy.proposals,
+                      investigates=policy.experiments > 0, form_repairs=policy.form_repairs)
+        llm = ScriptedModel(tools, [
+            reply('{"verdict": "MAYBE"}') if arguments == "text"
+            else reply(calls=[("propose_verdict", arguments)]) for arguments in sent], policy.llm_calls)
+        arm.run(tools._case, tools, llm)
+        told = [json.loads(m["content"]) for m in llm.asked[2:] if m["role"] != "assistant"]
+        told = told[:len(left) - 1]  # after the last one no model call follows
+        for answer in told:
+            del answer["model_calls_left"], answer["budget_left"]["experiments"]
+        feedback = [e["data"] for e in tools.events() if e["type"] == "gate_feedback"]
+        assert [f["feedback"]["proposals_left"] for f in feedback] == left
+        assert tools.counts["form_repairs"] == repairs and tools.finished
+        assert policy.llm_calls - llm.calls_left == len(left)  # each one costs a model call
+        assert len(gate.ledgers) == sent[:len(left)].count(GOOD) + (sent is MISTAKES)
+        seen[name] = told, feedback
+    assert seen["k3b"] == seen["k4"]
+    assert {a["notice"] for a in seen["k4"][0]} == ({MALFORMED} if sent is MISTAKES else
+                                                    {MALFORMED, REJECTED})
+
+
+def test_both_arms_are_told_the_rule_that_the_policy_sets():
+    assert POLICIES["k3b"].form_repairs == POLICIES["k4"].form_repairs == 4
+    assert "up to 4 times" in FORM_RULE
+    assert all(FORM_RULE in arm.PROMPTS["system"] for arm in (k3b, k4))
+
+
+def test_the_reason_of_a_hypothesis_rejection_is_the_arms_own_record(make):
+    tools = make(gate=CodeGate(None))
+    tools.check_symptom(ALWAYS, (VERSION, SETTING))
+    feedback = tools.propose_verdict(PROPOSAL)
+    assert feedback.failed == (CheckCode.HYPOTHESIS,)
+    assert "never tested" in feedback.messages[0]
 
 
 def test_a_malformed_proposal_says_so_in_the_same_place(make):

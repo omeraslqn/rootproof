@@ -290,7 +290,8 @@ class Hypothesis:
     hypothesis and name the old one in `replaces`.
 
     Its identity is `signature`: the implied verdict plus the remedy. Repeating
-    a refuted hypothesis under another id or in other words changes nothing.
+    a refuted hypothesis under another id or in other words changes nothing. A
+    refutation belongs to the symptom check it was measured with.
     """
 
     id: str
@@ -309,7 +310,7 @@ class HypothesisStatus(str, Enum):
 
     OPEN = "OPEN"  # no prediction tested yet
     SUPPORTED = "SUPPORTED"  # every tested prediction came true
-    REFUTED = "REFUTED"  # at least one prediction failed; permanent
+    REFUTED = "REFUTED"  # a prediction failed with the check in use
 
 
 @dataclass(frozen=True)

@@ -6,9 +6,9 @@ drift apart. Part of the frozen prompt: the runner hashes it.
 
 Keywords used: type, properties, required, enum, items, minItems, minimum,
 pattern, anyOf (always alone in its schema). Gemini documents these for function
-parameters, but not additionalProperties, so TOLD says that in words. Three rules
+parameters, but not additionalProperties, so TOLD says that in words. Four rules
 do not fit into a schema and stand in descriptions: no '..' in a path, a step
-number that exists, at most one VERSION.
+number that exists, at most one VERSION, a body that is not empty for a write.
 """
 
 from __future__ import annotations
@@ -39,7 +39,9 @@ _TEXT = {"type": "string"}
 PATH = {"type": "string", "pattern": r'^(/|/?[!"$-.0-~][!"$-~]*)$', "description":
         "Path relative to the API root, percent-encoded, without '..'. The leading '/' may be "
         "left out."}
-_BODY = {"type": "object", "description": "JSON request body, if the call needs one."}
+_BODY = {"type": "object", "description":
+         "JSON request body with every field to send. POST, PUT and PATCH need one that is not "
+         "empty; leave it out for GET and DELETE."}
 _VERDICT = _one_of("SOFTWARE_BUG", "MISCONFIGURATION", "TWO_CAUSES", "NOT_PROVEN")
 _WRITES = ("POST", "PUT", "PATCH", "DELETE")
 
@@ -47,6 +49,7 @@ _CALL = _object({"method": _one_of("GET", *_WRITES), "path": PATH, "body": _BODY
                 ["method", "path"])
 _CHANGE = _object({"method": _one_of(*_WRITES), "path": PATH, "body": _BODY},
                   ["method", "path"])
+CALLS = (_CALL, _CHANGE)
 _API = _object({"kind": _one_of("API"), "call": _CHANGE}, ["kind", "call"])
 _SETTING = _object({"kind": _one_of("SERVER_SETTING"), "name": _TEXT, "value": _TEXT},
                    ["kind", "name", "value"])
@@ -97,7 +100,10 @@ _TOOLS = {
         "anything runs: it registers nothing and is not charged, a limited number of times per "
         "run. If a measurement fails, it is repeated once on a fresh copy at no cost; repeated "
         "says so. If that fails too, measurement_failed is true: this or any other experiment "
-        "is then no evidence, changes no hypothesis and stays charged.",
+        "is then no evidence, changes no hypothesis and stays charged. The results of a check count "
+        "once it has said present on the untouched copy and absent in some experiment; check_note "
+        "says what is missing. They belong to that check: after a change of check, to_test_again "
+        "lists the experiments to repeat for each hypothesis.",
         _object({"check": CHECK, "hypotheses": _HYPOTHESES}, ["check"])),
     "try_actions": (
         "Apply API and SERVER_SETTING actions to a fresh copy, then run the symptom check. "

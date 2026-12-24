@@ -134,7 +134,7 @@ def start_tracing(project_name, target, jsonl_path):
         os.environ.update(FI_BASE_URL=target.api_url, FI_TRACES_URL=target.traces_url)
         provider = register(span_exporter=RedactingExporter(headers=target.headers), **settings)
         provider.add_span_processor(SimpleSpanProcessor(jsonl))
-    return provider, FITracer(provider.get_tracer("eksik-sart"))
+    return provider, FITracer(provider.get_tracer("rootproof"))
 
 
 def traced_chat(tracer, client, messages, tools=None, name="llm-call", **kwargs):

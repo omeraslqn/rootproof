@@ -222,13 +222,13 @@ def batch(tmp_path, model, monkeypatch):
     ledger = QuotaLedger(tmp_path / "quota" / "q.jsonl", clock, clock.sleep)
 
     def go(name, run, accept=True, repeats=1, prompts=None, sha="s", gate=None, all_arms=None,
-           probe_calls=None, target=None, say=lambda _: None, **options):
+           probe_calls=None, target=None, say=lambda _: None, router=False, **options):
         settings = Settings(
             tmp_path / "batch", gate or (lambda lab, record: FakeGate(accept)),
             lambda run_id, cap, log: CountingClient(
                 "local", base_url=model.url, log_path=log, ledger=ledger, run=run_id, cap=cap),
             ledger, target, MODEL, say=say, all_arms=all_arms or {},
-            probe_calls=probe_calls)
+            probe_calls=probe_calls, router=router)
         arm = Arm(name, run, prompts or {}, sha)
         done = run_batch({name: arm}, {CASE: all_worlds()[CASE]}, repeats, settings, **options)
         return done, attempts(settings.out).get(Slot(name, CASE, 1), [])
@@ -248,7 +248,7 @@ def test_a_model_run_is_fully_recorded(batch, model):
     end, start = run["end"], run["start"]
     assert end["verdict"] == "SOFTWARE_BUG" and end["leaks"] == []
     assert end["llm"] | {"waited_s": 0} == {
-        "cap": 1, "calls": 1, "http_attempts": 1, "input": 10, "output": 5, "thinking": 3, "total": 18,
+        "cap": 1, "model_calls": 1, "http_requests": 1, "calls": 1, "http_attempts": 1, "input": 10, "output": 5, "thinking": 3, "total": 18,
         "waited_s": 0, "cap_reached": False}
     assert start["frozen"]["model"] == MODEL and len(start["frozen"]["prompt_sha256"]) == 64
     assert start["frozen"]["policy"]["llm_calls"] == 1
@@ -509,7 +509,7 @@ def test_the_schema_probe_makes_one_request(batch, model, monkeypatch, tmp_path,
     monkeypatch.setattr("runner.__main__.CountingClient", lambda _, api_key, **options:
                         CountingClient("local", base_url=model.url, **options))
     call = {"id": "c", "type": "function", "function": {"name": "try_actions", "arguments": json.dumps(
-        {"actions": [{"kind": "API", "call": {"method": "POST", "path": "/labels", "body": {}}}]})}}
+        {"actions": [{"kind": "API", "call": {"method": "POST", "path": "/labels", "body": {"title": "sample"}}}]})}}
     model.replies = [(200, {"role": "assistant", "content": "", "tool_calls": [call]}),
                      (400, "unknown keyword anyOf")]
     out = tmp_path / "probed"
@@ -536,7 +536,7 @@ def test_the_k4_probe_reaches_the_forced_turns_and_hides_the_outcome(
     out = tmp_path / "probed"
     assert main(["probe-k4", "--out", str(out), "--case", CASE]) == 0
     text = capsys.readouterr().out
-    assert "PROBE" in text and "forced turns answered: 1" in text and "NOT_PROVEN" not in text
+    assert "PROBE" in text and "last turns answered: 1" in text and "NOT_PROVEN" not in text
     (run,) = attempts(out)[Slot("k4", CASE, 1)]
     assert run["start"]["probe"] and run["end"]["llm"]["cap"] == 5
     with pytest.raises(ValueError, match="probe"):
@@ -951,6 +951,88 @@ def test_the_dummy_arm_runs_and_its_verdict_needs_the_gate(batch):
     assert run["end"]["verdict"] == "NOT_PROVEN" and run["end"]["counts"]["experiments"] == 4
 
 
+# --- the router ---------------------------------------------------------------------
+
+def _routed(name, all_arms):
+    return lambda batch, **kw: batch(name, all_arms[name].run, all_arms=all_arms, router=True, **kw)
+
+
+def _arms(playbook, seen):
+    def model_arm(case, tools, llm):
+        seen.append((case, dict(tools.counts), llm.calls_left))
+        one_call(case, tools, llm)
+
+    return {"k1": Arm("k1", playbook, {}, "s"), "k4": Arm("k4", model_arm, {}, "s"),
+            "k3b": Arm("k3b", model_arm, {}, "s")}
+
+
+def firm(case, tools, llm):
+    tools.propose_verdict(PROPOSAL)
+
+
+def unproven(case, tools, llm):
+    tools.propose_verdict(Proposal(Verdict.NOT_PROVEN))
+
+
+def crash(case, tools, llm):
+    raise KeyError("x")
+
+
+def test_an_accepted_firm_verdict_of_the_playbook_ends_the_slot(batch, model):
+    seen = []
+    arms = _arms(firm, seen)
+    batch.ledger.set_console_count(479, "test")  # no quota is needed for this
+    for name in ("k4", "k3b"):
+        done, (run,) = _routed(name, arms)(batch)
+        assert done and run["status"] == "completed" and run["end"]["decided_by"] == "playbook"
+        assert run["end"]["verdict"] == "SOFTWARE_BUG" and run["end"]["llm"]["model_calls"] == 0
+        assert run["start"]["route"]["playbook_decided"]
+    assert seen == [] and model.requests == 0
+    (shared,) = attempts(batch.out)[Slot("k1", CASE, 1)]  # one playbook run for both
+    assert run["end"]["playbook_run"] == shared["folder"].name
+    replies = [json.loads((r["folder"] / "result.json").read_text())["reply"] for r in (run, shared)]
+    assert replies[0] == replies[1]
+
+
+@pytest.mark.parametrize("playbook, accept", [(unproven, True), (firm, False), (crash, True)])
+def test_every_other_end_of_the_playbook_starts_the_model_stage(batch, model, playbook, accept):
+    """An accepted NOT_PROVEN, a rejected proposal and a failure of its own code."""
+    seen = []
+    _, (run,) = _routed("k4", _arms(playbook, seen))(batch, accept=accept)
+    (case, counts, calls_left), = seen
+    assert set(counts.values()) == {0} and calls_left == 25  # its own budget
+    assert "playbook" not in repr(case) and model.requests == 1
+    assert run["end"]["decided_by"] == "arm" and not run["start"]["route"]["playbook_decided"]
+
+
+def test_an_infrastructure_failure_of_the_playbook_is_no_hand_over(batch, model):
+    seen, broken = [], [True]
+
+    def playbook(case, tools, llm):
+        if broken:
+            raise tools._abort("environment_fault", "test")
+        tools.propose_verdict(Proposal(Verdict.NOT_PROVEN))
+
+    go = _routed("k4", _arms(playbook, seen))
+    assert go(batch)[1] == [] and seen == [] and model.requests == 0
+    broken.clear()
+    assert go(batch)[1] == [] and seen == []  # repeated only on request
+    _, (run,) = go(batch, retry_failed=True)
+    assert run["status"] == "completed" and len(seen) == 1
+    assert [r["status"] for r in attempts(batch.out)[Slot("k1", CASE, 1)]] == [
+        "environment_fault", "completed"]
+
+
+def test_without_the_router_the_model_stage_starts_directly(batch):
+    seen = []
+    arms = _arms(firm, seen)
+    _, (run,) = batch("k4", arms["k4"].run, all_arms=arms)
+    assert len(seen) == 1 and run["start"]["route"] is None
+    assert Slot("k1", CASE, 1) not in attempts(batch.out)
+    with pytest.raises(Refused, match="router off"):
+        _routed("k4", arms)(batch, repeats=2)
+
+
 def test_a_whole_run_with_the_real_gate(batch):
     _, (run,) = batch("dummy", dummy_arm.run, gate=lambda lab, rec: CodeGate(lab, rec, workers=3))
     events = read_record(run["folder"] / "events.jsonl")
@@ -961,8 +1043,8 @@ def test_a_whole_run_with_the_real_gate(batch):
 
 def test_plan_counts_the_worst_case(tmp_path, capsys):
     plan = worst_case(["k1", "k2", "k3", "k4"], all_worlds(), 3, tmp_path / "none")
-    assert {a: r["requests"] for a, r in plan.items()} == {"k1": 0, "k2": 15, "k3": 15, "k4": 375}
+    assert {a: r["model_calls"] for a, r in plan.items()} == {"k1": 0, "k2": 15, "k3": 15, "k4": 375}
     assert main(["plan", "--out", str(tmp_path / "none")]) == 0
-    assert "at most 405 model requests, and one more for every failed attempt" in capsys.readouterr().out
+    assert "at most 405 model calls, each one HTTP request and one more for every failed" in capsys.readouterr().out
     assert POLICIES["k1"].experiments == POLICIES["k4"].experiments
     assert POLICIES["k1"].proposals == POLICIES["k4"].proposals

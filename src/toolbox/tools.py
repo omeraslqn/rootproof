@@ -26,6 +26,9 @@ condition path does not exist in the untouched state this arm has already been
 shown. That registers nothing, tells nothing new and is not charged, for at most
 MAX_TURNED_BACK times per run. Whatever ran is charged, also if the check then
 cannot be evaluated or the measurement fails. Nothing is ever refunded.
+
+What a result says about a hypothesis depends on the check it was measured with:
+see `evidence`.
 """
 
 from __future__ import annotations
@@ -36,12 +39,12 @@ import sys
 import time
 from collections.abc import Callable, Iterator, Mapping, Sequence
 from contextlib import contextmanager
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 from urllib.parse import unquote
 
 from core.compare import diff
-from core.logic import Budget, BudgetExceeded, CheckError, HypothesisLedger
+from core.logic import Budget, BudgetExceeded, CheckError
 from core.logic import symptom_present as evaluate
 from core.record import RunRecord, to_json
 from core.types import (
@@ -54,9 +57,10 @@ from llm.secrets import redact
 from worlds.measuring import MeasurementError
 
 from .case import clean_error, visible
+from .evidence import CheckedLedger
 from .lab import EnvironmentFault, SeededLab
 from .parsing import (
-    check_problems, path_problem, read_arguments, unreadable, unreadable_in_state, with_slash,
+    NOT_COMPARABLE, check_problems, path_problem, read_arguments, unreadable, unreadable_in_state, with_slash,
 )
 
 TOOL_NAMES = (
@@ -84,11 +88,16 @@ class ToolResult(ExperimentResult):
         result is no evidence and no hypothesis changed.
     charged: False only when the request was turned back before anything ran.
     repeated: the first copy gave no measurement; this is the second one.
+    check_note: why the results of the check in use change no hypothesis yet.
+    to_test_again: hypothesis id -> experiments that went against it with another
+        check and have to be repeated with the present one.
     """
 
     measurement_failed: bool = False
     charged: bool = True
     repeated: bool = False
+    check_note: str = ""
+    to_test_again: Mapping[str, Any] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -101,9 +110,11 @@ class ToolFeedback(GateFeedback):
     unneeded_fields: tuple[str, ...] = ()
 
 
-def _feedback(result: GateResult, left: int, form: Sequence[str] = ()) -> ToolFeedback:
+def _feedback(result: GateResult, left: int, form: Sequence[str] = (),
+              evidence: Sequence[str] = ()) -> ToolFeedback:
     told = result.feedback(left)
-    messages = tuple(_with_problems(m, form) if c is CheckCode.FORM else m
+    why = {CheckCode.FORM: form, CheckCode.HYPOTHESIS: evidence}
+    messages = tuple(_with_problems(m, why.get(c, ()))
                      for c, m in zip(told.failed, told.messages))
     return ToolFeedback(
         told.accepted, told.failed, messages, told.proposals_left,
@@ -190,16 +201,20 @@ class ArmToolbox:
     gate: None for an arm whose verdict goes out unchecked.
     investigates: False for arms without experiments; they cannot read state
         either, and the gate gets no ledger.
+    form_repairs: so many proposals with a mistake in their form are given back.
+        The gate measures nothing for them, and the arm is told only the field.
     """
 
     def __init__(
         self, *, lab: SeededLab, case: Case, gate: Gate | None, budget: Budget,
         events: RunRecord, raw: RunRecord, investigates: bool = True,
+        form_repairs: int = 0,
     ) -> None:
         self._lab, self._case, self._gate = lab, case, gate
         self._budget, self._investigates = budget, investigates
+        self._form_repairs, self._repaired = form_repairs, 0
         self._events, self._raw = SafeRecord(events), SafeRecord(raw)
-        self._ledger = HypothesisLedger()
+        self._ledger = CheckedLedger()
         self._check: SymptomCheck | None = None
         self._started = 0  # experiment numbers, never reused after a refund
         self._reads = 0
@@ -246,7 +261,7 @@ class ArmToolbox:
                 "reads": self._reads,
                 "failed_measurements": self._failed_measurements,
                 "turned_back": self._turned_back,
-                "unjudged_proposals": self._unjudged}
+                "unjudged_proposals": self._unjudged, "form_repairs": self._repaired}
 
     # --- the five tools ---------------------------------------------------
 
@@ -322,6 +337,9 @@ class ArmToolbox:
             "unverified_draft_reply": draft})  # the model's words; never sent to anyone
         if not isinstance(proposal, Proposal):
             return self._refuse_proposal(left)
+        form = form_problems(proposal, self._case)
+        if form and self._gate is not None and self._repaired < self._form_repairs:
+            return self._refuse_proposal(left, "; ".join(form))
         if self._gate is None or not proposal.verdict.definite:
             result, feedback = None, ToolFeedback(True, (), (), left)
         else:
@@ -339,7 +357,8 @@ class ArmToolbox:
             if result.measurement_failed:
                 return self._not_judged(result)
             self._open_claim = False
-            feedback = _feedback(result, left, form_problems(proposal, self._case))
+            feedback = _feedback(result, left, form,
+                                 self._ledger.problems(proposal))
         if feedback.accepted:
             self._accepted, self._accepted_result = proposal, result
         self._finished = feedback.accepted or left == 0
@@ -367,7 +386,8 @@ class ArmToolbox:
 
     def call(self, name: str, arguments: Mapping[str, Any] | None) -> dict[str, Any]:
         """Run a tool by name. Never raises for a mistake of the model. A malformed
-        proposal costs a proposal, a malformed experiment is turned back."""
+        proposal costs a proposal once `form_repairs` are used up, a malformed
+        experiment is turned back."""
         try:
             if name not in TOOL_NAMES:
                 self._open()
@@ -411,13 +431,18 @@ class ArmToolbox:
         return to_json(self._experiment(name, plan, (), (), (), (), malformed=arguments))
 
     def _refuse_proposal(self, left: int, problem: str = "") -> GateFeedback:
-        code = CheckCode.FORM
+        code, number = CheckCode.FORM, self._budget.proposals
+        given_back = self._gate is not None and self._repaired < self._form_repairs
+        if given_back:
+            self._repaired += 1
+            self._budget.refund_proposal()
+            left = self._budget.proposals_left
         feedback = ToolFeedback(
             False, (code,), (_with_problems(FEEDBACK_TEXT[code], [problem] if problem else ()),), left)
         self._finished = left == 0
         self._events.append("gate_feedback", {
-            "number": self._budget.proposals, "gated": self._gate is not None,
-            "feedback": feedback})
+            "number": number, "gated": self._gate is not None,
+            **({"refunded": True} if given_back else {}), "feedback": feedback})
         return feedback
 
     # --- shared by the experiments --------------------------------------------
@@ -467,20 +492,21 @@ class ArmToolbox:
                 "the experiment was charged" if charged else "the experiment was not charged")
         except _MeasurementFailed:  # the record has the detail
             failed, error = True, FAILED_TEXT
-        self._ledger.observe(name, present)
+        self._ledger.observe(name, present, check, actions if present is not None else ())
         if new_check is not None and present is not None:
             self._check = new_check
         result = ToolResult(
             name, actions if isinstance(actions, tuple) else (), present, tuple(done),
             tuple(seen), shown_reads, self._ledger.status, error and clean_error(error),
             measurement_failed=failed, charged=charged,
-            repeated=self._failed_measurements > failures)
+            repeated=self._failed_measurements > failures,
+            check_note=self._ledger.check_note, to_test_again=self._ledger.to_test_again)
         self._events.append("experiment", {
             "tool": tool, "result": result,
             "seconds": round(time.monotonic() - started, 3)})
         return result
 
-    def _registered(self, name: str, hypotheses: tuple, predictions: tuple) -> HypothesisLedger:
+    def _registered(self, name: str, hypotheses: tuple, predictions: tuple) -> CheckedLedger:
         """The ledger with these entries. The present one stays as it is, so a
         request that is turned back leaves nothing behind."""
         ledger = copying.deepcopy(self._ledger)
@@ -571,9 +597,12 @@ class ArmToolbox:
             full.append(ApiResponse(reply.status, reply.body))
             seen.append(visible(copy, reply))
         try:
-            return evaluate(check, full), None
+            present, problem = evaluate(check, full), unreadable(check, full)
         except CheckError:
-            return None, f"the check ran but cannot be evaluated: check.{unreadable(check, full)}"
+            present, problem = None, unreadable(check, full) or NOT_COMPARABLE
+        if problem:
+            return None, f"the check ran but cannot be evaluated: check.{problem}"
+        return present, None
 
     def _apply(self, copy: Any, actions: Sequence[Action], total: int, done: list) -> str | None:
         """Apply until one fails. Config actions always come first."""

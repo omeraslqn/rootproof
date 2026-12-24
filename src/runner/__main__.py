@@ -10,9 +10,14 @@
     PYTHONPATH=src .venv/bin/python -m runner probe-k4 --out runs/probe_k4
 
 `traces` looks again for traces that were not confirmed right after their run.
-`probe` asks the model for one tool call, to see that it accepts the tool schemas.
-`probe-k4` runs K4 with very few calls, to see its forced last turns. Neither is a result,
+`probe` asks the model for one tool call, to see that it accepts the tool schemas. With
+--tool-choice required it shows whether a forced call leaves the request body empty.
+`probe-k4` runs K4 with very few calls, to see its last turns. Neither is a result,
 and neither may use the folder of a batch.
+
+With the router on (the default of `run`), k1 goes first for every case and repeat, once
+for all arms. k3b and k4 start only if the gate accepted no definite verdict of it, and
+they are not told. --router off starts them directly, for a pilot on known worlds.
 
 `run` continues a batch: finished runs are skipped. Runs ended by a crash, a copy or
 gate that broke down, or a model service that never answered are repeated once, with
@@ -47,7 +52,7 @@ from .batch import (
     refuse_probe_in_batch, run_batch, slots, trace_confirmed, trace_line, why_skip, worst_case,
 )
 from .llm import CountingClient
-from .policy import POLICIES
+from .policy import PLAYBOOK, POLICIES, ROUTED
 from .quota import DAILY_STOP, DailyLimit, QuotaLedger, quota_day
 
 CAFFEINATE = "/usr/bin/caffeinate"
@@ -105,6 +110,7 @@ def awake() -> Iterator[None]:
 def _run(args, worlds) -> int:
     env, arms = _environment(), {name: load_arm(name) for name in args.arms}
     settings = _settings(args.out, env, any(POLICIES[a].llm_calls for a in arms))
+    settings.router = args.router == "on"
     if settings.make_client:
         if env.get("FI_API_KEY") and env.get("FI_SECRET_KEY"):
             settings.target = trace_target(env)
@@ -123,7 +129,7 @@ def _run(args, worlds) -> int:
 
 
 def _probe_k4(args) -> int:
-    """K4 on one world with so few calls that its forced last turns are reached.
+    """K4 on one world with so few calls that its last turns, with one tool, are reached.
     A PROBE of the machinery: the outcome is not shown and never scored."""
     print("PROBE, not a result")
     refuse_probe_in_batch(args.out)
@@ -137,11 +143,11 @@ def _probe_k4(args) -> int:
         return 75
     answered = 0
     for entry in read_events(runs[-1]["folder"] / "llm.jsonl"):
-        forced = entry["request"].get("tool_choice") == "required"
-        print(f"request {entry['call']}: tool_choice={entry['request'].get('tool_choice')}, "
+        last = len(entry["request"]["tools"]) == 1  # only propose_verdict is offered
+        print(f"HTTP request {entry['call']}: tool_choice={entry['request'].get('tool_choice')}, "
               f"{len(entry['request']['tools'])} tools, HTTP {entry['status']}")
-        answered += forced and entry["status"] == 200
-    print(f"forced turns answered: {answered}")
+        answered += last and entry["status"] == 200
+    print(f"last turns answered: {answered}")
     return 75 if not quota_left else 0 if answered and runs[-1]["status"] == "completed" else 1
 
 
@@ -156,11 +162,11 @@ def _probe(args) -> int:
                             ledger=QuotaLedger(LEDGER), run=f"{args.out.name}/schema_probe", cap=1)
     try:
         reply = client.chat([{"role": "user", "content": PROBE}], tool_definitions(),
-                            tool_choice="auto")
+                            tool_choice=args.tool_choice)
     except (LLMError, DailyLimit) as error:
-        print(f"probe failed after {client.calls} requests: {error}", file=sys.stderr)
+        print(f"probe failed after {client.calls} HTTP requests: {error}", file=sys.stderr)
         return 75 if isinstance(error, (QuotaExceeded, DailyLimit)) else 1
-    print(f"tool schemas accepted ({client.calls} requests)")
+    print(f"tool schemas accepted ({client.calls} HTTP requests)")
     if not reply.tool_calls:
         print("but the model called no tool")
         return 1
@@ -176,13 +182,16 @@ def _probe(args) -> int:
 def _plan(args, worlds) -> int:
     plan = worst_case(args.arms, worlds, args.repeats, args.out, args.retry_failed)
     for arm, row in plan.items():
-        print(f"{arm}: {row['runs']} runs to do, at most {row['requests']} model requests")
-    total = sum(row["requests"] for row in plan.values())
+        print(f"{arm}: {row['runs']} runs to do, at most {row['model_calls']} model calls")
+    if args.router == "on" and set(args.arms) & set(ROUTED):
+        print(f"router on: {PLAYBOOK} goes first; {', '.join(ROUTED)} need fewer calls if it decides")
+    total = sum(row["model_calls"] for row in plan.values())
     ledger = QuotaLedger(LEDGER)
     used, held = ledger.used_today(), ledger.reserved()
-    print(f"total: at most {total} model requests, and one more for every failed attempt; "
+    print(f"total: at most {total} model calls, each one HTTP request and one more for every "
+          "failed attempt; "
           "nothing was started")
-    print(f"a run starts only if its calls and {RESERVE_MARGIN} more requests still fit today")
+    print(f"a run starts only if its calls and {RESERVE_MARGIN} more HTTP requests still fit today")
     print(f"today: {used} used, {held} held; the count must stay below {DAILY_STOP}, so the "
           f"whole plan {'fits' if used + held + total < DAILY_STOP else 'does NOT fit'} today without retries")
     return 0
@@ -229,6 +238,8 @@ def main(argv: list[str] | None = None) -> int:
     for name in ("run", "plan", "traces", "probe"):
         sub = commands.add_parser(name)
         sub.add_argument("--out", type=Path, required=True)
+        if name == "probe":
+            sub.add_argument("--tool-choice", choices=["auto", "required"], default="auto")
         if name in ("run", "plan"):
             sub.add_argument("--arms", nargs="+", default=["k1", "k2", "k3", "k4"],
                              choices=list(POLICIES))
@@ -236,6 +247,8 @@ def main(argv: list[str] | None = None) -> int:
             sub.add_argument("--repeats", type=int, default=3)
             sub.add_argument("--retry-failed", action="store_true")
             sub.add_argument("--no-trace-server", action="store_true")
+            sub.add_argument("--router", choices=["on", "off"], default="on",
+                             help="on: k1 goes first and decides whether k3b and k4 start")
     forced = commands.add_parser("probe-k4")
     forced.add_argument("--out", type=Path, required=True)
     forced.add_argument("--case", default="case-hzmo", choices=list(all_worlds()))

@@ -1,5 +1,80 @@
 # Devir: araç kutusu, koşucu, puanlayıcı
 
+## Aşama B düzeltmeleri (24 Aralık 2026; denetlenmedi, commit edilmedi)
+Etiketler: ÇALIŞTIRILDI / OKUNDU / TAHMİN. Gemini çağrılmadı, `.env` okunmadı. `src/arms/k1.py`, kapı, dünyalar, puanlayıcı değişmedi.
+
+**1. Hep aynı cevabı veren denetim** (`src/toolbox/evidence.py`, `parsing.py` `_wrong_kind`)
+- Farklı türleri karşılaştıran koşul (nesne listesinde metin, sayıya karşı metin, listeye karşı metin) reddedilir. Yanıt daha önce gösterildiyse ücretsiz; gösterilmediyse denetim koşar ve ücretlidir. Boş liste ve null tür söylemez, reddedilmez.
+- Bir denetimin sonuçları, dokunulmamış kopyada "var" ve bir deneyde "yok" dediğinde sayılır. O ana kadar sonuçlar saklanır, durum OPEN kalır, neden `check_note` alanındadır. "Yok" gelince önceki sonuçlar da sayılır; ek deney gerekmez.
+- Yalnız sorgu dizesi farklı denetimler bu şart için tek biçim sayılır. Gerekçe: sayfa, ayar düzelince başka sorgu gönderebilir; K1 bunu kullanıyor (`test_wrong_user_zone_only`, bu istisna olmadan kaldı).
+- Sınır: "yok" diyebilen ama yanlış şeyi ölçen denetimi kod yakalamaz (oynatmada qvte böyle). Son sözü kapının kendi ölçümü söyler.
+
+**2. Çürütme denetime bağlı** (`CheckedLedger`)
+- Durum yalnız kullanılan denetimin sonuçlarından hesaplanır; açıklama metnini veya koşul sırasını değiştirmek yeni denetim sayılmaz.
+- Denetim değişince eski ıska OPEN olur ve `to_test_again` içinde deney numarasıyla durur. Silinmesi için **aynı eylemler** yeni denetimle yeniden koşulmalıdır (1 deney). Dokunulmamış kopyada belirtiyi bulmayan denetim ıskayı silemez. Eski denetime dönmek eski desteği geri getirmez.
+- Seçilen açıklama son denetimle SUPPORTED olmalıdır. Rakip için herhangi bir denetimle denenmiş olmak yeter (eskisi gibi).
+- HYPOTHESIS reddi artık nedenini söyler; yalnız kolun kendi kaydından.
+- Kaçınılmaz sınır: model yanlış tahmin yazarsa doğru açıklama o denetimle yine çürür (oynatmada nfgi r2).
+
+**3. Boş gövde**
+| İddia | Durum |
+|---|---|
+| Bizim ayrıştırma silmedi; ham yanıtta da `{}` | KANITLI (ÇALIŞTIRILDI, `runs/stage4/main/k[23]_*/llm.jsonl`; OKUNDU) |
+| POST/PUT gövdeleri: `required` ile 18'in 18'i boş/eksik (aşama 4: 17, K4 denemesi: 1); `auto` ile 229'da 0 (171 + 2 + pilotlar 56) | KANITLI (ÇALIŞTIRILDI) |
+| `auto` altında zorunlu alan eksik kaldı (açıklama içeren 147 çağrının 19'u), `required` altında hiç (29 çağrı) | KANITLI (ÇALIŞTIRILDI); `required`ın şemaya zorladığını düşündürür |
+| Neden: `required` + alanı tanımsız `body` nesnesi | TAHMİN, eminlik yüksek. Kol ile kip birlikte değişti |
+| Google belgesi `required` veya alansız nesne için bir şey söylemiyor; okunan kısımda ANY yalnız "çağrı zorunlu" diye geçiyor | OKUNDU (aistudio.google.com/docs/function-calling, /openai, /structured-output; ilki sonuna kadar okunmadı) |
+
+- Bütün kollar `tool_choice="auto"` kullanır (`common.TOOL_CHOICE`). Kayıtlarda `auto` ile 254 yanıtın hiçbiri araçsız değildi.
+- POST, PUT, PATCH gövdesiz veya boşsa hiçbir şey koşmadan reddedilir; ileti alanı adıyla söyler. Denetim adımları ve öneriler dahil.
+- Nedeni kesinleştirmek için 2 istek yeter (KOŞULMADI): `runner probe --out ... --tool-choice auto` ve `--tool-choice required`.
+
+**4. K3b** (`src/arms/k3b.py`, protokolde C'nin model aşaması): 0 deney, 2 öneri, en çok 6 çağrı. Şema, kip, vaka metni ve ret iletileri K4 ile ortak.
+
+**Biçim hatası kuralı, K3b ve K4'te aynı** (yönetici kararı; `Policy.form_repairs=4`, metinler `common.py`: `FORM_RULE`, `MALFORMED`, `REJECTED`)
+- Yalnız biçimi hatalı, hiçbir şey ölçülmeden reddedilen öneri 1 model çağrısı harcar, öneri harcamaz; koşu başına en çok 4 kez. Sonrakiler öneri harcar.
+- Kapının içerik reddi (HYPOTHESIS dahil) her zaman öneri harcar.
+- Eşitlik için K4'ten iki ayrı davranış kalktı: `draft_reply` eksik NOT_PROVEN artık geri çevrilmez; metin olarak yazılmış, hükmü geçersiz öneri artık araca gider ve sayılır.
+- Eşitlik testi, gerçek araç kutusu ve sahte modelle: `test_k3b_and_k4_account_for_the_same_proposals_in_the_same_way`.
+
+**5. Yönlendirici** (`batch.py`, `runner run --router on|off`, varsayılan `on`)
+- k1 her dünya ve tekrar için bir kez koşar; k3b ve k4 onu paylaşır. Kapı kesin hükmü kabul ettiyse yuva `decided_by: playbook` ile, model çağrısı olmadan biter. Yoksa model aşaması kendi bütçesi ve taze kopyalarla başlar; devir yalnız kayıtta (`start.route`), kola söylenmez.
+- k1'in altyapı hatası devir değildir: yuva bekler, `--retry-failed` ister. Kip gruba dondurulur. Pilot: `--router off`.
+
+**Puanlayıcı için kayıt alanları** (`start`, `end`, `gate_feedback`: `events.jsonl` olaylarının `data` içeriği; `end` alanları `result.json` içinde de var)
+| Ne | Alan |
+|---|---|
+| K3b koşusu | `start.arm == "k3b"`; klasör `k3b_<vaka>_r<tekrar>_<zaman>` |
+| Yönlendiricili grup | `frozen.json` → `router: true`. Yalnız `true` grupta k3b/k4 koşusunda `start.route` doludur; k1'de ve `--router off` ile `null` |
+| Tablo karar verdi, model başlamadı | `start.route.playbook_decided == true` ve `end.decided_by == "playbook"`; `end.verdict` tablonun hükmü. Olaylar yalnız `start`, `end`: `proposal` ve `gate` yok |
+| Devir, model aşaması koştu | `start.route.playbook_decided == false` ve `end.decided_by == "arm"`. `end.decided_by == "arm"` tek başına yetmez: k1'de ve yönlendiricisiz koşularda da öyle |
+| Paylaşılan tablo koşusu | `start.route.playbook_run`: aynı gruptaki k1 klasörünün adı. Karar tablonunsa `end.playbook_run` aynı ad. k3b ve k4 aynı adı gösterir; **maliyeti bir kez say** |
+| Tablonun maliyeti | Yalnız k1 koşusunun kaydında. Tablonun karar verdiği yuvada `counts`, `llm`, `gate_copies`, `seconds` sıfırdır |
+| Model çağrısı | `end.llm.model_calls` (eski ad `calls`); üst sınır `end.llm.cap` |
+| HTTP isteği | `end.llm.http_requests` (eski ad `http_attempts`; model koşmadıysa eski ad yazılmaz) |
+| Geri verilen öneri | `gate_feedback.refunded == true`. Biçim: `feedback.failed == ["FORM"]`, `gate` olayı yok, toplam `end.counts.form_repairs`. Kapı ölçemedi: `["MEASUREMENT"]`, toplam `end.counts.unjudged_proposals` |
+| Öneri numarası | Geri verilen öneriden sonra aynı `number` yeniden kullanılır; sıra numarası benzersiz değildir |
+| Açıklama durumu | `experiment.result.hypothesis_status`, `check_note`, `to_test_again` |
+
+- **Puanlayıcı düzeltilmeli:** `score.py` durumu olaylardan "bir ıska = kalıcı REFUTED" diye yeniden hesaplıyor (satır 95-127). Yeni kural başka: son `experiment.result.hypothesis_status` kullanılmalı. Yoksa haklı bir öneri "çürütülmüş açıklama" ihlali sayılabilir (OKUNDU).
+
+**6. Adlar:** `llm.model_calls` (kolun çağrısı) ve `llm.http_requests` (tekrarlar dahil, kotadan düşen). Eski `calls` ve `http_attempts` puanlayıcı için aynı değerle duruyor.
+
+**7. Ad: RootProof.** `pyproject.toml`, izleme projesi (`batch.py` `PROJECT`), izleyici adı (`tracing.py`) `rootproof`; `scripts/smoke_trace.py` `rootproof-smoke`. Eski kayıtlar değişmedi. Eski izlerin yeniden denetimi proje adını kullanmaz: `check_trace` ve `confirm_trace` yalnız iz kimliği ve span adlarıyla arar (OKUNDU; canlı sunucuya sorulmadı).
+
+**Kanıt (ÇALIŞTIRILDI)**
+- Testler: `runs/stageB/tests/{a,b,c,d}_*.txt` (`run.sh`).
+- K1, yeni araçlar, gerçek kapı ve yönlendirici: beş eski dünyada 5/5 kabul, model aşaması hiç başlamadı (`runs/stageB/tests/k1_check2.txt`). İlk deneme koşucu hatasıyla durdu, düzeltildi (`k1_check_failed_no_client.txt`).
+- Ham yanıtların oynatılması (`runs/stageB/replay/`): 17 boş gövdenin 17'si adıyla reddedildi; nfgi r2, r3, rbyo r3'teki kör denetim ilk istekte reddedildi; hzmo r2 ve nfgi r3'te çürütme kilidi kalktı, öneri kapının ölçümüne ulaştı (biri MINIMAL reddi, biri kabul). **Bu yalnız kusurun gittiğini gösterir; yeni puan değildir**, çünkü model yeni iletilere başka cevap verirdi.
+
+**Çürütme metinleri düzeltildi:** `core/types.py`, `core/logic.py` (yalnız açıklama metni) ve `docs/TASARIM.md` (tarihli not). Mantıkta kalan fark: `core.HypothesisLedger` denetim bilmez, tek başına kullanılırsa çürütme hâlâ kalıcıdır. Araçlar ve kapı `CheckedLedger` alır, bu yüzden ürün etkilenmez.
+
+**Bilinen sınır (karar: böyle kalır):** Yanlış şeyi ölçen ama iki cevabı da verebilen denetim kabul edilir; bu kolun kendi sorumluluğudur.
+
+**DENENMEDİ:** gerçek modelle `auto` altında k3b/K3, yeni istemler, yeni iletiler.
+
+## Önceki kayıtlar
+
 23 Aralık 2026. Kod `src/toolbox/`, `src/runner/`, `src/scorer/` içinde; kullanım o dosyaların başındaki açıklamalarda. Commit edilmedi. Üçüncü denetim GEÇTİ (koordinatör bildirdi); aşağıdaki birleştirme değişiklikleri ondan sonra yapıldı, denetlenmedi. Yanıt artık yalnız sabit cümleler, ölçülen değişiklikler ve kurulumdaki adlardan oluşur (`src/runner/reply.py`). 429 da başarısız ölçüm sayılır; 200 ve `null` gövde gözlem sayılmaya devam eder, çünkü ayrım denenmedi.
 
 Birleştirme:

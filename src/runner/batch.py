@@ -35,7 +35,7 @@ from toolbox import ArmToolbox, RunAborted, SafeRecord, SeededLab, prepare, tool
 from toolbox.leakscan import ROOT, notes, scan
 
 from .llm import ArmLLM, CallCapReached
-from .policy import POLICIES, Policy
+from .policy import PLAYBOOK, POLICIES, ROUTED, Policy
 from .quota import DailyLimit, QuotaLedger, is_alive, this_process
 from .reply import support_reply
 
@@ -51,7 +51,7 @@ BATCH_STOPS = ("quota", "llm_refused")
 MAX_ATTEMPTS = 2  # a failed run may be repeated once; both records are kept
 RESERVE_MARGIN = 5  # requests held for repeated attempts, beside the arm's calls
 MAX_DEAD_RUNS = 2  # so many model runs in a row without an answer stop the batch
-PROJECT = "eksik-sart"
+PROJECT = "rootproof"
 
 
 class _ArmFailed(Exception):
@@ -213,6 +213,7 @@ class Settings:
     model: Mapping[str, Any] | None = None  # name, provider, effort; recorded and frozen
     say: Callable[[str], None] = print
     all_arms: Mapping[str, Arm] = field(default_factory=dict)  # frozen with the first run
+    router: bool = False  # the playbook goes first, for the arms in ROUTED
     probe_calls: int | None = None  # a probe of the machinery: K4 with this cap, never scored
 
 
@@ -234,9 +235,12 @@ def _freeze_batch(arm: Arm, settings: Settings) -> None:
     now = {name: _frozen(a, POLICIES[name], settings)
            for name, a in {**settings.all_arms, arm.name: arm}.items()}
     before = json.loads(path.read_text(encoding="utf-8")) if path.exists() else \
-        {"probe": probe, "arms": {}}
+        {"probe": probe, "router": settings.router, "arms": {}}
     if before["probe"] != probe:
         raise Refused(MIXED)
+    if before.get("router", False) != settings.router:
+        raise Refused("this batch began with the router "
+                      f"{'on' if before.get('router') else 'off'}; choose another --out")
     for name in now.keys() & before["arms"].keys():
         if changed := [k for k, v in to_json(now[name]).items() if before["arms"][name][k] != v]:
             raise Refused(f"{name}: {', '.join(changed)} changed since this batch began; "
@@ -244,7 +248,8 @@ def _freeze_batch(arm: Arm, settings: Settings) -> None:
     if new := now.keys() - before["arms"].keys():
         arms = {**before["arms"], **{name: now[name] for name in new}}
         fresh = path.with_suffix(".new")
-        fresh.write_text(json.dumps(to_json({"probe": probe, "arms": arms}), indent=1) + "\n",
+        fresh.write_text(json.dumps(to_json(
+            {"probe": probe, "router": settings.router, "arms": arms}), indent=1) + "\n",
                          encoding="utf-8")
         fresh.replace(path)
 
@@ -277,9 +282,26 @@ def _batch_lock(out: Path) -> Iterator[None]:
         yield
 
 
+def playbook_decided(run: Mapping[str, Any]) -> bool:
+    """Whether the gate accepted a definite verdict of this completed playbook run.
+    Only the gate's record counts; the right answer is known to nobody here."""
+    last = [e["data"] for e in read_events(run["folder"] / "events.jsonl")
+            if e["type"] == "gate_feedback"][-1:]
+    return bool(last) and last[0]["gated"] and last[0]["feedback"]["accepted"] \
+        and Verdict(run["end"]["verdict"]).definite
+
+
 def run_one(slot: Slot, arm: Arm, lab: SeededLab, case: Case, settings: Settings,
-            retry_failed: bool = False) -> dict[str, Any] | None:
-    """Run one slot and return its end record, or None if another process took it."""
+            retry_failed: bool = False, playbook: Mapping[str, Any] | None = None,
+            ) -> dict[str, Any] | None:
+    """Run one slot and return its end record, or None if another process took it.
+
+    playbook: the completed playbook run of the same case and repeat, if the router
+    is on. If it decided, its outcome is recorded here and the arm does not start.
+    Otherwise the arm starts as always, with its own budget and fresh copies. That
+    it was a hand-over stands in the record only; the arm is not told.
+    """
+    decided = playbook is not None and playbook_decided(playbook)
     policy = POLICIES[arm.name]
     if settings.probe_calls:
         policy = replace(policy, llm_calls=settings.probe_calls)
@@ -287,7 +309,7 @@ def run_one(slot: Slot, arm: Arm, lab: SeededLab, case: Case, settings: Settings
         dict(arm.prompts), case_text=False, docs=notes())
     if leaks:
         raise Refused(f"leak scan of case and prompts: {sorted(set(leaks))[:5]}")
-    if policy.llm_calls and settings.make_client is None:
+    if policy.llm_calls and settings.make_client is None and not decided:
         raise Refused("this arm needs a model client")
     frozen = _frozen(arm, policy, settings)
     with _batch_lock(settings.out):
@@ -302,12 +324,12 @@ def run_one(slot: Slot, arm: Arm, lab: SeededLab, case: Case, settings: Settings
         stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
         folder = settings.out / f"{slot}_{stamp}"
         run = f"{settings.out.name}/{folder.name}"
-        if policy.llm_calls and settings.ledger:
+        if policy.llm_calls and settings.ledger and not decided:
             settings.ledger.reserve(run, policy.llm_calls + RESERVE_MARGIN)
         folder.mkdir()
         events_file = RunRecord(folder / "events.jsonl")
         events = SafeRecord(events_file)
-        target = settings.target if policy.llm_calls else None
+        target = settings.target if policy.llm_calls and not decided else None
         events.append("start", {
             "probe": settings.probe_calls is not None,
             "arm": arm.name, "case_id": slot.case_id, "repeat": slot.repeat, "run": run,
@@ -316,7 +338,14 @@ def run_one(slot: Slot, arm: Arm, lab: SeededLab, case: Case, settings: Settings
                          "reason": (r["end"] or {}).get("reason", "no end record")}
                         for r in known.get(slot, [])], **this_process(), **_commit(),
             "frozen": frozen, "clock": case.now, "seed_sha256": lab.fingerprint,
-            "case_sha256": _sha(case), "trace_target": target.name if target else "none"})
+            "case_sha256": _sha(case), "trace_target": target.name if target else "none",
+            "route": {"playbook_run": playbook["folder"].name, "playbook_decided": decided}
+            if playbook else None})
+    if decided:
+        try:
+            return _playbook_outcome(slot, policy, lab, settings, folder, run, events, playbook)
+        finally:
+            events_file.close()
     try:
         end = _execute(slot, arm, policy, lab, case, settings, folder, run, events, target)
     finally:
@@ -325,6 +354,29 @@ def run_one(slot: Slot, arm: Arm, lab: SeededLab, case: Case, settings: Settings
             settings.ledger.release(run)
     if target and end["trace"]["spans"]:  # the run is over; this changes nothing in it
         settings.say(trace_line(folder, check_trace(folder, target)))
+    return end
+
+
+def _playbook_outcome(slot: Slot, policy: Policy, lab: SeededLab, settings: Settings,
+                      folder: Path, run: str, events: SafeRecord,
+                      playbook: Mapping[str, Any]) -> dict[str, Any]:
+    """The end record of a slot that the playbook decided. All costs are zero here;
+    they stand in the playbook's own run, which the routed arms share."""
+    before = playbook["end"]
+    end = {
+        "status": "completed", "reason": "the gate accepted the playbook's verdict",
+        "verdict": before["verdict"], "decided_by": "playbook",
+        "playbook_run": playbook["folder"].name, "own_action_failed": False, "arm_failure": None,
+        "quota_stopped": False, "counts": dict.fromkeys(before["counts"], 0),
+        "llm": {"cap": policy.llm_calls, "model_calls": 0, "http_requests": 0, "calls": 0,
+                "cap_reached": False},
+        "gate_copies": 0, "trace": {"target": "none", "trace_id": None, "spans": [],
+                                    "sending_s": 0.0},
+        "seed_sha256_after": lab.current_fingerprint(), "leaks": [], "seconds": 0.0}
+    reply = json.loads((playbook["folder"] / "result.json").read_text(encoding="utf-8"))["reply"]
+    events.append("end", end)
+    _write_new(folder / "result.json", {"run": run, **end, "reply": reply})
+    settings.say(f"{slot}: decided by the playbook, {end['verdict']} {folder}")
     return end
 
 
@@ -351,7 +403,8 @@ def _execute(slot: Slot, arm: Arm, policy: Policy, lab: SeededLab, case: Case,
                 gate = settings.make_gate(lab, SafeRecord(gate_file))
             tools = ArmToolbox(
                 lab=lab, case=case, gate=gate, budget=Budget(policy.experiments, policy.proposals),
-                events=events, raw=raw, investigates=policy.experiments > 0)
+                events=events, raw=raw, investigates=policy.experiments > 0,
+                form_repairs=policy.form_repairs)
             events.append("gate_used", {"gate": type(gate).__name__ if gate else None})
             if policy.llm_calls:
                 client = settings.make_client(run, policy.llm_calls, folder / "llm.jsonl")
@@ -406,13 +459,15 @@ def _execute(slot: Slot, arm: Arm, policy: Policy, lab: SeededLab, case: Case,
         read_events(folder / "gate.jsonl"))
     if own_failure:  # a result like any other, so it is not repeated
         status, reason = "completed", "an action of the proposal itself fails every time"
-    usage = llm.usage() if llm else {"cap": policy.llm_calls, "calls": 0}
+    usage = llm.usage() if llm else {
+        "cap": policy.llm_calls, "model_calls": 0, "http_requests": 0, "calls": 0}
     cap_reached = bool(llm) and (llm.cap_refused or (
         policy.llm_calls > 1 and usage["calls"] >= policy.llm_calls and not accepted))
     end = {
         "status": status, "reason": reason,
         "verdict": (accepted.verdict if accepted else Verdict.NOT_PROVEN).value
         if status == "completed" else None,
+        "decided_by": "arm",
         "own_action_failed": own_failure,
         "arm_failure": arm_failure if status == "completed" and not (
             accepted and accepted.verdict.definite) else None,
@@ -446,7 +501,7 @@ def _execute(slot: Slot, arm: Arm, policy: Policy, lab: SeededLab, case: Case,
     _write_new(folder / "result.json", {"run": run, **end, "reply": reply})
     shown = "PROBE" if settings.probe_calls else end["verdict"] or "-"
     settings.say(f"{slot}: {status} {shown} in {end['seconds']}s "
-                 f"({usage['calls']} model calls) {folder}")
+                 f"({usage['model_calls']} model calls, {usage['http_requests']} HTTP requests) {folder}")
     if interrupt:
         raise interrupt
     return end
@@ -546,22 +601,43 @@ def slots(arms: Iterable[str], cases: Iterable[str], repeats: int) -> list[Slot]
 def run_batch(arms: Mapping[str, Arm], worlds: Mapping[str, Any], repeats: int,
               settings: Settings, retry_failed: bool = False) -> bool:
     """Run what is missing. Returns False if the quota or a model service that
-    does not answer left something undone; arms without model calls still run then."""
+    does not answer left something undone; arms without model calls still run then.
+
+    With the router on, a routed arm needs the completed playbook run of the same
+    case and repeat. If there is none yet it is run first, once for all routed arms.
+    A playbook run that the infrastructure ended is no hand-over: the routed arm
+    waits until the playbook run was repeated."""
     labs: dict[str, tuple[SeededLab, Case]] = {}
     quota_left, dead = True, 0
+
+    def lab_of(slot: Slot) -> tuple[SeededLab, Case]:
+        if slot.case_id not in labs:
+            labs[slot.case_id] = prepare(worlds[slot.case_id], settings.say)
+        return labs[slot.case_id]
+
     try:
         for slot in slots(arms, worlds, repeats):
             skip = why_skip(attempts(settings.out).get(slot, []), retry_failed)
             if skip:
                 settings.say(f"{slot}: skipped, {skip}")
                 continue
-            if POLICIES[slot.arm].llm_calls and not quota_left:
+            playbook = None
+            if settings.router and slot.arm in ROUTED:
+                first = replace(slot, arm=PLAYBOOK)
+                if not why_skip(attempts(settings.out).get(first, []), retry_failed):
+                    run_one(first, {**settings.all_arms, **arms}[PLAYBOOK], *lab_of(slot),
+                            settings, retry_failed)
+                playbook = next((r for r in attempts(settings.out).get(first, [])
+                                 if r["status"] == "completed"), None)
+                if playbook is None:
+                    settings.say(f"{slot}: not started, {first} has no result yet")
+                    continue
+            decided = playbook is not None and playbook_decided(playbook)
+            if POLICIES[slot.arm].llm_calls and not quota_left and not decided:
                 settings.say(f"{slot}: not started, quota or model service")
                 continue
-            if slot.case_id not in labs:
-                labs[slot.case_id] = prepare(worlds[slot.case_id], settings.say)
             try:
-                end = run_one(slot, arms[slot.arm], *labs[slot.case_id], settings, retry_failed)
+                end = run_one(slot, arms[slot.arm], *lab_of(slot), settings, retry_failed, playbook)
             except DailyLimit as error:
                 settings.say(f"{slot}: not started, quota: {error}")
                 quota_left = False
@@ -583,12 +659,12 @@ def run_batch(arms: Mapping[str, Arm], worlds: Mapping[str, Any], repeats: int,
 
 def worst_case(arms: Iterable[str], cases: Iterable[str], repeats: int, out: Path,
                retry_failed: bool = False) -> dict[str, dict[str, int]]:
-    """Planned runs and the most model calls they can make, per arm, without
-    retries after server errors."""
+    """Planned runs and the most model calls they can make, per arm. Every call is
+    at least one HTTP request; repeats after server errors come on top."""
     known, plan = attempts(out) if out.exists() else {}, {}
     for slot in slots(arms, cases, repeats):
-        row = plan.setdefault(slot.arm, {"runs": 0, "requests": 0})
+        row = plan.setdefault(slot.arm, {"runs": 0, "model_calls": 0})
         if not why_skip(known.get(slot, []), retry_failed):
             row["runs"] += 1
-            row["requests"] += POLICIES[slot.arm].llm_calls
+            row["model_calls"] += POLICIES[slot.arm].llm_calls
     return plan

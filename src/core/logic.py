@@ -179,6 +179,10 @@ class HypothesisLedger:
 
     Status belongs to `Hypothesis.signature` (implied verdict + remedy), so a
     refuted explanation stays refuted under a new id or new wording.
+
+    A refutation belongs to the symptom check it was measured with. This class
+    knows no checks: it treats all results as measured with one. The tools use
+    `toolbox.evidence.CheckedLedger`, which keeps the results of each check apart.
     """
 
     def __init__(self) -> None:

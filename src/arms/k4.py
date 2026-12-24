@@ -15,8 +15,9 @@ from typing import Any
 from core import BudgetExceeded, Hypothesis, from_json
 
 from .common import (
-    CASE_TEMPLATE, KNOWLEDGE, SHORTENED_NOTE, case_message, compact, decode_bodies,
-    json_proposal, only, shorten, text_call, with_arguments,
+    CASE_TEMPLATE, FORM_RULE, KNOWLEDGE, MALFORMED, REJECTED, SHORTENED_NOTE, TOOL_CHOICE,
+    case_message, compact, decode_bodies, json_proposal, only, rejection, shorten, text_call,
+    with_arguments,
 )
 
 METHOD = """
@@ -44,13 +45,19 @@ definite verdicts.
 what the hypotheses expect: {"hypothesis_id": "h1", "expects_symptom": false} \
 means that under h1 the symptom is gone after this experiment. Code compares \
 predictions with the result. A match makes a hypothesis SUPPORTED, one miss \
-makes it REFUTED for good, also under a new id. So predict only what follows \
-from the hypothesis:
+makes it REFUTED for as long as this check is used, also under a new id. So \
+predict only what follows from the hypothesis:
    - its own complete remedy removes the symptom;
    - MISCONFIGURATION: the newer version alone leaves the symptom;
    - TWO_CAUSES: each part alone leaves the symptom;
    - SOFTWARE_BUG: a restart alone leaves the symptom. It does not say whether \
 some other change might also hide the symptom, so make no prediction there.
+   Results belong to the check they were measured with, and they count only once \
+that check has said present on the untouched copy and absent in some experiment. \
+Until then "check_note" says what is missing. If you change the check, test the \
+hypotheses again with the new one; "to_test_again" lists experiments that went \
+against a hypothesis and must be repeated before it can be proposed. Change a \
+check because it measures the wrong thing, not because of a result you do not like.
 4. Choose the experiment whose result separates the remaining hypotheses best. \
 An experiment for which all of them expect the same result decides little. \
 Useful are: each remedy alone, the newer version alone, a restart alone, and \
@@ -79,7 +86,7 @@ If the gate rejects the proposal, read its reasons as questions about your \
 evidence, investigate those, and do not send the same proposal again.
 If the evidence does not decide between the explanations when the budget ends, \
 propose NOT_PROVEN with a draft_reply that says what was tested and what is open.
-"""
+""" + FORM_RULE + "\n"
 
 PROMPTS = {
     "system": KNOWLEDGE + METHOD,
@@ -93,12 +100,8 @@ PROMPTS = {
     "establishes, or NOT_PROVEN.",
     "no_experiments": "No experiments are left. Propose what the recorded evidence "
     "establishes, or NOT_PROVEN.",
-    "rejected": "The gate rejected this proposal. 'failed' lists the checks that did not pass; "
-    "OTHER_TIMES means that the remedy does not hold at another time of day. "
-    "'unneeded_fields', if present, names parts the remedy does not need, and "
-    "'changed_fields' names unwanted data changes. Investigate the reasons it gives with the "
-    "remaining experiments before you propose again. If they cannot be resolved, propose "
-    "NOT_PROVEN.",
+    "rejected": REJECTED,
+    "malformed": MALFORMED,
     "gate_measurement": "The gate's measurement failed. This is no evidence for or against "
     "your proposal, and the proposal was given back. You may send it again.",
     "experiment_measurement": "The measurement failed, also in an automatic rerun. This is "
@@ -116,10 +119,8 @@ PROMPTS = {
     "different remedies first, in the 'hypotheses' field of this request.",
     "need_predictions": "Not run and not charged: record in 'predictions' what at least one "
     "hypothesis expects from this experiment.",
-    "need_reply": "Not sent and not charged: 'draft_reply' is missing.",
 }
 
-DEFINITE = ("SOFTWARE_BUG", "MISCONFIGURATION", "TWO_CAUSES")
 EXPERIMENTS = ("check_symptom", "try_actions", "try_version_or_restart")
 WRAP_UP_CALLS = 6  # from here on every result asks for a conclusion
 LAST_CALLS = 2  # from here on only a proposal is possible: one, and one retry
@@ -155,7 +156,6 @@ class _Agent:
     # -- conversation
 
     def run(self) -> None:
-        silent = False
         while not self.over:
             last = self.llm.calls_left <= LAST_CALLS
             tools = self.llm.tool_definitions
@@ -164,19 +164,19 @@ class _Agent:
             reply = self.llm.chat(
                 self.messages,
                 tools=only(tools, "propose_verdict") if last else tools,
-                tool_choice="required" if last or silent else "auto",
+                tool_choice=TOOL_CHOICE,
             )
             self.messages.append(reply.message)  # unchanged: may carry signatures
-            silent = not reply.tool_calls
-            if silent:
+            if not reply.tool_calls:
                 self.messages.append({"role": "user", "content": self._answer_text(reply.text)})
             else:
                 self._answer(reply.tool_calls, last)
 
     def _answer_text(self, text: str | None) -> str:
-        """A definite proposal written as text is sent like any other."""
+        """A proposal written as text is sent like any other, also a malformed one,
+        unless it is NOT_PROVEN: the investigation goes on then."""
         data = json_proposal(text or "")
-        if data is None or data["verdict"] not in DEFINITE:
+        if data is None or data["verdict"] == "NOT_PROVEN":
             return PROMPTS["no_tool_call"]
         result = self._handle(text_call(data), [], False)
         return shorten(compact(self._annotate("propose_verdict", result)), FRESH_CHARS)
@@ -203,7 +203,7 @@ class _Agent:
         notices = []
         if name == "propose_verdict" and result.get("accepted") is False:
             failed = "MEASUREMENT" in (result.get("failed") or ())
-            notices.append(PROMPTS["gate_measurement" if failed else "rejected"])
+            notices.append(PROMPTS["gate_measurement"] if failed else rejection(result))
         if result.get("measurement_failed") is True:
             notices.append(PROMPTS["experiment_measurement"])
         if result.get("charged") is False:
@@ -296,10 +296,6 @@ class _Agent:
                 return "need_rivals"
             if not arguments.get("predictions"):
                 return "need_predictions"
-        # A missing text must not cost the last chance to end with a verdict.
-        if name == "propose_verdict" and not arguments.get("draft_reply") \
-                and self.llm.calls_left > 0:
-            return "need_reply"
         return None
 
     def _remember(self, name: str, arguments: Any, result: dict) -> None:

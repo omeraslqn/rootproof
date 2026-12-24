@@ -13,15 +13,16 @@ from collections.abc import Mapping, Sequence
 from typing import Any
 from urllib.parse import unquote
 
-from core.logic import BULKY_FIELDS
+from core.logic import BULKY_FIELDS, CheckError, _select
 from core.record import from_json
 from core.types import (
-    Action, ApiResponse, Hypothesis, Prediction, Proposal, SymptomCheck,
+    Action, ApiResponse, Condition, Hypothesis, Op, Prediction, Proposal, SymptomCheck,
 )
 
-from .definitions import CHECK, CONDITION_PATH, PATH, REMEDY, parameters
+from .definitions import CALLS, CHECK, CONDITION_PATH, PATH, REMEDY, parameters
 
 MAX_PROBLEMS = 6  # listed in one message
+NEED_BODY = ("POST", "PUT", "PATCH")
 _TYPES = {"string": str, "integer": int, "boolean": bool, "array": (list, tuple),
           "object": Mapping}
 _NAMES = {"string": "text", "integer": "a whole number", "boolean": "true or false",
@@ -131,6 +132,11 @@ def _read(schema: Mapping[str, Any], value: Any, where: str, problems: list[str]
         before = len(problems)
         if schema is CHECK:
             _check_steps(value, where, problems)
+        elif any(schema is call for call in CALLS):
+            # Not left to the server: an empty body can also succeed and reset fields.
+            if value.get("method") in NEED_BODY and value.get("body") in (None, {}):
+                problems.append(f"{_join(where, 'body')}: missing or empty, but required for "
+                                f"{', '.join(NEED_BODY)}: a JSON object with every field to send")
         elif schema is REMEDY and isinstance(value.get("actions"), list):
             versions = sum(isinstance(a, Mapping) and a.get("kind") == "VERSION"
                            for a in value["actions"])
@@ -189,15 +195,57 @@ def unreadable_in_state(check: SymptomCheck, known: Mapping[str, Any]) -> str | 
         if problem := _follow(condition.path, known[steps[-1].path], filtered=True):
             return (f"present_when[{i}].path: cannot be followed in the state you were already "
                     f"shown for the path of steps[{condition.step}]: {problem}")
+        if problem := _wrong_kind(condition, known[steps[-1].path]):
+            return f"present_when[{i}]: {problem}"
     return None
 
 
-def unreadable(check: SymptomCheck, responses: Sequence[ApiResponse]) -> str:
+def unreadable(check: SymptomCheck, responses: Sequence[ApiResponse]) -> str | None:
     """The same for a check that ran. The responses stand next to it in the result."""
     for i, condition in enumerate(check.present_when):
         if problem := _follow(condition.path, responses[condition.step].body):
             return f"present_when[{i}].path: cannot be followed in the response: {problem}"
-    return "present_when: the operator cannot compare the value found with the expected one"
+        if problem := _wrong_kind(condition, responses[condition.step].body):
+            return f"present_when[{i}]: {problem}"
+    return None
+
+
+NOT_COMPARABLE = "present_when: the operator cannot compare the value found with the expected one"
+
+
+def _wrong_kind(condition: Condition, body: Any) -> str | None:
+    """Why a condition gives the same answer whatever the values are: it compares
+    different kinds of values, such as a text with the objects of a list. An empty
+    list and null fit everything, because they say nothing about the kind."""
+    root, *keys = condition.path.split(".")
+    if isinstance(body, Mapping) and body.get("truncated"):
+        return None
+    try:
+        found = _select(body, keys) if root == "body" else 0  # a status is a number
+    except CheckError:
+        return None  # a field left out of what is shown, or reported by the caller
+    op, wanted = condition.op, condition.value
+    if op in (Op.EQ, Op.NE) and not _comparable(found, wanted):
+        return (f"{op.value} compares {kind_of(wanted)} with {kind_of(found)}, so it gives the "
+                "same answer whatever the values are, allowed: a value of the same kind"
+                + (", or a path to one field" if isinstance(found, (list, Mapping)) else ""))
+    if op is Op.LEN_EQ and (isinstance(wanted, bool) or not isinstance(wanted, int)):
+        return f"len_eq compares a length with {kind_of(wanted)}, allowed: a whole number"
+    if op in (Op.CONTAINS, Op.NOT_CONTAINS) and isinstance(found, list) and found \
+            and not any(_comparable(item, wanted) for item in found):
+        kinds = " or ".join(dict.fromkeys(kind_of(item) for item in found))
+        return (f"{op.value} looks for {kind_of(wanted)} in a list whose entries are each {kinds}, "
+                "so it gives the same answer whatever the values are, allowed: a value of the "
+                "same kind, or a path that ends in the field to compare, such as "
+                "body.*.<field>, with a single '*'")
+    return None
+
+
+def _comparable(one: Any, two: Any) -> bool:
+    if one is None or two is None:
+        return True
+    return any(isinstance(one, kind) and isinstance(two, kind)
+               for kind in (str, (int, float), Mapping, (list, tuple)))
 
 
 def _follow(path: str, body: Any, filtered: bool = False) -> str | None:

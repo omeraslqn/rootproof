@@ -187,7 +187,11 @@ class ArmLLM:
         return json.dumps(output, ensure_ascii=False)
 
     def usage(self) -> dict[str, Any]:
+        """model_calls: turns of the arm, which its cap counts. http_requests: every
+        attempt sent, also repeated ones after a server error, which the daily quota
+        counts. "calls" and "http_attempts" are the same numbers under older names."""
         c = self._client
-        return {"cap": c.cap, "calls": c.turns, "http_attempts": c.calls, "input": c.input_tokens,
+        return {"cap": c.cap, "model_calls": c.turns, "http_requests": c.calls,
+                "calls": c.turns, "http_attempts": c.calls, "input": c.input_tokens,
                 "output": c.output_tokens, "thinking": c.thinking_tokens,
                 "total": c.total_tokens, "waited_s": round(getattr(c, "waited_s", 0.0), 2)}

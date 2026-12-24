@@ -10,7 +10,7 @@ from dataclasses import replace
 from arm_support.case_files import load_cases
 from arm_support.fake_llm import FakeLLM, ToolCall, reply
 from arm_support.fake_toolbox import FakeToolbox, demo_case
-from arms import common, k2, k3, k4
+from arms import common, k2, k3, k3b, k4
 from core import ApiResponse, BudgetExceeded, Verdict
 
 CHECK = {"description": "wrong name", "steps": [{"method": "GET", "path": "/user"}],
@@ -276,7 +276,7 @@ class K4(unittest.TestCase):
     def test_text_reply_is_nudged(self):
         tools, llm = self.go([reply("Thinking."), propose("NOT_PROVEN")])
         self.assertEqual(llm.requests[1]["messages"][-1]["content"], k4.PROMPTS["no_tool_call"])
-        self.assertEqual(llm.requests[1]["tool_choice"], "required")
+        self.assertEqual({r["tool_choice"] for r in llm.requests}, {"auto"})
 
     def test_experiment_budget_runs_out(self):
         check = reply(calls=[("check_symptom", {"check": CHECK})])
@@ -379,6 +379,61 @@ class Single(unittest.TestCase):
             self.assertIs(tools.accepted.verdict, Verdict.NOT_PROVEN)
 
 
+class K3b(unittest.TestCase):
+    """K3 with two proposals and the words K4 gets after a rejection."""
+
+    def go(self, replies, **kw):
+        tools = FakeToolbox(demo_case(), experiments=0, proposals=2, investigates=False,
+                            form_repairs=4, **kw)
+        llm = FakeLLM(tools, replies, 6)
+        k3b.run(tools.case, tools, llm)
+        return tools, llm
+
+    FULL = reply(calls=[("propose_verdict", Single.FULL)])
+
+    def test_a_rejection_is_answered_once_more(self):
+        tools, llm = self.go([self.FULL] * 2, rejections=[("GOAL",)])
+        self.assertIs(tools.accepted.verdict, Verdict.SOFTWARE_BUG)
+        told = json.loads(llm.requests[1]["messages"][-1]["content"])
+        self.assertEqual((told["failed"], told["proposals_left"]), (["GOAL"], 1))
+        self.assertEqual(told["notice"], common.REJECTED)
+        for name in ("rejected", "malformed"):
+            self.assertEqual(k4.PROMPTS[name], k3b.PROMPTS[name])
+        self.assertIs(llm.requests[1]["messages"][2], self.FULL.message)
+        for request in llm.requests:
+            self.assertEqual([d["function"]["name"] for d in request["tools"]], ["propose_verdict"])
+            self.assertEqual(request["tool_choice"], common.TOOL_CHOICE)
+
+    def test_two_judged_proposals_end_it_so_other_calls_only_repair_form(self):
+        tools, llm = self.go([self.FULL] * 6, rejections=[("GOAL",), ("VERDICT",)])
+        self.assertIsNone(tools.accepted)
+        self.assertEqual(len(llm.requests), 2)
+        _, llm = self.go([self.FULL])
+        self.assertEqual(len(llm.requests), 1)
+
+    def test_a_reply_without_a_proposal(self):
+        tools, llm = self.go([reply("Hm."), reply(json.dumps(Single.FULL))])
+        self.assertEqual(llm.requests[1]["messages"][-1]["content"], k3b.PROMPTS["no_tool_call"])
+        self.assertIs(tools.accepted.verdict, Verdict.SOFTWARE_BUG)
+        tools, llm = self.go([reply("Hm.")] * 6)
+        self.assertIs(tools.accepted.verdict, Verdict.NOT_PROVEN)
+        self.assertEqual(len(llm.requests), 6)
+
+    def test_an_empty_body_comes_back_with_the_name_of_the_field_and_is_free(self):
+        empty = {**SET, "call": {**SET["call"], "body": {}}}
+        first = {**Single.FULL, "hypotheses": [BUG, hypothesis("h2", "MISCONFIGURATION", empty)]}
+        tools, llm = self.go([reply(calls=[("propose_verdict", first)]), self.FULL, self.FULL],
+                             rejections=[("GOAL",)])
+        self.assertIn("hypotheses[1].remedy.actions[0].call.body: missing or empty",
+                      llm.requests[1]["messages"][-1]["content"])
+        self.assertIs(tools.accepted.verdict, Verdict.SOFTWARE_BUG)
+
+    def test_only_the_task_differs_from_k3(self):
+        self.assertTrue(k3b.PROMPTS["system"].startswith(common.KNOWLEDGE))
+        self.assertIn("2 proposals and 6 replies", k3b.PROMPTS["system"])
+        self.assertNotIn("one answer", k3b.PROMPTS["system"])
+
+
 class Text(unittest.TestCase):
     def test_derived_fields_are_explained_to_all(self):
         self.assertIn('".shown" or ".cards"', common.KNOWLEDGE)
@@ -408,7 +463,7 @@ class Text(unittest.TestCase):
         self.assertIn(f"/a -> {common.compact(body)}\n/b -> {common.compact([body])}", text)
 
     def test_gate_rule_is_shared(self):
-        for arm in (k2, k3, k4):
+        for arm in (k2, k3, k3b, k4):
             self.assertIn("restores each changed field in turn", arm.PROMPTS["system"])
             self.assertIn("holds at any time of day", arm.PROMPTS["system"])
 

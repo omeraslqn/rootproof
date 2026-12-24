@@ -36,6 +36,7 @@ Denetim `docs/denetim/tasarim.md` KALDI dedi; bu sürüm o maddeleri işler, yen
 - Açıklama ve tahmin için ayrı araç yok; deney çağrısının içinde gelir. Araç katmanı önce tahmini diske yazar, sonra kopyayı başlatır.
 - Her açıklama, doğruysa belirtiyi kaldıracak çareyi de taşır. Kimliği metni veya numarası değil, **hüküm + normalleştirilmiş çare** ikilisidir (`Hypothesis.signature`: anahtar sırası, URL kodlaması, `v` öneki fark etmez).
 - Durumu kod verir: tahmin tutmazsa kalıcı REFUTED. Aynı hüküm ve çare yeni kimlik veya cümleyle gelirse REFUTED doğar. Başka bir çareyle düzeltmek serbesttir; yanlış başlayan ajan cezalanmaz.
+  > **Düzeltme (24 Aralık 2026, aşama B):** Buradaki ve aşağıdaki "kalıcı" artık geçerli değil. Çürütme, ölçüldüğü belirti denetimine aittir. Denetim aynı kaldıkça REFUTED kalır; yeni kimlik veya cümle bunu değiştirmez. Denetim değişirse açıklama OPEN olur ve ancak aynı deney yeni denetimle tekrarlanınca (1 deney) önerilebilir. Ayrıntı: `docs/devir/arac_kutusu.md`, kod: `src/toolbox/evidence.py`.
 - Aynı tür değişikliği başka değerle deneyen açıklama engellenmez, çünkü dürüst bir düzeltme de olabilir. `refuted_lookalikes` bunları elle inceleme için listeler.
 - Sınır: ajanın belirti denetimi veya tahmini yanlışsa doğru açıklama da kalıcı çürüyebilir. Sonuç o zaman KANITLANMADI olur; yanlış iddia doğmaz.
 - Ajanın belirti denetimi yalnız kendi deneylerinde kullanılır. Kapı kendi ölçümünü yapar; ikisi uyuşmazsa bu kayda geçer, ret nedeni olmaz.

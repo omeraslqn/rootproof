@@ -23,7 +23,7 @@ STEP = {"method": "GET", "path": "/user"}
 TEST = {"step": 0, "path": "body.username", "op": "ne", "value": ""}
 CHECK = {"description": "d", "steps": [STEP], "present_when": [TEST]}
 SETTING = {"kind": "SERVER_SETTING", "name": "service.enabletotp", "value": "false"}
-API = {"kind": "API", "call": {"method": "POST", "path": "/a", "body": {}}}
+API = {"kind": "API", "call": {"method": "POST", "path": "/a", "body": {"a": 1}}}
 NEW = {"kind": "VERSION", "value": "2.4.0"}
 
 
@@ -156,7 +156,8 @@ def test_the_validator_accepts_what_the_schema_allows_and_nothing_else(name):
             except ValueError as error:
                 accepted, why = False, str(error)
             # Said in descriptions, because a schema cannot: form of paths, step numbers.
-            described = any(t in why for t in ("without '..'", "allowed: 0 to", "VERSION actions"))
+            described = any(t in why for t in ("without '..'", "allowed: 0 to", "VERSION actions",
+                                               "body: missing or empty"))
             assert accepted == allowed or (allowed and described), (request, why)
             assert accepted or "allowed" in why or "missing" in why
             seen[accepted] += 1
@@ -193,6 +194,16 @@ def test_only_documented_keywords_are_used():
      "check.present_when[0].path: wrong form, allowed: 'status', 'body'"),
     ("check_symptom", {"check": CHECK, "hypotheses": [hypothesis(NEW, NEW)]},
      "hypotheses[0].remedy.actions: too many VERSION actions, allowed: at most 1"),
+    ("try_actions", {"actions": [{"kind": "API", "call": {"method": "POST", "path": "/a"}}]},
+     "actions[0].call.body: missing or empty, but required for POST, PUT, PATCH"),
+    ("try_version_or_restart", {"step": NEW, "config_actions": [
+        {"kind": "API", "call": {"method": "PUT", "path": "/a", "body": {}}}]},
+     "config_actions[0].call.body: missing or empty"),
+    ("check_symptom", {"check": {**CHECK, "steps": [{"method": "PATCH", "path": "/a", "body": None}]}},
+     "check.steps[0].body: missing or empty"),
+    ("propose_verdict", {"verdict": "TWO_CAUSES", "hypotheses": [hypothesis(
+        {"kind": "API", "call": {"method": "POST", "path": "/a", "body": {}}})]},
+     "hypotheses[0].remedy.actions[0].call.body: missing or empty"),
     ("read_state", {"path": "/../x"}, 'path: wrong form, allowed: a path relative'),
     ("read_state", None, "the arguments: received null, allowed: a JSON object"),
 ])
@@ -358,7 +369,7 @@ def test_a_read_that_was_never_shown_runs_and_is_charged_until_it_was_shown(make
 
 def test_a_field_left_out_of_what_is_shown_is_never_called_missing(make):
     tools = make()
-    for path in ("body.0.owner.username", "body.*.owner"):
+    for path in ("body.0.owner.username", "body.0.owner.name"):
         output = tools.call("check_symptom", check([{"method": "GET", "path": "/projects"}],
                                                    (0, path, "ne", "x")))
         assert output["symptom_present"] is not None, output["error"]

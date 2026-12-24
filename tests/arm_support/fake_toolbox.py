@@ -23,10 +23,12 @@ measurements are not imitated.
 
 from core import (
     FEEDBACK_TEXT, ActionKind, ApiCall, ApiResponse, Budget, BudgetExceeded, Case,
-    CheckCode, CheckError, HypothesisLedger, Tag, action_problem,
+    CheckCode, CheckError, Tag, action_problem,
     symptom_present,
 )
 from toolbox import ToolFeedback, ToolResult
+from toolbox.evidence import CheckedLedger
+from toolbox.parsing import unreadable
 
 
 def demo_case() -> Case:
@@ -41,13 +43,13 @@ def demo_case() -> Case:
 
 class FakeToolbox:
     def __init__(self, case, respond=None, changes=None, rejections=(), experiments=10,
-                 proposals=2, investigates=True):
+                 proposals=2, investigates=True, form_repairs=0):
         self.case, self.log, self.accepted, self.finished = case, [], None, False
-        self.budget, self.ledger = Budget(experiments, proposals), HypothesisLedger()
+        self.budget, self.ledger = Budget(experiments, proposals), CheckedLedger()
         self._respond = respond or self._from_state
         self._changes = changes or (lambda actions: [])
         self._rejections, self._investigates = list(rejections), investigates
-        self._check, self._count = None, 0
+        self._check, self._count, self.form_repairs = None, 0, form_repairs
 
     def _from_state(self, call, actions):
         if call.method != "GET":
@@ -123,14 +125,17 @@ class FakeToolbox:
             seen = [self._respond(step, actions) for step in check.steps]
             try:
                 present = symptom_present(check, seen)
+                if problem := unreadable(check, seen):
+                    raise CheckError(problem)
             except CheckError as problem:
-                error = f"the check cannot be evaluated: {problem}"
-        self.ledger.observe(name, present)
+                present, error = None, f"the check cannot be evaluated: {problem}"
+        self.ledger.observe(name, present, check, actions)
         if new_check is not None and present is not None:
             self._check = new_check
         self.log.append((tool, actions, present, error))
         return ToolResult(name, actions, present, tuple(done), tuple(seen), shown,
-                          self.ledger.status, error)
+                          self.ledger.status, error, check_note=self.ledger.check_note,
+                          to_test_again=self.ledger.to_test_again)
 
     def propose_verdict(self, proposal):
         self._open()
@@ -145,6 +150,10 @@ class FakeToolbox:
                 codes = tuple(CheckCode(c) for c in self._rejections.pop(0))
         if not codes:
             self.accepted = proposal
+        if codes == (CheckCode.FORM,) and self.form_repairs:
+            self.form_repairs -= 1
+            self.budget.refund_proposal()
+            left = self.budget.proposals_left
         self.finished = not codes or left == 0
         self.log.append(("propose_verdict", proposal, codes))
         return ToolFeedback(not codes, codes, tuple(FEEDBACK_TEXT[c] for c in codes), left)

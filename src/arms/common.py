@@ -1,6 +1,6 @@
 """Text and protocol shared by the language-model arms.
 
-K2, K3 and K4 get the same general knowledge from here (`KNOWLEDGE`) and see the
+K2, K3, K3b and K4 get the same general knowledge from here (`KNOWLEDGE`) and see the
 case in the same form (`case_message`). Only the investigation differs. Nothing
 here depends on which case is running, and code never picks a verdict.
 """
@@ -90,11 +90,14 @@ Symptom check: {"description": "...", "steps": [<call>, ...], "present_when": \
 - Steps run in order and may change state, because the copy is discarded. \
 "step" is the 0-based number of the step whose response is tested.
 - The symptom is present when ALL conditions hold. Write them so that they are \
-true while the customer has the problem and false once it is solved.
+true while the customer has the problem and false once it is solved. A check \
+that says "present" whatever happens shows nothing.
 - "path" is "status", "body", or "body." plus keys, list indexes or "*" for \
 every item of a list. With "*" the result is a list, so use contains, \
 not_contains or len_eq on it. contains looks for an exact list item, or for a \
-part of a text. Other operators: eq, ne, lt, gt.
+part of a text. An object never equals a text, so to find a text in a list of \
+objects name the field, as in "body.*.name". A comparison of different kinds of \
+values is refused. Other operators: eq, ne, lt, gt.
 - A condition on a missing key cannot be evaluated. Choose paths that exist \
 both with and without the symptom; the status always exists. A check that is \
 rejected before anything runs comes back as an error that names the field and is \
@@ -102,7 +105,8 @@ not charged, up to 10 times per run. One that turns out not to be evaluable afte
 actions have run is charged.
 - Check the result the customer cares about, not only an error message: a \
 silent failure is still a failure.
-- "body" is a JSON object, not text. Write request bodies out in full.
+- "body" is a JSON object, not text. Write request bodies out in full, in \
+hypotheses too. POST, PUT and PATCH without a body, or with an empty one, are refused.
 
 # API
 """ + API_REFERENCE + """
@@ -148,6 +152,35 @@ that exist but are not shown. \
 "same as" means an identical body.
 {state}
 """
+
+# A forced call (tool_choice "required") made the model leave every request body empty,
+# see docs/devir/arac_kutusu.md. So every arm leaves the choice to the model.
+TOOL_CHOICE = "auto"
+
+# What K3b and K4 are told when the gate rejects a proposal.
+# K3b and K4 share one rule and one text for each kind of rejection.
+FORM_RULE = (
+    "A proposal with a mistake in its form is not measured. It comes back with the name of the "
+    "field and costs a reply but no proposal, up to 4 times; after that it costs a proposal. A "
+    "proposal that the gate rejects for its content always costs one.")
+MALFORMED = (
+    "This proposal has a mistake in its form, so nothing was measured. This says nothing about "
+    "your explanation. Correct what 'messages' names and send the complete proposal again. "
+    "'proposals_left' says how many are left."
+)
+REJECTED = (
+    "The gate rejected this proposal. 'failed' lists the checks that did not pass; "
+    "OTHER_TIMES means that the remedy does not hold at another time of day. "
+    "'unneeded_fields', if present, names parts the remedy does not need, and "
+    "'changed_fields' names unwanted data changes. Weigh these reasons against your evidence and "
+    "do not send the same proposal again. If they cannot be resolved, propose NOT_PROVEN."
+)
+
+
+def rejection(result: Mapping[str, Any]) -> str:
+    """What an arm is told beside a proposal that was not accepted."""
+    return MALFORMED if list(result.get("failed") or ()) == ["FORM"] else REJECTED
+
 
 AUTOMATIC_REPLY = (
     "We looked into your report but could not establish the cause. Nothing in your "
@@ -270,7 +303,7 @@ def single_call(case: Case, tools: Any, llm: Any) -> None:
             {"role": "user", "content": case_message(case)},
         ],
         tools=only(llm.tool_definitions, "propose_verdict"),
-        tool_choice="required",
+        tool_choice=TOOL_CHOICE,
     )
     calls = [c for c in reply.tool_calls if c.name == "propose_verdict"]
     if not calls and (data := json_proposal(reply.text or "")):  # answered as text
@@ -287,7 +320,7 @@ _ALWAYS_KEPT = {
     "experiment_id", "symptom_present", "hypothesis_status", "error", "status",
     "accepted", "failed", "messages", "proposals_left", "budget_left",
     "model_calls_left", "notice", "measurement_failed", "charged",
-    "unneeded_fields", "changed_fields",
+    "unneeded_fields", "changed_fields", "check_note", "to_test_again",
 }
 SHORTENED_NOTE = (
     "Shortened to save space; every gap is marked. Use read_state on a narrower "
