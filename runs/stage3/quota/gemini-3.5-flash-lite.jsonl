@@ -900,3 +900,4 @@
 {"ts": 1798056674.8311, "utc": "2026-12-23T20:11:14.831+00:00", "kind": "attempt", "id": "cb9d6cf17c98", "run": "main/k4_case-nfgi_r3_20261223T200909738175Z", "day": "2026-12-23", "tokens": 42495}
 {"ts": 1798056677.5492558, "utc": "2026-12-23T20:11:17.549+00:00", "kind": "result", "id": "cb9d6cf17c98", "status": 200, "tokens": 32544}
 {"ts": 1798056677.7881558, "utc": "2026-12-23T20:11:17.788+00:00", "kind": "release", "run": "main/k4_case-nfgi_r3_20261223T200909738175Z"}
+{"ts": 1798120930.087064, "utc": "2026-12-24T14:02:10.087+00:00", "kind": "offset", "day": "2026-12-24", "count": 2, "console": 2, "source": "read from the console by hand"}
