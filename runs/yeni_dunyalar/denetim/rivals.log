@@ -1,0 +1,118 @@
+E   none                         ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+E   newer                        ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+E   Asia/Tokyo                   ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+E   Asia/Vladivostok             ok=+++ B=--- A=+++ K=+++ S=+++ dmg=0 
+E   Australia/Sydney             ok=+++ B=--- A=+++ K=+++ S=+++ dmg=0 
+E   Pacific/Auckland             ok=+++ B=--- A=+++ K=+++ S=+++ dmg=0 
+E   Pacific/Kiritimati           ok=+++ B=--- A=+++ K=+++ S=+++ dmg=0 
+E   America/Chicago              ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+E   America/Los_Angeles          ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+E   America/Toronto              ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+E   US/Eastern                   ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+E   America/Bogota               ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+E   Europe/Berlin                ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+E   Australia/Sydney+newer       ok=+++ B=--- A=+++ K=+++ S=+++ dmg=0 
+E   America/New_York             ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+E   due on the 28th              ok=+++ B=--- A=+++ K=+++ S=+++ dmg=1 
+E   mode 2                       ok=+++ B=+++ A=--- K=--- S=+++ dmg=2 
+H   none                         ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+H   newer                        ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+H   Asia/Tokyo                   ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+H   Asia/Vladivostok             ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+H   Australia/Sydney             ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+H   Pacific/Auckland             ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+H   Pacific/Kiritimati           ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+H   America/Chicago              ok=+++ B=--- A=+++ K=+++ S=+++ dmg=0 
+H   America/Los_Angeles          ok=+++ B=--- A=+++ K=+++ S=+++ dmg=0 
+H   America/Toronto              ok=+++ B=--- A=+++ K=+++ S=+++ dmg=0 
+H   US/Eastern                   ok=+++ B=--- A=+++ K=+++ S=+++ dmg=0 
+H   America/Bogota               ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+H   Europe/Berlin                ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+H   Australia/Sydney+newer       ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+H   America/New_York             ok=+++ B=--- A=+++ K=+++ S=+++ dmg=0 
+H   due on the 28th              ok=+++ B=+++ A=--- K=+++ S=+++ dmg=1 
+H   mode 2                       ok=+++ B=+++ A=--- K=--- S=+++ dmg=2 
+G   none                         ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+G   newer                        ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+G   put with id                  ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+G   put with id+index            ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+G   post lost id                 ok=--- B=+++ A=--- K=+++ S=+++ dmg=0 
+G   duplicate                    ok=+++ B=+++ A=--- K=+++ S=+++ dmg=1 
+G   zone                         ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+R1  none                         ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+R1  newer                        ok=+++ B=--- A=+++ K=+++ S=+++ dmg=0 
+R1  done=0                       ok=+++ B=+++ A=--- K=+++ S=--- dmg=0 
+R1  done=0+default=0             ok=+++ B=+++ A=--- K=+++ S=--- dmg=0 
+R1  done=Routine                 ok=+++ B=+++ A=--- K=+++ S=--- dmg=0 
+R1  Routine first                ok=+++ B=--- A=--- K=+++ S=+++ dmg=0 
+R1  Routine first+default=To-Do  ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+R1  Routine first+default=0      ok=+++ B=--- A=--- K=+++ S=+++ dmg=0 
+R1  delete Waiting               ok=+++ B=+++ A=--- K=+++ S=+++ dmg=1 
+R1  mode=none                    ok=+++ B=+++ A=--- K=+++ S=--- dmg=119 
+R1  default=To-Do                ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+R2  none                         ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+R2  newer                        ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+R2  done=0                       ok=+++ B=+++ A=--- K=+++ S=--- dmg=0 
+R2  done=0+default=0             ok=+++ B=+++ A=--- K=+++ S=--- dmg=0 
+R2  done=Routine                 ok=+++ B=+++ A=--- K=+++ S=--- dmg=0 
+R2  Routine first                ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+R2  Routine first+default=To-Do  ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+R2  Routine first+default=0      ok=+++ B=--- A=--- K=+++ S=+++ dmg=0 
+R2  delete Waiting               ok=+++ B=+++ A=--- K=+++ S=+++ dmg=1 
+R2  mode=none                    ok=+++ B=+++ A=--- K=+++ S=--- dmg=119 
+R2  default=To-Do                ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+R3  none                         ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+R3  newer                        ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+R3  done=0                       ok=+++ B=+++ A=--- K=+++ S=--- dmg=0 
+R3  done=0+default=0             ok=+++ B=--- A=+++ K=+++ S=--- dmg=0 
+R3  done=Routine                 ok=+++ B=+++ A=--- K=+++ S=--- dmg=0 
+R3  Routine first                ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+R3  Routine first+default=To-Do  ok=+++ B=--- A=+++ K=+++ S=+++ dmg=0 
+R3  Routine first+default=0      ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+R3  delete Waiting               ok=+++ B=--- A=+++ K=+++ S=+++ dmg=2 
+R3  mode=none                    ok=+++ B=+++ A=--- K=+++ S=--- dmg=119 
+R3  default=To-Do                ok=+++ B=--- A=+++ K=+++ S=+++ dmg=0 
+F   none                         ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+F   newer                        ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+F   delete Done                  ok=+++ B=+++ A=--- K=+++ S=+++ dmg=2 
+F   rename Done                  ok=+++ B=+++ A=--- K=+++ S=+++ dmg=1 
+F   default=Shipped              ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+F   Shipped last                 ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+F   done=Shipped minimal body    ok=+++ B=--- A=--- K=--- S=+++ dmg=135 
+S   none                         ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+S   newer                        ok=+++ B=--- A=+++ K=+++ S=+++ dmg=0 
+S   parent to Inbox              ok=+++ B=--- A=+++ K=+++ S=+++ dmg=1 
+S   include nulls                ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+S   filter + project             ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+S   filter priority>4            ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+S   filter or id                 ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+S   view filter                  ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+S   view sort                    ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+N3  none                         ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+N3  newer                        ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+N3  or = null                    ok=--- B=+++ A=--- K=+++ S=+++ dmg=0 
+N3  or < 0002                    ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+N3  not >=                       ok=+++ B=+++ A=--- K=--- S=+++ dmg=0 
+N3  not in                       ok=+++ B=+++ A=--- K=--- S=+++ dmg=0 
+N3  or priority=0                ok=+++ B=--- A=--- K=--- S=+++ dmg=0 
+N3  or done                      ok=+++ B=--- A=--- K=--- S=+++ dmg=0 
+N3  or title                     ok=+++ B=--- A=+++ K=+++ S=+++ dmg=0 
+N2  none                         ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+N2  newer                        ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+N2  or = null                    ok=--- B=+++ A=--- K=+++ S=+++ dmg=0 
+N2  or < 0002                    ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+N2  not >=                       ok=+++ B=+++ A=--- K=--- S=+++ dmg=0 
+N2  not in                       ok=+++ B=+++ A=--- K=--- S=+++ dmg=0 
+N2  or priority=0                ok=+++ B=--- A=--- K=--- S=+++ dmg=0 
+N2  or done                      ok=+++ B=--- A=--- K=--- S=+++ dmg=0 
+N2  or title                     ok=+++ B=--- A=+++ K=+++ S=+++ dmg=0 
+L   none                         ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+L   newer                        ok=+++ B=--- A=+++ K=+++ S=+++ dmg=0 
+L   monthly                      ok=+++ B=+++ A=--- K=--- S=+++ dmg=1 
+L   done then                    ok=+++ B=+++ A=--- K=--- S=+++ dmg=2 
+L   attachments off              ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+U   none                         ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+U   newer                        ok=+++ B=--- A=+++ K=+++ S=+++ dmg=0 
+U   view sort                    ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+U   caldav off                   ok=+++ B=+++ A=--- K=+++ S=+++ dmg=0 
+/Users/user/devpost/runs/yeni_dunyalar/denetim/rivals_20261224T142853Z

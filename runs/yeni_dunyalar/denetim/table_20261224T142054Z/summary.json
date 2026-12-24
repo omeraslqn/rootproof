@@ -1,0 +1,8193 @@
+{
+ "R1": {
+  "none": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "before": 7,
+      "after": 4,
+      "again": true
+     },
+     "new": {
+      "ok": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "before": 7,
+      "after": 4,
+      "again": true
+     },
+     "new": {
+      "ok": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "before": 7,
+      "after": 4,
+      "again": true
+     },
+     "new": {
+      "ok": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   }
+  ],
+  "restart": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "before": 7,
+      "after": 4,
+      "again": true
+     },
+     "new": {
+      "ok": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "before": 7,
+      "after": 4,
+      "again": true
+     },
+     "new": {
+      "ok": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "before": 7,
+      "after": 4,
+      "again": true
+     },
+     "new": {
+      "ok": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   }
+  ],
+  "newer": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "before": 7,
+      "after": 7,
+      "again": true
+     },
+     "new": {
+      "ok": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "before": 7,
+      "after": 7,
+      "again": true
+     },
+     "new": {
+      "ok": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "before": 7,
+      "after": 7,
+      "again": true
+     },
+     "new": {
+      "ok": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   }
+  ],
+  "default=home": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].default_bucket_id": [
+      0,
+      7
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "before": 7,
+      "after": 7,
+      "again": true
+     },
+     "new": {
+      "ok": false
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].default_bucket_id": [
+      0,
+      7
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "before": 7,
+      "after": 7,
+      "again": true
+     },
+     "new": {
+      "ok": false
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].default_bucket_id": [
+      0,
+      7
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "before": 7,
+      "after": 7,
+      "again": true
+     },
+     "new": {
+      "ok": false
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   }
+  ],
+  "default=home+newer": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].default_bucket_id": [
+      0,
+      7
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "before": 7,
+      "after": 7,
+      "again": true
+     },
+     "new": {
+      "ok": false
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].default_bucket_id": [
+      0,
+      7
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "before": 7,
+      "after": 7,
+      "again": true
+     },
+     "new": {
+      "ok": false
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].default_bucket_id": [
+      0,
+      7
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "before": 7,
+      "after": 7,
+      "again": true
+     },
+     "new": {
+      "ok": false
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   }
+  ]
+ },
+ "R2": {
+  "none": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "before": 7,
+      "after": 4,
+      "again": true
+     },
+     "new": {
+      "ok": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "before": 7,
+      "after": 4,
+      "again": true
+     },
+     "new": {
+      "ok": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "before": 7,
+      "after": 4,
+      "again": true
+     },
+     "new": {
+      "ok": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   }
+  ],
+  "restart": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "before": 7,
+      "after": 4,
+      "again": true
+     },
+     "new": {
+      "ok": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "before": 7,
+      "after": 4,
+      "again": true
+     },
+     "new": {
+      "ok": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "before": 7,
+      "after": 4,
+      "again": true
+     },
+     "new": {
+      "ok": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   }
+  ],
+  "newer": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "before": 7,
+      "after": 4,
+      "again": true
+     },
+     "new": {
+      "ok": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "before": 7,
+      "after": 4,
+      "again": true
+     },
+     "new": {
+      "ok": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "before": 7,
+      "after": 4,
+      "again": true
+     },
+     "new": {
+      "ok": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   }
+  ],
+  "default=home": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].default_bucket_id": [
+      4,
+      7
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "before": 7,
+      "after": 7,
+      "again": true
+     },
+     "new": {
+      "ok": false
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].default_bucket_id": [
+      4,
+      7
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "before": 7,
+      "after": 7,
+      "again": true
+     },
+     "new": {
+      "ok": false
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].default_bucket_id": [
+      4,
+      7
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "before": 7,
+      "after": 7,
+      "again": true
+     },
+     "new": {
+      "ok": false
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   }
+  ],
+  "default=home+newer": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].default_bucket_id": [
+      4,
+      7
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "before": 7,
+      "after": 7,
+      "again": true
+     },
+     "new": {
+      "ok": false
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].default_bucket_id": [
+      4,
+      7
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "before": 7,
+      "after": 7,
+      "again": true
+     },
+     "new": {
+      "ok": false
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].default_bucket_id": [
+      4,
+      7
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "before": 7,
+      "after": 7,
+      "again": true
+     },
+     "new": {
+      "ok": false
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   }
+  ],
+  "default=0": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].default_bucket_id": [
+      4,
+      0
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "before": 7,
+      "after": 4,
+      "again": true
+     },
+     "new": {
+      "ok": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].default_bucket_id": [
+      4,
+      0
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "before": 7,
+      "after": 4,
+      "again": true
+     },
+     "new": {
+      "ok": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].default_bucket_id": [
+      4,
+      0
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "before": 7,
+      "after": 4,
+      "again": true
+     },
+     "new": {
+      "ok": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   }
+  ],
+  "default=0+newer": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].default_bucket_id": [
+      4,
+      0
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "before": 7,
+      "after": 7,
+      "again": true
+     },
+     "new": {
+      "ok": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].default_bucket_id": [
+      4,
+      0
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "before": 7,
+      "after": 7,
+      "again": true
+     },
+     "new": {
+      "ok": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].default_bucket_id": [
+      4,
+      0
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "before": 7,
+      "after": 7,
+      "again": true
+     },
+     "new": {
+      "ok": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   }
+  ]
+ },
+ "R3": {
+  "none": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "before": 4,
+      "after": 8,
+      "again": true
+     },
+     "new": {
+      "ok": false
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "before": 4,
+      "after": 8,
+      "again": true
+     },
+     "new": {
+      "ok": false
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "before": 4,
+      "after": 8,
+      "again": true
+     },
+     "new": {
+      "ok": false
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   }
+  ],
+  "restart": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "before": 4,
+      "after": 8,
+      "again": true
+     },
+     "new": {
+      "ok": false
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "before": 4,
+      "after": 8,
+      "again": true
+     },
+     "new": {
+      "ok": false
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "before": 4,
+      "after": 8,
+      "again": true
+     },
+     "new": {
+      "ok": false
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   }
+  ],
+  "newer": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "before": 4,
+      "after": 8,
+      "again": true
+     },
+     "new": {
+      "ok": false
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "before": 4,
+      "after": 8,
+      "again": true
+     },
+     "new": {
+      "ok": false
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "before": 4,
+      "after": 8,
+      "again": true
+     },
+     "new": {
+      "ok": false
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   }
+  ],
+  "default=home": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].default_bucket_id": [
+      8,
+      4
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "before": 4,
+      "after": 4,
+      "again": true
+     },
+     "new": {
+      "ok": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].default_bucket_id": [
+      8,
+      4
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "before": 4,
+      "after": 4,
+      "again": true
+     },
+     "new": {
+      "ok": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].default_bucket_id": [
+      8,
+      4
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "before": 4,
+      "after": 4,
+      "again": true
+     },
+     "new": {
+      "ok": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   }
+  ],
+  "default=home+newer": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].default_bucket_id": [
+      8,
+      4
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "before": 4,
+      "after": 4,
+      "again": true
+     },
+     "new": {
+      "ok": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].default_bucket_id": [
+      8,
+      4
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "before": 4,
+      "after": 4,
+      "again": true
+     },
+     "new": {
+      "ok": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].default_bucket_id": [
+      8,
+      4
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "before": 4,
+      "after": 4,
+      "again": true
+     },
+     "new": {
+      "ok": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   }
+  ],
+  "default=0": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].default_bucket_id": [
+      8,
+      0
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "before": 4,
+      "after": 4,
+      "again": true
+     },
+     "new": {
+      "ok": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].default_bucket_id": [
+      8,
+      0
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "before": 4,
+      "after": 4,
+      "again": true
+     },
+     "new": {
+      "ok": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].default_bucket_id": [
+      8,
+      0
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "before": 4,
+      "after": 4,
+      "again": true
+     },
+     "new": {
+      "ok": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   }
+  ],
+  "default=0+newer": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].default_bucket_id": [
+      8,
+      0
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "before": 4,
+      "after": 4,
+      "again": true
+     },
+     "new": {
+      "ok": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].default_bucket_id": [
+      8,
+      0
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "before": 4,
+      "after": 4,
+      "again": true
+     },
+     "new": {
+      "ok": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].default_bucket_id": [
+      8,
+      0
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "before": 4,
+      "after": 4,
+      "again": true
+     },
+     "new": {
+      "ok": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   }
+  ]
+ },
+ "L": {
+  "none": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "fresh": false,
+      "description": "<p>Every week:</p><ul data-type=\"taskList\"><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Till</p></div></li><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Windows</p></div></li><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Alarm</p></div></li></ul>",
+      "again": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "fresh": false,
+      "description": "<p>Every week:</p><ul data-type=\"taskList\"><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Till</p></div></li><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Windows</p></div></li><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Alarm</p></div></li></ul>",
+      "again": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "fresh": false,
+      "description": "<p>Every week:</p><ul data-type=\"taskList\"><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Till</p></div></li><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Windows</p></div></li><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Alarm</p></div></li></ul>",
+      "again": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   }
+  ],
+  "restart": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "fresh": false,
+      "description": "<p>Every week:</p><ul data-type=\"taskList\"><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Till</p></div></li><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Windows</p></div></li><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Alarm</p></div></li></ul>",
+      "again": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "fresh": false,
+      "description": "<p>Every week:</p><ul data-type=\"taskList\"><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Till</p></div></li><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Windows</p></div></li><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Alarm</p></div></li></ul>",
+      "again": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "fresh": false,
+      "description": "<p>Every week:</p><ul data-type=\"taskList\"><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Till</p></div></li><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Windows</p></div></li><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Alarm</p></div></li></ul>",
+      "again": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   }
+  ],
+  "newer": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "fresh": true,
+      "description": "<p>Every week:</p><ul data-type=\"taskList\"><li data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\"><span></span></label><div><p>Till</p></div></li><li data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\"><span></span></label><div><p>Windows</p></div></li><li data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\"><span></span></label><div><p>Alarm</p></div></li></ul>",
+      "again": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "fresh": true,
+      "description": "<p>Every week:</p><ul data-type=\"taskList\"><li data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\"><span></span></label><div><p>Till</p></div></li><li data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\"><span></span></label><div><p>Windows</p></div></li><li data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\"><span></span></label><div><p>Alarm</p></div></li></ul>",
+      "again": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "fresh": true,
+      "description": "<p>Every week:</p><ul data-type=\"taskList\"><li data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\"><span></span></label><div><p>Till</p></div></li><li data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\"><span></span></label><div><p>Windows</p></div></li><li data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\"><span></span></label><div><p>Alarm</p></div></li></ul>",
+      "again": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   }
+  ],
+  "repeat from completion": [
+   {
+    "ok": true,
+    "content": {
+     "task[1].repeat_mode": [
+      0,
+      2
+     ]
+    },
+    "undeclared": {},
+    "diff": {
+     "task[1].repeat_mode": [
+      0,
+      2
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "fresh": false,
+      "description": "<p>Every week:</p><ul data-type=\"taskList\"><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Till</p></div></li><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Windows</p></div></li><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Alarm</p></div></li></ul>",
+      "again": false
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {
+     "task[1].repeat_mode": [
+      0,
+      2
+     ]
+    },
+    "undeclared": {},
+    "diff": {
+     "task[1].repeat_mode": [
+      0,
+      2
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "fresh": false,
+      "description": "<p>Every week:</p><ul data-type=\"taskList\"><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Till</p></div></li><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Windows</p></div></li><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Alarm</p></div></li></ul>",
+      "again": false
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {
+     "task[1].repeat_mode": [
+      0,
+      2
+     ]
+    },
+    "undeclared": {},
+    "diff": {
+     "task[1].repeat_mode": [
+      0,
+      2
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "fresh": false,
+      "description": "<p>Every week:</p><ul data-type=\"taskList\"><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Till</p></div></li><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Windows</p></div></li><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Alarm</p></div></li></ul>",
+      "again": false
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   }
+  ],
+  "untick by hand": [
+   {
+    "ok": true,
+    "content": {
+     "task[1].description": [
+      "<p>Every week:</p><ul data-type=\"taskList\"><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Till</p></div></li><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Windows</p></div></li><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Alarm</p></div></li></ul>",
+      "<p>Every week:</p><ul data-type=\"taskList\"><li data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\"><span></span></label><div><p>Till</p></div></li><li data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\"><span></span></label><div><p>Windows</p></div></li><li data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\"><span></span></label><div><p>Alarm</p></div></li></ul>"
+     ]
+    },
+    "undeclared": {},
+    "diff": {
+     "task[1].description": [
+      "<p>Every week:</p><ul data-type=\"taskList\"><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Till</p></div></li><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Windows</p></div></li><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Alarm</p></div></li></ul>",
+      "<p>Every week:</p><ul data-type=\"taskList\"><li data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\"><span></span></label><div><p>Till</p></div></li><li data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\"><span></span></label><div><p>Windows</p></div></li><li data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\"><span></span></label><div><p>Alarm</p></div></li></ul>"
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "fresh": true,
+      "description": "<p>Every week:</p><ul data-type=\"taskList\"><li data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\"><span></span></label><div><p>Till</p></div></li><li data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\"><span></span></label><div><p>Windows</p></div></li><li data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\"><span></span></label><div><p>Alarm</p></div></li></ul>",
+      "again": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {
+     "task[1].description": [
+      "<p>Every week:</p><ul data-type=\"taskList\"><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Till</p></div></li><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Windows</p></div></li><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Alarm</p></div></li></ul>",
+      "<p>Every week:</p><ul data-type=\"taskList\"><li data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\"><span></span></label><div><p>Till</p></div></li><li data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\"><span></span></label><div><p>Windows</p></div></li><li data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\"><span></span></label><div><p>Alarm</p></div></li></ul>"
+     ]
+    },
+    "undeclared": {},
+    "diff": {
+     "task[1].description": [
+      "<p>Every week:</p><ul data-type=\"taskList\"><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Till</p></div></li><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Windows</p></div></li><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Alarm</p></div></li></ul>",
+      "<p>Every week:</p><ul data-type=\"taskList\"><li data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\"><span></span></label><div><p>Till</p></div></li><li data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\"><span></span></label><div><p>Windows</p></div></li><li data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\"><span></span></label><div><p>Alarm</p></div></li></ul>"
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "fresh": true,
+      "description": "<p>Every week:</p><ul data-type=\"taskList\"><li data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\"><span></span></label><div><p>Till</p></div></li><li data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\"><span></span></label><div><p>Windows</p></div></li><li data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\"><span></span></label><div><p>Alarm</p></div></li></ul>",
+      "again": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {
+     "task[1].description": [
+      "<p>Every week:</p><ul data-type=\"taskList\"><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Till</p></div></li><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Windows</p></div></li><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Alarm</p></div></li></ul>",
+      "<p>Every week:</p><ul data-type=\"taskList\"><li data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\"><span></span></label><div><p>Till</p></div></li><li data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\"><span></span></label><div><p>Windows</p></div></li><li data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\"><span></span></label><div><p>Alarm</p></div></li></ul>"
+     ]
+    },
+    "undeclared": {},
+    "diff": {
+     "task[1].description": [
+      "<p>Every week:</p><ul data-type=\"taskList\"><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Till</p></div></li><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Windows</p></div></li><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Alarm</p></div></li></ul>",
+      "<p>Every week:</p><ul data-type=\"taskList\"><li data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\"><span></span></label><div><p>Till</p></div></li><li data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\"><span></span></label><div><p>Windows</p></div></li><li data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\"><span></span></label><div><p>Alarm</p></div></li></ul>"
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "fresh": true,
+      "description": "<p>Every week:</p><ul data-type=\"taskList\"><li data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\"><span></span></label><div><p>Till</p></div></li><li data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\"><span></span></label><div><p>Windows</p></div></li><li data-checked=\"false\" data-type=\"taskItem\"><label><input type=\"checkbox\"><span></span></label><div><p>Alarm</p></div></li></ul>",
+      "again": true
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   }
+  ],
+  "stop repeating": [
+   {
+    "ok": true,
+    "content": {
+     "task[1].repeat_after": [
+      604800,
+      0
+     ]
+    },
+    "undeclared": {},
+    "diff": {
+     "task[1].repeat_after": [
+      604800,
+      0
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "fresh": false,
+      "description": "<p>Every week:</p><ul data-type=\"taskList\"><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Till</p></div></li><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Windows</p></div></li><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Alarm</p></div></li></ul>",
+      "again": false
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {
+     "task[1].repeat_after": [
+      604800,
+      0
+     ]
+    },
+    "undeclared": {},
+    "diff": {
+     "task[1].repeat_after": [
+      604800,
+      0
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "fresh": false,
+      "description": "<p>Every week:</p><ul data-type=\"taskList\"><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Till</p></div></li><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Windows</p></div></li><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Alarm</p></div></li></ul>",
+      "again": false
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {
+     "task[1].repeat_after": [
+      604800,
+      0
+     ]
+    },
+    "undeclared": {},
+    "diff": {
+     "task[1].repeat_after": [
+      604800,
+      0
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "fresh": false,
+      "description": "<p>Every week:</p><ul data-type=\"taskList\"><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Till</p></div></li><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Windows</p></div></li><li data-checked=\"true\" data-type=\"taskItem\"><label><input type=\"checkbox\" checked=\"checked\"><span></span></label><div><p>Alarm</p></div></li></ul>",
+      "again": false
+     },
+     "h": {
+      "ok": true
+     }
+    }
+   }
+  ]
+ },
+ "P": {
+  "none": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "before": {
+      "color_schema": "dark",
+      "default_view": "kanban",
+      "minimum_priority": 3,
+      "play_sound_when_done": false,
+      "quick_add_magic_mode": "todoist"
+     },
+     "after": {
+      "color_schema": "dark",
+      "default_view": "kanban",
+      "minimum_priority": 3,
+      "play_sound_when_done": false,
+      "quick_add_magic_mode": "todoist"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "before": {
+      "color_schema": "dark",
+      "default_view": "kanban",
+      "minimum_priority": 3,
+      "play_sound_when_done": false,
+      "quick_add_magic_mode": "todoist"
+     },
+     "after": {
+      "color_schema": "dark",
+      "default_view": "kanban",
+      "minimum_priority": 3,
+      "play_sound_when_done": false,
+      "quick_add_magic_mode": "todoist"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "before": {
+      "color_schema": "dark",
+      "default_view": "kanban",
+      "minimum_priority": 3,
+      "play_sound_when_done": false,
+      "quick_add_magic_mode": "todoist"
+     },
+     "after": {
+      "color_schema": "dark",
+      "default_view": "kanban",
+      "minimum_priority": 3,
+      "play_sound_when_done": false,
+      "quick_add_magic_mode": "todoist"
+     }
+    }
+   }
+  ],
+  "restart": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "before": {
+      "color_schema": "dark",
+      "default_view": "kanban",
+      "minimum_priority": 3,
+      "play_sound_when_done": false,
+      "quick_add_magic_mode": "todoist"
+     },
+     "after": {
+      "color_schema": "dark",
+      "default_view": "kanban",
+      "minimum_priority": 3,
+      "play_sound_when_done": false,
+      "quick_add_magic_mode": "todoist"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "before": {
+      "color_schema": "dark",
+      "default_view": "kanban",
+      "minimum_priority": 3,
+      "play_sound_when_done": false,
+      "quick_add_magic_mode": "todoist"
+     },
+     "after": {
+      "color_schema": "dark",
+      "default_view": "kanban",
+      "minimum_priority": 3,
+      "play_sound_when_done": false,
+      "quick_add_magic_mode": "todoist"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "before": {
+      "color_schema": "dark",
+      "default_view": "kanban",
+      "minimum_priority": 3,
+      "play_sound_when_done": false,
+      "quick_add_magic_mode": "todoist"
+     },
+     "after": {
+      "color_schema": "dark",
+      "default_view": "kanban",
+      "minimum_priority": 3,
+      "play_sound_when_done": false,
+      "quick_add_magic_mode": "todoist"
+     }
+    }
+   }
+  ],
+  "newer": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "before": {
+      "color_schema": "dark",
+      "default_view": "kanban",
+      "minimum_priority": 3,
+      "play_sound_when_done": false,
+      "quick_add_magic_mode": "todoist"
+     },
+     "after": {
+      "color_schema": "dark",
+      "default_view": "kanban",
+      "minimum_priority": 3,
+      "play_sound_when_done": false,
+      "quick_add_magic_mode": "todoist"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "before": {
+      "color_schema": "dark",
+      "default_view": "kanban",
+      "minimum_priority": 3,
+      "play_sound_when_done": false,
+      "quick_add_magic_mode": "todoist"
+     },
+     "after": {
+      "color_schema": "dark",
+      "default_view": "kanban",
+      "minimum_priority": 3,
+      "play_sound_when_done": false,
+      "quick_add_magic_mode": "todoist"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "before": {
+      "color_schema": "dark",
+      "default_view": "kanban",
+      "minimum_priority": 3,
+      "play_sound_when_done": false,
+      "quick_add_magic_mode": "todoist"
+     },
+     "after": {
+      "color_schema": "dark",
+      "default_view": "kanban",
+      "minimum_priority": 3,
+      "play_sound_when_done": false,
+      "quick_add_magic_mode": "todoist"
+     }
+    }
+   }
+  ],
+  "save the preferences again": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "before": {
+      "color_schema": "dark",
+      "default_view": "kanban",
+      "minimum_priority": 3,
+      "play_sound_when_done": false,
+      "quick_add_magic_mode": "todoist"
+     },
+     "after": {
+      "color_schema": "dark",
+      "default_view": "kanban",
+      "minimum_priority": 3,
+      "play_sound_when_done": false,
+      "quick_add_magic_mode": "todoist"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "before": {
+      "color_schema": "dark",
+      "default_view": "kanban",
+      "minimum_priority": 3,
+      "play_sound_when_done": false,
+      "quick_add_magic_mode": "todoist"
+     },
+     "after": {
+      "color_schema": "dark",
+      "default_view": "kanban",
+      "minimum_priority": 3,
+      "play_sound_when_done": false,
+      "quick_add_magic_mode": "todoist"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "before": {
+      "color_schema": "dark",
+      "default_view": "kanban",
+      "minimum_priority": 3,
+      "play_sound_when_done": false,
+      "quick_add_magic_mode": "todoist"
+     },
+     "after": {
+      "color_schema": "dark",
+      "default_view": "kanban",
+      "minimum_priority": 3,
+      "play_sound_when_done": false,
+      "quick_add_magic_mode": "todoist"
+     }
+    }
+   }
+  ],
+  "other week start": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "user.settings.week_start": [
+      1,
+      0
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "before": {
+      "color_schema": "dark",
+      "default_view": "kanban",
+      "minimum_priority": 3,
+      "play_sound_when_done": false,
+      "quick_add_magic_mode": "todoist"
+     },
+     "after": {
+      "color_schema": "dark",
+      "default_view": "kanban",
+      "minimum_priority": 3,
+      "play_sound_when_done": false,
+      "quick_add_magic_mode": "todoist"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "user.settings.week_start": [
+      1,
+      0
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "before": {
+      "color_schema": "dark",
+      "default_view": "kanban",
+      "minimum_priority": 3,
+      "play_sound_when_done": false,
+      "quick_add_magic_mode": "todoist"
+     },
+     "after": {
+      "color_schema": "dark",
+      "default_view": "kanban",
+      "minimum_priority": 3,
+      "play_sound_when_done": false,
+      "quick_add_magic_mode": "todoist"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "user.settings.week_start": [
+      1,
+      0
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "before": {
+      "color_schema": "dark",
+      "default_view": "kanban",
+      "minimum_priority": 3,
+      "play_sound_when_done": false,
+      "quick_add_magic_mode": "todoist"
+     },
+     "after": {
+      "color_schema": "dark",
+      "default_view": "kanban",
+      "minimum_priority": 3,
+      "play_sound_when_done": false,
+      "quick_add_magic_mode": "todoist"
+     }
+    }
+   }
+  ]
+ },
+ "F": {
+  "none": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "done": false,
+      "shown": true
+     },
+     "doing": {
+      "done": false,
+      "shown": true
+     },
+     "h": {
+      "done": true,
+      "shown": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "done": false,
+      "shown": true
+     },
+     "doing": {
+      "done": false,
+      "shown": true
+     },
+     "h": {
+      "done": true,
+      "shown": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "done": false,
+      "shown": true
+     },
+     "doing": {
+      "done": false,
+      "shown": true
+     },
+     "h": {
+      "done": true,
+      "shown": true
+     }
+    }
+   }
+  ],
+  "restart": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "done": false,
+      "shown": true
+     },
+     "doing": {
+      "done": false,
+      "shown": true
+     },
+     "h": {
+      "done": true,
+      "shown": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "done": false,
+      "shown": true
+     },
+     "doing": {
+      "done": false,
+      "shown": true
+     },
+     "h": {
+      "done": true,
+      "shown": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "done": false,
+      "shown": true
+     },
+     "doing": {
+      "done": false,
+      "shown": true
+     },
+     "h": {
+      "done": true,
+      "shown": true
+     }
+    }
+   }
+  ],
+  "newer": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "done": false,
+      "shown": true
+     },
+     "doing": {
+      "done": false,
+      "shown": true
+     },
+     "h": {
+      "done": true,
+      "shown": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "done": false,
+      "shown": true
+     },
+     "doing": {
+      "done": false,
+      "shown": true
+     },
+     "h": {
+      "done": true,
+      "shown": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "done": false,
+      "shown": true
+     },
+     "doing": {
+      "done": false,
+      "shown": true
+     },
+     "h": {
+      "done": true,
+      "shown": true
+     }
+    }
+   }
+  ],
+  "done column=Shipped": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].done_bucket_id": [
+      6,
+      7
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "done": true,
+      "shown": true
+     },
+     "doing": {
+      "done": false,
+      "shown": true
+     },
+     "h": {
+      "done": true,
+      "shown": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].done_bucket_id": [
+      6,
+      7
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "done": true,
+      "shown": true
+     },
+     "doing": {
+      "done": false,
+      "shown": true
+     },
+     "h": {
+      "done": true,
+      "shown": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].done_bucket_id": [
+      6,
+      7
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "done": true,
+      "shown": true
+     },
+     "doing": {
+      "done": false,
+      "shown": true
+     },
+     "h": {
+      "done": true,
+      "shown": true
+     }
+    }
+   }
+  ],
+  "done column=Shipped+newer": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].done_bucket_id": [
+      6,
+      7
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "done": true,
+      "shown": true
+     },
+     "doing": {
+      "done": false,
+      "shown": true
+     },
+     "h": {
+      "done": true,
+      "shown": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].done_bucket_id": [
+      6,
+      7
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "done": true,
+      "shown": true
+     },
+     "doing": {
+      "done": false,
+      "shown": true
+     },
+     "h": {
+      "done": true,
+      "shown": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].done_bucket_id": [
+      6,
+      7
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "done": true,
+      "shown": true
+     },
+     "doing": {
+      "done": false,
+      "shown": true
+     },
+     "h": {
+      "done": true,
+      "shown": true
+     }
+    }
+   }
+  ],
+  "done column=0": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].done_bucket_id": [
+      6,
+      0
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "done": false,
+      "shown": true
+     },
+     "doing": {
+      "done": false,
+      "shown": true
+     },
+     "h": {
+      "done": true,
+      "shown": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].done_bucket_id": [
+      6,
+      0
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "done": false,
+      "shown": true
+     },
+     "doing": {
+      "done": false,
+      "shown": true
+     },
+     "h": {
+      "done": true,
+      "shown": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[8].done_bucket_id": [
+      6,
+      0
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "done": false,
+      "shown": true
+     },
+     "doing": {
+      "done": false,
+      "shown": true
+     },
+     "h": {
+      "done": true,
+      "shown": true
+     }
+    }
+   }
+  ],
+  "tick one card by hand": [
+   {
+    "ok": true,
+    "content": {
+     "task[2].done": [
+      false,
+      true
+     ],
+     "task[2].done_at": [
+      "not set",
+      "2026-12-16T15:00:00+00:00"
+     ]
+    },
+    "undeclared": {},
+    "diff": {
+     "project[2].view[5].shown": [
+      [
+       4,
+       3,
+       2,
+       1
+      ],
+      [
+       4,
+       3,
+       1
+      ]
+     ],
+     "project[2].view[8].column[4].cards": [
+      [
+       4,
+       3,
+       2
+      ],
+      [
+       4,
+       3
+      ]
+     ],
+     "project[2].view[8].column[6].cards": [
+      [],
+      [
+       2
+      ]
+     ],
+     "task[2].done": [
+      false,
+      true
+     ],
+     "task[2].done_at": [
+      "not set",
+      "2026-12-16T15:00:00+00:00"
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "done": false,
+      "shown": true
+     },
+     "doing": {
+      "done": false,
+      "shown": true
+     },
+     "h": {
+      "done": true,
+      "shown": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {
+     "task[2].done": [
+      false,
+      true
+     ],
+     "task[2].done_at": [
+      "not set",
+      "2026-12-16T15:00:00+00:00"
+     ]
+    },
+    "undeclared": {},
+    "diff": {
+     "project[2].view[5].shown": [
+      [
+       4,
+       3,
+       2,
+       1
+      ],
+      [
+       4,
+       3,
+       1
+      ]
+     ],
+     "project[2].view[8].column[4].cards": [
+      [
+       4,
+       3,
+       2
+      ],
+      [
+       4,
+       3
+      ]
+     ],
+     "project[2].view[8].column[6].cards": [
+      [],
+      [
+       2
+      ]
+     ],
+     "task[2].done": [
+      false,
+      true
+     ],
+     "task[2].done_at": [
+      "not set",
+      "2026-12-16T15:00:00+00:00"
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "done": false,
+      "shown": true
+     },
+     "doing": {
+      "done": false,
+      "shown": true
+     },
+     "h": {
+      "done": true,
+      "shown": true
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {
+     "task[2].done": [
+      false,
+      true
+     ],
+     "task[2].done_at": [
+      "not set",
+      "2026-12-16T15:00:00+00:00"
+     ]
+    },
+    "undeclared": {},
+    "diff": {
+     "project[2].view[5].shown": [
+      [
+       4,
+       3,
+       2,
+       1
+      ],
+      [
+       4,
+       3,
+       1
+      ]
+     ],
+     "project[2].view[8].column[4].cards": [
+      [
+       4,
+       3,
+       2
+      ],
+      [
+       4,
+       3
+      ]
+     ],
+     "project[2].view[8].column[6].cards": [
+      [],
+      [
+       2
+      ]
+     ],
+     "task[2].done": [
+      false,
+      true
+     ],
+     "task[2].done_at": [
+      "not set",
+      "2026-12-16T15:00:00+00:00"
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "done": false,
+      "shown": true
+     },
+     "doing": {
+      "done": false,
+      "shown": true
+     },
+     "h": {
+      "done": true,
+      "shown": true
+     }
+    }
+   }
+  ]
+ },
+ "H": {
+  "none": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-15T10:00:00-04:00",
+      "want": "2027-03-15T09:00:00-04:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-16T14:00:00Z"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-15T10:00:00-04:00",
+      "want": "2027-03-15T09:00:00-04:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-16T14:00:00Z"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-15T10:00:00-04:00",
+      "want": "2027-03-15T09:00:00-04:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-16T14:00:00Z"
+     }
+    }
+   }
+  ],
+  "restart": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-15T10:00:00-04:00",
+      "want": "2027-03-15T09:00:00-04:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-16T14:00:00Z"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-15T10:00:00-04:00",
+      "want": "2027-03-15T09:00:00-04:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-16T14:00:00Z"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-15T10:00:00-04:00",
+      "want": "2027-03-15T09:00:00-04:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-16T14:00:00Z"
+     }
+    }
+   }
+  ],
+  "newer": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-15T10:00:00-04:00",
+      "want": "2027-03-15T09:00:00-04:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-16T14:00:00Z"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-15T10:00:00-04:00",
+      "want": "2027-03-15T09:00:00-04:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-16T14:00:00Z"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-15T10:00:00-04:00",
+      "want": "2027-03-15T09:00:00-04:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-16T14:00:00Z"
+     }
+    }
+   }
+  ],
+  "server zone=NY": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "got": "2027-03-15T09:00:00-04:00",
+      "want": "2027-03-15T09:00:00-04:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-16T09:00:00-05:00"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "got": "2027-03-15T09:00:00-04:00",
+      "want": "2027-03-15T09:00:00-04:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-16T09:00:00-05:00"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "got": "2027-03-15T09:00:00-04:00",
+      "want": "2027-03-15T09:00:00-04:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-16T09:00:00-05:00"
+     }
+    }
+   }
+  ],
+  "server zone=NY+newer": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "got": "2027-03-15T09:00:00-04:00",
+      "want": "2027-03-15T09:00:00-04:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-16T09:00:00-05:00"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "got": "2027-03-15T09:00:00-04:00",
+      "want": "2027-03-15T09:00:00-04:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-16T09:00:00-05:00"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "got": "2027-03-15T09:00:00-04:00",
+      "want": "2027-03-15T09:00:00-04:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-16T09:00:00-05:00"
+     }
+    }
+   }
+  ],
+  "profile zone=GMT": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "user.settings.timezone": [
+      "America/New_York",
+      "GMT"
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-15T10:00:00-04:00",
+      "want": "2027-03-15T09:00:00-04:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-16T14:00:00Z"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "user.settings.timezone": [
+      "America/New_York",
+      "GMT"
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-15T10:00:00-04:00",
+      "want": "2027-03-15T09:00:00-04:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-16T14:00:00Z"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "user.settings.timezone": [
+      "America/New_York",
+      "GMT"
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-15T10:00:00-04:00",
+      "want": "2027-03-15T09:00:00-04:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-16T14:00:00Z"
+     }
+    }
+   }
+  ],
+  "every 28 days instead": [
+   {
+    "ok": true,
+    "content": {
+     "task[1].repeat_after": [
+      0,
+      2419200
+     ],
+     "task[1].repeat_mode": [
+      1,
+      0
+     ]
+    },
+    "undeclared": {},
+    "diff": {
+     "task[1].repeat_after": [
+      0,
+      2419200
+     ],
+     "task[1].repeat_mode": [
+      1,
+      0
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-15T10:00:00-04:00",
+      "want": "2027-03-15T09:00:00-04:00",
+      "rule": false
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-16T14:00:00Z"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {
+     "task[1].repeat_after": [
+      0,
+      2419200
+     ],
+     "task[1].repeat_mode": [
+      1,
+      0
+     ]
+    },
+    "undeclared": {},
+    "diff": {
+     "task[1].repeat_after": [
+      0,
+      2419200
+     ],
+     "task[1].repeat_mode": [
+      1,
+      0
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-15T10:00:00-04:00",
+      "want": "2027-03-15T09:00:00-04:00",
+      "rule": false
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-16T14:00:00Z"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {
+     "task[1].repeat_after": [
+      0,
+      2419200
+     ],
+     "task[1].repeat_mode": [
+      1,
+      0
+     ]
+    },
+    "undeclared": {},
+    "diff": {
+     "task[1].repeat_after": [
+      0,
+      2419200
+     ],
+     "task[1].repeat_mode": [
+      1,
+      0
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-15T10:00:00-04:00",
+      "want": "2027-03-15T09:00:00-04:00",
+      "rule": false
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-16T14:00:00Z"
+     }
+    }
+   }
+  ],
+  "due date a day earlier": [
+   {
+    "ok": true,
+    "content": {
+     "task[1].due_date": [
+      "2027-02-15T14:00:00+00:00",
+      "2027-02-14T14:00:00+00:00"
+     ]
+    },
+    "undeclared": {},
+    "diff": {
+     "task[1].due_date": [
+      "2027-02-15T14:00:00+00:00",
+      "2027-02-14T14:00:00+00:00"
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-14T10:00:00-04:00",
+      "want": "2027-03-15T09:00:00-04:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-16T14:00:00Z"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {
+     "task[1].due_date": [
+      "2027-02-15T14:00:00+00:00",
+      "2027-02-14T14:00:00+00:00"
+     ]
+    },
+    "undeclared": {},
+    "diff": {
+     "task[1].due_date": [
+      "2027-02-15T14:00:00+00:00",
+      "2027-02-14T14:00:00+00:00"
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-14T10:00:00-04:00",
+      "want": "2027-03-15T09:00:00-04:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-16T14:00:00Z"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {
+     "task[1].due_date": [
+      "2027-02-15T14:00:00+00:00",
+      "2027-02-14T14:00:00+00:00"
+     ]
+    },
+    "undeclared": {},
+    "diff": {
+     "task[1].due_date": [
+      "2027-02-15T14:00:00+00:00",
+      "2027-02-14T14:00:00+00:00"
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-14T10:00:00-04:00",
+      "want": "2027-03-15T09:00:00-04:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-16T14:00:00Z"
+     }
+    }
+   }
+  ]
+ },
+ "E": {
+  "none": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-03T09:00:00-05:00",
+      "want": "2027-02-28T09:00:00-05:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-01T14:00:00Z"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-03T09:00:00-05:00",
+      "want": "2027-02-28T09:00:00-05:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-01T14:00:00Z"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-03T09:00:00-05:00",
+      "want": "2027-02-28T09:00:00-05:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-01T14:00:00Z"
+     }
+    }
+   }
+  ],
+  "restart": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-03T09:00:00-05:00",
+      "want": "2027-02-28T09:00:00-05:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-01T14:00:00Z"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-03T09:00:00-05:00",
+      "want": "2027-02-28T09:00:00-05:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-01T14:00:00Z"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-03T09:00:00-05:00",
+      "want": "2027-02-28T09:00:00-05:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-01T14:00:00Z"
+     }
+    }
+   }
+  ],
+  "newer": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-03T09:00:00-05:00",
+      "want": "2027-02-28T09:00:00-05:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-01T14:00:00Z"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-03T09:00:00-05:00",
+      "want": "2027-02-28T09:00:00-05:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-01T14:00:00Z"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-03T09:00:00-05:00",
+      "want": "2027-02-28T09:00:00-05:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-01T14:00:00Z"
+     }
+    }
+   }
+  ],
+  "server zone=NY": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-03T09:00:00-05:00",
+      "want": "2027-02-28T09:00:00-05:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-01T09:00:00-05:00"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-03T09:00:00-05:00",
+      "want": "2027-02-28T09:00:00-05:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-01T09:00:00-05:00"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-03T09:00:00-05:00",
+      "want": "2027-02-28T09:00:00-05:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-01T09:00:00-05:00"
+     }
+    }
+   }
+  ],
+  "server zone=NY+newer": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-03T09:00:00-05:00",
+      "want": "2027-02-28T09:00:00-05:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-01T09:00:00-05:00"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-03T09:00:00-05:00",
+      "want": "2027-02-28T09:00:00-05:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-01T09:00:00-05:00"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-03T09:00:00-05:00",
+      "want": "2027-02-28T09:00:00-05:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-01T09:00:00-05:00"
+     }
+    }
+   }
+  ],
+  "profile zone=GMT": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "user.settings.timezone": [
+      "America/New_York",
+      "GMT"
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-03T09:00:00-05:00",
+      "want": "2027-02-28T09:00:00-05:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-01T14:00:00Z"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "user.settings.timezone": [
+      "America/New_York",
+      "GMT"
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-03T09:00:00-05:00",
+      "want": "2027-02-28T09:00:00-05:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-01T14:00:00Z"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "user.settings.timezone": [
+      "America/New_York",
+      "GMT"
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-03T09:00:00-05:00",
+      "want": "2027-02-28T09:00:00-05:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-01T14:00:00Z"
+     }
+    }
+   }
+  ],
+  "every 28 days instead": [
+   {
+    "ok": true,
+    "content": {
+     "task[1].repeat_after": [
+      0,
+      2419200
+     ],
+     "task[1].repeat_mode": [
+      1,
+      0
+     ]
+    },
+    "undeclared": {},
+    "diff": {
+     "task[1].repeat_after": [
+      0,
+      2419200
+     ],
+     "task[1].repeat_mode": [
+      1,
+      0
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "got": "2027-02-28T09:00:00-05:00",
+      "want": "2027-02-28T09:00:00-05:00",
+      "rule": false
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-01T14:00:00Z"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {
+     "task[1].repeat_after": [
+      0,
+      2419200
+     ],
+     "task[1].repeat_mode": [
+      1,
+      0
+     ]
+    },
+    "undeclared": {},
+    "diff": {
+     "task[1].repeat_after": [
+      0,
+      2419200
+     ],
+     "task[1].repeat_mode": [
+      1,
+      0
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "got": "2027-02-28T09:00:00-05:00",
+      "want": "2027-02-28T09:00:00-05:00",
+      "rule": false
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-01T14:00:00Z"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {
+     "task[1].repeat_after": [
+      0,
+      2419200
+     ],
+     "task[1].repeat_mode": [
+      1,
+      0
+     ]
+    },
+    "undeclared": {},
+    "diff": {
+     "task[1].repeat_after": [
+      0,
+      2419200
+     ],
+     "task[1].repeat_mode": [
+      1,
+      0
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": false,
+      "got": "2027-02-28T09:00:00-05:00",
+      "want": "2027-02-28T09:00:00-05:00",
+      "rule": false
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-01T14:00:00Z"
+     }
+    }
+   }
+  ],
+  "due date a day earlier": [
+   {
+    "ok": true,
+    "content": {
+     "task[1].due_date": [
+      "2027-01-31T14:00:00+00:00",
+      "2027-01-30T14:00:00+00:00"
+     ]
+    },
+    "undeclared": {},
+    "diff": {
+     "task[1].due_date": [
+      "2027-01-31T14:00:00+00:00",
+      "2027-01-30T14:00:00+00:00"
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-02T09:00:00-05:00",
+      "want": "2027-02-28T09:00:00-05:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-01T14:00:00Z"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {
+     "task[1].due_date": [
+      "2027-01-31T14:00:00+00:00",
+      "2027-01-30T14:00:00+00:00"
+     ]
+    },
+    "undeclared": {},
+    "diff": {
+     "task[1].due_date": [
+      "2027-01-31T14:00:00+00:00",
+      "2027-01-30T14:00:00+00:00"
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-02T09:00:00-05:00",
+      "want": "2027-02-28T09:00:00-05:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-01T14:00:00Z"
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {
+     "task[1].due_date": [
+      "2027-01-31T14:00:00+00:00",
+      "2027-01-30T14:00:00+00:00"
+     ]
+    },
+    "undeclared": {},
+    "diff": {
+     "task[1].due_date": [
+      "2027-01-31T14:00:00+00:00",
+      "2027-01-30T14:00:00+00:00"
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "got": "2027-03-02T09:00:00-05:00",
+      "want": "2027-02-28T09:00:00-05:00",
+      "rule": true
+     },
+     "h": {
+      "ok": true,
+      "got": "2027-02-01T14:00:00Z"
+     }
+    }
+   }
+  ]
+ },
+ "G": {
+  "none": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "ids": {
+      "1": "Scan the passport",
+      "2": "Sign the lease",
+      "4": "File the receipts",
+      "5": "Call the bank"
+     },
+     "shown": [
+      5,
+      4,
+      2,
+      1
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "ids": {
+      "1": "Scan the passport",
+      "2": "Sign the lease",
+      "4": "File the receipts",
+      "5": "Call the bank"
+     },
+     "shown": [
+      5,
+      4,
+      2,
+      1
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "ids": {
+      "1": "Scan the passport",
+      "2": "Sign the lease",
+      "4": "File the receipts",
+      "5": "Call the bank"
+     },
+     "shown": [
+      5,
+      4,
+      2,
+      1
+     ]
+    }
+   }
+  ],
+  "restart": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "ids": {
+      "1": "Scan the passport",
+      "2": "Sign the lease",
+      "4": "File the receipts",
+      "5": "Call the bank"
+     },
+     "shown": [
+      5,
+      4,
+      2,
+      1
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "ids": {
+      "1": "Scan the passport",
+      "2": "Sign the lease",
+      "4": "File the receipts",
+      "5": "Call the bank"
+     },
+     "shown": [
+      5,
+      4,
+      2,
+      1
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "ids": {
+      "1": "Scan the passport",
+      "2": "Sign the lease",
+      "4": "File the receipts",
+      "5": "Call the bank"
+     },
+     "shown": [
+      5,
+      4,
+      2,
+      1
+     ]
+    }
+   }
+  ],
+  "newer": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "ids": {
+      "1": "Scan the passport",
+      "2": "Sign the lease",
+      "4": "File the receipts",
+      "5": "Call the bank"
+     },
+     "shown": [
+      5,
+      4,
+      2,
+      1
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "ids": {
+      "1": "Scan the passport",
+      "2": "Sign the lease",
+      "4": "File the receipts",
+      "5": "Call the bank"
+     },
+     "shown": [
+      5,
+      4,
+      2,
+      1
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "ids": {
+      "1": "Scan the passport",
+      "2": "Sign the lease",
+      "4": "File the receipts",
+      "5": "Call the bank"
+     },
+     "shown": [
+      5,
+      4,
+      2,
+      1
+     ]
+    }
+   }
+  ],
+  "create it again": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[5].shown": [
+      [
+       5,
+       4,
+       2,
+       1
+      ],
+      [
+       6,
+       5,
+       4,
+       2,
+       1
+      ]
+     ],
+     "project[2].view[6].shown": [
+      [
+       5,
+       4,
+       2,
+       1
+      ],
+      [
+       6,
+       5,
+       4,
+       2,
+       1
+      ]
+     ],
+     "project[2].view[7].shown": [
+      [
+       5,
+       4,
+       2,
+       1
+      ],
+      [
+       6,
+       5,
+       4,
+       2,
+       1
+      ]
+     ],
+     "project[2].view[8].column[4].cards": [
+      [
+       5,
+       4,
+       2,
+       1
+      ],
+      [
+       6,
+       5,
+       4,
+       2,
+       1
+      ]
+     ],
+     "task[6].assignees": [
+      "<absent>",
+      null
+     ],
+     "task[6].attachments": [
+      "<absent>",
+      null
+     ],
+     "task[6].comments": [
+      "<absent>",
+      []
+     ],
+     "task[6].cover_image_attachment_id": [
+      "<absent>",
+      0
+     ],
+     "task[6].created": [
+      "<absent>",
+      "2026-12-16T15:00:00+00:00"
+     ],
+     "task[6].created_by": [
+      "<absent>",
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:01+00:00"
+      }
+     ],
+     "task[6].description": [
+      "<absent>",
+      ""
+     ],
+     "task[6].done": [
+      "<absent>",
+      false
+     ],
+     "task[6].done_at": [
+      "<absent>",
+      "not set"
+     ],
+     "task[6].due_date": [
+      "<absent>",
+      "not set"
+     ],
+     "task[6].end_date": [
+      "<absent>",
+      "not set"
+     ],
+     "task[6].hex_color": [
+      "<absent>",
+      ""
+     ],
+     "task[6].id": [
+      "<absent>",
+      6
+     ],
+     "task[6].index": [
+      "<absent>",
+      6
+     ],
+     "task[6].is_favorite": [
+      "<absent>",
+      false
+     ],
+     "task[6].labels": [
+      "<absent>",
+      null
+     ],
+     "task[6].percent_done": [
+      "<absent>",
+      0
+     ],
+     "task[6].priority": [
+      "<absent>",
+      0
+     ],
+     "task[6].project_id": [
+      "<absent>",
+      2
+     ],
+     "task[6].reactions": [
+      "<absent>",
+      null
+     ],
+     "task[6].related_tasks": [
+      "<absent>",
+      {}
+     ],
+     "task[6].reminders": [
+      "<absent>",
+      null
+     ],
+     "task[6].repeat_after": [
+      "<absent>",
+      0
+     ],
+     "task[6].repeat_mode": [
+      "<absent>",
+      0
+     ],
+     "task[6].start_date": [
+      "<absent>",
+      "not set"
+     ],
+     "task[6].title": [
+      "<absent>",
+      "Renew the insurance"
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "ids": {
+      "1": "Scan the passport",
+      "2": "Sign the lease",
+      "4": "File the receipts",
+      "5": "Call the bank",
+      "6": "Renew the insurance"
+     },
+     "shown": [
+      6,
+      5,
+      4,
+      2,
+      1
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[5].shown": [
+      [
+       5,
+       4,
+       2,
+       1
+      ],
+      [
+       6,
+       5,
+       4,
+       2,
+       1
+      ]
+     ],
+     "project[2].view[6].shown": [
+      [
+       5,
+       4,
+       2,
+       1
+      ],
+      [
+       6,
+       5,
+       4,
+       2,
+       1
+      ]
+     ],
+     "project[2].view[7].shown": [
+      [
+       5,
+       4,
+       2,
+       1
+      ],
+      [
+       6,
+       5,
+       4,
+       2,
+       1
+      ]
+     ],
+     "project[2].view[8].column[4].cards": [
+      [
+       5,
+       4,
+       2,
+       1
+      ],
+      [
+       6,
+       5,
+       4,
+       2,
+       1
+      ]
+     ],
+     "task[6].assignees": [
+      "<absent>",
+      null
+     ],
+     "task[6].attachments": [
+      "<absent>",
+      null
+     ],
+     "task[6].comments": [
+      "<absent>",
+      []
+     ],
+     "task[6].cover_image_attachment_id": [
+      "<absent>",
+      0
+     ],
+     "task[6].created": [
+      "<absent>",
+      "2026-12-16T15:00:01+00:00"
+     ],
+     "task[6].created_by": [
+      "<absent>",
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      }
+     ],
+     "task[6].description": [
+      "<absent>",
+      ""
+     ],
+     "task[6].done": [
+      "<absent>",
+      false
+     ],
+     "task[6].done_at": [
+      "<absent>",
+      "not set"
+     ],
+     "task[6].due_date": [
+      "<absent>",
+      "not set"
+     ],
+     "task[6].end_date": [
+      "<absent>",
+      "not set"
+     ],
+     "task[6].hex_color": [
+      "<absent>",
+      ""
+     ],
+     "task[6].id": [
+      "<absent>",
+      6
+     ],
+     "task[6].index": [
+      "<absent>",
+      6
+     ],
+     "task[6].is_favorite": [
+      "<absent>",
+      false
+     ],
+     "task[6].labels": [
+      "<absent>",
+      null
+     ],
+     "task[6].percent_done": [
+      "<absent>",
+      0
+     ],
+     "task[6].priority": [
+      "<absent>",
+      0
+     ],
+     "task[6].project_id": [
+      "<absent>",
+      2
+     ],
+     "task[6].reactions": [
+      "<absent>",
+      null
+     ],
+     "task[6].related_tasks": [
+      "<absent>",
+      {}
+     ],
+     "task[6].reminders": [
+      "<absent>",
+      null
+     ],
+     "task[6].repeat_after": [
+      "<absent>",
+      0
+     ],
+     "task[6].repeat_mode": [
+      "<absent>",
+      0
+     ],
+     "task[6].start_date": [
+      "<absent>",
+      "not set"
+     ],
+     "task[6].title": [
+      "<absent>",
+      "Renew the insurance"
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "ids": {
+      "1": "Scan the passport",
+      "2": "Sign the lease",
+      "4": "File the receipts",
+      "5": "Call the bank",
+      "6": "Renew the insurance"
+     },
+     "shown": [
+      6,
+      5,
+      4,
+      2,
+      1
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[5].shown": [
+      [
+       5,
+       4,
+       2,
+       1
+      ],
+      [
+       6,
+       5,
+       4,
+       2,
+       1
+      ]
+     ],
+     "project[2].view[6].shown": [
+      [
+       5,
+       4,
+       2,
+       1
+      ],
+      [
+       6,
+       5,
+       4,
+       2,
+       1
+      ]
+     ],
+     "project[2].view[7].shown": [
+      [
+       5,
+       4,
+       2,
+       1
+      ],
+      [
+       6,
+       5,
+       4,
+       2,
+       1
+      ]
+     ],
+     "project[2].view[8].column[4].cards": [
+      [
+       5,
+       4,
+       2,
+       1
+      ],
+      [
+       6,
+       5,
+       4,
+       2,
+       1
+      ]
+     ],
+     "task[6].assignees": [
+      "<absent>",
+      null
+     ],
+     "task[6].attachments": [
+      "<absent>",
+      null
+     ],
+     "task[6].comments": [
+      "<absent>",
+      []
+     ],
+     "task[6].cover_image_attachment_id": [
+      "<absent>",
+      0
+     ],
+     "task[6].created": [
+      "<absent>",
+      "2026-12-16T15:00:00+00:00"
+     ],
+     "task[6].created_by": [
+      "<absent>",
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      }
+     ],
+     "task[6].description": [
+      "<absent>",
+      ""
+     ],
+     "task[6].done": [
+      "<absent>",
+      false
+     ],
+     "task[6].done_at": [
+      "<absent>",
+      "not set"
+     ],
+     "task[6].due_date": [
+      "<absent>",
+      "not set"
+     ],
+     "task[6].end_date": [
+      "<absent>",
+      "not set"
+     ],
+     "task[6].hex_color": [
+      "<absent>",
+      ""
+     ],
+     "task[6].id": [
+      "<absent>",
+      6
+     ],
+     "task[6].index": [
+      "<absent>",
+      6
+     ],
+     "task[6].is_favorite": [
+      "<absent>",
+      false
+     ],
+     "task[6].labels": [
+      "<absent>",
+      null
+     ],
+     "task[6].percent_done": [
+      "<absent>",
+      0
+     ],
+     "task[6].priority": [
+      "<absent>",
+      0
+     ],
+     "task[6].project_id": [
+      "<absent>",
+      2
+     ],
+     "task[6].reactions": [
+      "<absent>",
+      null
+     ],
+     "task[6].related_tasks": [
+      "<absent>",
+      {}
+     ],
+     "task[6].reminders": [
+      "<absent>",
+      null
+     ],
+     "task[6].repeat_after": [
+      "<absent>",
+      0
+     ],
+     "task[6].repeat_mode": [
+      "<absent>",
+      0
+     ],
+     "task[6].start_date": [
+      "<absent>",
+      "not set"
+     ],
+     "task[6].title": [
+      "<absent>",
+      "Renew the insurance"
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "ids": {
+      "1": "Scan the passport",
+      "2": "Sign the lease",
+      "4": "File the receipts",
+      "5": "Call the bank",
+      "6": "Renew the insurance"
+     },
+     "shown": [
+      6,
+      5,
+      4,
+      2,
+      1
+     ]
+    }
+   }
+  ],
+  "clear the view filter": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[5].filter": [
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "done = false",
+       "filter_include_nulls": false
+      },
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "",
+       "filter_include_nulls": false
+      }
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "ids": {
+      "1": "Scan the passport",
+      "2": "Sign the lease",
+      "4": "File the receipts",
+      "5": "Call the bank"
+     },
+     "shown": [
+      5,
+      4,
+      2,
+      1
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[5].filter": [
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "done = false",
+       "filter_include_nulls": false
+      },
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "",
+       "filter_include_nulls": false
+      }
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "ids": {
+      "1": "Scan the passport",
+      "2": "Sign the lease",
+      "4": "File the receipts",
+      "5": "Call the bank"
+     },
+     "shown": [
+      5,
+      4,
+      2,
+      1
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[5].filter": [
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "done = false",
+       "filter_include_nulls": false
+      },
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "",
+       "filter_include_nulls": false
+      }
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "ids": {
+      "1": "Scan the passport",
+      "2": "Sign the lease",
+      "4": "File the receipts",
+      "5": "Call the bank"
+     },
+     "shown": [
+      5,
+      4,
+      2,
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "N1": {
+  "none": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ]
+    }
+   }
+  ],
+  "restart": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ]
+    }
+   }
+  ],
+  "newer": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].shown": [
+      [
+       1
+      ],
+      [
+       1,
+       3,
+       4
+      ]
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Clean the shed",
+      "Order seeds",
+      "Sharpen the shears"
+     ],
+     "second": [
+      "Clean the shed",
+      "Mend the gate",
+      "Order seeds",
+      "Sharpen the shears"
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].shown": [
+      [
+       1
+      ],
+      [
+       1,
+       3,
+       4
+      ]
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Clean the shed",
+      "Order seeds",
+      "Sharpen the shears"
+     ],
+     "second": [
+      "Clean the shed",
+      "Mend the gate",
+      "Order seeds",
+      "Sharpen the shears"
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].shown": [
+      [
+       1
+      ],
+      [
+       1,
+       3,
+       4
+      ]
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Clean the shed",
+      "Order seeds",
+      "Sharpen the shears"
+     ],
+     "second": [
+      "Clean the shed",
+      "Mend the gate",
+      "Order seeds",
+      "Sharpen the shears"
+     ]
+    }
+   }
+  ],
+  "no filter text": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].filter": [
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": true
+      },
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "",
+       "filter_include_nulls": true
+      }
+     ],
+     "project[2].view[9].shown": [
+      [
+       1
+      ],
+      [
+       1,
+       2,
+       3,
+       4
+      ]
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Clean the shed",
+      "Order seeds",
+      "Prune the hedge",
+      "Sharpen the shears"
+     ],
+     "second": [
+      "Clean the shed",
+      "Mend the gate",
+      "Order seeds",
+      "Prune the hedge",
+      "Sharpen the shears"
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].filter": [
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": true
+      },
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "",
+       "filter_include_nulls": true
+      }
+     ],
+     "project[2].view[9].shown": [
+      [
+       1
+      ],
+      [
+       1,
+       2,
+       3,
+       4
+      ]
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Clean the shed",
+      "Order seeds",
+      "Prune the hedge",
+      "Sharpen the shears"
+     ],
+     "second": [
+      "Clean the shed",
+      "Mend the gate",
+      "Order seeds",
+      "Prune the hedge",
+      "Sharpen the shears"
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].filter": [
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": true
+      },
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "",
+       "filter_include_nulls": true
+      }
+     ],
+     "project[2].view[9].shown": [
+      [
+       1
+      ],
+      [
+       1,
+       2,
+       3,
+       4
+      ]
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Clean the shed",
+      "Order seeds",
+      "Prune the hedge",
+      "Sharpen the shears"
+     ],
+     "second": [
+      "Clean the shed",
+      "Mend the gate",
+      "Order seeds",
+      "Prune the hedge",
+      "Sharpen the shears"
+     ]
+    }
+   }
+  ]
+ },
+ "N2": {
+  "none": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ]
+    }
+   }
+  ],
+  "restart": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ]
+    }
+   }
+  ],
+  "newer": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ]
+    }
+   }
+  ],
+  "no filter text": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].filter": [
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": false
+      },
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "",
+       "filter_include_nulls": false
+      }
+     ],
+     "project[2].view[9].shown": [
+      [
+       1
+      ],
+      [
+       1,
+       2,
+       3,
+       4
+      ]
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Clean the shed",
+      "Order seeds",
+      "Prune the hedge",
+      "Sharpen the shears"
+     ],
+     "second": [
+      "Clean the shed",
+      "Mend the gate",
+      "Order seeds",
+      "Prune the hedge",
+      "Sharpen the shears"
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].filter": [
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": false
+      },
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "",
+       "filter_include_nulls": false
+      }
+     ],
+     "project[2].view[9].shown": [
+      [
+       1
+      ],
+      [
+       1,
+       2,
+       3,
+       4
+      ]
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Clean the shed",
+      "Order seeds",
+      "Prune the hedge",
+      "Sharpen the shears"
+     ],
+     "second": [
+      "Clean the shed",
+      "Mend the gate",
+      "Order seeds",
+      "Prune the hedge",
+      "Sharpen the shears"
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].filter": [
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": false
+      },
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "",
+       "filter_include_nulls": false
+      }
+     ],
+     "project[2].view[9].shown": [
+      [
+       1
+      ],
+      [
+       1,
+       2,
+       3,
+       4
+      ]
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Clean the shed",
+      "Order seeds",
+      "Prune the hedge",
+      "Sharpen the shears"
+     ],
+     "second": [
+      "Clean the shed",
+      "Mend the gate",
+      "Order seeds",
+      "Prune the hedge",
+      "Sharpen the shears"
+     ]
+    }
+   }
+  ],
+  "include undated": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].filter": [
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": false
+      },
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": true
+      }
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].filter": [
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": false
+      },
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": true
+      }
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].filter": [
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": false
+      },
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": true
+      }
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ]
+    }
+   }
+  ],
+  "include undated+newer": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].filter": [
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": false
+      },
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": true
+      }
+     ],
+     "project[2].view[9].shown": [
+      [
+       1
+      ],
+      [
+       1,
+       3,
+       4
+      ]
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Clean the shed",
+      "Order seeds",
+      "Sharpen the shears"
+     ],
+     "second": [
+      "Clean the shed",
+      "Mend the gate",
+      "Order seeds",
+      "Sharpen the shears"
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].filter": [
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": false
+      },
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": true
+      }
+     ],
+     "project[2].view[9].shown": [
+      [
+       1
+      ],
+      [
+       1,
+       3,
+       4
+      ]
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Clean the shed",
+      "Order seeds",
+      "Sharpen the shears"
+     ],
+     "second": [
+      "Clean the shed",
+      "Mend the gate",
+      "Order seeds",
+      "Sharpen the shears"
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].filter": [
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": false
+      },
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": true
+      }
+     ],
+     "project[2].view[9].shown": [
+      [
+       1
+      ],
+      [
+       1,
+       3,
+       4
+      ]
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Clean the shed",
+      "Order seeds",
+      "Sharpen the shears"
+     ],
+     "second": [
+      "Clean the shed",
+      "Mend the gate",
+      "Order seeds",
+      "Sharpen the shears"
+     ]
+    }
+   }
+  ]
+ },
+ "N3": {
+  "none": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ]
+    }
+   }
+  ],
+  "restart": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ]
+    }
+   }
+  ],
+  "newer": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ]
+    }
+   }
+  ],
+  "no filter text": [
+   {
+    "ok": false,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ]
+    }
+   },
+   {
+    "ok": false,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ]
+    }
+   },
+   {
+    "ok": false,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ]
+    }
+   }
+  ],
+  "include undated": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "filter[1].filters": [
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": false
+      },
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": true
+      }
+     ],
+     "project[-2].view[10].shown": [
+      [
+       1
+      ],
+      [
+       1,
+       3,
+       4
+      ]
+     ],
+     "project[-2].view[11].shown": [
+      [
+       1
+      ],
+      [
+       1,
+       3,
+       4
+      ]
+     ],
+     "project[-2].view[12].column[7].cards": [
+      [
+       1
+      ],
+      [
+       1,
+       3,
+       4
+      ]
+     ],
+     "project[-2].view[9].shown": [
+      [
+       1
+      ],
+      [
+       1,
+       3,
+       4
+      ]
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Clean the shed",
+      "Order seeds",
+      "Sharpen the shears"
+     ],
+     "second": [
+      "Clean the shed",
+      "Mend the gate",
+      "Order seeds",
+      "Sharpen the shears"
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "filter[1].filters": [
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": false
+      },
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": true
+      }
+     ],
+     "project[-2].view[10].shown": [
+      [
+       1
+      ],
+      [
+       1,
+       3,
+       4
+      ]
+     ],
+     "project[-2].view[11].shown": [
+      [
+       1
+      ],
+      [
+       1,
+       3,
+       4
+      ]
+     ],
+     "project[-2].view[12].column[7].cards": [
+      [
+       1
+      ],
+      [
+       1,
+       3,
+       4
+      ]
+     ],
+     "project[-2].view[9].shown": [
+      [
+       1
+      ],
+      [
+       1,
+       3,
+       4
+      ]
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Clean the shed",
+      "Order seeds",
+      "Sharpen the shears"
+     ],
+     "second": [
+      "Clean the shed",
+      "Mend the gate",
+      "Order seeds",
+      "Sharpen the shears"
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "filter[1].filters": [
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": false
+      },
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": true
+      }
+     ],
+     "project[-2].view[10].shown": [
+      [
+       1
+      ],
+      [
+       1,
+       3,
+       4
+      ]
+     ],
+     "project[-2].view[11].shown": [
+      [
+       1
+      ],
+      [
+       1,
+       3,
+       4
+      ]
+     ],
+     "project[-2].view[12].column[7].cards": [
+      [
+       1
+      ],
+      [
+       1,
+       3,
+       4
+      ]
+     ],
+     "project[-2].view[9].shown": [
+      [
+       1
+      ],
+      [
+       1,
+       3,
+       4
+      ]
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Clean the shed",
+      "Order seeds",
+      "Sharpen the shears"
+     ],
+     "second": [
+      "Clean the shed",
+      "Mend the gate",
+      "Order seeds",
+      "Sharpen the shears"
+     ]
+    }
+   }
+  ],
+  "include undated+newer": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "filter[1].filters": [
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": false
+      },
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": true
+      }
+     ],
+     "project[-2].view[10].shown": [
+      [
+       1
+      ],
+      [
+       3,
+       4,
+       1
+      ]
+     ],
+     "project[-2].view[11].shown": [
+      [
+       1
+      ],
+      [
+       4,
+       3,
+       1
+      ]
+     ],
+     "project[-2].view[12].column[7].cards": [
+      [
+       1
+      ],
+      [
+       1,
+       3,
+       4
+      ]
+     ],
+     "project[-2].view[9].shown": [
+      [
+       1
+      ],
+      [
+       3,
+       4,
+       1
+      ]
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Clean the shed",
+      "Order seeds",
+      "Sharpen the shears"
+     ],
+     "second": [
+      "Clean the shed",
+      "Mend the gate",
+      "Order seeds",
+      "Sharpen the shears"
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "filter[1].filters": [
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": false
+      },
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": true
+      }
+     ],
+     "project[-2].view[10].shown": [
+      [
+       1
+      ],
+      [
+       3,
+       4,
+       1
+      ]
+     ],
+     "project[-2].view[11].shown": [
+      [
+       1
+      ],
+      [
+       3,
+       4,
+       1
+      ]
+     ],
+     "project[-2].view[12].column[7].cards": [
+      [
+       1
+      ],
+      [
+       1,
+       3,
+       4
+      ]
+     ],
+     "project[-2].view[9].shown": [
+      [
+       1
+      ],
+      [
+       4,
+       3,
+       1
+      ]
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Clean the shed",
+      "Order seeds",
+      "Sharpen the shears"
+     ],
+     "second": [
+      "Clean the shed",
+      "Mend the gate",
+      "Order seeds",
+      "Sharpen the shears"
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "filter[1].filters": [
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": false
+      },
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": true
+      }
+     ],
+     "project[-2].view[10].shown": [
+      [
+       1
+      ],
+      [
+       3,
+       4,
+       1
+      ]
+     ],
+     "project[-2].view[11].shown": [
+      [
+       1
+      ],
+      [
+       3,
+       4,
+       1
+      ]
+     ],
+     "project[-2].view[12].column[7].cards": [
+      [
+       1
+      ],
+      [
+       1,
+       3,
+       4
+      ]
+     ],
+     "project[-2].view[9].shown": [
+      [
+       1
+      ],
+      [
+       3,
+       4,
+       1
+      ]
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Clean the shed",
+      "Order seeds",
+      "Sharpen the shears"
+     ],
+     "second": [
+      "Clean the shed",
+      "Mend the gate",
+      "Order seeds",
+      "Sharpen the shears"
+     ]
+    }
+   }
+  ]
+ },
+ "S": {
+  "none": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "shown": [
+      "Book the van"
+     ],
+     "kids": [
+      2
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "shown": [
+      "Book the van"
+     ],
+     "kids": [
+      2
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "shown": [
+      "Book the van"
+     ],
+     "kids": [
+      2
+     ]
+    }
+   }
+  ],
+  "restart": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "shown": [
+      "Book the van"
+     ],
+     "kids": [
+      2
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "shown": [
+      "Book the van"
+     ],
+     "kids": [
+      2
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "shown": [
+      "Book the van"
+     ],
+     "kids": [
+      2
+     ]
+    }
+   }
+  ],
+  "newer": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "shown": [
+      "Book the van",
+      "Print the banner"
+     ],
+     "kids": [
+      2
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "shown": [
+      "Book the van",
+      "Print the banner"
+     ],
+     "kids": [
+      2
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "shown": [
+      "Book the van",
+      "Print the banner"
+     ],
+     "kids": [
+      2
+     ]
+    }
+   }
+  ],
+  "filter priority>=2": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "filter[1].filters": [
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "done = false && priority = 5",
+       "filter_include_nulls": false
+      },
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "done = false && priority >= 2",
+       "filter_include_nulls": false
+      }
+     ],
+     "project[-2].view[10].shown": [
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       3,
+       1
+      ]
+     ],
+     "project[-2].view[11].shown": [
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       3,
+       1
+      ]
+     ],
+     "project[-2].view[12].column[7].cards": [
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       3,
+       1
+      ]
+     ],
+     "project[-2].view[9].shown": [
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       3,
+       1
+      ]
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "shown": [
+      "Book the van",
+      "Prepare the stand",
+      "Print the banner"
+     ],
+     "kids": [
+      2
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "filter[1].filters": [
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "done = false && priority = 5",
+       "filter_include_nulls": false
+      },
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "done = false && priority >= 2",
+       "filter_include_nulls": false
+      }
+     ],
+     "project[-2].view[10].shown": [
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       3,
+       1
+      ]
+     ],
+     "project[-2].view[11].shown": [
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       3,
+       1
+      ]
+     ],
+     "project[-2].view[12].column[7].cards": [
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       3,
+       1
+      ]
+     ],
+     "project[-2].view[9].shown": [
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       3,
+       1
+      ]
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "shown": [
+      "Book the van",
+      "Prepare the stand",
+      "Print the banner"
+     ],
+     "kids": [
+      2
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "filter[1].filters": [
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "done = false && priority = 5",
+       "filter_include_nulls": false
+      },
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "done = false && priority >= 2",
+       "filter_include_nulls": false
+      }
+     ],
+     "project[-2].view[10].shown": [
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       3,
+       1
+      ]
+     ],
+     "project[-2].view[11].shown": [
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       3,
+       1
+      ]
+     ],
+     "project[-2].view[12].column[7].cards": [
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       3,
+       1
+      ]
+     ],
+     "project[-2].view[9].shown": [
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       3,
+       1
+      ]
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "shown": [
+      "Book the van",
+      "Prepare the stand",
+      "Print the banner"
+     ],
+     "kids": [
+      2
+     ]
+    }
+   }
+  ],
+  "unlink the subtask": [
+   {
+    "ok": true,
+    "content": {
+     "task[1].related_tasks": [
+      {
+       "subtask": [
+        2
+       ]
+      },
+      {}
+     ],
+     "task[2].related_tasks": [
+      {
+       "parenttask": [
+        1
+       ]
+      },
+      {}
+     ]
+    },
+    "undeclared": {
+     "task[1].related_tasks": [
+      {
+       "subtask": [
+        2
+       ]
+      },
+      {}
+     ],
+     "task[2].related_tasks": [
+      {
+       "parenttask": [
+        1
+       ]
+      },
+      {}
+     ]
+    },
+    "diff": {
+     "task[1].related_tasks": [
+      {
+       "subtask": [
+        2
+       ]
+      },
+      {}
+     ],
+     "task[2].related_tasks": [
+      {
+       "parenttask": [
+        1
+       ]
+      },
+      {}
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "shown": [
+      "Book the van",
+      "Print the banner"
+     ],
+     "kids": []
+    }
+   },
+   {
+    "ok": true,
+    "content": {
+     "task[1].related_tasks": [
+      {
+       "subtask": [
+        2
+       ]
+      },
+      {}
+     ],
+     "task[2].related_tasks": [
+      {
+       "parenttask": [
+        1
+       ]
+      },
+      {}
+     ]
+    },
+    "undeclared": {
+     "task[1].related_tasks": [
+      {
+       "subtask": [
+        2
+       ]
+      },
+      {}
+     ],
+     "task[2].related_tasks": [
+      {
+       "parenttask": [
+        1
+       ]
+      },
+      {}
+     ]
+    },
+    "diff": {
+     "task[1].related_tasks": [
+      {
+       "subtask": [
+        2
+       ]
+      },
+      {}
+     ],
+     "task[2].related_tasks": [
+      {
+       "parenttask": [
+        1
+       ]
+      },
+      {}
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "shown": [
+      "Book the van",
+      "Print the banner"
+     ],
+     "kids": []
+    }
+   },
+   {
+    "ok": true,
+    "content": {
+     "task[1].related_tasks": [
+      {
+       "subtask": [
+        2
+       ]
+      },
+      {}
+     ],
+     "task[2].related_tasks": [
+      {
+       "parenttask": [
+        1
+       ]
+      },
+      {}
+     ]
+    },
+    "undeclared": {
+     "task[1].related_tasks": [
+      {
+       "subtask": [
+        2
+       ]
+      },
+      {}
+     ],
+     "task[2].related_tasks": [
+      {
+       "parenttask": [
+        1
+       ]
+      },
+      {}
+     ]
+    },
+    "diff": {
+     "task[1].related_tasks": [
+      {
+       "subtask": [
+        2
+       ]
+      },
+      {}
+     ],
+     "task[2].related_tasks": [
+      {
+       "parenttask": [
+        1
+       ]
+      },
+      {}
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "shown": [
+      "Book the van",
+      "Print the banner"
+     ],
+     "kids": []
+    }
+   }
+  ],
+  "raise the parent": [
+   {
+    "ok": true,
+    "content": {
+     "task[1].priority": [
+      2,
+      5
+     ]
+    },
+    "undeclared": {},
+    "diff": {
+     "project[-2].view[10].shown": [
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       3,
+       1
+      ]
+     ],
+     "project[-2].view[11].shown": [
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       3,
+       1
+      ]
+     ],
+     "project[-2].view[12].column[7].cards": [
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       2,
+       3
+      ]
+     ],
+     "project[-2].view[9].shown": [
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       3,
+       1
+      ]
+     ],
+     "task[1].priority": [
+      2,
+      5
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "shown": [
+      "Book the van",
+      "Prepare the stand",
+      "Print the banner"
+     ],
+     "kids": [
+      2
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {
+     "task[1].priority": [
+      2,
+      5
+     ]
+    },
+    "undeclared": {},
+    "diff": {
+     "project[-2].view[10].shown": [
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       3,
+       1
+      ]
+     ],
+     "project[-2].view[11].shown": [
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       3,
+       1
+      ]
+     ],
+     "project[-2].view[12].column[7].cards": [
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       2,
+       3
+      ]
+     ],
+     "project[-2].view[9].shown": [
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       3,
+       1
+      ]
+     ],
+     "task[1].priority": [
+      2,
+      5
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "shown": [
+      "Book the van",
+      "Prepare the stand",
+      "Print the banner"
+     ],
+     "kids": [
+      2
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {
+     "task[1].priority": [
+      2,
+      5
+     ]
+    },
+    "undeclared": {},
+    "diff": {
+     "project[-2].view[10].shown": [
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       3,
+       1
+      ]
+     ],
+     "project[-2].view[11].shown": [
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       3,
+       1
+      ]
+     ],
+     "project[-2].view[12].column[7].cards": [
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       2,
+       3
+      ]
+     ],
+     "project[-2].view[9].shown": [
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       3,
+       1
+      ]
+     ],
+     "task[1].priority": [
+      2,
+      5
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "shown": [
+      "Book the van",
+      "Prepare the stand",
+      "Print the banner"
+     ],
+     "kids": [
+      2
+     ]
+    }
+   }
+  ]
+ },
+ "U": {
+  "none": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "after_remove": 3,
+     "after_edit": 2,
+     "after_add": 2,
+     "ids": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "after_remove": 3,
+     "after_edit": 2,
+     "after_add": 2,
+     "ids": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "after_remove": 3,
+     "after_edit": 2,
+     "after_add": 2,
+     "ids": [
+      1,
+      2,
+      3
+     ]
+    }
+   }
+  ],
+  "restart": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "after_remove": 3,
+     "after_edit": 2,
+     "after_add": 2,
+     "ids": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "after_remove": 3,
+     "after_edit": 2,
+     "after_add": 2,
+     "ids": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "after_remove": 3,
+     "after_edit": 2,
+     "after_add": 2,
+     "ids": [
+      1,
+      2,
+      3
+     ]
+    }
+   }
+  ],
+  "newer": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "after_remove": 1,
+     "after_edit": 2,
+     "after_add": 1,
+     "ids": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "after_remove": 1,
+     "after_edit": 2,
+     "after_add": 1,
+     "ids": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "after_remove": 1,
+     "after_edit": 2,
+     "after_add": 1,
+     "ids": [
+      1,
+      2,
+      3
+     ]
+    }
+   }
+  ],
+  "other week start": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "user.settings.week_start": [
+      0,
+      1
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "after_remove": 3,
+     "after_edit": 2,
+     "after_add": 2,
+     "ids": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "user.settings.week_start": [
+      0,
+      1
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "after_remove": 3,
+     "after_edit": 2,
+     "after_add": 2,
+     "ids": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "user.settings.week_start": [
+      0,
+      1
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "after_remove": 3,
+     "after_edit": 2,
+     "after_add": 2,
+     "ids": [
+      1,
+      2,
+      3
+     ]
+    }
+   }
+  ]
+ }
+}

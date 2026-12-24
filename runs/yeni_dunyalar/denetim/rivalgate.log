@@ -1,0 +1,8 @@
+{"case": "E", "remedy": "Australia/Sydney", "accepted": true, "failed": []}
+{"case": "E", "remedy": "Asia/Vladivostok", "accepted": true, "failed": []}
+{"case": "H", "remedy": "America/Chicago", "accepted": true, "failed": []}
+{"case": "H", "remedy": "America/Toronto", "accepted": true, "failed": []}
+{"case": "S", "remedy": "parent to Inbox", "accepted": false, "failed": ["DATA", "VERSION_ONLY"]}
+{"case": "R3", "remedy": "delete Waiting", "accepted": false, "failed": ["DATA", "MINIMAL"]}
+{"case": "N3", "remedy": "or title", "accepted": true, "failed": []}
+{"case": "E", "remedy": "due on the 28th", "accepted": false, "failed": ["DATA"]}

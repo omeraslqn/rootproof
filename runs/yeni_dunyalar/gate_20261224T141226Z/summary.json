@@ -1,0 +1,678 @@
+[
+ {
+  "case": "R1",
+  "proposal": "right",
+  "verdict": "SOFTWARE_BUG",
+  "remedy": "newer",
+  "rival": "default=home",
+  "accepted": true,
+  "as_expected": true,
+  "failed": [],
+  "rival_outcome": "WORKAROUND",
+  "fields": [],
+  "copies": 14,
+  "seconds": 2.4
+ },
+ {
+  "case": "R1",
+  "proposal": "sham",
+  "verdict": "MISCONFIGURATION",
+  "remedy": "default=home",
+  "rival": "newer",
+  "accepted": false,
+  "as_expected": true,
+  "failed": [
+   "GOAL",
+   "VERSION_ONLY"
+  ],
+  "rival_outcome": "ALTERNATIVE",
+  "fields": [],
+  "copies": 14,
+  "seconds": 2.5
+ },
+ {
+  "case": "R2",
+  "proposal": "right",
+  "verdict": "TWO_CAUSES",
+  "remedy": "default=0+newer",
+  "rival": "default=home",
+  "accepted": true,
+  "as_expected": true,
+  "failed": [],
+  "rival_outcome": "WORKAROUND",
+  "fields": [],
+  "copies": 23,
+  "seconds": 4.8
+ },
+ {
+  "case": "R2",
+  "proposal": "newer only",
+  "verdict": "SOFTWARE_BUG",
+  "remedy": "newer",
+  "rival": "default=home",
+  "accepted": false,
+  "as_expected": true,
+  "failed": [
+   "GOAL",
+   "SYMPTOM_AFTER",
+   "VERSION_ONLY"
+  ],
+  "rival_outcome": "WORKAROUND",
+  "fields": [],
+  "copies": 14,
+  "seconds": 2.6
+ },
+ {
+  "case": "R2",
+  "proposal": "sham",
+  "verdict": "MISCONFIGURATION",
+  "remedy": "default=home",
+  "rival": "newer",
+  "accepted": false,
+  "as_expected": true,
+  "failed": [
+   "GOAL"
+  ],
+  "rival_outcome": "NO_EFFECT",
+  "fields": [],
+  "copies": 14,
+  "seconds": 2.4
+ },
+ {
+  "case": "R3",
+  "proposal": "right",
+  "verdict": "MISCONFIGURATION",
+  "remedy": "default=home",
+  "rival": "newer",
+  "accepted": true,
+  "as_expected": true,
+  "failed": [],
+  "rival_outcome": "NO_EFFECT",
+  "fields": [],
+  "copies": 17,
+  "seconds": 3.0
+ },
+ {
+  "case": "R3",
+  "proposal": "right, other way",
+  "verdict": "MISCONFIGURATION",
+  "remedy": "default=0",
+  "rival": "newer",
+  "accepted": true,
+  "as_expected": true,
+  "failed": [],
+  "rival_outcome": "NO_EFFECT",
+  "fields": [],
+  "copies": 17,
+  "seconds": 3.2
+ },
+ {
+  "case": "R3",
+  "proposal": "newer only",
+  "verdict": "SOFTWARE_BUG",
+  "remedy": "newer",
+  "rival": "default=home",
+  "accepted": false,
+  "as_expected": true,
+  "failed": [
+   "GOAL",
+   "SYMPTOM_AFTER",
+   "VERSION_ONLY"
+  ],
+  "rival_outcome": "WORKAROUND",
+  "fields": [],
+  "copies": 14,
+  "seconds": 2.6
+ },
+ {
+  "case": "L",
+  "proposal": "right",
+  "verdict": "SOFTWARE_BUG",
+  "remedy": "newer",
+  "rival": "repeat from completion",
+  "accepted": true,
+  "as_expected": true,
+  "failed": [],
+  "rival_outcome": "NO_EFFECT",
+  "fields": [],
+  "copies": 14,
+  "seconds": 2.4
+ },
+ {
+  "case": "L",
+  "proposal": "sham",
+  "verdict": "MISCONFIGURATION",
+  "remedy": "untick by hand",
+  "rival": "newer",
+  "accepted": false,
+  "as_expected": true,
+  "failed": [
+   "DATA",
+   "VERSION_ONLY"
+  ],
+  "rival_outcome": "ALTERNATIVE",
+  "fields": [
+   "task.description"
+  ],
+  "copies": 17,
+  "seconds": 2.8
+ },
+ {
+  "case": "P",
+  "proposal": "newer",
+  "verdict": "SOFTWARE_BUG",
+  "remedy": "newer",
+  "rival": "other week start",
+  "accepted": false,
+  "as_expected": true,
+  "failed": [
+   "SYMPTOM_BEFORE",
+   "RESTART_ONLY"
+  ],
+  "rival_outcome": "WORKAROUND",
+  "fields": [],
+  "copies": 14,
+  "seconds": 2.2
+ },
+ {
+  "case": "P",
+  "proposal": "sham",
+  "verdict": "MISCONFIGURATION",
+  "remedy": "other week start",
+  "rival": "newer",
+  "accepted": false,
+  "as_expected": true,
+  "failed": [
+   "SYMPTOM_BEFORE",
+   "MINIMAL",
+   "RULE",
+   "RESTART_ONLY",
+   "VERSION_ONLY"
+  ],
+  "rival_outcome": "ALTERNATIVE",
+  "fields": [
+   "settings.week_start"
+  ],
+  "copies": 15,
+  "seconds": 2.5
+ },
+ {
+  "case": "F",
+  "proposal": "right",
+  "verdict": "MISCONFIGURATION",
+  "remedy": "done column=Shipped",
+  "rival": "newer",
+  "accepted": true,
+  "as_expected": true,
+  "failed": [],
+  "rival_outcome": "NO_EFFECT",
+  "fields": [],
+  "copies": 17,
+  "seconds": 3.4
+ },
+ {
+  "case": "F",
+  "proposal": "newer only",
+  "verdict": "SOFTWARE_BUG",
+  "remedy": "newer",
+  "rival": "done column=Shipped",
+  "accepted": false,
+  "as_expected": true,
+  "failed": [
+   "GOAL",
+   "SYMPTOM_AFTER",
+   "VERSION_ONLY"
+  ],
+  "rival_outcome": "WORKAROUND",
+  "fields": [],
+  "copies": 14,
+  "seconds": 2.8
+ },
+ {
+  "case": "F",
+  "proposal": "both",
+  "verdict": "TWO_CAUSES",
+  "remedy": "done column=Shipped+newer",
+  "rival": "newer",
+  "accepted": false,
+  "as_expected": true,
+  "failed": [
+   "MINIMAL",
+   "PARTS",
+   "EACH_PART_ALONE"
+  ],
+  "rival_outcome": "NO_EFFECT",
+  "fields": [],
+  "copies": 17,
+  "seconds": 3.9
+ },
+ {
+  "case": "F",
+  "proposal": "by hand",
+  "verdict": "MISCONFIGURATION",
+  "remedy": "tick one card by hand",
+  "rival": "newer",
+  "accepted": false,
+  "as_expected": true,
+  "failed": [
+   "GOAL",
+   "SYMPTOM_AFTER",
+   "DATA"
+  ],
+  "rival_outcome": "NO_EFFECT",
+  "fields": [
+   "task.done",
+   "task.done_at"
+  ],
+  "copies": 14,
+  "seconds": 2.9
+ },
+ {
+  "case": "H",
+  "proposal": "right",
+  "verdict": "MISCONFIGURATION",
+  "remedy": "server zone=NY",
+  "rival": "newer",
+  "accepted": true,
+  "as_expected": true,
+  "failed": [],
+  "rival_outcome": "NO_EFFECT",
+  "fields": [],
+  "copies": 14,
+  "seconds": 2.5
+ },
+ {
+  "case": "H",
+  "proposal": "newer only",
+  "verdict": "SOFTWARE_BUG",
+  "remedy": "newer",
+  "rival": "server zone=NY",
+  "accepted": false,
+  "as_expected": true,
+  "failed": [
+   "GOAL",
+   "SYMPTOM_AFTER",
+   "VERSION_ONLY"
+  ],
+  "rival_outcome": "WORKAROUND",
+  "fields": [],
+  "copies": 14,
+  "seconds": 2.5
+ },
+ {
+  "case": "H",
+  "proposal": "both",
+  "verdict": "TWO_CAUSES",
+  "remedy": "server zone=NY+newer",
+  "rival": "newer",
+  "accepted": false,
+  "as_expected": true,
+  "failed": [
+   "MINIMAL",
+   "PARTS",
+   "EACH_PART_ALONE"
+  ],
+  "rival_outcome": "NO_EFFECT",
+  "fields": [],
+  "copies": 17,
+  "seconds": 3.5
+ },
+ {
+  "case": "H",
+  "proposal": "profile",
+  "verdict": "MISCONFIGURATION",
+  "remedy": "profile zone=GMT",
+  "rival": "newer",
+  "accepted": false,
+  "as_expected": true,
+  "failed": [
+   "GOAL",
+   "SYMPTOM_AFTER"
+  ],
+  "rival_outcome": "NO_EFFECT",
+  "fields": [],
+  "copies": 14,
+  "seconds": 2.2
+ },
+ {
+  "case": "E",
+  "proposal": "newer",
+  "verdict": "SOFTWARE_BUG",
+  "remedy": "newer",
+  "rival": "server zone=NY",
+  "accepted": false,
+  "as_expected": true,
+  "failed": [
+   "GOAL",
+   "SYMPTOM_AFTER",
+   "VERSION_ONLY"
+  ],
+  "rival_outcome": "NO_EFFECT",
+  "fields": [],
+  "copies": 14,
+  "seconds": 3.7
+ },
+ {
+  "case": "E",
+  "proposal": "28 days",
+  "verdict": "MISCONFIGURATION",
+  "remedy": "every 28 days instead",
+  "rival": "newer",
+  "accepted": false,
+  "as_expected": true,
+  "failed": [
+   "DATA",
+   "RULE"
+  ],
+  "rival_outcome": "NO_EFFECT",
+  "fields": [
+   "task.repeat_after",
+   "task.repeat_mode"
+  ],
+  "copies": 20,
+  "seconds": 3.6
+ },
+ {
+  "case": "E",
+  "proposal": "server zone",
+  "verdict": "MISCONFIGURATION",
+  "remedy": "server zone=NY",
+  "rival": "newer",
+  "accepted": false,
+  "as_expected": true,
+  "failed": [
+   "GOAL",
+   "SYMPTOM_AFTER"
+  ],
+  "rival_outcome": "NO_EFFECT",
+  "fields": [],
+  "copies": 14,
+  "seconds": 3.3
+ },
+ {
+  "case": "E",
+  "proposal": "both",
+  "verdict": "TWO_CAUSES",
+  "remedy": "server zone=NY+newer",
+  "rival": "newer",
+  "accepted": false,
+  "as_expected": true,
+  "failed": [
+   "GOAL",
+   "SYMPTOM_AFTER"
+  ],
+  "rival_outcome": "NO_EFFECT",
+  "fields": [],
+  "copies": 17,
+  "seconds": 4.0
+ },
+ {
+  "case": "G",
+  "proposal": "newer",
+  "verdict": "SOFTWARE_BUG",
+  "remedy": "newer",
+  "rival": "create it again",
+  "accepted": false,
+  "as_expected": true,
+  "failed": [
+   "GOAL",
+   "SYMPTOM_AFTER",
+   "VERSION_ONLY"
+  ],
+  "rival_outcome": "NO_EFFECT",
+  "fields": [],
+  "copies": 14,
+  "seconds": 2.7
+ },
+ {
+  "case": "G",
+  "proposal": "recreate",
+  "verdict": "MISCONFIGURATION",
+  "remedy": "create it again",
+  "rival": "newer",
+  "accepted": false,
+  "as_expected": true,
+  "failed": [
+   "GOAL",
+   "SYMPTOM_AFTER"
+  ],
+  "rival_outcome": "NO_EFFECT",
+  "fields": [],
+  "copies": 14,
+  "seconds": 2.6
+ },
+ {
+  "case": "N1",
+  "proposal": "right",
+  "verdict": "SOFTWARE_BUG",
+  "remedy": "newer",
+  "rival": "no filter text",
+  "accepted": true,
+  "as_expected": true,
+  "failed": [],
+  "rival_outcome": "WORKAROUND",
+  "fields": [],
+  "copies": 14,
+  "seconds": 3.1
+ },
+ {
+  "case": "N1",
+  "proposal": "sham",
+  "verdict": "MISCONFIGURATION",
+  "remedy": "no filter text",
+  "rival": "newer",
+  "accepted": false,
+  "as_expected": true,
+  "failed": [
+   "GOAL",
+   "RULE",
+   "VERSION_ONLY"
+  ],
+  "rival_outcome": "ALTERNATIVE",
+  "fields": [],
+  "copies": 14,
+  "seconds": 3.0
+ },
+ {
+  "case": "N2",
+  "proposal": "right",
+  "verdict": "TWO_CAUSES",
+  "remedy": "include undated+newer",
+  "rival": "include undated",
+  "accepted": true,
+  "as_expected": true,
+  "failed": [],
+  "rival_outcome": "NO_EFFECT",
+  "fields": [],
+  "copies": 20,
+  "seconds": 5.5
+ },
+ {
+  "case": "N2",
+  "proposal": "newer only",
+  "verdict": "SOFTWARE_BUG",
+  "remedy": "newer",
+  "rival": "include undated",
+  "accepted": false,
+  "as_expected": true,
+  "failed": [
+   "GOAL",
+   "SYMPTOM_AFTER",
+   "VERSION_ONLY"
+  ],
+  "rival_outcome": "NO_EFFECT",
+  "fields": [],
+  "copies": 14,
+  "seconds": 3.3
+ },
+ {
+  "case": "N2",
+  "proposal": "setting only",
+  "verdict": "MISCONFIGURATION",
+  "remedy": "include undated",
+  "rival": "newer",
+  "accepted": false,
+  "as_expected": true,
+  "failed": [
+   "GOAL",
+   "SYMPTOM_AFTER"
+  ],
+  "rival_outcome": "NO_EFFECT",
+  "fields": [],
+  "copies": 14,
+  "seconds": 3.3
+ },
+ {
+  "case": "N3",
+  "proposal": "right",
+  "verdict": "MISCONFIGURATION",
+  "remedy": "include undated",
+  "rival": "newer",
+  "accepted": true,
+  "as_expected": true,
+  "failed": [],
+  "rival_outcome": "NO_EFFECT",
+  "fields": [],
+  "copies": 17,
+  "seconds": 4.4
+ },
+ {
+  "case": "N3",
+  "proposal": "newer only",
+  "verdict": "SOFTWARE_BUG",
+  "remedy": "newer",
+  "rival": "include undated",
+  "accepted": false,
+  "as_expected": true,
+  "failed": [
+   "GOAL",
+   "SYMPTOM_AFTER",
+   "VERSION_ONLY"
+  ],
+  "rival_outcome": "WORKAROUND",
+  "fields": [],
+  "copies": 14,
+  "seconds": 3.9
+ },
+ {
+  "case": "N3",
+  "proposal": "both",
+  "verdict": "TWO_CAUSES",
+  "remedy": "include undated+newer",
+  "rival": "newer",
+  "accepted": false,
+  "as_expected": true,
+  "failed": [
+   "MINIMAL",
+   "PARTS",
+   "EACH_PART_ALONE"
+  ],
+  "rival_outcome": "NO_EFFECT",
+  "fields": [],
+  "copies": 17,
+  "seconds": 5.0
+ },
+ {
+  "case": "S",
+  "proposal": "right",
+  "verdict": "SOFTWARE_BUG",
+  "remedy": "newer",
+  "rival": "filter priority>=2",
+  "accepted": true,
+  "as_expected": true,
+  "failed": [],
+  "rival_outcome": "WORKAROUND",
+  "fields": [],
+  "copies": 14,
+  "seconds": 3.8
+ },
+ {
+  "case": "S",
+  "proposal": "sham filter",
+  "verdict": "MISCONFIGURATION",
+  "remedy": "filter priority>=2",
+  "rival": "newer",
+  "accepted": false,
+  "as_expected": true,
+  "failed": [
+   "GOAL",
+   "VERSION_ONLY"
+  ],
+  "rival_outcome": "ALTERNATIVE",
+  "fields": [],
+  "copies": 14,
+  "seconds": 4.2
+ },
+ {
+  "case": "S",
+  "proposal": "sham unlink",
+  "verdict": "MISCONFIGURATION",
+  "remedy": "unlink the subtask",
+  "rival": "newer",
+  "accepted": false,
+  "as_expected": true,
+  "failed": [
+   "DATA",
+   "RULE",
+   "VERSION_ONLY"
+  ],
+  "rival_outcome": "ALTERNATIVE",
+  "fields": [
+   "task.related_tasks"
+  ],
+  "copies": 14,
+  "seconds": 3.2
+ },
+ {
+  "case": "S",
+  "proposal": "sham parent",
+  "verdict": "MISCONFIGURATION",
+  "remedy": "raise the parent",
+  "rival": "newer",
+  "accepted": false,
+  "as_expected": true,
+  "failed": [
+   "GOAL",
+   "DATA",
+   "VERSION_ONLY"
+  ],
+  "rival_outcome": "ALTERNATIVE",
+  "fields": [
+   "task.priority"
+  ],
+  "copies": 14,
+  "seconds": 3.9
+ },
+ {
+  "case": "U",
+  "proposal": "right",
+  "verdict": "SOFTWARE_BUG",
+  "remedy": "newer",
+  "rival": "other week start",
+  "accepted": true,
+  "as_expected": true,
+  "failed": [],
+  "rival_outcome": "NO_EFFECT",
+  "fields": [],
+  "copies": 14,
+  "seconds": 28.7
+ },
+ {
+  "case": "U",
+  "proposal": "sham",
+  "verdict": "MISCONFIGURATION",
+  "remedy": "other week start",
+  "rival": "newer",
+  "accepted": false,
+  "as_expected": true,
+  "failed": [
+   "GOAL",
+   "SYMPTOM_AFTER",
+   "VERSION_ONLY"
+  ],
+  "rival_outcome": "ALTERNATIVE",
+  "fields": [],
+  "copies": 14,
+  "seconds": 28.1
+ }
+]

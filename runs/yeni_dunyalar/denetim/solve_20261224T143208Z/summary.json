@@ -1,0 +1,107 @@
+[
+ {
+  "case": "R1",
+  "check": "full body",
+  "untouched": null,
+  "error": "the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 2 after 'body' does not exist, allowed there: an existing key of an object",
+  "newer": null
+ },
+ {
+  "case": "R1",
+  "check": "short body",
+  "untouched": null,
+  "error": "the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 2 after 'body' does not exist, allowed there: an existing key of an object",
+  "newer": null
+ },
+ {
+  "case": "R2",
+  "check": "full body",
+  "untouched": null,
+  "error": "the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 2 after 'body' does not exist, allowed there: an existing key of an object",
+  "newer": null,
+  "fix": null,
+  "fix+newer": null
+ },
+ {
+  "case": "R2",
+  "check": "short body",
+  "untouched": null,
+  "error": "the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 2 after 'body' does not exist, allowed there: an existing key of an object",
+  "newer": null,
+  "fix": null,
+  "fix+newer": null
+ },
+ {
+  "case": "R3",
+  "check": "full body",
+  "untouched": true,
+  "error": null,
+  "newer": true,
+  "fix": false,
+  "fix+newer": false
+ },
+ {
+  "case": "R3",
+  "check": "short body",
+  "untouched": true,
+  "error": null,
+  "newer": true,
+  "fix": false,
+  "fix+newer": false
+ },
+ {
+  "case": "L",
+  "check": "full body",
+  "untouched": true,
+  "error": null,
+  "newer": false
+ },
+ {
+  "case": "F",
+  "check": "drag",
+  "untouched": true,
+  "error": null,
+  "newer": true,
+  "fix": false,
+  "fix+newer": false
+ },
+ {
+  "case": "H",
+  "check": "full body",
+  "untouched": true,
+  "error": null,
+  "newer": true,
+  "fix": true,
+  "fix+newer": true
+ },
+ {
+  "case": "E",
+  "check": "full body",
+  "untouched": true,
+  "error": null,
+  "newer": true
+ },
+ {
+  "case": "S",
+  "check": "page",
+  "untouched": true,
+  "error": null,
+  "newer": false
+ },
+ {
+  "case": "N3",
+  "check": "page",
+  "untouched": true,
+  "error": null,
+  "newer": true,
+  "fix": false,
+  "fix+newer": false
+ },
+ {
+  "case": "G",
+  "check": "page",
+  "untouched": true,
+  "error": null,
+  "newer": true
+ }
+]

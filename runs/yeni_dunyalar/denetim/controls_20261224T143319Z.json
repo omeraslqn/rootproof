@@ -1,0 +1,199 @@
+{
+ "simulation": {
+  "E": {
+   "cures now": 67,
+   "still pass with the extra task": []
+  },
+  "H": {
+   "cures now": 77,
+   "still pass with the extra task": [
+    "America/Detroit",
+    "America/Fort_Wayne",
+    "America/Glace_Bay",
+    "America/Goose_Bay",
+    "America/Grand_Turk",
+    "America/Halifax",
+    "America/Indiana/Indianapolis",
+    "America/Indiana/Marengo",
+    "America/Indiana/Petersburg",
+    "America/Indiana/Vevay",
+    "America/Indiana/Vincennes",
+    "America/Indiana/Winamac",
+    "America/Indianapolis",
+    "America/Iqaluit",
+    "America/Kentucky/Louisville",
+    "America/Kentucky/Monticello",
+    "America/Louisville",
+    "America/Miquelon",
+    "America/Moncton",
+    "America/Montreal",
+    "America/Nassau",
+    "America/New_York",
+    "America/Nipigon",
+    "America/Pangnirtung",
+    "America/Port-au-Prince",
+    "America/St_Johns",
+    "America/Thule",
+    "America/Thunder_Bay",
+    "America/Toronto",
+    "Atlantic/Bermuda",
+    "Canada/Atlantic",
+    "Canada/Eastern",
+    "Canada/Newfoundland",
+    "EST5EDT",
+    "US/East-Indiana",
+    "US/Eastern",
+    "US/Michigan"
+   ]
+  }
+ },
+ "measured": [
+  {
+   "case": "E",
+   "rep": 1,
+   "zone": "none",
+   "got": "2027-05-30T18:00:00Z",
+   "control_ok": true
+  },
+  {
+   "case": "E",
+   "rep": 1,
+   "zone": "Australia/Sydney",
+   "got": "2027-06-01T04:00:00+10:00",
+   "control_ok": false
+  },
+  {
+   "case": "E",
+   "rep": 1,
+   "zone": "Asia/Vladivostok",
+   "got": "2027-06-01T04:00:00+10:00",
+   "control_ok": false
+  },
+  {
+   "case": "E",
+   "rep": 1,
+   "zone": "America/New_York",
+   "got": "2027-05-30T14:00:00-04:00",
+   "control_ok": true
+  },
+  {
+   "case": "E",
+   "rep": 2,
+   "zone": "none",
+   "got": "2027-05-30T18:00:00Z",
+   "control_ok": true
+  },
+  {
+   "case": "E",
+   "rep": 2,
+   "zone": "Australia/Sydney",
+   "got": "2027-06-01T04:00:00+10:00",
+   "control_ok": false
+  },
+  {
+   "case": "E",
+   "rep": 2,
+   "zone": "Asia/Vladivostok",
+   "got": "2027-06-01T04:00:00+10:00",
+   "control_ok": false
+  },
+  {
+   "case": "E",
+   "rep": 2,
+   "zone": "America/New_York",
+   "got": "2027-05-30T14:00:00-04:00",
+   "control_ok": true
+  },
+  {
+   "case": "E",
+   "rep": 3,
+   "zone": "none",
+   "got": "2027-05-30T18:00:00Z",
+   "control_ok": true
+  },
+  {
+   "case": "E",
+   "rep": 3,
+   "zone": "Australia/Sydney",
+   "got": "2027-06-01T04:00:00+10:00",
+   "control_ok": false
+  },
+  {
+   "case": "E",
+   "rep": 3,
+   "zone": "Asia/Vladivostok",
+   "got": "2027-06-01T04:00:00+10:00",
+   "control_ok": false
+  },
+  {
+   "case": "E",
+   "rep": 3,
+   "zone": "America/New_York",
+   "got": "2027-05-30T14:00:00-04:00",
+   "control_ok": true
+  },
+  {
+   "case": "H",
+   "rep": 1,
+   "zone": "America/Chicago",
+   "got": "2027-03-28T23:30:00-05:00",
+   "control_ok": false
+  },
+  {
+   "case": "H",
+   "rep": 1,
+   "zone": "America/Toronto",
+   "got": "2027-04-01T00:30:00-04:00",
+   "control_ok": true
+  },
+  {
+   "case": "H",
+   "rep": 1,
+   "zone": "America/New_York",
+   "got": "2027-04-01T00:30:00-04:00",
+   "control_ok": true
+  },
+  {
+   "case": "H",
+   "rep": 2,
+   "zone": "America/Chicago",
+   "got": "2027-03-28T23:30:00-05:00",
+   "control_ok": false
+  },
+  {
+   "case": "H",
+   "rep": 2,
+   "zone": "America/Toronto",
+   "got": "2027-04-01T00:30:00-04:00",
+   "control_ok": true
+  },
+  {
+   "case": "H",
+   "rep": 2,
+   "zone": "America/New_York",
+   "got": "2027-04-01T00:30:00-04:00",
+   "control_ok": true
+  },
+  {
+   "case": "H",
+   "rep": 3,
+   "zone": "America/Chicago",
+   "got": "2027-03-28T23:30:00-05:00",
+   "control_ok": false
+  },
+  {
+   "case": "H",
+   "rep": 3,
+   "zone": "America/Toronto",
+   "got": "2027-04-01T00:30:00-04:00",
+   "control_ok": true
+  },
+  {
+   "case": "H",
+   "rep": 3,
+   "zone": "America/New_York",
+   "got": "2027-04-01T00:30:00-04:00",
+   "control_ok": true
+  }
+ ]
+}

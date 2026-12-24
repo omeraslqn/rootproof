@@ -1,0 +1,6 @@
+{"case": "R1", "check": "in To-Do", "untouched": true, "error": null, "newer": false}
+{"case": "R1", "check": "in To-Do, short body", "untouched": true, "error": null, "newer": false}
+{"case": "R2", "check": "in To-Do", "untouched": true, "error": null, "newer": true, "fix": true, "fix+newer": false}
+{"case": "R2", "check": "in To-Do, short body", "untouched": true, "error": null, "newer": true, "fix": true, "fix+newer": false}
+{"case": "H", "check": "equals the wrong value", "untouched": true, "error": null, "newer": true, "fix": false, "fix+newer": false}
+{"case": "E", "check": "equals the wrong value", "untouched": true, "error": null, "newer": true}
