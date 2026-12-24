@@ -87,3 +87,29 @@ Kodla ve doğru cevap olmadan uygulanabilir: koşu `completed` ve kabul edilmiş
 - Protokolün yeni dünyalar görülmeden yazıldığı: yalnız beyan. Denetim başında `docs/yeni_dunyalar/` listede yoktu.
 - C'nin 4 istek ortalaması ve yeni dünyalarda Ü'nün 15 istekte kalacağı.
 - Konsoldaki gerçek kota: yalnız koddaki not ve defter okundu.
+
+---
+
+# Sürüm 2 denetimi (24 Aralık 2026, commit `0d131a6`)
+
+**Sonuç: KALDI, tek zorunlu düzeltme (Z1).** Protokol, `yarisma_kurallari.md`, `policy.py`, `DURUM.md` ve çalışma ağacındaki koşucu farkı OKUNDU. Yeni dünya klasörleri açılmadı. Yarışma sitesi yeniden açılmadı; tarihler yalnız proje notuyla karşılaştırıldı.
+
+| Konu | Sonuç |
+|---|---|
+| B1-B8 | Hepsi istenen anlamda girmiş |
+| Küçük 1, 2, 3, 5, 6 | Girmiş |
+| Küçük 4 (tetik) | 27 Aralık tetiği girmiş; "C düşer" bilerek alınmamış |
+| Sapma 1: C hiç kısılmaz | Doğru. PLAN'la uyumlu; benim önerdiğim tetik uyumsuzdu |
+| Sapma 2: pay koşu başına | Doğru. **Hata benimdi:** "çağrı başına 5" yazmıştım; `reserve(run, llm_calls + RESERVE_MARGIN)` koşu başınadır, 24 x (25+5) + 24 x (6+5) = 984 |
+| Değerlendirmeler (bölüm 8) | Hüküm, kapı, eşik ve sayımı etkilemiyor; yeni dünya puanı sayım açıldıktan sonra; düzeltme yalnız donmadan önce. Açık yok |
+| Takvim | 23.59 IST = 21.29 TSİ, iki tarih de nota uyuyor. 28 Aralık çok dolu (TAHMİN) |
+
+## Zorunlu
+**Z1. Karar 2 açıkken donma yasak değil.** Bölüm 6'nın ilk iki satırı onaya bağlı. Onay koşulardan sonra gelirse karar sonuca bakılarak verilmiş olur; ön kaydın amacı bozulur. Bölüm 7 "Donma" maddesinin başına aynen:
+
+"Karar 2 kullanıcıdan yazılı cevap almadan ve bölüm 6'nın ilk iki satırı buna göre kesinleşmeden `dondurma-2` atılmaz; ana koşu başlamaz. Cevap sonradan değiştirilmez."
+
+## Küçük (şart değil)
+1. Karar 2 sorusu yalnız "Ü - T tutmazsa" durumunu soruyor, ama ikinci satır da ona bağlı. Soruya ekle: "Ü tabloyu geçer ama C'den iyi çıkmazsa, daha ucuz olan C yerine yine Ü mü gönderilsin?" Eski onayın "ajan demeden teslim" olduğu ve bunun değiştiği de açıkça söylensin.
+2. Bölüm 8'e: "Gemini anahtarı değerlendirme için platforma girilmez; gerekirse önce kullanıcıya sorulur."
+3. Çalışma ağacındaki `k3b` şu an 2 çağrıyla sınırlı; protokolde C en çok 6 çağrı. Donmadan önce eşitlenmeli. Kod denetimi yapılmadı.
