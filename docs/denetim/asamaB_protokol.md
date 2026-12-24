@@ -1,0 +1,89 @@
+# Aşama B protokolü denetimi (taslak 1)
+
+24 Aralık 2026. Denetçi protokolü yazmadı, değiştirmedi. Gemini çağrılmadı, `.env` açılmadı, `docs/yeni_dunyalar/` ve `runs/yeni_dunyalar/` içeriği açılmadı. Etiketler: ÇALIŞTIRILDI / OKUNDU / HESAP / TAHMİN.
+
+**Sonuç: KALDI.** Eski sayılar tutuyor. Eşikler bugünkü haliyle "hep 2.4.0'a yükselt" tahminiyle de geçilebilir; pilot, yönlendirici yüzünden modeli hiç çalıştırmaz; donma sonrası üç kaçış yolu açık. Sekiz zorunlu düzeltme aşağıda, metniyle.
+
+## 1. Sayılar
+Komut: `runs/stage4/main/k*/llm.jsonl` ve `runs/stage3/quota/gemini-3.5-flash-lite.jsonl` üzerinde tek seferlik Python sayımı (kaydedilmedi); `recount.txt`, `asama4_sonuc.md`, `src/runner/{quota,llm,batch,policy}.py` OKUNDU.
+
+| İddia | Kontrol | Sonuç |
+|---|---|---|
+| Ü koşu başına 15 istek | K4 227/15 = 15,13; 24 x 15,13 = 363. En az 6, en çok 30 | Doğru, ama "24 x 15 = 363" yazımı aritmetik olarak yanlış (360) |
+| C koşu başına 4 istek | K3 26/15 = 1,7; C daha uzun, ölçülmedi | TAHMİN, makul |
+| 505 istek, 2 gün | 363 + 96 + 46; günde en çok 479 | Doğru |
+| Tavan 984 | 24 x (25 + 5) + 24 x (6 + 5). 5 = kodun yeniden deneme payı | Doğru. Mutlak tavan değil: 503'te bir çağrı 10 kez denenebilir (`MAX_ATTEMPTS`) |
+| 8,4 milyon token | K4 321.984/koşu x 24 = 7,73 M; C TAHMİN; tekrarlar görünmüyor | Yaklaşık doğru; tekrarlarla 9 M dolayı |
+| Pilot 190 istek | 2 x 5 dünya x (15 + 4) | Doğru, ama bulgu B3 |
+| Durma 480, dakikada 15 / 12 | `quota.py` | Doğru |
+| Token/dakika | Sınır 250.000, kodda 200.000. Ana koşuda en yoğun 60 sn: 193.230 token, 10 istek. En büyük çağrı 44.864 | **Protokolde yok.** Ajanda hızı istek değil token belirliyor; 9 M token en az 45 dk. Güne sığar |
+| Eski 503 oranı | Defterde 383 denemenin 88'i 503, 2'si yanıtsız | 15,13 ortalamasının içinde |
+| p = 0,125; %31 | 0,5^3; 1 - 0,05^(1/8) = 0,312 | Doğru |
+
+## 2. Eşikler
+Benzetim (ÇALIŞTIRILDI, 40.000 tekrar; tablo dış 5 dünyada 0, iç dünyada 3/3 varsayıldı; parantez: iç dünyada 0). p = modelin kesin dünyada koşu başına başarı olasılığı.
+
+| Durum | Ü - T geçer | Ü - C geçer |
+|---|---|---|
+| Ü = C, p = 0,3 | 0,04 (0,09) | 0,04 (0,04) |
+| Ü = C, p = 0,5 | 0,43 (0,63) | 0,05 (0,06) |
+| Ü = C, p = 0,7 | 0,92 (0,98) | 0,03 (0,04) |
+| Ü 0,8, C 0,4 | 0,99 (1,00) | 0,66 (0,75) |
+| Ü 0,7, C 0,4 | 0,92 (0,98) | 0,45 (0,53) |
+| Ü = C, tam 3 dünya hep çözülüyor, ötekiler 0,1 | 1,00 | 0,00 |
+
+- **Gürültü:** Ü - C eşiği sağlam (yanlış alarm en çok yaklaşık %6). Tek kolay dünya en çok 3 verir; 8'e yetmez.
+- **Tek yönlü yapı:** dış dünyalarda tablo yapısı gereği 0'dır (`k1.py`: başka tür doğrudan KANITLANMADI). "Ü - T en az 8" gerçekte "model 15 dış koşunun en az 8'ini çözdü" demektir. Karşılaştırma değil, mutlak başarı ölçütüdür; böyle yazılmalı.
+- **B1, asıl açık:** Çare her YAZILIM HATASI'nda aynı: 2.4.0. Kapı, hiç deney yapmamış bir koldan bunu kabul eder; rakip olarak herhangi bir sunucu ayarı RIVAL'i geçer (`gate.py` 204-208). Ham örnek: `runs/stage4/main/k3_case-rbyo_r2_*/events.jsonl` 4. olay, tek çağrı, 0 deney, "2.4.0" + rakip `service.timezone`, kabul. Bölüm 2 dış YAZILIM HATASI sayısına üst sınır koymuyor. 3 dış hata dünyası olursa "hep yükselt" 9 koşu ve 3 dünya ile eşiği **modelsiz** geçer.
+
+## 3. Ü - C
+Şema, kip, döküm, ret iletisi ve öneri hakkı eşitlenmiş; eski K3 kusuru gideriliyor. Kalan karışım: araç ve deney, 25'e 6 çağrı, yaklaşık 10 kat token, hipotez kaydı. Kayıt ters yönde de işler: çürütme kilidi yalnız Ü'yü bağlar. Protokol "paket" diyor, ama eşik satırının adı "Araştırmak tek çağrıdan iyi". C tek çağrı da değil (B5).
+
+## 4. Açık kapılar
+- **B2 Bozuk dünya:** koşudan sonra dünya çıkarmak, C'nin önde olduğu veya yanlış hüküm geçen dünyayı silebilir. "İki türlü yazılır" deniyor, hangisinin karar verdiği yazılmıyor.
+- **B4 Tartışmalı çare:** kapının kabul ettiği, listede olmayan çare "yanlış kesin hüküm" sayılmıyor. Kapının gerçek hatası burada saklanabilir. Kimin karara bağladığı yazılmamış.
+- **B6 KANITLANMADI puanı tanımsız:** "Doğru" çare listesi istiyor; bu hükmün çaresi yok. Bütçesi biten koşu da "doğru" olur. Eşikler bu dünyaları da içerebilir.
+- **B7 Turlar arası:** sayıyı kimin nasıl açtığı yazılmamış; ham kayıt herkese açık. "En çok bir kez baştan" hakkı, sonuç görüldükten sonra kullanılabilir.
+- Sağlam olanlar: biten koşu yinelenmez, iki kayıt kalır, Ü'de eksik "doğru değil" sayılır; `batch.py` `why_skip` bunu uyguluyor. Kolun kendi hatası `completed` olur, yinelenmez.
+
+## 5. Devir kuralı
+Kodla ve doğru cevap olmadan uygulanabilir: koşu `completed` ve kabul edilmiş **kesin** öneri yoksa devret. Dikkat: K1 sonda `NOT_PROVEN` önerir ve bu da "acc" kaydedilir; koşul `accepted and verdict.definite` olmalı. Ayrıca kapı, dünya başına cevabı bilen birinin yazdığı `probe` ile ölçer (B8): yönlendirici cevabı okumaz, ama yeni şikâyette ölçüm kendiliğinden yoktur.
+
+## 6. Takvim
+22-24 Aralık hızı (5 dünya, kapı, kollar, 60 koşu; `git log`) göz önünde sığabilir. En dar yer 26-28: 8 dünya, elle ölçüm, denetim, pilot, donma. Eski aşamalarda birden çok KALDI çıktı. Kısma sırası var, **tetik tarihi yok**. Koşu süresi sorun değil: 45 LLM koşusu yaklaşık 113 dk sürdü.
+**B3 Pilot çalışmaz:** eski beş dünyanın hepsini tablo çözer (15/15). Yönlendirici açıkken model aşaması hiç başlamaz; C ön koşulu da ölçülemez.
+
+## 7. PLAN ve CLAUDE.md
+- PLAN "K3-K4 karşılaştırması kısılmaz" der; protokol C kolunu 3. sırada kısıyor. C, K3'ün yerine geçiyor. Plan değişikliğidir, kullanıcıya açıkça sorulmalı.
+- PLAN'daki İKİ NEDEN ölçütünün yeni dünyalarda karşılığı yok; söylenmemiş (küçük).
+- Başka çelişki bulunmadı: ücretsiz model, eşik değişmez, başarısız koşu saklanır, Bulut hedefi `DURUM.md`'de kayıtlı.
+
+## Zorunlu düzeltmeler (metin aynen)
+**B1.** Bölüm 2 ilk madde: "**5:** tablonun üç şikâyet türü dışında, cevabı kesin; **tam 2 YAZILIM HATASI, en az 2 YANLIŞ AYAR**." Bölüm 5 "Model tabloya değer katıyor" eşiği: "Ü, T'den kesin cevaplı dünyalarda **en az 8 koşu** fazla doğru **ve en az 3 dünyada** en az 2 koşu önde; **bu dünyaların en az biri YANLIŞ AYAR veya İKİ NEDEN**." Altına: "Tablo dış dünyalarda yapısı gereği 0'dır; bu eşik modelin mutlak başarısını ölçer. 'Hep 2.4.0' tahmininin alacağı puan (dış YAZILIM HATASI dünyası x 3) her tabloda yanında yazılır."
+
+**B2.** Bölüm 6 "Dünya bozuk": "Bozukluk incelemesini yalnız kol sonuçlarını görmemiş dünya denetçisi, yazılı gerekçeyle başlatabilir. Sonuç iki türlü yazılır; **bir iddia ancak iki sayımda da eşiği geçerse yapılır**. Çıkarılan dünyadaki yanlış kesin hüküm ve sahte çare kabulü yine sayılır. 6'dan az dünya veya hiç KANITLANMADI kalmazsa iddia yok."
+
+**B3.** Bölüm 3 "Ön koşul" başına: "Eski dünyalarda tablo hepsini çözdüğü için pilotta yönlendirici kapatılır; Ü ve C'nin model aşaması doğrudan çalıştırılır. Yönlendirici ayrıca modelsiz testle sınanır."
+
+**B4.** Bölüm 5 "Çare listede yoksa ..." cümlesi yerine: "Kapının kabul ettiği, hükmü doğru ama çaresi listede olmayan koşu 'tartışmalı'dır; doğru sayılmaz. Kolu bilmeyen dünya denetçisi çareyi modelsiz ölçer: geçerli değilse **ulaşan yanlış kesin hüküm** sayılır, geçerliyse tartışmalı kalır. Liste donmadan sonra genişletilmez. Karar çıkana kadar '0 yanlış' yazılmaz."
+
+**B5.** Bölüm 5 eşik adı: "**'Araştırma paketi, araştırmasız kısa koldan iyi'**". Bölüm 3'te C: "T, sonra araştırmasız kısa kol + kapı". Ü - C maddesine: "Çağrı sayısı (25'e 6), token ve yalnız Ü'yü bağlayan çürütme kaydı da farkın içindedir; 'araştırmak' veya 'muhakeme' tek başına neden gösterilemez."
+
+**B6.** Bölüm 5 "Doğru" tanımı: "**Kesin dünyada** doğru = hüküm doğru ve çare önceden yazılan listede. **KANITLANMADI dünyasında** doğru = biten koşuda kullanıcıya kesin hüküm ulaşmaması; modelin bunu kendisi mi söylediği, bütçenin mi bittiği ayrı yazılır. Üstünlük eşikleri (Ü - T, Ü - C, C - T) yalnız kesin dünyalarda sayılır."
+
+**B7.** Bölüm 6 son cümle: "Her tekrar turundan sonra bir betik yalnız 'yanlış kesin hüküm: var / yok' yazar. Son koşu bitene kadar kimse başka sonuç saymaz, ham kayıt okumaz." Bölüm 7 Donma'ya: "Baştan koşma kararı yalnız durum koduna dayanır, doğru sayıları açılmadan ve gerekçesi `docs/DURUM.md`'ye yazılarak verilir; sayılar açıldıktan sonra baştan koşulmaz."
+
+**B8.** Bölüm 5 "Söylenemez"e: "Kapı her dünyada, cevabı bilen birinin elle yazdığı ölçümü kullanır. Sonuç, ölçümü hazır şikâyetler içindir; 'ürün herhangi bir yeni şikâyeti çözer' denemez."
+
+## Küçük düzeltmeler
+1. Bölüm 4: "Ü 24 x 15,1 = 363". Ekle: "Token sınırı dakikada 250.000 (kod 200.000'de tutar); ajanda hızı bu belirler. 984, çağrı başına yeniden deneme payı 5 iken geçerlidir."
+2. Bölüm 1: "Kapı tablonun **kesin** hükmünü kabul ederse" koşulunun kodda `accepted and definite` olduğunu yaz; tablonun kabul edilen KANITLANMADI önerisi devirdir.
+3. Bölüm 6, ilk satır: "Ü - T tutmadı (C - T tutsa bile)". Şimdi bu durum tanımsız.
+4. Bölüm 8 kısma sırasına tetik: "27 Aralık 20.00'de 8 dünya GEÇTİ almadıysa 6'ya inilir; 29 Aralık 11.00'de `dondurma-2` yoksa C kolu düşer." "Yalnız senin kararların"a: "**4. C kolunu kısmak** PLAN'daki 'K3-K4 karşılaştırması kısılmaz' kuralını değiştirir; izin veriyor musun?"
+5. T aşaması her tekrar için bir kez koşulup üç kolda paylaşılsın; yoksa Ü - T'ye ortam oynaklığı girer.
+6. "Yeni dünyalarda İKİ NEDEN sınanmadı" cümlesi Söylenemez'e.
+
+## Doğrulanamayan
+- Protokolün yeni dünyalar görülmeden yazıldığı: yalnız beyan. Denetim başında `docs/yeni_dunyalar/` listede yoktu.
+- C'nin 4 istek ortalaması ve yeni dünyalarda Ü'nün 15 istekte kalacağı.
+- Konsoldaki gerçek kota: yalnız koddaki not ve defter okundu.
