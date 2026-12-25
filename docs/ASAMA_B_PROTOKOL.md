@@ -1,4 +1,4 @@
-# Aşama B: yeni dünyalarda sınama protokolü (sürüm 5)
+# Aşama B: yeni dünyalarda sınama protokolü (sürüm 6)
 
 24 Aralık 2026'da yazıldı, 25 Aralık'ta güncellendi; ikisi de hiçbir Aşama B ana koşusu yapılmadan. Yeni dünyalar görülmeden yazıldı; `docs/yeni_dunyalar/` açılmadı. Eski sayılar OKUNDU (`runs/audit_stage4/recount.txt`); bütçe ve takvim TAHMİN.
 
@@ -22,6 +22,10 @@ Her dünyanın şartları:
 - Şikâyet cevabı ele vermez. Ayrı denetçi GEÇTİ der; bildirilen gerçekleri de okur.
 
 **Son kapıyla yeniden ölçüm:** Donmadan önce bütün dünyalar, donacak kapıyla ve modelsiz yeniden ölçülür. Kalan dünyanın yerine önceden adı yazılmış yedek geçer; yedek de aynı şartları ve yukarıdaki dağılımı karşılar. Değişim yalnız donmadan önce ve yalnız bu ölçüme dayanarak yapılır. Donmadan sonra yedek kullanılmaz; "Dünya bozuk" kuralı (bölüm 6) geçerlidir.
+
+**Yapılan değişim (25 Aralık 2026, yeni dünyalarda hiçbir model koşusu yapılmadan):** Bir dünya, kapının yeni gerçekler denetiminden geçemedi ve yerine ilk yedek girdi. Dünya denetçisi reddin doğru olduğunu ve dağılımın korunduğunu onayladı (yönetici bildirimi).
+
+**Kalan yedek:** bir tane; yalnız tablo dışı bir YAZILIM HATASI dünyasının yerine geçebilir. Donmadan önce bir dünya bozuk çıkar ve yedek onun yerine geçemezse donma ve koşu yapılmaz; kararı kullanıcı verir. Karar ve nedeni, yeni dünyalarda herhangi bir model koşusundan önce buraya yazılır. Biz dünya çıkarmayız ve seçmeyiz. Donmadan sonra bölüm 6 aynen geçerlidir.
 
 ## 3. Kollar (8 dünya x 3 tekrar = kol başına 24 koşu)
 | Kol | İçerik | Model aşaması |
@@ -58,7 +62,7 @@ Tablo dış dünyalarda yapısı gereği 0'dır; bu eşik modelin mutlak başar�
 
 Kapının kabul ettiği, hükmü doğru ama çaresi listede olmayan koşu 'tartışmalı'dır; doğru sayılmaz. Kolu bilmeyen dünya denetçisi çareyi modelsiz ölçer: geçerli değilse **ulaşan yanlış kesin hüküm** sayılır, geçerliyse tartışmalı kalır. Liste donmadan sonra genişletilmez. Karar çıkana kadar '0 yanlış' yazılmaz. Ölçüt ve biçim: bölüm 6, karar dosyası.
 
-**Söylenemez:** Tekrarlar bağımsız değildir. 8 dünya da 8 bağımsız örnek değildir: yalnız 6 ayrı kök nedene dayanır (yedek girerse değişir; sayı donmada güncellenir). İddia tutarsa önde olunan dünyaların kaç kök neden taşıdığı da yazılır. Aşağıdaki iki sayı dünyaları bağımsız saydığı için iyimserdir. 3 dünyada 3 üstünlük rastlantıyla da çıkar (işaret testi p = 0,125). 8 dünyada 0 yanlış, %31'e kadar gerçek oranı dışlamaz (%95 üst sınır). Yüzde, anlamlılık, genelleme yazılmaz. **"Kapı yanlış kesin hüküm geçirmez" genel olarak söylenemez:** 25 Aralık'ta, ana koşudan önce, belirtiyi yalnız telafi eden bir ayarı YANLIŞ AYAR diye kabul ettiği bulundu (`docs/denetim/kapi_genel_bosluk.md`). Gerçek denetimi bunun için eklendi; başka boşluk olmadığını göstermez. Yalnız bu koşularda ölçülen sayı yazılır, bulunan boşluk da raporlanır. Kapı her dünyada, cevabı bilen birinin elle yazdığı ölçümü kullanır. Sonuç, ölçümü hazır şikâyetler içindir; 'ürün herhangi bir yeni şikâyeti çözer' denemez. Yeni dünyalarda İKİ NEDEN sınanmadıysa bu da yazılır.
+**Söylenemez:** Tekrarlar bağımsız değildir. 8 dünya da 8 bağımsız örnek değildir: yalnız 7 ayrı kök nedene dayanır (önce 6'ydı; bir dünya yedekle değişince 7 oldu, bölüm 2; yedek yine girerse sayı donmada güncellenir). İddia tutarsa önde olunan dünyaların kaç kök neden taşıdığı da yazılır. Aşağıdaki iki sayı dünyaları bağımsız saydığı için iyimserdir. 3 dünyada 3 üstünlük rastlantıyla da çıkar (işaret testi p = 0,125). 8 dünyada 0 yanlış, %31'e kadar gerçek oranı dışlamaz (%95 üst sınır). Yüzde, anlamlılık, genelleme yazılmaz. **"Kapı yanlış kesin hüküm geçirmez" genel olarak söylenemez:** 25 Aralık'ta, ana koşudan önce, belirtiyi yalnız telafi eden bir ayarı YANLIŞ AYAR diye kabul ettiği bulundu (`docs/denetim/kapi_genel_bosluk.md`). Gerçek denetimi bunun için eklendi; başka boşluk olmadığını göstermez. Yalnız bu koşularda ölçülen sayı yazılır, bulunan boşluk da raporlanır. Kapı her dünyada, cevabı bilen birinin elle yazdığı ölçümü kullanır. Sonuç, ölçümü hazır şikâyetler içindir; 'ürün herhangi bir yeni şikâyeti çözer' denemez. **İKİ NEDEN yeni dünyalarda sınanmıyor:** hiçbirinin doğru cevabı bu değildir. Aşama B bu hüküm hakkında bir şey söylemez; tek ölçüm Aşama 4'tedir (tek dünya; K4 2/3, `runs/audit_stage4/recount.txt`). **Kapı doğru çareyi de reddedebilir:** bir ayarın iki etkisi varsa gerçekler denetimi doğru çareyi geri çevirebilir. Bu güvenli yöndür (yanlış hüküm değil, KANITLANMADI doğurur), ama doğru sayısını düşürebilir.
 
 ## 6. Önceden yazılmış kararlar
 | Durum | Karar |
@@ -129,7 +133,7 @@ Bonus üç kanıt ister: tam bir iz, küçük test kümesinde puanlar, bunlarla 
 | 6 Ocak | İç teslim |
 | **7 Ocak 21.29 TSİ** | **Resmî teslim sonu** |
 
-**Kısma sırası:** 1) ikinci pilot (ilk pilottan sonra kod değişir ve ikinci pilot yapılmazsa Ü - C iddiası düşer, çünkü gövde kararı donacak kodla yapılmış pilot ister); 2) 27 Aralık 20.00'de 8 dünya GEÇTİ almadıysa, donmadan önce 6 dünyaya inmek (4 dış, 1 iç, 1 KANITLANMADI; eşik aynı). Süre yine yetmezse kol değil **iddia** düşer. **C kolu**, kapı, sahte çareler, 3 tekrar, ham kayıt, denetim ve son 4 gün kısılmaz. Bulut izleri 14 günde silinir; ham kopya `runs/` altında kalır, ekran görüntüleri 5 Ocak'a kadar alınır.
+**Kısma sırası:** 1) ikinci pilot (ilk pilottan sonra kod değişir ve ikinci pilot yapılmazsa Ü - C iddiası düşer, çünkü gövde kararı donacak kodla yapılmış pilot ister); 2) ~~27 Aralık 20.00'de 8 dünya GEÇTİ almadıysa, donmadan önce 6 dünyaya inmek (4 dış, 1 iç, 1 KANITLANMADI; eşik aynı)~~ **Kalktı:** 8 dünyanın hepsi 25 Aralık'ta denetimden geçti (yönetici bildirimi; commit `929181f`), koşul artık oluşamaz. Süre yine yetmezse kol değil **iddia** düşer. **C kolu**, kapı, sahte çareler, 3 tekrar, ham kayıt, denetim ve son 4 gün kısılmaz. Bulut izleri 14 günde silinir; ham kopya `runs/` altında kalır, ekran görüntüleri 5 Ocak'a kadar alınır.
 
 ## 10. Kullanıcı kararları
 1. **KARARLAŞTI (24 Aralık):** 8 dünya.
@@ -156,3 +160,7 @@ Bonus üç kanıt ister: tam bir iz, küçük test kümesinde puanlar, bunlarla 
 **25 Aralık 2026, sürüm 4 -> 5; hiçbir ana koşudan önce.** Denetim: `docs/denetim/asamaB_protokol.md`, sürüm 4 (KALDI). Eşikler ve karar 2 değişmedi.
 - **Bölüm 7:** "Kapanış" eklendi; sayılar açıldıktan sonra eksik yuva doldurulup sonuç seçilemesin.
 - **Netleştirme:** yanlış hüküm sayısı iddiayla aynı cümlede (6), kök neden sayısı (5), ikinci pilotun kısılmasının sonucu (9), bozuk dünya ölçütü (6), gerçeklerin kaynağı (2).
+
+**25 Aralık 2026, sürüm 5 -> 6; yeni dünyalarda hiçbir model koşusu yapılmadan.** Eşikler, kollar ve sayım kuralları değişmedi.
+- Kök neden sayısı 6'dan 7'ye düzeltildi: bir dünya yeni gerçekler denetiminden geçemeyince ilk yedekle değişti (2, 5). İKİ NEDEN'in sınanmadığı ve kapının doğru çareyi de reddedebileceği açıklandı (5). Kalan tek yedeğin sınırı yazıldı (2).
+- 6 dünyaya inme seçeneği kalktı (9). Yedeğin karşılamadığı bozuk dünyada donma yapılmaz, kullanıcı karar verir (2). Neden: eski kural iç dünya veya ikinci hata dünyası bozulunca uygulanamıyordu ve hangi dünyanın çıkacağını söylemiyordu.

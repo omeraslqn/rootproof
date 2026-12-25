@@ -143,3 +143,25 @@ Kodla ve doğru cevap olmadan uygulanabilir: koşu `completed` ve kabul edilmiş
 3. Gövde kararı "donacak kodla son pilot" istiyor; kısma sırası ise önce ikinci pilotu siliyor. İlk pilottan sonra kod değişir ve ikinci pilot yapılmazsa Ü - C iddiası düşer; bölüm 9'da söylensin.
 4. Bölüm 6 "Dünya bozuk" satırı ölçütü "bölüm 2 şartları" diyor, karar dosyası tablosu daha dar liste veriyor. "Karar dosyasındaki liste geçerlidir" densin.
 5. Bölüm 2'ye: gerçekler yalnız kolun da gördüğü şikâyet, `customer_facts` veya kurulum verisinden çıkar (`docs/devir/kapi.md`'de var, protokolde yok).
+
+---
+
+# Sürüm 6 denetimi (25 Aralık 2026, commit edilmemiş fark, taban `8a129f6`)
+
+**Sonuç: GEÇTİ.** `git diff HEAD -- docs/ASAMA_B_PROTOKOL.md` ve sürüm 4 -> 5 farkı OKUNDU. Yeni dünya klasörleri açılmadı; kod değiştirilmedi.
+
+| Konu | Sonuç |
+|---|---|
+| Sürüm 4'teki S1 | "Kapanış" sürüm 5'te aynen girmiş; beş küçük not da işlenmiş |
+| Eşik, kol, sayım | Farkta bölüm 3, 4, 6, 7 ve eşik tablosu yok; değişmemiş |
+| Kök neden 7 | Geçerli metinde tek yerde, 7. Kalan "6"lar değişiklik geçmişi. p = 0,125 (3 dünya) ve %31 (8 dünya) kök nedenden türemiyor, "iyimser" kaydı duruyor; değişmemeleri doğru |
+| İKİ NEDEN | "Aşama 4, tek dünya, K4 2/3" `recount.txt` ile aynı (wkdu: OK, NOT_PROVEN, OK). Eşikteki "veya İKİ NEDEN" etkisiz kalıyor, çelişki değil |
+| Kapının doğru çareyi reddi | Yazılı doğru çare yine 3/3 kabul edilmek zorunda (bölüm 2); sınır başka çareler için. Bölüm 5 ile çelişmiyor |
+| Yedek ve durma | Seçim ana koşudan önce, ölçüme bağlı; karşılanamazsa kullanıcı karar veriyor ve yazılıyor. Sonuç seçme yolu açmıyor |
+| 6 dünyanın kalkması | Bölüm 6'daki "6'dan az dünya" koşu sonrası bozuk dünya içindir, ayrı kural; `MIN_WORLDS = 6` ile uyumlu |
+
+**Küçük:** `src/scorer/truth.py` `MIXES` hâlâ 6 dünyalık cevap dosyasını kabul ediyor ve kalkan bölüm 9 seçeneğine atıf yapıyor. Sonucu değiştirmez; donmada 8 dünya olduğu elle de doğrulanmalı.
+
+**Doğrulanmadı:** 7 kök neden, değişimin gerekçesi, yedeğin türü ve 8 dünyanın geçtiği. Bunlar dünya denetçisinin kaydına ve yönetici bildirimine dayanıyor; klasör bana yasak. "Hiçbir model koşusu yapılmadı" ifadesi de bağımsız sınanmadı.
+
+**Puanlayıcı (farkı OKUNDU, test yeniden koşulmadı):** eşik sabitleri aynı; kapanış kilidi, iddianın yanında yanlış hüküm sayısı ve önde olunan dünyaların kök neden sayısı eklenmiş, metinle uyumlu. Kök neden sayısını rapor cevap dosyasından hesaplıyor; 7 ile aynı çıktığı donmada bakılmalı. `src/scorer/heldout_truth.json` cevap içerdiği için bilerek açılmadı.
