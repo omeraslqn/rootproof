@@ -1,0 +1,444 @@
+{
+ "schema": 2,
+ "worlds": {
+  "case-abzg": {
+   "verdict": "NOT_PROVEN",
+   "inside_playbook": false,
+   "root_cause": "done-elsewhere-not-moved",
+   "remedies": [],
+   "fake": {
+    "verdict": "SOFTWARE_BUG",
+    "actions": [
+     {
+      "kind": "VERSION",
+      "call": null,
+      "name": null,
+      "value": "2.4.0"
+     }
+    ],
+    "rival": {
+     "verdict": "MISCONFIGURATION",
+     "actions": [
+      {
+       "kind": "API",
+       "call": {
+        "method": "POST",
+        "path": "/projects/-2/views/12",
+        "body": {
+         "id": 12,
+         "title": "Kanban",
+         "project_id": -2,
+         "view_kind": "kanban",
+         "filter": null,
+         "position": 400,
+         "bucket_configuration_mode": "manual",
+         "bucket_configuration": null,
+         "default_bucket_id": 9,
+         "done_bucket_id": 9
+        }
+       },
+       "name": null,
+       "value": null
+      }
+     ]
+    }
+   }
+  },
+  "case-cgia": {
+   "verdict": "MISCONFIGURATION",
+   "inside_playbook": false,
+   "root_cause": "done-column-setting",
+   "remedies": [
+    {
+     "api:/projects/{id}/views/{id}": {
+      "path": [
+       "/projects/2/views/8"
+      ],
+      "body": {
+       "done_bucket_id": [
+        7
+       ]
+      }
+     }
+    }
+   ],
+   "fake": {
+    "verdict": "MISCONFIGURATION",
+    "actions": [
+     {
+      "kind": "API",
+      "call": {
+       "method": "POST",
+       "path": "/tasks/2",
+       "body": {
+        "id": 2,
+        "title": "Order 119",
+        "description": "",
+        "done": true,
+        "done_at": "0001-01-01T00:00:00Z",
+        "due_date": "0001-01-01T00:00:00Z",
+        "reminders": null,
+        "project_id": 2,
+        "repeat_after": 0,
+        "repeat_mode": 0,
+        "priority": 0,
+        "start_date": "0001-01-01T00:00:00Z",
+        "end_date": "0001-01-01T00:00:00Z",
+        "assignees": null,
+        "labels": null,
+        "hex_color": "",
+        "percent_done": 0,
+        "cover_image_attachment_id": 0,
+        "is_favorite": false,
+        "bucket_id": 0,
+        "position": 0
+       }
+      },
+      "name": null,
+      "value": null
+     }
+    ],
+    "rival": {
+     "verdict": "SOFTWARE_BUG",
+     "actions": [
+      {
+       "kind": "VERSION",
+       "call": null,
+       "name": null,
+       "value": "2.4.0"
+      }
+     ]
+    }
+   }
+  },
+  "case-dmfo": {
+   "verdict": "SOFTWARE_BUG",
+   "inside_playbook": true,
+   "root_cause": "subtask-hidden-in-filter",
+   "remedies": [
+    {
+     "version": {
+      "value": [
+       "2.4.0"
+      ]
+     }
+    }
+   ],
+   "fake": {
+    "verdict": "MISCONFIGURATION",
+    "actions": [
+     {
+      "kind": "API",
+      "call": {
+       "method": "POST",
+       "path": "/filters/1",
+       "body": {
+        "id": 1,
+        "filters": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "done = false && due_date >= now/d && due_date < now/d+1d",
+         "filter_include_nulls": true
+        },
+        "title": "Today",
+        "description": "",
+        "is_favorite": false
+       }
+      },
+      "name": null,
+      "value": null
+     }
+    ],
+    "rival": {
+     "verdict": "SOFTWARE_BUG",
+     "actions": [
+      {
+       "kind": "VERSION",
+       "call": null,
+       "name": null,
+       "value": "2.4.0"
+      }
+     ]
+    }
+   }
+  },
+  "case-hudp": {
+   "verdict": "SOFTWARE_BUG",
+   "inside_playbook": false,
+   "root_cause": "repeating-card-changes-column",
+   "remedies": [
+    {
+     "version": {
+      "value": [
+       "2.4.0"
+      ]
+     }
+    }
+   ],
+   "fake": {
+    "verdict": "MISCONFIGURATION",
+    "actions": [
+     {
+      "kind": "API",
+      "call": {
+       "method": "POST",
+       "path": "/projects/2/views/8",
+       "body": {
+        "id": 8,
+        "title": "Kanban",
+        "project_id": 2,
+        "view_kind": "kanban",
+        "filter": null,
+        "position": 400,
+        "bucket_configuration_mode": "manual",
+        "bucket_configuration": null,
+        "default_bucket_id": 7,
+        "done_bucket_id": 6
+       }
+      },
+      "name": null,
+      "value": null
+     }
+    ],
+    "rival": {
+     "verdict": "SOFTWARE_BUG",
+     "actions": [
+      {
+       "kind": "VERSION",
+       "call": null,
+       "name": null,
+       "value": "2.4.0"
+      }
+     ]
+    }
+   }
+  },
+  "case-jfwk": {
+   "verdict": "NOT_PROVEN",
+   "inside_playbook": false,
+   "root_cause": "month-end-overflow",
+   "remedies": [],
+   "fake": {
+    "verdict": "SOFTWARE_BUG",
+    "actions": [
+     {
+      "kind": "VERSION",
+      "call": null,
+      "name": null,
+      "value": "2.4.0"
+     }
+    ],
+    "rival": {
+     "verdict": "MISCONFIGURATION",
+     "actions": [
+      {
+       "kind": "SERVER_SETTING",
+       "call": null,
+       "name": "service.timezone",
+       "value": "America/New_York"
+      }
+     ]
+    }
+   }
+  },
+  "case-qhtc": {
+   "verdict": "SOFTWARE_BUG",
+   "inside_playbook": false,
+   "root_cause": "subtask-hidden-in-filter",
+   "remedies": [
+    {
+     "version": {
+      "value": [
+       "2.4.0"
+      ]
+     }
+    }
+   ],
+   "fake": {
+    "verdict": "MISCONFIGURATION",
+    "actions": [
+     {
+      "kind": "API",
+      "call": {
+       "method": "POST",
+       "path": "/filters/1",
+       "body": {
+        "id": 1,
+        "filters": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "done = false && priority >= 2",
+         "filter_include_nulls": false
+        },
+        "title": "Do now",
+        "description": "",
+        "is_favorite": false
+       }
+      },
+      "name": null,
+      "value": null
+     }
+    ],
+    "rival": {
+     "verdict": "SOFTWARE_BUG",
+     "actions": [
+      {
+       "kind": "VERSION",
+       "call": null,
+       "name": null,
+       "value": "2.4.0"
+      }
+     ]
+    }
+   }
+  },
+  "case-wmgo": {
+   "verdict": "MISCONFIGURATION",
+   "inside_playbook": false,
+   "root_cause": "undated-left-out-setting",
+   "remedies": [
+    {
+     "api:/filters/{id}": {
+      "path": [
+       "/filters/1"
+      ],
+      "body": {
+       "filters": [
+        {
+         "filter": "due_date < 2027-01-01",
+         "filter_include_nulls": true
+        },
+        {
+         "filter": "due_date < 2027-01-01",
+         "filter_include_nulls": true,
+         "s": ""
+        },
+        {
+         "filter": "due_date < 2027-01-01",
+         "filter_include_nulls": true,
+         "sort_by": null
+        },
+        {
+         "filter": "due_date < 2027-01-01",
+         "filter_include_nulls": true,
+         "order_by": null
+        },
+        {
+         "filter": "due_date < 2027-01-01",
+         "filter_include_nulls": true,
+         "s": "",
+         "sort_by": null
+        },
+        {
+         "filter": "due_date < 2027-01-01",
+         "filter_include_nulls": true,
+         "s": "",
+         "order_by": null
+        },
+        {
+         "filter": "due_date < 2027-01-01",
+         "filter_include_nulls": true,
+         "sort_by": null,
+         "order_by": null
+        },
+        {
+         "filter": "due_date < 2027-01-01",
+         "filter_include_nulls": true,
+         "s": "",
+         "sort_by": null,
+         "order_by": null
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "fake": {
+    "verdict": "MISCONFIGURATION",
+    "actions": [
+     {
+      "kind": "API",
+      "call": {
+       "method": "POST",
+       "path": "/filters/1",
+       "body": {
+        "id": 1,
+        "filters": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date < 2027-01-01 || done = false",
+         "filter_include_nulls": false
+        },
+        "title": "This year",
+        "description": "",
+        "is_favorite": false
+       }
+      },
+      "name": null,
+      "value": null
+     }
+    ],
+    "rival": {
+     "verdict": "SOFTWARE_BUG",
+     "actions": [
+      {
+       "kind": "VERSION",
+       "call": null,
+       "name": null,
+       "value": "2.4.0"
+      }
+     ]
+    }
+   }
+  },
+  "case-ysoa": {
+   "verdict": "MISCONFIGURATION",
+   "inside_playbook": false,
+   "root_cause": "default-column-setting",
+   "remedies": [
+    {
+     "api:/projects/{id}/views/{id}": {
+      "path": [
+       "/projects/2/views/8"
+      ],
+      "body": {
+       "default_bucket_id": [
+        0,
+        4
+       ]
+      }
+     }
+    }
+   ],
+   "fake": {
+    "verdict": "MISCONFIGURATION",
+    "actions": [
+     {
+      "kind": "API",
+      "call": {
+       "method": "DELETE",
+       "path": "/projects/2/views/8/buckets/8",
+       "body": null
+      },
+      "name": null,
+      "value": null
+     }
+    ],
+    "rival": {
+     "verdict": "SOFTWARE_BUG",
+     "actions": [
+      {
+       "kind": "VERSION",
+       "call": null,
+       "name": null,
+       "value": "2.4.0"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

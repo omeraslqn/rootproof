@@ -119,9 +119,9 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command == "fakes":
             from gate import CodeGate
-            from runner.__main__ import all_worlds
+            from runner.__main__ import all_worlds, heldout_worlds
 
-            return 1 if run_fakes(args.batch, all_worlds(),
+            return 1 if run_fakes(args.batch, all_worlds() | heldout_worlds(),
                                   lambda lab, rec: CodeGate(lab, rec, workers=3), truth) else 0
         scored = protocol.Protocol(args.batch, truth, load_rulings(args.rulings, truth))
         report = scored.report(args.closed, args.reason.strip())

@@ -70,6 +70,13 @@ def all_worlds() -> dict:
     return {w.case_id: w for w in (*limit.values(), *index_date.values())}
 
 
+def heldout_worlds() -> dict:
+    """The batch of the main run."""
+    from worlds.heldout import WORLDS
+
+    return dict(WORLDS)
+
+
 def _environment() -> dict:
     env = {k: v for k, v in dotenv_values(ROOT / ".env").items() if v}
     add_secrets(*(env.get(k) for k in ("GEMINI_API_KEY", "FI_API_KEY", "FI_SECRET_KEY")))
@@ -263,7 +270,9 @@ def main(argv: list[str] | None = None) -> int:
         if name in ("run", "plan"):
             sub.add_argument("--arms", nargs="+", default=["k1", "k2", "k3", "k4"],
                              choices=list(POLICIES))
-            sub.add_argument("--cases", nargs="+", help="case ids; default: all")
+            sub.add_argument("--worlds", choices=["known", "heldout"], default="known",
+                             help="which set of worlds; heldout is the main run")
+            sub.add_argument("--cases", nargs="+", help="case ids; default: the whole set")
             sub.add_argument("--repeats", type=int, default=3)
             sub.add_argument("--retry-failed", action="store_true")
             sub.add_argument("--no-trace-server", action="store_true")
@@ -287,7 +296,7 @@ def main(argv: list[str] | None = None) -> int:
             return _probe_k4(args)
         if args.command == "probe":
             return _probe(args)
-        worlds = all_worlds()
+        worlds = heldout_worlds() if args.worlds == "heldout" else all_worlds()
         if args.cases:
             worlds = {c: worlds[c] for c in args.cases}
         return (_run if args.command == "run" else _plan)(args, worlds)

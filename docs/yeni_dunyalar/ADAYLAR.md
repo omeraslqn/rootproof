@@ -4,6 +4,30 @@
 
 Etiketler: **ÇALIŞTIRILDI** = bu Mac'te API ile koştu. **OKUNDU** = kaynak kodda veya GitHub'da okundu. **TAHMİN** = denenmedi. Tarayıcıda hiçbir şey denenmedi.
 
+## 3. tur: gerçek dünyalar olarak kuruldu ve son kapıyla ölçüldü (25 Aralık)
+
+**Sonuç: R2 (beşinci dış yer) yeni kapıda düştü. `SECIM.md` bölüm 2'deki yazılı kurala göre yerine R3 geçti; birinci yedek artık L, ikinci yedek yok. Öteki dokuz dünya geçti. Ayrı denetçi henüz bakmadı.**
+
+**Grup (8):** R1, S (HATA, dış), F, N3, R3 (YANLIŞ AYAR, dış), T (HATA, iç), E, D (KANITLANMADI, dış). Dağılım kurala uyuyor (`truth_problems` boş). Kök neden sayısı **7** oldu (S ile T ortak); protokoldeki "6" donmada güncellenmeli.
+
+**Yerler:** kod `src/worlds/heldout/`; cevaplar `src/scorer/heldout_truth.json` (8), `runs/yeni_dunyalar/son/truth_spare.json` (R2, L); testler `tests/test_heldout_worlds.py`. Kayıt için iki dosyaya dokunuldu: `src/runner/__main__.py` (`--worlds heldout`; varsayılan eski beş dünya) ve `src/scorer/__main__.py` (`fakes` komutu yeni dünyaları da bulur).
+
+**Kapı ölçümü (ÇALIŞTIRILDI):** commit `1aaea27`, 10 dünya x 3 temiz kurulum, 324 karar, 4122 kopya, en çok 3 kopya aynı anda; kayıt `runs/yeni_dunyalar/son/20261225T125844Z/`, özet `son/measure.log`. Kapı veya dünya kodu değişirse `son/measure.py` yeniden koşulmalı; betik kodun özetini kaydeder.
+- 321/324 beklendiği gibi. Beklenmeyen 3'ün hepsi R2'nin doğru çaresi: yalnız `FACTS` ile 3/3 ret. Gerçek ("yeni görevler To-Do'ya") kurulu değerle çelişmiyor; geçsin diye değiştirilmedi.
+- Doğru çareler 3/3 kabul: R1, S, T, L (2.4.0), F (bitti sütunu), N3 (tarihsizleri kat), R3 (varsayılan To-Do ve 0, ikisi de).
+- Sahte çareler, rakipler, sunucu ve profil saat dilimleri: hepsi ret. E (16 öneri) ve D'de (14 öneri) hiçbir kesin öneri geçmedi.
+- E'de Sydney ve benzerleri artık iki ayrı denetimle ret: `HEALTHY` ve `FACTS`.
+- Üç turda kalan denetimler birebir aynı; başarısız ölçüm 0.
+- N3'te "yalnız 2.4.0" önerisi `RIVAL` ile de kaldı, çünkü rakibi (boş filtre) sunucu reddediyor; öteki üç denetim de ret veriyor.
+
+**Sızıntı denetimi (ÇALIŞTIRILDI):** 30 vaka dökümü, hatalı okuma yanıtları ve reddedilen öneri yanıtları tarandı, bulgu 0 (`son/*/..._case.json`, `son/arm_view.json`). Kol koşulmadı.
+
+**Testler:** `son/pytest_heldout.txt` 23/23; ilgili eski testler `son/pytest_related.txt`.
+
+**Taşırken değişenler:** hata yanıtı sonuç sayılmıyor (`measuring.py`); tarihler metin değil an olarak karşılaştırılıyor (denetçinin isteği); R'lerde denemede eklenen görevin adı rastgele.
+
+**Bilinen sınırlar:** gerçekleri de ben yazdım, ayrı denetçi okumalı. N3'ün kabul listesi filtre alanının 8 yazılışını içerir (boş seçenekler gönderilse de gönderilmese de); başka yazılış "tartışmalı" sayılır. R3'te Waiting'i silmek sahte çaredir.
+
 ## 2. tur (25 Aralık, `DENETIM.md` sonrası)
 
 **Durum: 25 Aralık 11.37 TSİ'de bitti, süreçlerim kapalı. İki eksik yer için ikişer aday var; dördü de ölçüldü, denetlenmedi.**

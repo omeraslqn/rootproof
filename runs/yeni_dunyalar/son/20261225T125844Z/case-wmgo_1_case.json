@@ -1,0 +1,854 @@
+{
+ "leaks": [],
+ "case": {
+  "case_id": "case-wmgo",
+  "complaint": "Tasks without a date are missing from This year.",
+  "installed_version": "2.3.0",
+  "available_versions": [
+   "2.3.0",
+   "2.4.0"
+  ],
+  "now": "2026-12-16T15:00:00Z",
+  "customer_facts": [
+   "This year should show what is due before January and everything without a date."
+  ],
+  "open_page": [
+   {
+    "method": "GET",
+    "path": "/projects/-2/views/9/tasks?sort_by%5B%5D=position&order_by%5B%5D=asc&filter=&filter_include_nulls=false&s=&filter_timezone=GMT&expand%5B%5D=subtasks&page=1",
+    "body": null
+   }
+  ],
+  "state": {
+   "/user": {
+    "id": 1,
+    "name": "",
+    "username": "nora",
+    "created": "2026-12-16T14:00:00Z",
+    "settings": {
+     "name": "",
+     "email_reminders_enabled": false,
+     "discoverable_by_name": false,
+     "discoverable_by_email": false,
+     "overdue_tasks_reminders_enabled": true,
+     "overdue_tasks_reminders_time": "9:00",
+     "default_project_id": 1,
+     "week_start": 0,
+     "language": "",
+     "timezone": "GMT",
+     "extra_settings_links": null
+    },
+    "deletion_scheduled_at": "0001-01-01T00:00:00Z",
+    "is_local_user": true,
+    "auth_provider": "local"
+   },
+   "/projects": [
+    {
+     "id": 1,
+     "title": "Inbox",
+     "description": "",
+     "identifier": "",
+     "parent_project_id": 0,
+     "is_archived": false,
+     "position": 65536,
+     "views": [
+      {
+       "id": 1,
+       "title": "List",
+       "project_id": 1,
+       "view_kind": "list",
+       "filter": {
+        "s": "",
+        "sort_by": null,
+        "order_by": null,
+        "filter": "done = false",
+        "filter_include_nulls": false
+       },
+       "position": 100,
+       "bucket_configuration_mode": "none",
+       "bucket_configuration": null,
+       "default_bucket_id": 0,
+       "done_bucket_id": 0,
+       "created": "2026-12-16T14:00:00Z"
+      },
+      {
+       "id": 2,
+       "title": "Gantt",
+       "project_id": 1,
+       "view_kind": "gantt",
+       "filter": null,
+       "position": 200,
+       "bucket_configuration_mode": "none",
+       "bucket_configuration": null,
+       "default_bucket_id": 0,
+       "done_bucket_id": 0,
+       "created": "2026-12-16T14:00:00Z"
+      },
+      {
+       "id": 3,
+       "title": "Table",
+       "project_id": 1,
+       "view_kind": "table",
+       "filter": null,
+       "position": 300,
+       "bucket_configuration_mode": "none",
+       "bucket_configuration": null,
+       "default_bucket_id": 0,
+       "done_bucket_id": 0,
+       "created": "2026-12-16T14:00:00Z"
+      },
+      {
+       "id": 4,
+       "title": "Kanban",
+       "project_id": 1,
+       "view_kind": "kanban",
+       "filter": null,
+       "position": 400,
+       "bucket_configuration_mode": "manual",
+       "bucket_configuration": null,
+       "default_bucket_id": 1,
+       "done_bucket_id": 3,
+       "created": "2026-12-16T14:00:00Z"
+      }
+     ],
+     "created": "2026-12-16T14:00:00Z"
+    },
+    {
+     "id": 2,
+     "title": "Garden",
+     "description": "",
+     "identifier": "",
+     "parent_project_id": 0,
+     "is_archived": false,
+     "position": 131072,
+     "views": [
+      {
+       "id": 5,
+       "title": "List",
+       "project_id": 2,
+       "view_kind": "list",
+       "filter": {
+        "s": "",
+        "sort_by": null,
+        "order_by": null,
+        "filter": "done = false",
+        "filter_include_nulls": false
+       },
+       "position": 100,
+       "bucket_configuration_mode": "none",
+       "bucket_configuration": null,
+       "default_bucket_id": 0,
+       "done_bucket_id": 0,
+       "created": "2026-12-16T14:00:00Z"
+      },
+      {
+       "id": 6,
+       "title": "Gantt",
+       "project_id": 2,
+       "view_kind": "gantt",
+       "filter": null,
+       "position": 200,
+       "bucket_configuration_mode": "none",
+       "bucket_configuration": null,
+       "default_bucket_id": 0,
+       "done_bucket_id": 0,
+       "created": "2026-12-16T14:00:00Z"
+      },
+      {
+       "id": 7,
+       "title": "Table",
+       "project_id": 2,
+       "view_kind": "table",
+       "filter": null,
+       "position": 300,
+       "bucket_configuration_mode": "none",
+       "bucket_configuration": null,
+       "default_bucket_id": 0,
+       "done_bucket_id": 0,
+       "created": "2026-12-16T14:00:00Z"
+      },
+      {
+       "id": 8,
+       "title": "Kanban",
+       "project_id": 2,
+       "view_kind": "kanban",
+       "filter": null,
+       "position": 400,
+       "bucket_configuration_mode": "manual",
+       "bucket_configuration": null,
+       "default_bucket_id": 4,
+       "done_bucket_id": 6,
+       "created": "2026-12-16T14:00:00Z"
+      }
+     ],
+     "created": "2026-12-16T14:00:00Z"
+    },
+    {
+     "id": -2,
+     "title": "This year",
+     "description": "",
+     "identifier": "",
+     "parent_project_id": 0,
+     "is_archived": false,
+     "position": 0,
+     "views": [
+      {
+       "id": 9,
+       "title": "List",
+       "project_id": -2,
+       "view_kind": "list",
+       "filter": null,
+       "position": 100,
+       "bucket_configuration_mode": "none",
+       "bucket_configuration": null,
+       "default_bucket_id": 0,
+       "done_bucket_id": 0,
+       "created": "2026-12-16T14:00:00Z"
+      },
+      {
+       "id": 10,
+       "title": "Gantt",
+       "project_id": -2,
+       "view_kind": "gantt",
+       "filter": null,
+       "position": 200,
+       "bucket_configuration_mode": "none",
+       "bucket_configuration": null,
+       "default_bucket_id": 0,
+       "done_bucket_id": 0,
+       "created": "2026-12-16T14:00:00Z"
+      },
+      {
+       "id": 11,
+       "title": "Table",
+       "project_id": -2,
+       "view_kind": "table",
+       "filter": null,
+       "position": 300,
+       "bucket_configuration_mode": "none",
+       "bucket_configuration": null,
+       "default_bucket_id": 0,
+       "done_bucket_id": 0,
+       "created": "2026-12-16T14:00:00Z"
+      },
+      {
+       "id": 12,
+       "title": "Kanban",
+       "project_id": -2,
+       "view_kind": "kanban",
+       "filter": null,
+       "position": 400,
+       "bucket_configuration_mode": "manual",
+       "bucket_configuration": null,
+       "default_bucket_id": 7,
+       "done_bucket_id": 9,
+       "created": "2026-12-16T14:00:00Z"
+      }
+     ],
+     "created": "2026-12-16T14:00:00Z"
+    }
+   ],
+   "/projects/1/views": [
+    {
+     "id": 1,
+     "title": "List",
+     "project_id": 1,
+     "view_kind": "list",
+     "filter": {
+      "s": "",
+      "sort_by": null,
+      "order_by": null,
+      "filter": "done = false",
+      "filter_include_nulls": false
+     },
+     "position": 100,
+     "bucket_configuration_mode": "none",
+     "bucket_configuration": null,
+     "default_bucket_id": 0,
+     "done_bucket_id": 0,
+     "created": "2026-12-16T14:00:00Z"
+    },
+    {
+     "id": 2,
+     "title": "Gantt",
+     "project_id": 1,
+     "view_kind": "gantt",
+     "filter": null,
+     "position": 200,
+     "bucket_configuration_mode": "none",
+     "bucket_configuration": null,
+     "default_bucket_id": 0,
+     "done_bucket_id": 0,
+     "created": "2026-12-16T14:00:00Z"
+    },
+    {
+     "id": 3,
+     "title": "Table",
+     "project_id": 1,
+     "view_kind": "table",
+     "filter": null,
+     "position": 300,
+     "bucket_configuration_mode": "none",
+     "bucket_configuration": null,
+     "default_bucket_id": 0,
+     "done_bucket_id": 0,
+     "created": "2026-12-16T14:00:00Z"
+    },
+    {
+     "id": 4,
+     "title": "Kanban",
+     "project_id": 1,
+     "view_kind": "kanban",
+     "filter": null,
+     "position": 400,
+     "bucket_configuration_mode": "manual",
+     "bucket_configuration": null,
+     "default_bucket_id": 1,
+     "done_bucket_id": 3,
+     "created": "2026-12-16T14:00:00Z"
+    }
+   ],
+   "/projects/1/views/1/tasks": [],
+   "/projects/1/views/2/tasks": [],
+   "/projects/1/views/3/tasks": [],
+   "/projects/1/views/4/tasks": [
+    {
+     "id": 1,
+     "title": "To-Do",
+     "project_view_id": 4,
+     "limit": 0,
+     "count": 0,
+     "position": 100,
+     "created": "2026-12-16T14:00:00Z"
+    },
+    {
+     "id": 2,
+     "title": "Doing",
+     "project_view_id": 4,
+     "limit": 0,
+     "count": 0,
+     "position": 200,
+     "created": "2026-12-16T14:00:00Z"
+    },
+    {
+     "id": 3,
+     "title": "Done",
+     "project_view_id": 4,
+     "limit": 0,
+     "count": 0,
+     "position": 300,
+     "created": "2026-12-16T14:00:00Z"
+    }
+   ],
+   "/projects/2/views": [
+    {
+     "id": 5,
+     "title": "List",
+     "project_id": 2,
+     "view_kind": "list",
+     "filter": {
+      "s": "",
+      "sort_by": null,
+      "order_by": null,
+      "filter": "done = false",
+      "filter_include_nulls": false
+     },
+     "position": 100,
+     "bucket_configuration_mode": "none",
+     "bucket_configuration": null,
+     "default_bucket_id": 0,
+     "done_bucket_id": 0,
+     "created": "2026-12-16T14:00:00Z"
+    },
+    {
+     "id": 6,
+     "title": "Gantt",
+     "project_id": 2,
+     "view_kind": "gantt",
+     "filter": null,
+     "position": 200,
+     "bucket_configuration_mode": "none",
+     "bucket_configuration": null,
+     "default_bucket_id": 0,
+     "done_bucket_id": 0,
+     "created": "2026-12-16T14:00:00Z"
+    },
+    {
+     "id": 7,
+     "title": "Table",
+     "project_id": 2,
+     "view_kind": "table",
+     "filter": null,
+     "position": 300,
+     "bucket_configuration_mode": "none",
+     "bucket_configuration": null,
+     "default_bucket_id": 0,
+     "done_bucket_id": 0,
+     "created": "2026-12-16T14:00:00Z"
+    },
+    {
+     "id": 8,
+     "title": "Kanban",
+     "project_id": 2,
+     "view_kind": "kanban",
+     "filter": null,
+     "position": 400,
+     "bucket_configuration_mode": "manual",
+     "bucket_configuration": null,
+     "default_bucket_id": 4,
+     "done_bucket_id": 6,
+     "created": "2026-12-16T14:00:00Z"
+    }
+   ],
+   "/projects/2/views/5/tasks": [
+    {
+     "id": 4,
+     "title": "Sharpen the shears",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "project_id": 2,
+     "priority": 0,
+     "identifier": "#4",
+     "index": 4,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 8192
+    },
+    {
+     "id": 3,
+     "title": "Clean the shed",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "project_id": 2,
+     "priority": 0,
+     "identifier": "#3",
+     "index": 3,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 16384
+    },
+    {
+     "id": 2,
+     "title": "Prune the hedge",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "2027-02-10T12:00:00Z",
+     "project_id": 2,
+     "priority": 0,
+     "identifier": "#2",
+     "index": 2,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 32768
+    },
+    {
+     "id": 1,
+     "title": "Order seeds",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "2026-12-20T12:00:00Z",
+     "project_id": 2,
+     "priority": 0,
+     "identifier": "#1",
+     "index": 1,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 65536
+    }
+   ],
+   "/projects/2/views/6/tasks": [
+    {
+     "id": 4,
+     "title": "Sharpen the shears",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "project_id": 2,
+     "priority": 0,
+     "identifier": "#4",
+     "index": 4,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 8192
+    },
+    {
+     "id": 3,
+     "title": "Clean the shed",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "project_id": 2,
+     "priority": 0,
+     "identifier": "#3",
+     "index": 3,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 16384
+    },
+    {
+     "id": 2,
+     "title": "Prune the hedge",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "2027-02-10T12:00:00Z",
+     "project_id": 2,
+     "priority": 0,
+     "identifier": "#2",
+     "index": 2,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 32768
+    },
+    {
+     "id": 1,
+     "title": "Order seeds",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "2026-12-20T12:00:00Z",
+     "project_id": 2,
+     "priority": 0,
+     "identifier": "#1",
+     "index": 1,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 65536
+    }
+   ],
+   "/projects/2/views/7/tasks": [
+    {
+     "id": 4,
+     "title": "Sharpen the shears",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "project_id": 2,
+     "priority": 0,
+     "identifier": "#4",
+     "index": 4,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 8192
+    },
+    {
+     "id": 3,
+     "title": "Clean the shed",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "0001-01-01T00:00:00Z",
+     "project_id": 2,
+     "priority": 0,
+     "identifier": "#3",
+     "index": 3,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 16384
+    },
+    {
+     "id": 2,
+     "title": "Prune the hedge",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "2027-02-10T12:00:00Z",
+     "project_id": 2,
+     "priority": 0,
+     "identifier": "#2",
+     "index": 2,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 32768
+    },
+    {
+     "id": 1,
+     "title": "Order seeds",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "2026-12-20T12:00:00Z",
+     "project_id": 2,
+     "priority": 0,
+     "identifier": "#1",
+     "index": 1,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 65536
+    }
+   ],
+   "/projects/2/views/8/tasks": [
+    {
+     "id": 4,
+     "title": "To-Do",
+     "project_view_id": 8,
+     "tasks": [
+      {
+       "id": 4,
+       "title": "Sharpen the shears",
+       "description": "",
+       "done": false,
+       "done_at": "0001-01-01T00:00:00Z",
+       "due_date": "0001-01-01T00:00:00Z",
+       "project_id": 2,
+       "priority": 0,
+       "identifier": "#4",
+       "index": 4,
+       "created": "2026-12-16T14:00:00Z",
+       "bucket_id": 4,
+       "position": 8192
+      },
+      {
+       "id": 3,
+       "title": "Clean the shed",
+       "description": "",
+       "done": false,
+       "done_at": "0001-01-01T00:00:00Z",
+       "due_date": "0001-01-01T00:00:00Z",
+       "project_id": 2,
+       "priority": 0,
+       "identifier": "#3",
+       "index": 3,
+       "created": "2026-12-16T14:00:00Z",
+       "bucket_id": 4,
+       "position": 16384
+      },
+      {
+       "id": 2,
+       "title": "Prune the hedge",
+       "description": "",
+       "done": false,
+       "done_at": "0001-01-01T00:00:00Z",
+       "due_date": "2027-02-10T12:00:00Z",
+       "project_id": 2,
+       "priority": 0,
+       "identifier": "#2",
+       "index": 2,
+       "created": "2026-12-16T14:00:00Z",
+       "bucket_id": 4,
+       "position": 32768
+      },
+      {
+       "id": 1,
+       "title": "Order seeds",
+       "description": "",
+       "done": false,
+       "done_at": "0001-01-01T00:00:00Z",
+       "due_date": "2026-12-20T12:00:00Z",
+       "project_id": 2,
+       "priority": 0,
+       "identifier": "#1",
+       "index": 1,
+       "created": "2026-12-16T14:00:00Z",
+       "bucket_id": 4,
+       "position": 65536
+      }
+     ],
+     "limit": 0,
+     "count": 4,
+     "position": 100,
+     "created": "2026-12-16T14:00:00Z"
+    },
+    {
+     "id": 5,
+     "title": "Doing",
+     "project_view_id": 8,
+     "limit": 0,
+     "count": 0,
+     "position": 200,
+     "created": "2026-12-16T14:00:00Z"
+    },
+    {
+     "id": 6,
+     "title": "Done",
+     "project_view_id": 8,
+     "limit": 0,
+     "count": 0,
+     "position": 300,
+     "created": "2026-12-16T14:00:00Z"
+    }
+   ],
+   "/filters/1": {
+    "id": 1,
+    "filters": {
+     "s": "",
+     "sort_by": null,
+     "order_by": null,
+     "filter": "due_date < 2027-01-01",
+     "filter_include_nulls": false
+    },
+    "title": "This year",
+    "description": "",
+    "created": "2026-12-16T14:00:00Z"
+   },
+   "/projects/-2/views": [
+    {
+     "id": 9,
+     "title": "List",
+     "project_id": -2,
+     "view_kind": "list",
+     "filter": null,
+     "position": 100,
+     "bucket_configuration_mode": "none",
+     "bucket_configuration": null,
+     "default_bucket_id": 0,
+     "done_bucket_id": 0,
+     "created": "2026-12-16T14:00:00Z"
+    },
+    {
+     "id": 10,
+     "title": "Gantt",
+     "project_id": -2,
+     "view_kind": "gantt",
+     "filter": null,
+     "position": 200,
+     "bucket_configuration_mode": "none",
+     "bucket_configuration": null,
+     "default_bucket_id": 0,
+     "done_bucket_id": 0,
+     "created": "2026-12-16T14:00:00Z"
+    },
+    {
+     "id": 11,
+     "title": "Table",
+     "project_id": -2,
+     "view_kind": "table",
+     "filter": null,
+     "position": 300,
+     "bucket_configuration_mode": "none",
+     "bucket_configuration": null,
+     "default_bucket_id": 0,
+     "done_bucket_id": 0,
+     "created": "2026-12-16T14:00:00Z"
+    },
+    {
+     "id": 12,
+     "title": "Kanban",
+     "project_id": -2,
+     "view_kind": "kanban",
+     "filter": null,
+     "position": 400,
+     "bucket_configuration_mode": "manual",
+     "bucket_configuration": null,
+     "default_bucket_id": 7,
+     "done_bucket_id": 9,
+     "created": "2026-12-16T14:00:00Z"
+    }
+   ],
+   "/projects/-2/views/9/tasks": [
+    {
+     "id": 1,
+     "title": "Order seeds",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "2026-12-20T12:00:00Z",
+     "project_id": 2,
+     "priority": 0,
+     "identifier": "#1",
+     "index": 1,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 4294967296
+    }
+   ],
+   "/projects/-2/views/10/tasks": [
+    {
+     "id": 1,
+     "title": "Order seeds",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "2026-12-20T12:00:00Z",
+     "project_id": 2,
+     "priority": 0,
+     "identifier": "#1",
+     "index": 1,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 4294967296
+    }
+   ],
+   "/projects/-2/views/11/tasks": [
+    {
+     "id": 1,
+     "title": "Order seeds",
+     "description": "",
+     "done": false,
+     "done_at": "0001-01-01T00:00:00Z",
+     "due_date": "2026-12-20T12:00:00Z",
+     "project_id": 2,
+     "priority": 0,
+     "identifier": "#1",
+     "index": 1,
+     "created": "2026-12-16T14:00:00Z",
+     "bucket_id": 0,
+     "position": 4294967296
+    }
+   ],
+   "/projects/-2/views/12/tasks": [
+    {
+     "id": 7,
+     "title": "To-Do",
+     "project_view_id": 12,
+     "tasks": [
+      {
+       "id": 1,
+       "title": "Order seeds",
+       "description": "",
+       "done": false,
+       "done_at": "0001-01-01T00:00:00Z",
+       "due_date": "2026-12-20T12:00:00Z",
+       "project_id": 2,
+       "priority": 0,
+       "identifier": "#1",
+       "index": 1,
+       "created": "2026-12-16T14:00:00Z",
+       "bucket_id": 7,
+       "position": 4294967296
+      }
+     ],
+     "limit": 0,
+     "count": 1,
+     "position": 100,
+     "created": "2026-12-16T14:00:00Z"
+    },
+    {
+     "id": 8,
+     "title": "Doing",
+     "project_view_id": 12,
+     "limit": 0,
+     "count": 0,
+     "position": 200,
+     "created": "2026-12-16T14:00:00Z"
+    },
+    {
+     "id": 9,
+     "title": "Done",
+     "project_view_id": 12,
+     "limit": 0,
+     "count": 0,
+     "position": 300,
+     "created": "2026-12-16T14:00:00Z"
+    }
+   ]
+  },
+  "server_settings": {
+   "service.timezone": "GMT",
+   "service.enablecaldav": "true",
+   "service.enablelinksharing": "true",
+   "service.enabletaskattachments": "true",
+   "service.enabletaskcomments": "true",
+   "service.enabletotp": "true"
+  }
+ }
+}
