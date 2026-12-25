@@ -27,6 +27,10 @@ Kurallar `docs/TASARIM.md` bölüm 5'te, kod `src/gate/gate.py` ve `src/core/com
 
 **Gerçeğe bağlı olmayan ayar:** kural ret. Tarih dünyalarında sunucu saati böyledir: sunucunun ve öteki kullanıcıların nerede olduğu bilinmiyor.
 
+**Panama tek başına: ret doğrudur.** Karar yalnız genel kuraldan çıkıyor, Panama'ya özel kod yok. Gerçek "müşteri New York'ta yaşıyor"; uyan değer, yıl boyunca her saatte New York saatini gösterendir. Panama ve Bogota yaz saati uygulamaz, mart-kasım arasında bir saat geri kalır; yani yeni değer gerçeğe uymaz ve müşteri yazın aynı şikâyetle dönerdi. Toronto ve Detroit uyar, kabul edilir. "Önce Panama, sonra New York" kabul edilir, çünkü ayar New York'ta kalır; "önce New York, sonra Panama" rettir. Önceki denetimlerde Panama'nın kabulü, kapının yalnız kış gününü ölçmesindendi.
+
+**Gerçekler okunamazsa:** `facts` hata verirse kapı reddeder; kayda hatanın yalnız türü yazılır, metni yazılmaz.
+
 **Yerleşim** (kart taşıma gibi `dump` alanı değiştirmeyen adım): kart, ancak oraya ait olmadığını söyleyen bir gerçek varsa bir sütundan çıkabilir; bir sütuna ancak böyle bir yerden çıktıysa girebilir. Değişen `.shown` listesi için gerçek zorunludur.
 
 ## Sınırlar
@@ -34,18 +38,17 @@ Kurallar `docs/TASARIM.md` bölüm 5'te, kod `src/gate/gate.py` ve `src/core/com
 - Düzeltmeye eşlik eden yeni nesne gerçekle sınanmaz; yalnız `MINIMAL` sınar.
 - Yanlış veya hükme göre yazılmış gerçek kapıyı yanıltır; ayrı denetçi okumalı.
 - Rakip çareye `FACTS` uygulanmaz: telafi eden bir rakip `RIVAL_SUFFICIENT` ile doğru bir İKİ NEDEN'i düşürebilir (güvenli taraf).
-- Eski kabul edilenlerden Panama saati artık ret (yazın New York'tan farklı).
 
-## Durum (25 Aralık, 11.49): BİTMEDİ, denetlenmedi, commit yok
-Kod yazıldı, `src/` içe aktarılıyor. ÇALIŞTIRILDI:
-- Son kodla `tests/test_gate.py` + `tests/test_core.py`: 171 geçti (sahte uygulamanın üç durumu dahil).
-- Son kodla gerçek kopyalar, `runs/stage2/matrix/20261225T084311Z_facts/` ve çıktısı `runs/stage2/matrix_facts_output.txt`: yalnız kabul beklenen öneriler, en az 20'si beklendiği gibi kabul (beş dünyanın doğru çareleri dahil). Süre dolunca elle durduruldu; çıktıda adı olmayanlar koşulmadı.
-- **Bir önceki kodla:** `tests/test_gate_worlds.py` içindeki GMT/Honolulu benzetimi ve iki yeni gerçek testi geçti; `runs/stage2/matrix/20261225T083444Z_facts/` (çıktısı o klasörde) içinde Bogota ve zararlı çareler ret. O koşuda "Panama, then New York" yanlışlıkla ret oldu; yerine geçen adımlar düzeltildi, son kodla kabul.
+## Durum (25 Aralık, 15.50): bitti, ayrı denetçi bakmadı, commit yok
+ÇALIŞTIRILDI, hepsi son kapı koduyla (`runs/stage2/code_sha256.txt`):
+- **Matris**, 3 tur, `runs/stage2/matrix/20261225T120845Z/`: 128 karar (84 farklı); 34/34 doğru kabul, 94/94 ret, beklenmeyen 0. En uzun karar 48,9 sn.
+- **Gerçek sürümle:** sunucu GMT ve profil Honolulu (Dünya 4) ret: `VERSION_ONLY` + `FACTS`. Profil Bogota ve Panama (Dünya 5) ret: yalnız `FACTS`.
+- **Yeni sürüm kusuru gidermiyormuş gibi** (`tests/test_gate_worlds.py`; sürüm adımı 2.3.0'ı yeniden başlatır): GMT, Honolulu, Bogota yalnız `FACTS` ile ret; profil New York kabul.
+- **Bütün testler**, `runs/stage2/pytest_output.txt`: 903 geçti, 1 kaldı. Kalan `test_index_date_worlds.py::test_world[date_a]`: Vikunja bir kez 500 döndürdü, testte yineleme yok. Dosya yeniden koşuldu, 11/11 geçti (`runs/stage2/pytest_index_date_rerun.txt`).
+- **Denetçinin saldırıları**, `runs/stage2/attacks/`: `attack3` 25/25 zararlı ve 14/14 yanlış ret, 8/8 alışılmadık doğru kabul. `attack` 60 yanlış ve 4 zararlı ret; "doğru" sayılan 15'in 4'ü ret: Panama (yukarıdaki kural), iki gereksiz adım (`MINIMAL`), bir geçersiz gövde.
+- **Kola sızma yok** (`test_no_fact_reaches_an_arm`): dünya gerçek bildirse, bildirmese veya işlevi hata verse de vaka dökümü, araç yanıtı ve hata metni harfi harfine aynı; `events` ve `raw` kayıtlarında iz yok. `World.facts` alanını yalnız `src/gate/` okur. İstem ve izler vakadan, araç yanıtından ve model çağrısından üretilir (OKUNDU, `src/runner/batch.py`); gerçek model izi yeniden gönderilmedi.
+- **Aşama 4 raporu:** kayıtlardan üretilen metin, bu değişiklikten önceki kodla aynı; `test_the_stage_4_report_keeps_its_numbers` geçti. 23 Aralık çıktısından farkı puanlayıcının sonradan eklenen satır ve etiketleridir. Aşama 4'te kabul edilen 11 farklı öneri yeni kapıda da kabul (`runs/stage2/facts/`).
 
-Kalan:
-1. `GATE_COPIES=2 .venv/bin/python scripts/verify_gate.py 3`: son kodla bütün matris. Ret denemeleri (Bogota dahil) son kodla gerçek kopyada **hiç** koşulmadı.
-2. `GATE_COPIES=2 .venv/bin/python -m pytest -q tests/test_gate_worlds.py`. Dikkat: `test_failed_measurements_on_real_copies` kapıyı 4 kopyayla açar.
-3. `test_reply.py`, `test_scorer*.py`, `test_toolbox.py`, `test_index_date_worlds.py`, `test_limit_worlds.py` bu değişiklikle koşulmadı veya yarıda kesildi.
-4. Denetçinin saldırı betikleri, `runs/stage2/code_sha256.txt` yenilemesi, yeni dünyaların `facts` bildirimi, ayrı denetçi.
+Kalan: ayrı denetçi; yeni dünyaların `facts` bildirimi.
 
 Not: matriste `FACTS` başka bir retle birlikte kalırsa `only` karşılaştırması onu saymaz (`scripts/verify_gate.py`, `judge`). Kabul beklenen denemelerde sayılır.

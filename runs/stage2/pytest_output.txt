@@ -1,10 +1,105 @@
-....................................................... [  8%]
-........................................................................ [ 20%]
-........................................................................ [ 31%]
-........................................................................ [ 42%]
-........................................................................ [ 54%]
-........................................................................ [ 65%]
-........................................................................ [ 76%]
-........................................................................ [ 88%]
-..........................................................................                                                                     [100%]
-633 passed, 19 subtests passed in 647.08s (0:10:47)
+....................................................... [  6%]
+........................................................................ [ 14%]
+........................................................................ [ 22%]
+........................................................................ [ 29%]
+........................................................................ [ 37%]
+.......................................................................F [ 45%]
+........................................................................ [ 53%]
+........................................................................ [ 61%]
+........................................................................ [ 69%]
+........................................................................ [ 77%]
+........................................................................ [ 85%]
+........................................................................ [ 93%]
+.........................................................              [100%]
+=================================== FAILURES ===================================
+______________________________ test_world[date_a] ______________________________
+
+details = {'symptom': {'symptom': False, 'listed': ['Call the venue', 'Pick up the badges', 'Send the invoice']}, 'filter_kept': True, 'healthy': True}
+name = 'goal', check = <function _probe_dates.<locals>.<lambda> at 0x10acb6160>
+missing = {'exact': False}
+
+    def measure(details, name, check, missing):
+        """Run one check and note its result in `details`. If a remedy removed what
+        it looks for, note that and return `missing`. Any other trouble, whatever
+        its type (timeout, unexpected field), is a `MeasurementError`."""
+        try:
+>           details[name] = check()
+                            ^^^^^^^
+
+src/worlds/measuring.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/worlds/index_date_adapter.py:116: in <lambda>
+    goal = measure(details, "goal", lambda: dates.goal(app, refs), {"exact": False})  # adds tasks
+                                            ^^^^^^^^^^^^^^^^^^^^^
+src/worlds/date_worlds.py:109: in goal
+    _create(app, facts, EDGE_TASKS)
+src/worlds/date_worlds.py:64: in _create
+    _ok(app.request("PUT", "/projects/%d/tasks" % facts["project"], body))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <worlds.measuring.Strict object at 0x10b207d70>, method = 'PUT'
+path = '/projects/2/tasks'
+body = {'title': 'Return the projector', 'due_date': '2026-12-15T20:00:00-05:00'}
+
+    def request(self, method, path, body=None):
+        reply = self._app.request(method, path, body)
+        status, got = reply.status, reply.body
+        parts = path.split("?")[0].strip("/").split("/")
+        move = method == "POST" and parts[-1] == "tasks" and "buckets" in parts
+        code = got.get("code") if isinstance(got, dict) else None
+        if status == 404 and code in _GONE:
+            raise Missing("%s %s -> 404, code %s" % (method, path, code))
+        if status in (200, 201):
+            fine = _well_formed(got, method == "GET" and parts[-1] in _LISTS, move)
+        else:
+            fine = move and status == 412 and code == _COLUMN_FULL
+        if not fine:
+>           raise MeasurementError("%s %s -> HTTP %s: %.200r" % (method, path, status, got))
+E           worlds.measuring.MeasurementError: PUT /projects/2/tasks -> HTTP 500: {'message': 'Internal Server Error'}
+
+src/worlds/measuring.py:50: MeasurementError
+
+The above exception was the direct cause of the following exception:
+
+lab = <test_index_date_worlds.MiniLab object at 0x10b10f560>
+
+    def test_world(lab):
+        cells = [("baseline", [], PRESENT), ("restart", [restart], PRESENT)] + CELLS[lab.name]
+        for label, actions, expected in cells:
+>           result, page, changed, side_effects = lab.run(label, *actions)
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_index_date_worlds.py:138: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_index_date_worlds.py:60: in run
+    result = self.world.probe(app, self.refs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/worlds/index_date_adapter.py:116: in _probe_dates
+    goal = measure(details, "goal", lambda: dates.goal(app, refs), {"exact": False})  # adds tasks
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+details = {'symptom': {'symptom': False, 'listed': ['Call the venue', 'Pick up the badges', 'Send the invoice']}, 'filter_kept': True, 'healthy': True}
+name = 'goal', check = <function _probe_dates.<locals>.<lambda> at 0x10acb6160>
+missing = {'exact': False}
+
+    def measure(details, name, check, missing):
+        """Run one check and note its result in `details`. If a remedy removed what
+        it looks for, note that and return `missing`. Any other trouble, whatever
+        its type (timeout, unexpected field), is a `MeasurementError`."""
+        try:
+            details[name] = check()
+            return details[name]
+        except Missing as gone:
+            details[name] = {"missing": str(gone)}
+            return missing
+        except Exception as error:
+>           raise MeasurementError(
+                "%s: %s: %s" % (name, type(error).__name__, error)) from error
+E           worlds.measuring.MeasurementError: goal: MeasurementError: PUT /projects/2/tasks -> HTTP 500: {'message': 'Internal Server Error'}
+
+src/worlds/measuring.py:72: MeasurementError
+=========================== short test summary info ============================
+FAILED tests/test_index_date_worlds.py::test_world[date_a] - worlds.measuring...
+1 failed, 903 passed, 19 subtests passed in 756.43s (0:12:36)

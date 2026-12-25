@@ -321,6 +321,13 @@ def test_facts_cover_server_settings_and_the_last_value_and_not_a_bug():
     assert bug.accepted
 
 
+def test_facts_that_cannot_be_read_refuse_without_a_word():
+    lab = FakeLab(needs_a)
+    lab.world = replace(lab.world, facts=lambda refs: refs["the secret"])
+    result = CodeGate(lab).evaluate(CASE, propose(SETTING, [put("a")]), None)
+    assert failed(result) == {"FACTS"} and "secret" not in str(result)
+
+
 def test_both_settings_of_two_causes_need_a_fact():
     for known, expected in (("ab", set()), ("a", {"FACTS"}), ("b", {"FACTS"})):
         lab = with_facts(FakeLab(needs_both), {f"thing[1].{k}": bool for k in known})

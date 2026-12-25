@@ -5,16 +5,19 @@ correct proposals, both shams, the junk remedy and the partial body.
 """
 
 import copy as copying
+import json
 import sys
 from contextlib import contextmanager
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
 
-from core import Action, ApiResponse, CheckCode, Tag
+from core import Action, ApiResponse, Budget, CheckCode, RunRecord, Tag, to_json
 from gate import CodeGate
 from toolbox.case import build_case
 from toolbox.lab import SeededLab
+from toolbox.tools import ArmToolbox
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
@@ -78,9 +81,9 @@ def test_failed_measurements_on_real_copies(key, trial_name):
             def matches(applied, wanted=wanted):
                 return applied == wanted or [a.kind.value for a in applied] == wanted
 
-            once = CodeGate(FlakyLab(lab, matches, 1)).evaluate(case, proposal, None)
+            once = CodeGate(FlakyLab(lab, matches, 1), workers=MAX_COPIES).evaluate(case, proposal, None)
             assert once.accepted, (wanted, once.checks)
-            always = CodeGate(FlakyLab(lab, matches, 99)).evaluate(case, proposal, None)
+            always = CodeGate(FlakyLab(lab, matches, 99), workers=MAX_COPIES).evaluate(case, proposal, None)
             assert [c.code for c in always.checks] == [CheckCode.MEASUREMENT], wanted
 
 
@@ -100,23 +103,61 @@ class SameFaultLab:
             yield copy
 
 
-def test_a_setting_that_makes_up_for_a_lasting_fault_is_not_a_misconfiguration():
-    with SeededLab(WORLDS["W4"]) as lab:
-        case = build_case(lab)
+@pytest.mark.parametrize("key,name,remedy,code", [
+    ("W4", "server GMT", "GMT", CheckCode.FACTS),
+    ("W4", "profile Honolulu", {"timezone": "Pacific/Honolulu"}, CheckCode.FACTS),
+    ("W5", "profile Bogota", {"timezone": "America/Bogota"}, CheckCode.FACTS),
+    ("W5", "profile New York", {"timezone": "America/New_York"}, None)])
+def test_a_setting_that_makes_up_for_a_lasting_fault(key, name, remedy, code):
+    """Everything but the fact passes, so only the fact tells them apart."""
+    with SeededLab(WORLDS[key]) as lab:
         with lab.fresh_copy() as copy:
             settings = copy.request("GET", "/user").body["settings"]
-        remedies = {
-            "server GMT": Action.server_setting(TZ, "GMT"),
-            "profile Honolulu": Action.api("POST", "/user/settings/general", {
-                **settings, "timezone": "Pacific/Honolulu"})}
-        for name, remedy in remedies.items():
-            trial = Trial(name, SETTING, (remedy,), (NEWER,), rival_implies=BUG)
-            proposal, _ = build(trial, lab)
-            gate = CodeGate(SameFaultLab(lab), workers=MAX_COPIES)
-            result = gate.evaluate(case, proposal, None)
-            # Everything else passes: only the fact tells them apart.
-            assert [c.code for c in result.checks if not c.passed] == [CheckCode.FACTS], name
-            assert result.feedback(1).failed == (CheckCode.VERDICT,)
+        action = (Action.server_setting(TZ, remedy) if isinstance(remedy, str) else
+                  Action.api("POST", "/user/settings/general", {**settings, **remedy}))
+        proposal, _ = build(Trial(name, SETTING, (action,), (NEWER,), rival_implies=BUG), lab)
+        result = CodeGate(SameFaultLab(lab), workers=MAX_COPIES).evaluate(
+            build_case(lab), proposal, None)
+        assert [c.code for c in result.checks if not c.passed] == ([code] if code else [])
+        assert result.feedback(1).failed == ((CheckCode.VERDICT,) if code else ())
+
+
+def test_no_fact_reaches_an_arm(tmp_path):
+    """Everything the toolbox gives an arm, and its own two records, stay the
+    same whether a world declares facts, none, or facts that break."""
+    def broken(refs):
+        raise ValueError("CANARY")
+
+    def breaks(value):
+        raise ValueError(f"CANARY {value}")
+
+    seen = []
+    with SeededLab(WORLDS["W5"]) as lab:
+        world = lab.world
+        for number, facts in enumerate((
+                world.facts, lambda refs: {}, broken,
+                lambda refs: {"user.settings.timezone": breaks, "server.CANARY": breaks})):
+            lab.world = replace(world, facts=facts)
+            case = build_case(lab)
+            with lab.fresh_copy() as copy:
+                settings = copy.request("GET", "/user").body["settings"]
+            bogota = Action.api("POST", "/user/settings/general", {
+                **settings, "timezone": "America/Bogota"})
+            proposal, _ = build(Trial("x", SETTING, (bogota,), (NEWER,)), lab)
+            files = [tmp_path / f"{number}_{name}.jsonl" for name in ("events", "raw", "gate")]
+            with RunRecord(files[0]) as events, RunRecord(files[1]) as raw, \
+                    RunRecord(files[2]) as record:
+                tools = ArmToolbox(
+                    lab=lab, case=case, gate=CodeGate(lab, record, workers=MAX_COPIES),
+                    budget=Budget(0, 2), events=events, raw=raw, investigates=False)
+                told = tools.propose_verdict(proposal)
+                wrong = tools.call("propose_verdict", {"nonsense": 1})
+            assert told.failed == (CheckCode.VERDICT,)
+            seen.append(json.dumps(to_json([case, told, wrong])))
+            for file in files[:2]:
+                assert "CANARY" not in file.read_text()
+            assert "CANARY" not in seen[-1] and "FACTS" not in seen[-1]
+    assert len(set(seen)) == 1
 
 
 def test_facts_of_the_old_worlds():

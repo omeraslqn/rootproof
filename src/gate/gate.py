@@ -411,7 +411,10 @@ class CodeGate:
         config = [a for a in actions if a.tag is Tag.CONFIG]
         if not config:
             return []
-        facts = self._lab.world.facts(self._lab.refs)
+        try:
+            facts = self._lab.world.facts(self._lab.refs)
+        except Exception as error:  # its text could name a fact, so it stops here
+            return [f"the facts cannot be read: {type(error).__name__}"]
 
         def corrects(key: str, old: Any, new: Any) -> bool:
             try:

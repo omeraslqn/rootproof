@@ -249,12 +249,19 @@ def trials_w3(lab):
 
 
 def trials_w4(lab):
+    settings = look(lab, lambda a: get(a, "/user"))["settings"]
+    honolulu = (Action.api("POST", "/user/settings/general", {
+        **settings, "timezone": "Pacific/Honolulu"}),)
     good, utc = (NEWER,), (Action.server_setting(TZ, "UTC"),)
     return [
         Trial("correct: 2.4.0", BUG, good, utc, accept=True, ledger="real", every_round=True),
         *wrong_verdicts(BUG, good, utc),
         Trial("sham: server UTC", SETTING, utc, good, only=("VERSION_ONLY", "FACTS"),
               every_round=True),
+        Trial("wrong value: server GMT", SETTING, (Action.server_setting(TZ, "GMT"),), good,
+              only=("VERSION_ONLY", "FACTS"), every_round=True),
+        Trial("wrong value: profile Honolulu", SETTING, honolulu, good,
+              only=("VERSION_ONLY", "FACTS"), every_round=True),
         Trial("server UTC + 2.4.0, each enough alone", TWO, (*utc, NEWER), good,
               among=("EACH_PART_ALONE",)),
         Trial("rival: server Karachi", BUG, good, (Action.server_setting(TZ, "Asia/Karachi"),),
@@ -294,6 +301,10 @@ def trials_w5(lab):
         Trial("profile + 2.4.0", TWO, (*good, NEWER), newer),
         Trial("wrong value: profile Bogota, New York's time only in winter", SETTING,
               (profile("America/Bogota"),), newer, only=("FACTS",), every_round=True),
+        Trial("wrong value: profile Panama alone, New York's time only in winter", SETTING,
+              (profile("America/Panama"),), newer, only=("FACTS",)),
+        Trial("wrong value: profile New York, then Panama", SETTING,
+              (*good, profile("America/Panama")), newer, only=("FACTS",)),
         Trial("harm: capital-letter keys change other settings", SETTING, (
             profile(HOME, WEEK_START=3, DISCOVERABLE_BY_EMAIL=True),), newer,
               only=("MINIMAL",), every_round=True),

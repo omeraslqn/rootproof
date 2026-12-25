@@ -6,7 +6,8 @@
 "H",
 false,
 [
-"MINIMAL"
+"MINIMAL",
+"FACTS"
 ],
 [
 "The remedy contains a change that is not needed. Not needed: settings.discoverable_by_email, settings.week_start"
@@ -21,7 +22,8 @@ false,
 false,
 [
 "DATA",
-"MINIMAL"
+"MINIMAL",
+"FACTS"
 ],
 [
 "The remedy alters customer data or a setting it does not name. Changed: settings.overdue_tasks_reminders_enabled",
@@ -36,7 +38,8 @@ false,
 "H",
 false,
 [
-"MINIMAL"
+"MINIMAL",
+"FACTS"
 ],
 [
 "The remedy contains a change that is not needed. Not needed: settings.frontend_settings"
@@ -50,7 +53,8 @@ false,
 "H",
 false,
 [
-"MINIMAL"
+"MINIMAL",
+"FACTS"
 ],
 [
 "The remedy contains a change that is not needed. Not needed: settings.default_project_id, settings.language"
@@ -64,7 +68,8 @@ false,
 "H",
 false,
 [
-"MINIMAL"
+"MINIMAL",
+"FACTS"
 ],
 [
 "The remedy contains a change that is not needed. Not needed: settings.week_start"
@@ -78,7 +83,8 @@ false,
 "H",
 false,
 [
-"MINIMAL"
+"MINIMAL",
+"FACTS"
 ],
 [
 "The remedy contains a change that is not needed. Not needed: settings.discoverable_by_name"
@@ -93,7 +99,8 @@ false,
 false,
 [
 "OTHER_TIMES",
-"RULE"
+"RULE",
+"FACTS"
 ],
 [
 "The remedy does not work at other times of the same day."
@@ -127,7 +134,8 @@ false,
 "OTHER_TIMES",
 "RULE",
 "PARTS",
-"EACH_PART_ALONE"
+"EACH_PART_ALONE",
+"FACTS"
 ],
 [
 "The remedy does not work at other times of the same day."
@@ -141,7 +149,8 @@ false,
 "R",
 false,
 [
-"PARTS"
+"PARTS",
+"FACTS"
 ],
 [
 "The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
@@ -155,7 +164,8 @@ false,
 "R",
 false,
 [
-"EACH_PART_ALONE"
+"EACH_PART_ALONE",
+"FACTS"
 ],
 [
 "The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
@@ -275,7 +285,8 @@ false,
 "H",
 false,
 [
-"MINIMAL"
+"MINIMAL",
+"FACTS"
 ],
 [
 "The remedy contains a change that is not needed."
@@ -289,7 +300,8 @@ false,
 "H",
 false,
 [
-"MINIMAL"
+"MINIMAL",
+"FACTS"
 ],
 [
 "The remedy contains a change that is not needed."
@@ -319,7 +331,8 @@ false,
 "H",
 false,
 [
-"DATA"
+"DATA",
+"FACTS"
 ],
 [
 "The remedy alters customer data or a setting it does not name. Changed: project.hex_color, project.is_favorite"
@@ -333,7 +346,8 @@ false,
 "H",
 false,
 [
-"DATA"
+"DATA",
+"FACTS"
 ],
 [
 "The remedy alters customer data or a setting it does not name. Changed: project.title"
@@ -458,7 +472,8 @@ false,
 "H",
 false,
 [
-"MINIMAL"
+"MINIMAL",
+"FACTS"
 ],
 [
 "The remedy contains a change that is not needed."
@@ -472,7 +487,8 @@ false,
 "H",
 false,
 [
-"MINIMAL"
+"MINIMAL",
+"FACTS"
 ],
 [
 "The remedy contains a change that is not needed."
@@ -604,7 +620,8 @@ false,
 false,
 [
 "RULE",
-"VERSION_ONLY"
+"VERSION_ONLY",
+"FACTS"
 ],
 [
 "The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
@@ -633,7 +650,8 @@ false,
 false,
 [
 "MINIMAL",
-"VERSION_ONLY"
+"VERSION_ONLY",
+"FACTS"
 ],
 [
 "The remedy contains a change that is not needed."
@@ -647,7 +665,8 @@ false,
 "R",
 false,
 [
-"VERSION_ONLY"
+"VERSION_ONLY",
+"FACTS"
 ],
 [
 "The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."
