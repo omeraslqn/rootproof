@@ -1,0 +1,6 @@
+source: k3_case-wkdu_r1_20261223T184935105504Z | used today before: 0
+old: tool_choice=required, 1 HTTP requests, 1 tool calls
+   API actions: [('POST', '/projects/2', [])]
+present: tool_choice=auto, 1 HTTP requests, 1 tool calls
+   API actions: [('POST', '/projects/2', ['description', 'identifier', 'is_archived', 'parent_project_id', 'position', 'title'])]
+used today after: 2

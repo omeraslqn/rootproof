@@ -27,7 +27,8 @@ Etiketler: ÇALIŞTIRILDI / OKUNDU / TAHMİN. Gemini çağrılmadı, `.env` okun
 
 - Bütün kollar `tool_choice="auto"` kullanır (`common.TOOL_CHOICE`). Kayıtlarda `auto` ile 254 yanıtın hiçbiri araçsız değildi.
 - POST, PUT, PATCH gövdesiz veya boşsa hiçbir şey koşmadan reddedilir; ileti alanı adıyla söyler. Denetim adımları ve öneriler dahil.
-- Nedeni kesinleştirmek için 2 istek yeter (KOŞULMADI): `runner probe --out ... --tool-choice auto` ve `--tool-choice required`.
+- **Canlı deneme (ÇALIŞTIRILDI, 25 Aralık, `runs/stageB/probe_bodies/`, 2 HTTP isteği, tekrar yok):** Eski dünyadan kayıtlı bir K3 isteğinin (wkdu r1) aynı iletileriyle: `required` + eski açık şema → `POST /projects/2` gövdesi yine `{}`; `auto` + bugünkü şema → gövde dolu (6 alan). Bugünkü ayar korunur.
+  - **Her ayar için tek istek çok az şey kanıtlar.** Eski kayıtlarla (18/18 boş, 0/229 boş) aynı yönde. Kip ve şema birlikte değişti; hangisinin neden olduğu ayrılmadı. Biçim teşhisidir, puan değildir.
 
 **Denetim sonrası düzeltmeler (25 Aralık 2026, `docs/denetim/asamaB_kollar.md` KALDI; yeniden denetlenmedi)**
 - **B1, tahmini ters çevirme:** Eski ıskayı yalnız **aynı tahminle** yapılan ve tutan yineleme siler. Ek olarak genel kural: her açıklama, kendi tam çaresinin belirtiyi kaldıracağını söylemiş sayılır. Belirti kaldıysa kol ne yazarsa yazsın, açıklama sonradan kaydedilse bile ıskadır.

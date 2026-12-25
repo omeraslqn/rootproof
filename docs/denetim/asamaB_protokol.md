@@ -113,3 +113,33 @@ Kodla ve doğru cevap olmadan uygulanabilir: koşu `completed` ve kabul edilmiş
 1. Karar 2 sorusu yalnız "Ü - T tutmazsa" durumunu soruyor, ama ikinci satır da ona bağlı. Soruya ekle: "Ü tabloyu geçer ama C'den iyi çıkmazsa, daha ucuz olan C yerine yine Ü mü gönderilsin?" Eski onayın "ajan demeden teslim" olduğu ve bunun değiştiği de açıkça söylensin.
 2. Bölüm 8'e: "Gemini anahtarı değerlendirme için platforma girilmez; gerekirse önce kullanıcıya sorulur."
 3. Çalışma ağacındaki `k3b` şu an 2 çağrıyla sınırlı; protokolde C en çok 6 çağrı. Donmadan önce eşitlenmeli. Kod denetimi yapılmadı.
+
+---
+
+# Sürüm 4 denetimi (25 Aralık 2026, commit `8acceba`)
+
+**Sonuç: KALDI, tek zorunlu düzeltme (S1).** Kapsam: `git diff e7071ea -- docs/ASAMA_B_PROTOKOL.md`, `src/scorer/{protocol,truth,fakes,__main__}.py`, `src/runner/policy.py`, `docs/denetim/{kapi_genel_bosluk,asamaB_puanlayici}.md`. Yeni dünya klasörleri açılmadı. `pytest tests/test_scorer_protocol.py tests/test_scorer.py`: 127 geçti (ÇALIŞTIRILDI). Kapı kodu değişiyor, denetlenmedi.
+
+| Konu | Sonuç |
+|---|---|
+| Eşikler | Tablo değişmemiş. Kod aynı: Ü - T 8 koşu / 3 dünya / biri başka neden; Ü - C 4 / 2 / C hiçbirinde 2 önde değil; en az 6 dünya; iz hedefi bulut |
+| Karar 2 | Anlamı aynı, onay işlenmiş (`19b7a45`). Onayın kendisi yalnız proje kaydından okundu |
+| Karar dosyası | Kim, ölçüt, körlük yazılı; şüphede modelin aleyhine. Kod şemayı ve `auditor_saw_results: true` reddini uyguluyor. Dosya git'te izlenebilir |
+| Eksik T / Ü / C | Kod metinle aynı; hiçbir yönde Ü'yü kayırmıyor |
+| Ara rapor | Üç sayı, bekleyen tartışma turu durduruyor; kod aynı |
+| Biçim kuralı | `form_repairs=4` iki kolda da; C 6, Ü 25 çağrı |
+| Otomatik doldurma | Açıklanmış, farkın içinde sayılmış |
+| Kapı gerçekleri, yedek | Yalnız donmadan önce, yalnız ölçümle. Açık yok |
+| T | `git diff dondurma-1 -- src/arms/k1.py` boş |
+
+## Zorunlu
+**S1. Sayılar açıldıktan sonra eksik yuva doldurulabiliyor.** Metin yalnız "baştan" koşmayı yasaklıyor. `scorer protocol --closed` eksikleri sayıp toplamı gösteriyor; koşucu bundan sonra aynı grupta kalan yuvaları yine koşabilir (`runner` içinde `scores` veya `closed` denetimi yok, OKUNDU). Sonuç az farkla kaldıysa devam etmek seçimdir. Ayrıca karar 3 "eksik iddialar düşer" derken bölüm 7 ve kod, Ü - T'yi eksiklerle de hesaplıyor. Bölüm 7 "Eksik koşular" sonuna aynen:
+
+"**Kapanış:** Doğru sayıları bir kez açılınca (`--closed` dahil) hiçbir yuva koşulmaz, yinelenmez veya doldurulmaz; o an eksik olan eksik kalır. Kapatma kararı ve nedeni, sayılar açılmadan önce `docs/DURUM.md`'ye yazılır. Eksik varken Ü - T yalnız eksikler 'doğru değil' sayılarak hesaplanır; Ü - C, C'de eksik varsa düşer. Karar 3'teki 'eksik iddialar düşer' bu anlamdadır."
+
+## Küçük (şart değil)
+1. Önceki denetimlerimde atladığım: yanlış kesin hüküm geçse de kod "model tabloya değer katıyor" iddiasını MET gösterebilir. Bölüm 6'ya: "Yanlış kesin hüküm varsa sayısı her üstünlük iddiasıyla aynı cümlede yazılır."
+2. "6 ayrı kök neden" yedek girerse değişir; donmada güncellensin. İddia tutarsa önde olunan dünyaların kaç kök neden taşıdığı da yazılsın.
+3. Gövde kararı "donacak kodla son pilot" istiyor; kısma sırası ise önce ikinci pilotu siliyor. İlk pilottan sonra kod değişir ve ikinci pilot yapılmazsa Ü - C iddiası düşer; bölüm 9'da söylensin.
+4. Bölüm 6 "Dünya bozuk" satırı ölçütü "bölüm 2 şartları" diyor, karar dosyası tablosu daha dar liste veriyor. "Karar dosyasındaki liste geçerlidir" densin.
+5. Bölüm 2'ye: gerçekler yalnız kolun da gördüğü şikâyet, `customer_facts` veya kurulum verisinden çıkar (`docs/devir/kapi.md`'de var, protokolde yok).
