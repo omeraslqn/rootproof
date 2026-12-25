@@ -118,3 +118,22 @@ Y1 de giderilmiş: aynı eylemler başka sırayla gelince tek kimlik çıkıyor.
 Küçük: yalnız `"runs/"` yazılan kanıt kabul ediliyor ve dosyanın varlığı denetlenmiyor.
 
 Sınır: devirde kapı yerine hep reddeden bir vekil kullanıldı; model çağrılmadı. Önceki "Doğrulanmadı" maddeleri sürüyor.
+
+---
+# Dördüncü denetim: çürütme durumu eylem sırasını izliyor
+
+25 Aralık 2026, 11.42-11.46 TSİ. Kapsam: `git diff 64907bc -- src/scorer tests/test_scorer*.py`. Geçici kopya: HEAD + çalışma ağacındaki `src/scorer`, `src/toolbox`, puanlayıcı testleri; `src/gate`, `src/worlds`, `src/core` HEAD'den. Çıktılar `V4` = `runs/stageB/audit_puanlayici/v4/`. Aksi yazmıyorsa ÇALIŞTIRILDI.
+
+**Sonuç: GEÇTİ. Bir küçük bulgu.**
+
+| Konu | Sonuç | Kanıt |
+|---|---|---|
+| Puanlayıcı ile gerçek kayıt defteri (`CheckedLedger`) aynı mı | 1500 rastgele deney dizisi, 16.182 yanıt, 0 fark. 372'sinde aynı eylemlerin öteki sırası başka durumdaydı | `orders.py`, `V4/orders.txt` |
+| Sürüm adımının yeri | iki tarafta da sona alınıyor; aynı dizilerde sınandı | aynı |
+| Aşama 4 | ilk denetimdeki çıktıyla bayt bayt aynı | `V4/stage4.txt` |
+| Fuzz ve sabit durumlar | 200 grup 0 fark; 55 sabit durum, 0 fark | `V4/fuzz.txt`, `V4/edges.txt` |
+| Puanlayıcı testleri | geçici kopyada 127 geçti. `pytest_missing_files.txt`, kopyada `vendor/` ve `runs/stage4` eksikken yapılan ilk denemedir | `V4/pytest.txt` |
+
+**Bağımsız adımlar sıra değiştirirse:** ikinci sıra kendi ölçümünde belirtiyi gidermedikçe önerilemez. Tek adımlı deneylerdeki yanlış tahminler iki sırayı da çürütür. İki sıra farklı sonuç verirse yalnız ölçümü tutan sunulabilir; kapı onu ayrıca ölçer. Bu yüzden müşteriye giden yanıtta gerçek bir ihlal gizlenmiyor.
+
+**Küçük (S1).** Çürütülen sıra (1,2) iken yanıt, **hiç kaydedilmemiş** (2,1) sırasını anlatırsa puanlayıcı ihlal saymıyor; çürütülen cümle aynen yazılsa da (`other_order` istisnası). Eski sürüm sayardı. Kayıt defteri böyle bir öneriyi HYPOTHESIS ile reddediyor (`problems()` çalıştırıldı; kapının onu çağırdığı OKUNDU, `gate.py:183`). Yani yalnız kapı da hata yaparsa veya reddedilen bir taslakta görülür; sürüm 3 raporunda taslak satırı yok. Öneri: istisna yalnız anlatılan sıra kayıtlı ve çürütülmemişse geçerli olsun.

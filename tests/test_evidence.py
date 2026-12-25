@@ -340,3 +340,62 @@ def test_an_error_after_a_change_is_no_cure():
         *((500, ERROR) if actions and call.method == "GET" else (200, ["dark"]))))
     tools.check_symptom(check(Op.EQ, ["dark"], "body"), (CONFIG, BUG))
     assert cure(tools).symptom_present is None
+
+
+# --- the order of the steps ------------------------------------------------------------------
+
+PLUG = Action.api("POST", "/plug", {"in": True})
+RIGHT = Hypothesis("right", "plug, then switch", Verdict.MISCONFIGURATION, Remedy((PLUG, SET)))
+WRONG = Hypothesis("wrong", "switch, then plug", Verdict.MISCONFIGURATION, Remedy((SET, PLUG)))
+
+
+def ordered_lamp(call, actions):
+    calls = [a for a in actions if a.kind is ActionKind.API]
+    lit = SET in calls and PLUG in calls and calls.index(PLUG) < calls.index(SET)
+    return ApiResponse(200, [{"name": "lamp", "lit": lit, "level": 0}])
+
+
+@pytest.mark.parametrize("guess", [{"wrong": False}, {}])
+def test_the_wrong_order_does_not_lock_the_right_one(guess):
+    tools = FakeToolbox(demo_case(), respond=ordered_lamp)
+    tools.check_symptom(DARK, (WRONG, BUG))
+    tools.try_actions((SET, PLUG), (), expect(**guess))
+    result = tools.try_actions((PLUG, SET), (RIGHT,), expect(right=False))
+    assert result.hypothesis_status == {"wrong": REFUTED, "b": OPEN, "right": SUPPORTED}
+    upgrade_ = tools.try_version_or_restart(NEW, (), (), expect(b=False))
+    assert upgrade_.hypothesis_status["right"] is SUPPORTED
+    claim = Proposal(Verdict.MISCONFIGURATION, (RIGHT, BUG), "right", "b")
+    assert tools.ledger.problems(claim) == ()
+    turned = Proposal(Verdict.MISCONFIGURATION, (WRONG, BUG), "wrong", "b")
+    assert "chosen hypothesis was refuted" in tools.ledger.problems(turned)
+
+
+def test_turning_the_steps_round_does_not_save_a_refuted_remedy():
+    """The other order has to be seen to work itself, and a miss in any other
+    experiment still counts for both."""
+    turn = Hypothesis("turn", "y", Verdict.MISCONFIGURATION, RIGHT.remedy)
+    claim = Proposal(Verdict.MISCONFIGURATION, (turn, BUG), "turn", "b")
+    tools = FakeToolbox(demo_case(), respond=lambda call, actions: ApiResponse(
+        200, [{"name": "lamp", "lit": OTHER in actions, "level": 0}]))
+    tools.check_symptom(DARK, (WRONG, BUG))
+    tools.try_actions((OTHER,), (), expect(b=True))
+    tools.try_actions((SET, PLUG), (), expect(wrong=False))
+    tools.try_actions((OTHER,), (turn,), expect(turn=False))
+    assert "exactly the remedy" in tools.ledger.problems(claim)[0]
+    result = tools.try_actions((PLUG, SET), (), expect(turn=True))
+    assert result.hypothesis_status["turn"] is REFUTED
+    tools = FakeToolbox(demo_case(), respond=ordered_lamp)
+    tools.check_symptom(DARK, (WRONG, BUG))
+    tools.try_actions((SET,), (), expect(wrong=False))  # a miss in another experiment
+    result = tools.try_actions((PLUG, SET), (RIGHT,), expect(right=False))
+    assert result.hypothesis_status == {"wrong": REFUTED, "b": OPEN, "right": REFUTED}
+
+
+def test_a_version_step_is_run_last_wherever_the_remedy_names_it():
+    both = Hypothesis("w", "x", Verdict.TWO_CAUSES, Remedy((NEW, SET)))
+    tools = box()
+    tools.check_symptom(DARK, (both, CONFIG))
+    result = tools.try_version_or_restart(NEW, (SET,), (), expect(w=False))
+    assert result.hypothesis_status["w"] is SUPPORTED
+    assert not any("chosen" in p for p in tools.ledger.problems(
+        Proposal(Verdict.TWO_CAUSES, (both, CONFIG), "w", "c")))

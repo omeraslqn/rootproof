@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any
 
 from core.record import from_json
-from core.types import Action, Hypothesis, Proposal
+from core.types import Action, Hypothesis, Proposal, Tag
 from runner.batch import INFRASTRUCTURE, Slot, attempts, engine_sha256, read_events, slots
 from runner.policy import POLICIES
 
@@ -95,8 +95,19 @@ def read_run(slot: Slot, record: Mapping[str, Any]) -> Run:
     refused: list[Claim] = []
     pending: Mapping[str, Any] = {}
     drafts: list[tuple[str, str, Any]] = []
-    replied: list[tuple[str, str, Any]] = []  # where, text, signature of its explanation
+    replied: list[tuple[str, str, Any]] = []  # where, text, its explanation
     gate, end_at = None, _where(folder, len(events))
+    # Stage 4 records know no order of steps and no check: one status per set of steps.
+    by_check = any(e["type"] == "experiment" and "check_note" in e["data"]["result"] for e in events)
+
+    def key(h: Hypothesis) -> Any:
+        """What shares one status: since stage B the same steps in another order do not.
+        As in the toolbox, a version change counts as the last step wherever it stands."""
+        if not by_check:
+            return h.signature
+        steps = sorted(h.remedy.actions, key=lambda a: a.tag is Tag.VERSION)
+        return h.implies, tuple(a.signature for a in steps)
+
     for line, event in enumerate(events, 1):
         kind, data, at = event["type"], event["data"], _where(folder, line)
         if kind == "gate_used":
@@ -111,19 +122,19 @@ def read_run(slot: Slot, record: Mapping[str, Any]) -> Run:
                         or item.get("id") not in result["hypothesis_status"]:
                     continue
                 new = from_json(Hypothesis, item)
-                if status.get(new.signature) == "REFUTED":
+                if status.get(key(new)) == "REFUTED":
                     revivals.append(at)
-                elif any(status.get(h.signature) == "REFUTED" and h.implies is new.implies
+                elif any(status.get(key(h)) == "REFUTED" and h.implies is new.implies
                          and set(h.remedy.components()) == set(new.remedy.components())
                          for h in known.values()):
                     lookalikes.append(at)
                 known[new.id] = new
-                status.setdefault(new.signature, "OPEN")
+                status.setdefault(key(new), "OPEN")
             if "check_note" in result:
                 # Since stage B a refutation belongs to the check it was measured with, and
                 # the record holds the status under the check in use. The last one counts.
                 for name, now in result["hypothesis_status"].items():
-                    signature = known[name].signature
+                    signature = key(known[name])
                     if now == "REFUTED" and status[signature] != "REFUTED":
                         refuted_at.append(at)
                     status[signature] = now
@@ -132,7 +143,7 @@ def read_run(slot: Slot, record: Mapping[str, Any]) -> Run:
             # Stage 4 records: one missed prediction refuted for good.
             present = result["symptom_present"]
             for p in (pending.get("predictions") or ()) if present is not None else ():
-                signature = known[p["hypothesis_id"]].signature
+                signature = key(known[p["hypothesis_id"]])
                 if status[signature] == "REFUTED":
                     continue
                 matched = p["expects_symptom"] == present
@@ -142,14 +153,15 @@ def read_run(slot: Slot, record: Mapping[str, Any]) -> Run:
             pending = {}
         elif kind == "proposal":
             claim = Claim(data["number"], at, None, data.get("claimed_verdict"))
+            chosen = None
             if isinstance(data.get("proposal"), dict):
                 proposal = from_json(Proposal, data["proposal"])
-                claim.verdict = proposal.verdict.value
+                claim.verdict, chosen = proposal.verdict.value, proposal.chosen
                 if proposal.chosen:
                     claim.signature = proposal.chosen.signature
                     claim.actions = proposal.chosen.remedy.actions
             if draft := data.get("unverified_draft_reply"):
-                drafts.append((at, draft, claim.signature))
+                drafts.append((at, draft, chosen))
             claims.append(claim)
         elif kind == "refused" and data["tool"] == "propose_verdict":
             refused.append(Claim(0, at, None, data.get("claimed_verdict")))
@@ -168,14 +180,23 @@ def read_run(slot: Slot, record: Mapping[str, Any]) -> Run:
                 claims[-1].failed = ("FORM",)  # refused before the gate measured anything
                 claims[-1].given_back = bool(data.get("refunded"))
         elif kind == "reply":
-            told = data["explanation"] and from_json(Hypothesis, data["explanation"]).signature
+            told = data["explanation"] and from_json(Hypothesis, data["explanation"])
             replied.append((at, data["text"], told))
-    refuted = [h for h in known.values() if status[h.signature] == "REFUTED"]
+    refuted = [h for h in known.values() if status[key(h)] == "REFUTED"]
 
-    def presents_refuted(text: str, signature: Any) -> bool:
+    def presents_refuted(text: str, told: Hypothesis | None) -> bool:
         """By the explanation it is based on, or by quoting a refuted one."""
-        return status.get(signature) == "REFUTED" or any(
+        if told and status.get(key(told)) == "REFUTED":
+            return True
+
+        def other_order(h: Hypothesis) -> bool:
+            """The refuted order of what is told, in the same words: no quote of it."""
+            return bool(told) and by_check and h.signature == told.signature \
+                and _words(h.statement) == _words(told.statement)
+
+        return any(
             len(h.statement) >= MIN_QUOTE and _words(h.statement) in _words(text)
+            and not other_order(h)
             for h in refuted)
 
     violations = [at for at, *said in replied if presents_refuted(*said)]

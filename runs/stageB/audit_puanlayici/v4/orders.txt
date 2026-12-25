@@ -1,0 +1,5 @@
+{'checked': 16182, 'flagged': 8001, 'other order has another status': 372} differences 0
+INFO refuted (1,2); reply tells (2,1), never registered; quotes it: False | flagged: False
+INFO refuted (1,2); reply tells (2,1), never registered; quotes it: True | flagged: False
+status a: REFUTED | can the unregistered order be proposed? ('chosen hypothesis differs from the registered one', 'rival hypothesis differs from the registered one')
+registered but untested: ('the present check has not said absent after exactly the remedy of the chosen hypothesis: test the complete remedy, with nothing else', 'rival hypothesis differs from the registered one')

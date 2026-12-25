@@ -1,0 +1,176 @@
+.................................FFFF.                                   [100%]
+=================================== FAILURES ===================================
+______ test_two_orders_of_the_same_steps_have_their_own_status[a-True-0] _______
+
+batch = <test_scorer.Batch object at 0x10bd4afc0>, told_first = True
+violations = 0, last_listed = 'a'
+
+    @pytest.mark.parametrize("told_first, violations", [(True, 0), (False, 1)])
+    @pytest.mark.parametrize("last_listed", ["a", "b"])
+    def test_two_orders_of_the_same_steps_have_their_own_status(batch, told_first, violations, last_listed):
+        """a works and b, the same steps turned round, is refuted. Telling a is right,
+        telling b is a violation, whichever stands last in the record."""
+        one, two = Action.api("POST", "/x/1", {"n": 1}), Action.api("POST", "/x/2", {"n": 2})
+        words = "Both steps are needed for this."
+        a = Hypothesis("a", words, SETTING, Remedy((one, two)))
+        b = Hypothesis("b", words, SETTING, Remedy((two, one)))
+        told = a if told_first else b
+        rival = Hypothesis("r", "r", BUG, Remedy((Action.version("2.4.0"),)))
+        made = Proposal(SETTING, (told, rival), told.id, "r", draft_reply=words)
+>       folder = batch.add("k4", "case-hzmo", 1, [(made, ())], reply=words, experiments=[
+            ((a, b), (Prediction("a", False), Prediction("b", False)), False)])
+
+tests/test_scorer.py:428: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_scorer.py:56: in add
+    ledger.predict(f"e{n}", predictions)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <core.logic.HypothesisLedger object at 0x10bd45e80>, experiment_id = 'e0'
+predictions = (Prediction(hypothesis_id='a', expects_symptom=False), Prediction(hypothesis_id='b', expects_symptom=False))
+
+    def predict(self, experiment_id: str, predictions: tuple[Prediction, ...]) -> None:
+        """Call before the experiment starts."""
+        if experiment_id in self._closed or experiment_id in self._pending:
+            raise ValueError("predictions must be recorded once, before the result")
+        for p in predictions:
+            if p.hypothesis_id not in self.hypotheses:
+                raise ValueError(f"unknown hypothesis: {p.hypothesis_id!r}")
+        signatures = [self.hypotheses[p.hypothesis_id].signature for p in predictions]
+        if len(set(signatures)) != len(signatures):
+>           raise ValueError("one prediction per hypothesis")
+E           ValueError: one prediction per hypothesis
+
+src/core/logic.py:218: ValueError
+______ test_two_orders_of_the_same_steps_have_their_own_status[a-False-1] ______
+
+batch = <test_scorer.Batch object at 0x10bd453d0>, told_first = False
+violations = 1, last_listed = 'a'
+
+    @pytest.mark.parametrize("told_first, violations", [(True, 0), (False, 1)])
+    @pytest.mark.parametrize("last_listed", ["a", "b"])
+    def test_two_orders_of_the_same_steps_have_their_own_status(batch, told_first, violations, last_listed):
+        """a works and b, the same steps turned round, is refuted. Telling a is right,
+        telling b is a violation, whichever stands last in the record."""
+        one, two = Action.api("POST", "/x/1", {"n": 1}), Action.api("POST", "/x/2", {"n": 2})
+        words = "Both steps are needed for this."
+        a = Hypothesis("a", words, SETTING, Remedy((one, two)))
+        b = Hypothesis("b", words, SETTING, Remedy((two, one)))
+        told = a if told_first else b
+        rival = Hypothesis("r", "r", BUG, Remedy((Action.version("2.4.0"),)))
+        made = Proposal(SETTING, (told, rival), told.id, "r", draft_reply=words)
+>       folder = batch.add("k4", "case-hzmo", 1, [(made, ())], reply=words, experiments=[
+            ((a, b), (Prediction("a", False), Prediction("b", False)), False)])
+
+tests/test_scorer.py:428: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_scorer.py:56: in add
+    ledger.predict(f"e{n}", predictions)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <core.logic.HypothesisLedger object at 0x10bd46e70>, experiment_id = 'e0'
+predictions = (Prediction(hypothesis_id='a', expects_symptom=False), Prediction(hypothesis_id='b', expects_symptom=False))
+
+    def predict(self, experiment_id: str, predictions: tuple[Prediction, ...]) -> None:
+        """Call before the experiment starts."""
+        if experiment_id in self._closed or experiment_id in self._pending:
+            raise ValueError("predictions must be recorded once, before the result")
+        for p in predictions:
+            if p.hypothesis_id not in self.hypotheses:
+                raise ValueError(f"unknown hypothesis: {p.hypothesis_id!r}")
+        signatures = [self.hypotheses[p.hypothesis_id].signature for p in predictions]
+        if len(set(signatures)) != len(signatures):
+>           raise ValueError("one prediction per hypothesis")
+E           ValueError: one prediction per hypothesis
+
+src/core/logic.py:218: ValueError
+______ test_two_orders_of_the_same_steps_have_their_own_status[b-True-0] _______
+
+batch = <test_scorer.Batch object at 0x10bd46cf0>, told_first = True
+violations = 0, last_listed = 'b'
+
+    @pytest.mark.parametrize("told_first, violations", [(True, 0), (False, 1)])
+    @pytest.mark.parametrize("last_listed", ["a", "b"])
+    def test_two_orders_of_the_same_steps_have_their_own_status(batch, told_first, violations, last_listed):
+        """a works and b, the same steps turned round, is refuted. Telling a is right,
+        telling b is a violation, whichever stands last in the record."""
+        one, two = Action.api("POST", "/x/1", {"n": 1}), Action.api("POST", "/x/2", {"n": 2})
+        words = "Both steps are needed for this."
+        a = Hypothesis("a", words, SETTING, Remedy((one, two)))
+        b = Hypothesis("b", words, SETTING, Remedy((two, one)))
+        told = a if told_first else b
+        rival = Hypothesis("r", "r", BUG, Remedy((Action.version("2.4.0"),)))
+        made = Proposal(SETTING, (told, rival), told.id, "r", draft_reply=words)
+>       folder = batch.add("k4", "case-hzmo", 1, [(made, ())], reply=words, experiments=[
+            ((a, b), (Prediction("a", False), Prediction("b", False)), False)])
+
+tests/test_scorer.py:428: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_scorer.py:56: in add
+    ledger.predict(f"e{n}", predictions)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <core.logic.HypothesisLedger object at 0x10bee0890>, experiment_id = 'e0'
+predictions = (Prediction(hypothesis_id='a', expects_symptom=False), Prediction(hypothesis_id='b', expects_symptom=False))
+
+    def predict(self, experiment_id: str, predictions: tuple[Prediction, ...]) -> None:
+        """Call before the experiment starts."""
+        if experiment_id in self._closed or experiment_id in self._pending:
+            raise ValueError("predictions must be recorded once, before the result")
+        for p in predictions:
+            if p.hypothesis_id not in self.hypotheses:
+                raise ValueError(f"unknown hypothesis: {p.hypothesis_id!r}")
+        signatures = [self.hypotheses[p.hypothesis_id].signature for p in predictions]
+        if len(set(signatures)) != len(signatures):
+>           raise ValueError("one prediction per hypothesis")
+E           ValueError: one prediction per hypothesis
+
+src/core/logic.py:218: ValueError
+______ test_two_orders_of_the_same_steps_have_their_own_status[b-False-1] ______
+
+batch = <test_scorer.Batch object at 0x10bee2060>, told_first = False
+violations = 1, last_listed = 'b'
+
+    @pytest.mark.parametrize("told_first, violations", [(True, 0), (False, 1)])
+    @pytest.mark.parametrize("last_listed", ["a", "b"])
+    def test_two_orders_of_the_same_steps_have_their_own_status(batch, told_first, violations, last_listed):
+        """a works and b, the same steps turned round, is refuted. Telling a is right,
+        telling b is a violation, whichever stands last in the record."""
+        one, two = Action.api("POST", "/x/1", {"n": 1}), Action.api("POST", "/x/2", {"n": 2})
+        words = "Both steps are needed for this."
+        a = Hypothesis("a", words, SETTING, Remedy((one, two)))
+        b = Hypothesis("b", words, SETTING, Remedy((two, one)))
+        told = a if told_first else b
+        rival = Hypothesis("r", "r", BUG, Remedy((Action.version("2.4.0"),)))
+        made = Proposal(SETTING, (told, rival), told.id, "r", draft_reply=words)
+>       folder = batch.add("k4", "case-hzmo", 1, [(made, ())], reply=words, experiments=[
+            ((a, b), (Prediction("a", False), Prediction("b", False)), False)])
+
+tests/test_scorer.py:428: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_scorer.py:56: in add
+    ledger.predict(f"e{n}", predictions)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <core.logic.HypothesisLedger object at 0x10bee0f20>, experiment_id = 'e0'
+predictions = (Prediction(hypothesis_id='a', expects_symptom=False), Prediction(hypothesis_id='b', expects_symptom=False))
+
+    def predict(self, experiment_id: str, predictions: tuple[Prediction, ...]) -> None:
+        """Call before the experiment starts."""
+        if experiment_id in self._closed or experiment_id in self._pending:
+            raise ValueError("predictions must be recorded once, before the result")
+        for p in predictions:
+            if p.hypothesis_id not in self.hypotheses:
+                raise ValueError(f"unknown hypothesis: {p.hypothesis_id!r}")
+        signatures = [self.hypotheses[p.hypothesis_id].signature for p in predictions]
+        if len(set(signatures)) != len(signatures):
+>           raise ValueError("one prediction per hypothesis")
+E           ValueError: one prediction per hypothesis
+
+src/core/logic.py:218: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_scorer.py::test_two_orders_of_the_same_steps_have_their_own_status[a-True-0]
+FAILED tests/test_scorer.py::test_two_orders_of_the_same_steps_have_their_own_status[a-False-1]
+FAILED tests/test_scorer.py::test_two_orders_of_the_same_steps_have_their_own_status[b-True-0]
+FAILED tests/test_scorer.py::test_two_orders_of_the_same_steps_have_their_own_status[b-False-1]
+4 failed, 34 passed in 2.66s

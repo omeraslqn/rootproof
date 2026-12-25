@@ -23,6 +23,8 @@ good. Here every result is kept with its check and its actions:
   holds whatever the arm predicted, and also for an explanation registered later: if
   the symptom stayed, that is a miss like any other. And nothing can be proposed until
   the check in use has said absent after exactly its remedy.
+* The steps of a remedy may depend on their order. A trial of the same steps in
+  another order says nothing about it: neither a miss nor a cure.
 """
 
 from __future__ import annotations
@@ -35,7 +37,7 @@ from urllib.parse import unquote
 
 from core.logic import HypothesisLedger
 from core.record import to_json
-from core.types import Action, HypothesisStatus, Proposal, SymptomCheck
+from core.types import Action, Hypothesis, HypothesisStatus, Proposal, SymptomCheck, Tag
 
 NEVER_PRESENT = (
     "This check did not find the symptom on the untouched copy, so no result measured with it "
@@ -86,6 +88,11 @@ def check_key(check: SymptomCheck) -> str:
     return json.dumps([steps, tests], sort_keys=True)
 
 
+def _in_order(actions: Sequence[Action]) -> tuple[str, ...]:
+    """The steps as they are run: the version change comes last."""
+    return tuple(a.signature for a in sorted(actions, key=lambda a: a.tag is Tag.VERSION))
+
+
 class CheckedLedger(HypothesisLedger):
     def __init__(self) -> None:
         super().__init__()
@@ -109,7 +116,7 @@ class CheckedLedger(HypothesisLedger):
             raise ValueError("a result needs the check it was measured with")
         self._current = key = check_key(check)
         self._current_form = _form(check)
-        done = tuple(a.signature for a in actions)
+        done = _in_order(actions)
         if not present:
             self._absent.add(key)
         elif not done:
@@ -117,7 +124,11 @@ class CheckedLedger(HypothesisLedger):
             self._finds.add(key)
         self._runs.append(_Run(experiment_id, key, done, present, {
             self.hypotheses[p.hypothesis_id].signature: p.expects_symptom for p in predictions}))
-        self._status = {s: self._judge(s) for s in self._status}
+        self._status = {h.signature: self._judge(h) for h in self.hypotheses.values()}
+
+    @property
+    def status(self) -> dict[str, HypothesisStatus]:
+        return {i: self._judge(h) for i, h in self.hypotheses.items()}
 
     @property
     def check_note(self) -> str:
@@ -138,33 +149,35 @@ class CheckedLedger(HypothesisLedger):
     @property
     def to_test_again(self) -> dict[str, list[str]]:
         """Hypothesis id -> experiments to repeat with the check in use."""
-        found = {i: self._outstanding(h.signature) for i, h in self.hypotheses.items()}
+        found = {i: self._outstanding(h) for i, h in self.hypotheses.items()}
         return {i: names for i, names in found.items() if names}
 
-    def _judge(self, signature: Any) -> HypothesisStatus:
+    def _judge(self, hypothesis: Hypothesis) -> HypothesisStatus:
         if self._missing:
             return HypothesisStatus.OPEN
-        tests = [t for t in self._tests(signature) if t.run.check == self._current]
+        tests = [t for t in self._tests(hypothesis) if t.run.check == self._current]
         if not all(t.matched for t in tests):
             return HypothesisStatus.REFUTED
-        if all(t.own for t in tests) or self._outstanding(signature):
+        if all(t.own for t in tests) or self._outstanding(hypothesis):
             return HypothesisStatus.OPEN  # nothing it predicted has come true yet
         return HypothesisStatus.SUPPORTED
 
-    def _tests(self, signature: Any) -> list[_Test]:
+    def _tests(self, hypothesis: Hypothesis) -> list[_Test]:
         """What the arm predicted, and that its own remedy removes the symptom."""
-        found = []
+        found, remedy = [], _in_order(hypothesis.remedy.actions)
         for run in self._runs:
-            if signature in run.predicted:
-                found.append(_Test(run, run.predicted[signature]))
-            if frozenset(run.actions) == signature[1]:
+            if sorted(run.actions) == sorted(remedy) and run.actions != remedy:
+                continue  # the same steps in another order
+            if hypothesis.signature in run.predicted:
+                found.append(_Test(run, run.predicted[hypothesis.signature]))
+            if run.actions == remedy:
                 found.append(_Test(run, False, own=True))
         return found
 
-    def _outstanding(self, signature: Any) -> list[str]:
+    def _outstanding(self, hypothesis: Hypothesis) -> list[str]:
         """Experiments that went against it with another check, where the same
         prediction has not come true since with this one."""
-        mine = self._tests(signature)
+        mine = self._tests(hypothesis)
         return list(dict.fromkeys(
             old.run.experiment for i, old in enumerate(mine)
             if not old.matched and old.run.check != self._current
@@ -172,9 +185,9 @@ class CheckedLedger(HypothesisLedger):
                 new.run.check == self._current and new.run.actions == old.run.actions
                 and new.expected == old.expected and new.matched for new in mine[i + 1:]))))
 
-    def _cured(self, signature: Any) -> bool:
+    def _cured(self, hypothesis: Hypothesis) -> bool:
         return any(t.own and t.matched and t.run.check == self._current
-                   for t in self._tests(signature))
+                   for t in self._tests(hypothesis))
 
     def problems(self, proposal: Proposal) -> tuple[str, ...]:
         """Why the recorded evidence does not back a definite proposal. The chosen
@@ -188,17 +201,17 @@ class CheckedLedger(HypothesisLedger):
             elif role == "rival":
                 if not any(hypothesis.signature in run.predicted for run in self._runs):
                     found.append("rival hypothesis was never tested")
-            elif self._status[hypothesis.signature] is HypothesisStatus.REFUTED:
+            elif self._judge(hypothesis) is HypothesisStatus.REFUTED:
                 found.append("chosen hypothesis was refuted")
-            elif self._status[hypothesis.signature] is HypothesisStatus.OPEN:
+            elif self._judge(hypothesis) is HypothesisStatus.OPEN:
                 if self._missing and any(run.predicted for run in self._runs):
                     found.append(f"chosen hypothesis has no result that counts. {self._missing}")
-                elif again := self._outstanding(hypothesis.signature):
+                elif again := self._outstanding(hypothesis):
                     found.append("chosen hypothesis failed with another check and must be tested "
                                  f"again with the present one: repeat {', '.join(again)}")
                 else:
                     found.append("chosen hypothesis was never tested with the present check")
-            elif not self._cured(hypothesis.signature):
+            elif not self._cured(hypothesis):
                 found.append("the present check has not said absent after exactly the remedy of the "
                              "chosen hypothesis: test the complete remedy, with nothing else")
         return tuple(found)

@@ -78,3 +78,18 @@ Denetlenen: commit edilmemiş `src/toolbox`, `src/arms`, `tests`. Başka ajan `s
 
 ## Doğrulanmadı
 Gerçek model; `src/gate` ve `src/core` yeni hâli; `replay2` sayıları; koşucu testleri bu turda yeniden koşulmadı (`src/runner` değişmedi).
+
+---
+
+# Üçüncü denetim: adım sırası (25 Aralık 2026, 11.41-11.49 TSİ)
+
+**Sonuç: GEÇTİ.** Engelleyici yok. Denetlenen: `64907bc` sonrası, commit edilmemiş `src/toolbox/evidence.py` ve `tests/test_evidence.py` (`src/arms` değişmemiş). Geçici kopyada; kapı, dünyalar ve çekirdek `HEAD`'den. Kayıtlar: `runs/stageB/audit_kollar/re3/`.
+
+- **Sırayı değiştirmek, etkisiz adım eklemek, adımı iki kez yazmak:** belirtiyi dokunulmamış kopyada bulan denetimle (aynı veya dört yeniden yazım) hiçbiri çürütülmüş çareyi ayağa kaldırmadı (`attack3.txt`). 8000 rastgele dizide 238 açıklama önerilebilir kaldı; çürütülüp veya işe yaramayıp ayakta kalan 0.
+- **K9 (küçük, yeni):** yazılı sınırla birleşince kaçış var. Sıra değiştirilir ve dokunulmamış kopyada zaten "yok" diyen sorguya geçilirse çürütülmüş çare **kapıya ulaşır**. Sıra değiştirme bu değişiklikten önce kapalıydı, şimdi açık; etkisiz adım zaten açıktı. Bedel 2 deney ve kabul edilmezse 1 öneri. Gerçek kapı ikisini de GOAL ve HEALTHY ile reddetti (`attack_gate3.txt`). Koruma yalnız kapıdadır.
+- **K6 kapandı:** yanlış sıra doğru sırayı artık kilitlemiyor (`attack2.txt` E).
+- Önceki saldırılar yeniden koşuldu: gerçek kapıda üç ilk saldırı HYPOTHESIS ile reddedildi. K1 5/5. Testler: 287 geçti.
+
+**K4'ün kimlikten doldurması:** bir üstünlüktür, **açıklanmalı; kaldırılması gerekmez**. Gerekçe doğru: kayıt karşılaştırması birebirdir, bir sözcük farkı K4'e içerik reddi ve bir öneri kaybettirir (OKUNDU). k3b aynı alanları her öneride baştan yazar; biçim hatası ona çağrı harcatır, dört haktan sonra öneri de. Şu an yalnız `docs/devir/arac_kutusu.md` içinde yazılı. Protokolün bölüm 3'ündeki "farkın içindedir" listesine donmadan önce, sonra da rapora eklenmeli.
+
+**Doğrulanmadı:** gerçek model; `src/gate` ve `src/core` yeni hâli; puanlayıcının aynı adımların iki sırasını karıştırması (devir notunda açık iş olarak yazılı).

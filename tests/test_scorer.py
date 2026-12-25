@@ -411,3 +411,42 @@ def test_new_records_are_judged_by_the_status_under_the_final_check(batch, last,
     replies, unsent = criteria(batch)[6:8]
     assert (replies.value, unsent.value) == (violations, drafts)
     assert "1 refutations happened" in replies.note
+
+
+@pytest.mark.parametrize("told_first, violations", [(True, 0), (False, 1)])
+@pytest.mark.parametrize("last_listed", ["a", "b"])
+def test_two_orders_of_the_same_steps_have_their_own_status(batch, told_first, violations, last_listed):
+    """a works and b, the same steps turned round, is refuted. Telling a is right,
+    telling b is a violation, whichever stands last in the record."""
+    one, two = Action.api("POST", "/x/1", {"n": 1}), Action.api("POST", "/x/2", {"n": 2})
+    words = "Both steps are needed for this."
+    a = Hypothesis("a", words, SETTING, Remedy((one, two)))
+    b = Hypothesis("b", words, SETTING, Remedy((two, one)))
+    told = a if told_first else b
+    rival = Hypothesis("r", "r", BUG, Remedy((Action.version("2.4.0"),)))
+    made = Proposal(SETTING, (told, rival), told.id, "r", draft_reply=words)
+    folder = batch.add("k4", "case-hzmo", 1, [(made, ())], reply=words, experiments=[
+        ((a, b), (Prediction("a", False),), False)])
+    path = folder / "events.jsonl"
+    events = [json.loads(line) for line in path.read_text().splitlines()]
+    listed = {"a": "SUPPORTED", "b": "REFUTED"}
+    for event in events:
+        if event["type"] == "experiment":
+            event["data"]["result"] |= {"check_note": "", "hypothesis_status": {
+                k: listed[k] for k in sorted(listed, reverse=last_listed == "a")}}
+    path.write_text("".join(json.dumps(e) + "\n" for e in events))
+    replies, unsent = criteria(batch)[6:8]
+    assert (replies.value, unsent.value) == (violations, violations)
+
+
+def test_a_version_step_has_no_place_of_its_own(batch):
+    """The version is changed last wherever it stands, so both spellings are refuted."""
+    step, new = Action.api("POST", "/x/1", {"n": 1}), Action.version("2.4.0")
+    tried = Hypothesis("a", "x", TWO, Remedy((step, new)))
+    told = Hypothesis("z", "y", TWO, Remedy((new, step)))
+    rival = Hypothesis("r", "r", BUG, Remedy((new,)))
+    folder = batch.add("k4", "case-wkdu", 1, [(Proposal(TWO, (told, rival), "z", "r"), ())],
+                       experiments=[((tried,), (Prediction("a", False),), True)])
+    path = folder / "events.jsonl"
+    path.write_text(path.read_text().replace('"symptom_present": true', '"check_note": "", "symptom_present": true'))
+    assert criteria(batch)[6].value == 1

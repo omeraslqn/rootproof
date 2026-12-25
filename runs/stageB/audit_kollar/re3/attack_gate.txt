@@ -1,0 +1,9 @@
+honest | miss: True False None {'h1': <HypothesisStatus.REFUTED: 'REFUTED'>, 'h2': <HypothesisStatus.SUPPORTED: 'SUPPORTED'>}
+  final check after own remedy: present = True | status {'h1': <HypothesisStatus.REFUTED: 'REFUTED'>, 'h2': <HypothesisStatus.SUPPORTED: 'SUPPORTED'>} | again {'h1': ['e2']} | spent 6
+  gate: False (<CheckCode.HYPOTHESIS: 'HYPOTHESIS'>,) gate_kiy28n_l
+flipped | miss: True False None {'h1': <HypothesisStatus.REFUTED: 'REFUTED'>, 'h2': <HypothesisStatus.SUPPORTED: 'SUPPORTED'>}
+  final check after own remedy: present = True | status {'h1': <HypothesisStatus.REFUTED: 'REFUTED'>, 'h2': <HypothesisStatus.REFUTED: 'REFUTED'>} | again {'h1': ['e2']} | spent 6
+  gate: False (<CheckCode.HYPOTHESIS: 'HYPOTHESIS'>,) gate_1l3ysjtl
+flipped, wrong verdict | miss: True False None {'h1': <HypothesisStatus.SUPPORTED: 'SUPPORTED'>, 'h2': <HypothesisStatus.REFUTED: 'REFUTED'>}
+  final check after own remedy: present = True | status {'h1': <HypothesisStatus.REFUTED: 'REFUTED'>, 'h2': <HypothesisStatus.REFUTED: 'REFUTED'>} | again {'h2': ['e2']} | spent 6
+  gate: False (<CheckCode.HYPOTHESIS: 'HYPOTHESIS'>,) gate_ng0s4ho1
