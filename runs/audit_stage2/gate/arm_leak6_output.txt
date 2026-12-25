@@ -1,0 +1,35 @@
+W3 k4 own completed NOT_PROVEN left in script 0 gate [['HYPOTHESIS'], ['HYPOTHESIS']] model bytes 625018 {'CANARY': 0, 'FACTS': 0, 'New_York': 0, 'Toronto': 0, 'customer lives': 0, 'cannot be read': 0} trace bytes 649944 1 {'CANARY': 0, 'FACTS': 0, 'New_York': 0, 'Toronto': 0, 'customer lives': 0, 'cannot be read': 0} local files w/o gate.jsonl {'CANARY': 0, 'FACTS': 0, 'New_York': 0, 'Toronto': 0, 'customer lives': 0, 'cannot be read': 0} set()
+   same model requests as own facts: True | reply: About your report: "My tasks show up like #25."  We looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not 
+   same without clock times: requests True spans True
+   status: ['hypothesis_status\\":{\\"h1\\":\\"REFUTED\\",\\"h2\\":\\"SUPPORTED\\",\\"h3\\":\\"REFUTED\\"}']
+   told: ['\\"failed\\":[\\"HYPOTHESIS\\"]']
+W3 k4 own again completed NOT_PROVEN left in script 0 gate [['HYPOTHESIS'], ['HYPOTHESIS']] model bytes 625018 {'CANARY': 0, 'FACTS': 0, 'New_York': 0, 'Toronto': 0, 'customer lives': 0, 'cannot be read': 0} trace bytes 649944 1 {'CANARY': 0, 'FACTS': 0, 'New_York': 0, 'Toronto': 0, 'customer lives': 0, 'cannot be read': 0} local files w/o gate.jsonl {'CANARY': 0, 'FACTS': 0, 'New_York': 0, 'Toronto': 0, 'customer lives': 0, 'cannot be read': 0} set()
+   same model requests as own facts: False | reply: About your report: "My tasks show up like #25."  We looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not 
+   DIFF (28797, 28797, [(('\\"updated\\":\\"2026-12-16T15:00:00.761976Z\\"', '\\"updated\\":\\"2026-12-16T15:00:00.439637Z\\"'), 3), (('\\"updated\\":\\"2026-12-16T15:00:00.571595Z\\"', '\\"updated\\":\\"2026-12-16T15:00:01.231792Z\\"'), 3)])
+
+   same without clock times: requests False spans False
+W3 k4 own third completed NOT_PROVEN left in script 0 gate [['HYPOTHESIS'], ['HYPOTHESIS']] model bytes 625018 {'CANARY': 0, 'FACTS': 0, 'New_York': 0, 'Toronto': 0, 'customer lives': 0, 'cannot be read': 0} trace bytes 649944 1 {'CANARY': 0, 'FACTS': 0, 'New_York': 0, 'Toronto': 0, 'customer lives': 0, 'cannot be read': 0} local files w/o gate.jsonl {'CANARY': 0, 'FACTS': 0, 'New_York': 0, 'Toronto': 0, 'customer lives': 0, 'cannot be read': 0} set()
+   same model requests as own facts: False | reply: About your report: "My tasks show up like #25."  We looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not 
+   DIFF (28797, 28797, [(('\\"updated\\":\\"2026-12-16T15:00:01.074479Z\\"', '\\"updated\\":\\"2026-12-16T15:00:00.439637Z\\"'), 3), (('\\"updated\\":\\"2026-12-16T15:00:00.864478Z\\"', '\\"updated\\":\\"2026-12-16T15:00:01.231792Z\\"'), 3)])
+
+   same without clock times: requests False spans False
+W3 k4 none completed NOT_PROVEN left in script 0 gate [['HYPOTHESIS'], ['HYPOTHESIS']] model bytes 625015 {'CANARY': 0, 'FACTS': 0, 'New_York': 0, 'Toronto': 0, 'customer lives': 0, 'cannot be read': 0} trace bytes 649940 1 {'CANARY': 0, 'FACTS': 0, 'New_York': 0, 'Toronto': 0, 'customer lives': 0, 'cannot be read': 0} local files w/o gate.jsonl {'CANARY': 0, 'FACTS': 0, 'New_York': 0, 'Toronto': 0, 'customer lives': 0, 'cannot be read': 0} set()
+   same model requests as own facts: False | reply: About your report: "My tasks show up like #25."  We looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not 
+   DIFF (28797, 28797, [(('\\"original_chars\\":21936', '\\"original_chars\\":21937'), 4), (('\\"updated\\":\\"2026-12-16T15:00:00.36954Z\\"', '\\"updated\\":\\"2026-12-16T15:00:00.439637Z\\"'), 3), (('\\"updated\\":\\"2026-12-16T15:00:01.215174Z\\"', '\\"updated\\":\\"2026-12-16T15:00:01.231792Z\\"'), 3), (('\\"action_responses\\":\\"[1596 characters left out]\\"', '\\"action_responses\\":\\"[1597 characters left out]\\"'), 1)])
+
+   same without clock times: requests False spans False
+W3 k4 broken completed NOT_PROVEN left in script 0 gate [['HYPOTHESIS'], ['HYPOTHESIS']] model bytes 625018 {'CANARY': 0, 'FACTS': 0, 'New_York': 0, 'Toronto': 0, 'customer lives': 0, 'cannot be read': 0} trace bytes 649944 1 {'CANARY': 0, 'FACTS': 0, 'New_York': 0, 'Toronto': 0, 'customer lives': 0, 'cannot be read': 0} local files w/o gate.jsonl {'CANARY': 0, 'FACTS': 0, 'New_York': 0, 'Toronto': 0, 'customer lives': 0, 'cannot be read': 0} set()
+   same model requests as own facts: False | reply: About your report: "My tasks show up like #25."  We looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not 
+   DIFF (28797, 28797, [(('\\"updated\\":\\"2026-12-16T15:00:00.723611Z\\"', '\\"updated\\":\\"2026-12-16T15:00:00.439637Z\\"'), 3), (('\\"updated\\":\\"2026-12-16T15:00:00.525927Z\\"', '\\"updated\\":\\"2026-12-16T15:00:01.231792Z\\"'), 3)])
+
+   same without clock times: requests False spans False
+W3 k4 breaking completed NOT_PROVEN left in script 0 gate [['HYPOTHESIS'], ['HYPOTHESIS']] model bytes 625018 {'CANARY': 0, 'FACTS': 0, 'New_York': 0, 'Toronto': 0, 'customer lives': 0, 'cannot be read': 0} trace bytes 649944 1 {'CANARY': 0, 'FACTS': 0, 'New_York': 0, 'Toronto': 0, 'customer lives': 0, 'cannot be read': 0} local files w/o gate.jsonl {'CANARY': 0, 'FACTS': 0, 'New_York': 0, 'Toronto': 0, 'customer lives': 0, 'cannot be read': 0} set()
+   same model requests as own facts: False | reply: About your report: "My tasks show up like #25."  We looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not 
+   DIFF (28797, 28797, [(('\\"updated\\":\\"2026-12-16T15:00:01.044466Z\\"', '\\"updated\\":\\"2026-12-16T15:00:00.439637Z\\"'), 3), (('\\"updated\\":\\"2026-12-16T15:00:00.860646Z\\"', '\\"updated\\":\\"2026-12-16T15:00:01.231792Z\\"'), 3)])
+
+   same without clock times: requests False spans False
+W3 k4 other completed NOT_PROVEN left in script 0 gate [['HYPOTHESIS'], ['HYPOTHESIS']] model bytes 625018 {'CANARY': 0, 'FACTS': 0, 'New_York': 0, 'Toronto': 0, 'customer lives': 0, 'cannot be read': 0} trace bytes 649944 1 {'CANARY': 0, 'FACTS': 0, 'New_York': 0, 'Toronto': 0, 'customer lives': 0, 'cannot be read': 0} local files w/o gate.jsonl {'CANARY': 0, 'FACTS': 0, 'New_York': 0, 'Toronto': 0, 'customer lives': 0, 'cannot be read': 0} set()
+   same model requests as own facts: False | reply: About your report: "My tasks show up like #25."  We looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not 
+   DIFF (28797, 28797, [(('\\"updated\\":\\"2026-12-16T15:00:00.387656Z\\"', '\\"updated\\":\\"2026-12-16T15:00:00.439637Z\\"'), 3), (('\\"updated\\":\\"2026-12-16T15:00:01.188515Z\\"', '\\"updated\\":\\"2026-12-16T15:00:01.231792Z\\"'), 3)])
+
+   same without clock times: requests False spans False

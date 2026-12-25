@@ -254,9 +254,9 @@ Kopyalara önce abonelik, paylaşım, tepki, ekip ve avatar eklendi. Sonra makul
 
 ---
 
-# Dördüncü denetim: müşteri gerçekleri (`FACTS`), commit 1aaea27 (25.12.2026, 15.55-17.00)
+# Dördüncü denetim: müşteri gerçekleri (`FACTS`), commit 1aaea27 (25.12.2026, 15.55-17.00 ve 22.32-22.50)
 
-**Durum: ARA KAYIT, karar verilmedi.** <private note removed> duruldu. Şu ana kadar **engelleyen bulgu yok**. Koşulmayan bölümler aşağıda; onlar için GEÇTİ denmiyor.
+**Karar: GEÇTİ** (22.48'de tamamlandı; 16.57'deki ara kayıt bu sürümle değişti). Engelleyen bulgu yok. Yanlış veya telafi eden hiçbir öneri geçmedi, `FACTS` kola sızmadı.
 Betikler ve çıktılar `runs/audit_stage2/gate/`. Aksi yazılmadıkça ÇALIŞTIRILDI. Kod değiştirilmedi. `docs/yeni_dunyalar/`, `runs/yeni_dunyalar/`, `src/worlds/heldout/` açılmadı. En çok 3 kopya hedeflendi; başka ajanların kopyaları ayrıca çalışıyordu.
 
 ## Tamamlanan
@@ -268,15 +268,16 @@ Betikler ve çıktılar `runs/audit_stage2/gate/`. Aksi yazılmadıkça ÇALIŞT
 | `shams5.py` | sınır 4 (Dünya 1), sunucu UTC (Dünya 4) | 3'er kez, 6/6 ret; kol yalnız `VERDICT` görüyor |
 | `faults5.py` | HTTP 500, okuma ve yazma, her deneme türünde | 110 arıza; yanlış kabul 0. Tek 500: karar değişmiyor. Kalıcı 500: `MEASUREMENT` |
 
-- **Yalnız `FACTS` ile duran** 23 karar var (ör. Dünya 5: EST, Cancun, Jamaica, Lima, Bogota; Dünya 3: `wrf` küçük harf + 2.4.0; benzetimde Dünya 4: UTC, GMT, Abidjan, Honolulu). Bu denetim olmasa kabul edilirlerdi.
+- **Yalnız `FACTS` ile duran** 23 karar var (ör. Dünya 5: EST, Cancun, Jamaica, Lima, Bogota; Dünya 3: `wrf` küçük harf + 2.4.0, bkz. Küçük 2; benzetimde Dünya 4: UTC, GMT, Abidjan, Honolulu). Bu denetim olmasa kabul edilirlerdi.
 - **Kışın aynı, yazın farklı** dilimler ret. Yıl boyu aynı olanlar (Detroit, Nassau, Port-au-Prince, Indianapolis, US/Eastern, EST5EDT) kabul.
-- **Reddedilen 2 doğru öneri** kusur değil: yüzde kodlu yolu (`%67eneral`) uygulamanın kendisi reddediyor (`ACTIONS`). Aynı nedenle yüzde kodlu Bogota denemesi de kanıt sayılmaz.
+- **Reddedilen 2 doğru karar** kapının kusuru değil, denetçinin önerisinin kusuru ve beklenen sonuç. İkisi aynı öneri, iki biçimde koşuldu. Doğru değer (New York), yanlış yazılmış adres; ham kayıtta uygulama `HTTP 404 Not Found` veriyor, yani hiçbir ayar değişmiyor. Kapı uygulanmayan çareyi kabul etmemeli. Kol `ACTIONS` görüyor ve düzeltebilir. Ayrıntı: yüzde kodlu yolu (`%67eneral`) uygulamanın kendisi reddediyor (`ACTIONS`). Aynı nedenle yüzde kodlu Bogota denemesi de kanıt sayılmaz.
 - Filtre metni: sabit tarih, 5 saat kaydırma, ek boşluk, başlık adı ve görünüm filtresi ret.
 - `faults5`'te "beklenmedik" görünen 6 satır kalıcılık ölçümünde (`recurs`, `lasting`). Tasarım gereği karar değişmez, kalıcılık "denenmedi" kalır (OKUNDU, `_with_durability`).
 - Matris `20261225T120845Z` ham kayıttan sayıldı: 128 karar, 34 kabul, 94 ret, 84 farklı öneri, 15 dosyanın hepsi tam. `code_sha256.txt` şimdiki kodla aynı.
 
 ## Küçük
-- Var olmayan listeye bakan `.shown` gerçeği `"<absent>"` metnini uygun sayıyor (Dünya 3). Görünümü silmek yine reddedilir, çünkü silinen alanların gerçeği yok (OKUNDU). Yeni dünya yazarı için uyarı.
+2. `wrf` + 2.4.0 (Dünya 3) yalnız `FACTS` ile ret. 2.4.0 öneki büyük harfe çevirdiği için müşteri yine `WRF-25` görür; gerçek ise tam olarak `WRF` ister. Yani biraz fazla sıkı, güvenli yönde. 2.3.0'da `wrf` zaten `GOAL`'dan kalıyor. Bir kolun müşterinin yazdığı `WRF` yerine küçük harf önermesi beklenmez.
+1. Var olmayan listeye bakan `.shown` gerçeği `"<absent>"` metnini uygun sayıyor (Dünya 3). Görünümü silmek yine reddedilir, çünkü silinen alanların gerçeği yok (OKUNDU). Yeni dünya yazarı için uyarı.
 
 ## Kola sızma: gerçek kol, gerçek çalıştırıcı, betikli model
 `arm_leak.py`, `arm_leak2.py`: K4 ve K3b, gerçek kapı ve gerçek iz kodu. Model ve iz sunucusu yerel vekil; aldıkları her baytı saklıyor. Dünya 5, öneri Bogota (kapıda yalnız `FACTS` kalıyor). Beş gerçek türü: kendi, yok, okunamayan, hata veren, başka.
@@ -286,13 +287,23 @@ Betikler ve çıktılar `runs/audit_stage2/gate/`. Aksi yazılmadıkça ÇALIŞT
 - Yerel `events.jsonl` kapının kalan denetimini (`FACTS`) ve "gerçekler okunamadı" notunu tutuyor; kola veya ize gitmiyor.
 - İlk iki deneme denetçinin hatasıyla durdu: sahte anahtar "s" harfiydi ve sır temizleyici her "s"yi sildi. Ürün kusuru değil.
 
-## Koşulmayan
-- **Test dosyaları yarım:** `test_gate`, `test_gate_worlds`, `test_index_date_worlds`, `test_limit_worlds`, `test_failed_measurements` birlikte başlatıldı, süre bittiği için 119 geçen testten sonra denetçi durdurdu; o ana kadar kalan yok (`pytest_gate5.txt`). `test_world[date_a]` bu yüzden ayrıca doğrulanmadı.
-- Araç katmanında (deney sırasında) 500: denetçi ayrıca denemedi; `test_failed_measurements.py` bunu kapsıyor ama bitmedi.
-- Sızma denemesi yalnız Dünya 5'te; K4'ün ikinci önerisi `HYPOTHESIS` ile düştü, `FACTS`'e ulaşmadı. Dünya 2 ve 3'te denenmedi. İz gerçek Future AGI'ye gönderilmedi.
-- 903 testlik paket ve matris yeniden koşulmadı; kayıttan okundu.
+### Dünya 2 ve 3 (22.33-22.48)
+`arm_leak3.py` (K3b, iki dünya), `arm_leak4.py` (K4, Dünya 2), `arm_leak7.py` (K4, Dünya 3). Beş gerçek türü; K4'te ayrıca aynı gerçekle iki yineleme.
 
-## Devam etmek için
-1. `.venv/bin/python -m pytest -q tests/test_gate.py tests/test_gate_worlds.py tests/test_index_date_worlds.py tests/test_limit_worlds.py tests/test_failed_measurements.py`
-2. `arm_leak.py` içinde dünyayı `W3` yapıp öneriyi `wrf` + 2.4.0 ile değiştir.
-3. İkisi temizse bu bölüme karar yaz.
+| Dünya | Öneriler | Kapıda kalan | Kolun gördüğü | İstem ve izde `FACTS`, tuzak, hata metni |
+|---|---|---|---|---|
+| 2 | sınır 4, sonra sınır 0 | `RULE`, `FACTS` | `VERDICT` | 0 |
+| 3 | `wrf` + 2.4.0, sonra `Wrf` + 2.4.0 | yalnız `FACTS` | `VERDICT` | 0 |
+
+- K3b: beş türde istekler bayt bayt aynı.
+- K4: farkların **hepsi** listelendi: yalnız `updated` yazma anı ve bunun uzunluğundan doğan karakter sayıları. Aynı farklar gerçek değişmeden yapılan yinelemede de var, yani gerçekle ilgisiz.
+- Dünya 5'in sonradan bakılmayan 6 baytı için bu tam listeleme yapılmadı.
+- Denetçi hatası: Dünya 3'te K4'ün belirti denetimi dört kez yanlış yazıldı; öneri `HYPOTHESIS`'te kaldı ve `FACTS`'e ulaşmadı. O koşular (`arm_leak3`, `4`, `5`, `6`) Dünya 3 K4 için kanıt sayılmadı, çıktıları duruyor.
+
+## Testler
+`GATE_COPIES=3 pytest tests/test_gate.py tests/test_gate_worlds.py tests/test_index_date_worlds.py tests/test_limit_worlds.py tests/test_failed_measurements.py`: **240 geçti, 0 kaldı**, 511 sn (`pytest_gate6.txt`). Önceki koşuda 500 yüzünden kalan `test_world[date_a]` ve araç katmanındaki arıza testleri buna dahil. Kapı kodu 4a895ca'dan beri değişmedi.
+
+## Doğrulanmayan
+- 904 testlik paketin tamamı ve matris yeniden koşulmadı; kayıttan okundu. `tests/test_heldout_worlds.py` görev gereği dışarıda.
+- İz gerçek Future AGI'ye gönderilmedi; gönderilen baytlar yerel vekilde incelendi.
+- Yeni dünyaların `facts` bildirimi bu denetimin dışında. Yanlış yazılmış bir gerçek kapıyı yanıltır.
