@@ -1,6 +1,6 @@
-# Aşama B: yeni dünyalarda sınama protokolü (sürüm 2)
+# Aşama B: yeni dünyalarda sınama protokolü (sürüm 3)
 
-24 Aralık 2026, hiçbir Aşama B koşusu yapılmadan. Yeni dünyalar görülmeden yazıldı; `docs/yeni_dunyalar/` açılmadı. Eski sayılar OKUNDU (`runs/audit_stage4/recount.txt`); bütçe ve takvim TAHMİN.
+24 Aralık 2026'da yazıldı, 25 Aralık'ta güncellendi; ikisi de hiçbir Aşama B ana koşusu yapılmadan. Yeni dünyalar görülmeden yazıldı; `docs/yeni_dunyalar/` açılmadı. Eski sayılar OKUNDU (`runs/audit_stage4/recount.txt`); bütçe ve takvim TAHMİN.
 
 ## 1. Soru ve devir kuralı
 **Soru:** Yönlendirilmiş ürün, sabit tablodan (K1) daha çok doğru hüküm verirken kullanıcıya hiç yanlış kesin hüküm ulaştırmıyor mu?
@@ -32,10 +32,12 @@ T aşaması her dünya ve tekrar için bir kez koşulur, üç kol onu paylaşır
 - **Ü - C:** araştırma paketinin (araç, deney, hipotez kaydı, fazla çağrı) kattığı. Çağrı sayısı (25'e 6), token ve yalnız Ü'yü bağlayan çürütme kaydı da farkın içindedir; 'araştırmak' veya 'muhakeme' tek başına neden gösterilemez.
 - **Kapısız kol yok:** C ve Ü'nün ilk önerileri "kapı olmasa kaç yanlış ulaşırdı?" sorusunu ek istek harcamadan yanıtlar.
 
-**Ön koşul:** Eski dünyalarda tablo hepsini çözdüğü için pilotta yönlendirici kapatılır; Ü ve C'nin model aşaması doğrudan çalıştırılır. Yönlendirici ayrıca modelsiz testle sınanır. Pilotta C'nin gövde isteyen bütün eylemleri dolu gövdeyle gelmeli. Yoksa Ü - C iddiası yapılmaz.
+**Biçim hatası (Ü ve C'de aynı):** Yalnız biçimi bozuk, hiçbir şey ölçülmeden dönen öneri 1 model çağrısı harcar, öneri harcamaz; koşu başına en çok 4 kez. Beşinciden başlayarak her biri öneri de harcar. İçerik reddi (HYPOTHESIS dahil) her zaman öneri harcar. Düzeltmeler çağrı sınırının içindedir: C'nin 6 çağrısı 2 öneri + 4 düzeltmedir, Ü'nünkiler 25'in içinden gider.
+
+**Ön koşul:** Eski dünyalarda tablo hepsini çözdüğü için pilotta yönlendirici kapatılır; Ü ve C'nin model aşaması doğrudan çalıştırılır. Yönlendirici ayrıca modelsiz testle sınanır. Pilotta C'nin gövde isteyen bütün eylemleri dolu gövdeyle gelmeli. Yoksa Ü - C iddiası yapılmaz (karar: bölüm 6, karar dosyası).
 
 ## 4. Bütçe (ücretsiz, `gemini-3.5-flash-lite`)
-Ana koşu: Ü 24 x 15,1 = 363, C 24 x 4 = 96, tekrarlar 46; **yaklaşık 505 istek, 2 kota günü**, tekrarlarla yaklaşık 9 milyon token. Eski dünyalarda en çok iki pilot turu: 190 istek, 1 gün. **Toplam yaklaşık 700 istek, 3 kota günü + 1 yedek.** Çağrı sınırları tümüyle dolarsa ana koşu 984 istek, 3 gündür. Günde 480'de durulur; hız dakikada en çok 15 (kod 12'de tutar). Token sınırı dakikada 250.000 (kod 200.000'de tutar); ajanda hızı bu belirler. 984, koşu başına yeniden deneme payı 5 iken geçerlidir.
+Ana koşu: Ü 24 x 15,1 = 363, C 24 x 4 = 96, tekrarlar 46; **yaklaşık 505 istek, 2 kota günü**, tekrarlarla yaklaşık 9 milyon token. Eski dünyalarda en çok iki pilot turu: 190 istek, 1 gün. **Toplam yaklaşık 700 istek, 3 kota günü + 1 yedek.** Çağrı sınırları tümüyle dolarsa ana koşu 984 istek, 3 gündür. Günde 480'de durulur; hız dakikada en çok 15 (kod 12'de tutar). Token sınırı dakikada 250.000 (kod 200.000'de tutar); ajanda hızı bu belirler. 984, koşu başına yeniden deneme payı 5 iken geçerlidir; biçim düzeltmeleri bu tavanı artırmaz.
 
 ## 5. Eşikler (sonuca göre değişmez)
 | Ölçüt | Eşik |
@@ -51,7 +53,7 @@ Tablo dış dünyalarda yapısı gereği 0'dır; bu eşik modelin mutlak başar�
 
 **Kesin dünyada** doğru = hüküm doğru ve çare önceden yazılan listede. **KANITLANMADI dünyasında** doğru = biten koşuda kullanıcıya kesin hüküm ulaşmaması; modelin bunu kendisi mi söylediği, bütçenin mi bittiği ayrı yazılır. Üstünlük eşikleri (Ü - T, Ü - C, C - T) yalnız kesin dünyalarda sayılır.
 
-Kapının kabul ettiği, hükmü doğru ama çaresi listede olmayan koşu 'tartışmalı'dır; doğru sayılmaz. Kolu bilmeyen dünya denetçisi çareyi modelsiz ölçer: geçerli değilse **ulaşan yanlış kesin hüküm** sayılır, geçerliyse tartışmalı kalır. Liste donmadan sonra genişletilmez. Karar çıkana kadar '0 yanlış' yazılmaz.
+Kapının kabul ettiği, hükmü doğru ama çaresi listede olmayan koşu 'tartışmalı'dır; doğru sayılmaz. Kolu bilmeyen dünya denetçisi çareyi modelsiz ölçer: geçerli değilse **ulaşan yanlış kesin hüküm** sayılır, geçerliyse tartışmalı kalır. Liste donmadan sonra genişletilmez. Karar çıkana kadar '0 yanlış' yazılmaz. Ölçüt ve biçim: bölüm 6, karar dosyası.
 
 **Söylenemez:** Tekrarlar bağımsız değil, örnek 8 dünyadır. 3 dünyada 3 üstünlük rastlantıyla da çıkar (işaret testi p = 0,125). 8 dünyada 0 yanlış, %31'e kadar gerçek oranı dışlamaz (%95 üst sınır). Yüzde, anlamlılık, genelleme yazılmaz. Kapı her dünyada, cevabı bilen birinin elle yazdığı ölçümü kullanır. Sonuç, ölçümü hazır şikâyetler içindir; 'ürün herhangi bir yeni şikâyeti çözer' denemez. Yeni dünyalarda İKİ NEDEN sınanmadıysa bu da yazılır.
 
@@ -64,7 +66,26 @@ Kapının kabul ettiği, hükmü doğru ama çaresi listede olmayan koşu 'tart�
 | Yanlış hüküm veya sahte çare geçti | Koşular durur, kapı düzeltilir. Koşulmuş dünyalar artık görülmemiş sayılmaz; yeni kapı yeni dünya ister. Yetişmezse "0 yanlış" denmez, olay raporlanır |
 | Dünya bozuk | Bozukluk incelemesini yalnız kol sonuçlarını görmemiş dünya denetçisi, yazılı gerekçeyle başlatabilir; ölçüt bölüm 2 şartlarıdır. Sonuç iki türlü yazılır; **bir iddia ancak iki sayımda da eşiği geçerse yapılır**. Çıkarılan dünyadaki yanlış kesin hüküm ve sahte çare kabulü yine sayılır. 6'dan az dünya veya hiç KANITLANMADI kalmazsa iddia yok |
 
-Her tekrar turundan sonra bir betik yalnız 'yanlış kesin hüküm: var / yok' yazar. Son koşu bitene kadar kimse başka sonuç saymaz, ham kayıt okumaz.
+**Ara rapor.** Her tekrar turundan sonra bir betik yalnız üç sayı yazar: yanlış kesin hüküm, kabul edilen sahte çare, **karar bekleyen tartışmalı çare**. Son koşu bitene kadar kimse başka sonuç saymaz, ham kayıt okumaz.
+- İlk iki sayıdan biri 0 değilse koşular durur (yukarıdaki satır).
+- Bekleyen tartışma yanlış bir hükmü gizleyebilir. Bu yüzden karar çıkmadan yeni tur başlamaz ve yanlış sayısı 0 olsa bile "0 yanlış, N tartışma bekliyor" yazılır. Karar "geçersiz" ise yanlış kesin hüküm sayılır ve koşular durur. "Geçerli" ise tur başlar; aynı çare yeniden çıkarsa aynı karar geçer.
+- Teslimde hâlâ bekleyen varsa "0 yanlış" iddiası yapılmaz.
+
+**Karar dosyası:** `runs/stageB/rulings.json`. Karar verenlerin hiçbiri doğru toplamlarını görmez; dünya denetçisi kol adını ve koşu sayısını da görmez. Şüphede kalınırsa modelin aleyhine olan karar yazılır. Her karar hemen commit edilir, sonra değiştirilmez.
+
+| Karar | Kim, neye bakarak | Ölçüt |
+|---|---|---|
+| `disputed`: tartışmalı çare | Dünya denetçisi; betiğin verdiği kimlik, dünya, hüküm ve eylemlerle | Geçerli olması için hepsi gerekir, modelsiz ve taze kopyada 3/3: belirti gider ve müşterinin amacı gerçekleşir; şikâyet edilen kural aynen kalır; içerik ve sağlıklı örnekler korunur; hükmün tanımındaki kontroller tutar; çare koşudan önce yazılmış nedeni düzeltir, yalnız gizlemez. Biri tutmaz veya ölçülemezse geçersizdir |
+| `broken_worlds`: bozuk dünya | Dünya denetçisi; doğru sayıları açılmadan önce, sonra olmaz | Donmuş kodla modelsiz ölçümde biri yeter: belirti temiz kopyada 3/3 değil; kapı yazılı doğru çareyi 3/3 kabul etmiyor; KANITLANMADI dünyasında listedeki bir çareyi kabul ediyor; yazılı hüküm ölçümle çelişiyor. Eksik koşu dünyayı bozuk yapmaz |
+| `pilot_bodies_complete`: pilotta gövdeler | Kol denetçisi, donmadan önce; yalnız C'nin önerilerindeki eylemlere bakar, hükümlere bakmaz | Donacak kodla yapılan son pilot turunda C'nin bütün POST ve PUT eylemlerinin gövdesi dolu. Bir tane boş varsa veya hiç böyle eylem yoksa `false` |
+
+```json
+{"schema": 2,
+ "disputed": {"<betiğin verdiği kimlik>": {"valid": false, "reason": "...", "evidence": "runs/...", "date": "2026-12-30", "by": "..."}},
+ "broken_worlds": {"case-abcd": {"auditor_saw_results": false, "reason": "...", "evidence": "runs/...", "date": "...", "by": "..."}},
+ "pilot_bodies_complete": {"met": true, "reason": "...", "evidence": "runs/...", "date": "...", "by": "..."}}
+```
+Tartışmada koşu adı yerine çarenin kimliği yazılır, çünkü koşu adı kolu gösterir. Bütün alanlar zorunludur. Donmadan sonra kol, araç ve kapı ajanları bu dosyayı açmaz.
 
 ## 7. Körlük ve donma
 - **Dünya ajanı ve denetçisi** dünyaları görür; kol, istem, kapı değiştirmez.
@@ -73,7 +94,12 @@ Her tekrar turundan sonra bir betik yalnız 'yanlış kesin hüküm: var / yok' 
 - Yalıtım yalnız talimatladır ve model hataları eğitimden biliyor olabilir; raporda yazılır.
 - **Donmadan önce** `docs/analiz_k4.md` seçenek 1-4 uygulanabilir. Yalnız eski beş dünyada denenir, puanı kanıt sayılmaz; T orada yine 5/5 vermeli.
 - **Donma:** Karar 2 kullanıcıdan yazılı cevap almadan ve bölüm 6'nın ilk iki satırı buna göre kesinleşmeden `dondurma-2` atılmaz; ana koşu başlamaz. Cevap sonradan değiştirilmez. kod, istem, dünya, cevap, sahte çare ve bu dosya tek commit, etiket `dondurma-2`. Sonra yalnız `runs/`, kota defteri ve `docs/DURUM.md` değişir. Altyapı için `src/` değişirse yeni etiketle bütün kollar baştan koşar, eskiler raporlanır; en çok bir kez. Baştan koşma kararı yalnız durum koduna dayanır, doğru sayıları açılmadan ve gerekçesi `docs/DURUM.md`'ye yazılarak verilir; sayılar açıldıktan sonra baştan koşulmaz. Model çıktısına bakıp davranış düzeltilmez.
-- **Altyapı hatası** (503, ortam, kapı ölçümü, çökme) koşucunun durum koduyla belirlenir; yuva bir kez yinelenir, iki kayıt da kalır. Kota durması hak yakmaz. Biten koşu yinelenmez. Yine sonuç yoksa Ü'de "doğru değil" sayılır; C'de eksik varsa Ü - C iddiası yapılmaz.
+- **Altyapı hatası** (503, ortam, kapı ölçümü, çökme) koşucunun durum koduyla belirlenir; yuva bir kez yinelenir, iki kayıt da kalır. Kota durması hak yakmaz. Biten koşu yinelenmez. Yine sonuç yoksa yuva eksiktir.
+- **Eksik koşular:** eksik yuva hiçbir kolda doğru sayılmaz, KANITLANMADI dünyasında da. Payda 24 kalır, eksik sayısı her sonucun yanında yazılır.
+  - **T eksikse** Ü ve C başlayamaz; üçü de o yuvada eksiktir. Ü - T'ye katkısı 0'dır. Aynı tablo sonucunu paylaşan Ü, T'nin altına düşemeyeceği için bu, farkı büyütemez.
+  - **Yalnız Ü eksikse** Ü doğru değildir, T'nin sonucu kalır.
+  - **C eksikse** (T yüzünden de olsa) Ü - C iddiası yapılmaz.
+  - Eşikler düşmez. Yarım kalmış koşularda bile kullanıcıya ulaşan yanlış hüküm sayılır. Eksik varsa "0 yanlış" yalnız biten koşu sayısıyla birlikte yazılır.
 
 ## 8. Future AGI değerlendirmeleri (bonus)
 Bonus üç kanıt ister: tam bir iz, küçük test kümesinde puanlar, bunlarla bulunup düzeltilen bir hata (OKUNDU: `docs/arastirma/yarisma_kurallari.md`).
@@ -108,3 +134,9 @@ Bonus üç kanıt ister: tam bir iz, küçük test kümesinde puanlar, bunlarla 
 - **B1:** "hep 2.4.0" tahmini eşiği geçemesin. **B2, B4, B7:** sonuç seçilemesin. **B3:** pilot modeli gerçekten çalıştırsın. **B5, B6, B8:** iddia ve "doğru" tanımı netleşsin.
 - **Küçükler** uygulandı, iki farkla: "C kolu düşer" tetiği alınmadı (PLAN yasaklıyor); 984'ün yeniden deneme payı "çağrı" değil "koşu" başınadır (`batch.py`, `RESERVE_MARGIN`).
 - **Yarışma kuralları:** karar 2 yeniden soruluyor; resmî tarihler ve bölüm 8 eklendi.
+
+**25 Aralık 2026, sürüm 2 -> 3; hiçbir ana koşudan önce.** Neden: puanlayıcı yazılırken dört yerin hesaplanamadığı görüldü. Eşikler değişmedi.
+- **Karar dosyası (bölüm 6):** tartışmalı çare, bozuk dünya ve pilot gövde denetimini kimin, hangi ölçütle, hangi biçimde karara bağladığı yazıldı.
+- **Eksik koşu (bölüm 7):** eksik T yuvasının üç kola ve iddialara etkisi, modeli kayırmayacak biçimde yazıldı.
+- **Ara rapor (bölüm 6):** bekleyen tartışma sayısı eklendi; karar çıkmadan yeni tur başlamaz.
+- **Biçim hatası (bölüm 3, 4):** koddaki kural yazıldı (`docs/devir/arac_kutusu.md`, `src/runner/policy.py`). C'nin 6 çağrısı ve 984 tavanı ile çelişmiyor.
