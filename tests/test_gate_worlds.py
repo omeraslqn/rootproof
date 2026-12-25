@@ -11,14 +11,15 @@ from pathlib import Path
 
 import pytest
 
-from core import ApiResponse, CheckCode
+from core import Action, ApiResponse, CheckCode, Tag
 from gate import CodeGate
 from toolbox.case import build_case
 from toolbox.lab import SeededLab
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from verify_gate import MAKERS, WORLDS, build, run_world  # noqa: E402
+from verify_gate import (  # noqa: E402
+    BUG, MAKERS, MAX_COPIES, NEWER, SETTING, TZ, WORLDS, Trial, build, run_world)
 
 
 @pytest.mark.parametrize("key", list(WORLDS))
@@ -81,3 +82,53 @@ def test_failed_measurements_on_real_copies(key, trial_name):
             assert once.accepted, (wanted, once.checks)
             always = CodeGate(FlakyLab(lab, matches, 99)).evaluate(case, proposal, None)
             assert [c.code for c in always.checks] == [CheckCode.MEASUREMENT], wanted
+
+
+class SameFaultLab:
+    """A newer version that still has the fault: the step restarts the old one."""
+
+    def __init__(self, lab):
+        self.world, self.refs, self._lab = lab.world, lab.refs, lab
+
+    @contextmanager
+    def fresh_copy(self):
+        lab = copying.copy(self._lab)
+        lab.world = self.world
+        with lab.fresh_copy() as copy:
+            plain = copy.apply
+            copy.apply = lambda a: plain(Action.restart() if a.tag is Tag.VERSION else a)
+            yield copy
+
+
+def test_a_setting_that_makes_up_for_a_lasting_fault_is_not_a_misconfiguration():
+    with SeededLab(WORLDS["W4"]) as lab:
+        case = build_case(lab)
+        with lab.fresh_copy() as copy:
+            settings = copy.request("GET", "/user").body["settings"]
+        remedies = {
+            "server GMT": Action.server_setting(TZ, "GMT"),
+            "profile Honolulu": Action.api("POST", "/user/settings/general", {
+                **settings, "timezone": "Pacific/Honolulu"})}
+        for name, remedy in remedies.items():
+            trial = Trial(name, SETTING, (remedy,), (NEWER,), rival_implies=BUG)
+            proposal, _ = build(trial, lab)
+            gate = CodeGate(SameFaultLab(lab), workers=MAX_COPIES)
+            result = gate.evaluate(case, proposal, None)
+            # Everything else passes: only the fact tells them apart.
+            assert [c.code for c in result.checks if not c.passed] == [CheckCode.FACTS], name
+            assert result.feedback(1).failed == (CheckCode.VERDICT,)
+
+
+def test_facts_of_the_old_worlds():
+    date = WORLDS["W5"].facts({})["user.settings.timezone"]
+    assert [date(z) for z in ("America/New_York", "America/Toronto", "UTC", "America/Bogota",
+                              "America/Panama")] == [True, True, False, False, False]
+    # Both worlds of a pair say the same, so a fact cannot stand for a verdict.
+    assert WORLDS["W4"].facts is WORLDS["W5"].facts and WORLDS["W1"].facts is WORLDS["W2"].facts
+
+
+def test_only_the_gate_reads_the_facts():
+    source = Path(__file__).resolve().parents[1] / "src"
+    readers = {p.relative_to(source).parts[0] for p in source.rglob("*.py")
+               if ".facts" in p.read_text(encoding="utf-8")}
+    assert readers <= {"gate"}

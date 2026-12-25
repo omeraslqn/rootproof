@@ -445,6 +445,7 @@ class CheckCode(str, Enum):
     VERSION_ONLY = "VERSION_ONLY"
     EACH_PART_ALONE = "EACH_PART_ALONE"
     RIVAL_SUFFICIENT = "RIVAL_SUFFICIENT"
+    FACTS = "FACTS"  # a changed setting was not wrong for this customer, or still is
     VERDICT = "VERDICT"
 
 
@@ -457,6 +458,7 @@ _HIDDEN = {
     CheckCode.VERSION_ONLY,
     CheckCode.EACH_PART_ALONE,
     CheckCode.RIVAL_SUFFICIENT,
+    CheckCode.FACTS,
 }
 
 FEEDBACK_TEXT = {

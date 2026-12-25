@@ -18,6 +18,7 @@ from .logic import HypothesisLedger
 from .types import Action, ApiCall, ApiResponse, Case, GateResult, ProbeResult, Proposal
 
 Refs = Mapping[str, Any]
+Facts = Mapping[str, Callable[[Any], bool]]
 
 
 class Response(Protocol):
@@ -55,6 +56,12 @@ class World:
         measured then: the complaint itself may depend on the hour.
     recurs: optional. Continue normal use on a cured copy and return whether
         the symptom came back. None means durability is reported as untested.
+    facts: what is true about this customer, as {key: does this value agree with
+        it?}. For the gate only; never show it to an arm. A key is a dump key
+        or "server.<setting name>". For a ".cards" key the function gets one
+        entry, for a ".shown" key the whole list. State what the customer needs
+        or is, never what is wrong or what to do. A changed setting without a
+        fact cannot be called a misconfiguration. See docs/devir/kapi.md.
     """
 
     case_id: str
@@ -72,6 +79,7 @@ class World:
     clock_start: int | None = None
     other_clocks: tuple[int, ...] = ()
     recurs: Callable[[App, Refs], bool] | None = None
+    facts: Callable[[Refs], Facts] = lambda refs: {}
 
 
 class Copy(App, Protocol):

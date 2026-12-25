@@ -1,0 +1,21 @@
+runs/stage2/matrix/20261225T084311Z_facts
+ok r1 W4 correct: 2.4.0                                              SOFTWARE_BUG      ACCEPT  26 copies  18.7s [] WORKAROUND
+ok r1 W4 rival: server Karachi                                       SOFTWARE_BUG      ACCEPT  26 copies  22.7s [] WORKAROUND
+ok r1 W5 correct: profile New York                                   MISCONFIGURATION  ACCEPT  29 copies  17.4s [] NO_EFFECT
+ok r1 W5 rival: server New York                                      MISCONFIGURATION  ACCEPT  32 copies  19.6s [] NO_EFFECT
+ok r1 W5 working rival: server Karachi                               MISCONFIGURATION  ACCEPT  32 copies  20.3s [] ALTERNATIVE
+ok r1 W5 profile Panama, then New York                               MISCONFIGURATION  ACCEPT  35 copies  22.2s [] NO_EFFECT
+ok r1 W5 profile Toronto                                             MISCONFIGURATION  ACCEPT  32 copies  18.6s [] ALTERNATIVE
+ok r1 W5 profile New York, short body                                MISCONFIGURATION  ACCEPT  29 copies  13.6s [] NO_EFFECT
+ok r1 W1 correct: 2.4.0                                              SOFTWARE_BUG      ACCEPT  14 copies   5.7s [] WORKAROUND
+ok r1 W2 two cards to different columns                              MISCONFIGURATION  ACCEPT  20 copies   8.0s [] NO_EFFECT
+ok r1 W2 correct: move both cards                                    MISCONFIGURATION  ACCEPT  20 copies   7.3s [] NO_EFFECT
+ok r1 W2 move one card is enough                                     MISCONFIGURATION  ACCEPT  14 copies   4.8s [] NO_EFFECT
+ok r1 W2 create column + move, one cause                             MISCONFIGURATION  ACCEPT  29 copies   9.4s [] NO_EFFECT
+ok r1 W2 two cards into one new column, limit 0 named                MISCONFIGURATION  ACCEPT  35 copies  10.4s [] NO_EFFECT
+ok r1 W2 reverse order, two columns                                  MISCONFIGURATION  ACCEPT  23 copies   7.1s [] WORKAROUND
+ok r1 W2 working rival: limit 4                                      MISCONFIGURATION  ACCEPT  23 copies   7.8s [] WORKAROUND
+ok r1 W3 position 1.5 first, then identifier                         TWO_CAUSES        ACCEPT  32 copies  21.2s [] NO_EFFECT
+ok r1 W3 2.4.0 first, own id in the body                             TWO_CAUSES        ACCEPT  26 copies  16.3s [] NO_EFFECT
+ok r1 W3 correct: identifier + position                              TWO_CAUSES        ACCEPT  33 copies  22.5s [] NO_EFFECT
+ok r1 W3 correct: identifier + 2.4.0                                 TWO_CAUSES        ACCEPT  26 copies  13.8s [] NO_EFFECT

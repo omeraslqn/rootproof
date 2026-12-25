@@ -164,7 +164,8 @@ def _same_name(a: str, b: str) -> bool:
     return a.casefold() == b.casefold()
 
 
-def _declares(action: Action, key: str, change: list[Any]) -> bool:
+def declares(action: Action, key: str, change: list[Any]) -> bool:
+    """Whether the call names this change of the object it writes to."""
     if action.call is None:
         return False
     if change[0] == ABSENT:
@@ -205,5 +206,5 @@ def undeclared_changes(
     return {
         k: change
         for k, change in diff(before, after).items()
-        if not is_derived(k) and not any(_declares(a, k, change) for a in actions)
+        if not is_derived(k) and not any(declares(a, k, change) for a in actions)
     }

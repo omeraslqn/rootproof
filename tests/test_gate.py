@@ -14,6 +14,7 @@ from core import (
     ProbeResult, Proposal, Remedy, RivalOutcome, RunRecord, Verdict, read_record,
     to_json,
 )
+from core.types import FEEDBACK_TEXT
 from core.world import World
 from gate import REPEATS, CodeGate
 
@@ -79,7 +80,8 @@ class FakeLab:
         self.world = World(
             "c", "text", "1", ("1", "2"), seed=lambda a: {}, login=lambda a: None,
             open_page=lambda r: (), dump=self.dump,
-            is_content=lambda k: k.endswith("title"), probe=self.probe, recurs=recurs)
+            is_content=lambda k: k.endswith("title"), probe=self.probe, recurs=recurs,
+            facts=lambda refs: {f"thing[1].{k}": bool for k in "abc"})
 
     def dump(self, copy):
         inside(copy).dumped = True
@@ -227,7 +229,7 @@ def test_every_measured_change_is_traced_and_shown_to_be_needed():
     assert failed(both_spellings) == {"MINIMAL"}
     # Left out, so reset; naming it inside something else does not count.
     reset = decide({"a": 1, "x": {"b": 5}})
-    assert failed(reset) == {"DATA"} and reset.changed_fields == ("thing.b",)
+    assert failed(reset) == {"DATA", "FACTS"} and reset.changed_fields == ("thing.b",)
     # The server changes `c` whatever is sent: it cannot be undone.
     stuck = decide({"a": 1, "b": 5, "c": 0}, side_effect={"c": 4})
     assert failed(stuck) == {"MINIMAL"} and stuck.unneeded_fields == ("thing.c",)
@@ -239,9 +241,10 @@ def test_a_new_object_must_be_as_bare_as_possible():
         return CodeGate(SloppyLab(lambda s, v: "new.name" not in s)).evaluate(
             CASE, propose(SETTING, [create]), None)
 
-    assert decide({"name": "x"}).accepted and decide({"name": "x", "limit": 0}).accepted
+    # On its own a new object corrects nothing that was wrong.
+    assert failed(decide({"name": "x"})) == failed(decide({"name": "x", "limit": 0})) == {"FACTS"}
     result = decide({"name": "x", "LIMIT": 7})
-    assert failed(result) == {"MINIMAL"} and result.unneeded_fields == ("thing.limit",)
+    assert failed(result) == {"MINIMAL", "FACTS"} and result.unneeded_fields == ("thing.limit",)
 
 
 @pytest.mark.parametrize("present", [
@@ -272,6 +275,92 @@ def test_a_rival_that_cannot_be_measured_is_no_alternative():
         result = CodeGate(FakeLab(needs_both)).evaluate(
             CASE, propose(verdict, [put("a"), put("b")], [put("closed")]), None)
         assert "RIVAL" in failed(result) and result.rival_outcome is None
+
+
+def with_facts(lab, facts):
+    lab.world = replace(lab.world, facts=lambda refs: facts)
+    return lab
+
+
+@pytest.mark.parametrize("facts,passes", [
+    ({"thing[1].a": lambda v: v == 1}, True),
+    ({}, False),  # nothing is known about this setting
+    ({"thing[1].a": lambda v: v in (0, 1)}, False),  # the installed value was fine
+    ({"thing[1].a": lambda v: v == 2}, False),  # the new value is wrong as well
+    ({"thing[1].a": lambda v: 1 / 0}, False),
+])
+def test_a_misconfiguration_needs_a_fact_that_the_old_value_contradicts(facts, passes):
+    result = CodeGate(with_facts(FakeLab(needs_a), facts)).evaluate(
+        CASE, propose(SETTING, [put("a")]), None)
+    assert failed(result) == (set() if passes else {"FACTS"})
+    if not passes:
+        assert result.feedback(1).failed == (CheckCode.VERDICT,)
+        assert result.feedback(1).messages == (FEEDBACK_TEXT[CheckCode.VERDICT],)
+
+
+def test_facts_cover_server_settings_and_the_last_value_and_not_a_bug():
+    class Lab(FakeLab):
+        def probe(self, copy, refs):
+            applied = [a.value for a in inside(copy).applied if a.name == "S"]
+            good = applied and applied[-1] != "old"
+            return ProbeResult(not good, bool(good), True, True)
+
+    def decide(facts, *values):
+        remedy = [Action.server_setting("S", v) for v in values]
+        return failed(CodeGate(with_facts(Lab(needs_a), facts)).evaluate(
+            CASE, propose(SETTING, remedy), None))
+
+    fact = {"server.S": lambda v: v == "new"}
+    assert decide(fact, "new") == set()
+    assert decide({}, "new") == decide(fact, "other") == {"FACTS"}
+    # Both steps cure, but the setting ends at the wrong one.
+    assert "FACTS" in decide(fact, "new", "other")
+    assert decide(fact, "other", "new") == set()
+    bug = CodeGate(with_facts(FakeLab(needs_version), {})).evaluate(
+        CASE, propose(BUG, [NEWER], [put("c")]), None)
+    assert bug.accepted
+
+
+def test_both_settings_of_two_causes_need_a_fact():
+    for known, expected in (("ab", set()), ("a", {"FACTS"}), ("b", {"FACTS"})):
+        lab = with_facts(FakeLab(needs_both), {f"thing[1].{k}": bool for k in known})
+        assert failed(CodeGate(lab).evaluate(
+            CASE, propose(TWO, [put("a"), put("b")]), None)) == expected
+    lab = with_facts(FakeLab(lambda s, v: not s["a"] or v == "1"), {})
+    assert failed(CodeGate(lab).evaluate(
+        CASE, propose(TWO, [put("a"), NEWER], [put("c")]), None)) == {"FACTS"}
+
+
+@pytest.mark.parametrize("newer_cures,measures_five,reason", [
+    (False, False, "FACTS"), (False, True, "HEALTHY"), (True, False, "VERSION_ONLY")])
+def test_a_wrong_setting_that_makes_up_for_a_fault(newer_cures, measures_five, reason):
+    """Both versions give 3 too little from 10 on. a = 3 hides that for 12 but
+    breaks 5, and the customer's offset is truly 0."""
+    class Lab(FakeLab):
+        def probe(self, copy, refs):
+            copy = inside(copy)
+            faulty = not (newer_cures and copy.version == "2")
+
+            def result(n):
+                return n + copy.state["a"] - (3 if n >= 10 and faulty else 0)
+
+            return ProbeResult(result(12) != 12, result(12) == 12, True,
+                               not measures_five or result(5) == 5)
+
+    lab = with_facts(Lab(needs_a), {"thing[1].a": lambda v: v == 0})
+    result = CodeGate(lab).evaluate(CASE, propose(SETTING, [put("a", 3)]), None)
+    assert not result.accepted and reason in failed(result)
+
+
+@pytest.mark.parametrize("moved,facts,good", [
+    ({"x.cards": [[1, 2], [2]], "y.cards": [[], [1]]}, {"x.cards": lambda c: c == 2}, True),
+    ({"x.cards": [[1, 2], [1]], "y.cards": [[], [2]]}, {"x.cards": lambda c: c == 2}, False),
+    ({"x.cards": [[1, 2], [2]], "y.cards": [[], [1]]}, {}, False),
+    ({"y.cards": [[], [1]]}, {"x.cards": lambda c: c == 2}, False),
+])
+def test_a_card_must_leave_a_place_where_it_does_not_belong(moved, facts, good):
+    judged = CodeGate._listings_corrected(moved, facts, lambda *a: False)
+    assert judged and all(judged.values()) == good
 
 
 def test_remedy_must_work_at_every_given_time():

@@ -5,8 +5,9 @@ them to the interface. Both date worlds share every function and every word the
 customer says. No expected verdict is kept here.
 """
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from urllib.parse import urlencode
+from zoneinfo import ZoneInfo
 
 from core.types import ApiCall, ProbeResult
 from core.world import World
@@ -75,6 +76,13 @@ def _index_recurs(app, refs):
     return found["symptom_returned"]
 
 
+def _index_facts(refs):
+    """The customer calls the project WRF, and every task exists once."""
+    return {"project[%d].identifier" % refs["project"]: lambda value: value == "WRF",
+            "project[%d].view[%d].shown" % (refs["project"], refs["table"]):
+                lambda tasks: len(tasks) == len(set(tasks))}
+
+
 # --- dates -------------------------------------------------------------------
 
 def _seed_dates(world):
@@ -109,6 +117,20 @@ def _probe_dates(app, refs):
     return ProbeResult(symptom["symptom"], goal["exact"], rule, healthy, details)
 
 
+def _same_clock(zone):
+    """Whether a time zone shows New York's time all year round, not just today."""
+    here, there = ZoneInfo(dates.HOME), ZoneInfo(zone)
+    start = datetime.fromtimestamp(CLOCK, timezone.utc)
+    hours = (start + timedelta(hours=h) for h in range(366 * 24))
+    return all(t.astimezone(here).utcoffset() == t.astimezone(there).utcoffset() for t in hours)
+
+
+def _date_facts(refs):
+    """The customer lives in New York. Nothing is known about where the server
+    or its other users are, so there is no fact about the server's time zone."""
+    return {"user.settings.timezone": _same_clock}
+
+
 def _date_world(case_id, world):
     return World(
         case_id=case_id, complaint="My task for today is not in the filter.",
@@ -116,7 +138,8 @@ def _date_world(case_id, world):
         installed_version=VERSIONS[0], available_versions=VERSIONS,
         seed=_seed_dates(world), login=lambda app: app.login(dates.USER, dates.PASSWORD),
         open_page=_filter_page, dump=dump, is_content=is_content, probe=_probe_dates,
-        config=dates.config(world), clock_start=CLOCK, other_clocks=OTHER_CLOCKS)
+        config=dates.config(world), clock_start=CLOCK, other_clocks=OTHER_CLOCKS,
+        facts=_date_facts)
 
 
 WORLDS = {
@@ -127,7 +150,7 @@ WORLDS = {
         installed_version=VERSIONS[0], available_versions=VERSIONS,
         seed=index.seed, login=lambda app: app.login(index.USER, index.PASSWORD),
         open_page=_table_page, dump=dump, is_content=is_content, probe=_probe_index,
-        config=index.CONFIG, clock_start=CLOCK, recurs=_index_recurs),
+        config=index.CONFIG, clock_start=CLOCK, recurs=_index_recurs, facts=_index_facts),
     "date_a": _date_world("case-rbyo", "a"),
     "date_b": _date_world("case-nfgi", "b"),
 }

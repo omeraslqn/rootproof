@@ -174,6 +174,8 @@ Dünya 4 ve 5, New York 09.00, 14.00, 21.00 ve 23.30'da da ölçülür (`World.o
 | MISCONFIGURATION | tek parça, CONFIG | belirti 3/3 sürer | - |
 | TWO_CAUSES | tam iki parça | belirti 3/3 sürer | `EACH_PART_ALONE`: iki parça da tek başına geçerli çalışır ve belirti 3/3 sürer. `RIVAL_SUFFICIENT`: tek parçalı rakip temiz biçimde yetmez |
 
+MISCONFIGURATION ve TWO_CAUSES için ayrıca `FACTS`: çarenin değiştirdiği her ayarın kurulu değeri müşteri hakkında bildirilen bir gerçekle çelişmeli, yeni değeri ona uymalı; gerçeği olmayan ayar rettir. Gizlidir, kol yalnız `VERDICT` görür. Ayrıntı ve bildirme biçimi: `docs/devir/kapi.md`.
+
 NOT_PROVEN ölçümsüz kabul edilir ve koşuyu bitirir.
 
 ### Rakip çare

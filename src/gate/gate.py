@@ -20,7 +20,7 @@ from email.utils import parsedate_to_datetime
 from typing import Any
 
 from core.compare import (
-    ABSENT, content_changes, diff, field_name, group_parts, is_derived, needed_actions,
+    ABSENT, content_changes, declares, diff, field_name, group_parts, is_derived, needed_actions,
     succeeded, undeclared_changes, with_field,
 )
 from core.logic import CheckError, HypothesisLedger, symptom_present
@@ -246,10 +246,9 @@ class CodeGate:
         damage = {k for o, actions in both for k in self._damage(o, actions)}
         check(CheckCode.DATA, not damage, sorted(damage)[:20])
 
-        useless, unneeded = [], set()
+        useless, unneeded, replaceable = [], set(), [needed]
         if works:  # otherwise GOAL or SYMPTOM_AFTER has failed: nothing can be "needed"
             migrated = set.intersection(*(set(diff(o.configured, o.after)) for o in upgraded))
-            replaceable = [needed]
             for action in extra:
                 swapped = self._swapped(remedy, needed, action)
                 if swapped is None:
@@ -284,6 +283,21 @@ class CodeGate:
             only = Tag.VERSION if verdict is Verdict.SOFTWARE_BUG else Tag.CONFIG
             tags = [{a.tag for a in part} for part in parts]
             check(CheckCode.PARTS, tags == [{only}], f"{len(parts)} parts")
+
+        if works and verdict is not Verdict.SOFTWARE_BUG:
+            wrong = self._not_corrected(remedy, treated, case)
+            # Steps that can replace each other: one such choice must be right in
+            # every part. Where the whole remedy ends was judged above.
+            choices = []
+            for option in replaceable:
+                option_parts = parts if option == needed else group_parts(
+                    Remedy(option), self._runs)
+                choices.append([k for part in option_parts for k in self._not_corrected(
+                    part, self._trial("part", part), case)])
+                if not choices[-1]:
+                    break
+            wrong += min(choices, key=len)
+            check(CheckCode.FACTS, not wrong, wrong[:20])
 
         result = replace(result, checks=tuple(checks), spare_actions=extra,
                          changed_fields=_names(damage), unneeded_fields=_names(unneeded))
@@ -388,6 +402,73 @@ class CodeGate:
         # The moment of creation differs between any two copies.
         return {k for a in full for b in least for k in diff(a.after, b.after)
                 if not k.endswith(".created")}
+
+    def _not_corrected(self, actions: Actions, trial: Trial, case: Case) -> list[str]:
+        """Why these steps do not correct a wrong setting. That the symptom goes
+        away is not enough: a wrong value can make up for a fault elsewhere. So
+        every changed setting must contradict a fact about the customer before,
+        and agree with it afterwards. No fact, no correction."""
+        config = [a for a in actions if a.tag is Tag.CONFIG]
+        if not config:
+            return []
+        facts = self._lab.world.facts(self._lab.refs)
+
+        def corrects(key: str, old: Any, new: Any) -> bool:
+            try:
+                return key in facts and not facts[key](old) and bool(facts[key](new))
+            except Exception:  # a value the fact cannot judge agrees with nothing
+                return False
+
+        server = {a.name: a.value for a in config if a.kind is ActionKind.SERVER_SETTING}
+        wrong: list[str] = []
+        for o in trial:
+            if o.configured is None:
+                return ["not measured"]
+            changes = diff(o.before, o.configured)
+            stored = {k: c for k, c in changes.items() if not is_derived(k)}
+            # A new object had no installed value, so it corrects nothing itself.
+            judged = {k: corrects(k, *c) for k, c in stored.items() if c[0] != ABSENT}
+            for name, value in server.items():
+                old = case.server_settings.get(name)
+                if old != value:
+                    judged[f"server.{name}"] = corrects(f"server.{name}", old, value)
+            if any(a.call and not any(declares(a, k, c) for k, c in stored.items())
+                   for a in config):  # a step that only shows in the listings
+                judged |= self._listings_corrected(
+                    {k: c for k, c in changes.items() if is_derived(k)}, facts, corrects)
+            wrong += [k for k, good in judged.items() if not good]
+            if not judged:
+                wrong.append("corrects nothing")
+        return sorted(set(wrong))
+
+    @staticmethod
+    def _listings_corrected(
+        changes: Mapping[str, list[Any]], facts: Mapping[str, Callable[[Any], bool]],
+        corrects: Callable[[str, Any, Any], bool],
+    ) -> dict[str, bool]:
+        """A card may leave a column only if a fact says that it does not belong
+        there, and may arrive only if it left such a column."""
+        judged: dict[str, bool] = {}
+        freed: set[Any] = set()
+        arrived: dict[str, set[Any]] = {}
+        for key, (old, new) in changes.items():
+            if not key.endswith(".cards"):
+                judged[key] = corrects(key, old, new)
+                continue
+            before, after = (set() if v == ABSENT else set(v) for v in (old, new))
+            arrived[key] = after - before
+            left = before - after
+            if left:
+                try:
+                    judged[key] = key in facts and not any(facts[key](card) for card in left)
+                except Exception:
+                    judged[key] = False
+                if judged[key]:
+                    freed |= left
+        for key, cards in arrived.items():
+            if cards - freed:
+                judged[key] = False
+        return judged
 
     def _rival_outcome(
         self, verdict: Verdict, actions: Actions, trial: Trial

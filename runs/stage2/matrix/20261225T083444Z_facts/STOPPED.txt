@@ -1,0 +1,2 @@
+Stopped by hand: gate code changed after 'Panama, then New York' was wrongly rejected.
+The stop signal took effect only at about 11:46; rows after 11:43 in output.txt still used the older code.

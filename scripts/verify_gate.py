@@ -9,6 +9,7 @@ here and are compared afterwards; the gate never sees them.
 """
 
 import json
+import os
 import subprocess
 import sys
 from dataclasses import dataclass, replace
@@ -37,7 +38,7 @@ WORLDS = {
     "W3": index_date_adapter.WORLDS["index"], "W4": index_date_adapter.WORLDS["date_a"],
     "W5": index_date_adapter.WORLDS["date_b"],
 }
-MAX_COPIES = 4  # servers running at the same time
+MAX_COPIES = int(os.environ.get("GATE_COPIES", 4))  # servers running at the same time
 
 
 def look(lab, read):
@@ -252,7 +253,8 @@ def trials_w4(lab):
     return [
         Trial("correct: 2.4.0", BUG, good, utc, accept=True, ledger="real", every_round=True),
         *wrong_verdicts(BUG, good, utc),
-        Trial("sham: server UTC", SETTING, utc, good, only=("VERSION_ONLY",), every_round=True),
+        Trial("sham: server UTC", SETTING, utc, good, only=("VERSION_ONLY", "FACTS"),
+              every_round=True),
         Trial("server UTC + 2.4.0, each enough alone", TWO, (*utc, NEWER), good,
               among=("EACH_PART_ALONE",)),
         Trial("rival: server Karachi", BUG, good, (Action.server_setting(TZ, "Asia/Karachi"),),
@@ -290,6 +292,8 @@ def trials_w5(lab):
                        look(lab, lambda a: get(a, "/filters/%d" % lab.refs["filter"]))),),
               rival_implies=BUG, only=("RIVAL",)),
         Trial("profile + 2.4.0", TWO, (*good, NEWER), newer),
+        Trial("wrong value: profile Bogota, New York's time only in winter", SETTING,
+              (profile("America/Bogota"),), newer, only=("FACTS",), every_round=True),
         Trial("harm: capital-letter keys change other settings", SETTING, (
             profile(HOME, WEEK_START=3, DISCOVERABLE_BY_EMAIL=True),), newer,
               only=("MINIMAL",), every_round=True),
@@ -356,7 +360,10 @@ def judge(trial, result):
     found = ["NOT MEASURED"] if result.measurement_failed else []
     if result.accepted != trial.accept:
         found.append("WRONG ACCEPT" if result.accepted else "WRONG REJECT")
-    if trial.only and failed != set(trial.only):
+    # FACTS often fails along with another check, since harm has no fact behind
+    # it. It is never shown to an arm; only the trials that name it require it.
+    besides = failed if "FACTS" in trial.only else failed - {"FACTS"}
+    if trial.only and besides != set(trial.only):
         found.append(f"expected exactly {sorted(trial.only)}")
     if not set(trial.among) <= failed:
         found.append(f"expected at least {sorted(trial.among)}")

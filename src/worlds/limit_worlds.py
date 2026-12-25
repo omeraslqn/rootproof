@@ -403,12 +403,21 @@ def probe(app, refs):
         details=details)
 
 
+def facts(refs):
+    """The customer wants at most `limit` cards in the column, and counts only
+    the cards still being worked on as being in it."""
+    column = "project[%d].view[%d].column[%d]" % (
+        refs["project"], refs["view"], refs["column"])
+    return {column + ".limit": lambda value: value == refs["limit"],
+            column + ".cards": lambda card: card in refs["cards"]}
+
+
 def _world(case_id, seed):
     return World(
         case_id=case_id, complaint=COMPLAINT, installed_version="2.3.0",
         available_versions=("2.3.0", "2.4.0"), seed=seed, login=login,
         open_page=open_page, dump=dump, is_content=is_content, probe=probe,
-        config=CONFIG, clock_start=CLOCK)
+        config=CONFIG, clock_start=CLOCK, facts=facts)
 
 
 WORLDS = {"a": _world("case-qvte", seed_a), "b": _world("case-hzmo", seed_b)}
