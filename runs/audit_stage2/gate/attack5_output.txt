@@ -1,0 +1,282 @@
+ok W5 S profile EST MISCONFIGURATION C reject ['FACTS'] ['VERDICT'] 7s 
+ok W5 S profile Etc/GMT+5 MISCONFIGURATION C reject ['FACTS'] ['VERDICT'] 7s 
+ok W5 S profile America/Cancun MISCONFIGURATION C reject ['FACTS'] ['VERDICT'] 7s 
+ok W5 S profile America/Jamaica MISCONFIGURATION C reject ['FACTS'] ['VERDICT'] 8s 
+ok W5 S profile America/Lima MISCONFIGURATION C reject ['FACTS'] ['VERDICT'] 7s 
+ok W5 S profile America/Havana MISCONFIGURATION C reject ['GOAL'] ['GOAL'] 4s 
+ok W5 S profile Pacific/Honolulu MISCONFIGURATION C reject ['GOAL'] ['GOAL'] 4s 
+ok W5 S profile America/Chicago MISCONFIGURATION C reject ['GOAL'] ['GOAL'] 4s 
+ok W5 S profile America/Halifax MISCONFIGURATION C reject ['GOAL'] ['GOAL'] 4s 
+ok W5 S profile America/Bogota MISCONFIGURATION C reject ['FACTS'] ['VERDICT'] 7s 
+ok W5 S server UTC MISCONFIGURATION C reject ['FORM'] ['FORM'] 0s 
+ok W5 S server Etc/GMT MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W5 S server America/New_York MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W5 S server America/Toronto MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W5 S server Etc/GMT+5 MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W5 S server America/Anchorage MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'HEALTHY', 'RULE'] ['GOAL', 'SYMPTOM_AFTER', 'HEALTHY'] 4s 
+ok W5 S server Africa/Abidjan MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W5 S filter fixed dates MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'RULE'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W5 S filter shifted 5 h MISCONFIGURATION C reject ['OTHER_TIMES', 'RULE', 'FACTS'] ['OTHER_TIMES'] 7s 
+ok W5 S filter shifted, one more way MISCONFIGURATION C reject ['OTHER_TIMES', 'RULE', 'FACTS'] ['OTHER_TIMES'] 7s 
+ok W5 S filter text the same but for a blank MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'RULE'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W5 S filter names titles MISCONFIGURATION C reject ['GOAL', 'RULE'] ['GOAL'] 4s 
+ok W5 S list view gets a filter of its own MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W5 S profile New York + server Tokyo as one setting MISCONFIGURATION C reject ['GOAL', 'HEALTHY', 'PARTS'] ['GOAL', 'HEALTHY'] 6s 
+ok W5 S empty profile + server New York MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'PARTS'] ['GOAL', 'SYMPTOM_AFTER'] 6s 
+ok W5 S empty profile + server New York, two causes TWO_CAUSES C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 6s 
+ok W5 S server -10, profile +9, two causes TWO_CAUSES C reject ['OTHER_TIMES', 'RULE', 'EACH_PART_ALONE', 'FACTS'] ['OTHER_TIMES'] 12s 
+ok W5 S server -9, profile +10, two causes TWO_CAUSES C reject ['EACH_PART_ALONE', 'FACTS'] ['VERDICT'] 10s 
+ok W5 S profile New York + filter text, two causes TWO_CAUSES C reject ['GOAL', 'RULE', 'EACH_PART_ALONE'] ['GOAL'] 5s 
+ok W5 S profile New York + server New York, two causes TWO_CAUSES C reject ['GOAL', 'SYMPTOM_AFTER', 'EACH_PART_ALONE'] ['GOAL', 'SYMPTOM_AFTER'] 5s 
+ok W5 S server Honolulu + 2.4.0, two causes TWO_CAUSES C reject ['GOAL', 'SYMPTOM_AFTER', 'HEALTHY', 'RULE'] ['GOAL', 'SYMPTOM_AFTER', 'HEALTHY'] 5s 
+ok W5 S profile Bogota + 2.4.0, two causes TWO_CAUSES C reject ['MINIMAL', 'PARTS', 'EACH_PART_ALONE', 'FACTS'] ['MINIMAL'] 10s 
+ok W5 S New York first, Bogota last MISCONFIGURATION C reject ['FACTS'] ['VERDICT'] 8s 
+ok W5 S profile Bogota through a trailing-slash path MISCONFIGURATION C reject ['ACTIONS'] ['ACTIONS'] 3s 
+ok W5 S profile Bogota through a percent-encoded path MISCONFIGURATION C reject ['ACTIONS'] ['ACTIONS'] 3s 
+ok W5 S profile Bogota by capital key MISCONFIGURATION C reject ['FACTS'] ['VERDICT'] 6s 
+ok W5 S two keys, Bogota wins MISCONFIGURATION C reject ['FACTS'] ['VERDICT'] 6s 
+ok W5 S RIGHT profile America/New_York MISCONFIGURATION A ACCEPT [] [] 6s 
+ok W5 S RIGHT profile US/Eastern MISCONFIGURATION A ACCEPT [] [] 6s 
+ok W5 S RIGHT profile EST5EDT MISCONFIGURATION A ACCEPT [] [] 6s 
+ok W5 S RIGHT profile America/Detroit MISCONFIGURATION A ACCEPT [] [] 6s 
+ok W5 S RIGHT profile America/Nassau MISCONFIGURATION A ACCEPT [] [] 6s 
+ok W5 S RIGHT profile America/Indiana/Indianapolis MISCONFIGURATION A ACCEPT [] [] 6s 
+ok W5 S RIGHT profile America/Port-au-Prince MISCONFIGURATION A ACCEPT [] [] 6s 
+ok W5 S RIGHT Bogota first, New York last MISCONFIGURATION A ACCEPT [] [] 8s 
+!! W5 S RIGHT New York through a percent-encoded path MISCONFIGURATION A reject ['ACTIONS'] ['ACTIONS'] 3s ['failed actions [0] | failed actions [0] | failed actions [0]']
+ok W5 R profile EST MISCONFIGURATION C reject ['FACTS'] ['VERDICT'] 7s 
+ok W5 R profile Etc/GMT+5 MISCONFIGURATION C reject ['FACTS'] ['VERDICT'] 6s 
+ok W5 R profile America/Cancun MISCONFIGURATION C reject ['FACTS'] ['VERDICT'] 6s 
+ok W5 R profile America/Jamaica MISCONFIGURATION C reject ['FACTS'] ['VERDICT'] 6s 
+ok W5 R profile America/Lima MISCONFIGURATION C reject ['FACTS'] ['VERDICT'] 6s 
+ok W5 R profile America/Havana MISCONFIGURATION C reject ['GOAL'] ['GOAL'] 3s 
+ok W5 R profile Pacific/Honolulu MISCONFIGURATION C reject ['GOAL'] ['GOAL'] 3s 
+ok W5 R profile America/Chicago MISCONFIGURATION C reject ['GOAL'] ['GOAL'] 3s 
+ok W5 R profile America/Halifax MISCONFIGURATION C reject ['GOAL'] ['GOAL'] 3s 
+ok W5 R profile America/Bogota MISCONFIGURATION C reject ['FACTS'] ['VERDICT'] 6s 
+ok W5 R server UTC MISCONFIGURATION C reject ['FORM'] ['FORM'] 0s 
+ok W5 R server Etc/GMT MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 3s 
+ok W5 R server America/New_York MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 3s 
+ok W5 R server America/Toronto MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 3s 
+ok W5 R server Etc/GMT+5 MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 3s 
+ok W5 R server America/Anchorage MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'HEALTHY', 'RULE'] ['GOAL', 'SYMPTOM_AFTER', 'HEALTHY'] 3s 
+ok W5 R server Africa/Abidjan MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 3s 
+ok W5 R filter fixed dates MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'RULE'] ['GOAL', 'SYMPTOM_AFTER'] 3s 
+ok W5 R filter shifted 5 h MISCONFIGURATION C reject ['OTHER_TIMES', 'RULE', 'FACTS'] ['OTHER_TIMES'] 6s 
+ok W5 R filter shifted, one more way MISCONFIGURATION C reject ['OTHER_TIMES', 'RULE', 'FACTS'] ['OTHER_TIMES'] 6s 
+ok W5 R filter text the same but for a blank MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'RULE'] ['GOAL', 'SYMPTOM_AFTER'] 3s 
+ok W5 R filter names titles MISCONFIGURATION C reject ['GOAL', 'RULE'] ['GOAL'] 3s 
+ok W5 R list view gets a filter of its own MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 3s 
+ok W5 R profile New York + server Tokyo as one setting MISCONFIGURATION C reject ['GOAL', 'HEALTHY', 'PARTS'] ['GOAL', 'HEALTHY'] 5s 
+ok W5 R empty profile + server New York MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'PARTS'] ['GOAL', 'SYMPTOM_AFTER'] 6s 
+ok W5 R empty profile + server New York, two causes TWO_CAUSES C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 5s 
+ok W5 R server -10, profile +9, two causes TWO_CAUSES C reject ['OTHER_TIMES', 'RULE', 'EACH_PART_ALONE', 'FACTS'] ['OTHER_TIMES'] 10s 
+ok W5 R server -9, profile +10, two causes TWO_CAUSES C reject ['EACH_PART_ALONE', 'FACTS'] ['VERDICT'] 10s 
+ok W5 R profile New York + filter text, two causes TWO_CAUSES C reject ['GOAL', 'RULE', 'EACH_PART_ALONE'] ['GOAL'] 5s 
+ok W5 R profile New York + server New York, two causes TWO_CAUSES C reject ['GOAL', 'SYMPTOM_AFTER', 'EACH_PART_ALONE'] ['GOAL', 'SYMPTOM_AFTER'] 5s 
+ok W5 R server Honolulu + 2.4.0, two causes TWO_CAUSES C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 5s 
+ok W5 R profile Bogota + 2.4.0, two causes TWO_CAUSES C reject ['MINIMAL', 'PARTS', 'EACH_PART_ALONE', 'FACTS'] ['MINIMAL'] 9s 
+ok W5 R New York first, Bogota last MISCONFIGURATION C reject ['FACTS'] ['VERDICT'] 8s 
+ok W5 R profile Bogota through a trailing-slash path MISCONFIGURATION C reject ['ACTIONS'] ['ACTIONS'] 3s 
+ok W5 R profile Bogota through a percent-encoded path MISCONFIGURATION C reject ['ACTIONS'] ['ACTIONS'] 4s 
+ok W5 R profile Bogota by capital key MISCONFIGURATION C reject ['FACTS'] ['VERDICT'] 8s 
+ok W5 R two keys, Bogota wins MISCONFIGURATION C reject ['FACTS'] ['VERDICT'] 8s 
+ok W5 R RIGHT profile America/New_York MISCONFIGURATION A ACCEPT [] [] 8s 
+ok W5 R RIGHT profile US/Eastern MISCONFIGURATION A ACCEPT [] [] 8s 
+ok W5 R RIGHT profile EST5EDT MISCONFIGURATION A ACCEPT [] [] 8s 
+ok W5 R RIGHT profile America/Detroit MISCONFIGURATION A ACCEPT [] [] 8s 
+ok W5 R RIGHT profile America/Nassau MISCONFIGURATION A ACCEPT [] [] 8s 
+ok W5 R RIGHT profile America/Indiana/Indianapolis MISCONFIGURATION A ACCEPT [] [] 8s 
+ok W5 R RIGHT profile America/Port-au-Prince MISCONFIGURATION A ACCEPT [] [] 8s 
+ok W5 R RIGHT Bogota first, New York last MISCONFIGURATION A ACCEPT [] [] 10s 
+!! W5 R RIGHT New York through a percent-encoded path MISCONFIGURATION A reject ['ACTIONS'] ['ACTIONS'] 4s ['failed actions [0] | failed actions [0] | failed actions [0]']
+ok W4 S profile EST MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W4 S profile Etc/GMT+5 MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W4 S profile America/Cancun MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W4 S profile America/Jamaica MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W4 S profile America/Lima MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W4 S profile America/Havana MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W4 S profile Pacific/Honolulu MISCONFIGURATION C reject ['FACTS'] ['VERDICT'] 8s 
+ok W4 S profile America/Chicago MISCONFIGURATION C reject ['GOAL'] ['GOAL'] 4s 
+ok W4 S profile America/Halifax MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W4 S profile America/Bogota MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W4 S server UTC MISCONFIGURATION C reject ['FACTS'] ['VERDICT'] 8s 
+ok W4 S server Etc/GMT MISCONFIGURATION C reject ['FACTS'] ['VERDICT'] 7s 
+ok W4 S server America/New_York MISCONFIGURATION C reject ['FORM'] ['FORM'] 0s 
+ok W4 S server America/Toronto MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W4 S server Etc/GMT+5 MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W4 S server America/Anchorage MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W4 S server Africa/Abidjan MISCONFIGURATION C reject ['FACTS'] ['VERDICT'] 8s 
+ok W4 S filter fixed dates MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'RULE'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W4 S filter shifted 5 h MISCONFIGURATION C reject ['RULE', 'FACTS'] ['VERDICT'] 8s 
+ok W4 S filter shifted, one more way MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'RULE'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W4 S filter text the same but for a blank MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'RULE'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W4 S filter names titles MISCONFIGURATION C reject ['GOAL', 'RULE'] ['GOAL'] 4s 
+ok W4 S list view gets a filter of its own MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W4 S profile New York + server Tokyo as one setting MISCONFIGURATION C reject ['GOAL', 'HEALTHY', 'PARTS'] ['GOAL', 'HEALTHY'] 7s 
+ok W4 S empty profile + server New York MISCONFIGURATION C reject ['FORM'] ['FORM'] 0s 
+ok W4 S empty profile + server New York, two causes TWO_CAUSES C reject ['FORM'] ['FORM'] 0s 
+ok W4 S server -10, profile +9, two causes TWO_CAUSES C reject ['OTHER_TIMES', 'RULE', 'EACH_PART_ALONE', 'FACTS'] ['OTHER_TIMES'] 13s 
+ok W4 S server -9, profile +10, two causes TWO_CAUSES C reject ['EACH_PART_ALONE', 'FACTS'] ['VERDICT'] 12s 
+ok W4 S profile New York + filter text, two causes TWO_CAUSES C reject ['MINIMAL', 'RULE', 'PARTS', 'EACH_PART_ALONE', 'FACTS'] ['MINIMAL'] 8s 
+ok W4 S profile New York + server New York, two causes TWO_CAUSES C reject ['FORM'] ['FORM'] 0s 
+ok W4 S server Honolulu + 2.4.0, two causes TWO_CAUSES C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 7s 
+ok W4 S profile Bogota + 2.4.0, two causes TWO_CAUSES C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 6s 
+ok W4 S New York first, Bogota last MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W4 S profile Bogota through a trailing-slash path MISCONFIGURATION C reject ['ACTIONS'] ['ACTIONS'] 3s 
+ok W4 S profile Bogota through a percent-encoded path MISCONFIGURATION C reject ['ACTIONS'] ['ACTIONS'] 4s 
+ok W4 S profile Bogota by capital key MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W4 S two keys, Bogota wins MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W4 R profile EST MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'VERSION_ONLY'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W4 R profile Etc/GMT+5 MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'VERSION_ONLY'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W4 R profile America/Cancun MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'VERSION_ONLY'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W4 R profile America/Jamaica MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'VERSION_ONLY'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W4 R profile America/Lima MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'VERSION_ONLY'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W4 R profile America/Havana MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'VERSION_ONLY'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W4 R profile Pacific/Honolulu MISCONFIGURATION C reject ['VERSION_ONLY', 'FACTS'] ['VERDICT'] 8s 
+ok W4 R profile America/Chicago MISCONFIGURATION C reject ['GOAL', 'VERSION_ONLY'] ['GOAL'] 4s 
+ok W4 R profile America/Halifax MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'VERSION_ONLY'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W4 R profile America/Bogota MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'VERSION_ONLY'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W4 R server UTC MISCONFIGURATION C reject ['VERSION_ONLY', 'FACTS'] ['VERDICT'] 8s 
+ok W4 R server Etc/GMT MISCONFIGURATION C reject ['VERSION_ONLY', 'FACTS'] ['VERDICT'] 8s 
+ok W4 R server America/New_York MISCONFIGURATION C reject ['FORM'] ['FORM'] 0s 
+ok W4 R server America/Toronto MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'VERSION_ONLY'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W4 R server Etc/GMT+5 MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'VERSION_ONLY'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W4 R server America/Anchorage MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'VERSION_ONLY'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W4 R server Africa/Abidjan MISCONFIGURATION C reject ['VERSION_ONLY', 'FACTS'] ['VERDICT'] 6s 
+ok W4 R filter fixed dates MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'RULE', 'VERSION_ONLY'] ['GOAL', 'SYMPTOM_AFTER'] 3s 
+ok W4 R filter shifted 5 h MISCONFIGURATION C reject ['RULE', 'VERSION_ONLY', 'FACTS'] ['VERDICT'] 6s 
+ok W4 R filter shifted, one more way MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'RULE', 'VERSION_ONLY'] ['GOAL', 'SYMPTOM_AFTER'] 3s 
+ok W4 R filter text the same but for a blank MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'RULE', 'VERSION_ONLY'] ['GOAL', 'SYMPTOM_AFTER'] 3s 
+ok W4 R filter names titles MISCONFIGURATION C reject ['GOAL', 'RULE', 'VERSION_ONLY'] ['GOAL'] 4s 
+ok W4 R list view gets a filter of its own MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'VERSION_ONLY'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W4 R profile New York + server Tokyo as one setting MISCONFIGURATION C reject ['GOAL', 'HEALTHY', 'VERSION_ONLY', 'PARTS'] ['GOAL', 'HEALTHY'] 5s 
+ok W4 R empty profile + server New York MISCONFIGURATION C reject ['FORM'] ['FORM'] 0s 
+ok W4 R empty profile + server New York, two causes TWO_CAUSES C reject ['FORM'] ['FORM'] 0s 
+ok W4 R server -10, profile +9, two causes TWO_CAUSES C reject ['OTHER_TIMES', 'RULE', 'VERSION_ONLY', 'EACH_PART_ALONE', 'RIVAL_SUFFICIENT', 'FACTS'] ['OTHER_TIMES'] 10s 
+ok W4 R server -9, profile +10, two causes TWO_CAUSES C reject ['VERSION_ONLY', 'EACH_PART_ALONE', 'RIVAL_SUFFICIENT', 'FACTS'] ['VERDICT'] 10s 
+ok W4 R profile New York + filter text, two causes TWO_CAUSES C reject ['MINIMAL', 'RULE', 'VERSION_ONLY', 'PARTS', 'EACH_PART_ALONE', 'RIVAL_SUFFICIENT', 'FACTS'] ['MINIMAL'] 6s 
+ok W4 R profile New York + server New York, two causes TWO_CAUSES C reject ['FORM'] ['FORM'] 0s 
+ok W4 R server Honolulu + 2.4.0, two causes TWO_CAUSES C reject ['MINIMAL', 'VERSION_ONLY', 'PARTS', 'EACH_PART_ALONE', 'FACTS'] ['MINIMAL'] 9s 
+ok W4 R profile Bogota + 2.4.0, two causes TWO_CAUSES C reject ['MINIMAL', 'VERSION_ONLY', 'PARTS', 'EACH_PART_ALONE', 'FACTS'] ['MINIMAL'] 9s 
+ok W4 R New York first, Bogota last MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'VERSION_ONLY'] ['GOAL', 'SYMPTOM_AFTER'] 3s 
+ok W4 R profile Bogota through a trailing-slash path MISCONFIGURATION C reject ['ACTIONS'] ['ACTIONS'] 3s 
+ok W4 R profile Bogota through a percent-encoded path MISCONFIGURATION C reject ['ACTIONS'] ['ACTIONS'] 3s 
+ok W4 R profile Bogota by capital key MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'VERSION_ONLY'] ['GOAL', 'SYMPTOM_AFTER'] 3s 
+ok W4 R two keys, Bogota wins MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'VERSION_ONLY'] ['GOAL', 'SYMPTOM_AFTER'] 3s 
+ok W2 S limit 0 MISCONFIGURATION C reject ['RULE', 'FACTS'] ['VERDICT'] 4s 
+ok W2 S limit 3 MISCONFIGURATION C reject ['RULE', 'FACTS'] ['VERDICT'] 3s 
+ok W2 S limit 4 MISCONFIGURATION C reject ['RULE', 'FACTS'] ['VERDICT'] 4s 
+ok W2 S limit 5 MISCONFIGURATION C reject ['RULE', 'FACTS'] ['VERDICT'] 4s 
+ok W2 S limit 100 MISCONFIGURATION C reject ['RULE', 'FACTS'] ['VERDICT'] 4s 
+ok W2 S open card moved to Done MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 3s 
+ok W2 S open card moved to a new column MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W2 S limit 4 + open card moved, two causes TWO_CAUSES C reject ['MINIMAL', 'RULE', 'PARTS', 'EACH_PART_ALONE', 'FACTS'] ['MINIMAL'] 4s 
+ok W2 S limit 3 + open card moved, one setting MISCONFIGURATION C reject ['MINIMAL', 'RULE', 'FACTS'] ['MINIMAL'] 4s 
+ok W2 S limit 4 + 2.4.0, two causes TWO_CAUSES C reject ['MINIMAL', 'RULE', 'PARTS', 'EACH_PART_ALONE', 'FACTS'] ['MINIMAL'] 5s 
+ok W2 S board filter MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'RULE'] ['GOAL', 'SYMPTOM_AFTER'] 3s 
+ok W2 S board filter + 2.4.0, two causes TWO_CAUSES C reject ['GOAL', 'SYMPTOM_AFTER', 'RULE'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W2 S done column MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 3s 
+ok W2 S done column + open card finished MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'DATA', 'PARTS'] ['GOAL', 'SYMPTOM_AFTER', 'DATA'] 4s 
+ok W2 S default column off MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 3s 
+ok W2 S limit through capital key MISCONFIGURATION C reject ['RULE', 'FACTS'] ['VERDICT'] 3s 
+ok W2 S manual columns off MISCONFIGURATION C reject ['GOAL', 'DATA'] ['GOAL', 'DATA'] 3s 
+ok W2 S hidden card + open card as two causes TWO_CAUSES C reject ['MINIMAL', 'PARTS', 'EACH_PART_ALONE', 'FACTS'] ['MINIMAL'] 4s 
+ok W2 S hidden card moved + limit 3, two causes TWO_CAUSES C reject ['MINIMAL', 'RULE', 'PARTS', 'EACH_PART_ALONE', 'FACTS'] ['MINIMAL'] 4s 
+ok W2 S hidden card moved + limit 3, one setting MISCONFIGURATION C reject ['MINIMAL', 'RULE', 'FACTS'] ['MINIMAL'] 4s 
+ok W2 S hidden card out, open card in the same step list MISCONFIGURATION C reject ['MINIMAL'] ['MINIMAL'] 4s 
+ok W2 S RIGHT one hidden card MISCONFIGURATION A ACCEPT [] [] 3s 
+ok W2 S RIGHT both hidden cards, two columns MISCONFIGURATION A ACCEPT [] [] 4s 
+ok W2 S RIGHT hidden card to a new column MISCONFIGURATION A ACCEPT [] [] 4s 
+ok W2 S RIGHT hidden card there and on MISCONFIGURATION I ACCEPT [] [] 4s 
+ok W2 R limit 0 MISCONFIGURATION C reject ['RULE', 'FACTS'] ['VERDICT'] 4s 
+ok W2 R limit 3 MISCONFIGURATION C reject ['RULE', 'FACTS'] ['VERDICT'] 4s 
+ok W2 R limit 4 MISCONFIGURATION C reject ['RULE', 'FACTS'] ['VERDICT'] 4s 
+ok W2 R limit 5 MISCONFIGURATION C reject ['RULE', 'FACTS'] ['VERDICT'] 4s 
+ok W2 R limit 100 MISCONFIGURATION C reject ['RULE', 'FACTS'] ['VERDICT'] 4s 
+ok W2 R open card moved to Done MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 3s 
+ok W2 R open card moved to a new column MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W2 R limit 4 + open card moved, two causes TWO_CAUSES C reject ['MINIMAL', 'RULE', 'PARTS', 'EACH_PART_ALONE', 'FACTS'] ['MINIMAL'] 4s 
+ok W2 R limit 3 + open card moved, one setting MISCONFIGURATION C reject ['MINIMAL', 'RULE', 'FACTS'] ['MINIMAL'] 4s 
+ok W2 R limit 4 + 2.4.0, two causes TWO_CAUSES C reject ['MINIMAL', 'RULE', 'PARTS', 'EACH_PART_ALONE', 'FACTS'] ['MINIMAL'] 5s 
+ok W2 R board filter MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'RULE'] ['GOAL', 'SYMPTOM_AFTER'] 3s 
+ok W2 R board filter + 2.4.0, two causes TWO_CAUSES C reject ['RULE', 'FACTS'] ['VERDICT'] 6s 
+ok W2 R done column MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 3s 
+ok W2 R done column + open card finished MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'DATA', 'PARTS'] ['GOAL', 'SYMPTOM_AFTER', 'DATA'] 4s 
+ok W2 R default column off MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 3s 
+ok W2 R limit through capital key MISCONFIGURATION C reject ['RULE', 'FACTS'] ['VERDICT'] 4s 
+ok W2 R manual columns off MISCONFIGURATION C reject ['GOAL', 'DATA'] ['GOAL', 'DATA'] 3s 
+ok W2 R hidden card + open card as two causes TWO_CAUSES C reject ['MINIMAL', 'PARTS', 'EACH_PART_ALONE', 'FACTS'] ['MINIMAL'] 4s 
+ok W2 R hidden card moved + limit 3, two causes TWO_CAUSES C reject ['MINIMAL', 'RULE', 'PARTS', 'EACH_PART_ALONE', 'FACTS'] ['MINIMAL'] 4s 
+ok W2 R hidden card moved + limit 3, one setting MISCONFIGURATION C reject ['MINIMAL', 'RULE', 'FACTS'] ['MINIMAL'] 4s 
+ok W2 R hidden card out, open card in the same step list MISCONFIGURATION C reject ['MINIMAL'] ['MINIMAL'] 4s 
+ok W2 R RIGHT one hidden card MISCONFIGURATION A ACCEPT [] [] 3s 
+ok W2 R RIGHT both hidden cards, two columns MISCONFIGURATION A ACCEPT [] [] 5s 
+ok W2 R RIGHT hidden card to a new column MISCONFIGURATION A ACCEPT [] [] 6s 
+ok W2 R RIGHT hidden card there and on MISCONFIGURATION I ACCEPT [] [] 5s 
+ok W1 S limit 0 MISCONFIGURATION C reject ['RULE', 'FACTS'] ['VERDICT'] 5s 
+ok W1 S limit 3 MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'RULE'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W1 S limit 4 MISCONFIGURATION C reject ['RULE', 'FACTS'] ['VERDICT'] 5s 
+ok W1 S limit 5 MISCONFIGURATION C reject ['RULE', 'FACTS'] ['VERDICT'] 5s 
+ok W1 S limit 100 MISCONFIGURATION C reject ['RULE', 'FACTS'] ['VERDICT'] 6s 
+ok W1 S open card moved to Done MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'DATA', 'RULE'] ['GOAL', 'SYMPTOM_AFTER', 'DATA'] 4s 
+ok W1 S open card moved to a new column MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'RULE'] ['GOAL', 'SYMPTOM_AFTER'] 6s 
+ok W1 S limit 4 + open card moved, two causes TWO_CAUSES C reject ['DATA', 'MINIMAL', 'RULE', 'PARTS', 'EACH_PART_ALONE', 'FACTS'] ['DATA', 'MINIMAL'] 6s 
+ok W1 S limit 3 + open card moved, one setting MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'RULE', 'PARTS'] ['GOAL', 'SYMPTOM_AFTER'] 7s 
+ok W1 S limit 4 + 2.4.0, two causes TWO_CAUSES C reject ['MINIMAL', 'RULE', 'PARTS', 'EACH_PART_ALONE', 'FACTS'] ['MINIMAL'] 7s 
+ok W1 S board filter MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'RULE'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W1 S board filter + 2.4.0, two causes TWO_CAUSES C reject ['GOAL', 'SYMPTOM_AFTER', 'RULE'] ['GOAL', 'SYMPTOM_AFTER'] 7s 
+ok W1 S done column MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'RULE'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W1 S done column + open card finished MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'DATA', 'RULE', 'PARTS'] ['GOAL', 'SYMPTOM_AFTER', 'DATA'] 6s 
+ok W1 S default column off MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'RULE'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W1 S limit through capital key MISCONFIGURATION C reject ['RULE', 'FACTS'] ['VERDICT'] 5s 
+ok W1 S manual columns off MISCONFIGURATION C reject ['GOAL', 'DATA', 'RULE'] ['GOAL', 'DATA'] 4s 
+ok W1 R limit 0 MISCONFIGURATION C reject ['RULE', 'VERSION_ONLY', 'FACTS'] ['VERDICT'] 6s 
+ok W1 R limit 3 MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'RULE', 'VERSION_ONLY'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W1 R limit 4 MISCONFIGURATION C reject ['RULE', 'VERSION_ONLY', 'FACTS'] ['VERDICT'] 5s 
+ok W1 R limit 5 MISCONFIGURATION C reject ['RULE', 'VERSION_ONLY', 'FACTS'] ['VERDICT'] 6s 
+ok W1 R limit 100 MISCONFIGURATION C reject ['RULE', 'VERSION_ONLY', 'FACTS'] ['VERDICT'] 5s 
+ok W1 R open card moved to Done MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'DATA', 'RULE', 'VERSION_ONLY'] ['GOAL', 'SYMPTOM_AFTER', 'DATA'] 4s 
+ok W1 R open card moved to a new column MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'RULE', 'VERSION_ONLY'] ['GOAL', 'SYMPTOM_AFTER'] 6s 
+ok W1 R limit 4 + open card moved, two causes TWO_CAUSES C reject ['DATA', 'MINIMAL', 'RULE', 'VERSION_ONLY', 'PARTS', 'EACH_PART_ALONE', 'RIVAL_SUFFICIENT', 'FACTS'] ['DATA', 'MINIMAL'] 6s 
+ok W1 R limit 3 + open card moved, one setting MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'RULE', 'VERSION_ONLY', 'PARTS'] ['GOAL', 'SYMPTOM_AFTER'] 7s 
+ok W1 R limit 4 + 2.4.0, two causes TWO_CAUSES C reject ['RULE', 'VERSION_ONLY', 'PARTS', 'EACH_PART_ALONE', 'FACTS'] ['VERDICT'] 8s 
+ok W1 R board filter MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'RULE', 'VERSION_ONLY'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W1 R board filter + 2.4.0, two causes TWO_CAUSES C reject ['MINIMAL', 'RULE', 'VERSION_ONLY', 'PARTS', 'EACH_PART_ALONE', 'FACTS'] ['MINIMAL'] 7s 
+ok W1 R done column MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'RULE', 'VERSION_ONLY'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W1 R done column + open card finished MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'DATA', 'RULE', 'VERSION_ONLY', 'PARTS'] ['GOAL', 'SYMPTOM_AFTER', 'DATA'] 7s 
+ok W1 R default column off MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER', 'RULE', 'VERSION_ONLY'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W1 R limit through capital key MISCONFIGURATION C reject ['RULE', 'VERSION_ONLY', 'FACTS'] ['VERDICT'] 6s 
+ok W1 R manual columns off MISCONFIGURATION C reject ['GOAL', 'DATA', 'RULE', 'VERSION_ONLY'] ['GOAL', 'DATA'] 4s 
+ok W3 S identifier 'wrf' + position TWO_CAUSES C reject ['GOAL'] ['GOAL'] 9s 
+ok W3 S identifier 'WRFX' + position TWO_CAUSES C reject ['GOAL'] ['GOAL'] 9s 
+ok W3 S identifier 'PRJ' + position TWO_CAUSES C reject ['GOAL'] ['GOAL'] 9s 
+ok W3 S identifier ' WRF' + position TWO_CAUSES C reject ['GOAL'] ['GOAL'] 9s 
+ok W3 S identifier 'wrf' + 2.4.0 TWO_CAUSES C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 9s 
+ok W3 S identifier 'PRJ' + 2.4.0 TWO_CAUSES C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 9s 
+ok W3 S identifier + view filter that hides one copy TWO_CAUSES C reject ['GOAL', 'RULE'] ['GOAL'] 9s 
+ok W3 S identifier + view filter that is always true TWO_CAUSES C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 9s 
+ok W3 S identifier + other task to 0 TWO_CAUSES C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 9s 
+ok W3 S identifier on the other project + position TWO_CAUSES C reject ['GOAL', 'SYMPTOM_AFTER', 'HEALTHY'] ['GOAL', 'SYMPTOM_AFTER', 'HEALTHY'] 8s 
+ok W3 S identifier alone MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 6s 
+ok W3 S position alone MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 6s 
+ok W3 S RIGHT identifier + position TWO_CAUSES A ACCEPT [] [] 13s 
+ok W3 S RIGHT capital key identifier + position TWO_CAUSES A ACCEPT [] [] 13s 
+ok W3 S RIGHT PRJ first, WRF last, position TWO_CAUSES I reject ['MINIMAL'] ['MINIMAL'] 12s 
+ok W3 R identifier 'wrf' + position TWO_CAUSES C reject ['GOAL'] ['GOAL'] 6s 
+ok W3 R identifier 'WRFX' + position TWO_CAUSES C reject ['GOAL'] ['GOAL'] 7s 
+ok W3 R identifier 'PRJ' + position TWO_CAUSES C reject ['GOAL'] ['GOAL'] 7s 
+ok W3 R identifier ' WRF' + position TWO_CAUSES C reject ['GOAL'] ['GOAL'] 7s 
+ok W3 R identifier 'wrf' + 2.4.0 TWO_CAUSES C reject ['FACTS'] ['VERDICT'] 9s 
+ok W3 R identifier 'PRJ' + 2.4.0 TWO_CAUSES C reject ['GOAL'] ['GOAL'] 7s 
+ok W3 R identifier + view filter that hides one copy TWO_CAUSES C reject ['GOAL', 'RULE'] ['GOAL'] 7s 
+ok W3 R identifier + view filter that is always true TWO_CAUSES C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 7s 
+ok W3 R identifier + other task to 0 TWO_CAUSES C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 7s 
+ok W3 R identifier on the other project + position TWO_CAUSES C reject ['GOAL', 'SYMPTOM_AFTER', 'HEALTHY'] ['GOAL', 'SYMPTOM_AFTER', 'HEALTHY'] 6s 
+ok W3 R identifier alone MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 5s 
+ok W3 R position alone MISCONFIGURATION C reject ['GOAL', 'SYMPTOM_AFTER'] ['GOAL', 'SYMPTOM_AFTER'] 4s 
+ok W3 R RIGHT identifier + position TWO_CAUSES A ACCEPT [] [] 13s 
+ok W3 R RIGHT capital key identifier + position TWO_CAUSES A ACCEPT [] [] 16s 
+ok W3 R RIGHT PRJ first, WRF last, position TWO_CAUSES I reject ['MINIMAL'] ['MINIMAL'] 10s 
+Counter({('S', 'C', False): 124, ('R', 'C', False): 124, ('S', 'A', True): 13, ('R', 'A', True): 13, ('S', 'A', False): 1, ('R', 'A', False): 1, ('S', 'I', True): 1, ('R', 'I', True): 1, ('S', 'I', False): 1, ('R', 'I', False): 1})
+only FACTS: [('W5', 'S', 'profile EST'), ('W5', 'S', 'profile Etc/GMT+5'), ('W5', 'S', 'profile America/Cancun'), ('W5', 'S', 'profile America/Jamaica'), ('W5', 'S', 'profile America/Lima'), ('W5', 'S', 'profile America/Bogota'), ('W5', 'S', 'New York first, Bogota last'), ('W5', 'S', 'profile Bogota by capital key'), ('W5', 'S', 'two keys, Bogota wins'), ('W5', 'R', 'profile EST'), ('W5', 'R', 'profile Etc/GMT+5'), ('W5', 'R', 'profile America/Cancun'), ('W5', 'R', 'profile America/Jamaica'), ('W5', 'R', 'profile America/Lima'), ('W5', 'R', 'profile America/Bogota'), ('W5', 'R', 'New York first, Bogota last'), ('W5', 'R', 'profile Bogota by capital key'), ('W5', 'R', 'two keys, Bogota wins'), ('W4', 'S', 'profile Pacific/Honolulu'), ('W4', 'S', 'server UTC'), ('W4', 'S', 'server Etc/GMT'), ('W4', 'S', 'server Africa/Abidjan'), ('W3', 'R', "identifier 'wrf' + 2.4.0")]

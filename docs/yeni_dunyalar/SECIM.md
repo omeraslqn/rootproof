@@ -11,7 +11,16 @@
 6. Eşitlikte: eski beş dünyayla neden ve çare örtüşmesi az olan, sonra ADAYLAR sırası.
 7. Modele zor veya kolay geleceği tahmini ölçüt değildir.
 
-## 2. Sonuç: 8 dünya + 2 yedek seçildi (25 Aralık, ikinci tur ölçümünden sonra)
+## 2. Sonuç: 8 dünya + 1 yedek (25 Aralık, yeni kapıyla ölçümden sonra)
+**Güncelleme (`DENETIM.md` bölüm 9):** R2 yeni kapıda düştü (`FACTS`, 3/3). Aşağıda önceden yazılı koşul uygulandı: yerine R3 geçti.
+
+**Son grup:** R1, S (dış HATA); F, N3, R3 (dış YANLIŞ AYAR); T (iç HATA); E, D (dış KANITLANMADI).
+- **Kök neden 7** (yalnız S ile T ortak). R1 ile R3 aynı şikâyet cümlesini kullanır ama nedenleri ayrıdır. Protokoldeki "6" donmada 7 olmalı.
+- **Tek yedek L** ve yalnız R1 veya S'nin yerine geçebilir. Bir YANLIŞ AYAR, iç veya KANITLANMADI dünyası düşerse yerine koyacak yedek yok: L girerse dış HATA 3 olur, "tam 2" bozulur.
+- Yeni dünyalarda İKİ NEDEN **sınanmıyor**; raporda yazılmalı.
+
+Aşağısı ikinci turun kaydıdır; dünya listesi ve sayılar için yukarıdaki geçerlidir.
+
 Kurallar (bölüm 1) değişmedi. Kanıt: `DENETIM.md` bölüm 1-8. Ölçümler git HEAD (`64907bc`) kapısıyla yapıldı; **yeni kapıyla (müşteri gerçekleri) hepsi donmadan önce yeniden 3/3 geçmelidir.**
 
 | Yer | Dünya | Not |

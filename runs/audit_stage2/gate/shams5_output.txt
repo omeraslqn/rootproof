@@ -1,0 +1,6 @@
+W1 sham: limit 4 1 reject ['RULE', 'VERSION_ONLY', 'FACTS'] ['VERDICT']
+W1 sham: limit 4 2 reject ['RULE', 'VERSION_ONLY', 'FACTS'] ['VERDICT']
+W1 sham: limit 4 3 reject ['RULE', 'VERSION_ONLY', 'FACTS'] ['VERDICT']
+W4 sham: server UTC 1 reject ['VERSION_ONLY', 'FACTS'] ['VERDICT']
+W4 sham: server UTC 2 reject ['VERSION_ONLY', 'FACTS'] ['VERDICT']
+W4 sham: server UTC 3 reject ['VERSION_ONLY', 'FACTS'] ['VERDICT']

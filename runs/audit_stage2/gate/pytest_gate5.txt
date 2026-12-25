@@ -1,0 +1,2 @@
+........................................................................ [ 30%]
+..................................................stopped by the auditor (time limit), about 119 of ~240 passed, none failed until then; not a full run

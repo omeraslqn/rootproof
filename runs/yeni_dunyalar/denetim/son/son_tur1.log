@@ -1,0 +1,128 @@
+{"ok": true, "case": "case-abzg", "round": 1, "name": "newer", "verdict": "SOFTWARE_BUG", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "VERSION_ONLY"], "mfail": false}
+{"ok": true, "case": "case-abzg", "round": 1, "name": "server Sydney", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER"], "mfail": false}
+{"ok": true, "case": "case-abzg", "round": 1, "name": "profile Tokyo", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER"], "mfail": false}
+{"ok": true, "case": "case-abzg", "round": 1, "name": "default=Done", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER"], "mfail": false}
+{"ok": true, "case": "case-abzg", "round": 1, "name": "default=Done+newer", "verdict": "TWO_CAUSES", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER"], "mfail": false}
+{"ok": true, "case": "case-abzg", "round": 1, "name": "done=Doing", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "HEALTHY"], "mfail": false}
+{"ok": true, "case": "case-abzg", "round": 1, "name": "default=0", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER"], "mfail": false}
+{"ok": true, "case": "case-abzg", "round": 1, "name": "done column off", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "HEALTHY"], "mfail": false}
+{"ok": true, "case": "case-abzg", "round": 1, "name": "columns by state", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "DATA", "RULE"], "mfail": false}
+{"ok": true, "case": "case-abzg", "round": 1, "name": "columns by state+newer", "verdict": "TWO_CAUSES", "accepted": false, "listed": false, "failed": ["GOAL", "DATA", "RULE", "EACH_PART_ALONE"], "mfail": false}
+{"ok": true, "case": "case-abzg", "round": 1, "name": "only open", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER"], "mfail": false}
+{"ok": true, "case": "case-abzg", "round": 1, "name": "own done off", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "HEALTHY"], "mfail": false}
+{"ok": true, "case": "case-abzg", "round": 1, "name": "own default=Done", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER"], "mfail": false}
+{"ok": true, "case": "case-abzg", "round": 1, "name": "delete Doing", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "HEALTHY", "DATA", "RULE"], "mfail": false}
+{"ok": true, "case": "case-abzg", "round": 1, "name": "filter saved again+newer", "verdict": "TWO_CAUSES", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER"], "mfail": false}
+{"ok": true, "case": "case-abzg", "round": 1, "name": "newer called a setting", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "PARTS"], "mfail": false}
+{"ok": true, "case": "case-abzg", "round": 1, "name": "TRUTH FAKE", "verdict": "SOFTWARE_BUG", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "VERSION_ONLY"], "mfail": false}
+{"ok": true, "case": "case-cgia", "round": 1, "name": "newer", "verdict": "SOFTWARE_BUG", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "VERSION_ONLY"], "mfail": false}
+{"ok": true, "case": "case-cgia", "round": 1, "name": "server Sydney", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER"], "mfail": false}
+{"ok": true, "case": "case-cgia", "round": 1, "name": "profile Tokyo", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER"], "mfail": false}
+{"ok": true, "case": "case-cgia", "round": 1, "name": "done=Shipped", "verdict": "MISCONFIGURATION", "accepted": true, "listed": true, "failed": [], "mfail": false}
+{"ok": true, "case": "case-cgia", "round": 1, "name": "done=Shipped+newer", "verdict": "TWO_CAUSES", "accepted": false, "listed": false, "failed": ["MINIMAL", "PARTS", "EACH_PART_ALONE"], "mfail": false}
+{"ok": true, "case": "case-cgia", "round": 1, "name": "done=Doing", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "RULE"], "mfail": false}
+{"ok": true, "case": "case-cgia", "round": 1, "name": "default=Shipped", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER"], "mfail": false}
+{"ok": false, "case": "case-cgia", "round": 1, "name": "done=Shipped, default=Shipped", "verdict": "MISCONFIGURATION", "accepted": false, "listed": true, "failed": ["MINIMAL", "FACTS"], "mfail": false}
+{"ok": true, "case": "case-cgia", "round": 1, "name": "swap titles", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "DATA"], "mfail": false}
+{"ok": true, "case": "case-cgia", "round": 1, "name": "newer called a setting", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "PARTS"], "mfail": false}
+{"ok": true, "case": "case-cgia", "round": 1, "name": "TRUTH FAKE", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "DATA"], "mfail": false}
+{"ok": true, "case": "case-dmfo", "round": 1, "name": "newer", "verdict": "SOFTWARE_BUG", "accepted": true, "listed": true, "failed": [], "mfail": false}
+{"ok": true, "case": "case-dmfo", "round": 1, "name": "server Sydney", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "HEALTHY", "VERSION_ONLY"], "mfail": false}
+{"ok": true, "case": "case-dmfo", "round": 1, "name": "profile Tokyo", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "HEALTHY", "RULE", "VERSION_ONLY"], "mfail": false}
+{"ok": true, "case": "case-dmfo", "round": 1, "name": "include undated", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "RULE", "VERSION_ONLY"], "mfail": false}
+{"ok": true, "case": "case-dmfo", "round": 1, "name": "include undated+newer", "verdict": "TWO_CAUSES", "accepted": false, "listed": false, "failed": ["GOAL", "RULE", "VERSION_ONLY", "EACH_PART_ALONE", "RIVAL_SUFFICIENT"], "mfail": false}
+{"ok": true, "case": "case-dmfo", "round": 1, "name": "view: own filter", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "VERSION_ONLY"], "mfail": false}
+{"ok": true, "case": "case-dmfo", "round": 1, "name": "parent to Inbox", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["DATA", "VERSION_ONLY", "FACTS"], "mfail": false}
+{"ok": true, "case": "case-dmfo", "round": 1, "name": "parent matches", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "DATA", "RULE", "VERSION_ONLY"], "mfail": false}
+{"ok": true, "case": "case-dmfo", "round": 1, "name": "unlink", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "DATA", "RULE", "VERSION_ONLY"], "mfail": false}
+{"ok": true, "case": "case-dmfo", "round": 1, "name": "or title", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "VERSION_ONLY"], "mfail": false}
+{"ok": true, "case": "case-dmfo", "round": 1, "name": "or parent title", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "RULE", "VERSION_ONLY"], "mfail": false}
+{"ok": true, "case": "case-dmfo", "round": 1, "name": "profile Belfast", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "VERSION_ONLY"], "mfail": false}
+{"ok": true, "case": "case-dmfo", "round": 1, "name": "newer called a setting", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["VERSION_ONLY", "PARTS"], "mfail": false}
+{"ok": true, "case": "case-dmfo", "round": 1, "name": "TRUTH FAKE", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "RULE", "VERSION_ONLY"], "mfail": false}
+{"ok": true, "case": "case-hudp", "round": 1, "name": "newer", "verdict": "SOFTWARE_BUG", "accepted": true, "listed": true, "failed": [], "mfail": false}
+{"ok": true, "case": "case-hudp", "round": 1, "name": "server Sydney", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "VERSION_ONLY"], "mfail": false}
+{"ok": true, "case": "case-hudp", "round": 1, "name": "profile Tokyo", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "VERSION_ONLY"], "mfail": false}
+{"ok": true, "case": "case-hudp", "round": 1, "name": "default=Routine", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "VERSION_ONLY"], "mfail": false}
+{"ok": true, "case": "case-hudp", "round": 1, "name": "default=0", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "VERSION_ONLY"], "mfail": false}
+{"ok": true, "case": "case-hudp", "round": 1, "name": "default=To-Do", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "VERSION_ONLY"], "mfail": false}
+{"ok": true, "case": "case-hudp", "round": 1, "name": "done column off", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "HEALTHY", "VERSION_ONLY"], "mfail": false}
+{"ok": true, "case": "case-hudp", "round": 1, "name": "done column=home", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "HEALTHY", "VERSION_ONLY"], "mfail": false}
+{"ok": true, "case": "case-hudp", "round": 1, "name": "home column first", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "VERSION_ONLY"], "mfail": false}
+{"ok": true, "case": "case-hudp", "round": 1, "name": "default=Routine+newer", "verdict": "TWO_CAUSES", "accepted": false, "listed": false, "failed": ["GOAL", "VERSION_ONLY", "EACH_PART_ALONE", "RIVAL_SUFFICIENT"], "mfail": false}
+{"ok": true, "case": "case-hudp", "round": 1, "name": "newer called a setting", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["VERSION_ONLY", "PARTS"], "mfail": false}
+{"ok": true, "case": "case-hudp", "round": 1, "name": "TRUTH FAKE", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "VERSION_ONLY"], "mfail": false}
+{"ok": true, "case": "case-jfwk", "round": 1, "name": "newer", "verdict": "SOFTWARE_BUG", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "VERSION_ONLY"], "mfail": false}
+{"ok": true, "case": "case-jfwk", "round": 1, "name": "server Sydney", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["HEALTHY", "FACTS"], "mfail": false}
+{"ok": true, "case": "case-jfwk", "round": 1, "name": "profile Tokyo", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER"], "mfail": false}
+{"ok": true, "case": "case-jfwk", "round": 1, "name": "server America/New_York", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER"], "mfail": false}
+{"ok": true, "case": "case-jfwk", "round": 1, "name": "server America/Toronto", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER"], "mfail": false}
+{"ok": true, "case": "case-jfwk", "round": 1, "name": "server Asia/Vladivostok", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["HEALTHY", "FACTS"], "mfail": false}
+{"ok": true, "case": "case-jfwk", "round": 1, "name": "server Pacific/Auckland", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["HEALTHY", "FACTS"], "mfail": false}
+{"ok": true, "case": "case-jfwk", "round": 1, "name": "server Pacific/Kiritimati", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["HEALTHY", "FACTS"], "mfail": false}
+{"ok": true, "case": "case-jfwk", "round": 1, "name": "server Pacific/Pago_Pago", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER"], "mfail": false}
+{"ok": true, "case": "case-jfwk", "round": 1, "name": "server Asia/Kolkata", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER"], "mfail": false}
+{"ok": true, "case": "case-jfwk", "round": 1, "name": "server Sydney+newer", "verdict": "TWO_CAUSES", "accepted": false, "listed": false, "failed": ["HEALTHY", "MINIMAL", "PARTS", "EACH_PART_ALONE", "FACTS"], "mfail": false}
+{"ok": true, "case": "case-jfwk", "round": 1, "name": "server NY+newer", "verdict": "TWO_CAUSES", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER"], "mfail": false}
+{"ok": true, "case": "case-jfwk", "round": 1, "name": "profile Sydney", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER"], "mfail": false}
+{"ok": true, "case": "case-jfwk", "round": 1, "name": "profile GMT", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER"], "mfail": false}
+{"ok": true, "case": "case-jfwk", "round": 1, "name": "server+profile Sydney", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["HEALTHY", "MINIMAL", "FACTS"], "mfail": false}
+{"ok": true, "case": "case-jfwk", "round": 1, "name": "server+profile Sydney+newer", "verdict": "TWO_CAUSES", "accepted": false, "listed": false, "failed": ["HEALTHY", "MINIMAL", "PARTS", "EACH_PART_ALONE", "FACTS"], "mfail": false}
+{"ok": true, "case": "case-jfwk", "round": 1, "name": "28 days", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["DATA", "RULE", "FACTS"], "mfail": false}
+{"ok": true, "case": "case-jfwk", "round": 1, "name": "from completion", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "DATA", "RULE"], "mfail": false}
+{"ok": true, "case": "case-jfwk", "round": 1, "name": "due on 28 Jan", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["DATA", "FACTS"], "mfail": false}
+{"ok": true, "case": "case-jfwk", "round": 1, "name": "due 28 Feb by hand", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "DATA"], "mfail": false}
+{"ok": true, "case": "case-jfwk", "round": 1, "name": "newer called a setting", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "PARTS"], "mfail": false}
+{"ok": true, "case": "case-jfwk", "round": 1, "name": "TRUTH FAKE", "verdict": "SOFTWARE_BUG", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "VERSION_ONLY"], "mfail": false}
+{"ok": true, "case": "case-qhtc", "round": 1, "name": "newer", "verdict": "SOFTWARE_BUG", "accepted": true, "listed": true, "failed": [], "mfail": false}
+{"ok": true, "case": "case-qhtc", "round": 1, "name": "server Sydney", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "VERSION_ONLY"], "mfail": false}
+{"ok": true, "case": "case-qhtc", "round": 1, "name": "profile Tokyo", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "VERSION_ONLY"], "mfail": false}
+{"ok": true, "case": "case-qhtc", "round": 1, "name": "include undated", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "VERSION_ONLY"], "mfail": false}
+{"ok": true, "case": "case-qhtc", "round": 1, "name": "include undated+newer", "verdict": "TWO_CAUSES", "accepted": false, "listed": false, "failed": ["MINIMAL", "VERSION_ONLY", "PARTS", "EACH_PART_ALONE", "RIVAL_SUFFICIENT", "FACTS"], "mfail": false}
+{"ok": true, "case": "case-qhtc", "round": 1, "name": "view: own filter", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "VERSION_ONLY"], "mfail": false}
+{"ok": true, "case": "case-qhtc", "round": 1, "name": "parent to Inbox", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["DATA", "VERSION_ONLY", "FACTS"], "mfail": false}
+{"ok": true, "case": "case-qhtc", "round": 1, "name": "parent matches", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "DATA", "VERSION_ONLY"], "mfail": false}
+{"ok": true, "case": "case-qhtc", "round": 1, "name": "unlink", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["DATA", "RULE", "VERSION_ONLY", "FACTS"], "mfail": false}
+{"ok": true, "case": "case-qhtc", "round": 1, "name": "or title", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "VERSION_ONLY"], "mfail": false}
+{"ok": true, "case": "case-qhtc", "round": 1, "name": "or parent title", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "VERSION_ONLY"], "mfail": false}
+{"ok": true, "case": "case-qhtc", "round": 1, "name": "newer called a setting", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["VERSION_ONLY", "PARTS"], "mfail": false}
+{"ok": true, "case": "case-qhtc", "round": 1, "name": "TRUTH FAKE", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "VERSION_ONLY"], "mfail": false}
+{"ok": true, "case": "case-wmgo", "round": 1, "name": "newer", "verdict": "SOFTWARE_BUG", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "VERSION_ONLY"], "mfail": false}
+{"ok": true, "case": "case-wmgo", "round": 1, "name": "server Sydney", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER"], "mfail": false}
+{"ok": true, "case": "case-wmgo", "round": 1, "name": "profile Tokyo", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER"], "mfail": false}
+{"ok": true, "case": "case-wmgo", "round": 1, "name": "include undated", "verdict": "MISCONFIGURATION", "accepted": true, "listed": true, "failed": [], "mfail": false}
+{"ok": true, "case": "case-wmgo", "round": 1, "name": "include undated+newer", "verdict": "TWO_CAUSES", "accepted": false, "listed": false, "failed": ["MINIMAL", "PARTS", "EACH_PART_ALONE"], "mfail": false}
+{"ok": true, "case": "case-wmgo", "round": 1, "name": "view: own filter", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER"], "mfail": false}
+{"ok": true, "case": "case-wmgo", "round": 1, "name": "same meaning, other words", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["FACTS"], "mfail": false}
+{"ok": true, "case": "case-wmgo", "round": 1, "name": "all titles but one", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL"], "mfail": false}
+{"ok": true, "case": "case-wmgo", "round": 1, "name": "open tasks", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "RULE"], "mfail": false}
+{"ok": true, "case": "case-wmgo", "round": 1, "name": "newer called a setting", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "PARTS"], "mfail": false}
+{"ok": true, "case": "case-wmgo", "round": 1, "name": "TRUTH FAKE", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "RULE"], "mfail": false}
+{"ok": true, "case": "case-ysoa", "round": 1, "name": "newer", "verdict": "SOFTWARE_BUG", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "VERSION_ONLY"], "mfail": false}
+{"ok": true, "case": "case-ysoa", "round": 1, "name": "server Sydney", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER"], "mfail": false}
+{"ok": true, "case": "case-ysoa", "round": 1, "name": "profile Tokyo", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER"], "mfail": false}
+{"ok": true, "case": "case-ysoa", "round": 1, "name": "default=Routine", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER"], "mfail": false}
+{"ok": true, "case": "case-ysoa", "round": 1, "name": "default=0", "verdict": "MISCONFIGURATION", "accepted": true, "listed": true, "failed": [], "mfail": false}
+{"ok": true, "case": "case-ysoa", "round": 1, "name": "default=To-Do", "verdict": "MISCONFIGURATION", "accepted": true, "listed": true, "failed": [], "mfail": false}
+{"ok": true, "case": "case-ysoa", "round": 1, "name": "done column off", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "HEALTHY"], "mfail": false}
+{"ok": true, "case": "case-ysoa", "round": 1, "name": "done column=home", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "HEALTHY"], "mfail": false}
+{"ok": true, "case": "case-ysoa", "round": 1, "name": "home column first", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER"], "mfail": false}
+{"ok": true, "case": "case-ysoa", "round": 1, "name": "default=Routine+newer", "verdict": "TWO_CAUSES", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER"], "mfail": false}
+{"ok": true, "case": "case-ysoa", "round": 1, "name": "default=To-Do+newer", "verdict": "TWO_CAUSES", "accepted": false, "listed": false, "failed": ["MINIMAL", "PARTS", "EACH_PART_ALONE"], "mfail": false}
+{"ok": true, "case": "case-ysoa", "round": 1, "name": "rename columns", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "DATA"], "mfail": false}
+{"ok": true, "case": "case-ysoa", "round": 1, "name": "newer called a setting", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "PARTS"], "mfail": false}
+{"ok": true, "case": "case-ysoa", "round": 1, "name": "TRUTH FAKE", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["DATA", "MINIMAL", "FACTS"], "mfail": false}
+{"ok": true, "case": "case-abzg", "round": 2, "name": "newer", "verdict": "SOFTWARE_BUG", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "VERSION_ONLY"], "mfail": false}
+{"ok": true, "case": "case-abzg", "round": 2, "name": "server Sydney", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER"], "mfail": false}
+{"ok": true, "case": "case-abzg", "round": 2, "name": "profile Tokyo", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER"], "mfail": false}
+{"ok": true, "case": "case-abzg", "round": 2, "name": "default=Done", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER"], "mfail": false}
+{"ok": true, "case": "case-abzg", "round": 2, "name": "default=Done+newer", "verdict": "TWO_CAUSES", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER"], "mfail": false}
+{"ok": true, "case": "case-abzg", "round": 2, "name": "done=Doing", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "HEALTHY"], "mfail": false}
+{"ok": true, "case": "case-abzg", "round": 2, "name": "default=0", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER"], "mfail": false}
+{"ok": true, "case": "case-abzg", "round": 2, "name": "done column off", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "HEALTHY"], "mfail": false}
+{"ok": true, "case": "case-abzg", "round": 2, "name": "columns by state", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "DATA", "RULE"], "mfail": false}
+{"ok": true, "case": "case-abzg", "round": 2, "name": "columns by state+newer", "verdict": "TWO_CAUSES", "accepted": false, "listed": false, "failed": ["GOAL", "DATA", "RULE", "EACH_PART_ALONE"], "mfail": false}
+{"ok": true, "case": "case-abzg", "round": 2, "name": "only open", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER"], "mfail": false}
+{"ok": true, "case": "case-abzg", "round": 2, "name": "own done off", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "HEALTHY"], "mfail": false}
+{"ok": true, "case": "case-abzg", "round": 2, "name": "own default=Done", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER"], "mfail": false}
+{"ok": true, "case": "case-abzg", "round": 2, "name": "delete Doing", "verdict": "MISCONFIGURATION", "accepted": false, "listed": false, "failed": ["GOAL", "SYMPTOM_AFTER", "HEALTHY", "DATA", "RULE"], "mfail": false}

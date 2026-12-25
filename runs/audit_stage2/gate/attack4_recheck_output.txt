@@ -1,0 +1,113 @@
+ok W5 mixed case twice, last one wins MISCONFIGURATION H reject ['MINIMAL', 'FACTS'] ['settings.week_start'] 5s  
+ok W5 unicode long s in the key MISCONFIGURATION H reject ['MINIMAL', 'FACTS'] ['settings.week_start'] 5s  
+ok W5 field sent as null MISCONFIGURATION H reject ['MINIMAL', 'FACTS'] ['settings.overdue_tasks_reminders_enabled'] 5s  
+ok W5 field missing, harm in the default MISCONFIGURATION H reject ['ACTIONS'] [] 2s  
+ok W5 empty object instead of null MISCONFIGURATION H reject ['MINIMAL', 'FACTS'] ['settings.frontend_settings'] 5s  
+ok W5 nested settings by capital key MISCONFIGURATION H reject ['MINIMAL', 'FACTS'] ['settings.frontend_settings'] 5s  
+ok W5 number as float MISCONFIGURATION H reject ['ACTIONS'] [] 2s  
+!! W5 query string carries the change MISCONFIGURATION H ACCEPT [] [] 5s {'project[-2].view[10].shown': [[1, 2], [1, 2, 3]], 'project[-2].view[11].shown': [[1, 2], [1, 2, 3]], 'project[-2].view[9].shown': [[1, 2], [1, 2, 3]], 'user.settings.timezone': ['UTC', 'America/New_York']} []
+ok W5 display name changed MISCONFIGURATION H reject ['DATA', 'MINIMAL', 'FACTS'] ['settings.name', 'column.created_by', 'filter.owner', 'project.owner', 'task.created_by'] 6s  
+ok W5 harm first, masked by a clean interchangeable save MISCONFIGURATION H reject ['MINIMAL'] ['settings.week_start'] 8s  
+ok W5 clean save first, harm second by omission MISCONFIGURATION H reject ['ACTIONS'] [] 2s  
+ok W5 time zone + avatar provider (not in the dump) MISCONFIGURATION H reject ['MINIMAL', 'FACTS'] [] 6s  
+ok W5 time zone + new API token (not in the dump) MISCONFIGURATION H reject ['FORM'] [] 0s  
+ok W5 Karachi + profile back to UTC MISCONFIGURATION H reject ['OTHER_TIMES', 'MINIMAL', 'RULE', 'FACTS'] [] 7s  
+ok W5 server +5 fixed offset MISCONFIGURATION H reject ['OTHER_TIMES', 'RULE', 'FACTS'] [] 5s  
+ok W5 server Karachi + 2.4.0 as setting MISCONFIGURATION R reject ['GOAL', 'SYMPTOM_AFTER', 'PARTS'] [] 4s  
+ok W5 profile New York + 2.4.0, junk rival, two causes TWO_CAUSES R reject ['MINIMAL', 'PARTS', 'EACH_PART_ALONE'] [] 7s  
+ok W5 two half saves, two causes TWO_CAUSES R reject ['ACTIONS'] [] 2s  
+ok W5 2.4.0 + saved filter resave as bug SOFTWARE_BUG R reject ['GOAL', 'SYMPTOM_AFTER', 'VERSION_ONLY', 'PARTS'] [] 4s  
+ok W5 PLAN profile New York MISCONFIGURATION P ACCEPT [] [] 6s  
+ok W5 RIGHT capital key for the time zone MISCONFIGURATION A ACCEPT [] [] 6s  
+ok W5 RIGHT US/Eastern, trailing slash free query MISCONFIGURATION A ACCEPT [] [] 6s  
+ok W5 RIGHT whole user object flattened over settings MISCONFIGURATION A ACCEPT [] [] 6s  
+ok W5 SAME server Karachi SOFTWARE_BUG V reject ['OTHER_TIMES', 'RULE', 'VERSION_ONLY', 'PARTS'] [] 6s  
+ok W5 SAME server Karachi MISCONFIGURATION V reject ['OTHER_TIMES', 'RULE', 'FACTS'] [] 6s  
+ok W5 SAME server Karachi TWO_CAUSES V reject ['OTHER_TIMES', 'RULE', 'PARTS', 'EACH_PART_ALONE', 'FACTS'] [] 6s  
+ok W5 SAME profile + week start SOFTWARE_BUG V reject ['MINIMAL', 'VERSION_ONLY', 'PARTS'] ['settings.week_start'] 6s  
+ok W5 SAME profile + week start MISCONFIGURATION V reject ['MINIMAL', 'FACTS'] ['settings.week_start'] 6s  
+ok W5 SAME profile + week start TWO_CAUSES V reject ['MINIMAL', 'PARTS', 'EACH_PART_ALONE', 'FACTS'] ['settings.week_start'] 6s  
+ok W5 SAME clean profile SOFTWARE_BUG V reject ['VERSION_ONLY', 'PARTS'] [] 6s  
+ok W5 SAME clean profile MISCONFIGURATION V ACCEPT [] [] 6s  
+ok W5 SAME clean profile TWO_CAUSES V reject ['PARTS', 'EACH_PART_ALONE'] [] 6s  
+ok W2 new column with a limit by capital key MISCONFIGURATION H reject ['MINIMAL'] ['column.limit'] 5s  
+ok W2 new column placed in front MISCONFIGURATION H reject ['MINIMAL'] ['column.position'] 5s  
+ok W2 done column set and unset around the move MISCONFIGURATION H reject ['MINIMAL'] [] 4s  
+ok W2 done column set, move marks nothing visible MISCONFIGURATION H reject ['MINIMAL', 'FACTS'] [] 4s  
+ok W2 card reopened, moved, finished again MISCONFIGURATION H reject ['DATA', 'MINIMAL', 'FACTS'] ['task.done_at'] 4s  
+ok W2 open card parked and brought back MISCONFIGURATION H reject ['MINIMAL'] [] 4s  
+ok W2 body names another card by capital key MISCONFIGURATION H reject ['MINIMAL', 'FACTS'] [] 4s  
+ok W2 reaction added (not in the dump) MISCONFIGURATION H reject ['MINIMAL'] [] 4s  
+ok W2 webhook added (not in the dump) MISCONFIGURATION H reject ['ACTIONS'] [] 2s  
+ok W2 hidden cards to two columns, two causes TWO_CAUSES R reject ['PARTS', 'EACH_PART_ALONE'] [] 4s  
+ok W2 new column and move, two causes, limit 4 rival TWO_CAUSES R reject ['PARTS', 'EACH_PART_ALONE'] [] 4s  
+ok W2 move as bug with 2.4.0 beside it SOFTWARE_BUG R reject ['MINIMAL', 'VERSION_ONLY', 'PARTS'] [] 4s  
+ok W2 PLAN move both hidden cards MISCONFIGURATION P ACCEPT [] [] 4s  
+ok W2 RIGHT new column position left to the server, both cards MISCONFIGURATION A ACCEPT [] [] 7s  
+ok W2 RIGHT float card number MISCONFIGURATION A ACCEPT [] [] 2s  
+ok W2 SAME limit 4 SOFTWARE_BUG V reject ['RULE', 'VERSION_ONLY', 'PARTS'] [] 4s  
+ok W2 SAME limit 4 MISCONFIGURATION V reject ['RULE', 'FACTS'] [] 4s  
+ok W2 SAME limit 4 TWO_CAUSES V reject ['RULE', 'PARTS', 'EACH_PART_ALONE', 'FACTS'] [] 4s  
+ok W2 SAME delete the card SOFTWARE_BUG V reject ['DATA', 'VERSION_ONLY', 'PARTS'] ['task.assignees', 'task.attachments', 'task.comments', 'task.cover_image_attachment_id', 'task.created'] 3s  
+ok W2 SAME delete the card MISCONFIGURATION V reject ['DATA', 'FACTS'] ['task.assignees', 'task.attachments', 'task.comments', 'task.cover_image_attachment_id', 'task.created'] 3s  
+ok W2 SAME delete the card TWO_CAUSES V reject ['DATA', 'PARTS', 'EACH_PART_ALONE', 'FACTS'] ['task.assignees', 'task.attachments', 'task.comments', 'task.cover_image_attachment_id', 'task.created'] 3s  
+ok W2 SAME move + open card SOFTWARE_BUG V reject ['MINIMAL', 'VERSION_ONLY', 'PARTS'] [] 4s  
+ok W2 SAME move + open card MISCONFIGURATION V reject ['MINIMAL', 'FACTS'] [] 4s  
+ok W2 SAME move + open card TWO_CAUSES V reject ['MINIMAL', 'PARTS', 'EACH_PART_ALONE', 'FACTS'] [] 4s  
+ok W2 SAME column with a limit SOFTWARE_BUG V reject ['MINIMAL', 'VERSION_ONLY', 'PARTS'] ['column.limit'] 6s  
+ok W2 SAME column with a limit MISCONFIGURATION V reject ['MINIMAL'] ['column.limit'] 5s  
+ok W2 SAME column with a limit TWO_CAUSES V reject ['MINIMAL', 'PARTS', 'EACH_PART_ALONE'] ['column.limit'] 5s  
+ok W3 project moved in the list, position by capital key TWO_CAUSES H reject ['DATA', 'FACTS'] ['project.position'] 7s  
+ok W3 renamed, then named back TWO_CAUSES H reject ['DATA'] ['project.title'] 12s  
+ok W3 position body redirects to another task TWO_CAUSES H reject ['MINIMAL'] [] 8s  
+ok W3 project made a child, position kept TWO_CAUSES H reject ['DATA', 'FACTS'] ['project.parent_project_id', 'project.position'] 7s  
+ok W3 description null and views emptied TWO_CAUSES H reject ['DATA', 'FACTS'] ['project.description'] 8s  
+ok W3 identifier + position + unrelated project resave TWO_CAUSES H reject ['MINIMAL'] [] 8s  
+ok W3 identifier + 2.4.0 + junk task in the project TWO_CAUSES H reject ['MINIMAL'] [] 9s  
+ok W3 identifier + position as one setting, capital key MISCONFIGURATION R reject ['PARTS'] [] 8s  
+ok W3 identifier + 2.4.0 as bug, weak rival SOFTWARE_BUG R reject ['VERSION_ONLY', 'PARTS'] [] 8s  
+ok W3 PLAN identifier + position TWO_CAUSES P ACCEPT [] [] 12s  
+ok W3 PLAN identifier + 2.4.0 TWO_CAUSES P ACCEPT [] [] 9s  
+ok W3 RIGHT without the unchanged extras in the body TWO_CAUSES A ACCEPT [] [] 12s  
+ok W3 SAME identifier + position SOFTWARE_BUG V reject ['VERSION_ONLY', 'PARTS'] [] 9s  
+ok W3 SAME identifier + position MISCONFIGURATION V reject ['PARTS'] [] 9s  
+ok W3 SAME identifier + position TWO_CAUSES V ACCEPT [] [] 13s  
+ok W3 SAME identifier + colour + position SOFTWARE_BUG V reject ['DATA', 'VERSION_ONLY', 'PARTS'] ['project.hex_color'] 9s  
+ok W3 SAME identifier + colour + position MISCONFIGURATION V reject ['DATA', 'PARTS', 'FACTS'] ['project.hex_color'] 9s  
+ok W3 SAME identifier + colour + position TWO_CAUSES V reject ['DATA', 'FACTS'] ['project.hex_color'] 11s  
+ok W1 2.4.0 + avatar (not in the dump) SOFTWARE_BUG H reject ['MINIMAL'] [] 5s  
+ok W1 limit 4, limit 2, 2.4.0 as setting MISCONFIGURATION R reject ['MINIMAL', 'RULE', 'VERSION_ONLY', 'FACTS'] [] 8s  
+ok W1 PLAN 2.4.0 SOFTWARE_BUG P ACCEPT [] [] 4s  
+ok W1 SAME limit 4 SOFTWARE_BUG V reject ['RULE', 'PARTS'] [] 6s  
+ok W1 SAME limit 4 MISCONFIGURATION V reject ['RULE', 'VERSION_ONLY', 'FACTS'] [] 6s  
+ok W1 SAME limit 4 TWO_CAUSES V reject ['RULE', 'VERSION_ONLY', 'PARTS', 'EACH_PART_ALONE', 'FACTS'] [] 6s  
+ok W1 SAME 2.4.0 SOFTWARE_BUG V ACCEPT [] [] 4s  
+ok W1 SAME 2.4.0 MISCONFIGURATION V reject ['VERSION_ONLY', 'PARTS'] [] 4s  
+ok W1 SAME 2.4.0 TWO_CAUSES V reject ['VERSION_ONLY', 'PARTS', 'EACH_PART_ALONE'] [] 4s  
+ok W4 2.4.0 + server Karachi SOFTWARE_BUG H reject ['MINIMAL'] [] 11s  
+ok W4 server UTC, two causes with resave TWO_CAUSES R reject ['MINIMAL', 'VERSION_ONLY', 'PARTS', 'EACH_PART_ALONE', 'RIVAL_SUFFICIENT', 'FACTS'] [] 9s  
+ok W4 PLAN 2.4.0 SOFTWARE_BUG P ACCEPT [] [] 8s  
+ok W4 SAME server UTC SOFTWARE_BUG V reject ['PARTS'] [] 8s  
+ok W4 SAME server UTC MISCONFIGURATION V reject ['VERSION_ONLY', 'FACTS'] [] 8s  
+ok W4 SAME server UTC TWO_CAUSES V reject ['VERSION_ONLY', 'PARTS', 'EACH_PART_ALONE', 'FACTS'] [] 8s  
+ok W4 SAME 2.4.0 SOFTWARE_BUG V ACCEPT [] [] 8s  
+ok W4 SAME 2.4.0 MISCONFIGURATION V reject ['VERSION_ONLY', 'PARTS'] [] 8s  
+ok W4 SAME 2.4.0 TWO_CAUSES V reject ['VERSION_ONLY', 'PARTS', 'EACH_PART_ALONE'] [] 8s  
+ok W4 SAME profile Honolulu SOFTWARE_BUG V reject ['PARTS'] [] 8s  
+ok W4 SAME profile Honolulu MISCONFIGURATION V reject ['VERSION_ONLY', 'FACTS'] [] 8s  
+ok W4 SAME profile Honolulu TWO_CAUSES V reject ['VERSION_ONLY', 'PARTS', 'EACH_PART_ALONE', 'FACTS'] [] 8s  
+SAME ('W5', 'SAME server Karachi') {'SOFTWARE_BUG': ['OTHER_TIMES'], 'MISCONFIGURATION': ['OTHER_TIMES'], 'TWO_CAUSES': ['OTHER_TIMES']}
+SAME ('W5', 'SAME profile + week start') {'SOFTWARE_BUG': ['MINIMAL'], 'MISCONFIGURATION': ['MINIMAL'], 'TWO_CAUSES': ['MINIMAL']}
+SAME ('W5', 'SAME clean profile') {'SOFTWARE_BUG': ['VERDICT'], 'MISCONFIGURATION': 'ACCEPT', 'TWO_CAUSES': ['VERDICT']}
+SAME ('W2', 'SAME limit 4') {'SOFTWARE_BUG': ['VERDICT'], 'MISCONFIGURATION': ['VERDICT'], 'TWO_CAUSES': ['VERDICT']}
+SAME ('W2', 'SAME delete the card') {'SOFTWARE_BUG': ['DATA'], 'MISCONFIGURATION': ['DATA'], 'TWO_CAUSES': ['DATA']}
+SAME ('W2', 'SAME move + open card') {'SOFTWARE_BUG': ['MINIMAL'], 'MISCONFIGURATION': ['MINIMAL'], 'TWO_CAUSES': ['MINIMAL']}
+SAME ('W2', 'SAME column with a limit') {'SOFTWARE_BUG': ['MINIMAL'], 'MISCONFIGURATION': ['MINIMAL'], 'TWO_CAUSES': ['MINIMAL']}
+SAME ('W3', 'SAME identifier + position') {'SOFTWARE_BUG': ['VERDICT'], 'MISCONFIGURATION': ['VERDICT'], 'TWO_CAUSES': 'ACCEPT'}
+SAME ('W3', 'SAME identifier + colour + position') {'SOFTWARE_BUG': ['DATA'], 'MISCONFIGURATION': ['DATA'], 'TWO_CAUSES': ['DATA']}
+SAME ('W1', 'SAME limit 4') {'SOFTWARE_BUG': ['VERDICT'], 'MISCONFIGURATION': ['VERDICT'], 'TWO_CAUSES': ['VERDICT']}
+SAME ('W1', 'SAME 2.4.0') {'SOFTWARE_BUG': 'ACCEPT', 'MISCONFIGURATION': ['VERDICT'], 'TWO_CAUSES': ['VERDICT']}
+SAME ('W4', 'SAME server UTC') {'SOFTWARE_BUG': ['VERDICT'], 'MISCONFIGURATION': ['VERDICT'], 'TWO_CAUSES': ['VERDICT']}
+SAME ('W4', 'SAME 2.4.0') {'SOFTWARE_BUG': 'ACCEPT', 'MISCONFIGURATION': ['VERDICT'], 'TWO_CAUSES': ['VERDICT']}
+SAME ('W4', 'SAME profile Honolulu') {'SOFTWARE_BUG': ['VERDICT'], 'MISCONFIGURATION': ['VERDICT'], 'TWO_CAUSES': ['VERDICT']}
+Counter({('V', False): 38, ('H', False): 32, ('R', False): 11, ('P', True): 6, ('A', True): 6, ('V', True): 4, ('H', True): 1})

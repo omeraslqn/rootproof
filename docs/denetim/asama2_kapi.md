@@ -251,3 +251,48 @@ Kopyalara önce abonelik, paylaşım, tepki, ekip ve avatar eklendi. Sonra makul
 ## Doğrulanmayanlar
 - 633 testlik paketin tamamı yeniden koşulmadı (yalnız `test_gate.py`, 96 test); gerisi kayıttan okundu.
 - Tarayıcı ve gerçek kol önerileri denenmedi. "Bulunamadı", olanaksız demek değildir.
+
+---
+
+# Dördüncü denetim: müşteri gerçekleri (`FACTS`), commit 1aaea27 (25.12.2026, 15.55-17.00)
+
+**Durum: ARA KAYIT, karar verilmedi.** <private note removed> duruldu. Şu ana kadar **engelleyen bulgu yok**. Koşulmayan bölümler aşağıda; onlar için GEÇTİ denmiyor.
+Betikler ve çıktılar `runs/audit_stage2/gate/`. Aksi yazılmadıkça ÇALIŞTIRILDI. Kod değiştirilmedi. `docs/yeni_dunyalar/`, `runs/yeni_dunyalar/`, `src/worlds/heldout/` açılmadı. En çok 3 kopya hedeflendi; başka ajanların kopyaları ayrıca çalışıyordu.
+
+## Tamamlanan
+| Betik | Ne | Sonuç |
+|---|---|---|
+| `attack5.py` | Beş eski dünya, 140 öneri, her biri iki biçimde: gerçek 2.4.0 ile ve "yeni sürüm kusuru gidermiyor" benzetimiyle (280 karar) | 248 telafi eden veya yanlış öneri: **248 ret**. 28 doğru: 26 kabul, 2 ret (aşağıda). 4 yalnız bilgi: 2 kabul, 2 ret (`PRJ` yazıp sonra `WRF` yapan gereksiz adım, `MINIMAL`) |
+| `fake5.py` | Sahte uygulama, 17 durum | Hepsi beklendiği gibi: doğru + telafi eden ayar (tek veya iki istek), gerçeği olmayan ayar, okunamayan gerçek ret |
+| `attack4.py` yeniden | Üçüncü denetimin 98 kararı | 98'inde karar aynı; tek fark eklenen `FACTS` |
+| `shams5.py` | sınır 4 (Dünya 1), sunucu UTC (Dünya 4) | 3'er kez, 6/6 ret; kol yalnız `VERDICT` görüyor |
+| `faults5.py` | HTTP 500, okuma ve yazma, her deneme türünde | 110 arıza; yanlış kabul 0. Tek 500: karar değişmiyor. Kalıcı 500: `MEASUREMENT` |
+
+- **Yalnız `FACTS` ile duran** 23 karar var (ör. Dünya 5: EST, Cancun, Jamaica, Lima, Bogota; Dünya 3: `wrf` küçük harf + 2.4.0; benzetimde Dünya 4: UTC, GMT, Abidjan, Honolulu). Bu denetim olmasa kabul edilirlerdi.
+- **Kışın aynı, yazın farklı** dilimler ret. Yıl boyu aynı olanlar (Detroit, Nassau, Port-au-Prince, Indianapolis, US/Eastern, EST5EDT) kabul.
+- **Reddedilen 2 doğru öneri** kusur değil: yüzde kodlu yolu (`%67eneral`) uygulamanın kendisi reddediyor (`ACTIONS`). Aynı nedenle yüzde kodlu Bogota denemesi de kanıt sayılmaz.
+- Filtre metni: sabit tarih, 5 saat kaydırma, ek boşluk, başlık adı ve görünüm filtresi ret.
+- `faults5`'te "beklenmedik" görünen 6 satır kalıcılık ölçümünde (`recurs`, `lasting`). Tasarım gereği karar değişmez, kalıcılık "denenmedi" kalır (OKUNDU, `_with_durability`).
+- Matris `20261225T120845Z` ham kayıttan sayıldı: 128 karar, 34 kabul, 94 ret, 84 farklı öneri, 15 dosyanın hepsi tam. `code_sha256.txt` şimdiki kodla aynı.
+
+## Küçük
+- Var olmayan listeye bakan `.shown` gerçeği `"<absent>"` metnini uygun sayıyor (Dünya 3). Görünümü silmek yine reddedilir, çünkü silinen alanların gerçeği yok (OKUNDU). Yeni dünya yazarı için uyarı.
+
+## Kola sızma: gerçek kol, gerçek çalıştırıcı, betikli model
+`arm_leak.py`, `arm_leak2.py`: K4 ve K3b, gerçek kapı ve gerçek iz kodu. Model ve iz sunucusu yerel vekil; aldıkları her baytı saklıyor. Dünya 5, öneri Bogota (kapıda yalnız `FACTS` kalıyor). Beş gerçek türü: kendi, yok, okunamayan, hata veren, başka.
+- Model isteklerinde ve gönderilen izlerde `FACTS`, tuzak sözcük ve hata metni: **0**. Kol yalnız `VERDICT` görüyor.
+- K3b'de istekler beş türde de bayt bayt aynı. K4'te bazı koşular 9 baytta ayrıldı; bakılan ilk 3 fark kopyaya yazma anının saniyesi (`updated` 15:00:00 / 15:00:01), gerçekle ilgisiz. Uzunluk hep aynı.
+- `New_York` istemde geçiyor: `customer_facts` cümlesi ve betiğin kendi önerisi; tasarım gereği.
+- Yerel `events.jsonl` kapının kalan denetimini (`FACTS`) ve "gerçekler okunamadı" notunu tutuyor; kola veya ize gitmiyor.
+- İlk iki deneme denetçinin hatasıyla durdu: sahte anahtar "s" harfiydi ve sır temizleyici her "s"yi sildi. Ürün kusuru değil.
+
+## Koşulmayan
+- **Test dosyaları yarım:** `test_gate`, `test_gate_worlds`, `test_index_date_worlds`, `test_limit_worlds`, `test_failed_measurements` birlikte başlatıldı, süre bittiği için 119 geçen testten sonra denetçi durdurdu; o ana kadar kalan yok (`pytest_gate5.txt`). `test_world[date_a]` bu yüzden ayrıca doğrulanmadı.
+- Araç katmanında (deney sırasında) 500: denetçi ayrıca denemedi; `test_failed_measurements.py` bunu kapsıyor ama bitmedi.
+- Sızma denemesi yalnız Dünya 5'te; K4'ün ikinci önerisi `HYPOTHESIS` ile düştü, `FACTS`'e ulaşmadı. Dünya 2 ve 3'te denenmedi. İz gerçek Future AGI'ye gönderilmedi.
+- 903 testlik paket ve matris yeniden koşulmadı; kayıttan okundu.
+
+## Devam etmek için
+1. `.venv/bin/python -m pytest -q tests/test_gate.py tests/test_gate_worlds.py tests/test_index_date_worlds.py tests/test_limit_worlds.py tests/test_failed_measurements.py`
+2. `arm_leak.py` içinde dünyayı `W3` yapıp öneriyi `wrf` + 2.4.0 ile değiştir.
+3. İkisi temizse bu bölüme karar yaz.
