@@ -1,0 +1,26 @@
+Fri Dec 25 19:53:32 UTC 2026
+resolver 1.1.1.1
+34.54.117.255
+ns1.lander.d.parity.domains.
+ns2.lander.d.parity.domains.
+resolver 8.8.8.8
+203.161.32.252
+104.219.250.37
+ns2.lander.d.parity.domains.
+ns1.lander.d.parity.domains.
+parent zone
+; <<>> DiG 9.10.6 <<>> NS futureagi.com @a.gtld-servers.net +noall +authority
+futureagi.com.		172800	IN	NS	dns101.registrar-servers.com.
+futureagi.com.		172800	IN	NS	dns102.registrar-servers.com.
+whois
+   Updated Date: 2026-12-25T18:09:15Z
+   Registry Expiry Date: 2026-12-25T18:01:27Z
+   Name Server: DNS101.REGISTRAR-SERVERS.COM
+   Name Server: DNS102.REGISTRAR-SERVERS.COM
+Updated Date: 2025-11-25T06:30:28.89Z
+Name Server: dns101.registrar-servers.com
+Name Server: dns102.registrar-servers.com
+curl: (35) TLS connect error: error:00000000:lib(0):func(0):reason(0)
+203.161.32.252 https 000
+curl: (35) TLS connect error: error:00000000:lib(0):func(0):reason(0)
+104.219.250.37 https 000
