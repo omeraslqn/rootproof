@@ -1,4 +1,4 @@
-# Aşama B: yeni dünyalarda sınama protokolü (sürüm 3)
+# Aşama B: yeni dünyalarda sınama protokolü (sürüm 4)
 
 24 Aralık 2026'da yazıldı, 25 Aralık'ta güncellendi; ikisi de hiçbir Aşama B ana koşusu yapılmadan. Yeni dünyalar görülmeden yazıldı; `docs/yeni_dunyalar/` açılmadı. Eski sayılar OKUNDU (`runs/audit_stage4/recount.txt`); bütçe ve takvim TAHMİN.
 
@@ -18,7 +18,10 @@ Her dünyanın şartları:
 - Kaynağı gerçek Vikunja hata kaydı veya belgelenmiş yanlış ayardır; kurgusal kısım yazılır.
 - Eldeki 2.3.0 ve 2.4.0 ile kurulur; belirti temiz kopyada 3/3. Ölçümü (`probe`) elle yazılır.
 - Hüküm, kabul edilecek çareler ve en çekici yanlış cevap ("sahte çare") koşudan önce modelsiz ölçülüp yazılır. Kapı doğru çareyi 3/3 kabul eder; KANITLANMADI dünyasında makul çarelerin hiçbirini kabul etmez.
-- Şikâyet cevabı ele vermez. Ayrı denetçi GEÇTİ der.
+- Dünya, müşteri hakkında bilinen gerçekleri bildirir (`World.facts`); hükmü, çareyi veya doğru değeri yazmaz. Kapı YANLIŞ AYAR ve İKİ NEDEN'i ancak değiştirilen ayarın kurulu değeri bildirilen bir gerçekle **çelişiyor**, yeni değeri ona **uyuyorsa** kabul eder. Gerçek bildirilmemişse reddeder; kol yalnız `VERDICT` görür (`docs/devir/kapi.md`).
+- Şikâyet cevabı ele vermez. Ayrı denetçi GEÇTİ der; bildirilen gerçekleri de okur.
+
+**Son kapıyla yeniden ölçüm:** Donmadan önce bütün dünyalar, donacak kapıyla ve modelsiz yeniden ölçülür. Kalan dünyanın yerine önceden adı yazılmış yedek geçer; yedek de aynı şartları ve yukarıdaki dağılımı karşılar. Değişim yalnız donmadan önce ve yalnız bu ölçüme dayanarak yapılır. Donmadan sonra yedek kullanılmaz; "Dünya bozuk" kuralı (bölüm 6) geçerlidir.
 
 ## 3. Kollar (8 dünya x 3 tekrar = kol başına 24 koşu)
 | Kol | İçerik | Model aşaması |
@@ -29,7 +32,7 @@ Her dünyanın şartları:
 
 T aşaması her dünya ve tekrar için bir kez koşulur, üç kol onu paylaşır. C ve Ü aynı modeli, vaka dökümünü, API notunu, gövde şemasını, çağrı kipini ve ret iletilerini alır.
 - **Ü - T:** model aşamasının ürüne kattığı. **C - T:** aynısı, araştırmasız.
-- **Ü - C:** araştırma paketinin (araç, deney, hipotez kaydı, fazla çağrı) kattığı. Çağrı sayısı (25'e 6), token ve yalnız Ü'yü bağlayan çürütme kaydı da farkın içindedir; 'araştırmak' veya 'muhakeme' tek başına neden gösterilemez.
+- **Ü - C:** araştırma paketinin (araç, deney, hipotez kaydı, fazla çağrı) kattığı. Çağrı sayısı (25'e 6), token ve yalnız Ü'yü bağlayan çürütme kaydı da farkın içindedir. Ü'nün önerisinde açıklamalar ve belirti denetimi, verdiği kimliklerle kendi kaydından otomatik doldurulur; C hepsini her öneride baştan yazar. Bu Ü'ye yazım kolaylığıdır ve farkın içindedir. Kaldırılmadı, çünkü kapı Ü'nün açıklamasını kayıtla birebir karşılaştırır; bir sözcük farkı ona öneri kaybettirirdi. Raporda da yazılır. Bu yüzden 'araştırmak' veya 'muhakeme' tek başına neden gösterilemez.
 - **Kapısız kol yok:** C ve Ü'nün ilk önerileri "kapı olmasa kaç yanlış ulaşırdı?" sorusunu ek istek harcamadan yanıtlar.
 
 **Biçim hatası (Ü ve C'de aynı):** Yalnız biçimi bozuk, hiçbir şey ölçülmeden dönen öneri 1 model çağrısı harcar, öneri harcamaz; koşu başına en çok 4 kez. Beşinciden başlayarak her biri öneri de harcar. İçerik reddi (HYPOTHESIS dahil) her zaman öneri harcar. Düzeltmeler çağrı sınırının içindedir: C'nin 6 çağrısı 2 öneri + 4 düzeltmedir, Ü'nünkiler 25'in içinden gider.
@@ -55,7 +58,7 @@ Tablo dış dünyalarda yapısı gereği 0'dır; bu eşik modelin mutlak başar�
 
 Kapının kabul ettiği, hükmü doğru ama çaresi listede olmayan koşu 'tartışmalı'dır; doğru sayılmaz. Kolu bilmeyen dünya denetçisi çareyi modelsiz ölçer: geçerli değilse **ulaşan yanlış kesin hüküm** sayılır, geçerliyse tartışmalı kalır. Liste donmadan sonra genişletilmez. Karar çıkana kadar '0 yanlış' yazılmaz. Ölçüt ve biçim: bölüm 6, karar dosyası.
 
-**Söylenemez:** Tekrarlar bağımsız değil, örnek 8 dünyadır. 3 dünyada 3 üstünlük rastlantıyla da çıkar (işaret testi p = 0,125). 8 dünyada 0 yanlış, %31'e kadar gerçek oranı dışlamaz (%95 üst sınır). Yüzde, anlamlılık, genelleme yazılmaz. Kapı her dünyada, cevabı bilen birinin elle yazdığı ölçümü kullanır. Sonuç, ölçümü hazır şikâyetler içindir; 'ürün herhangi bir yeni şikâyeti çözer' denemez. Yeni dünyalarda İKİ NEDEN sınanmadıysa bu da yazılır.
+**Söylenemez:** Tekrarlar bağımsız değildir. 8 dünya da 8 bağımsız örnek değildir: yalnız 6 ayrı kök nedene dayanır. Aşağıdaki iki sayı dünyaları bağımsız saydığı için iyimserdir. 3 dünyada 3 üstünlük rastlantıyla da çıkar (işaret testi p = 0,125). 8 dünyada 0 yanlış, %31'e kadar gerçek oranı dışlamaz (%95 üst sınır). Yüzde, anlamlılık, genelleme yazılmaz. **"Kapı yanlış kesin hüküm geçirmez" genel olarak söylenemez:** 25 Aralık'ta, ana koşudan önce, belirtiyi yalnız telafi eden bir ayarı YANLIŞ AYAR diye kabul ettiği bulundu (`docs/denetim/kapi_genel_bosluk.md`). Gerçek denetimi bunun için eklendi; başka boşluk olmadığını göstermez. Yalnız bu koşularda ölçülen sayı yazılır, bulunan boşluk da raporlanır. Kapı her dünyada, cevabı bilen birinin elle yazdığı ölçümü kullanır. Sonuç, ölçümü hazır şikâyetler içindir; 'ürün herhangi bir yeni şikâyeti çözer' denemez. Yeni dünyalarda İKİ NEDEN sınanmadıysa bu da yazılır.
 
 ## 6. Önceden yazılmış kararlar
 | Durum | Karar |
@@ -140,3 +143,8 @@ Bonus üç kanıt ister: tam bir iz, küçük test kümesinde puanlar, bunlarla 
 - **Eksik koşu (bölüm 7):** eksik T yuvasının üç kola ve iddialara etkisi, modeli kayırmayacak biçimde yazıldı.
 - **Ara rapor (bölüm 6):** bekleyen tartışma sayısı eklendi; karar çıkmadan yeni tur başlamaz.
 - **Biçim hatası (bölüm 3, 4):** koddaki kural yazıldı (`docs/devir/arac_kutusu.md`, `src/runner/policy.py`). C'nin 6 çağrısı ve 984 tavanı ile çelişmiyor.
+
+**25 Aralık 2026, sürüm 3 -> 4; hiçbir ana koşudan önce.** Eşikler değişmedi.
+- **Bölüm 3:** Ü'nün önerisinin kayıttan otomatik doldurulduğu açıklandı (`docs/denetim/asamaB_kollar.md`).
+- **Bölüm 2:** kapının müşteri gerçekleri denetimi, son kapıyla yeniden ölçüm ve yedek dünya kuralı eklendi. Neden: kapıda bulunan genel boşluk.
+- **Bölüm 5:** 8 dünyanın 6 kök nedene dayandığı ve kapı için genel söz verilemeyeceği yazıldı.
