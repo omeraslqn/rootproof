@@ -48,7 +48,8 @@ from toolbox.leakscan import ROOT
 from toolbox.parsing import read_arguments
 
 from .batch import (
-    RESERVE_MARGIN, Refused, Settings, Slot, attempts, check_trace, load_arm, read_events,
+    RESERVE_MARGIN, Refused, Settings, Slot, attempts, blind_labels, blind_skip, check_trace,
+    is_routed, load_arm, read_events,
     refuse_probe_in_batch, run_batch, slots, trace_confirmed, trace_line, why_skip, worst_case,
 )
 from .llm import CountingClient
@@ -122,6 +123,13 @@ def _run(args, worlds) -> int:
     known = attempts(args.out)
     undone = [s for s in slots(arms, worlds, args.repeats)
               if not any(r["status"] == "completed" for r in known.get(s, []))]
+    if settings.router:
+        labels = blind_labels(arms, worlds, args.repeats)
+        print(f"{len(undone)} runs without a result" + "".join(
+            f"\n  {labels[s]}: {blind_skip(known.get(s, []), False)}" for s in undone))
+        print(f"{len(_unconfirmed(known))} traces not confirmed; look again with `runner traces`")
+        print(f"HTTP requests to the model today: {QuotaLedger(LEDGER).used_today()}")
+        return 75 if not quota_left else 1 if undone else 0
     print(f"{len(undone)} runs without a result" + "".join(
         f"\n  {s}: {why_skip(known.get(s, []), False) or 'run the same command again'}"
         for s in undone))
@@ -213,21 +221,33 @@ def _quota(args) -> int:
     return 0
 
 
+def _unconfirmed(known) -> list[dict]:
+    return [r for runs in known.values() for r in runs
+            if ((r["end"] or {}).get("trace") or {}).get("spans")
+            and not trace_confirmed(r["folder"])]
+
+
 def _traces(args) -> int:
-    """Look again for the traces that were not confirmed. Runs nothing."""
-    target, missing = trace_target(_environment()), 0
-    for run in (r for runs in attempts(args.out).values() for r in runs):
-        trace = (run["end"] or {}).get("trace") or {}
-        if not trace.get("spans") or trace_confirmed(run["folder"]):
-            continue
-        if trace["target"] != target.name:
-            print(f"{run['folder'].name}: sent to {trace['target']}, not to {target.name}")
+    """Look again for the traces that were not confirmed. Runs nothing. In a batch with
+    the router on no run is named, because only a hand-over leaves a trace."""
+    target, missing, blind = trace_target(_environment()), 0, is_routed(args.out)
+    problems = set()
+    for run in _unconfirmed(attempts(args.out)):
+        sent_to = run["end"]["trace"]["target"]
+        if sent_to != target.name:
+            problems.add(f"sent to {sent_to}, not to {target.name}")
+            if not blind:
+                print(f"{run['folder'].name}: sent to {sent_to}, not to {target.name}")
             missing += 1
             continue
         found = check_trace(run["folder"], target, timeout_s=15)
         missing += not found["confirmed"]
-        print(trace_line(run["folder"], found))
-    print(f"{missing} runs without a confirmed trace")
+        if not found["confirmed"]:
+            problems.add(str(found.get("last_error") or f"HTTP {found.get('last_status')}"))
+        if not blind:
+            print(trace_line(run["folder"], found))
+    print(f"{missing} runs without a confirmed trace"
+          + (f" ({', '.join(sorted(problems))})" if blind and problems else ""))
     return 1 if missing else 0
 
 

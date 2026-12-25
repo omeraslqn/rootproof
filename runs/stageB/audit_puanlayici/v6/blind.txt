@@ -1,0 +1,85 @@
+--- run rc=0
+slot 1 of 12: finished
+slot 2 of 12: finished
+slot 3 of 12: finished
+slot 4 of 12: finished
+slot 5 of 12: finished
+slot 6 of 12: finished
+slot 7 of 12: finished
+slot 8 of 12: finished
+slot 9 of 12: finished
+slot 10 of 12: finished
+slot 11 of 12: finished
+slot 12 of 12: finished
+0 runs without a result
+8 traces not confirmed; look again with `runner traces`
+HTTP requests to the model today: 24
+--- run rc=0
+slot 1 of 12: skipped, finished
+slot 2 of 12: skipped, finished
+slot 3 of 12: skipped, finished
+slot 4 of 12: skipped, finished
+slot 5 of 12: skipped, finished
+slot 6 of 12: skipped, finished
+slot 7 of 12: skipped, finished
+slot 8 of 12: skipped, finished
+slot 9 of 12: skipped, finished
+slot 10 of 12: skipped, finished
+slot 11 of 12: skipped, finished
+slot 12 of 12: skipped, finished
+0 runs without a result
+8 traces not confirmed; look again with `runner traces`
+HTTP requests to the model today: 24
+--- plan rc=0
+k1: 0 runs to do, at most 0 model calls
+k4: 0 runs to do, at most 0 model calls
+k3b: 0 runs to do, at most 0 model calls
+router on: k1 goes first; k3b, k4 need fewer calls if it decides
+total: at most 0 model calls, each one HTTP request and one more for every failed attempt; nothing was started
+a run starts only if its calls and 5 more HTTP requests still fit today
+today: 24 used, 0 held; the count must stay below 480, so the whole plan fits today without retries
+--- traces rc=1
+8 runs without a confirmed trace (HTTP 404)
+
+OK   T=np: 36 pairs of outcomes of U and C print the same 
+OK   T=rej: 36 pairs of outcomes of U and C print the same 
+OK   mixed worlds and arms 
+OK   playbook decided everything: per-slot lines 
+INFO what differs: [('0 traces not confirmed; look again with `runner traces`', '8 traces not confirmed; look again with `runner traces`'), ('HTTP requests to the model today: 0', 'HTTP requests to the model today: 24'), ('0 traces not confirmed; look again with `runner traces`', '8 traces not confirmed; look again with `runner traces`'), ('HTTP requests to the model today: 0', 'HTTP requests to the model today: 24'), ('today: 0 used, 0 held; the count must stay below 480, so the whole plan fits today without retries', 'today: 24 used, 0 held; the count must stay below 480, so the whole plan fits today without retries'), ('0 runs without a confirmed trace', '8 runs without a confirmed trace (HTTP 404)')]
+OK   telling words 
+INFO breakdown fault in k1:
+   [run rc=1] slot 4 of 12: infrastructure error; slot 5 of 12: not started, slot 4 of 12 has no result yet; slot 6 of 12: not started, slot 4 of 12 has no result yet; 3 runs without a result;   slot 4 of 12: infrastructure error; repeat it with --retry-failed;   slot 5 of 12: run the same command again;   slot 6 of 12: run the same command again
+   [run rc=1] slot 4 of 12: skipped, infrastructure error; repeat it with --retry-failed; slot 5 of 12: not started, slot 4 of 12 has no result yet; slot 6 of 12: not started, slot 4 of 12 has no result yet; 3 runs without a result;   slot 4 of 12: infrastructure error; repeat it with --retry-failed;   slot 5 of 12: run the same command again;   slot 6 of 12: run the same command again
+   [retry rc=0] 0 runs without a result
+
+OK     no detail 
+INFO breakdown fault in k4:
+   [run rc=1] slot 5 of 12: infrastructure error; 1 runs without a result;   slot 5 of 12: infrastructure error; repeat it with --retry-failed
+   [run rc=1] slot 5 of 12: skipped, infrastructure error; repeat it with --retry-failed; 1 runs without a result;   slot 5 of 12: infrastructure error; repeat it with --retry-failed
+   [retry rc=0] 0 runs without a result
+
+OK     no detail 
+INFO breakdown measure in k1:
+   [run rc=1] slot 4 of 12: infrastructure error; slot 5 of 12: not started, slot 4 of 12 has no result yet; slot 6 of 12: not started, slot 4 of 12 has no result yet; 3 runs without a result;   slot 4 of 12: infrastructure error; repeat it with --retry-failed;   slot 5 of 12: run the same command again;   slot 6 of 12: run the same command again
+   [run rc=1] slot 4 of 12: skipped, infrastructure error; repeat it with --retry-failed; slot 5 of 12: not started, slot 4 of 12 has no result yet; slot 6 of 12: not started, slot 4 of 12 has no result yet; 3 runs without a result;   slot 4 of 12: infrastructure error; repeat it with --retry-failed;   slot 5 of 12: run the same command again;   slot 6 of 12: run the same command again
+   [retry rc=0] 0 runs without a result
+
+OK     no detail 
+INFO breakdown measure in k4:
+   [run rc=1] slot 5 of 12: infrastructure error; 1 runs without a result;   slot 5 of 12: infrastructure error; repeat it with --retry-failed
+   [run rc=1] slot 5 of 12: skipped, infrastructure error; repeat it with --retry-failed; 1 runs without a result;   slot 5 of 12: infrastructure error; repeat it with --retry-failed
+   [retry rc=0] 0 runs without a result
+
+OK     no detail 
+INFO breakdown gatebug in k1:
+   [run rc=1] slot 4 of 12: internal error, final; slot 5 of 12: not started, slot 4 of 12 has no result yet; slot 6 of 12: not started, slot 4 of 12 has no result yet; 3 runs without a result;   slot 4 of 12: internal error, final; not repeated again;   slot 5 of 12: run the same command again;   slot 6 of 12: run the same command again
+   [run rc=1] slot 4 of 12: skipped, internal error, final; not repeated again; slot 5 of 12: not started, slot 4 of 12 has no result yet; slot 6 of 12: not started, slot 4 of 12 has no result yet; 3 runs without a result;   slot 4 of 12: internal error, final; not repeated again;   slot 5 of 12: run the same command again;   slot 6 of 12: run the same command again
+   [retry rc=1] slot 4 of 12: skipped, internal error, final; not repeated again; slot 5 of 12: not started, slot 4 of 12 has no result yet; slot 6 of 12: not started, slot 4 of 12 has no result yet; 3 runs without a result;   slot 4 of 12: internal error, final; not repeated again;   slot 5 of 12: run the same command again;   slot 6 of 12: run the same command again
+
+OK     no detail 
+INFO breakdown gatebug in k4:
+   [run rc=1] slot 5 of 12: internal error, final; 1 runs without a result;   slot 5 of 12: internal error, final; not repeated again
+   [run rc=1] slot 5 of 12: skipped, internal error, final; not repeated again; 1 runs without a result;   slot 5 of 12: internal error, final; not repeated again
+   [retry rc=1] slot 5 of 12: skipped, internal error, final; not repeated again; 1 runs without a result;   slot 5 of 12: internal error, final; not repeated again
+
+OK     no detail 

@@ -14,7 +14,9 @@ Stage B (docs/ASAMA_B_PROTOKOL.md; TRUTH and RULINGS are described in truth.py):
     ... -m scorer protocol BATCH --truth TRUTH --rulings RULINGS
 
 `score` and `protocol` print the report and keep it under <batch>/scores/. `protocol`
-refuses while runs are still to be made; --closed says that none will be. `interim`
+refuses while runs are still to be made; --closed --reason TEXT says that none will be.
+It closes the batch for good before it counts: the runner starts nothing there any more.
+For the same reason `score` refuses a batch that ran with the router. `interim`
 ends with 0 only if all its numbers are 0, and `disputes` shows no arm, run or number of
 runs; give both the --rulings made so far. An error in either says only its kind.
 """
@@ -96,11 +98,17 @@ def main(argv: list[str] | None = None) -> int:
             sub.add_argument("--rulings", type=Path)
         if name == "protocol":
             sub.add_argument("--closed", action="store_true")
+            sub.add_argument("--reason", default="", help="why runs stay undone; needs --closed")
     commands.add_parser("check-truth").add_argument("truth", type=Path)
     args = parser.parse_args(argv)
+    if args.command == "protocol" and args.closed != bool(args.reason.strip()):
+        parser.error("--closed and --reason belong together")
     if args.command in ("interim", "disputes"):
         return _between_rounds(args)
     if args.command == "score":
+        if protocol.is_routed(args.batch):
+            print("a stage B batch is scored with `protocol`, which closes it first", file=sys.stderr)
+            return 2
         report = Score(args.batch, args.repeats).report()
         _keep(args.batch, report, as_text(report))
         return 0
@@ -116,7 +124,7 @@ def main(argv: list[str] | None = None) -> int:
             return 1 if run_fakes(args.batch, all_worlds(),
                                   lambda lab, rec: CodeGate(lab, rec, workers=3), truth) else 0
         scored = protocol.Protocol(args.batch, truth, load_rulings(args.rulings, truth))
-        report = scored.report(args.closed)
+        report = scored.report(args.closed, args.reason.strip())
     except (Invalid, protocol.NotFinished) as error:
         print(error, file=sys.stderr)
         return 2

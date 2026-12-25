@@ -1,0 +1,53 @@
+INFO interim 0 'wrong firm verdicts: 0\naccepted fakes: 0\ndisputed remedies awaiting a ruling: 0\n' ''
+OK   interim on an open batch: no marker, no scores | got (False, False) | want (False, False)
+INFO disputes 0 '{}\n' ''
+OK   disputes on an open batch: no marker, no scores | got (False, False) | want (False, False)
+INFO protocol 2 '' '3 runs are still to be made; until then only `interim` may be used\n'
+OK   protocol on an open batch: no marker, no scores | got (False, False) | want (False, False)
+INFO score 2 '' 'a stage B batch is scored with `protocol`, which closes it first\n'
+OK   score on an open batch: no marker, no scores | got (False, False) | want (False, False)
+OK   protocol ('--closed',) | got ('exit 2', False) | want ('exit 2', False)
+OK   protocol ('--reason', 'x') | got ('exit 2', False) | want ('exit 2', False)
+OK   protocol ('--closed', '--reason', ' ') | got ('exit 2', False) | want ('exit 2', False)
+OK   folder not writable: nothing shown | got ('RAISED PermissionError', '', False) | want ('RAISED PermissionError', '', False)
+OK   marker before the first count | got (0, True, 'out of time') | want (0, True, 'out of time')
+INFO claims:
+   The worlds rest on 3 separate root causes: c-one, c-three, c-two.
+   Closed at 2026-12-25T12:14:34+00:00 (out of time); nothing runs here any more.
+   - [MET] claim "the model adds value to the playbook": holds; wrong firm verdicts that reached the user, all arms: 0 (all worlds: 17 - 0 = 17 MET; U ahead by 2 or more in ['case-b1', 'case-b2', 'case-m1', 'case-m2', 'case-t1', 'case-in'] (3 root causes: c-one, c-three, c-two))
+   - [NO CLAIM] claim "the research package is better than the short arm": does not hold; wrong firm verdicts that reached the user, all arms: 0 (all worlds: 17 - 0 = 17 MET; U ahead by 2 or more in ['case-b1', 'case-b2', 'case-m1', 'case-m2', 'case-t1', 'case-in'] (3 root causes: c-one, c-three, c-two); 1 runs of C are missing; nobody recorded whether C's actions had full bodies in the pilot)
+OK   interim after the closing | got 0 | want 0
+OK   disputes after the closing | got 0 | want 0
+OK   score after the closing | got 2 | want 2
+OK   first closing stands | got {
+ "closed_at": "2026-12-25T12:14:34+00:00",
+ "reason": "out of time",
+ "missing": [
+  "k1_case-m2_r3",
+  "k4_case-m2_r3",
+  "k3b_case-m2_r3"
+ ]
+} | want {
+ "closed_at": "2026-12-25T12:14:34+00:00",
+ "reason": "out of time",
+ "missing": [
+  "k1_case-m2_r3",
+  "k4_case-m2_r3",
+  "k3b_case-m2_r3"
+ ]
+}
+OK   slot filled by hand afterwards | got ('RAISED ValueError', '') | want ('RAISED ValueError', '')
+OK   open batch runs | got ('ran', 1) | want ('ran', 1)
+OK   close the real batch | got 0 | want 0
+OK   closed: run | got ('Refused', 1) | want ('Refused', 1)
+OK   closed: retry | got ('Refused', 1) | want ('Refused', 1)
+OK   closed: fill r2, r3 | got ('Refused', 1) | want ('Refused', 1)
+OK   closed: model arms | got ('Refused', 1) | want ('Refused', 1)
+OK   copy of the closed batch | got ('Refused', 1) | want ('Refused', 1)
+OK   closed batch renamed | got ('Refused', 1) | want ('Refused', 1)
+OK   runner plan on a closed batch | got (1, True) | want (1, True)
+OK   runner probe-k4 on a closed batch | got (1, True) | want (1, True)
+OK   runner run command on a closed batch | got (1, True) | want (1, True)
+NOTE copy made before the closing, then run on: ('ran', 3)
+NOTE totals read from a copy: 0 | marker in the original: False
+NOTE half-written marker: runner raises JSONDecodeError runs: 1

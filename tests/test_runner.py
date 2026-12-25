@@ -1033,6 +1033,113 @@ def test_without_the_router_the_model_stage_starts_directly(batch):
         _routed("k4", arms)(batch, repeats=2)
 
 
+# --- what the console shows of a batch with the router -----------------------------------
+
+TELLING = ("SOFTWARE_BUG", "MISCONFIGURATION", "TWO_CAUSES", "NOT_PROVEN", "accept", "reject",
+           "decided", "proposal", "experiment", "k1_", "k4_", "k3b_", "batch/", "seconds", " in ")
+
+
+@pytest.fixture
+def console(tmp_path, model, monkeypatch, capsys):
+    """Runs the real commands on stand-in arms; returns what they print and the records."""
+    def go(name, playbook, accept, model_arm=one_call, commands=("run", "plan", "traces"),
+           repeats=2, console_count=0):
+        out, clock = tmp_path / name / "batch", FakeClock()
+        ledger = QuotaLedger(tmp_path / name / "q.jsonl", clock, clock.sleep)
+        ledger.set_console_count(console_count, "test")
+        arms = {"k1": playbook, "k4": model_arm, "k3b": model_arm}
+        settings = Settings(
+            out, lambda lab, record: FakeGate(accept), lambda run, cap, log: CountingClient(
+                "local", base_url=model.url, log_path=log, ledger=ledger, run=run, cap=cap),
+            ledger, None, MODEL, all_arms={n: Arm(n, r, {}, "s") for n, r in arms.items()})
+        monkeypatch.setattr("runner.llm.JITTER", (1.0, 1.0))
+        monkeypatch.setattr("runner.__main__._environment", dict)
+        monkeypatch.setattr("runner.__main__._settings", lambda *_: settings)
+        monkeypatch.setattr("runner.__main__.load_arm", settings.all_arms.get)
+        monkeypatch.setattr("runner.__main__.QuotaLedger", lambda path: ledger)
+        monkeypatch.setattr("runner.__main__.trace_target", lambda env: SimpleNamespace(name="none"))
+        monkeypatch.setattr("runner.__main__.check_trace", lambda *_, **__: {
+            "confirmed": False, "target": "none", "last_status": 404})
+        shown = {}
+        for command in commands:
+            words = [command, "--out", str(out)]
+            if command != "traces":
+                words += ["--arms", "k1", "k4", "k3b", "--cases", CASE, "--repeats", str(repeats)]
+            if command == "run":
+                words.append("--no-trace-server")
+            capsys.readouterr()
+            shown[command] = (main(words), *capsys.readouterr())
+        return shown, attempts(out)
+
+    return go
+
+
+def verdicts(known):
+    return [r["end"]["verdict"] for runs in known.values() for r in runs]
+
+
+def test_batches_that_differ_only_in_verdicts_look_the_same(console):
+    accepted, one = console("one", unproven, True)
+    rejected, two = console("two", unproven, False)
+    assert set(verdicts(one)) != set(verdicts(two)) and len(verdicts(one)) == len(verdicts(two)) == 6
+    assert accepted == rejected
+    code, text, errors = accepted["run"]
+    assert (code, errors) == (0, "") and text.splitlines() == [
+        *(f"slot {n} of 6: finished" for n in range(1, 7)), "0 runs without a result",
+        "4 traces not confirmed; look again with `runner traces`",
+        "HTTP requests to the model today: 4"]
+    assert accepted["traces"][1] == "4 runs without a confirmed trace (HTTP 404)\n"
+    assert not [w for shown in accepted.values() for w in TELLING
+                if any(w in line for line in shown[1].splitlines() if "router on" not in line)]
+
+
+def test_no_slot_shows_whether_the_playbook_decided_it(console):
+    """Only the sums for the whole batch differ: requests and traces."""
+    decided, _ = console("one", firm, True)
+    handed_over, _ = console("two", firm, False)
+    lines = [[x for x in shown["run"][1].splitlines() if x.startswith("slot")]
+             for shown in (decided, handed_over)]
+    assert lines[0] == lines[1] and len(lines[0]) == 6
+    assert decided["plan"][1].splitlines()[:4] == handed_over["plan"][1].splitlines()[:4]
+
+
+def test_breakdowns_are_still_noticed(console, model):
+    def broken(case, tools, llm):
+        raise tools._abort("gate_measurement", "secret detail")
+
+    shown, _ = console("one", broken, True, commands=("run", "run"))
+    code, text, _ = shown["run"]
+    assert code == 1 and "secret" not in text and "gate" not in text and "6 runs without" in text
+    assert "slot 1 of 6: skipped, infrastructure error; repeat it with --retry-failed" in text
+    assert "slot 2 of 6: not started, slot 1 of 6 has no result yet" in text
+    model.replies = [(200, "ok"), (429, "quota")]
+    shown, known = console("two", unproven, True, commands=("run",))
+    code, text, _ = shown["run"]
+    assert code == 75 and "slot 3 of 6: quota stop" in text
+    assert "slot 5 of 6: not started, quota or model service" in text
+    assert "slot 4 of 6: finished" in text  # the playbook needs no quota
+
+
+def test_after_a_quota_stop_no_decided_slot_goes_on(console):
+    """Else the slots that still finish would be the ones the playbook decided."""
+    turns = iter([False, True])
+
+    def playbook(case, tools, llm):
+        tools.propose_verdict(PROPOSAL if next(turns) else Proposal(Verdict.NOT_PROVEN))
+
+    shown, known = console("one", playbook, True, commands=("run",), console_count=479)
+    assert "slot 2 of 6: not started, quota stop" in shown["run"][1]
+    assert all(f"slot {n} of 6: not started, quota or model service" in shown["run"][1]
+               for n in (3, 5, 6))
+    assert {str(s) for s in known} == {f"k1_{CASE}_r1", f"k1_{CASE}_r2"}
+
+
+def test_without_the_router_the_console_is_as_before(batch):
+    said = []
+    batch("k3", one_call, say=said.append)
+    assert any("completed SOFTWARE_BUG" in line for line in said)
+
+
 def test_a_whole_run_with_the_real_gate(batch):
     _, (run,) = batch("dummy", dummy_arm.run, gate=lambda lab, rec: CodeGate(lab, rec, workers=3))
     events = read_record(run["folder"] / "events.jsonl")

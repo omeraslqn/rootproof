@@ -1,0 +1,6 @@
+printed by the runner:
+   k1_case-rbyo_r1: completed SOFTWARE_BUG in 9.4s (0 model calls, 0 HTTP requests) OUT/k1_case-rbyo_r1_20261225T121456091149Z
+   k3b_case-rbyo_r1: decided by the playbook, SOFTWARE_BUG OUT/k3b_case-rbyo_r1_20261225T121505530425Z
+   k4_case-rbyo_r1: decided by the playbook, SOFTWARE_BUG OUT/k4_case-rbyo_r1_20261225T121505573967Z
+interim: {'wrong firm verdicts': 0, 'accepted fakes': 0, 'disputed remedies awaiting a ruling': 0} | marker: False
+definite verdicts printed: {'k1': 1, 'k3b': 1, 'k4': 1} | right per arm by the scorer: {'T': 1, 'C': 1, 'U': 1}

@@ -1,4 +1,4 @@
-"""Score a stage B batch as docs/ASAMA_B_PROTOKOL.md (version 3) says.
+"""Score a stage B batch as docs/ASAMA_B_PROTOKOL.md (version 5) says.
 
 The three arms of a slot (world and repeat) share one playbook run:
 
@@ -19,13 +19,17 @@ import json
 from collections import Counter
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from itertools import groupby
 from pathlib import Path
 from typing import Any
 
 from core.record import to_json
 from core.types import Action, ActionKind, Tag
-from runner.batch import INFRASTRUCTURE, Slot, attempts, engine_sha256, read_events, slots, why_skip
+from runner.batch import (
+    CLOSED, INFRASTRUCTURE, Slot, attempts, batch_lock, closing, engine_sha256, is_routed,
+    read_events, slots, why_skip,
+)
 from runner.policy import PLAYBOOK, POLICIES
 
 from .fakes import FAKES, REPEATS as FAKE_REPEATS, world_fake
@@ -131,8 +135,7 @@ class Protocol:
                  allow_fake_gate: bool = False) -> None:
         self.batch, self.truth, self.rulings = batch, truth, rulings
         self.allow_fake_gate, self.warnings = allow_fake_gate, []
-        frozen = batch / "frozen.json"
-        if not frozen.exists() or not json.loads(frozen.read_text(encoding="utf-8")).get("router"):
+        if not is_routed(batch):
             raise ValueError("this batch did not run with the router on")
         self.records = attempts(batch)
         names = (PLAYBOOK, *MODEL_ARMS.values())
@@ -367,16 +370,25 @@ class Protocol:
     def right_by_world(self, arm: str, cases: Iterable[str]) -> dict[str, int]:
         return {c: sum(o.kind == RIGHT for o in self.outcomes(arm, [c])) for c in cases}
 
+    def ahead(self, a: str, b: str, without: Iterable[str] = ()) -> list[str]:
+        """Worlds with a firm answer in which a has at least WORLD_LEAD more right runs."""
+        cases = self._cases(True, without)
+        left, right = self.right_by_world(a, cases), self.right_by_world(b, cases)
+        return [c for c in cases if left[c] - right[c] >= WORLD_LEAD]
+
+    def _with_causes(self, cases: list[str]) -> str:
+        causes = sorted({self.truth[c]["root_cause"] for c in cases})
+        return f"{cases} ({len(causes)} root causes: {', '.join(causes)})" if cases else "no world"
+
     def compare(self, a: str, b: str, need: Lead | None, without: Iterable[str] = ()) -> Number:
         cases = self._cases(True, without)
         left, right = self.right_by_world(a, cases), self.right_by_world(b, cases)
-        lead = {c: left[c] - right[c] for c in cases}
-        total = sum(lead.values())
-        ahead = [c for c in cases if lead[c] >= WORLD_LEAD]
-        behind = [c for c in cases if lead[c] <= -WORLD_LEAD]
+        total = sum(left.values()) - sum(right.values())
+        ahead, behind = self.ahead(a, b, without), self.ahead(b, a, without)
         others = [c for c in ahead if self.truth[c]["verdict"] in OTHER_CAUSE]
         gone = {arm: sum(o.kind == MISSING for o in self.outcomes(arm, cases)) for arm in (a, b)}
-        note = (f"missing, counted as not right: {gone}; {a} ahead by {WORLD_LEAD} or more in {ahead}, {b} in {behind}; "
+        note = (f"missing, counted as not right: {gone}; {a} ahead by {WORLD_LEAD} or more in "
+                f"{self._with_causes(ahead)}, {b} in {self._with_causes(behind)}; "
                 f"MISCONFIGURATION or TWO_CAUSES among the first: {others}")
         status = None
         if need:
@@ -404,6 +416,9 @@ class Protocol:
             only_c.append("nobody recorded whether C's actions had full bodies in the pilot")
         elif not pilot["met"]:
             only_c.append("C's actions lacked bodies in the pilot")
+        wrong, waiting = len(self.wrong()), len(self.undecided())
+        beside = f"; wrong firm verdicts that reached the user, all arms: {wrong}" + (
+            f", {waiting} disputed remedies await a ruling" if waiting else "")
         rows = []
         for title, a, b, need, reasons in (
                 ("the model adds value to the playbook", "U", "T", MODEL_ADDS_VALUE, void),
@@ -413,10 +428,12 @@ class Protocol:
             if broken:
                 counts.append(self.compare(a, b, need, broken))
             passed = all(n.status == MET for n in counts)
-            words = [f"{name}: {n.value} {n.status}"
-                     for name, n in zip(("all worlds", f"without {broken}"), counts)]
-            rows.append(Number(f'claim "{title}"', "holds" if passed and not reasons else
-                               "does not hold", None, gone if b == "C" else [],
+            words = [f"{name}: {n.value} {n.status}; {a} ahead by {WORLD_LEAD} or more in "
+                     f"{self._with_causes(self.ahead(a, b, without))}"
+                     for (name, without), n in zip(
+                         (("all worlds", ()), (f"without {broken}", broken)), counts)]
+            rows.append(Number(f'claim "{title}"', ("holds" if passed and not reasons else
+                               "does not hold") + beside, None, gone if b == "C" else [],
                                NO_CLAIM if reasons else MET if passed else NOT_MET,
                                "; ".join(words + reasons)))
         return rows
@@ -509,6 +526,27 @@ class Protocol:
         return [Number(f"first proposal of the model, before the gate: {kind}", len(at), total, at)
                 for kind, at in found.items()]
 
+    def _close(self, reason: str) -> dict[str, Any]:
+        """Mark the batch before any right verdict is shown (section 7). From then on the
+        runner starts nothing in it, and the first closing stands."""
+        with batch_lock(self.batch):
+            now = attempts(self.batch)
+            if {s: [(r["folder"], r["status"]) for r in runs] for s, runs in now.items()} != \
+                    {s: [(r["folder"], r["status"]) for r in runs] for s, runs in self.records.items()}:
+                raise NotFinished("the batch changed while it was read; try again")
+            if any(r["status"] == "running" for runs in now.values() for r in runs):
+                raise NotFinished("a run is going on; the batch cannot be closed now")
+            missing = [str(s) for s in self.wanted if self._counted(s) is None]
+            if (found := closing(self.batch)) is None:
+                found = {"closed_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                         "reason": reason, "missing": missing}
+                with open(self.batch / CLOSED, "x", encoding="utf-8") as file:
+                    json.dump(found, file, indent=1)
+        if found["missing"] != missing:
+            raise ValueError("the missing runs are not those of the closing: "
+                             f"{sorted(set(found['missing']) ^ set(missing))}")
+        return found
+
     def _table(self, without: list[str]) -> dict[str, Any]:
         def rows(firm: bool) -> dict[str, Any]:
             return {c: {"verdict": self.truth[c]["verdict"],
@@ -522,12 +560,14 @@ class Protocol:
                 "differences": [vars(self.compare(*pair, None, without))
                                 for pair in (("U", "T"), ("U", "C"), ("C", "T"))]}
 
-    def report(self, closed: bool = False) -> dict[str, Any]:
-        """closed: no further run will be made, so what is open now is missing."""
+    def report(self, closed: bool = False, reason: str = "") -> dict[str, Any]:
+        """closed: no further run will be made, so what is open now is missing. Either way
+        the batch is closed for good before anything is counted."""
         waiting = self.open_slots()
         if waiting and not closed:
             raise NotFinished(f"{len(waiting)} runs are still to be made; until then only "
                               "`interim` may be used")
+        end = self._close((reason or "no reason given") if waiting else "all runs were made")
         broken = self.rulings["broken_worlds"]
         tables = {"all worlds": self._table([])}
         if broken:
@@ -539,13 +579,16 @@ class Protocol:
                                        "ruling": self.rulings["disputed"].get(name)})
             disputed[name]["at"].append(claim.where)
         notes = [f"{len(self.truth)} worlds x {REPEATS} repeats; repeats are not independent samples."]
+        causes = {w["root_cause"] for w in self.truth.values()}
+        notes += [f"The worlds rest on {len(causes)} separate root causes: {', '.join(sorted(causes))}.",
+                  f"Closed at {end['closed_at']} ({end['reason']}); nothing runs here any more."]
         if waiting:
             notes.append(f"{len(waiting)} runs were never finished and count as missing.")
         if not any(w["verdict"] == "TWO_CAUSES" for w in self.truth.values()):
             notes.append("No new world has two causes, so that verdict was not tested here.")
         notes += [f"{c} was declared broken: {one['reason']}" for c, one in broken.items()]
         unknown = self.rulings["disputed"].keys() - disputed.keys()
-        return {"batch": str(self.batch), "notes": notes,
+        return {"batch": str(self.batch), "closing": end, "notes": notes,
                 "warnings": self.warnings + [f"ruling {i} fits no disputed remedy"
                                              for i in sorted(unknown)],
                 "criteria": [vars(n) for n in self.criteria()],

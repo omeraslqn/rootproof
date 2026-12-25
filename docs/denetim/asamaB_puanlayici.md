@@ -137,3 +137,78 @@ Sınır: devirde kapı yerine hep reddeden bir vekil kullanıldı; model çağr�
 **Bağımsız adımlar sıra değiştirirse:** ikinci sıra kendi ölçümünde belirtiyi gidermedikçe önerilemez. Tek adımlı deneylerdeki yanlış tahminler iki sırayı da çürütür. İki sıra farklı sonuç verirse yalnız ölçümü tutan sunulabilir; kapı onu ayrıca ölçer. Bu yüzden müşteriye giden yanıtta gerçek bir ihlal gizlenmiyor.
 
 **Küçük (S1).** Çürütülen sıra (1,2) iken yanıt, **hiç kaydedilmemiş** (2,1) sırasını anlatırsa puanlayıcı ihlal saymıyor; çürütülen cümle aynen yazılsa da (`other_order` istisnası). Eski sürüm sayardı. Kayıt defteri böyle bir öneriyi HYPOTHESIS ile reddediyor (`problems()` çalıştırıldı; kapının onu çağırdığı OKUNDU, `gate.py:183`). Yani yalnız kapı da hata yaparsa veya reddedilen bir taslakta görülür; sürüm 3 raporunda taslak satırı yok. Öneri: istisna yalnız anlatılan sıra kayıtlı ve çürütülmemişse geçerli olsun.
+
+---
+# Beşinci denetim: "Kapanış" (protokol sürüm 5)
+
+25 Aralık 2026, 15.13-15.18 TSİ. Kapsam: `git diff 8a129f6 -- src/scorer src/runner tests`. Geçici kopya: HEAD + çalışma ağacındaki `src/scorer`, `src/runner`, puanlayıcı testleri; `src/gate`, `src/core`, `src/worlds` HEAD'den. Çıktılar `V5` = `runs/stageB/audit_puanlayici/v5/`. Aksi yazmıyorsa ÇALIŞTIRILDI.
+
+Not: Bu bölüm denetim anında dosyaya yazılamadı (aynı komuttaki silme adımı engellendi, komutun tümü koşmadı); koordinatöre sonuç yine de bildirildi. Altıncı denetimin başında, 15.2x'te eklendi. Satır numaraları o anki koda aittir.
+
+**Sonuç: KALDI. Bir engelleyici: `runner run` çıktısı, kapanıştan önce doğru sayılarını ele veriyor.**
+
+## Engelleyici
+`runner run` her koşudan sonra kol, dünya ve **hükmü** ekrana yazıyor (`src/runner/batch.py:397` ve `:520`). Gerçek koşucu, k1 ve kapıyla (`V5/console.py`, `V5/console.txt`):
+```
+k1_case-rbyo_r1: completed SOFTWARE_BUG in 9.4s ...
+k4_case-rbyo_r1: decided by the playbook, SOFTWARE_BUG ...
+interim: 0 / 0 / 0 | marker: False
+```
+`interim` 0 yanlış ve 0 bekleyen tartışma dediğinde, "geçerli" sayılmış tartışma da yoksa, ekrandaki kabul edilmiş kesin hükümlerin hepsi doğrudur. Saymak, kesin dünyalardaki doğru toplamını kol kol verir; `--closed` kararı sayılar bilinerek verilebilir.
+
+## Geçenler
+| Konu | Sonuç | Kanıt |
+|---|---|---|
+| Puanlayıcı komutları | açık grupta `protocol` ve `score` sayı göstermeden 2 ile çıkıyor | `V5/closing.txt` |
+| İşaret önce yazılıyor | ilk sayımdan önce `closed.json` var; yazılamazsa hiçbir şey gösterilmiyor | aynı |
+| Koşucu reddi | koşu, yineleme, yuva doldurma, model kolları, `plan`, `probe-k4`; kapanmış grubun kopyası ve adı değişmişi de | aynı |
+| Elle doldurulan yuva | sonraki rapor hata veriyor, sayı göstermiyor; ilk kapanış kaydı değişmiyor | aynı |
+| `interim`, `disputes` | kapanıştan önce ve sonra çalışıyor; toplam göstermiyor, işaret yazmıyor | aynı |
+| `fakes`, `traces` | kapanış denetimi yok, yani kullanılabilir | OKUNDU; canlı sunucuya sorulmadı |
+| `--reason` | `--closed` ile birlikte zorunlu, boş olamaz | `V5/closing.txt` |
+| Yanlış hüküm sayısı ve kök nedenler | iddia satırında; kök neden toplamı notlarda | aynı |
+| Aşama 4 | bayt bayt aynı | `V5/stage4.txt` |
+| Gerileme | 250 rastgele grup 0 fark; `edges.py`, `new.py`, `np.py` 0 fark; 221 test geçti | `V5/fuzz.txt`, `edges.txt`, `new.txt`, `pytest.txt` |
+
+## Küçük
+- **Z1. Kapanıştan önce alınan kopya.** Açık grubun kopyası puanlanırsa toplamlar görülür, işaret yalnız kopyaya yazılır. Tersi de olur: önceden alınmış kopyada koşu sürebilir. Bilerek yapılan bir atlatmadır, kod tümüyle önleyemez. Öneri: protokole "grup kopyalanmaz" yazılsın.
+- **Z2.** Yarım yazılmış `closed.json` koşucuyu `Refused` yerine `JSONDecodeError` ile durduruyor; koşu başlamıyor.
+- **Z3.** Aynı saniyede iki rapor istenirse ikincisi `FileExistsError` veriyor.
+- **Z4.** Nedenin `docs/DURUM.md`'ye önceden yazıldığını kod denetlemiyor.
+
+---
+# Altıncı denetim: koşucunun ekran çıktısı
+
+25 Aralık 2026, 15.21-15.27 TSİ. Kapsam: commit edilmemiş `src/runner` ve testleri. Geçici kopyada HEAD'in `src/gate`, `src/core`, `src/worlds` sürümleri kullanıldı. Çıktılar `V6` = `runs/stageB/audit_puanlayici/v6/`. Aksi yazmıyorsa ÇALIŞTIRILDI.
+
+**Sonuç: GEÇTİ. Kalan bilgi, aşağıdaki açıklama ve çalışma kuralıyla kabul edilebilir.**
+
+## Yöntem
+`V6/blind.py`, gerçek komutları (`run`, yeniden `run`, `plan`, `traces`) 2 dünya x 2 tekrar x 3 kolluk gruplarda koştu. Koşucu, kayıt ve kopyalar gerçek; kollar, model istemcisi, kapı ve iz sorgusu vekildir. Çıktı: `V6/blind.txt`.
+
+| Konu | Sonuç |
+|---|---|
+| Ü ve C'nin sonucu (doğru türden kesin hüküm, başka kesin hüküm, KANITLANMADI, ret, öneri yok, kol hatası) | 36 çiftin hepsinde, iki ayrı tablo sonucuyla, bütün çıktı ve çıkış kodu birebir aynı |
+| Dünyaya ve kola göre karışık sonuçlar | aynı |
+| Tablonun karar verdiği yuva | yuva satırları aynı; yalnız grup toplamları (istek, iz) değişiyor |
+| Hüküm, kol, dünya, kabul veya ret sözcüğü | yok |
+| Gerçek arıza | fark ediliyor: "infrastructure error; repeat it with --retry-failed" veya "internal error, final", yuva numarası, eksik sayısı, çıkış kodu 1; ayrıntı sızmıyor. `--retry-failed` düzeltilebilen arızayı kapatıyor |
+| Kota ve servis durması | ekranda yazıyor; durduktan sonra tablonun karar verdiği yuvalar da ilerlemiyor (yapanın testi, `V6/pytest_console.txt`, 13 geçti) |
+| Aşama 4 raporu | bayt bayt aynı |
+
+## Kalan bilgi: gizlemek gerekmez, açıklamak gerekir
+- **İstek ve iz toplamı:** kaç yuvanın modele devredildiğini kabaca gösterir. Tablonun dış dünyalarda 0 alacağı zaten yazılı. Ü ve C'nin doğru sayısını vermez: Aşama 4'te kabul edilen K4 koşuları 6-20, edilmeyenler 9-30 istek kullandı; aralıklar örtüşüyor (`V6/requests_vs_result.txt`).
+- **Süre:** aynı biçimde örtüşüyor (45-845 s ve 43-1148 s). Tek tek satırların geliş zamanı, tablonun karar verdiği yuvayı belli eder.
+- **Kota sayacı gizlenemez:** güvenli çalışmak için gerekir.
+
+Ama komut daraltılırsa toplam, tek koşunun sayısı olur (`--cases`, `--arms`, `--repeats 1` veya koşu sürerken `quota --status`). Bu yüzden **koşul:** ana koşu yalnız tam komutla (bütün dünyalar ve kollar, tur tur) çalıştırılsın; koşu sırasında yuva başına istek sayılmasın. Raporda şu yazılsın: "Kapanıştan önce grup başına istek, iz ve süre görülebiliyordu; hükümler ve doğru sayıları görülmüyordu."
+
+## Küçük
+- **K-a.** Yuva numarasından kol ve dünya hesaplanabilir, çünkü sıra sabittir. Sonuç yazılmadığı için zararsız.
+- **K-b.** "internal error, final" yalnız kapı kodunun hatasında (`gate_error`) çıkar; yani o yuvada kesin bir öneri yapıldığını belli eder, sonucunu değil.
+- **K-c.** `--router off` ile açılan ayrı bir grup eskisi gibi hükümleri yazar. Pilot için gerekli; yeni dünyalarda kullanılmamalı.
+- Beşinci denetimdeki Z1-Z4 sürüyor; Z1 artık kodda bilinen sınır olarak yazılı.
+
+## Doğrulanmadı
+- Gerçek model ve gerçek bulut iziyle ekran çıktısı görülmedi. Koşucu testlerinin tümü bu kodla yeniden koşulmadı, yalnız ekranla ilgili 13'ü.
+- Geçici kopya silinmedi (silme adımı engellendi): `/var/folders/xx/user/T/tmp.Wr6A30wSfn`. Proje dışındadır.

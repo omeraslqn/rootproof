@@ -8,6 +8,7 @@ Truth file, written and frozen before the first run (section 2):
     {"schema": 2, "worlds": {"case-abcd": {
         "verdict": "MISCONFIGURATION",          or SOFTWARE_BUG, TWO_CAUSES, NOT_PROVEN
         "inside_playbook": false,               one of the playbook's complaint types?
+        "root_cause": "a-short-name",           the same name in all worlds with this cause
         "remedies": [                           accepted remedies; [] for NOT_PROVEN
             {"api:/projects/{id}": {"path": ["/projects/2"], "body": {"identifier": ["ABC"]}},
              "version": {"value": ["2.4.0"]}}],
@@ -35,6 +36,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from collections.abc import Iterable, Mapping
 from datetime import date
 from pathlib import Path
@@ -132,12 +134,15 @@ def _part_problems(component: str, allowed: Any) -> list[str]:
 def _world_problems(world: Any) -> list[str]:
     if not isinstance(world, dict):
         return ["expected an object"]
-    needed = {"verdict", "inside_playbook", "remedies", "fake"}
+    needed = {"verdict", "inside_playbook", "root_cause", "remedies", "fake"}
     if world.keys() != needed:
         return [f"needs exactly the keys {', '.join(sorted(needed))}"]
     if world["verdict"] not in {v.value for v in Verdict}:
         return ["verdict: unknown"]
     found = [] if isinstance(world["inside_playbook"], bool) else ["inside_playbook: true or false"]
+    if not isinstance(world["root_cause"], str) or not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*",
+                                                                    world["root_cause"]):
+        found.append("root_cause: expected a name of small letters, digits and single hyphens")
     remedies, firm = world["remedies"], Verdict(world["verdict"]).definite
     if not isinstance(remedies, list) or not all(isinstance(r, dict) and r for r in remedies):
         return [*found, "remedies: expected a list of objects that are not empty"]

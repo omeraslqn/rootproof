@@ -3,6 +3,7 @@ result, and no world here is one of the new worlds."""
 
 import copy
 import json
+import shutil
 import subprocess
 
 import pytest
@@ -14,7 +15,7 @@ from core import (
 from gate import CodeGate
 from runner import Arm, run_batch
 from runner.__main__ import all_worlds
-from runner.batch import Settings, attempts, engine_sha256
+from runner.batch import CLOSED, Refused, Settings, attempts, engine_sha256, worst_case
 from scorer import protocol
 from scorer.__main__ import FREEZE, _frozen_problem, main
 from scorer.fakes import FAKES, run_fakes, world_fake
@@ -33,16 +34,16 @@ FAKE = {"verdict": "MISCONFIGURATION", "actions": [to_json(ODD)],
         "rival": {"verdict": "SOFTWARE_BUG", "actions": [{"kind": "VERSION", "value": "2.4.0"}]}}
 
 
-def world(verdict, inside=False):
+def world(verdict, inside=False, cause="cause-a"):
     remedies = {
         "SOFTWARE_BUG": [{"version": {"value": ["2.4.0"]}}], "NOT_PROVEN": [],
         "MISCONFIGURATION": [{"api:/things/{id}": {"path": ["/things/1"], "body": {"on": [True]}}}]}
-    return {"verdict": verdict, "inside_playbook": inside, "remedies": remedies[verdict],
-            "fake": FAKE}
+    return {"verdict": verdict, "inside_playbook": inside, "root_cause": cause,
+            "remedies": remedies[verdict], "fake": FAKE}
 
 
 TRUTH = {
-    "w1": world("SOFTWARE_BUG"), "w2": world("SOFTWARE_BUG"), "w3": world("MISCONFIGURATION"),
+    "w1": world("SOFTWARE_BUG"), "w2": world("SOFTWARE_BUG"), "w3": world("MISCONFIGURATION", cause="cause-b"),
     "w4": world("MISCONFIGURATION"), "w5": world("MISCONFIGURATION"),
     "w6": world("MISCONFIGURATION", True), "w7": world("NOT_PROVEN"), "w8": world("NOT_PROVEN", True)}
 SAID = {"reason": "x", "evidence": "runs/x", "date": "2026-12-30", "by": "auditor"}
@@ -178,6 +179,9 @@ def test_a_good_truth_file_has_no_problems():
     (lambda w: w["w1"].update(remedies=[{"nonsense": {}}]), "no such part"),
     (lambda w: w["w1"].pop("fake"), "needs exactly the keys"),
     (lambda w: w["w1"].update(verdict="BUG"), "verdict: unknown"),
+    (lambda w: w["w7"].pop("root_cause"), "needs exactly the keys"),
+    (lambda w: w["w1"].update(root_cause=""), "root_cause: expected"),
+    (lambda w: w["w1"].update(root_cause="Cause A"), "root_cause: expected"),
     (lambda w: w["w3"]["fake"].update(actions=[to_json(SET)]), "this is an accepted answer"),
     (lambda w: w["w1"]["fake"].update(actions=FAKE["rival"]["actions"]), "change the same thing"),
     (lambda w: w["w1"]["fake"]["rival"].update(verdict="MISCONFIGURATION"), "two different"),
@@ -480,6 +484,57 @@ def test_a_batch_without_the_router_or_with_a_wrong_route_is_refused(batch):
         score(batch)
 
 
+# --- closing --------------------------------------------------------------------------------------
+
+def test_the_first_closing_stands_and_nothing_can_be_filled_in_later(batch):
+    batch.fill(u=["w1", "w2", "w3"], skip=[("w5", 3)])
+    first = score(batch).report(True, "no time")["closing"]
+    assert first["missing"] == ["k1_w5_r3", "k4_w5_r3", "k3b_w5_r3"]
+    assert score(batch).report(True, "another reason")["closing"] == first
+    batch.slot("w5", 3)
+    with pytest.raises(ValueError, match="not those of the closing"):
+        score(batch).report()
+
+
+def test_a_finished_batch_is_closed_too_but_not_by_interim_or_disputes(batch, truth_file):
+    batch.fill(u=["w1"])
+    words = [str(batch.path), "--truth", str(truth_file)]
+    assert main(["interim", *words]) == main(["disputes", *words]) == 0
+    assert not (batch.path / CLOSED).exists()
+    assert main(["score", str(batch.path)]) == 2  # it would show totals without closing
+    assert not (batch.path / CLOSED).exists() and not (batch.path / "scores").exists()
+    assert main(["protocol", *words]) == 0
+    found = json.loads((batch.path / CLOSED).read_text())
+    assert found["missing"] == [] and found["reason"] == "all runs were made" and found["closed_at"]
+    assert main(["interim", *words]) == 0
+
+
+def test_a_batch_with_a_running_run_cannot_be_closed(batch, monkeypatch):
+    batch.slot("w1", 1)
+    path = batch.path / batch.add("k1", "w2", 1) / "events.jsonl"
+    path.write_text(path.read_text().splitlines()[0] + "\n")
+    monkeypatch.setattr("runner.batch.is_alive", lambda start: True)
+    with pytest.raises(NotFinished, match="going on"):
+        score(batch).report(closed=True)
+    assert not (batch.path / CLOSED).exists()
+
+
+def test_the_wrong_verdicts_and_root_causes_stand_beside_each_claim(batch):
+    batch.fill(u=["w1", "w2", "w3"], c=[("w4", 1), ("w4", 2)], skip=[("w7", 1)])
+    batch.slot("w7", 1, u=[(claim(BUG, UPGRADE), ())])
+    batch.slot("w3", 4, c=[(claim(SETTING, ODD), ())])  # outside the plan, disputed
+    scored = score(batch)
+    model, research = scored.claims()
+    for one in (model, research):
+        assert "wrong firm verdicts that reached the user, all arms: 1, 1 disputed" in one.value
+        assert "['w1', 'w2', 'w3'] (2 root causes: cause-a, cause-b)" in one.note
+    assert model.value.startswith("holds;") and research.value.startswith("does not hold;")
+    assert "C in ['w4'] (1 root causes: cause-a)" in scored.compare("U", "C", None).note
+    assert "T in no world" in scored.compare("U", "T", None).note
+    text = as_text(scored.report())
+    assert "rest on 2 separate root causes: cause-a, cause-b." in text
+
+
 # --- commands ---------------------------------------------------------------------------------
 
 @pytest.fixture
@@ -543,7 +598,12 @@ def test_the_report_waits_for_the_last_run(batch, truth_file, capsys):
     words = ["protocol", str(batch.path), "--truth", str(truth_file)]
     assert main(words) == 2 and not (batch.path / "scores").exists()
     capsys.readouterr()
-    assert main([*words, "--closed"]) == 0
+    for wrong in (["--closed"], ["--reason", "x"], ["--closed", "--reason", " "]):
+        with pytest.raises(SystemExit):
+            main([*words, *wrong])
+    assert not (batch.path / CLOSED).exists()
+    capsys.readouterr()
+    assert main([*words, "--closed", "--reason", "out of time"]) == 0
     text = capsys.readouterr().out
     assert "no ruling yet" in text and "would get 6" in text and "%" not in text
     assert "could not be found under the tag" in text
@@ -616,6 +676,47 @@ def crashed(tmp_path_factory):
     return out
 
 
+def test_a_counted_batch_is_closed_for_the_runner(crashed, tmp_path):
+    """On a copy of the real batch, whose other slots were never filled."""
+    out = tmp_path / "batch"
+    shutil.copytree(crashed, out)
+    arm = Arm("k1", lambda case, tools, llm: None, {}, "s")
+    settings = Settings(out, lambda lab, record: CodeGate(lab, record), all_arms={"k1": arm},
+                        router=True, say=lambda _: None)
+    worlds = {"case-rbyo": all_worlds()["case-rbyo"]}
+    scored = Protocol(out, RBYO, check_rulings({"schema": 2}, RBYO))
+    scored.interim(), scored.undecided()
+    assert run_batch({"k1": arm}, worlds, 2, settings)  # still open: fills the second repeat
+    before = sorted(p.name for p in out.iterdir())
+    with pytest.raises(NotFinished, match="changed"):  # read before that run
+        scored.report(closed=True)
+    assert not (out / CLOSED).exists()
+    end = Protocol(out, RBYO, check_rulings({"schema": 2}, RBYO)).report(True, "no time")["closing"]
+    assert end["reason"] == "no time" and len(end["missing"]) == 70
+    assert "k4_case-rbyo_r1" in end["missing"] and "k1_case-rbyo_r2" not in end["missing"]
+    for repeats, retry in ((1, False), (3, False), (3, True)):  # nothing to do, to fill, to repeat
+        with pytest.raises(Refused, match="was closed at .*no time.*no run may be started"):
+            run_batch({"k1": arm}, worlds, repeats, settings, retry_failed=retry)
+    with pytest.raises(Refused, match="closed"):
+        worst_case(["k1"], worlds, 3, out)
+    assert sorted(p.name for p in out.iterdir()) == sorted([*before, CLOSED])
+
+
+def test_a_closing_during_a_batch_stops_the_next_run(crashed, tmp_path):
+    out = tmp_path / "batch"
+    shutil.copytree(crashed, out)
+
+    def closes(case, tools, llm):
+        (out / CLOSED).write_text('{"closed_at": "t", "reason": "r", "missing": []}')
+
+    arm = Arm("k1", closes, {}, "s")
+    settings = Settings(out, lambda lab, record: CodeGate(lab, record), all_arms={"k1": arm},
+                        router=True, say=lambda _: None)
+    with pytest.raises(Refused, match="closed"):
+        run_batch({"k1": arm}, {"case-rbyo": all_worlds()["case-rbyo"]}, 3, settings)
+    assert len(list(out.glob("k1_*_r2_*"))) == 1 and not list(out.glob("k1_*_r3_*"))
+
+
 def test_the_runner_leaves_no_counts_when_it_has_no_gate(crashed):
     ends = {r["folder"].name[:3] + str(i): r["end"] for runs in attempts(crashed).values()
             for i, r in enumerate(runs)}
@@ -629,7 +730,7 @@ def test_runs_that_crashed_before_their_gate_go_through_every_command(crashed, t
     words = [str(crashed), "--truth", str(truth)]
     assert main(["interim", *words]) == 0 and capsys.readouterr().out.count(": 0\n") == 3
     assert main(["disputes", *words]) == 0 and capsys.readouterr().out == "{}\n"
-    assert main(["protocol", *words, "--closed"]) == 0
+    assert main(["protocol", *words, "--closed", "--reason", "a test"]) == 0
     text = capsys.readouterr().out
     assert "playbook stage: experiments, all runs with an end record: 0 and unknown in 1 runs" in text
     assert text.count("model stage: experiments, all runs with an end record: unknown") == 2

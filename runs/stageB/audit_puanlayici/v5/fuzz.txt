@@ -1,0 +1,1 @@
+batches 250 with a difference 0 {('UT', 'NOT MET'): 120, ('UC', 'NOT MET'): 123, 'wrongruns>0': 117, 'open': 55, 'broken': 175, 'cm': 6, ('UT', 'NO CLAIM'): 36, ('UC', 'NO CLAIM'): 107, ('UT', 'MET'): 94, ('UC', 'MET'): 20}

@@ -214,6 +214,7 @@ class Settings:
     say: Callable[[str], None] = print
     all_arms: Mapping[str, Arm] = field(default_factory=dict)  # frozen with the first run
     router: bool = False  # the playbook goes first, for the arms in ROUTED
+    labels: Mapping[Slot, str] = field(default_factory=dict)  # see `blind_labels`
     probe_calls: int | None = None  # a probe of the machinery: K4 with this cap, never scored
 
 
@@ -274,8 +275,68 @@ def _check_frozen(slot: Slot, frozen: dict[str, Any], known: dict) -> None:
                               "a batch must stay frozen, so start a new one")
 
 
+# --- what a person may see before the batch is closed ------------------------------------
+#
+# With the router on, the console says how far the batch is and what broke, but nothing
+# from which a result could be told: no verdict, no judgement of the gate, no hand-over,
+# and so also not the time, calls or trace of a single run. All of it is in the raw
+# records. Requests and traces are given for the whole batch only.
+
+STATES = {"completed": "finished", "running": "running in another process",
+          "quota": "quota stop", "llm_refused": "stop, the model service refuses requests",
+          "llm_error": "model service error"}
+
+
+def is_routed(out: Path) -> bool:
+    """Whether the runner froze this batch with the router on."""
+    path = out / "frozen.json"
+    return path.exists() and bool(json.loads(path.read_text(encoding="utf-8")).get("router"))
+
+
+def blind_labels(arms: Iterable[str], cases: Iterable[str], repeats: int) -> dict[Slot, str]:
+    """Slot numbers in the order of the batch, the playbook's own runs included."""
+    order = slots(dict.fromkeys((PLAYBOOK, *arms)), cases, repeats)
+    return {slot: f"slot {n} of {len(order)}" for n, slot in enumerate(order, 1)}
+
+
+def blind_state(status: str) -> str:
+    """Which part broke would tell whether something was proposed, so it is not said."""
+    return STATES.get(status, "infrastructure error" if status in INFRASTRUCTURE
+                      else "internal error, final")
+
+
+def blind_skip(runs: list[dict[str, Any]], retry_failed: bool) -> str:
+    why = why_skip(runs, retry_failed)
+    if any(r["status"] == "completed" for r in runs):
+        return blind_state("completed")
+    if not runs or why is None:
+        return "run the same command again"
+    more = "" if runs[-1]["status"] == "running" else \
+        "; repeat it with --retry-failed" if "--retry-failed" in why else "; not repeated again"
+    return blind_state(runs[-1]["status"]) + more
+
+
+# Known limit: a copy of the batch folder made before the closing has no such file, so the
+# marker stops mistakes, not someone who wants to go on in a copy.
+CLOSED = "closed.json"
+
+
+def closing(out: Path) -> dict[str, Any] | None:
+    """When and why the batch was closed, or None if it is open. It is closed for good
+    as soon as its results were counted; what was missing then stays missing."""
+    path = out / CLOSED
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def refuse_closed(out: Path) -> None:
+    if found := closing(out):
+        raise Refused(f"{out} was closed at {found['closed_at']} ({found['reason']}): its results "
+                      "were counted, so no run may be started, repeated or filled in here. "
+                      "`runner traces` still works")
+
+
 @contextmanager
-def _batch_lock(out: Path) -> Iterator[None]:
+def batch_lock(out: Path) -> Iterator[None]:
     out.mkdir(parents=True, exist_ok=True)
     with open(out / ".lock", "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
@@ -312,7 +373,8 @@ def run_one(slot: Slot, arm: Arm, lab: SeededLab, case: Case, settings: Settings
     if policy.llm_calls and settings.make_client is None and not decided:
         raise Refused("this arm needs a model client")
     frozen = _frozen(arm, policy, settings)
-    with _batch_lock(settings.out):
+    with batch_lock(settings.out):
+        refuse_closed(settings.out)
         known = attempts(settings.out)
         if why_skip(known.get(slot, []), retry_failed):
             return None
@@ -353,7 +415,9 @@ def run_one(slot: Slot, arm: Arm, lab: SeededLab, case: Case, settings: Settings
         if policy.llm_calls and settings.ledger:
             settings.ledger.release(run)
     if target and end["trace"]["spans"]:  # the run is over; this changes nothing in it
-        settings.say(trace_line(folder, check_trace(folder, target)))
+        found = check_trace(folder, target)
+        if not settings.labels:
+            settings.say(trace_line(folder, found))
     return end
 
 
@@ -376,7 +440,8 @@ def _playbook_outcome(slot: Slot, policy: Policy, lab: SeededLab, settings: Sett
     reply = json.loads((playbook["folder"] / "result.json").read_text(encoding="utf-8"))["reply"]
     events.append("end", end)
     _write_new(folder / "result.json", {"run": run, **end, "reply": reply})
-    settings.say(f"{slot}: decided by the playbook, {end['verdict']} {folder}")
+    settings.say(f"{settings.labels[slot]}: {blind_state('completed')}" if settings.labels else
+                 f"{slot}: decided by the playbook, {end['verdict']} {folder}")
     return end
 
 
@@ -500,7 +565,8 @@ def _execute(slot: Slot, arm: Arm, policy: Policy, lab: SeededLab, case: Case,
         "expected": to_json(checks)})
     _write_new(folder / "result.json", {"run": run, **end, "reply": reply})
     shown = "PROBE" if settings.probe_calls else end["verdict"] or "-"
-    settings.say(f"{slot}: {status} {shown} in {end['seconds']}s "
+    settings.say(f"{settings.labels[slot]}: {blind_state(status)}" if settings.labels else
+                 f"{slot}: {status} {shown} in {end['seconds']}s "
                  f"({usage['model_calls']} model calls, {usage['http_requests']} HTTP requests) {folder}")
     if interrupt:
         raise interrupt
@@ -602,11 +668,16 @@ def run_batch(arms: Mapping[str, Arm], worlds: Mapping[str, Any], repeats: int,
               settings: Settings, retry_failed: bool = False) -> bool:
     """Run what is missing. Returns False if the quota or a model service that
     does not answer left something undone; arms without model calls still run then.
+    With the router on, `settings.say` is told nothing about results.
 
     With the router on, a routed arm needs the completed playbook run of the same
     case and repeat. If there is none yet it is run first, once for all routed arms.
     A playbook run that the infrastructure ended is no hand-over: the routed arm
     waits until the playbook run was repeated."""
+    refuse_closed(settings.out)
+    labels = blind_labels(arms, worlds, repeats) if settings.router and not settings.probe_calls \
+        else {}
+    settings = replace(settings, labels=labels)
     labs: dict[str, tuple[SeededLab, Case]] = {}
     quota_left, dead = True, 0
 
@@ -617,9 +688,11 @@ def run_batch(arms: Mapping[str, Arm], worlds: Mapping[str, Any], repeats: int,
 
     try:
         for slot in slots(arms, worlds, repeats):
-            skip = why_skip(attempts(settings.out).get(slot, []), retry_failed)
+            known = attempts(settings.out).get(slot, [])
+            skip = why_skip(known, retry_failed)
             if skip:
-                settings.say(f"{slot}: skipped, {skip}")
+                settings.say(f"{labels[slot]}: skipped, {blind_skip(known, retry_failed)}"
+                             if labels else f"{slot}: skipped, {skip}")
                 continue
             playbook = None
             if settings.router and slot.arm in ROUTED:
@@ -630,16 +703,19 @@ def run_batch(arms: Mapping[str, Arm], worlds: Mapping[str, Any], repeats: int,
                 playbook = next((r for r in attempts(settings.out).get(first, [])
                                  if r["status"] == "completed"), None)
                 if playbook is None:
-                    settings.say(f"{slot}: not started, {first} has no result yet")
+                    settings.say(
+                        f"{labels.get(slot, slot)}: not started, {labels.get(first, first)} has "
+                        "no result yet")
                     continue
-            decided = playbook is not None and playbook_decided(playbook)
-            if POLICIES[slot.arm].llm_calls and not quota_left and not decided:
-                settings.say(f"{slot}: not started, quota or model service")
+            if POLICIES[slot.arm].llm_calls and not quota_left:
+                # Also if the playbook decided: going on with only those slots would show them.
+                settings.say(f"{labels.get(slot, slot)}: not started, quota or model service")
                 continue
             try:
                 end = run_one(slot, arms[slot.arm], *lab_of(slot), settings, retry_failed, playbook)
             except DailyLimit as error:
-                settings.say(f"{slot}: not started, quota: {error}")
+                settings.say(f"{labels[slot]}: not started, quota stop" if labels else
+                             f"{slot}: not started, quota: {error}")
                 quota_left = False
                 continue
             if end and end["llm"]["calls"]:
@@ -661,6 +737,7 @@ def worst_case(arms: Iterable[str], cases: Iterable[str], repeats: int, out: Pat
                retry_failed: bool = False) -> dict[str, dict[str, int]]:
     """Planned runs and the most model calls they can make, per arm. Every call is
     at least one HTTP request; repeats after server errors come on top."""
+    refuse_closed(out)
     known, plan = attempts(out) if out.exists() else {}, {}
     for slot in slots(arms, cases, repeats):
         row = plan.setdefault(slot.arm, {"runs": 0, "model_calls": 0})
