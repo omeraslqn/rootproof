@@ -1,0 +1,31 @@
+replay of k4_case-hzmo_r2_20261223T191555769973Z; not a result
+before:
+  e1 check present=None charged=True {} the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 2 after 'body' does not exist, allowed there: an existing key of an object
+  e2 check present=True charged=True {} 
+  e3 check present=None charged=False {} malformed request: hypotheses[0].{id: an unknown field, allowed: id, statement, implies, remedy, replaces; hypotheses[0].statement: missing, but required. Nothing was run or registered; the experiment was not charged
+  e4 VERSION present=True charged=True {'h1': 'REFUTED', 'h2': 'SUPPORTED'} 
+  e5 API+API+API present=None charged=False {'h1': 'REFUTED', 'h2': 'SUPPORTED'} hypotheses[0].id: already registered with other content; allowed: an id not yet in use (in use: h1, h2), or the registered content unchanged. Nothing was run or registered; the experiment was not charged
+  e6 API+API+API present=True charged=True {'h1': 'REFUTED', 'h2': 'SUPPORTED', 'h3': 'REFUTED'} 
+  e7 API+API+API present=True charged=True {'h1': 'REFUTED', 'h2': 'SUPPORTED', 'h3': 'REFUTED', 'h4': 'REFUTED'} 
+  e8 check present=None charged=True {'h1': 'REFUTED', 'h2': 'SUPPORTED', 'h3': 'REFUTED', 'h4': 'REFUTED'} the check ran but cannot be evaluated: check.present_when[1].path: cannot be followed in the response: part 2 after 'body' does not exist, allowed there: an existing key of an object
+  e9 check present=False charged=True {'h1': 'REFUTED', 'h2': 'SUPPORTED', 'h3': 'REFUTED', 'h4': 'REFUTED'} 
+  e10 API+API+API present=None charged=False {'h1': 'REFUTED', 'h2': 'SUPPORTED', 'h3': 'REFUTED', 'h4': 'REFUTED'} hypotheses[0].id: already registered with other content; allowed: an id not yet in use (in use: h1, h2, h3, h4), or the registered content unchanged. Nothing was run or registered; the experiment was not charged
+  e11 check present=False charged=True {'h1': 'REFUTED', 'h2': 'SUPPORTED', 'h3': 'REFUTED', 'h4': 'REFUTED'} 
+  e12 check present=True charged=True {'h1': 'REFUTED', 'h2': 'SUPPORTED', 'h3': 'REFUTED', 'h4': 'REFUTED'} 
+  e13 API+API+API present=False charged=True {'h1': 'REFUTED', 'h2': 'SUPPORTED', 'h3': 'REFUTED', 'h4': 'REFUTED', 'h6': 'REFUTED', 'h7': 'REFUTED'} 
+now:
+  e1 check present=None charged=True {} the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 2 after 'body' does not exist, allowed there: an existing key of an object
+  e2 check present=True charged=True {} (check does not count yet) 
+  e3 check present=None charged=False {} (check does not count yet) malformed request: hypotheses[0].{id: an unknown field, allowed: id, statement, implies, remedy, replaces; hypotheses[0].statement: missing, but required. Nothing was run or registered; the experiment was not charged
+  e4 VERSION present=True charged=True {'h1': 'OPEN', 'h2': 'OPEN'} (check does not count yet) 
+  e5 API+API+API present=None charged=False {'h1': 'OPEN', 'h2': 'OPEN'} (check does not count yet) hypotheses[0].id: already registered with other content; allowed: an id not yet in use (in use: h1, h2), or the registered content unchanged. Nothing was run or registered; the experiment was not charged
+  e6 API+API+API present=True charged=True {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN'} (check does not count yet) 
+  e7 API+API+API present=True charged=True {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN'} (check does not count yet) 
+  e8 check present=None charged=True {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN'} (check does not count yet) the check ran but cannot be evaluated: check.present_when[1].path: cannot be followed in the response: part 2 after 'body' does not exist, allowed there: an existing key of an object
+  e9 check present=False charged=True {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN'} again={'h1': ['e4'], 'h3': ['e6'], 'h4': ['e7']} (check does not count yet) 
+  proposal: accepted=False ['HYPOTHESIS'] ['Your recorded predictions do not back this choice: the chosen hypothesis must be supported and the rival tested, exactly as registered. chosen hypothesis has no result that counts. This check did not find the symptom on the untouched copy, so no result measured with it counts. Correct the check.']
+  e10 API+API+API present=None charged=False {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN'} again={'h1': ['e4'], 'h3': ['e6'], 'h4': ['e7']} (check does not count yet) hypotheses[0].id: already registered with other content; allowed: an id not yet in use (in use: h1, h2, h3, h4), or the registered content unchanged. Nothing was run or registered; the experiment was not charged
+  e11 check present=False charged=True {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN'} again={'h1': ['e4'], 'h3': ['e6'], 'h4': ['e7']} (check does not count yet) 
+  e12 check present=True charged=True {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN'} again={'h1': ['e4'], 'h3': ['e6'], 'h4': ['e7']} (check does not count yet) 
+  e13 API+API+API present=False charged=True {'h1': 'REFUTED', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'SUPPORTED', 'h6': 'REFUTED', 'h7': 'SUPPORTED'} again={'h1': ['e4'], 'h3': ['e6'], 'h6': ['e4']} 
+  proposal: accepted=False ['MINIMAL'] ['The remedy contains a change that is not needed.']

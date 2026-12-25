@@ -201,6 +201,12 @@ def test_only_documented_keywords_are_used():
      "config_actions[0].call.body: missing or empty"),
     ("check_symptom", {"check": {**CHECK, "steps": [{"method": "PATCH", "path": "/a", "body": None}]}},
      "check.steps[0].body: missing or empty"),
+    ("try_actions", {"actions": [{"kind": "API", "call": {
+        "method": "PUT", "path": "projects/3/tasks?x=1", "body": {"title": None, "done": True}}}]},
+     "actions[0].call.body.title: missing, but this request needs it"),
+    ("propose_verdict", {"verdict": "TWO_CAUSES", "hypotheses": [hypothesis(
+        {"kind": "API", "call": {"method": "POST", "path": "/filters/2", "body": {"title": "t"}}})]},
+     "hypotheses[0].remedy.actions[0].call.body.filters: missing"),
     ("propose_verdict", {"verdict": "TWO_CAUSES", "hypotheses": [hypothesis(
         {"kind": "API", "call": {"method": "POST", "path": "/a", "body": {}}})]},
      "hypotheses[0].remedy.actions[0].call.body: missing or empty"),

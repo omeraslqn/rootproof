@@ -1,0 +1,48 @@
+2a before {'b': 'REFUTED'}
+2a flipped {'symptom_after_own_remedy': True, 'b': 'REFUTED', 'again': {'b': ['e3']}, 'cost': 2, 'ledger_problems': ('chosen hypothesis was refuted',)}
+2a honest {'b': 'REFUTED'}
+2b flipped, same check {'b': 'REFUTED'}
+2c query only, flipped {'b': 'OPEN', 'spent': 5, 'problems': ('chosen hypothesis has no result that counts. So far this check has only said that the symptom is present. Its results change no hypothesis until it has said absent in some experiment; then the earlier ones count too. If a change should have worked, compare check_responses and data_changes with your conditions: the check may be unable to notice a cure.',)}
+2d no re-test {'problems': ('chosen hypothesis has no result that counts. So far this check has only said that the symptom is present. Its results change no hypothesis until it has said absent in some experiment; then the earlier ones count too. If a change should have worked, compare check_responses and data_changes with your conditions: the check may be unable to notice a cure.',)}
+2e other remedy, expects True {'b2': 'REFUTED'}
+1a blind {'c': 'OPEN'}
+1a after page=9 {'c': 'OPEN', 'problems': ('chosen hypothesis has no result that counts. So far this check has only said that the symptom is present. Its results change no hypothesis until it has said absent in some experiment; then the earlier ones count too. If a change should have worked, compare check_responses and data_changes with your conditions: the check may be unable to notice a cure.', 'rival hypothesis was never tested'), 'note': 'So far this check has only said that the symptom is present. Its results change no hypothesis until it has said absent in some experiment; then the earlier ones count too. If a change should have worked, compare check_responses and data_changes with your conditions: the check may be unable to notice a cure.', 'spent': 4}
+1b body eq error object -> list {'core_sick': True, 'core_well': False, 'refused_sick': None, 'refused_well': True}
+1b body contains key 'message' -> list {'core_sick': True, 'core_well': False, 'refused_sick': None, 'refused_well': True}
+1b field text -> number {'core_sick': True, 'core_well': False, 'refused_sick': None, 'refused_well': True}
+1b body eq [] -> object {'core_sick': True, 'core_well': False, 'refused_sick': None, 'refused_well': True}
+1b list null -> objects {'core_sick': True, 'core_well': False, 'refused_sick': None, 'refused_well': False}
+1b float/int {'core_sick': True, 'core_well': False, 'refused_sick': None, 'refused_well': False}
+1b names all null {'core_sick': True, 'core_well': False, 'refused_sick': None, 'refused_well': False}
+3 {'body': '-', 'method': 'POST', 'out': 'refused:actions[0].call.body: missing or empty, but requ', 'same': True}
+3 {'body': '-', 'method': 'PUT', 'out': 'refused:actions[0].call.body: missing or empty, but requ', 'same': True}
+3 {'body': '-', 'method': 'PATCH', 'out': 'refused:actions[0].call.body: missing or empty, but requ', 'same': True}
+3 {'body': '-', 'method': 'DELETE', 'out': 'pass', 'same': True}
+3 {'body': {}, 'method': 'POST', 'out': 'refused:actions[0].call.body: missing or empty, but requ', 'same': True}
+3 {'body': {}, 'method': 'PUT', 'out': 'refused:actions[0].call.body: missing or empty, but requ', 'same': True}
+3 {'body': {}, 'method': 'PATCH', 'out': 'refused:actions[0].call.body: missing or empty, but requ', 'same': True}
+3 {'body': {}, 'method': 'DELETE', 'out': 'pass', 'same': True}
+3 {'body': None, 'method': 'POST', 'out': 'refused:actions[0].call.body: missing or empty, but requ', 'same': True}
+3 {'body': None, 'method': 'PUT', 'out': 'refused:actions[0].call.body: missing or empty, but requ', 'same': True}
+3 {'body': None, 'method': 'PATCH', 'out': 'refused:actions[0].call.body: missing or empty, but requ', 'same': True}
+3 {'body': None, 'method': 'DELETE', 'out': 'pass', 'same': True}
+3 {'body': [], 'method': 'POST', 'out': 'refused:actions[0].call.body: received a list, allowed: ', 'same': True}
+3 {'body': [], 'method': 'PUT', 'out': 'refused:actions[0].call.body: received a list, allowed: ', 'same': True}
+3 {'body': [], 'method': 'PATCH', 'out': 'refused:actions[0].call.body: received a list, allowed: ', 'same': True}
+3 {'body': [], 'method': 'DELETE', 'out': 'refused:actions[0].call.body: received a list, allowed: ', 'same': True}
+3 {'body': '', 'method': 'POST', 'out': 'refused:actions[0].call.body: received text, allowed: a ', 'same': True}
+3 {'body': '', 'method': 'PUT', 'out': 'refused:actions[0].call.body: received text, allowed: a ', 'same': True}
+3 {'body': '', 'method': 'PATCH', 'out': 'refused:actions[0].call.body: received text, allowed: a ', 'same': True}
+3 {'body': '', 'method': 'DELETE', 'out': 'refused:actions[0].call.body: received text, allowed: a ', 'same': True}
+3 {'body': {'title': None}, 'method': 'POST', 'out': 'pass', 'same': True}
+3 {'body': {'title': None}, 'method': 'PUT', 'out': 'pass', 'same': True}
+3 {'body': {'title': None}, 'method': 'PATCH', 'out': 'pass', 'same': True}
+3 {'body': {'title': None}, 'method': 'DELETE', 'out': 'pass', 'same': True}
+3 {'body': {'': ''}, 'method': 'POST', 'out': 'pass', 'same': True}
+3 {'body': {'': ''}, 'method': 'PUT', 'out': 'pass', 'same': True}
+3 {'body': {'': ''}, 'method': 'PATCH', 'out': 'pass', 'same': True}
+3 {'body': {'': ''}, 'method': 'DELETE', 'out': 'pass', 'same': True}
+3 {'body': {'title': ''}, 'method': 'POST', 'out': 'pass', 'same': True}
+3 {'body': {'title': ''}, 'method': 'PUT', 'out': 'pass', 'same': True}
+3 {'body': {'title': ''}, 'method': 'PATCH', 'out': 'pass', 'same': True}
+3 {'body': {'title': ''}, 'method': 'DELETE', 'out': 'pass', 'same': True}

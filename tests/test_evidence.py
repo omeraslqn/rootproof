@@ -1,12 +1,14 @@
 """A check has to be able to say present and absent, and a refutation belongs to
 the check it was measured with. No copy runs here; the application is invented."""
 
+import random
+
 import pytest
 
 from arm_support.fake_toolbox import FakeToolbox, demo_case
 from core import (
     Action, ActionKind, ApiCall, ApiResponse, CheckCode, Condition, Hypothesis, HypothesisStatus,
-    Op, Prediction, Proposal, Remedy, SymptomCheck, Verdict,
+    Op, Prediction, Proposal, Remedy, SymptomCheck, Verdict, symptom_present,
 )
 from toolbox.evidence import CANNOT_CLEAR, NEVER_ABSENT, NEVER_PRESENT, check_key
 from toolbox.parsing import unreadable, unreadable_in_state
@@ -193,3 +195,148 @@ def test_an_empty_list_says_nothing_about_its_entries():
     asked = check(Op.NOT_CONTAINS, "a", "body")
     for body in ([], None):
         assert unreadable(asked, [ApiResponse(200, body)]) is None
+
+
+# --- a refutation cannot be talked away ------------------------------------------------------
+
+SAME_CHECKS = {
+    "a condition that is always true": SymptomCheck("dark", DARK.steps, (
+        *DARK.present_when, Condition(0, "status", Op.EQ, 200))),
+    "a query without effect": check(Op.EQ, False, request="/lamps?x=1"),
+    "an extra step": SymptomCheck("dark", (*DARK.steps, ApiCall("GET", "/user")), DARK.present_when),
+    "the opposite operator": check(Op.NE, True),
+}
+CLAIM = Proposal(Verdict.SOFTWARE_BUG, (CONFIG, BUG), "b", "c")
+
+
+def refuted_bug():
+    tools = box()
+    tools.check_symptom(DARK, (CONFIG, BUG))
+    cure(tools)
+    assert upgrade(tools).hypothesis_status["b"] is REFUTED
+    return tools
+
+
+@pytest.mark.parametrize("name", SAME_CHECKS)
+@pytest.mark.parametrize("prediction", [{"b": True}, {}, {"b": False}])
+@pytest.mark.parametrize("unlock_first", [True, False])
+def test_no_repeat_under_a_reworded_check_clears_a_real_refutation(name, prediction, unlock_first):
+    """The audit's attack: change nothing in the check, repeat the experiment and
+    predict the failure already seen."""
+    tools = refuted_bug()
+    tools.check_symptom(SAME_CHECKS[name])
+    steps = [lambda: tools.try_actions((SET,)),
+             lambda: tools.try_version_or_restart(NEW, (), (), expect(**prediction))]
+    for step in steps if unlock_first else reversed(steps):
+        result = step()
+    assert result.hypothesis_status["b"] is REFUTED
+    assert "chosen hypothesis was refuted" in tools.ledger.problems(CLAIM)
+
+
+def test_a_flipped_prediction_does_not_clear_another_experiment():
+    """The miss was not in its own remedy, so only the prediction itself counts."""
+    tools = box()
+    tools.check_symptom(DARK, (CONFIG, BUG))
+    cure(tools)
+    tools.try_actions((OTHER,), (), expect(c=False))  # it stays: a miss for c
+    tools.check_symptom(SAME_CHECKS["a query without effect"])
+    cure(tools)
+    result = tools.try_actions((OTHER,), (), expect(c=True))
+    assert result.hypothesis_status["c"] is OPEN and result.to_test_again["c"] == ["e3"]
+    assert "repeat e3" in tools.ledger.problems(PROPOSAL)[0]
+
+
+@pytest.mark.parametrize("expected", [True, None])
+def test_the_failure_of_its_own_remedy_counts_whatever_was_predicted(expected):
+    tools = box()
+    tools.check_symptom(DARK, (CONFIG, BUG))
+    cure(tools)
+    result = tools.try_version_or_restart(
+        NEW, (), (), expect(b=expected) if expected is not None else ())
+    assert result.hypothesis_status["b"] is REFUTED
+    late = Hypothesis("late", "the same remedy, another verdict", Verdict.TWO_CAUSES, BUG.remedy)
+    assert tools.try_actions((OTHER,), (late,), expect(late=True)).hypothesis_status["late"] is REFUTED
+
+
+def test_the_final_check_must_have_seen_the_remedy_work():
+    tools = box()
+    tools.check_symptom(DARK, (CONFIG, BUG))
+    tools.try_actions((OTHER,), (), expect(b=True))
+    tools.try_actions((SET,))
+    tools.check_symptom(SAME_CHECKS["an extra step"])
+    tools.try_actions((SET, OTHER), (), expect(c=False))  # more than its remedy
+    result = tools.try_version_or_restart(NEW, (), (), expect(c=True))
+    assert result.hypothesis_status["c"] is SUPPORTED
+    assert "exactly the remedy" in tools.ledger.problems(PROPOSAL)[0]
+    tools.try_actions((SET,))
+    assert tools.ledger.problems(PROPOSAL) == ()
+
+
+def test_random_sequences_never_leave_a_refuted_explanation_standing():
+    """Whatever was reworded, repeated or predicted before: what can be proposed was
+    seen to work with the last check, and in this fixed application it does work."""
+    checks = [DARK, STRICT, BLIND, *SAME_CHECKS.values(), check(Op.EQ, False, request="/lamps?show=all")]
+    bundles = [(SET,), (NEW,), (OTHER,), (SET, NEW), (OTHER, NEW)]
+    explanations = [CONFIG, BUG, Hypothesis("o", "x", Verdict.MISCONFIGURATION, Remedy((OTHER,))),
+                    Hypothesis("w", "y", Verdict.TWO_CAUSES, Remedy((SET, NEW)))]
+    stood = 0
+    for seed in range(1500):
+        rng = random.Random(seed)
+        tools = FakeToolbox(demo_case(), respond=lamps, experiments=14)
+        last = rng.choice(checks)
+        tools.check_symptom(last, tuple(explanations))
+        for _ in range(13):
+            if rng.random() < 0.3:
+                last = rng.choice(checks)
+                tools.check_symptom(last)
+                continue
+            actions = rng.choice(bundles)
+            guesses = expect(**{h.id: rng.random() < 0.5 for h in explanations if rng.random() < 0.6})
+            if NEW in actions:
+                tools.try_version_or_restart(NEW, actions[:-1], (), guesses)
+            else:
+                tools.try_actions(actions, (), guesses)
+        for one in explanations:
+            rival = next(h for h in explanations if h.implies is not one.implies)
+            found = tools.ledger.problems(Proposal(one.implies, (one, rival), one.id, rival.id))
+            if not any("chosen" in p for p in found):
+                stood += 1
+                after = [lamps(s, one.remedy.actions) for s in last.steps]
+                assert not symptom_present(last, after), (seed, one.id)
+    assert stood > 20  # the test does reach explanations that stand
+
+
+# --- blind and honest checks -----------------------------------------------------------------
+
+def test_a_blind_check_stays_blind_when_another_query_finds_nothing():
+    def rows(call, actions):
+        return ApiResponse(200, [] if "page=9" in call.path else [{"name": "lamp"}])
+
+    tools = FakeToolbox(demo_case(), respond=rows)
+    blind = check(Op.CONTAINS, "lamp", "body.*.name")
+    tools.check_symptom(blind, (CONFIG, BUG))
+    tools.try_version_or_restart(NEW, (), (), expect(c=True))
+    tools.check_symptom(check(Op.CONTAINS, "lamp", "body.*.name", request="/lamps?page=9"))
+    result = tools.check_symptom(blind)
+    assert result.hypothesis_status["c"] is OPEN and result.check_note == NEVER_ABSENT
+
+
+ERROR = {"code": 4, "message": "no"}
+
+
+@pytest.mark.parametrize("path, op, value, sick, well", [
+    ("body", Op.EQ, ERROR, ERROR, ROWS), ("body", Op.CONTAINS, "message", ERROR, ROWS),
+    ("body.v", Op.EQ, "none", {"v": "none"}, {"v": 3}), ("body", Op.EQ, [], [], {"id": 1})])
+def test_a_cure_may_change_the_kind_of_the_answer(path, op, value, sick, well):
+    tools = FakeToolbox(demo_case(), respond=lambda call, actions: ApiResponse(
+        200, well if SET in actions else sick))
+    assert tools.check_symptom(check(op, value, path), (CONFIG, BUG)).symptom_present is True
+    result = cure(tools)
+    assert result.symptom_present is False and result.hypothesis_status["c"] is SUPPORTED
+
+
+def test_an_error_after_a_change_is_no_cure():
+    tools = FakeToolbox(demo_case(), respond=lambda call, actions: ApiResponse(
+        *((500, ERROR) if actions and call.method == "GET" else (200, ["dark"]))))
+    tools.check_symptom(check(Op.EQ, ["dark"], "body"), (CONFIG, BUG))
+    assert cure(tools).symptom_present is None

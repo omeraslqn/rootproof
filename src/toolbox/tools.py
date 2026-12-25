@@ -368,8 +368,8 @@ class ArmToolbox:
         return feedback
 
     def _not_judged(self, result: GateResult) -> GateFeedback:
-        """Give the proposal back. An arm that cannot act on that, or a gate that
-        keeps failing, ends the run without a result."""
+        """Give the proposal back. An arm with a single answer cannot act on that; there,
+        and if the gate keeps failing, the run ends without a result."""
         number = self._budget.proposals
         self._budget.refund_proposal()
         self._unjudged += 1
@@ -377,7 +377,8 @@ class ArmToolbox:
         feedback = _feedback(result, self._budget.proposals_left)
         self._events.append("gate_feedback", {
             "number": number, "gated": True, "refunded": True, "feedback": feedback})
-        if not self._investigates or self._unjudged >= MAX_UNJUDGED:
+        single = not self._investigates and self._budget.max_proposals == 1
+        if single or self._unjudged >= MAX_UNJUDGED:
             raise self._abort("gate_measurement",
                               f"proposals the gate could not measure: {self._unjudged}")
         return feedback
@@ -597,9 +598,9 @@ class ArmToolbox:
             full.append(ApiResponse(reply.status, reply.body))
             seen.append(visible(copy, reply))
         try:
-            present, problem = evaluate(check, full), unreadable(check, full)
+            present, problem = evaluate(check, full), unreadable(check, full, not actions)
         except CheckError:
-            present, problem = None, unreadable(check, full) or NOT_COMPARABLE
+            present, problem = None, unreadable(check, full, not actions) or NOT_COMPARABLE
         if problem:
             return None, f"the check ran but cannot be evaluated: check.{problem}"
         return present, None

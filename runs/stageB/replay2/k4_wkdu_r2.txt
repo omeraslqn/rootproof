@@ -1,0 +1,21 @@
+replay of k4_case-wkdu_r2_20261223T192019004367Z; not a result
+before:
+  e1 check present=None charged=False {} malformed request: hypotheses[0].statement: missing, but required; hypotheses[1].statement: missing, but required. Nothing was run or registered; the experiment was not charged
+  e2 check present=True charged=True {'h1': 'OPEN', 'h2': 'OPEN'} 
+  e3 API present=False charged=True {'h1': 'SUPPORTED', 'h2': 'REFUTED'} 
+  e4 VERSION present=True charged=True {'h1': 'SUPPORTED', 'h2': 'REFUTED'} 
+  e5 check present=True charged=True {'h1': 'SUPPORTED', 'h2': 'REFUTED', 'h1_revised': 'OPEN'} 
+  e6 API present=True charged=True {'h1': 'SUPPORTED', 'h2': 'REFUTED', 'h1_revised': 'REFUTED', 'h1_fixed': 'REFUTED'} 
+  e7 API present=True charged=True {'h1': 'SUPPORTED', 'h2': 'REFUTED', 'h1_revised': 'REFUTED', 'h1_fixed': 'REFUTED', 'h1_fixed2': 'REFUTED'} 
+  e8 API present=True charged=True {'h1': 'SUPPORTED', 'h2': 'REFUTED', 'h1_revised': 'REFUTED', 'h1_fixed': 'REFUTED', 'h1_fixed2': 'REFUTED', 'h_correct': 'REFUTED'} 
+now:
+  e1 check present=None charged=False {} malformed request: hypotheses[0].statement: missing, but required; hypotheses[1].statement: missing, but required. Nothing was run or registered; the experiment was not charged
+  e2 check present=True charged=True {'h1': 'OPEN', 'h2': 'OPEN'} (check does not count yet) 
+  e3 API present=False charged=True {'h1': 'SUPPORTED', 'h2': 'REFUTED'} 
+  e4 VERSION present=True charged=True {'h1': 'SUPPORTED', 'h2': 'REFUTED'} 
+  proposal: accepted=False ['GOAL', 'SYMPTOM_AFTER'] ['The customer still cannot do what they were trying to do.', 'The symptom is not reliably gone after the remedy.']
+  e5 check present=True charged=True {'h1': 'OPEN', 'h2': 'OPEN', 'h1_revised': 'OPEN'} again={'h2': ['e3', 'e4']} (check does not count yet) 
+  e6 API present=True charged=True {'h1': 'OPEN', 'h2': 'OPEN', 'h1_revised': 'OPEN', 'h1_fixed': 'OPEN'} again={'h2': ['e3', 'e4']} (check does not count yet) 
+  e7 API present=True charged=True {'h1': 'OPEN', 'h2': 'OPEN', 'h1_revised': 'OPEN', 'h1_fixed': 'OPEN', 'h1_fixed2': 'OPEN'} again={'h2': ['e3', 'e4']} (check does not count yet) 
+  e8 API present=True charged=True {'h1': 'OPEN', 'h2': 'OPEN', 'h1_revised': 'OPEN', 'h1_fixed': 'OPEN', 'h1_fixed2': 'OPEN', 'h_correct': 'OPEN'} again={'h2': ['e3', 'e4']} (check does not count yet) 
+  proposal: accepted=False ['HYPOTHESIS'] ['Your recorded predictions do not back this choice: the chosen hypothesis must be supported and the rival tested, exactly as registered. chosen hypothesis has no result that counts. So far this check has only said that the symptom is present. Its results change no hypothesis until it has said absent in some experiment; then the earlier ones count too. If a change should have worked, compare check_responses and data_changes with your conditions: the check may be unable to notice a cure.']

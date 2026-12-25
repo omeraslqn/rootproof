@@ -14,7 +14,7 @@ def never(case, tools, llm):
     raise AssertionError("the model stage started")
 
 
-out = Path("runs/stageB/k1_check2")
+out = Path("runs/stageB/k1_check3")
 arms = {"k1": load_arm("k1"), "k4": Arm("k4", never, {}, "stand-in")}
 settings = Settings(out, lambda lab, record: CodeGate(lab, record, workers=3), all_arms=arms, router=True)
 run_batch(arms, {c: all_worlds()[c] for c in OLD}, 1, settings)

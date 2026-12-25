@@ -1,0 +1,10 @@
+k1_case-qvte_r1: completed SOFTWARE_BUG in 15.95s (0 model calls, 0 HTTP requests) runs/stageB/k1_check3/k1_case-qvte_r1_20261225T082741563645Z
+k4_case-qvte_r1: decided by the playbook, SOFTWARE_BUG runs/stageB/k1_check3/k4_case-qvte_r1_20261225T082757620014Z
+k1_case-hzmo_r1: completed MISCONFIGURATION in 13.45s (0 model calls, 0 HTTP requests) runs/stageB/k1_check3/k1_case-hzmo_r1_20261225T082758704400Z
+k4_case-hzmo_r1: decided by the playbook, MISCONFIGURATION runs/stageB/k1_check3/k4_case-hzmo_r1_20261225T082812278661Z
+k1_case-wkdu_r1: completed TWO_CAUSES in 19.85s (0 model calls, 0 HTTP requests) runs/stageB/k1_check3/k1_case-wkdu_r1_20261225T082813447204Z
+k4_case-wkdu_r1: decided by the playbook, TWO_CAUSES runs/stageB/k1_check3/k4_case-wkdu_r1_20261225T082833430563Z
+k1_case-rbyo_r1: completed SOFTWARE_BUG in 14.14s (0 model calls, 0 HTTP requests) runs/stageB/k1_check3/k1_case-rbyo_r1_20261225T082834341437Z
+k4_case-rbyo_r1: decided by the playbook, SOFTWARE_BUG runs/stageB/k1_check3/k4_case-rbyo_r1_20261225T082848608355Z
+k1_case-nfgi_r1: completed MISCONFIGURATION in 14.09s (0 model calls, 0 HTTP requests) runs/stageB/k1_check3/k1_case-nfgi_r1_20261225T082849567933Z
+k4_case-nfgi_r1: decided by the playbook, MISCONFIGURATION runs/stageB/k1_check3/k4_case-nfgi_r1_20261225T082903890485Z

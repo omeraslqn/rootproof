@@ -125,7 +125,7 @@ class FakeToolbox:
             seen = [self._respond(step, actions) for step in check.steps]
             try:
                 present = symptom_present(check, seen)
-                if problem := unreadable(check, seen):
+                if problem := unreadable(check, seen, not actions):
                     raise CheckError(problem)
             except CheckError as problem:
                 present, error = None, f"the check cannot be evaluated: {problem}"

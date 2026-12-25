@@ -23,6 +23,17 @@ from .definitions import CALLS, CHECK, CONDITION_PATH, PATH, REMEDY, parameters
 
 MAX_PROBLEMS = 6  # listed in one message
 NEED_BODY = ("POST", "PUT", "PATCH")
+# Fields without which the real API refuses the request, for the requests in the API
+# reference (measured: runs/stageB/tests/required_fields.txt).
+NEED_FIELDS = [(methods, re.compile(path + "/?"), fields) for methods, path, fields in (
+    ("PUT", r"/projects", ("title",)), ("POST", r"/projects/[^/]+", ("title",)),
+    ("POST", r"/projects/[^/]+/views/[^/]+", ("title",)),
+    ("PUT", r"/projects/[^/]+/views/[^/]+/buckets", ("title",)),
+    ("POST", r"/projects/[^/]+/views/[^/]+/buckets/[^/]+", ("title",)),
+    ("POST", r"/projects/[^/]+/views/[^/]+/buckets/[^/]+/tasks", ("task_id",)),
+    ("PUT", r"/projects/[^/]+/tasks", ("title",)),
+    ("PUT", r"/filters", ("title", "filters")), ("POST", r"/filters/[^/]+", ("title", "filters")),
+)]
 _TYPES = {"string": str, "integer": int, "boolean": bool, "array": (list, tuple),
           "object": Mapping}
 _NAMES = {"string": "text", "integer": "a whole number", "boolean": "true or false",
@@ -137,6 +148,10 @@ def _read(schema: Mapping[str, Any], value: Any, where: str, problems: list[str]
             if value.get("method") in NEED_BODY and value.get("body") in (None, {}):
                 problems.append(f"{_join(where, 'body')}: missing or empty, but required for "
                                 f"{', '.join(NEED_BODY)}: a JSON object with every field to send")
+            else:
+                for name in _missing_fields(value):
+                    problems.append(f"{_join(where, 'body')}.{name}: missing, but this request "
+                                    "needs it")
         elif schema is REMEDY and isinstance(value.get("actions"), list):
             versions = sum(isinstance(a, Mapping) and a.get("kind") == "VERSION"
                            for a in value["actions"])
@@ -164,6 +179,16 @@ def _read_object(schema: Mapping[str, Any], value: Mapping, where: str,
         if name not in value:
             problems.append(f"{_join(where, name)}: missing, but required")
     return clean
+
+
+def _missing_fields(call: Mapping) -> list[str]:
+    path, body = call.get("path"), call.get("body")
+    if not isinstance(path, str) or not isinstance(body, Mapping):
+        return []  # reported already
+    path = unquote(path.split("?")[0])
+    return [f for method, form, fields in NEED_FIELDS
+            if call.get("method") == method and form.fullmatch(path)
+            for f in fields if body.get(f) is None]
 
 
 def _check_steps(check: Mapping, where: str, problems: list[str]) -> None:
@@ -200,12 +225,19 @@ def unreadable_in_state(check: SymptomCheck, known: Mapping[str, Any]) -> str | 
     return None
 
 
-def unreadable(check: SymptomCheck, responses: Sequence[ApiResponse]) -> str | None:
-    """The same for a check that ran. The responses stand next to it in the result."""
+def unreadable(check: SymptomCheck, responses: Sequence[ApiResponse],
+               untouched: bool = True) -> str | None:
+    """The same for a check that ran. The responses stand next to it in the result.
+
+    After a change (`untouched` False) a successful answer may be of another kind:
+    a cure can turn an error object into a list. The comparison made sense on the
+    untouched copy, or the check would not be in use, so its answer stands."""
     for i, condition in enumerate(check.present_when):
-        if problem := _follow(condition.path, responses[condition.step].body):
+        response = responses[condition.step]
+        if problem := _follow(condition.path, response.body):
             return f"present_when[{i}].path: cannot be followed in the response: {problem}"
-        if problem := _wrong_kind(condition, responses[condition.step].body):
+        if (untouched or not 200 <= response.status < 300) and (
+                problem := _wrong_kind(condition, response.body)):
             return f"present_when[{i}]: {problem}"
     return None
 

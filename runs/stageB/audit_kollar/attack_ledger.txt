@@ -1,0 +1,48 @@
+2a before {'b': 'REFUTED'}
+2a flipped {'symptom_after_own_remedy': True, 'b': 'SUPPORTED', 'again': {}, 'cost': 2, 'ledger_problems': ()}
+2a honest {'b': 'REFUTED'}
+2b flipped, same check {'b': 'REFUTED'}
+2c query only, flipped {'b': 'SUPPORTED', 'spent': 5, 'problems': ()}
+2d no re-test {'problems': ('chosen hypothesis failed with another check and must be tested again with the present one: repeat e3',)}
+2e other remedy, expects True {'b2': 'SUPPORTED'}
+1a blind {'c': 'OPEN'}
+1a after page=9 {'c': 'SUPPORTED', 'problems': ('rival hypothesis was never tested',), 'note': '', 'spent': 4}
+1b body eq error object -> list {'core_sick': True, 'core_well': False, 'refused_sick': None, 'refused_well': True}
+1b body contains key 'message' -> list {'core_sick': True, 'core_well': False, 'refused_sick': None, 'refused_well': True}
+1b field text -> number {'core_sick': True, 'core_well': False, 'refused_sick': None, 'refused_well': True}
+1b body eq [] -> object {'core_sick': True, 'core_well': False, 'refused_sick': None, 'refused_well': True}
+1b list null -> objects {'core_sick': True, 'core_well': False, 'refused_sick': None, 'refused_well': False}
+1b float/int {'core_sick': True, 'core_well': False, 'refused_sick': None, 'refused_well': False}
+1b names all null {'core_sick': True, 'core_well': False, 'refused_sick': None, 'refused_well': False}
+3 {'body': '-', 'method': 'POST', 'out': 'refused:actions[0].call.body: missing or empty, but requ', 'same': True}
+3 {'body': '-', 'method': 'PUT', 'out': 'refused:actions[0].call.body: missing or empty, but requ', 'same': True}
+3 {'body': '-', 'method': 'PATCH', 'out': 'refused:actions[0].call.body: missing or empty, but requ', 'same': True}
+3 {'body': '-', 'method': 'DELETE', 'out': 'pass', 'same': True}
+3 {'body': {}, 'method': 'POST', 'out': 'refused:actions[0].call.body: missing or empty, but requ', 'same': True}
+3 {'body': {}, 'method': 'PUT', 'out': 'refused:actions[0].call.body: missing or empty, but requ', 'same': True}
+3 {'body': {}, 'method': 'PATCH', 'out': 'refused:actions[0].call.body: missing or empty, but requ', 'same': True}
+3 {'body': {}, 'method': 'DELETE', 'out': 'pass', 'same': True}
+3 {'body': None, 'method': 'POST', 'out': 'refused:actions[0].call.body: missing or empty, but requ', 'same': True}
+3 {'body': None, 'method': 'PUT', 'out': 'refused:actions[0].call.body: missing or empty, but requ', 'same': True}
+3 {'body': None, 'method': 'PATCH', 'out': 'refused:actions[0].call.body: missing or empty, but requ', 'same': True}
+3 {'body': None, 'method': 'DELETE', 'out': 'pass', 'same': True}
+3 {'body': [], 'method': 'POST', 'out': 'refused:actions[0].call.body: received a list, allowed: ', 'same': True}
+3 {'body': [], 'method': 'PUT', 'out': 'refused:actions[0].call.body: received a list, allowed: ', 'same': True}
+3 {'body': [], 'method': 'PATCH', 'out': 'refused:actions[0].call.body: received a list, allowed: ', 'same': True}
+3 {'body': [], 'method': 'DELETE', 'out': 'refused:actions[0].call.body: received a list, allowed: ', 'same': True}
+3 {'body': '', 'method': 'POST', 'out': 'refused:actions[0].call.body: received text, allowed: a ', 'same': True}
+3 {'body': '', 'method': 'PUT', 'out': 'refused:actions[0].call.body: received text, allowed: a ', 'same': True}
+3 {'body': '', 'method': 'PATCH', 'out': 'refused:actions[0].call.body: received text, allowed: a ', 'same': True}
+3 {'body': '', 'method': 'DELETE', 'out': 'refused:actions[0].call.body: received text, allowed: a ', 'same': True}
+3 {'body': {'title': None}, 'method': 'POST', 'out': 'pass', 'same': True}
+3 {'body': {'title': None}, 'method': 'PUT', 'out': 'pass', 'same': True}
+3 {'body': {'title': None}, 'method': 'PATCH', 'out': 'pass', 'same': True}
+3 {'body': {'title': None}, 'method': 'DELETE', 'out': 'pass', 'same': True}
+3 {'body': {'': ''}, 'method': 'POST', 'out': 'pass', 'same': True}
+3 {'body': {'': ''}, 'method': 'PUT', 'out': 'pass', 'same': True}
+3 {'body': {'': ''}, 'method': 'PATCH', 'out': 'pass', 'same': True}
+3 {'body': {'': ''}, 'method': 'DELETE', 'out': 'pass', 'same': True}
+3 {'body': {'title': ''}, 'method': 'POST', 'out': 'pass', 'same': True}
+3 {'body': {'title': ''}, 'method': 'PUT', 'out': 'pass', 'same': True}
+3 {'body': {'title': ''}, 'method': 'PATCH', 'out': 'pass', 'same': True}
+3 {'body': {'title': ''}, 'method': 'DELETE', 'out': 'pass', 'same': True}

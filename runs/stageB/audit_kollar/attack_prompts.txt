@@ -1,0 +1,6 @@
+case strings found literally in prompts: ['Done', 'List', 'list']
+case ids / issue numbers: []
+complaint-domain words: {'timezone': 0, 'time zone': 0, '412': 0, 'limit': 3, 'identifier': 2, 'doing': 0, 'done_bucket': 0, 'due_date': 0, 'new_york': 0, 'kanban': 0, 'index': 4}
+knowledge shared: True
+scan without docs: []
+API reference unchanged since dondurma-1: True

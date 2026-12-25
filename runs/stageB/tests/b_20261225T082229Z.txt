@@ -1,0 +1,47 @@
+........................................................................ [ 37%]
+................F....................................................... [ 75%]
+...............................................                          [100%]
+=================================== FAILURES ===================================
+_____________ test_k3b_and_k4_end_in_the_same_way[sent0-codes0-2] ______________
+
+make = <function make.<locals>.build at 0x10cba6980>
+sent = [{'verdict': 'SOFTWARE_BUG', 'hypotheses': [{'id': 'h1', 'statement': 'one', 'implies': 'SOFTWARE_BUG', 'remedy': {'ac...'two', 'implies': 'MISCONFIGURATION', 'remedy': {'actions': [{...}]}, ...}], 'chosen_id': 'h1', 'rival_id': 'h2', ...}]
+codes = [<CheckCode.MEASUREMENT: 'MEASUREMENT'>, None], answers = 2
+
+    @pytest.mark.parametrize("sent, codes, answers", [
+        ([GOOD, GOOD], [CheckCode.MEASUREMENT, None], 2),  # one failed measurement is no result
+        (['Nothing is proven. {"verdict": "NOT_PROVEN"}'], [], 1),
+        ([{"verdict": "NOT_PROVEN"}], [], 1)])
+    def test_k3b_and_k4_end_in_the_same_way(make, sent, codes, answers):
+        for name, arm, build in (("k3b", k3b, make), ("k4", k4, make.again)):
+            policy, gate = POLICIES[name], FakeGate()
+            gate.evaluate = lambda *_, left=list(codes): GateResult(
+                Verdict.SOFTWARE_BUG, tuple(GateCheck(c, False) for c in (left.pop(0),) if c))
+            tools = build(gate=gate, experiments=policy.experiments, proposals=policy.proposals,
+                          investigates=policy.experiments > 0, form_repairs=policy.form_repairs)
+            llm = ScriptedModel(tools, [reply(s) if isinstance(s, str) else reply(
+                calls=[("propose_verdict", s)]) for s in sent], policy.llm_calls)
+>           arm.run(tools._case, tools, llm)
+
+tests/test_toolbox.py:790: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/arms/k3b.py:44: in run
+    reply = llm.chat(messages, tools=definitions, tool_choice=TOOL_CHOICE)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_toolbox.ScriptedModel object at 0x10cd34350>
+messages = [{'role': 'system', 'content': 'You diagnose a problem that a customer reports in a self-hosted task manager. You deci...ons against your evidence and do not send the same proposal again. If they cannot be resolved, propose NOT_PROVEN."}'}]
+tools = [{'type': 'function', 'function': {'name': 'propose_verdict', 'description': 'Send a verdict to the gate. Costs one pr... result is known.'}, 'chosen_id': {'type': 'string'}, 'rival_id': {'type': 'string'}, ...}, 'required': ['verdict']}}}]
+tool_choice = 'auto'
+
+    def chat(self, messages, tools=None, tool_choice=None):
+        self.asked, self.calls_left = messages, self.calls_left - 1
+>       return self.replies.pop(0)
+               ^^^^^^^^^^^^^^^^^^^
+E       IndexError: pop from empty list
+
+tests/test_toolbox.py:734: IndexError
+=========================== short test summary info ============================
+FAILED tests/test_toolbox.py::test_k3b_and_k4_end_in_the_same_way[sent0-codes0-2]
+1 failed, 190 passed in 233.38s (0:03:53)

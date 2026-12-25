@@ -1,0 +1,24 @@
+NOT_PROVEN as a call
+  k3b: returned, model calls 1, proposals 1, accepted NOT_PROVEN, experiments 0, tools offered [1]
+  k4: returned, model calls 1, proposals 1, accepted NOT_PROVEN, experiments 0, tools offered [5]
+NOT_PROVEN as text
+  k3b: returned, model calls 1, proposals 1, accepted NOT_PROVEN, experiments 0, tools offered [1]
+  k4: returned, model calls 2, proposals 1, accepted NOT_PROVEN, experiments 0, tools offered [5]
+short NOT_PROVEN without draft
+  k3b: returned, model calls 1, proposals 1, accepted NOT_PROVEN, experiments 0, tools offered [1]
+  k4: returned, model calls 1, proposals 1, accepted NOT_PROVEN, experiments 0, tools offered [5]
+always malformed
+  k3b: returned, model calls 6, proposals 2, accepted None, experiments 0, tools offered [1]
+  k4: returned, model calls 6, proposals 2, accepted None, experiments 0, tools offered [5]
+text only
+  k3b: returned, model calls 6, proposals 1, accepted NOT_PROVEN, experiments 0, tools offered [1]
+  k4: cap, model calls 25, proposals 0, accepted None, experiments 0, tools offered [1, 5]
+two in one reply
+  k3b: returned, model calls 3, proposals 2, accepted None, experiments 0, tools offered [1]
+  k4: returned, model calls 3, proposals 2, accepted None, experiments 0, tools offered [5]
+ids only (no hypotheses)
+  k3b: returned, model calls 6, proposals 2, accepted None, experiments 0, tools offered [1]
+  k4: returned, model calls 6, proposals 2, accepted None, experiments 0, tools offered [5]
+tries an experiment or a read
+  k3b: returned, model calls 6, proposals 1, accepted NOT_PROVEN, experiments 0, tools offered [1]
+  k4: cap, model calls 25, proposals 0, accepted None, experiments 0, tools offered [1, 5]

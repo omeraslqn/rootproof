@@ -1,0 +1,34 @@
+filter 201
+PUT /projects full 201 
+   without title 412 Invalid Data
+   without identifier 201 {'title': 'n', 'identifier': ''}
+POST /projects/p full 200 
+   without title 412 Invalid Data
+   without identifier 200 {'title': 'n', 'identifier': ''}
+PUT /projects/p/views/4/buckets full 201 
+   without title 412 Invalid Data
+   without limit 201 {'title': 'n', 'limit': 0}
+POST /projects/p/views/4/buckets/p full 200 
+   without title 412 Invalid Data
+   without limit 200 {'title': 'n', 'limit': 0, 'position': 5}
+   without position 200 {'title': 'n', 'limit': 1, 'position': 0}
+POST /projects/p/views/4/buckets/p/tasks full 200 
+   without task_id 404 This task does not exist
+PUT /projects/p/tasks full 201 
+   without title 400 You must provide at least a task title.
+   without description 201 {'title': 'n', 'description': ''}
+POST /tasks/8 full 200 
+   without title 200 {'title': 'n', 'description': 'd'}
+   without description 200 {'title': 'n', 'description': ''}
+POST /tasks/8/position full 200 
+   without project_view_id 200 {'project_view_id': 0, 'position': 4}
+   without position 200 {'project_view_id': 4, 'position': 1431655765.3333333}
+PUT /filters full 201 
+   without title 412 Invalid Data
+   without filters 412 Invalid Data
+POST /filters/2 full 200 
+   without title 412 Invalid Data
+   without filters 412 Invalid Data
+POST /projects/p/views/4 full 200 
+   without title 412 Invalid Data
+   without view_kind 200 {'title': 'n', 'view_kind': 'list'}

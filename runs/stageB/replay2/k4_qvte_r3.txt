@@ -1,0 +1,17 @@
+replay of k4_case-qvte_r3_20261223T195947759708Z; not a result
+before:
+  e1 check present=True charged=True {'h1': 'OPEN', 'h2': 'OPEN'} 
+  e2 VERSION present=True charged=True {'h1': 'REFUTED', 'h2': 'SUPPORTED'} 
+  e3 API present=False charged=True {'h1': 'REFUTED', 'h2': 'SUPPORTED'} 
+  e4 check present=None charged=False {'h1': 'REFUTED', 'h2': 'SUPPORTED'} malformed request: replaces: an unknown field, allowed: check, hypotheses. Nothing was run or registered; the experiment was not charged
+  e5 check present=True charged=True {'h1': 'REFUTED', 'h2': 'SUPPORTED', 'h3': 'OPEN'} 
+  e6 API present=False charged=True {'h1': 'REFUTED', 'h2': 'SUPPORTED', 'h3': 'SUPPORTED'} 
+now:
+  e1 check present=True charged=True {'h1': 'OPEN', 'h2': 'OPEN'} (check does not count yet) 
+  e2 VERSION present=True charged=True {'h1': 'OPEN', 'h2': 'OPEN'} (check does not count yet) 
+  e3 API present=False charged=True {'h1': 'REFUTED', 'h2': 'SUPPORTED'} 
+  proposal: accepted=False ['FORM'] ['The proposal is incomplete or malformed. hypotheses[0].remedy.actions[0].value: this version is already installed, allowed: 2.4.0']
+  e4 check present=None charged=False {'h1': 'REFUTED', 'h2': 'SUPPORTED'} malformed request: replaces: an unknown field, allowed: check, hypotheses. Nothing was run or registered; the experiment was not charged
+  e5 check present=True charged=True {'h1': 'REFUTED', 'h2': 'SUPPORTED', 'h3': 'OPEN'} 
+  e6 API present=False charged=True {'h1': 'REFUTED', 'h2': 'SUPPORTED', 'h3': 'SUPPORTED'} 
+  proposal: accepted=False ['VERDICT'] ["The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."]

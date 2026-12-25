@@ -16,7 +16,7 @@ import pytest
 from arm_support.case_files import load_cases, without_stamps
 from arm_support.fake_llm import reply
 from arms import k3b, k4
-from arms.common import FORM_RULE, MALFORMED, REJECTED
+from arms.common import FORM_RULE, GATE_MEASUREMENT, MALFORMED, REJECTED
 from core import (
     API_REFERENCE, FEEDBACK_TEXT, Action, ApiCall, ApiResponse, Budget, BudgetExceeded, CheckCode, Condition,
     GateCheck, GateResult, Hypothesis, HypothesisStatus, Op, Prediction, Proposal, Remedy,
@@ -772,6 +772,46 @@ def test_k3b_and_k4_account_for_the_same_proposals_in_the_same_way(make, sent, l
     assert seen["k3b"] == seen["k4"]
     assert {a["notice"] for a in seen["k4"][0]} == ({MALFORMED} if sent is MISTAKES else
                                                     {MALFORMED, REJECTED})
+
+
+@pytest.mark.parametrize("sent, codes, answers", [
+    ([GOOD, GOOD], [CheckCode.MEASUREMENT, None], 2),  # one failed measurement is no result
+    (['Nothing is proven. {"verdict": "NOT_PROVEN"}'], [], 1),
+    ([{"verdict": "NOT_PROVEN"}], [], 1)])
+def test_k3b_and_k4_end_in_the_same_way(make, sent, codes, answers):
+    for name, arm, build in (("k3b", k3b, make), ("k4", k4, make.again)):
+        policy, gate = POLICIES[name], FakeGate()
+        gate.evaluate = lambda *_, left=list(codes): GateResult(
+            Verdict.SOFTWARE_BUG, (GateCheck(c, False) if (c := left.pop(0)) else GateCheck(CheckCode.GOAL, True),))
+        tools = build(gate=gate, experiments=policy.experiments, proposals=policy.proposals,
+                      investigates=policy.experiments > 0, form_repairs=policy.form_repairs)
+        llm = ScriptedModel(tools, [reply(s) if isinstance(s, str) else reply(
+            calls=[("propose_verdict", s)]) for s in sent], policy.llm_calls)
+        arm.run(tools._case, tools, llm)
+        assert policy.llm_calls - llm.calls_left == answers and tools.counts["proposals"] == 1
+        assert tools.accepted.verdict.value == (sent[0]["verdict"] if isinstance(sent[0], dict)
+                                                else "NOT_PROVEN")
+        if codes:
+            told = json.loads(next(m for m in llm.asked[2:] if m["role"] == "tool")["content"])
+            assert told["notice"] == GATE_MEASUREMENT
+
+
+def test_the_audits_attack_on_a_refutation_fails_on_real_copies(make):
+    """A condition that changes nothing, the same experiment again, the prediction
+    turned round. The real gate gets the real ledger and rejects."""
+    tools = make(gate=CodeGate(None))
+    tools.check_symptom(no_project("Brand new"), (VERSION, SETTING))
+    create = Action.api("PUT", "/projects", {"title": "Brand new"})
+    upgrade = Action.version("2.4.0")
+    tools.try_version_or_restart(upgrade, (), (), (Prediction("h1", False), Prediction("h2", True)))
+    assert tools.try_actions((create,)).hypothesis_status["h1"] is HypothesisStatus.REFUTED
+    same = no_project("Brand new")
+    tools.check_symptom(replace(same, present_when=(
+        *same.present_when, Condition(0, "status", Op.EQ, 200))))
+    again = tools.try_version_or_restart(upgrade, (), (), (Prediction("h1", True),))
+    assert again.symptom_present is True
+    assert tools.try_actions((create,)).hypothesis_status["h1"] is HypothesisStatus.REFUTED
+    assert tools.propose_verdict(PROPOSAL).failed == (CheckCode.HYPOTHESIS,)
 
 
 def test_both_arms_are_told_the_rule_that_the_policy_sets():

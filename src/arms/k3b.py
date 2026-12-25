@@ -11,7 +11,7 @@ from __future__ import annotations
 import json
 
 from .common import (
-    FORM_RULE, KNOWLEDGE, MALFORMED, REJECTED, SINGLE_PROMPTS, SINGLE_TASK, TOOL_CHOICE,
+    FORM_RULE, GATE_MEASUREMENT, KNOWLEDGE, MALFORMED, REJECTED, SINGLE_PROMPTS, SINGLE_TASK, TOOL_CHOICE,
     case_message, close_unproven, compact, decode_bodies, json_proposal, only, rejection,
     text_call, with_arguments,
 )
@@ -31,6 +31,7 @@ PROMPTS = {
         "propose_verdict once with", "propose_verdict with"),
     "rejected": REJECTED,
     "malformed": MALFORMED,
+    "gate_measurement": GATE_MEASUREMENT,
     "no_tool_call": "Your reply contained no proposal, so nothing happened. Call propose_verdict.",
 }
 

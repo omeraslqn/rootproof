@@ -1,12 +1,12 @@
 # Devir: araç kutusu, koşucu, puanlayıcı
 
-## Aşama B düzeltmeleri (24 Aralık 2026; denetlenmedi, commit edilmedi)
+## Aşama B düzeltmeleri (24-25 Aralık 2026)
 Etiketler: ÇALIŞTIRILDI / OKUNDU / TAHMİN. Gemini çağrılmadı, `.env` okunmadı. `src/arms/k1.py`, kapı, dünyalar, puanlayıcı değişmedi.
 
 **1. Hep aynı cevabı veren denetim** (`src/toolbox/evidence.py`, `parsing.py` `_wrong_kind`)
 - Farklı türleri karşılaştıran koşul (nesne listesinde metin, sayıya karşı metin, listeye karşı metin) reddedilir. Yanıt daha önce gösterildiyse ücretsiz; gösterilmediyse denetim koşar ve ücretlidir. Boş liste ve null tür söylemez, reddedilmez.
 - Bir denetimin sonuçları, dokunulmamış kopyada "var" ve bir deneyde "yok" dediğinde sayılır. O ana kadar sonuçlar saklanır, durum OPEN kalır, neden `check_note` alanındadır. "Yok" gelince önceki sonuçlar da sayılır; ek deney gerekmez.
-- Yalnız sorgu dizesi farklı denetimler bu şart için tek biçim sayılır. Gerekçe: sayfa, ayar düzelince başka sorgu gönderebilir; K1 bunu kullanıyor (`test_wrong_user_zone_only`, bu istisna olmadan kaldı).
+- "Var" için yalnız sorgu dizesi farklı denetimler tek biçim sayılır; "yok" denetimin kendisinden gelmelidir (aşağıda "Denetim sonrası"). Gerekçe: sayfa, ayar düzelince başka sorgu gönderebilir; K1 bunu kullanıyor (`test_wrong_user_zone_only`, bu istisna olmadan kaldı).
 - Sınır: "yok" diyebilen ama yanlış şeyi ölçen denetimi kod yakalamaz (oynatmada qvte böyle). Son sözü kapının kendi ölçümü söyler.
 
 **2. Çürütme denetime bağlı** (`CheckedLedger`)
@@ -28,6 +28,21 @@ Etiketler: ÇALIŞTIRILDI / OKUNDU / TAHMİN. Gemini çağrılmadı, `.env` okun
 - Bütün kollar `tool_choice="auto"` kullanır (`common.TOOL_CHOICE`). Kayıtlarda `auto` ile 254 yanıtın hiçbiri araçsız değildi.
 - POST, PUT, PATCH gövdesiz veya boşsa hiçbir şey koşmadan reddedilir; ileti alanı adıyla söyler. Denetim adımları ve öneriler dahil.
 - Nedeni kesinleştirmek için 2 istek yeter (KOŞULMADI): `runner probe --out ... --tool-choice auto` ve `--tool-choice required`.
+
+**Denetim sonrası düzeltmeler (25 Aralık 2026, `docs/denetim/asamaB_kollar.md` KALDI; yeniden denetlenmedi)**
+- **B1, tahmini ters çevirme:** Eski ıskayı yalnız **aynı tahminle** yapılan ve tutan yineleme siler. Ek olarak genel kural: her açıklama, kendi tam çaresinin belirtiyi kaldıracağını söylemiş sayılır. Belirti kaldıysa kol ne yazarsa yazsın, açıklama sonradan kaydedilse bile ıskadır.
+- Seçilen açıklama için son denetim, **tam olarak onun çaresinden sonra** "yok" demiş olmalıdır. Yoksa HYPOTHESIS reddi nedeni söyler. K4 isteminde yazılı. Bedeli: bunu hiç denememiş kol 1 deney daha harcar.
+- Ölçüm hiç yapılmadan "duruyor" sayılamadığı için sıra ne olursa olsun kural geçerli: 1500 rastgele dizi, uydurma uygulama (`test_random_sequences_...`). Denetçinin saldırısı ve benzerleri `test_evidence.py`; gerçek kopyada `test_the_audits_attack_...`.
+- Yanlış denetim doğru çareyi hâlâ kalıcı kilitlemez: yeni denetimle aynı deney tutunca açılır.
+- **K1, tür değişmesi:** Tür uyuşmazlığı dokunulmamış kopyada reddedilir. Değişiklikten sonra başarılı (2xx) yanıtın türü değişmişse karşılaştırma geçerlidir. Hata yanıtı hâlâ ölçüm sayılmaz.
+- **K2, kör denetim:** Başka sorgunun "yok"u kör denetimi açmaz. Kalan sınır: dokunulmamış kopyada zaten "yok" diyen sorgu değişkeninin kendi sonuçları, kardeşi "var" dediyse sayılır; K1 buna dayanır. Kod bunu kör bir değişkenden ayıramaz, son sözü kapı söyler.
+- **K3, eksik alan:** API notundaki uçlarda sunucunun onsuz reddettiği alan (ör. `title`, `task_id`, `filters`) yoksa veya null ise istek koşmadan `call.body.<alan>: missing` ile reddedilir. Alanlar gerçek kopyada ölçüldü: `runs/stageB/tests/required_fields.txt`. Sunucunun kabul edip sıfırladığı alanlar (ör. konumda `project_view_id`) reddedilmez; `/user/settings/general` ölçülmedi.
+- **K4, eşitlenen farklar:** metin olarak yazılan KANITLANMADI iki kolu da bitirir; kapı ölçemezse iki kol da öneriyi geri alır, ikincisinde altyapı hatasıyla biter. İletiler ortak.
+- **K4 ile k3b arasında kalması gereken farklar:** (1) K4 kayıtlı açıklamayı ve denetimi kimlikten doldurur; k3b'nin deneyi ve kaydı yok, hepsini yazar. (2) HYPOTHESIS reddi yalnız K4'te var, çünkü deney kaydı yalnız onda. (3) Bütçe: 10 deney/25 çağrı ile 0/6. (4) K4'te deney sırası, "az çağrı kaldı" uyarısı ve geçmiş kısaltma var. (5) Hiç öneri kalmadan çağrı biterse k3b KANITLANMADI ile kapanır, K4 çağrı sınırıyla biter; koşucu ikisini de KANITLANMADI yazar (OKUNDU).
+- **K5:** Vaka dökümündeki saniye farkı olmasın diye k3b ve k4 aynı komutta koşulmalıdır. Kod değişmedi.
+
+- **Kanıt (ÇALIŞTIRILDI, 25 Aralık):** testler `runs/stageB/tests/{a,b}_20261225*.txt` (`run2.sh`; ilk b'de 1 kalan, sahte kapının hatasıydı, düzeltildi). K1 ve yönlendirici, beş eski dünya 5/5: `runs/stageB/tests/k1_check3.txt`. Denetçinin saldırıları yeni kodla: `runs/stageB/audit_fix/` (üç yolda da HYPOTHESIS reddi). Ham yanıtlar yeniden: `runs/stageB/replay2/`; nfgi r3 hâlâ kabul, 17/17 boş gövde. qvte r1 ve hzmo r1'de `title` eksik diye erken ret var; kayıtlı yanıtlar bu iletiyi görmediği için devamı anlamlı değil. Yeni puan değildir.
+- **DENENMEDİ:** gerçek modelin yeni kurallarla davranışı; puanlayıcı testleri (dosyası düzenleniyor).
 
 **4. K3b** (`src/arms/k3b.py`, protokolde C'nin model aşaması): 0 deney, 2 öneri, en çok 6 çağrı. Şema, kip, vaka metni ve ret iletileri K4 ile ortak.
 

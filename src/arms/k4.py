@@ -15,7 +15,7 @@ from typing import Any
 from core import BudgetExceeded, Hypothesis, from_json
 
 from .common import (
-    CASE_TEMPLATE, FORM_RULE, KNOWLEDGE, MALFORMED, REJECTED, SHORTENED_NOTE, TOOL_CHOICE,
+    CASE_TEMPLATE, FORM_RULE, GATE_MEASUREMENT, KNOWLEDGE, MALFORMED, REJECTED, SHORTENED_NOTE, TOOL_CHOICE,
     case_message, compact, decode_bodies, json_proposal, only, rejection, shorten, text_call,
     with_arguments,
 )
@@ -56,7 +56,8 @@ some other change might also hide the symptom, so make no prediction there.
 that check has said present on the untouched copy and absent in some experiment. \
 Until then "check_note" says what is missing. If you change the check, test the \
 hypotheses again with the new one; "to_test_again" lists experiments that went \
-against a hypothesis and must be repeated before it can be proposed. Change a \
+against a hypothesis. Each must be repeated with the same prediction, and the \
+prediction must come true, before the hypothesis can be proposed. Change a \
 check because it measures the wrong thing, not because of a result you do not like.
 4. Choose the experiment whose result separates the remaining hypotheses best. \
 An experiment for which all of them expect the same result decides little. \
@@ -73,7 +74,8 @@ request may be the reason, so check it before you repeat it.
 mean to change, send the object complete. Consider whether the remedy corrects \
 the cause or only hides the symptom, and whether ordinary use would bring the \
 symptom back.
-7. Propose when the chosen hypothesis is SUPPORTED, its rival has been tested, \
+7. Propose when the chosen hypothesis is SUPPORTED, your present check said \
+absent after exactly its complete remedy, its rival has been tested, \
 and the controls in the verdict's definition were run. Keep in mind that a \
 rejection is only useful while experiments and replies are left.
 
@@ -102,8 +104,7 @@ PROMPTS = {
     "establishes, or NOT_PROVEN.",
     "rejected": REJECTED,
     "malformed": MALFORMED,
-    "gate_measurement": "The gate's measurement failed. This is no evidence for or against "
-    "your proposal, and the proposal was given back. You may send it again.",
+    "gate_measurement": GATE_MEASUREMENT,
     "experiment_measurement": "The measurement failed, also in an automatic rerun. This is "
     "no evidence, and no hypothesis changes status because of it. The experiment was charged.",
     "not_charged": "This request was not charged.",
@@ -173,10 +174,9 @@ class _Agent:
                 self._answer(reply.tool_calls, last)
 
     def _answer_text(self, text: str | None) -> str:
-        """A proposal written as text is sent like any other, also a malformed one,
-        unless it is NOT_PROVEN: the investigation goes on then."""
+        """A proposal written as text is sent like any other, also a malformed one."""
         data = json_proposal(text or "")
-        if data is None or data["verdict"] == "NOT_PROVEN":
+        if data is None:
             return PROMPTS["no_tool_call"]
         result = self._handle(text_call(data), [], False)
         return shorten(compact(self._annotate("propose_verdict", result)), FRESH_CHARS)
@@ -202,8 +202,7 @@ class _Agent:
         left = self.llm.calls_left
         notices = []
         if name == "propose_verdict" and result.get("accepted") is False:
-            failed = "MEASUREMENT" in (result.get("failed") or ())
-            notices.append(PROMPTS["gate_measurement"] if failed else rejection(result))
+            notices.append(rejection(result))
         if result.get("measurement_failed") is True:
             notices.append(PROMPTS["experiment_measurement"])
         if result.get("charged") is False:

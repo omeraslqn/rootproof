@@ -168,6 +168,10 @@ MALFORMED = (
     "your explanation. Correct what 'messages' names and send the complete proposal again. "
     "'proposals_left' says how many are left."
 )
+GATE_MEASUREMENT = (
+    "The gate's measurement failed. This is no evidence for or against your proposal, and the "
+    "proposal was given back. You may send it again."
+)
 REJECTED = (
     "The gate rejected this proposal. 'failed' lists the checks that did not pass; "
     "OTHER_TIMES means that the remedy does not hold at another time of day. "
@@ -179,7 +183,9 @@ REJECTED = (
 
 def rejection(result: Mapping[str, Any]) -> str:
     """What an arm is told beside a proposal that was not accepted."""
-    return MALFORMED if list(result.get("failed") or ()) == ["FORM"] else REJECTED
+    failed = list(result.get("failed") or ())
+    return GATE_MEASUREMENT if "MEASUREMENT" in failed else MALFORMED if failed == ["FORM"] \
+        else REJECTED
 
 
 AUTOMATIC_REPLY = (

@@ -1,0 +1,36 @@
+..........F..                                                            [100%]
+=================================== FAILURES ===================================
+___ test_the_model_gets_byte_for_byte_the_same_with_and_without_router[k3b] ____
+
+batch = <function batch.<locals>.go at 0x10a63ed40>
+model = namespace(replies=[], requests=2, delays=[], url='http://127.0.0.1:57509/v1')
+name = 'k3b'
+tmp_path = PosixPath('/private/var/folders/xx/user/T/pytest-of-user/pytest-159/test_the_model_gets_byte_for_b1')
+
+    @pytest.mark.parametrize("name", ["k4", "k3b"])
+    def test_the_model_gets_byte_for_byte_the_same_with_and_without_router(batch, model, name, tmp_path):
+        """The real arms; the requests sent over HTTP are compared."""
+        say = {"role": "assistant", "content": '{"verdict": "NOT_PROVEN", "draft_reply": "x"}'}
+        call = {"role": "assistant", "content": "", "tool_calls": [{"id": "1", "type": "function", "function": {
+            "name": "propose_verdict", "arguments": '{"verdict": "NOT_PROVEN", "draft_reply": "x"}'}}]}
+        real = load_arm(name); sent = []
+        for router in (True, False):
+            model.replies = [(200, call)]
+            arms = {"k1": Arm("k1", unproven, {}, "s"), name: real}
+            done, runs = batch(name, real.run, all_arms=arms, router=router, prompts=real.prompts, sha=real.source_sha256)
+            sent.append(json.dumps([e["request"] for e in read_events(runs[0]["folder"] / "llm.jsonl")], sort_keys=True))
+            assert runs[0]["start"]["route"] is not None if router else runs[0]["start"]["route"] is None
+            shutil.move(batch.out, tmp_path / f"old_{router}")
+>       assert sent[0] == sent[1] and len(sent[0]) > 1000
+E       assert ('[{"messages"...function"}]}]' == '[{"messages"...function"}]}]'
+E         
+E         Skipping 12337 identical leading characters in diff, use -v to show
+E         Skipping 4119 identical trailing characters in diff, use -v to show
+E         - 16T09:00:00-05:00\"},{\"id\":7,\"title\":\"Table\",\"project_id\":2,\"view_kind\":\"table\",\"filter\":null,\"position\":300,\"bucket_configuration_mode\":\"none\",\"bucket_configuration\":null,\"default_bucket_id\":0,\"done_bucket_id\":0,\"created\":\"2026-12-16T09:00:00-05:00\"},{\"id\":8,\"title\":\"Kanban\",\"project_id\":2,\"view_kind\":\"kanban\",\"filter\":null,\"position\":400,\"bucket_configuration_mode\":\"manual\",\"bucket_co...
+E         
+E         ...Full output truncated, use '-vv' to show)
+
+runs/stageB/audit_kollar/test_attack_router.py:91: AssertionError
+=========================== short test summary info ============================
+FAILED runs/stageB/audit_kollar/test_attack_router.py::test_the_model_gets_byte_for_byte_the_same_with_and_without_router[k3b]
+1 failed, 12 passed, 83 deselected in 21.92s

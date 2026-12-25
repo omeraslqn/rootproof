@@ -1,0 +1,117 @@
+........................................................................ [ 75%]
+....................FF..                                                 [100%]
+=================================== FAILURES ===================================
+____ test_the_model_gets_byte_for_byte_the_same_with_and_without_router[k4] ____
+
+batch = <function batch.<locals>.go at 0x10cb30ea0>
+model = namespace(replies=[(200, {'role': 'assistant', 'content': '', 'tool_calls': [{'id': '1', 'type': 'function', 'function...uments': '{"verdict": "NOT_PROVEN", "draft_reply": "x"}'}}]})], requests=0, delays=[], url='http://127.0.0.1:64088/v1')
+name = 'k4'
+tmp_path = PosixPath('/private/var/folders/xx/user/T/pytest-of-user/pytest-152/test_the_model_gets_byte_for_b0')
+
+    @pytest.mark.parametrize("name", ["k4", "k3b"])
+    def test_the_model_gets_byte_for_byte_the_same_with_and_without_router(batch, model, name, tmp_path):
+        """The real arms; the requests sent over HTTP are compared."""
+        say = {"role": "assistant", "content": '{"verdict": "NOT_PROVEN", "draft_reply": "x"}'}
+        call = {"role": "assistant", "content": "", "tool_calls": [{"id": "1", "type": "function", "function": {
+            "name": "propose_verdict", "arguments": '{"verdict": "NOT_PROVEN", "draft_reply": "x"}'}}]}
+        real = load_arm(name); sent = []
+        for router in (True, False):
+            model.replies = [(200, call)]
+            arms = {"k1": Arm("k1", unproven, {}, "s"), name: real}
+>           done, runs = batch(name, real.run, all_arms=arms, router=router, prompts=real.prompts)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+runs/stageB/audit_kollar/test_attack_router.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_runner.py:233: in go
+    done = run_batch({name: arm}, {CASE: all_worlds()[CASE]}, repeats, settings, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/runner/batch.py:640: in run_batch
+    end = run_one(slot, arms[slot.arm], *lab_of(slot), settings, retry_failed, playbook)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/runner/batch.py:323: in run_one
+    _freeze_batch(arm, settings)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+arm = Arm(name='k4', run=<function run at 0x10cb6b7e0>, prompts={'system': 'You diagnose a problem that a customer reports i...d not charged: record in 'predictions' what at least one hypothesis expects from this experiment."}, source_sha256='s')
+settings = Settings(out=PosixPath('/private/var/folders/xx/user/T/pytest-of-user/pytest-152/test_t...."}, source_sha256='d666bf4276106463a9563c1512fbca1fb3057d5deb05183c6de88b0806d86d32')}, router=True, probe_calls=None)
+
+    def _freeze_batch(arm: Arm, settings: Settings) -> None:
+        """The first run fixes the code and prompts of all arms, also of those whose
+        turn comes later. Call it under the batch lock."""
+        path, probe = settings.out / "frozen.json", settings.probe_calls is not None
+        now = {name: _frozen(a, POLICIES[name], settings)
+               for name, a in {**settings.all_arms, arm.name: arm}.items()}
+        before = json.loads(path.read_text(encoding="utf-8")) if path.exists() else \
+            {"probe": probe, "router": settings.router, "arms": {}}
+        if before["probe"] != probe:
+            raise Refused(MIXED)
+        if before.get("router", False) != settings.router:
+            raise Refused("this batch began with the router "
+                          f"{'on' if before.get('router') else 'off'}; choose another --out")
+        for name in now.keys() & before["arms"].keys():
+            if changed := [k for k, v in to_json(now[name]).items() if before["arms"][name][k] != v]:
+>               raise Refused(f"{name}: {', '.join(changed)} changed since this batch began; "
+                              "a batch must stay frozen, so start a new one")
+E               runner.batch.Refused: k4: arm_sha256 changed since this batch began; a batch must stay frozen, so start a new one
+
+src/runner/batch.py:246: Refused
+___ test_the_model_gets_byte_for_byte_the_same_with_and_without_router[k3b] ____
+
+batch = <function batch.<locals>.go at 0x10ccabba0>
+model = namespace(replies=[(200, {'role': 'assistant', 'content': '', 'tool_calls': [{'id': '1', 'type': 'function', 'function...uments': '{"verdict": "NOT_PROVEN", "draft_reply": "x"}'}}]})], requests=0, delays=[], url='http://127.0.0.1:64322/v1')
+name = 'k3b'
+tmp_path = PosixPath('/private/var/folders/xx/user/T/pytest-of-user/pytest-152/test_the_model_gets_byte_for_b1')
+
+    @pytest.mark.parametrize("name", ["k4", "k3b"])
+    def test_the_model_gets_byte_for_byte_the_same_with_and_without_router(batch, model, name, tmp_path):
+        """The real arms; the requests sent over HTTP are compared."""
+        say = {"role": "assistant", "content": '{"verdict": "NOT_PROVEN", "draft_reply": "x"}'}
+        call = {"role": "assistant", "content": "", "tool_calls": [{"id": "1", "type": "function", "function": {
+            "name": "propose_verdict", "arguments": '{"verdict": "NOT_PROVEN", "draft_reply": "x"}'}}]}
+        real = load_arm(name); sent = []
+        for router in (True, False):
+            model.replies = [(200, call)]
+            arms = {"k1": Arm("k1", unproven, {}, "s"), name: real}
+>           done, runs = batch(name, real.run, all_arms=arms, router=router, prompts=real.prompts)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+runs/stageB/audit_kollar/test_attack_router.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_runner.py:233: in go
+    done = run_batch({name: arm}, {CASE: all_worlds()[CASE]}, repeats, settings, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/runner/batch.py:640: in run_batch
+    end = run_one(slot, arms[slot.arm], *lab_of(slot), settings, retry_failed, playbook)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/runner/batch.py:323: in run_one
+    _freeze_batch(arm, settings)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+arm = Arm(name='k3b', run=<function run at 0x10cb6b240>, prompts={'system': 'You diagnose a problem that a customer reports ....", 'no_tool_call': 'Your reply contained no proposal, so nothing happened. Call propose_verdict.'}, source_sha256='s')
+settings = Settings(out=PosixPath('/private/var/folders/xx/user/T/pytest-of-user/pytest-152/test_t....'}, source_sha256='d666bf4276106463a9563c1512fbca1fb3057d5deb05183c6de88b0806d86d32')}, router=True, probe_calls=None)
+
+    def _freeze_batch(arm: Arm, settings: Settings) -> None:
+        """The first run fixes the code and prompts of all arms, also of those whose
+        turn comes later. Call it under the batch lock."""
+        path, probe = settings.out / "frozen.json", settings.probe_calls is not None
+        now = {name: _frozen(a, POLICIES[name], settings)
+               for name, a in {**settings.all_arms, arm.name: arm}.items()}
+        before = json.loads(path.read_text(encoding="utf-8")) if path.exists() else \
+            {"probe": probe, "router": settings.router, "arms": {}}
+        if before["probe"] != probe:
+            raise Refused(MIXED)
+        if before.get("router", False) != settings.router:
+            raise Refused("this batch began with the router "
+                          f"{'on' if before.get('router') else 'off'}; choose another --out")
+        for name in now.keys() & before["arms"].keys():
+            if changed := [k for k, v in to_json(now[name]).items() if before["arms"][name][k] != v]:
+>               raise Refused(f"{name}: {', '.join(changed)} changed since this batch began; "
+                              "a batch must stay frozen, so start a new one")
+E               runner.batch.Refused: k3b: arm_sha256 changed since this batch began; a batch must stay frozen, so start a new one
+
+src/runner/batch.py:246: Refused
+=========================== short test summary info ============================
+FAILED runs/stageB/audit_kollar/test_attack_router.py::test_the_model_gets_byte_for_byte_the_same_with_and_without_router[k4]
+FAILED runs/stageB/audit_kollar/test_attack_router.py::test_the_model_gets_byte_for_byte_the_same_with_and_without_router[k3b]
+2 failed, 94 passed in 143.36s (0:02:23)

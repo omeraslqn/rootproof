@@ -1,0 +1,17 @@
+replay of k4_case-qvte_r2_20261223T190859136639Z; not a result
+before:
+  e1 check present=True charged=True {} 
+  e2 VERSION present=True charged=True {'h_bug': 'REFUTED', 'h_config': 'SUPPORTED'} 
+  e3 check present=True charged=True {'h_bug': 'REFUTED', 'h_config': 'SUPPORTED'} 
+  e4 API present=False charged=True {'h_bug': 'REFUTED', 'h_config': 'SUPPORTED', 'h1': 'SUPPORTED', 'h2': 'REFUTED'} 
+  e5 API present=None charged=False {'h_bug': 'REFUTED', 'h_config': 'SUPPORTED', 'h1': 'SUPPORTED', 'h2': 'REFUTED'} hypotheses[0].id: already registered with other content; allowed: an id not yet in use (in use: h_bug, h_config, h1, h2), or the registered content unchanged. Nothing was run or registered; the experiment was not charged
+  e6 API present=False charged=True {'h_bug': 'REFUTED', 'h_config': 'SUPPORTED', 'h1': 'SUPPORTED', 'h2': 'REFUTED', 'h1_new': 'SUPPORTED', 'h_bug_rev': 'REFUTED'} 
+now:
+  e1 check present=True charged=True {} (check does not count yet) 
+  e2 VERSION present=True charged=True {'h_bug': 'OPEN', 'h_config': 'OPEN'} (check does not count yet) 
+  e3 check present=True charged=True {'h_bug': 'OPEN', 'h_config': 'OPEN'} (check does not count yet) 
+  e4 API present=False charged=True {'h_bug': 'REFUTED', 'h_config': 'SUPPORTED', 'h1': 'SUPPORTED', 'h2': 'REFUTED'} 
+  proposal: accepted=False ['FORM'] ['The proposal is incomplete or malformed. hypotheses[1].implies: allowed for the rival hypothesis: a definite value other than verdict']
+  e5 API present=None charged=False {'h_bug': 'REFUTED', 'h_config': 'SUPPORTED', 'h1': 'SUPPORTED', 'h2': 'REFUTED'} hypotheses[0].id: already registered with other content; allowed: an id not yet in use (in use: h_bug, h_config, h1, h2), or the registered content unchanged. Nothing was run or registered; the experiment was not charged
+  e6 API present=False charged=True {'h_bug': 'REFUTED', 'h_config': 'SUPPORTED', 'h1': 'SUPPORTED', 'h2': 'REFUTED', 'h1_new': 'SUPPORTED', 'h_bug_rev': 'REFUTED'} 
+  proposal: accepted=False ['VERDICT'] ["The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."]
