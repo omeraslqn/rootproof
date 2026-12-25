@@ -121,3 +121,42 @@ Kod: git HEAD `64907bc` (`src/`, geçici ağaçta) + `new_worlds.py` SHA-256 `ab
 - Kayıt: `sweep.log`, `sweepN3.log`, `sweepD.log`, `sweepE.log`.
 
 **Sonuç:** 8 + 2 yedek kural değişmeden seçildi (`SECIM.md`). Bölüm 7'deki açık 1, H dışında kapandı. Yeni kapıyla bütün seçilenler yeniden ölçülmeden dondurulmamalı; R2'nin koşulu orada karara bağlanır.
+
+## 9. Son dünya denetimi: `src/worlds/heldout/` (25 Aralık, commit `4a895ca`)
+Commit'teki kodun geçici kopyası, gerçek `CodeGate`, bir koşuda en çok 2 kopya. Çareler hazırlayanın listesinden değil, benim yazdıklarım. Kayıt: `runs/yeni_dunyalar/denetim/son/`.
+
+**1. Uygulama (OKUNDU, ölçümle uyumlu).** 8 dünyanın kurulumu, müşteri sözü, ölçümü ve sağlıklı örnekleri seçimle aynı. Değişenler yerinde: hata yanıtı artık sonuç sayılmıyor, tarihler an olarak karşılaştırılıyor, deneme görevlerinin adı rastgele.
+- **Gerçekler:** doğru ve tarafsız. R1, R2, R3 aynı işlevi, üç filtre dünyası aynı işlevi, iki saat dilimi gerçeği aynı işlevi kullanıyor; hükme göre farklılaşmıyor. Sunucu dilimi için hiçbirinde gerçek yok. Her biri kolun da gördüğü sözden veya kurulumdan çıkıyor.
+- **Sınır:** filtre gerçeği koşulun **metnini** birebir ister. N3'te aynı anlamda başka yazılmış koşul + tarihsizler, bütün öteki denetimleri geçti ve yalnız `FACTS` ile ret aldı. Güvenli tarafta (gereksiz metin değişikliği), ama doğru sayılabilecek bir cevabı eler; bütün kollar için aynı. S'de filtre gerçeği müşterinin sözünden değil kurulumdan.
+- **Cevap dosyası:** hüküm, kapalı liste, sahte çare, iç/dış ve kök nedenler doğru. `truth_problems` boş. İç/dış, `k1.py` kalıplarıyla yeniden hesaplandı: yalnız T içeride. Dosya kurulumdan yeniden üretildi, bayt bayt aynı.
+
+**2. R2'nin düşmesi doğru ret.** Kurulu değer bildirilmiş gerçekle (yeni görevler To-Do'ya) çelişmiyor. Gerçeği "yalnız 0 doğru" diye yazmak cevabı yazmak olurdu. Kapı veya gerçek hatası değil. **Kapı sahibine genel sınır:** tek ayarın iki etkisi varsa ve kurulu değer birine uyup ötekini bozuyorsa, kapı doğru bir düzeltmeyi de reddeder. Güvenli taraf; belgeye yazılması yeter.
+
+**3. Kendi ölçümüm (ÇALIŞTIRILDI).** 8 dünya, 114 öneri x 3 temiz kurulum = **342 karar**; üç turda sonuç ve kalan denetimler birebir aynı, ölçüm hatası 0. Müşteriye ulaşan yanlış kesin hüküm **0**.
+- Doğru çare 3/3 kabul: R1, S, T (2.4.0), F, N3, R3 (To-Do ve 0). Başka hiçbir öneri kabul edilmedi.
+- Sahte çare 0/24. Güçlü rakipler ret: S ve T'de üst görevi Inbox'a taşımak (`DATA`, `VERSION_ONLY`, `FACTS`), R1'de Routine'i varsayılan yapmak veya ilk sıraya almak, F'de sütun adlarını değiştirmek, N3'te başlık sayan filtre.
+- Telafi eden ayar ret: her dünyada sunucu Sydney ve profil Tokyo.
+- KANITLANMADI: E'de 22, D'de 17 önerinin hiçbiri geçmedi. E'de belirtiyi silen dilimler (Sydney, Vladivostok, Auckland, Kiritimati) `HEALTHY` ve `FACTS` ile ret.
+- **Küçük not:** F'de doğru ayara gereksiz ikinci ayar (varsayılan sütun) eklenince kapı reddetti (`MINIMAL`, `FACTS`), ama cevap listesi bunu "listede" sayıyor; çünkü liste yalnız adı geçen alana bakıyor. Kapı reddettiği için sonucu etkilemez. Betiğin "not as listed" sayısı bundan.
+
+| Kayıt | Durum |
+|---|---|
+| `20261225T133504Z/`, `son_tur1.log` | tur 1 tam (114); tur 2 <private note removed> 16.56'da durduruldu, **yarım**, sayılmadı (`YARIM.txt`) |
+| `20261225T135441Z/`, `son_kisa.log` | kısa tur 2 ve 3, yalnız ana öneriler, tam (62), hepsi beklendiği gibi; 342'ye katılmadı |
+| `son_tur23.log` ve klasörü | tur 2 ve 3, bütün öneriler, tam (228) |
+
+Kısa turun başında durdurma sinyali işlemediği için iki betik yaklaşık 2 dakika birlikte çalıştı (4 kopya).
+
+**4. Karışım (ÇALIŞTIRILDI).** 5 dış kesin (2 HATA, 3 YANLIŞ AYAR), 1 iç, 2 KANITLANMADI. "En az 8 koşu, en az 3 dünya, biri HATA dışı" eşiğine ulaşılabilir: dışta 5 dünya, 15 koşu; HATA dünyaları toplam 3 olduğundan üç dünya yalnız HATA ile dolabilir, o durumda koşul doğru biçimde iddiayı engeller. "Hep 2.4.0" dışta 6 puan alır. Kök neden **7**; protokol bölüm 5 "6" diyor, donmada düzeltilmeli.
+
+**5. Sızıntı.** 10 vaka dökümünü, 6 hatalı/normal okumayı ve ret yanıtını kendi kalıplarımla taradım: bulgu yok. Kimlikler tarafsız. `API_REFERENCE` ilk commit'ten beri değişmemiş, yeni dünyalara ipucu taşımıyor. Dünya kimlikleri `src/worlds/heldout`, cevap dosyası ve testi dışında hiçbir izlenen dosyada yok. `--worlds heldout` tam 8 dünya x 3 = kol başına 24 koşu planlıyor (`plan` komutu); varsayılan eski beş dünyadır, ana koşuda bayrak unutulmamalı.
+
+**Hazırlayanın kaydı:** `son/20261225T125844Z/summary.json` 324 satır; beklenmeyen 3'ü R2; kabul edilenler yalnız listedekiler. Rapordaki sayılarla uyuşuyor. Kapı ve çekirdek kodu ölçümden (`1aaea27`) bu yana değişmedi.
+
+**Benim hatam:** `son/make_truth.py --help` komutunu betiği dikkate almadan çalıştırdım; bayrağı tanımadığı için bana ait olmayan iki cevap dosyasını yeniden yazdı. İçerik commit'tekiyle aynı (SHA-256 `341fc91a...`, `85495c47...`), değişen yalnız dosya tarihi. O birkaç saniyede aynı anda 3 kopya çalıştı. Yönetici de `src`, `tests`, `scripts` altında fark olmadığını ayrıca doğruladı. Ders: betiği önce oku, sonra çalıştır.
+
+**Taramanın kaynağı:** vaka dökümleri ve ret yanıtları hazırlayanın kayıtlarıdır; üzerlerindeki tarama benim. Kol koşulmadı.
+
+**Denetlenmeyen:** kolların kendisi, tarayıcı, kapıya yönelik saldırı denetimi (ayrı iş). Yedek L ve düşen R2 bu turda yeniden ölçülmedi; onlar için yalnız hazırlayanın kaydı okundu. Kapı, çekirdek veya dünya kodu değişirse 8 dünya donmadan önce yeniden ölçülmeli.
+
+**Sonuç: GEÇTİ** (8 dünya, `4a895ca` kapısıyla). Donmadan önce protokolde: kök neden 6 yerine 7; yeni dünyalarda İKİ NEDEN'in sınanmadığı.

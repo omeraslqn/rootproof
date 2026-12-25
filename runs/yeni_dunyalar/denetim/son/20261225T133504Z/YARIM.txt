@@ -1,0 +1,1 @@
+PARTIAL: stopped on purpose at 16:56 (computer shutdown). Round 1 is complete (114 rows, 8 worlds). Round 2 stopped inside case-abzg; its last record file has no finished row. Rounds 2 and 3 were rerun in full, see son_tur23.log.
