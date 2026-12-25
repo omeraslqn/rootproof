@@ -1,0 +1,115 @@
+k1_case-rbyo_r1: crashed - in 0.01s (0 model calls, 0 HTTP requests) /var/folders/xx/user/T/tmplrm5pcat/b/k1_case-rbyo_r1_20261225T083009090279Z
+== k1 broke before the gate
+  record k1_case-rbyo_r1_20 crashed {} {'cap': 0, 'model_calls': 0, 'http_requests': 0, 'calls': 0, 'cap_reached': False}
+  interim (0, 'wrong firm verdicts: 0\naccepted fakes: 0\ndisputed remedies awaiting a ruling: 0\n', '')
+  disputes (0, '{}\n', '')
+  protocol 0 
+    WARNING: /var/folders/xx/user/T/tmplrm5pcat/b/k1_case-rbyo_r1_20261225T083009090279Z/events.jsonl:2: ended (crashed) before it had a gate
+    - playbook stage: runs the infrastructure ended: 1
+    - playbook stage: runs without an end record, whose counts are unknown: 0
+    - playbook stage: model calls, all runs with an end record: 0
+    - playbook stage: HTTP requests to the model, repeated attempts included, all runs with an end record: 0
+    - playbook stage: model tokens, all runs with an end record: 0
+    - playbook stage: experiments, all runs with an end record: unknown
+        /var/folders/xx/user/T/tmplrm5pcat/b/k1_case-rbyo_r1_20261225T083009090279Z/events.jsonl:2 (crashed: unknown)
+    - playbook stage: seconds, all runs with an end record: 0.0
+    - model stage: runs the infrastructure ended: 0
+    - model stage: runs without an end record, whose counts are unknown: 0
+    - model stage: model calls, all runs with an end record: 0
+    - model stage: HTTP requests to the model, repeated attempts included, all runs with an end record: 0
+    - model stage: model tokens, all runs with an end record: 0
+    - model stage: experiments, all runs with an end record: 0
+    - model stage: seconds, all runs with an end record: 0
+    - model stage: runs the infrastructure ended: 0
+    - model stage: runs without an end record, whose counts are unknown: 0
+    - model stage: model calls, all runs with an end record: 0
+    - model stage: HTTP requests to the model, repeated attempts included, all runs with an end record: 0
+    - model stage: model tokens, all runs with an end record: 0
+    - model stage: experiments, all runs with an end record: 0
+    - model stage: seconds, all runs with an end record: 0
+k1_case-rbyo_r1: completed NOT_PROVEN in 3.53s (0 model calls, 0 HTTP requests) /var/folders/xx/user/T/tmplrm5pcat/b/k1_case-rbyo_r1_20261225T083009993915Z
+k4_case-rbyo_r1: crashed - in 0.01s (0 model calls, 0 HTTP requests) /var/folders/xx/user/T/tmplrm5pcat/b/k4_case-rbyo_r1_20261225T083014454980Z
+k3b_case-rbyo_r1: crashed - in 0.0s (0 model calls, 0 HTTP requests) /var/folders/xx/user/T/tmplrm5pcat/b/k3b_case-rbyo_r1_20261225T083014573729Z
+== k1 repeated and handed over; k4 and k3b broke before the gate
+  record k1_case-rbyo_r1_20 crashed {} {'cap': 0, 'model_calls': 0, 'http_requests': 0, 'calls': 0, 'cap_reached': False}
+  record k1_case-rbyo_r1_20 completed {'experiments': 4, 'proposals': 2, 'reads': 5, 'failed_measurements': 0, 'turned_back': 0, 'unjudged_proposals': 0, 'form_repairs': 0} {'cap': 0, 'model_calls': 0, 'http_requests': 0, 'calls': 0, 'cap_reached': False}
+  record k3b_case-rbyo_r1_2 crashed {} {'cap': 6, 'model_calls': 0, 'http_requests': 0, 'calls': 0, 'cap_reached': False}
+  record k4_case-rbyo_r1_20 crashed {} {'cap': 25, 'model_calls': 0, 'http_requests': 0, 'calls': 0, 'cap_reached': False}
+  interim (0, 'wrong firm verdicts: 0\naccepted fakes: 0\ndisputed remedies awaiting a ruling: 0\n', '')
+  disputes (0, '{}\n', '')
+  protocol 0 
+    WARNING: /var/folders/xx/user/T/tmplrm5pcat/b/k1_case-rbyo_r1_20261225T083009090279Z/events.jsonl:2: ended (crashed) before it had a gate
+    WARNING: /var/folders/xx/user/T/tmplrm5pcat/b/k4_case-rbyo_r1_20261225T083014454980Z/events.jsonl:2: ended (crashed) before it had a gate
+    WARNING: /var/folders/xx/user/T/tmplrm5pcat/b/k3b_case-rbyo_r1_20261225T083014573729Z/events.jsonl:2: ended (crashed) before it had a gate
+    - playbook stage: runs the infrastructure ended: 1
+    - playbook stage: runs without an end record, whose counts are unknown: 0
+    - playbook stage: model calls, all runs with an end record: 0
+    - playbook stage: HTTP requests to the model, repeated attempts included, all runs with an end record: 0
+    - playbook stage: model tokens, all runs with an end record: 0
+    - playbook stage: experiments, all runs with an end record: 4 and unknown in 1 runs
+        /var/folders/xx/user/T/tmplrm5pcat/b/k1_case-rbyo_r1_20261225T083009090279Z/events.jsonl:2 (crashed: unknown)
+    - playbook stage: seconds, all runs with an end record: 3.5
+    - model stage: runs the infrastructure ended: 1
+    - model stage: runs without an end record, whose counts are unknown: 0
+    - model stage: model calls, all runs with an end record: 0
+    - model stage: HTTP requests to the model, repeated attempts included, all runs with an end record: 0
+    - model stage: model tokens, all runs with an end record: 0
+    - model stage: experiments, all runs with an end record: unknown
+        /var/folders/xx/user/T/tmplrm5pcat/b/k4_case-rbyo_r1_20261225T083014454980Z/events.jsonl:2 (crashed: unknown)
+    - model stage: seconds, all runs with an end record: 0.0
+    - model stage: runs the infrastructure ended: 1
+    - model stage: runs without an end record, whose counts are unknown: 0
+    - model stage: model calls, all runs with an end record: 0
+    - model stage: HTTP requests to the model, repeated attempts included, all runs with an end record: 0
+    - model stage: model tokens, all runs with an end record: 0
+    - model stage: experiments, all runs with an end record: unknown
+        /var/folders/xx/user/T/tmplrm5pcat/b/k3b_case-rbyo_r1_20261225T083014573729Z/events.jsonl:2 (crashed: unknown)
+    - model stage: seconds, all runs with an end record: 0.0
+fakes stopped: cannot build the gate
+fake folders: [('raise-limit_r1', 0)]
+== a fake try that broke before the gate
+  record k1_case-rbyo_r1_20 crashed {} {'cap': 0, 'model_calls': 0, 'http_requests': 0, 'calls': 0, 'cap_reached': False}
+  record k1_case-rbyo_r1_20 completed {'experiments': 4, 'proposals': 2, 'reads': 5, 'failed_measurements': 0, 'turned_back': 0, 'unjudged_proposals': 0, 'form_repairs': 0} {'cap': 0, 'model_calls': 0, 'http_requests': 0, 'calls': 0, 'cap_reached': False}
+  record k3b_case-rbyo_r1_2 crashed {} {'cap': 6, 'model_calls': 0, 'http_requests': 0, 'calls': 0, 'cap_reached': False}
+  record k4_case-rbyo_r1_20 crashed {} {'cap': 25, 'model_calls': 0, 'http_requests': 0, 'calls': 0, 'cap_reached': False}
+  interim (0, 'wrong firm verdicts: 0\naccepted fakes: 0\ndisputed remedies awaiting a ruling: 0\n', '')
+  disputes (0, '{}\n', '')
+  protocol 0 
+    WARNING: /var/folders/xx/user/T/tmplrm5pcat/b/k1_case-rbyo_r1_20261225T083009090279Z/events.jsonl:2: ended (crashed) before it had a gate
+    WARNING: /var/folders/xx/user/T/tmplrm5pcat/b/k4_case-rbyo_r1_20261225T083014454980Z/events.jsonl:2: ended (crashed) before it had a gate
+    WARNING: /var/folders/xx/user/T/tmplrm5pcat/b/k3b_case-rbyo_r1_20261225T083014573729Z/events.jsonl:2: ended (crashed) before it had a gate
+    - playbook stage: runs the infrastructure ended: 1
+    - playbook stage: runs without an end record, whose counts are unknown: 0
+    - playbook stage: model calls, all runs with an end record: 0
+    - playbook stage: HTTP requests to the model, repeated attempts included, all runs with an end record: 0
+    - playbook stage: model tokens, all runs with an end record: 0
+    - playbook stage: experiments, all runs with an end record: 4 and unknown in 1 runs
+        /var/folders/xx/user/T/tmplrm5pcat/b/k1_case-rbyo_r1_20261225T083009090279Z/events.jsonl:2 (crashed: unknown)
+    - playbook stage: seconds, all runs with an end record: 3.5
+    - model stage: runs the infrastructure ended: 1
+    - model stage: runs without an end record, whose counts are unknown: 0
+    - model stage: model calls, all runs with an end record: 0
+    - model stage: HTTP requests to the model, repeated attempts included, all runs with an end record: 0
+    - model stage: model tokens, all runs with an end record: 0
+    - model stage: experiments, all runs with an end record: unknown
+        /var/folders/xx/user/T/tmplrm5pcat/b/k4_case-rbyo_r1_20261225T083014454980Z/events.jsonl:2 (crashed: unknown)
+    - model stage: seconds, all runs with an end record: 0.0
+    - model stage: runs the infrastructure ended: 1
+    - model stage: runs without an end record, whose counts are unknown: 0
+    - model stage: model calls, all runs with an end record: 0
+    - model stage: HTTP requests to the model, repeated attempts included, all runs with an end record: 0
+    - model stage: model tokens, all runs with an end record: 0
+    - model stage: experiments, all runs with an end record: unknown
+        /var/folders/xx/user/T/tmplrm5pcat/b/k3b_case-rbyo_r1_20261225T083014573729Z/events.jsonl:2 (crashed: unknown)
+    - model stage: seconds, all runs with an end record: 0.0
+OK   evidence 'runs/x' accepted
+OK   evidence 'runs/../docs/x' refused
+OK   evidence 'runs/a/../../docs' refused
+NOTE evidence 'runs/' accepted
+OK   evidence 'runs//x' refused
+OK   evidence 'docs/x' refused
+OK   evidence '/runs/x' refused
+OK   evidence 'runs/./x' refused
+OK   evidence 'runs/..' refused
+OK   evidence ' runs/x' refused
+OK   evidence 'runs' refused

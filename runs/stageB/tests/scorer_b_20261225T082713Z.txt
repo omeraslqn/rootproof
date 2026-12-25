@@ -1,0 +1,94 @@
+...................................F.................................... [ 80%]
+..............F.F                                                        [100%]
+=================================== FAILURES ===================================
+______________ test_shared_playbook_runs_and_the_counts_per_stage ______________
+
+batch = <test_scorer_protocol.Batch object at 0x10aba2de0>
+
+    def test_shared_playbook_runs_and_the_counts_per_stage(batch):
+        batch.fill(u=["w1", "w3"], c=["w1"])
+        scored = score(batch)
+        t, u, c = (table(scored, a) for a in "TUC")
+        right = "worlds with a firm answer: right"
+        assert (t[right].value, u[right].value, c[right].value, u[right].of) == (3, 9, 6, 18)
+        assert u["slots the playbook ended"].value == u["slots the playbook ended: right"].value == 3
+        handed = u["slots handed over to the model"]
+        assert (handed.value, handed.of) == (21, 24) and "it proposed nothing" in handed.records[0]
+        assert u["slots handed over: right"].value == 12  # 6 firm, 6 where no firm verdict is right
+        calls = {k: n.value for k, n in u.items() if "end record" in k}
+>       assert calls["model stage: model calls, all recorded runs"] == 84
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'model stage: model calls, all recorded runs'
+
+tests/test_scorer_protocol.py:226: KeyError
+________________ test_a_lost_count_is_unknown_and_not_zero[llm] ________________
+
+batch = <test_scorer_protocol.Batch object at 0x10ad2baa0>, lost = 'llm'
+
+    @pytest.mark.parametrize("lost", ["counts", "llm", "seconds", None])
+    def test_a_lost_count_is_unknown_and_not_zero(batch, lost):
+        batch.slot("w1", 1)
+        first = batch.add("k1", "w2", 1)
+        path = batch.path / batch.add("k4", "w2", 1, status="crashed", first=(first, False)) / "events.jsonl"
+        events = [json.loads(x) for x in path.read_text().splitlines()]
+        if lost is None:
+            events.pop()  # stopped without an end record
+        else:
+            events[-1]["data"][lost] = {} if lost != "seconds" else None
+        path.write_text("".join(json.dumps(e) + "\n" for e in events))
+        scored = score(batch)
+>       assert scored.report(closed=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_scorer_protocol.py:666: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/scorer/protocol.py:548: in report
+    "criteria": [vars(n) for n in self.criteria()],
+                                  ^^^^^^^^^^^^^^^
+src/scorer/protocol.py:328: in criteria
+    self._traces(),
+    ^^^^^^^^^^^^^^
+src/scorer/protocol.py:350: in _traces
+    if read_events(r.folder / "llm.jsonl") or r.end and model_calls(r)]
+                                                        ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+run = Run(slot=Slot(arm='k4', case_id='w2', repeat=1), folder=PosixPath('/private/var/folders/xx/user...user/T/pytest-of-user/pytest-182/test_a_lost_count_is_unknown_a1/b/k4_w2_r1_0005/trace_checks.jsonl:1')
+
+    def model_calls(run: Run) -> int:
+        """Turns of the arm, which its cap counts."""
+        usage = run.end["llm"]
+>       return usage.get("model_calls", usage["calls"])
+                                        ^^^^^^^^^^^^^^
+E       KeyError: 'calls'
+
+src/scorer/score.py:233: KeyError
+_______________ test_a_lost_count_is_unknown_and_not_zero[None] ________________
+
+batch = <test_scorer_protocol.Batch object at 0x10ada1880>, lost = None
+
+    @pytest.mark.parametrize("lost", ["counts", "llm", "seconds", None])
+    def test_a_lost_count_is_unknown_and_not_zero(batch, lost):
+        batch.slot("w1", 1)
+        first = batch.add("k1", "w2", 1)
+        path = batch.path / batch.add("k4", "w2", 1, status="crashed", first=(first, False)) / "events.jsonl"
+        events = [json.loads(x) for x in path.read_text().splitlines()]
+        if lost is None:
+            events.pop()  # stopped without an end record
+        else:
+            events[-1]["data"][lost] = {} if lost != "seconds" else None
+        path.write_text("".join(json.dumps(e) + "\n" for e in events))
+        scored = score(batch)
+        assert scored.report(closed=True)
+        values = [str(n.value) for n in scored.arm_numbers("U") if "all recorded runs" in n.name]
+>       assert sum("unknown in 1 runs" in v for v in values) == {
+            "counts": 1, "llm": 3, "seconds": 1, None: 5}[lost]
+E       assert 4 == 5
+E        +  where 4 = sum(<generator object test_a_lost_count_is_unknown_and_not_zero.<locals>.<genexpr> at 0x10ad8cba0>)
+
+tests/test_scorer_protocol.py:668: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_scorer_protocol.py::test_shared_playbook_runs_and_the_counts_per_stage
+FAILED tests/test_scorer_protocol.py::test_a_lost_count_is_unknown_and_not_zero[llm]
+FAILED tests/test_scorer_protocol.py::test_a_lost_count_is_unknown_and_not_zero[None]
+3 failed, 86 passed in 12.60s

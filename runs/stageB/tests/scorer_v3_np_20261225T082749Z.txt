@@ -1,0 +1,2 @@
+OK   C wrong 6x on NOT_PROVEN, U +2 on one firm world: no U-C claim | (['NOT MET', 'NOT MET'], '2 - 0 = 2', 6)
+OK   U wrong 6x on NOT_PROVEN, U +8 in 3 firm worlds: claims by firm worlds only | (['MET', 'MET'], '8 - 0 = 8', 6)

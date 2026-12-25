@@ -1,0 +1,33 @@
+OK   U-T 8 runs 3 worlds 3-3-2 one other cause | got MET | want MET
+OK   U-T 7 runs 3 worlds 3-2-2 | got NOT MET | want NOT MET
+OK   U-T 8 runs, third world only +1 (3-3-1-1) | got NOT MET | want NOT MET
+OK   U-T 8 runs, 2-2-2-1-1 | got MET | want MET
+OK   U-T inside world counted in lead, T has 0 there | got MET | want MET
+OK   U-T T right in inside: no lead there; 6 from bugs | got NOT MET | want NOT MET
+OK   U-T two causes as the other cause | got MET | want MET
+OK   U-T always 2.4.0 plus 1+1 elsewhere | got NOT MET | want NOT MET
+OK   U-T NOT_PROVEN worlds add nothing (T,U equal there) | got NOT MET | want NOT MET
+OK   U-T 9 runs in 3 bug worlds only | got ['NOT MET', 'MET'] | want ['NOT MET', 'MET']
+OK   U-C 4 runs 2 worlds | got MET | want MET
+OK   U-C 3 runs 2+1 | got NOT MET | want NOT MET
+OK   U-C 4 runs 3+1 | got NOT MET | want NOT MET
+OK   U-C 5 up, C +1 once = 4 | got MET | want MET
+OK   U-C 9 up, C +2 once = 7 | got NOT MET | want NOT MET
+OK   U-C 9 up, C +1 twice = 7 | got MET | want MET
+OK   U-C 4 up 1x4 | got NOT MET | want NOT MET
+OK   broken: 10 all, 7 without b1 | got ['NOT MET', 'MET'] | want ['NOT MET', 'MET']
+OK   broken: 10 all, 8 without m1 (3 worlds) | got ['MET', 'MET'] | want ['MET', 'MET']
+OK   broken: 2 worlds, 6 left | got ['MET', 'MET'] | want ['MET', 'MET']
+OK   broken: 3 worlds | got ['NO CLAIM', 'NO CLAIM'] | want ['NO CLAIM', 'NO CLAIM']
+OK   broken: both NOT_PROVEN | got ['NO CLAIM', 'NO CLAIM'] | want ['NO CLAIM', 'NO CLAIM']
+OK   broken only passes without: C ahead in broken world | got ['MET', 'NOT MET'] | want ['MET', 'NOT MET']
+OK   U never run: counted not right, open | got (['MET', 'MET'], 1) | want (['MET', 'MET'], 1)
+OK   C missing in a NOT_PROVEN world | got NO CLAIM | want NO CLAIM
+OK   wrong in quota run then right rerun | got ('right', 1) | want ('right', 1)
+OK   wrong in a run that crashed without an end | got 1 | want 1
+OK   wrong of the shared playbook: every arm, counted once | got (['wrong firm verdict', 'wrong firm verdict', 'wrong firm verdict'], 1) | want (['wrong firm verdict', 'wrong firm verdict', 'wrong firm verdict'], 1)
+Traceback (most recent call last):
+  File "/Users/user/devpost/runs/stageB/audit_puanlayici/v3/edges.py", line 72, in <module>
+    show("playbook cost not in the model stage", (arm["model stage: model calls, all runs with an end record"], arm["model stage: seconds, all runs with an end record"], arm["model stage: experiments, all runs with an end record"]), (0, 0, 0))
+                                                  ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'model stage: model calls, all runs with an end record'

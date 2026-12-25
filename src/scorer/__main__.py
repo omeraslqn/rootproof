@@ -9,18 +9,21 @@ Stage B (docs/ASAMA_B_PROTOKOL.md; TRUTH and RULINGS are described in truth.py):
 
     ... -m scorer check-truth TRUTH                       before the freeze
     ... -m scorer fakes BATCH --truth TRUTH               old and new fake remedies
-    ... -m scorer interim BATCH --truth TRUTH             between rounds: two numbers
-    ... -m scorer disputes BATCH --truth TRUTH            for the world auditor, no arms shown
+    ... -m scorer interim BATCH --truth TRUTH             between rounds: three numbers
+    ... -m scorer disputes BATCH --truth TRUTH            between rounds, for the world auditor
     ... -m scorer protocol BATCH --truth TRUTH --rulings RULINGS
 
 `score` and `protocol` print the report and keep it under <batch>/scores/. `protocol`
-and `disputes` refuse while runs are still to be made; --closed says that none will be.
+refuses while runs are still to be made; --closed says that none will be. `interim`
+ends with 0 only if all its numbers are 0, and `disputes` shows no arm, run or number of
+runs; give both the --rulings made so far. An error in either says only its kind.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -34,6 +37,9 @@ from .score import Score, as_text
 from .truth import Invalid, load_rulings, load_truth, sha256
 
 
+FREEZE = "dondurma-2"  # the tag of section 7
+
+
 def _keep(batch: Path, report: dict[str, Any], text: str) -> None:
     folder = batch / "scores"
     folder.mkdir(parents=True, exist_ok=True)
@@ -45,25 +51,34 @@ def _keep(batch: Path, report: dict[str, Any], text: str) -> None:
     print(text)
 
 
-def _interim(args: argparse.Namespace) -> int:
-    """Two numbers and nothing else, not even in an error: a message could name a run."""
+def _between_rounds(args: argparse.Namespace) -> int:
+    """`interim` and `disputes`. An error shows only its kind: a message could name a run."""
     try:
         truth = load_truth(args.truth)
-        found = protocol.Protocol(args.batch, truth, load_rulings(args.rulings, truth)).interim()
+        scored = protocol.Protocol(args.batch, truth, load_rulings(args.rulings, truth))
+        found = scored.interim() if args.command == "interim" else scored.undecided()
     except Exception as error:
         print(f"could not be counted: {type(error).__name__}", file=sys.stderr)
         return 2
+    if args.command == "disputes":
+        print(json.dumps({i: {"case_id": case, "verdict": claim.verdict,
+                              "actions": to_json(protocol.in_plain_order(claim.actions))}
+                          for i, (case, claim) in found.items()}, indent=1))
+        return 0
     for name, count in found.items():
         print(f"{name}: {count}")
     return 1 if any(found.values()) else 0
 
 
-def _disputes(scored: protocol.Protocol, closed: bool) -> int:
-    if scored.open_slots() and not closed:
-        raise protocol.NotFinished("runs are still to be made")
-    print(json.dumps({i: {"case_id": case, "verdict": claim.verdict, "actions": to_json(claim.actions)}
-                      for i, (case, claim) in scored.undecided().items()}, indent=1))
-    return 0
+def _frozen_problem(truth: Path) -> str | None:
+    """Why the truth file is not the one of the freeze (section 7), if so."""
+    path = truth.resolve()
+    shown = subprocess.run(["git", "-C", str(path.parent), "show", f"{FREEZE}:./{path.name}"],
+                           capture_output=True)
+    if shown.returncode:
+        return f"the truth file could not be found under the tag {FREEZE}"
+    return None if shown.stdout == path.read_bytes() else \
+        f"the truth file differs from the one under the tag {FREEZE}"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -79,12 +94,12 @@ def main(argv: list[str] | None = None) -> int:
             sub.add_argument("--truth", type=Path, required=name != "fakes")
         if name in ("interim", "disputes", "protocol"):
             sub.add_argument("--rulings", type=Path)
-        if name in ("disputes", "protocol"):
+        if name == "protocol":
             sub.add_argument("--closed", action="store_true")
     commands.add_parser("check-truth").add_argument("truth", type=Path)
     args = parser.parse_args(argv)
-    if args.command == "interim":
-        return _interim(args)
+    if args.command in ("interim", "disputes"):
+        return _between_rounds(args)
     if args.command == "score":
         report = Score(args.batch, args.repeats).report()
         _keep(args.batch, report, as_text(report))
@@ -101,13 +116,13 @@ def main(argv: list[str] | None = None) -> int:
             return 1 if run_fakes(args.batch, all_worlds(),
                                   lambda lab, rec: CodeGate(lab, rec, workers=3), truth) else 0
         scored = protocol.Protocol(args.batch, truth, load_rulings(args.rulings, truth))
-        if args.command == "disputes":
-            return _disputes(scored, args.closed)
         report = scored.report(args.closed)
     except (Invalid, protocol.NotFinished) as error:
         print(error, file=sys.stderr)
         return 2
     report["files"] = {"truth_sha256": sha256(args.truth), "rulings_sha256": sha256(args.rulings)}
+    if problem := _frozen_problem(args.truth):
+        report["warnings"].append(problem)
     _keep(args.batch, report, protocol.as_text(report))
     return 0
 

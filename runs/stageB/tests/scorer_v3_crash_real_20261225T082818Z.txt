@@ -1,0 +1,4 @@
+k1_case-rbyo_r1: crashed - in 0.0s (0 model calls, 0 HTTP requests) /var/folders/xx/user/T/tmpl_e9kor9/b/k1_case-rbyo_r1_20261225T082819857688Z
+end: {'status': 'crashed', 'reason': 'runner: RuntimeError: cannot build the gate', 'counts': {}, 'gate_copies': None}
+interim {'wrong firm verdicts': 0, 'accepted fakes': 0, 'disputed remedies awaiting a ruling': 0}
+report: ok

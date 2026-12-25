@@ -1,0 +1,120 @@
+# Aşama B puanlayıcı denetimi (commit 0d9416a)
+
+25 Aralık 2026, 11.11-11.18 TSİ. Denetçi puanlayıcıyı yazmadı, kod değiştirmedi. Gemini çağrılmadı, `.env`, `docs/yeni_dunyalar/`, `runs/yeni_dunyalar/` açılmadı. Ölçüt: `docs/ASAMA_B_PROTOKOL.md` sürüm 2. Aksi yazmıyorsa ÇALIŞTIRILDI.
+
+**Sonuç: GEÇTİ. Engelleyici bulgu yok; 6 küçük bulgu, 3 bilinen açık kural var.**
+
+## Komutlar (`A` = `runs/stageB/audit_puanlayici/`)
+| Komut | Çıktı | Sonuç |
+|---|---|---|
+| `zsh A/run.sh fuzz.py 1000 700`, `5000 700` | `A/fuzz_a.txt`, `fuzz_b.txt` | 1400 rastgele grup, 0 fark |
+| `zsh A/run.sh edges.py` | `A/edges.txt` | elle hesaplanan sabit durumlar; 3 fark (K1, K2, K3) |
+| `zsh A/run.sh np.py` | `A/np.txt` | 2/2; `MUTATED` satırları bilerek bozulmuş kopyadır |
+| `zsh A/mutate.sh` | `A/mutate.txt` | 9 kural bozuldu; 8'ini fuzz veya edges, kalan birini np.py yakaladı |
+| `zsh A/run.sh real.py` | `A/real.txt` | gerçek koşucu kaydı okundu, T 5/5, uyarı yok |
+| `pytest tests/test_scorer.py tests/test_scorer_protocol.py` | `A/pytest.txt` | 85 geçti |
+| `scorer score runs/stage4/main` (geçici kopyada) | `A/stage4_new_console.txt`, `stage4_diff.txt` | sayılar aynı |
+
+Gruplar `synth.py` ile ham JSON olarak yazıldı; beklenen sayılar ayrı hesaplandı. Sınır: `fuzz.py`, karar dosyasını kurarken puanlayıcının `dispute_id` işlevini kullanır; kimliğin kendisi bağımsız hesaplanmadı.
+
+## Ölçütler
+| Ölçüt | Sonuç |
+|---|---|
+| Kol başına doğru / yanlış / tartışmalı / kanıtlanmadı / eksik | uyuyor |
+| Yanlış hüküm 'tartışmalı' ile gizlenmiyor | uyuyor; "geçerli" kararı bile yanlış hükmü kurtarmıyor |
+| KANITLANMADI dünyaları üstünlük dışında | uyuyor, iki yönde (`np.txt`) |
+| Ü - T: 8/7 koşu, 3/2 dünya, dünya başına 2/1, yalnız hata dünyaları | uyuyor; yalnız 3 hata dünyasında 9 koşu iddiayı geçirmiyor |
+| Ü - C: 4/3 koşu, 2/1 dünya; C bir dünyada 2 önde | uyuyor |
+| Eksik ve başarısız koşular | Ü'de doğru değil; C'de iddia yok; yarım, kota veya çöken koşudaki yanlış hüküm sayılıyor |
+| Paylaşılan tablo koşusu | her kolda bir kez, toplam yanlışta bir kez; maliyeti model aşamasına girmiyor |
+| Bozuk dünya, iki sayım | uyuyor; 6'dan az dünya veya hiç KANITLANMADI kalmazsa iddia yok; yanlış hüküm yine sayılıyor |
+| Çürütülmüş açıklama son denetime göre | uyuyor; eski kayıtta eski kural sürüyor |
+| İzler model koşusu başına | uyuyor, başarısız koşular dahil; yerel iz sayılmıyor (K2 dışında) |
+| Sahte çare 0/24 | uyuyor; biçim reddi, ölçülemeyen, sahte kapı ve başka kod INCOMPLETE |
+| Ara kip | yalnız iki sayı yazıyor, dosya bırakmıyor, hata iletisi koşu adı vermiyor |
+| Aşama 4 raporu | eski sayıların hepsi aynı. Farklar: "model requests" adı "HTTP requests" oldu (0/29/26/227 aynı), "rejected for form only" adı değişti (7/4/0 aynı), yeni satırlar eklendi. `runs/stage4` değişmedi |
+
+## Küçük bulgular
+- **K1. Plan dışı koşu.** `--repeats 4` gibi plan dışı bir koşudaki yanlış kesin hüküm sayılmıyor. `protocol` uyarı yazar; `interim` 0 der ve uyarı göstermez. `protocol.py` başındaki "every run of the batch" cümlesiyle çelişir. Protokole uyan grupta oluşmaz. Öneri: `interim` plan dışı koşu görünce sayı vermesin.
+- **K2. İki hedefli iz.** Aynı koşuda önce yerel, sonra bulut doğrulaması varsa bulut izi eksik sayılıyor (ilk doğrulanan alınıyor). Hata katı yönde; koşucu başka hedefi zaten sormuyor (OKUNDU).
+- **K3. Kapı seçilmeden çöken koşu.** `gate_used` olayından önce biten ve `end` kaydı olan tek koşu, bütün grubun puanlanmasını ve ara sayımı durduruyor (`gate is None`). Olası ama nadir (`batch.py` `_execute`, OKUNDU). Yanlış sayı üretmez; ama donmadan sonra düzeltmek yeni etiket ve baştan koşu isteyebilir, bu yüzden donmadan önce düzeltilmesi önerilir.
+- **K4. Yapanın testlerinde iki boşluk.** "3 dünya" eşiği 2 yapıldığında ve KANITLANMADI dünyaları üstünlüğe katıldığında 52 testin hepsi geçiyor (`mutate.txt`). Kod doğru, test eksik.
+- **K5. Kol satırı.** Karar bekleyen tartışma varken kol tablosundaki "wrong firm verdicts ... 0" satırı bunu söylemiyor; yalnız üst ölçüt INCOMPLETE diyor (OKUNDU).
+- **K6. Kimlik denetimi yok.** Puanlayıcı, sahte çare kaydındaki öneriyi cevap dosyasıyla ve cevap dosyasını donmuş sürümle karşılaştırmıyor; yalnız özetini rapora yazıyor (OKUNDU). Sonuç denetçisi elle bakmalı.
+
+Ayrıca: protokol ara betik için "var / yok" der, araç sayı yazar ve sahte çareyi ekler; görevde böyle istendi.
+
+## Açık kurallar (başka ajan yazıyor, kusur sayılmadı)
+1. Tablo koşusu eksikse ne olacağı. Şimdi: o yuva üç kolda da eksik, C yüzünden Ü - C iddiası yok.
+2. Tartışma ve bozuk dünya karar dosyasının kuralları.
+3. Ara raporda bekleyen tartışma. Şimdi `interim` bunu göstermeden 0 yazar ve 0 koduyla çıkar.
+
+## Doğrulanmadı
+- Gerçek k3b koşusu, gerçek devir ve gerçek `check_note` içeren k4 kaydı: `runs/stageB/k1_check2` içinde yok. Alanlar yalnız koddan ve sentetik kayıttan denetlendi. Pilot kayıtlarıyla yeniden bakılmalı.
+- `scorer fakes --truth` gerçek kapıyla koşulmadı; yalnız kayıtların sayımı sınandı.
+- 6 dünyalık seçenek yalnız koddan okundu.
+
+---
+# İkinci denetim: protokol sürüm 3 değişiklikleri
+
+25 Aralık 2026, 11.22-11.26 TSİ. Kapsam: `git diff 0d9416a -- src/scorer tests` (commit edilmemiş). Sınırlar aynı. Aksi yazmıyorsa ÇALIŞTIRILDI. Yukarıdaki betikler sürüm 2 içindir; sürüm 3 kopyaları `V` = `runs/stageB/audit_puanlayici/v3/`.
+
+**Sonuç: KALDI. Bir engelleyici: K3 düzeltmesi yarım.**
+
+## Engelleyici
+**Kapı kurulmadan çöken koşu son raporu hâlâ durduruyor.** Gerçek koşucuya kapısı kurulamayan bir k1 koşusu yazdırıldı (`zsh V/run.sh crash_real.py`, `V/crash_real.txt`):
+```
+end: {'status': 'crashed', ..., 'counts': {}, 'gate_copies': None}
+interim: 0 / 0 / 0
+report: KeyError 'experiments'
+```
+Yer: `src/scorer/protocol.py:451`, `r.end["counts"]["experiments"]`. Yapanın testi gerçek kaydı değil, `counts` alanı dolu bir kaydı kullanıyor ve `report()` çağırmıyor; bu yüzden geçiyor. Olay nadirdir ve yanlış sayı üretmez, ama ara sayım çalıştığı için ancak bütün koşular bitince, `src/` donmuşken ortaya çıkar. Düzeltme: boş `counts` 0 sayılmalı; test gerçek biçimi ve `report()` çağrısını kapsamalı.
+
+## Denetlenenler
+| Konu | Sonuç | Kanıt |
+|---|---|---|
+| Karar dosyası şeması | eksik, boş veya fazla alan, yanlış tarih, `runs/` dışı kanıt, sonuç görmüş denetçi reddediliyor | `V/new.txt` |
+| Tarafsız kimlik | aynı çare Ü'de, C'de, tabloda veya üçünde birden çıkınca çıktı birebir aynı; yalnız dünya, hüküm, eylemler | `V/new.txt` |
+| `interim` | tam üç sayı; yalnız hepsi 0 ise çıkış 0, değilse 1, hesaplanamazsa 2; hata yalnız türünü yazıyor | `V/new.txt` |
+| `disputes` turlar arasında | çalışıyor; karar verilen çare listeden düşüyor, geçersiz kararı yanlış hüküm oluyor | `V/new.txt` |
+| Eksik T / Ü / C | T eksikse üçü de eksik, KANITLANMADI dünyasında da; payda 24; C eksikse Ü - C iddiası yok | `V/new.txt`, `V/fuzz.txt` |
+| Eksik koşu iddiaya yarar mı? | Hayır. 600 rastgele grupta 3'er yuvanın koşuları silindi; hiçbirinde yeni iddia kazanılmadı | `V/fuzz.txt` |
+| Plan dışı yanlış hüküm (K1) | sayılıyor (r9, k2, k3); bilinmeyen dünyada `interim` 2 ile çıkıyor, rapor INCOMPLETE | `V/new.txt` |
+| Sonradan bulutta doğrulanan iz (K2) | sayılıyor | `V/edges.txt` |
+| K4, K5, K6 | testler eklendi; kol satırı bekleyen tartışmayı yazıyor; sahte çare ve `dondurma-2` etiketi karşılaştırılıyor | `V/new.txt`; K4 ve K5 OKUNDU |
+| Eski ölçütler | 600 grupta 0 fark; sabit durumlar 55/55, np 2/2 | `V/fuzz.txt`, `edges.txt`, `np.txt` |
+| Testler | 109 geçti | `V/pytest.txt` |
+| Aşama 4 | çıktı ilk denetimdekiyle bayt bayt aynı | `V/stage4_new_console.txt` |
+
+**Yapanın ara betiği** (`runs/stageB/tests/scorer_audit_shim.py`, OKUNDU): yalnız eksik `reason`, `evidence`, `date`, `by` alanlarını dolduruyor; `valid`, `met`, `auditor_saw_results` değerlerine ve sonuçlara dokunmuyor. Fark gizlemiyor, ama şema denetimini atlatıyor. Bu denetimde kullanılmadı; betikler yeni şemayla yeniden yazıldı.
+
+## Küçük
+- **Y1.** Aynı eylemler başka sırayla gelirse iki ayrı kimlik ve iki karar gerekir (`dispute_id` artık sırayı koruyor). Güvenli yönde; `interim` sayısını artırır.
+- **Y2.** `evidence: "runs/../docs/x"` kabul ediliyor; dosyanın varlığı da denetlenmiyor.
+
+## Doğrulanmadı
+- Kimlik kolu göstermez, ama **eylemlerin içeriği** gösterebilir (örneğin tablonun hep aynı biçimdeki gövdesi). Bu kodla giderilemez.
+- Tur arasında `disputes` listesinin uzunluğu farklı çare sayısını gösterir; koşu sayısını göstermez.
+- Gerçek k3b, gerçek devir ve yeni sahte çarelerin gerçek kapıyla koşusu hâlâ sınanmadı.
+
+---
+# Üçüncü denetim: engelleyicinin düzeltmesi
+
+25 Aralık 2026, 11.29-11.32 TSİ. Yalnız düzeltmeye bakıldı (commit edilmemiş kod). Hepsi ÇALIŞTIRILDI; `V` = `runs/stageB/audit_puanlayici/v3/`. `V/crash_real.txt` düzeltmeden önceki hatayı gösterir, değiştirilmedi.
+
+**Sonuç: GEÇTİ.**
+
+| Konu | Sonuç | Kanıt |
+|---|---|---|
+| Gerçek koşucunun yazdığı, kapı kurulmadan çöken k1, k4 ve k3b kayıtları (`counts: {}`) | `interim`, `disputes`, `protocol` hatasız; her biri raporda uyarı olarak yazıyor | `zsh V/run.sh crash2.py`, `V/crash2.txt` |
+| Kapı kurulmadan çöken sahte çare denemesi | `scorer.fakes.run_fakes` istisnayla durur, boş kayıt kalır; sonraki komutlar hatasız, sınanmış sayılmaz | aynı |
+| Bilinmeyen sayı 0 görünmüyor | "experiments: unknown" veya "4 and unknown in 1 runs"; `end` kaydı olmayan koşular ayrı satırda | aynı |
+| Kanıt yolu | `..`, `.`, `//`, mutlak yol ve `docs/` reddediliyor | aynı |
+| Aşama 4 | çıktı ilk denetimdekiyle bayt bayt aynı | `V/stage4_third.txt` |
+| Gerileme | 122 test geçti; `edges.py` ve `new.py` 0 fark; 150 rastgele grup 0 fark | `V/pytest_third.txt`, `V/fuzz_third.txt` |
+
+Y1 de giderilmiş: aynı eylemler başka sırayla gelince tek kimlik çıkıyor.
+
+Küçük: yalnız `"runs/"` yazılan kanıt kabul ediliyor ve dosyanın varlığı denetlenmiyor.
+
+Sınır: devirde kapı yerine hep reddeden bir vekil kullanıldı; model çağrılmadı. Önceki "Doğrulanmadı" maddeleri sürüyor.

@@ -1,0 +1,60 @@
+...............................................................F........ [ 94%]
+....                                                                     [100%]
+=================================== FAILURES ===================================
+___________________ test_a_local_trace_is_not_a_cloud_trace ____________________
+
+batch = <test_scorer_protocol.Batch object at 0x108426180>
+
+    def test_a_local_trace_is_not_a_cloud_trace(batch):
+        batch.slot("w1", 1)
+        assert score(batch).criteria()[4].status == MET
+        batch.add("k4", "w1", 2, trace="local", first=(batch.add("k1", "w1", 2), False))
+>       traces = score(batch).criteria()[4]
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_scorer_protocol.py:419: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/scorer/protocol.py:296: in criteria
+    self._traces(),
+    ^^^^^^^^^^^^^^
+src/scorer/protocol.py:323: in _traces
+    targets.update(seen or ["not confirmed"])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Counter({'cloud': '/private/var/folders/xx/user/T/pytest-of-user/pytest-166/test_a_loca...user/T/pytest-of-user/pytest-166/test_a_local_trace_is_not_a_cl0/b/k4_w1_r1_0002/trace_checks.jsonl:1'})
+iterable = {'local': '/private/var/folders/xx/user/T/pytest-of-user/pytest-166/test_a_local_trace_is_not_a_cl0/b/k4_w1_r2_0005/trace_checks.jsonl:1'}
+kwds = {}
+
+    def update(self, iterable=None, /, **kwds):
+        '''Like dict.update() but add counts instead of replacing them.
+    
+        Source can be an iterable, a dictionary, or another Counter instance.
+    
+        >>> c = Counter('which')
+        >>> c.update('witch')           # add elements from another iterable
+        >>> d = Counter('watch')
+        >>> c.update(d)                 # add elements from another counter
+        >>> c['h']                      # four 'h' in which, witch, and watch
+        4
+    
+        '''
+        # The regular dict.update() operation makes no sense here because the
+        # replace behavior results in some of the original untouched counts
+        # being mixed-in with all of the other counts for a mismash that
+        # doesn't have a straight-forward interpretation in most counting
+        # contexts.  Instead, we implement straight-addition.  Both the inputs
+        # and outputs are allowed to contain zero and negative counts.
+    
+        if iterable is not None:
+            if isinstance(iterable, _collections_abc.Mapping):
+                if self:
+                    self_get = self.get
+                    for elem, count in iterable.items():
+>                       self[elem] = count + self_get(elem, 0)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+E                       TypeError: can only concatenate str (not "int") to str
+
+../.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/collections/__init__.py:694: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_scorer_protocol.py::test_a_local_trace_is_not_a_cloud_trace
+1 failed, 75 passed in 3.29s

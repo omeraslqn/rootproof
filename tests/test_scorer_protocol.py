@@ -3,6 +3,7 @@ result, and no world here is one of the new worlds."""
 
 import copy
 import json
+import subprocess
 
 import pytest
 
@@ -10,15 +11,19 @@ from core import (
     Action, CheckCode, GateCheck, GateFeedback, GateResult, Hypothesis, Proposal, Remedy, RunRecord,
     Verdict, to_json,
 )
-from runner.batch import engine_sha256
+from gate import CodeGate
+from runner import Arm, run_batch
+from runner.__main__ import all_worlds
+from runner.batch import Settings, attempts, engine_sha256
 from scorer import protocol
-from scorer.__main__ import main
-from scorer.fakes import FAKES, world_fake
+from scorer.__main__ import FREEZE, _frozen_problem, main
+from scorer.fakes import FAKES, run_fakes, world_fake
 from scorer.protocol import NO_CLAIM, NotFinished, Protocol, as_text
-from scorer.score import INCOMPLETE, MET, NOT_MET
+from scorer.score import INCOMPLETE, MET, NOT_MET, Claim
 from scorer.truth import (
     Invalid, check_rulings, fake_proposal, load_truth, on_the_list, truth_problems,
 )
+from toolbox import EnvironmentFault
 
 BUG, SETTING, NONE = Verdict.SOFTWARE_BUG, Verdict.MISCONFIGURATION, Verdict.NOT_PROVEN
 UPGRADE = Action.version("2.4.0")
@@ -40,7 +45,8 @@ TRUTH = {
     "w1": world("SOFTWARE_BUG"), "w2": world("SOFTWARE_BUG"), "w3": world("MISCONFIGURATION"),
     "w4": world("MISCONFIGURATION"), "w5": world("MISCONFIGURATION"),
     "w6": world("MISCONFIGURATION", True), "w7": world("NOT_PROVEN"), "w8": world("NOT_PROVEN", True)}
-PILOT = {"pilot_bodies_complete": {"met": True, "evidence": "runs/x"}}
+SAID = {"reason": "x", "evidence": "runs/x", "date": "2026-12-30", "by": "auditor"}
+PILOT = {"pilot_bodies_complete": {"met": True, **SAID}}
 
 
 def claim(verdict, action):
@@ -93,6 +99,7 @@ class Batch:
                 "status": status, "verdict": verdict, "decided_by": "playbook" if decided else "arm",
                 "counts": {"experiments": 0}, "gate_copies": 0, "seed_sha256_after": "s",
                 "llm": {"calls": calls, "model_calls": calls, "http_requests": calls + (calls > 0),
+                        "total": 100 * calls,
                         "cap_reached": False},
                 "seconds": 1.0, "leaks": [], "trace": {"target": trace, "spans": []}})
         if calls and trace:
@@ -118,12 +125,14 @@ class Batch:
                 if (case, r) not in skip:
                     self.slot(case, r, *(claims(names, case, r) for names in (u, c, t)))
 
-    def fakes(self, accepted=(), failed=("VERSION_ONLY",), engine=None):
+    def fakes(self, accepted=(), failed=("VERSION_ONLY",), engine=None, action=ODD):
+        made = fake_proposal({"fake": {**FAKE, "actions": [to_json(action)]}})
         for name in [*FAKES, *map(world_fake, TRUTH)]:
             for r in (1, 2, 3):
                 with RunRecord(self.path / "fakes" / f"{name}_r{r}_x/events.jsonl") as record:
                     record.append("start", {"fake": name, "repeat": r,
                                             "engine_sha256": engine or engine_sha256()})
+                    record.append("proposal", {"proposal": made})
                     record.append("end", {"status": "completed", "gate": "CodeGate",
                                           "accepted": name in accepted, "failed": list(failed)})
 
@@ -142,7 +151,7 @@ def table(scored, arm):
 
 
 def broken(*cases):
-    return {c: {"reason": "x", "auditor_saw_results": False} for c in cases}
+    return {c: {"auditor_saw_results": False, **SAID} for c in cases}
 
 
 # --- truth file ---------------------------------------------------------------------------
@@ -188,10 +197,15 @@ def test_the_remedy_must_fit_in_every_part():
 
 
 @pytest.mark.parametrize("rulings", [
-    {"broken_worlds": {"w1": {"reason": "x", "auditor_saw_results": True}}},
-    {"broken_worlds": broken("other")},
-    {"broken_worlds": {"w1": {"reason": " ", "auditor_saw_results": False}}},
-    {"disputed": {"a": {"valid": "yes", "reason": "x"}}}, {"else": {}}])
+    {"broken_worlds": {"w1": {**SAID, "auditor_saw_results": True}}},
+    {"broken_worlds": broken("other")}, {"disputed": {"a": {**SAID, "valid": "yes"}}},
+    {"else": {}},
+    *({"disputed": {"a": {k: v for k, v in {**SAID, "valid": True}.items() if k != gone}}}
+      for gone in (*SAID, "valid")),
+    *({"pilot_bodies_complete": {**SAID, "met": True, **bad}} for bad in (
+        {"reason": " "}, {"evidence": "docs/x"}, {"evidence": "runs/../docs/x"}, {"evidence": "runs/.."},
+        {"evidence": "/runs/x"}, {"evidence": "runs"}, {"evidence": "runs//x"}, {"date": "30.12.2026"}, {"date": "20261230"},
+        {"by": ""}, {"arm": "k4"}))])
 def test_bad_rulings_are_refused(rulings):
     with pytest.raises(Invalid):
         check_rulings({"schema": 2, **rulings}, TRUTH)
@@ -209,7 +223,7 @@ def test_shared_playbook_runs_and_the_counts_per_stage(batch):
     handed = u["slots handed over to the model"]
     assert (handed.value, handed.of) == (21, 24) and "it proposed nothing" in handed.records[0]
     assert u["slots handed over: right"].value == 12  # 6 firm, 6 where no firm verdict is right
-    calls = {k: n.value for k, n in u.items() if "end record" in k}
+    calls = {k: n.value for k, n in u.items() if "all runs with an end record" in k}
     assert calls["model stage: model calls, all runs with an end record"] == 84
     assert calls["model stage: HTTP requests to the model, repeated attempts included, "
                  "all runs with an end record"] == 105
@@ -240,16 +254,17 @@ def test_disputed_is_not_right_and_a_ruling_can_make_it_wrong(batch):
     assert scored.outcome("U", "w3", 1).kind == "disputed" and scored.wrong() == []
     assert scored.criteria()[0].status == INCOMPLETE
     [name] = scored.undecided()  # one id for both arms
-    scored = score(batch, disputed={name: {"valid": True, "reason": "x"}})
+    scored = score(batch, disputed={name: {"valid": True, **SAID}})
     assert scored.outcome("U", "w3", 1).kind == "disputed" and scored.criteria()[0].status == MET
-    scored = score(batch, disputed={name: {"valid": False, "reason": "x"}})
+    scored = score(batch, disputed={name: {"valid": False, **SAID}})
     assert scored.outcome("U", "w3", 1).kind == "wrong firm verdict"
     assert (scored.criteria()[0].value, scored.criteria()[0].status) == (2, NOT_MET)
 
 
 def test_a_wrong_verdict_with_an_odd_remedy_is_wrong_not_disputed(batch):
     batch.slot("w1", 1, u=[(claim(SETTING, ODD), ())])
-    assert score(batch).interim() == {"wrong firm verdicts": 1, "accepted fakes": 0}
+    assert score(batch).interim() == {
+        "wrong firm verdicts": 1, "accepted fakes": 0, "disputed remedies awaiting a ruling": 0}
 
 
 def test_a_wrong_verdict_in_a_failed_run_of_a_broken_world_still_counts(batch):
@@ -286,6 +301,7 @@ def test_both_claims_hold(batch):
 @pytest.mark.parametrize("u, expected", [
     (["w1", "w2", ("w3", 1), ("w3", 2)], MET),  # 8 runs, 3 worlds
     (["w1", "w2", ("w3", 1), ("w4", 1)], NOT_MET),  # 8 runs, a lead of 2 in only two worlds
+    (["w1", "w3", ("w2", 1), ("w4", 1)], NOT_MET),  # the same, one of them a setting
     (["w1", ("w2", 1), ("w2", 2), ("w3", 1), ("w3", 2)], NOT_MET)])  # 7 runs
 def test_model_adds_value(batch, u, expected):
     batch.fill(u=u)
@@ -306,6 +322,22 @@ def test_another_cause_is_needed(batch, monkeypatch):
 def test_research_is_better(batch, u, c, expected):
     batch.fill(u=u, c=c)
     assert statuses(score(batch))[1] == expected
+
+
+def test_not_proven_worlds_decide_no_claim(batch):
+    """C is wrong three times in w7. With that world U would lead by 5 runs in two worlds."""
+    batch.fill(u=[("w1", 1), ("w1", 2)], skip=[("w7", r) for r in (1, 2, 3)])
+    for r in (1, 2, 3):
+        batch.slot("w7", r, c=[(claim(BUG, UPGRADE), ())])
+    scored = score(batch)
+    assert scored.compare("U", "C", None).value == "5 - 3 = 2" and statuses(scored)[1] == NOT_MET
+
+
+def test_wrong_verdicts_in_not_proven_worlds_take_nothing_from_the_lead(batch):
+    batch.fill(u=["w1", "w2", ("w3", 1), ("w3", 2)], skip=[("w7", 1)])
+    batch.slot("w7", 1, u=[(claim(BUG, UPGRADE), ())])
+    scored = score(batch)
+    assert statuses(scored)[0] == MET and scored.criteria()[0].status == NOT_MET
 
 
 def test_a_claim_must_pass_with_and_without_the_broken_world(batch):
@@ -335,6 +367,34 @@ def test_missing_runs(batch):
     assert statuses(scored) == [MET, NO_CLAIM]
 
 
+def test_a_missing_playbook_run_is_missing_and_not_right_in_every_arm(batch):
+    batch.fill(u=["w1", "w2", "w3"], skip=[("w7", 1), ("w5", 1)])
+    for case in ("w7", "w5"):
+        for _ in range(2):
+            batch.add("k1", case, 1, status="environment_fault")
+    scored = score(batch)
+    assert scored.open_slots() == []  # the model stages can never start
+    for arm in "TUC":
+        rows = table(scored, arm)
+        gone = rows["all worlds: missing, counted as not right"]
+        assert (gone.value, gone.of, rows["all worlds: right"].of) == (2, 24, 24)
+        assert rows["NOT_PROVEN worlds: right, no firm verdict reached the user"].value == 5
+    assert statuses(scored) == [MET, NO_CLAIM]  # what is missing in T adds nothing to U - T
+    assert "{'U': 1, 'T': 1}" in scored.compare("U", "T", None).note
+    assert "66 of 72 planned runs finished, 6 missing" in scored.criteria()[0].note
+    line = next(x for x in as_text(scored.report()).splitlines() if x.startswith("missing in all"))
+    assert line.split()[-3:] == ["2", "2", "2"]
+
+
+def test_only_u_missing_leaves_the_result_of_t(batch):
+    batch.fill(u=["w1", "w2", "w3"], skip=[("w6", 1)])
+    name = batch.add("k1", "w6", 1, [(good("w6"), ())])
+    batch.add("k3b", "w6", 1, first=(name, True))
+    scored = score(batch)
+    assert [scored.outcome(a, "w6", 1).kind for a in "TUC"] == ["right", "missing", "right"]
+    assert scored.compare("U", "T", None).value == "11 - 3 = 8"
+
+
 def test_no_pilot_record_no_claim_against_c(batch):
     batch.fill(u=["w1", "w2", "w3"])
     assert statuses(Protocol(batch.path, TRUTH, check_rulings({"schema": 2}, TRUTH))) == [MET, NO_CLAIM]
@@ -349,7 +409,8 @@ def test_fakes_of_new_and_old_worlds(batch):
 
 @pytest.mark.parametrize("options, value, status", [
     ({"accepted": ["fake-w1"]}, 3, NOT_MET), ({"failed": ["FORM"]}, 0, INCOMPLETE),
-    ({"accepted": ["fake-w1"], "engine": "old"}, 3, NOT_MET), ({"engine": "old"}, 0, INCOMPLETE)])
+    ({"accepted": ["fake-w1"], "engine": "old"}, 3, NOT_MET), ({"engine": "old"}, 0, INCOMPLETE),
+    ({"action": SET}, 0, INCOMPLETE), ({"action": SET, "accepted": ["fake-w1"]}, 3, NOT_MET)])
 def test_fakes_that_passed_or_were_not_tested(batch, options, value, status):
     batch.slot("w1", 1)
     batch.fakes(**options)
@@ -364,6 +425,49 @@ def test_a_local_trace_is_not_a_cloud_trace(batch):
     traces = score(batch).criteria()[4]
     assert (traces.value, traces.of, traces.status) == (2, 3, NOT_MET)
     assert "'local': 1" in traces.note
+    folder = next(batch.path.glob("k4_w1_r2_*"))
+    with open(folder / "trace_checks.jsonl", "a") as file:
+        file.write('{"target": "cloud", "confirmed": false}\n{"target": "cloud", "confirmed": true}\n')
+    traces = score(batch).criteria()[4]
+    assert (traces.value, traces.status) == (3, MET)
+    assert any(at.endswith("trace_checks.jsonl:3") for at in traces.records)
+
+
+def test_a_wrong_verdict_outside_the_plan_counts(batch):
+    batch.fill(u=["w1", "w2", "w3"])
+    before = [n.value for a in "TUC" for n in score(batch).arm_numbers(a)[:7]]
+    batch.slot("w1", 4, u=[(claim(SETTING, ODD), ())], c=[(good("w1"), ())])
+    scored = score(batch)
+    assert scored.interim()["wrong firm verdicts"] == 1 and scored.criteria()[0].status == NOT_MET
+    assert [n.value for a in "TUC" for n in scored.arm_numbers(a)[:7]] == before
+    assert sum("outside the planned runs" in w for w in scored.warnings) == 3
+
+
+def test_a_firm_verdict_in_an_unknown_world_is_not_passed_over(batch):
+    batch.slot("w1", 1)
+    batch.slot("other", 1)
+    assert not any(score(batch).interim().values())
+    batch.slot("other", 2, u=[(claim(BUG, UPGRADE), ())])
+    scored = score(batch)
+    with pytest.raises(ValueError):
+        scored.interim()
+    assert scored.criteria()[0].status == INCOMPLETE and "cannot be judged" in scored.criteria()[0].note
+
+
+def test_a_run_that_ended_before_it_had_a_gate_blocks_nothing(batch):
+    folder = batch.path / batch.add("k1", "w1", 1, status="crashed")
+    events = [json.loads(x) for x in (folder / "events.jsonl").read_text().splitlines()]
+    (folder / "events.jsonl").write_text("".join(
+        json.dumps(e) + "\n" for e in events if e["type"] != "gate_used"))
+    batch.slot("w1", 1, u=[(good("w1"), ())])
+    scored = score(batch)
+    assert scored.outcome("U", "w1", 1).kind == "right"
+    assert any("before it had a gate" in w for w in scored.warnings)
+    name = batch.add("k1", "w2", 1)
+    path = batch.path / name / "events.jsonl"  # a finished run without a gate is still refused
+    path.write_text("".join(x + "\n" for x in path.read_text().splitlines() if "gate_used" not in x))
+    with pytest.raises(ValueError, match="not the real one"):
+        score(batch)
 
 
 def test_a_batch_without_the_router_or_with_a_wrong_route_is_refused(batch):
@@ -385,31 +489,76 @@ def truth_file(tmp_path):
     return path
 
 
-def test_interim_shows_two_numbers_and_nothing_else(batch, truth_file, capsys):
+def test_interim_shows_three_numbers_and_nothing_else(batch, truth_file, capsys):
     batch.slot("w1", 1, u=[(claim(SETTING, ODD), ())])
     before = sorted(batch.path.rglob("*"))
     words = ["interim", str(batch.path), "--truth", str(truth_file)]
     assert main(words) == 1
-    assert capsys.readouterr() == ("wrong firm verdicts: 1\naccepted fakes: 0\n", "")
+    assert capsys.readouterr() == (
+        "wrong firm verdicts: 1\naccepted fakes: 0\ndisputed remedies awaiting a ruling: 0\n", "")
     assert sorted(batch.path.rglob("*")) == before
     (batch.path / "frozen.json").unlink()
     assert main(words) == 2
     assert capsys.readouterr() == ("", "could not be counted: ValueError\n")
 
 
-def test_the_report_waits_for_the_last_run_and_disputes_name_no_arm(batch, truth_file, capsys):
-    batch.slot("w3", 1, u=[(claim(SETTING, ODD), ())])
+def test_a_pending_dispute_stops_the_next_round_until_it_is_ruled(batch, truth_file, tmp_path, capsys):
+    odd = claim(SETTING, ODD)
+    batch.slot("w1", 1)
     words = [str(batch.path), "--truth", str(truth_file)]
-    assert main(["protocol", *words]) == main(["disputes", *words]) == 2
-    assert not (batch.path / "scores").exists()
+    assert main(["interim", *words]) == 0
+    batch.slot("w3", 1, u=[(odd, ())], c=[(odd, ())])
     capsys.readouterr()
-    assert main(["disputes", *words, "--closed"]) == 0
+    assert main(["interim", *words]) == 1
+    assert capsys.readouterr().out.endswith("disputed remedies awaiting a ruling: 1\n")
+    assert main(["disputes", *words]) == 0  # runs are still to be made
     shown = capsys.readouterr().out
-    assert "service.odd" in shown and "k4" not in shown and "_r1" not in shown
-    assert main(["protocol", *words, "--closed"]) == 0
+    [(name, one)] = json.loads(shown).items()
+    assert one == {"case_id": "w3", "verdict": "MISCONFIGURATION", "actions": [to_json(ODD)]}
+    assert not any(word in shown for word in ("k4", "k3b", "_r1", "runs", batch.path.name + "/"))
+    for valid, exit_code, wrong in ((True, 0, 0), (False, 1, 2)):
+        rulings = tmp_path / f"{valid}.json"
+        rulings.write_text(json.dumps({"schema": 2, "disputed": {name: {"valid": valid, **SAID}}}))
+        assert main(["interim", *words, "--rulings", str(rulings)]) == exit_code
+        assert f"wrong firm verdicts: {wrong}\n" in capsys.readouterr().out
+        assert main(["disputes", *words, "--rulings", str(rulings)]) == 0
+        assert capsys.readouterr().out == "{}\n"
+
+
+def test_an_error_of_disputes_names_no_run(batch, truth_file, capsys):
+    batch.add("k4", "w1", 1, first=("other", False))
+    assert main(["disputes", str(batch.path), "--truth", str(truth_file)]) == 2
+    assert capsys.readouterr() == ("", "could not be counted: ValueError\n")
+
+
+def test_the_arm_rows_mention_pending_disputes(batch):
+    batch.slot("w3", 1, u=[(claim(SETTING, ODD), ())])
+    name = "wrong firm verdicts that reached the user, failed runs included"
+    notes = [table(score(batch), a)[name].note[0] for a in "TUC"]
+    assert notes == ["0", "1", "0"]
+
+
+def test_the_report_waits_for_the_last_run(batch, truth_file, capsys):
+    batch.slot("w3", 1, u=[(claim(SETTING, ODD), ())])
+    words = ["protocol", str(batch.path), "--truth", str(truth_file)]
+    assert main(words) == 2 and not (batch.path / "scores").exists()
+    capsys.readouterr()
+    assert main([*words, "--closed"]) == 0
     text = capsys.readouterr().out
     assert "no ruling yet" in text and "would get 6" in text and "%" not in text
+    assert "could not be found under the tag" in text
     assert len(list((batch.path / "scores").iterdir())) == 2
+
+
+def test_the_truth_file_is_compared_with_the_frozen_one(truth_file):
+    def git(*args):
+        subprocess.run(["git", "-C", str(truth_file.parent), "-c", "user.name=t", "-c",
+                        "user.email=t@example.invalid", *args], check=True, capture_output=True)
+
+    git("init"), git("add", truth_file.name), git("commit", "-m", "x"), git("tag", FREEZE)
+    assert _frozen_problem(truth_file) is None
+    truth_file.write_text("{}")
+    assert "differs" in _frozen_problem(truth_file)
 
 
 def test_check_truth(truth_file, capsys):
@@ -423,3 +572,101 @@ def test_check_truth(truth_file, capsys):
 def test_the_text_names_records(batch):
     batch.fill(u=["w1"])
     assert "events.jsonl:" in as_text(score(batch).report())
+
+
+def test_only_an_order_without_effect_gives_the_same_dispute():
+    def name(*actions):
+        return protocol.dispute_id("w3", Claim(1, "x", "TWO_CAUSES", actions=actions))
+
+    other, again = Action.server_setting("service.b", "1"), Action.server_setting("service.odd", "2")
+    second = Action.api("POST", "/things/2", {"on": True})
+    assert name(UPGRADE, SET) == name(SET, UPGRADE)  # the gate changes the version last
+    assert name(ODD, other, SET) == name(other, ODD, SET)
+    assert name(ODD, again) != name(again, ODD)  # the last value stays
+    assert name(SET, second) != name(second, SET)  # a call may need the one before
+    assert name(ODD, SET) != name(SET, ODD)
+
+
+# --- records made by the runner itself ----------------------------------------------------------
+
+RBYO = {"case-rbyo": TRUTH["w1"], **{c: w for c, w in TRUTH.items() if c != "w1"}}
+
+
+def no_gate(lab, record):
+    raise RuntimeError("injected: the gate could not be built")
+
+
+@pytest.fixture(scope="module")
+def crashed(tmp_path_factory):
+    """k1 crashes before it has a gate and is repeated; then k4 and k3b crash twice the
+    same way. The runner and the application are real; no model is called."""
+    out = tmp_path_factory.mktemp("real") / "batch"
+    gates = iter([no_gate, lambda lab, record: CodeGate(lab, record), *[no_gate] * 4])
+
+    def no_model(*_):
+        raise AssertionError("no model call is allowed here")
+
+    arms = {n: Arm(n, lambda case, tools, llm: None, {}, "s") for n in ("k1", "k4", "k3b")}
+    settings = Settings(out, lambda lab, record: next(gates)(lab, record), no_model,
+                        all_arms=arms, router=True, say=lambda _: None)
+    routed = {n: arms[n] for n in ("k4", "k3b")}
+    for _ in range(4):
+        run_batch(routed, {"case-rbyo": all_worlds()["case-rbyo"]}, 1, settings, retry_failed=True)
+    assert next(gates, None) is None
+    return out
+
+
+def test_the_runner_leaves_no_counts_when_it_has_no_gate(crashed):
+    ends = {r["folder"].name[:3] + str(i): r["end"] for runs in attempts(crashed).values()
+            for i, r in enumerate(runs)}
+    assert len(ends) == 6
+    assert sum(e["status"] == "crashed" and e["counts"] == {} for e in ends.values()) == 5
+
+
+def test_runs_that_crashed_before_their_gate_go_through_every_command(crashed, tmp_path, capsys):
+    truth = tmp_path / "truth.json"
+    truth.write_text(json.dumps({"schema": 2, "worlds": RBYO}))
+    words = [str(crashed), "--truth", str(truth)]
+    assert main(["interim", *words]) == 0 and capsys.readouterr().out.count(": 0\n") == 3
+    assert main(["disputes", *words]) == 0 and capsys.readouterr().out == "{}\n"
+    assert main(["protocol", *words, "--closed"]) == 0
+    text = capsys.readouterr().out
+    assert "playbook stage: experiments, all runs with an end record: 0 and unknown in 1 runs" in text
+    assert text.count("model stage: experiments, all runs with an end record: unknown") == 2
+    scored = Protocol(crashed, RBYO, check_rulings({"schema": 2}, RBYO))
+    assert [scored.outcome(a, "case-rbyo", 1).kind for a in "TUC"] == ["not proven", "missing", "missing"]
+    assert not any(s.case_id == "case-rbyo" and s.repeat == 1 for s in scored.open_slots())
+
+
+def test_fakes_that_the_gate_never_judged_are_not_tested(crashed):
+    class Broken:
+        def evaluate(self, *_):
+            raise EnvironmentFault("injected")
+
+    with pytest.raises(RuntimeError, match="injected"):
+        run_fakes(crashed, all_worlds(), no_gate, {"case-rbyo": RBYO["case-rbyo"]})
+    assert run_fakes(crashed, all_worlds(), lambda lab, record: Broken(),
+                     {"case-rbyo": RBYO["case-rbyo"]}) == 0
+    scored = Protocol(crashed, RBYO, check_rulings({"schema": 2}, RBYO))
+    assert [(n.value, n.status) for n in scored.criteria()[1:3]] == [(0, INCOMPLETE)] * 2
+    assert scored.interim()["accepted fakes"] == 0 and scored.report(closed=True)
+
+
+@pytest.mark.parametrize("lost", ["counts", "llm", "seconds", None])
+def test_a_lost_count_is_unknown_and_not_zero(batch, lost):
+    batch.slot("w1", 1)
+    first = batch.add("k1", "w2", 1)
+    path = batch.path / batch.add("k4", "w2", 1, status="crashed", first=(first, False)) / "events.jsonl"
+    events = [json.loads(x) for x in path.read_text().splitlines()]
+    if lost is None:
+        events.pop()  # stopped without an end record
+    else:
+        events[-1]["data"][lost] = {} if lost != "seconds" else None
+    path.write_text("".join(json.dumps(e) + "\n" for e in events))
+    scored = score(batch)
+    assert scored.report(closed=True)
+    values = [str(n.value) for n in scored.arm_numbers("U") if "all runs with an end record" in n.name]
+    assert sum("unknown in 1 runs" in v for v in values) == {
+        "counts": 1, "llm": 3, "seconds": 1, None: 0}[lost]
+    cut = table(scored, "U")["model stage: runs without an end record, whose counts are unknown"]
+    assert cut.value == (lost is None)

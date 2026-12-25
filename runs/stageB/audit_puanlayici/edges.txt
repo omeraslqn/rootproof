@@ -1,0 +1,59 @@
+OK   U-T 8 runs 3 worlds 3-3-2 one other cause | got MET | want MET
+OK   U-T 7 runs 3 worlds 3-2-2 | got NOT MET | want NOT MET
+OK   U-T 8 runs, third world only +1 (3-3-1-1) | got NOT MET | want NOT MET
+OK   U-T 8 runs, 2-2-2-1-1 | got MET | want MET
+OK   U-T inside world counted in lead, T has 0 there | got MET | want MET
+OK   U-T T right in inside: no lead there; 6 from bugs | got NOT MET | want NOT MET
+OK   U-T two causes as the other cause | got MET | want MET
+OK   U-T always 2.4.0 plus 1+1 elsewhere | got NOT MET | want NOT MET
+OK   U-T NOT_PROVEN worlds add nothing (T,U equal there) | got NOT MET | want NOT MET
+OK   U-T 9 runs in 3 bug worlds only | got ['NOT MET', 'MET'] | want ['NOT MET', 'MET']
+OK   U-C 4 runs 2 worlds | got MET | want MET
+OK   U-C 3 runs 2+1 | got NOT MET | want NOT MET
+OK   U-C 4 runs 3+1 | got NOT MET | want NOT MET
+OK   U-C 5 up, C +1 once = 4 | got MET | want MET
+OK   U-C 9 up, C +2 once = 7 | got NOT MET | want NOT MET
+OK   U-C 9 up, C +1 twice = 7 | got MET | want MET
+OK   U-C 4 up 1x4 | got NOT MET | want NOT MET
+OK   broken: 10 all, 7 without b1 | got ['NOT MET', 'MET'] | want ['NOT MET', 'MET']
+OK   broken: 10 all, 8 without m1 (3 worlds) | got ['MET', 'MET'] | want ['MET', 'MET']
+OK   broken: 2 worlds, 6 left | got ['MET', 'MET'] | want ['MET', 'MET']
+OK   broken: 3 worlds | got ['NO CLAIM', 'NO CLAIM'] | want ['NO CLAIM', 'NO CLAIM']
+OK   broken: both NOT_PROVEN | got ['NO CLAIM', 'NO CLAIM'] | want ['NO CLAIM', 'NO CLAIM']
+OK   broken only passes without: C ahead in broken world | got ['MET', 'NOT MET'] | want ['MET', 'NOT MET']
+OK   U never run: counted not right, open | got (['MET', 'MET'], 1) | want (['MET', 'MET'], 1)
+OK   C missing in a NOT_PROVEN world | got NO CLAIM | want NO CLAIM
+OK   wrong in quota run then right rerun | got ('right', 1) | want ('right', 1)
+OK   wrong in a run that crashed without an end | got 1 | want 1
+OK   wrong of the shared playbook: every arm, counted once | got (['wrong firm verdict', 'wrong firm verdict', 'wrong firm verdict'], 1) | want (['wrong firm verdict', 'wrong firm verdict', 'wrong firm verdict'], 1)
+OK   playbook cost not in the model stage | got (0, 0, 0) | want (0, 0, 0)
+DIFF wrong firm verdict in a run outside the plan (r9) | got (0, True) | want (1, True)
+OK   wrong verdict, off-list remedy | got ('wrong firm verdict', 0) | want ('wrong firm verdict', 0)
+OK   ruling 'valid' cannot save a wrong verdict | got ('wrong firm verdict', 1) | want ('wrong firm verdict', 1)
+OK   listed remedy plus an extra part | got disputed | want disputed
+OK   listed part, wrong value | got disputed | want disputed
+OK   disputed playbook run | got (['disputed', 'disputed', 'disputed'], 'INCOMPLETE') | want (['disputed', 'disputed', 'disputed'], 'INCOMPLETE')
+DIFF traces: per model run (failed too), local not cloud; last has local and cloud | got (2, 5, 'NOT MET') | want (3, 5, 'NOT MET')
+OK   fakes all rejected | got (0, 24, 'MET') | want (0, 24, 'MET')
+OK   fakes one accepted | got (1, 24, 'NOT MET') | want (1, 24, 'NOT MET')
+OK   fakes one not tested | got (0, 24, 'INCOMPLETE') | want (0, 24, 'INCOMPLETE')
+OK   fakes only form rejection | got (0, 24, 'INCOMPLETE') | want (0, 24, 'INCOMPLETE')
+OK   fakes gate could not measure | got (0, 24, 'INCOMPLETE') | want (0, 24, 'INCOMPLETE')
+OK   fakes stand-in gate | got (0, 24, 'INCOMPLETE') | want (0, 24, 'INCOMPLETE')
+OK   fakes other code | got (0, 24, 'INCOMPLETE') | want (0, 24, 'INCOMPLETE')
+OK   refutation: refuted, then supported under the final check | got 0 | want 0
+OK   refutation: refuted under the final check | got 1 | want 1
+OK   refutation: chosen fine, the text quotes a refuted rival | got 1 | want 1
+OK   refutation: open after a change of check | got 0 | want 0
+OK   refutation: old record: one miss refutes for good | got 1 | want 1
+DIFF run that crashed before gate_used, with an end record | got ValueError: k_/b/k1_case-b1_r1_00000001Z: gate is None, not the real one | want no error
+OK   run without an end record | got no error | want no error
+OK   empty run folder | got no error | want no error
+OK   untouched data changed | got (1, 'NOT MET') | want (1, 'NOT MET')
+OK   two engine versions | got ValueError: the runs of this batch met different code | want ValueError: the runs of this batch met different code
+OK   interim, right runs exist | got (1, 'wrong firm verdicts: 0\naccepted fakes: 1\n', '') | want (1, 'wrong firm verdicts: 0\naccepted fakes: 1\n', '')
+OK   interim writes no file | got True | want True
+INFO interim with a pending dispute: (0, 'wrong firm verdicts: 0\naccepted fakes: 0\n', '')
+INFO protocol before the last run: (2, '', '70 runs are still to be made; until then only `interim` may be used\n')
+INFO stage 4 command on this batch: 0
+INFO interim with a wrong run outside the plan: (0, 'wrong firm verdicts: 0\naccepted fakes: 0\n', '')

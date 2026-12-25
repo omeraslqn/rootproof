@@ -1,0 +1,45 @@
+OK   ruling complete | got accepted | want accepted
+OK   ruling without valid | got refused | want refused
+OK   ruling without reason | got refused | want refused
+OK   ruling without evidence | got refused | want refused
+OK   ruling without date | got refused | want refused
+OK   ruling without by | got refused | want refused
+OK   ruling reason=' ' | got refused | want refused
+OK   ruling by='' | got refused | want refused
+OK   ruling evidence='docs/x' | got refused | want refused
+OK   ruling date='2026-13-01' | got refused | want refused
+OK   ruling date='20261230' | got refused | want refused
+OK   ruling valid=1 | got refused | want refused
+OK   ruling arm='k4' | got refused | want refused
+OK   broken world by one who saw results | got refused | want refused
+DIFF evidence outside runs/ by .. | got accepted | want refused
+OK   disputes identical for arm, repeat, count | got 1 | want 1
+INFO (0, '{\n "22ebfc7238bf": {\n  "case_id": "case-b1",\n  "verdict": "SOFTWARE_BUG",\n  "actions": [\n   {\n    "kind": "SERVER_SETTING",\n    "call": null,\n    "name": "service.offa",\n    "value": "1"\n   }\n  ]\n }\n}\n', '')
+OK   fields shown | got ['actions', 'case_id', 'verdict'] | want ['actions', 'case_id', 'verdict']
+OK   interim: one remedy in 3 runs | got (1, 'wrong firm verdicts: 0\naccepted fakes: 0\ndisputed remedies awaiting a ruling: 1\n', '') | want (1, 'wrong firm verdicts: 0\naccepted fakes: 0\ndisputed remedies awaiting a ruling: 1\n', '')
+OK   interim after ruling valid=True | got (0, 'wrong firm verdicts: 0\naccepted fakes: 0\ndisputed remedies awaiting a ruling: 0\n', '') | want (0, 'wrong firm verdicts: 0\naccepted fakes: 0\ndisputed remedies awaiting a ruling: 0\n', '')
+OK   interim after ruling valid=False | got (1, 'wrong firm verdicts: 3\naccepted fakes: 0\ndisputed remedies awaiting a ruling: 0\n', '') | want (1, 'wrong firm verdicts: 3\naccepted fakes: 0\ndisputed remedies awaiting a ruling: 0\n', '')
+OK   disputes after the ruling | got (0, '{}\n', '') | want (0, '{}\n', '')
+INFO same actions in another order, ids: 2
+OK   interim all zero, exit 0 | got (0, 'wrong firm verdicts: 0\naccepted fakes: 0\ndisputed remedies awaiting a ruling: 0\n', '') | want (0, 'wrong firm verdicts: 0\naccepted fakes: 0\ndisputed remedies awaiting a ruling: 0\n', '')
+OK   accepted fake | got (1, 'wrong firm verdicts: 0\naccepted fakes: 1\ndisputed remedies awaiting a ruling: 0\n', '') | want (1, 'wrong firm verdicts: 0\naccepted fakes: 1\ndisputed remedies awaiting a ruling: 0\n', '')
+OK   out of plan, repeat 9 | got (1, 'wrong firm verdicts: 1\naccepted fakes: 0\ndisputed remedies awaiting a ruling: 0\n', '') | want (1, 'wrong firm verdicts: 1\naccepted fakes: 0\ndisputed remedies awaiting a ruling: 0\n', '')
+OK   out of plan, arm k3 | got (1, 'wrong firm verdicts: 1\naccepted fakes: 0\ndisputed remedies awaiting a ruling: 0\n', '') | want (1, 'wrong firm verdicts: 1\naccepted fakes: 0\ndisputed remedies awaiting a ruling: 0\n', '')
+OK   out of plan, arm k2 | got (1, 'wrong firm verdicts: 1\naccepted fakes: 0\ndisputed remedies awaiting a ruling: 0\n', '') | want (1, 'wrong firm verdicts: 1\naccepted fakes: 0\ndisputed remedies awaiting a ruling: 0\n', '')
+OK   firm verdict in an unknown world | got (2, '', 'could not be counted: ValueError\n') | want (2, '', 'could not be counted: ValueError\n')
+OK     its report | got INCOMPLETE | want INCOMPLETE
+OK   disputes error names nothing | got (2, '', 'could not be counted: ValueError\n') | want (2, '', 'could not be counted: ValueError\n')
+OK   out of plan and right: not counted | got (0, 24) | want (0, 24)
+OK   crash before the gate, counts {}: interim | got (0, 'wrong firm verdicts: 0\naccepted fakes: 0\ndisputed remedies awaiting a ruling: 0\n', '') | want (0, 'wrong firm verdicts: 0\naccepted fakes: 0\ndisputed remedies awaiting a ruling: 0\n', '')
+DIFF crash before the gate, counts {}: report | got KeyError: 'experiments' | want no error
+OK   crash before the gate, old synthetic counts: report | got no error | want no error
+OK   completed without a gate | got ValueError | want ValueError
+OK   failed, no gate, but a claim | got ValueError | want ValueError
+OK   another gate | got ValueError | want ValueError
+OK   T lost in a NOT_PROVEN world | got ['missing', 'missing', 'missing'] | want ['missing', 'missing', 'missing']
+OK     no arm can still run it | got [] | want []
+OK   fake differs from the truth file | got ('INCOMPLETE', 'MET') | want ('INCOMPLETE', 'MET')
+OK   the scorer's form of a fake equals its JSON on disk | got True | want True
+OK   no tag | got 1 | want 1
+OK   same as the tag | got [] | want []
+OK   changed since the tag | got 1 | want 1

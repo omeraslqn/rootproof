@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/user/devpost/runs/stageB/audit_puanlayici/v3/fuzz.py", line 84, in <module>
+    if a != "T": eq((a, "calls"), nums["model stage: model calls, all runs with an end record"].value, costs[{"U": "k4", "C": "k3b"}[a]])
+                                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'model stage: model calls, all runs with an end record'

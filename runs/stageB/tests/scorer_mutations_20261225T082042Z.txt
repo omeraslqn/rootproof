@@ -1,0 +1,7 @@
+[NO_CLAIM = ] -> [NO_CLAIM = ]: 0 failed
+[worlds=3, other] -> [worlds=2, other]: 1 failed
+[cases = self._cases(True, without)] -> [cases = [c for c in self.truth if c not in without]]: 4 failed
+[{**self.wanted, **self.records}] -> [self.wanted]: 2 failed
+[if TRACE_TARGET in seen] -> [if list(seen)[:1] == [TRACE_TARGET]]: 1 failed
+[runs=8] -> [runs=7]: 1 failed
+[runs=4] -> [runs=5]: 1 failed

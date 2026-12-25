@@ -21,12 +21,14 @@ part, every key lists the values that are right: "path", "method", "value" (of a
 version or a server setting) and "body" with its top-level fields. Every action of
 the part must fit. What is not named is not checked, so name what matters.
 
-Rulings file, written by the world auditor (sections 3, 5 and 6), all keys optional:
+Rulings file, runs/stageB/rulings.json (section 6 says who decides what, and how). The
+three sections are optional; every ruling needs its flag and also "reason", "evidence"
+(a path under runs/), "date" (YYYY-MM-DD) and "by":
 
     {"schema": 2,
-     "disputed": {"<id from `scorer disputes`>": {"valid": false, "reason": "..."}},
-     "broken_worlds": {"case-abcd": {"reason": "...", "auditor_saw_results": false}},
-     "pilot_bodies_complete": {"met": true, "evidence": "runs/..."}}
+     "disputed": {"<id from `scorer disputes`>": {"valid": false, "reason": "...", ...}},
+     "broken_worlds": {"case-abcd": {"auditor_saw_results": false, "reason": "...", ...}},
+     "pilot_bodies_complete": {"met": true, "reason": "...", ...}}
 """
 
 from __future__ import annotations
@@ -34,6 +36,7 @@ from __future__ import annotations
 import hashlib
 import json
 from collections.abc import Iterable, Mapping
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -45,6 +48,7 @@ SCHEMA = 2
 # worlds in all -> (outside and firm, inside and firm, NOT_PROVEN).
 MIXES = {8: (5, 1, 2), 6: (4, 1, 1)}
 OUTSIDE_BUGS, OUTSIDE_SETTINGS = 2, 2  # exactly, at least
+RULING_TEXTS = ("reason", "evidence", "date", "by")  # section 6, all of them mandatory
 
 
 class Invalid(ValueError):
@@ -211,23 +215,34 @@ def check_rulings(data: Any, worlds: Mapping[str, Any]) -> dict[str, Any]:
         raise Invalid(f'expected {{"schema": {SCHEMA}}} and objects under {", ".join(sections)}')
     found, rulings = [], {s: data.get(s, {}) for s in sections}
 
-    def entry(where: str, one: Any, flag: str, text: str) -> bool:
-        good = isinstance(one, dict) and one.keys() == {flag, text} and \
-            isinstance(one[flag], bool) and isinstance(one[text], str) and bool(one[text].strip())
-        if not good:
-            found.append(f"{where}: needs {flag} (true or false) and {text} (not empty)")
-        return good
+    def entry(where: str, one: Any, flag: str) -> bool:
+        if not isinstance(one, dict) or one.keys() != {flag, *RULING_TEXTS} \
+                or not isinstance(one[flag], bool) \
+                or not all(isinstance(one[t], str) and one[t].strip() for t in RULING_TEXTS):
+            found.append(f"{where}: needs exactly {flag} (true or false) and "
+                         f"{', '.join(RULING_TEXTS)} (not empty)")
+            return False
+        parts = one["evidence"].split("/")
+        if parts[0] != "runs" or len(parts) < 2 or {"", ".", ".."} & set(parts[:-1]) \
+                or parts[-1] in (".", ".."):
+            found.append(f"{where}: evidence must be a path under runs/")
+        try:
+            if date.fromisoformat(one["date"]).isoformat() != one["date"]:
+                raise ValueError
+        except ValueError:
+            found.append(f"{where}: date must be YYYY-MM-DD")
+        return True
 
     for name, one in rulings["disputed"].items():
-        entry(f"disputed {name}", one, "valid", "reason")
+        entry(f"disputed {name}", one, "valid")
     for case, one in rulings["broken_worlds"].items():
         if case not in worlds:
             found.append(f"broken_worlds {case}: no such world")
-        if entry(f"broken_worlds {case}", one, "auditor_saw_results", "reason") \
+        if entry(f"broken_worlds {case}", one, "auditor_saw_results") \
                 and one["auditor_saw_results"]:
             found.append(f"broken_worlds {case}: only an auditor who saw no results may decide this")
     if rulings["pilot_bodies_complete"]:
-        entry("pilot_bodies_complete", rulings["pilot_bodies_complete"], "met", "evidence")
+        entry("pilot_bodies_complete", rulings["pilot_bodies_complete"], "met")
     if found:
         raise Invalid("\n".join(found))
     return rulings

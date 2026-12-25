@@ -230,13 +230,13 @@ def rejections(runs: Iterable[Run]) -> list[Number]:
 def model_calls(run: Run) -> int:
     """Turns of the arm, which its cap counts."""
     usage = run.end["llm"]
-    return usage.get("model_calls", usage["calls"])
+    return usage["model_calls"] if "model_calls" in usage else usage["calls"]
 
 
 def http_requests(run: Run) -> int:
     """Every attempt sent, repeated ones after a server error too; the quota counts these."""
     usage = run.end["llm"]
-    return usage.get("http_requests", usage.get("http_attempts", usage["calls"]))
+    return next(usage[k] for k in ("http_requests", "http_attempts", "calls") if k in usage)
 
 
 class Score:

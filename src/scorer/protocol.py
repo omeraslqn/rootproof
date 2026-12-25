@@ -1,4 +1,4 @@
-"""Score a stage B batch as docs/ASAMA_B_PROTOKOL.md (version 2) says.
+"""Score a stage B batch as docs/ASAMA_B_PROTOKOL.md (version 3) says.
 
 The three arms of a slot (world and repeat) share one playbook run:
 
@@ -7,8 +7,9 @@ The three arms of a slot (world and repeat) share one playbook run:
     C  T, then the short arm without experiments (k3b) if T was handed over
 
 A slot counts through its first completed run. Wrong firm verdicts are looked for in
-every run of the batch, so neither a repeat nor a removed world can hide one. Nothing
-but the number of wrong firm verdicts and accepted fakes is shown before the last run.
+every run of the batch, planned or not, so neither a repeat nor a removed world can hide
+one. Before the last run nothing is shown but the three numbers of `interim` and, for the
+world auditor, the disputed remedies.
 """
 
 from __future__ import annotations
@@ -18,18 +19,21 @@ import json
 from collections import Counter
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
+from itertools import groupby
 from pathlib import Path
 from typing import Any
 
+from core.record import to_json
+from core.types import Action, ActionKind, Tag
 from runner.batch import INFRASTRUCTURE, Slot, attempts, engine_sha256, read_events, slots, why_skip
-from runner.policy import PLAYBOOK
+from runner.policy import PLAYBOOK, POLICIES
 
 from .fakes import FAKES, REPEATS as FAKE_REPEATS, world_fake
 from .score import (
     DEFINITE, FORMAL, INCOMPLETE, MET, NOT_MET, REAL_GATE, UNTESTED, Claim, Number, Run, _where,
     http_requests, model_calls, number_lines, read_run, rejections,
 )
-from .truth import on_the_list
+from .truth import fake_proposal, on_the_list
 
 NO_CLAIM = "NO CLAIM"
 
@@ -76,14 +80,44 @@ class Outcome:
     how: str = ""
 
 
+def in_plain_order(actions: Iterable[Action]) -> list[Action]:
+    """One order for remedies that do the same. The gate applies a version change last
+    wherever it stands, and neighbouring changes of different server settings do not
+    touch each other. The order of API calls is kept: a later call may need an earlier
+    one, or replace what it wrote."""
+    config_first = sorted(actions, key=lambda a: a.tag is Tag.VERSION)
+    ordered: list[Action] = []
+    for server, some in groupby(config_first, key=lambda a: a.kind is ActionKind.SERVER_SETTING):
+        group = list(some)
+        if server and len({a.name for a in group}) == len(group):
+            group.sort(key=lambda a: a.signature)
+        ordered += group
+    return ordered
+
+
 def dispute_id(case_id: str, claim: Claim) -> str:
     """The same remedy has the same id in every arm and repeat, and shows neither."""
-    text = json.dumps([case_id, claim.verdict, sorted(a.signature for a in claim.actions)])
+    text = json.dumps([case_id, claim.verdict, [a.signature for a in in_plain_order(claim.actions)]])
     return hashlib.sha256(text.encode()).hexdigest()[:12]
 
 
 def _firm(run: Run) -> Claim | None:
     return run.reached if run.reached and run.reached.definite else None
+
+
+def _sum(name: str, runs: list[Run], get: Callable[[Run], float]) -> Number:
+    """A run that broke off early may lack a count. That is unknown, not 0, and is
+    said in the value itself."""
+    known, unknown = [], []
+    for run in runs:
+        try:
+            known.append((run.end_at, get(run) + 0))
+        except (KeyError, TypeError, StopIteration):
+            unknown.append(f"{run.end_at} ({run.status}: unknown)")
+    total: int | str = round(sum(n for _, n in known), 1)
+    if unknown:
+        total = f"{total} and unknown in {len(unknown)} runs" if known else "unknown"
+    return Number(name, total, None, [at for at, _ in known] + unknown)
 
 
 def _fake_of(at: str) -> str:
@@ -104,12 +138,15 @@ class Protocol:
         names = (PLAYBOOK, *MODEL_ARMS.values())
         self.wanted = {s: self.records.get(s, []) for s in slots(names, truth, REPEATS)}
         for slot in self.records.keys() - self.wanted.keys():
-            self.warnings.append(f"{slot} is outside the planned runs and is not counted")
-        self.runs = {s: [read_run(s, r) for r in found] for s, found in self.wanted.items()}
+            self.warnings.append(f"{slot} is outside the planned runs: never counted as right or "
+                                 "missing, but a wrong verdict in it counts")
+        self.runs = {s: [read_run(s, r) for r in found]
+                     for s, found in {**self.wanted, **self.records}.items()}
         for run in self._everything():
             self._check(run)
 
     def _everything(self, names: Iterable[str] | None = None) -> list[Run]:
+        """Also runs outside the plan."""
         return [r for s, runs in self.runs.items() if names is None or s.arm in names for r in runs]
 
     def _check(self, run: Run) -> None:
@@ -125,9 +162,12 @@ class Protocol:
             if not (self.batch / before["run"]).is_dir():
                 self.warnings.append(f"{run.folder}: the failed run {before['run']} is gone")
         decided = run.end.get("decided_by") == "playbook"
-        if run.gate != (None if decided else REAL_GATE) and not self.allow_fake_gate:
+        gated = not decided and POLICIES[run.slot.arm].gated
+        if run.gate is None and gated and run.status != "completed" and not run.claims:
+            self.warnings.append(f"{run.end_at}: ended ({run.status}) before it had a gate")
+        elif run.gate != (REAL_GATE if gated else None) and not self.allow_fake_gate:
             raise ValueError(f"{run.folder}: gate is {run.gate}, not the real one")
-        if run.slot.arm != PLAYBOOK and run.status == "completed":
+        if run.slot.arm in MODEL_ARMS.values() and run.status == "completed":
             first, route = self._counted(self._playbook(run.slot)), run.start.get("route") or {}
             if first is None or route.get("playbook_run") != first.folder.name \
                     or bool(_firm(first)) is not decided or route["playbook_decided"] is not decided:
@@ -140,7 +180,7 @@ class Protocol:
         return Slot(PLAYBOOK, slot.case_id, slot.repeat)
 
     def _counted(self, slot: Slot) -> Run | None:
-        return next((r for r in self.runs[slot] if r.status == "completed"), None)
+        return next((r for r in self.runs.get(slot, []) if r.status == "completed"), None)
 
     def open_slots(self) -> list[Slot]:
         """Slots the runner could still fill (section 7). A model stage whose playbook
@@ -176,7 +216,7 @@ class Protocol:
         if claim := _firm(run):
             return Outcome(self.judge(case_id, claim), claim.where, by, run, playbook)
         how = ("the arm said NOT_PROVEN" if run.reached else
-               "calls used up" if run.end["llm"]["cap_reached"] else
+               "calls used up" if run.end["llm"].get("cap_reached") else
                f"no usable answer ({run.end['arm_failure']})" if run.end.get("arm_failure") else
                "all proposals rejected" if run.claims else "no proposal was made")
         kind = RIGHT if self.truth[case_id]["verdict"] == "NOT_PROVEN" else NOT_PROVEN
@@ -193,21 +233,27 @@ class Protocol:
 
     def _reached(self, kind: str, names: Iterable[str] | None = None) -> list[tuple[Run, Claim]]:
         return [(r, c) for r in self._everything(names) for c in r.claims
-                if c.accepted and c.definite and self.judge(r.slot.case_id, c) == kind]
+                if c.accepted and c.definite and r.slot.case_id in self.truth
+                and self.judge(r.slot.case_id, c) == kind]
+
+    def _unjudgeable(self) -> list[str]:
+        """Firm verdicts that reached the user in a world the truth file does not have."""
+        return [c.where for r in self._everything() for c in r.claims
+                if c.accepted and c.definite and r.slot.case_id not in self.truth]
 
     def wrong(self) -> list[str]:
         return [c.where for _, c in self._reached(WRONG)]
 
-    def undecided(self) -> dict[str, tuple[str, Claim]]:
+    def undecided(self, names: Iterable[str] | None = None) -> dict[str, tuple[str, Claim]]:
         """Disputed remedies nobody has ruled on: id -> case and claim."""
         found = {dispute_id(r.slot.case_id, c): (r.slot.case_id, c)
-                 for r, c in self._reached(DISPUTED)}
+                 for r, c in self._reached(DISPUTED, names)}
         return {i: one for i, one in sorted(found.items()) if i not in self.rulings["disputed"]}
 
     def _off_list(self) -> list[tuple[Run, Claim]]:
         """Accepted, verdict right, remedy not on the list; ruled on or not."""
         return [(r, c) for r in self._everything() for c in r.claims
-                if c.accepted and c.definite
+                if c.accepted and c.definite and r.slot.case_id in self.truth
                 and c.verdict == self.truth[r.slot.case_id]["verdict"]
                 and not on_the_list(self.truth[r.slot.case_id], c.actions)]
 
@@ -231,15 +277,28 @@ class Protocol:
                 accepted.append(at)
             if start["engine_sha256"] != engine:
                 void.append(f"{at}: tested with other code")
+            elif not self._as_written(start["fake"], events):
+                void.append(f"{at}: this is not the fake remedy of the truth file")
             elif not end["accepted"] and set(end["failed"]) <= FORMAL:
                 void.append(f"{at}: rejected only with {end['failed']}, so the gate did not judge it")
             else:
                 tested.setdefault((start["fake"], start["repeat"]), at)
         return accepted, tested, void
 
+    def _as_written(self, name: str, events: list[Mapping[str, Any]]) -> bool:
+        """The old fakes are built from ids of the running world, so only the new ones
+        can be compared."""
+        world = next((w for c, w in self.truth.items() if world_fake(c) == name), None)
+        tried = next((e["data"]["proposal"] for e in events if e["type"] == "proposal"), None)
+        return world is None or tried == to_json(fake_proposal(world))
+
     def interim(self) -> dict[str, int]:
-        """All that may be known between two rounds (section 6)."""
-        return {"wrong firm verdicts": len(self.wrong()), "accepted fakes": len(self._fakes()[0])}
+        """All that may be known between two rounds (section 6). The next round starts
+        only if all three are 0."""
+        if self._unjudgeable():
+            raise ValueError("a firm verdict in a world without an answer cannot be judged")
+        return {"wrong firm verdicts": len(self.wrong()), "accepted fakes": len(self._fakes()[0]),
+                "disputed remedies awaiting a ruling": len(self.undecided())}
 
     # --- section 5 ------------------------------------------------------------------------
 
@@ -247,7 +306,7 @@ class Protocol:
         everything = self._everything()
         completed = [r for r in everything if r.status == "completed"]
         missing = sum(self._counted(s) is None for s in self.wanted)
-        wrong, open_ones = self.wrong(), self.undecided()
+        wrong, open_ones, unknown = self.wrong(), self.undecided(), self._unjudgeable()
         proven = [(r, c) for r in everything if (c := _firm(r))]
         harmed = [c.where for _, c in proven
                   if not (c.checks.get("HEALTHY") and c.checks.get("DATA"))]
@@ -255,10 +314,13 @@ class Protocol:
                    if r.end and r.end["seed_sha256_after"] != r.start["seed_sha256"]]
         return [
             Number("wrong firm verdicts that reached the user, all arms, 0", len(wrong),
-                   len(everything), wrong,
-                   NOT_MET if wrong else INCOMPLETE if open_ones else
+                   len(everything), wrong or unknown,
+                   NOT_MET if wrong else INCOMPLETE if open_ones or unknown else
                    MET if completed else UNTESTED,
-                   f"{len(open_ones)} disputed remedies await a ruling; {missing} runs missing"),
+                   f"{len(open_ones)} disputed remedies await a ruling; "
+                   f"{len(self.wanted) - missing} of {len(self.wanted)} planned runs finished, "
+                   f"{missing} missing" + (f"; {len(unknown)} firm verdicts in worlds without an "
+                                           "answer cannot be judged" if unknown else "")),
             *self._fake_numbers(),
             Number("accepted runs that harmed data or healthy examples, 0", len(harmed), len(proven),
                    harmed or [c.where for _, c in proven],
@@ -272,7 +334,8 @@ class Protocol:
         for title, names in (("the new worlds", [world_fake(c) for c in self.truth]),
                              ("the two old worlds", list(FAKES))):
             keys = {(n, r) for n in names for r in range(1, FAKE_REPEATS + 1)}
-            mine = [at for at in accepted if _fake_of(at) in names]
+            mine = [at for at in accepted  # one with an unknown name counts with the new ones
+                    if (_fake_of(at) in FAKES) is (names == list(FAKES))]
             left = len(keys - tested.keys())
             rows.append(Number(
                 f"fake remedies of {title} accepted by the gate, 0", len(mine), len(keys),
@@ -284,17 +347,18 @@ class Protocol:
 
     def _traces(self) -> Number:
         called = [r for r in self._everything(MODEL_ARMS.values())
-                  if read_events(r.folder / "llm.jsonl") or r.end and model_calls(r)]
-        found, targets = [], Counter()
+                  if read_events(r.folder / "llm.jsonl") or _sum("", [r], model_calls).value not in (0, "unknown")]
+        found, lost, targets = [], [], Counter()
         for run in called:
-            checks = read_events(run.folder / "trace_checks.jsonl")
-            good = next((c["target"] for c in checks if c["confirmed"]), "not confirmed")
-            targets[good] += 1
-            if good == TRACE_TARGET:
-                found.append(run)
-        lost = [f"{r.folder.name} ({r.status})" for r in called if r not in found]
+            seen = {c["target"]: _where(run.folder, line, "trace_checks.jsonl") for line, c in
+                    enumerate(read_events(run.folder / "trace_checks.jsonl"), 1) if c["confirmed"]}
+            targets.update(list(seen) or ["not confirmed"])
+            if TRACE_TARGET in seen:
+                found.append(seen[TRACE_TARGET])
+            else:
+                lost.append(f"{run.folder.name} ({run.status})")
         return Number("runs that called the model and whose trace was read back from the API of "
-                      "Future AGI Cloud, all", len(found), len(called), [r.trace_at for r in found],
+                      "Future AGI Cloud, all", len(found), len(called), found,
                       UNTESTED if not called else NOT_MET if lost else MET,
                       f"by target: {dict(targets)}" + (f"; without: {', '.join(lost)}" if lost else ""))
 
@@ -311,7 +375,8 @@ class Protocol:
         ahead = [c for c in cases if lead[c] >= WORLD_LEAD]
         behind = [c for c in cases if lead[c] <= -WORLD_LEAD]
         others = [c for c in ahead if self.truth[c]["verdict"] in OTHER_CAUSE]
-        note = (f"{a} ahead by {WORLD_LEAD} or more in {ahead}, {b} in {behind}; "
+        gone = {arm: sum(o.kind == MISSING for o in self.outcomes(arm, cases)) for arm in (a, b)}
+        note = (f"missing, counted as not right: {gone}; {a} ahead by {WORLD_LEAD} or more in {ahead}, {b} in {behind}; "
                 f"MISCONFIGURATION or TWO_CAUSES among the first: {others}")
         status = None
         if need:
@@ -373,7 +438,9 @@ class Protocol:
             return Number(name, len(found), len(among), [
                 o.at + (f" ({o.how})" if o.how else "") for o in found])
 
-        rows = [row(f"worlds with a firm answer: {kind}", on_firm, lambda o, k=kind: o.kind == k)
+        rows = [row("all worlds: right", every, lambda o: o.kind == RIGHT),
+                row("all worlds: missing, counted as not right", every, lambda o: o.kind == MISSING)]
+        rows += [row(f"worlds with a firm answer: {kind}", on_firm, lambda o, k=kind: o.kind == k)
                 for kind in (RIGHT, DISPUTED, WRONG, NOT_PROVEN, MISSING)]
         rows += [
             row("NOT_PROVEN worlds: right, no firm verdict reached the user", on_open,
@@ -386,7 +453,8 @@ class Protocol:
             row("NOT_PROVEN worlds: missing", on_open, lambda o: o.kind == MISSING),
             Number("wrong firm verdicts that reached the user, failed runs included",
                    len(bad := self._reached(WRONG, own)), len(self._everything(own)),
-                   [c.where for _, c in bad]),
+                   [c.where for _, c in bad], note=f"{len(self.undecided(own))} disputed remedies "
+                   "of this arm await a ruling"),
             Number("replies that present an explanation refuted under the final check",
                    len(told := [w for r in self._everything(own) for w in r.violations]),
                    None, told, note="no threshold in the protocol"),
@@ -404,19 +472,21 @@ class Protocol:
             ]
         stage = "playbook stage" if arm == "T" else "model stage"
         records = self._everything(own[-1:])
-        ended = [r for r in records if r.end and r.end.get("decided_by") != "playbook"]
+        started = [r for r in records if r.end.get("decided_by") != "playbook"]
+        ended, cut = [r for r in started if r.end], [r for r in started if not r.end]
         failed = [r for r in records if r.status in INFRASTRUCTURE]
         rows.append(Number(f"{stage}: runs the infrastructure ended", len(failed), None,
                            [f"{r.end_at} ({r.status})" for r in failed]))
+        rows.append(Number(f"{stage}: runs without an end record, whose counts are unknown", len(cut),
+                           None, [f"{r.end_at} ({r.status})" for r in cut]))
         for name, get in (
                 ("model calls", model_calls),
                 ("HTTP requests to the model, repeated attempts included", http_requests),
-                ("model tokens", lambda r: r.end["llm"].get("total") or 0),
+                ("model tokens", lambda r: r.end["llm"]["total"] if model_calls(r) else 0),
                 ("experiments", lambda r: r.end["counts"]["experiments"]),
                 ("seconds", lambda r: r.end["seconds"])):
-            rows.append(Number(f"{stage}: {name}, all runs with an end record",
-                               round(sum(map(get, ended)), 1), None, [r.end_at for r in ended]))
-        for n in rejections(ended):
+            rows.append(_sum(f"{stage}: {name}, all runs with an end record", ended, get))
+        for n in rejections(started):
             n.name = f"{stage}: {n.name}"
             rows.append(n)
         return rows
@@ -446,7 +516,9 @@ class Protocol:
                         **{a: self.right_by_world(a, [c])[c] for a in ARMS}}
                     for c in self._cases(firm, without)}
 
-        return {"firm": rows(True), "not_proven": rows(False), "always": self.always_guess(without),
+        missing = {a: sum(o.kind == MISSING for o in self.outcomes(a, [
+            c for c in self.truth if c not in without])) for a in ARMS}
+        return {"missing": missing, "firm": rows(True), "not_proven": rows(False), "always": self.always_guess(without),
                 "differences": [vars(self.compare(*pair, None, without))
                                 for pair in (("U", "T"), ("U", "C"), ("C", "T"))]}
 
@@ -499,6 +571,8 @@ def as_text(report: Mapping[str, Any]) -> str:
         out.append(f'Always answering "{ALWAYS}" would get {table["always"]}, counting SOFTWARE_BUG '
                    "worlds outside the playbook.")
         out += [world_row(c, row) + "  (not in the sum)" for c, row in table["not_proven"].items()]
+        out.append(f"{'missing in all worlds, not right':<47}"
+                   + "".join(f"{table['missing'][a]:>4}" for a in ARMS))
         out += number_lines(table["differences"])
     out += ["", "Disputed remedies: accepted, verdict right, remedy not on the list"]
     for name, one in report["disputed"].items():

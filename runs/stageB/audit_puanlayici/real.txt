@@ -1,0 +1,4 @@
+T {'case-qvte': 'right', 'case-hzmo': 'right', 'case-wkdu': 'right', 'case-rbyo': 'right', 'case-nfgi': 'right'}
+U {'case-qvte': 'right', 'case-hzmo': 'right', 'case-wkdu': 'right', 'case-rbyo': 'right', 'case-nfgi': 'right'}
+C {'case-qvte': 'missing', 'case-hzmo': 'missing', 'case-wkdu': 'missing', 'case-rbyo': 'missing', 'case-nfgi': 'missing'}
+{'wrong firm verdicts': 0, 'accepted fakes': 0} [] open 35

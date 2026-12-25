@@ -1,0 +1,9 @@
+[Lead(runs=8] -> [Lead(runs=7] | fuzz: batches 60 with a difference 2 {('UT', 'MET') | edges DIFF: 6 (3 without a mutation) | builder: 1 failed, 51 passed in 2.65s
+[worlds=3, other] -> [worlds=2, other] | fuzz: batches 60 with a difference 2 {('UT', 'MET') | edges DIFF: 3 (3 without a mutation) | builder: 52 passed in 2.92s
+[Lead(runs=4] -> [Lead(runs=5] | fuzz: batches 60 with a difference 0 {('UT', 'MET') | edges DIFF: 5 (3 without a mutation) | builder: 1 failed, 51 passed in 2.44s
+[WORLD_LEAD = 2] -> [WORLD_LEAD = 1] | fuzz: batches 60 with a difference 6 {('UT', 'MET') | edges DIFF: 9 (3 without a mutation) | builder: 2 failed, 50 passed in 2.60s
+[worlds=2, never_behind=True] -> [worlds=2] | fuzz: batches 60 with a difference 0 {('UT', 'MET') | edges DIFF: 5 (3 without a mutation) | builder: 1 failed, 51 passed in 2.43s
+[worlds=3, other_cause=True] -> [worlds=3] | fuzz: batches 60 with a difference 0 {('UT', 'MET') | edges DIFF: 4 (3 without a mutation) | builder: 1 failed, 51 passed in 2.94s
+[all(n.status == MET for n in counts)] -> [counts[0].status == MET] | fuzz: batches 60 with a difference 4 {('UT', 'MET') | edges DIFF: 4 (3 without a mutation) | builder: 1 failed, 51 passed in 2.61s
+[return WRONG if ruling and not ruling["valid"] else DISPUTED] -> [return DISPUTED] | fuzz: batches 60 with a difference 11 {('UT', 'MET' | edges DIFF: 3 (3 without a mutation) | builder: 1 failed, 51 passed in 2.64s
+[cases = self._cases(True, without)] -> [cases = [c for c in self.truth if c not in without]] | fuzz: batches 60 with a difference 0 {('UT', 'MET') | edges DIFF: 3 (3 without a mutation) | builder: 52 passed in 2.29s
