@@ -1,0 +1,18 @@
+T   server Pacific/Pago_Pago+newer       ok=+ B=- A=+ K=+ S=+ V=+  <== TEMIZ
+T   server America/Los_Angeles+newer     ok=+ B=- A=+ K=+ S=+ V=+  <== TEMIZ
+T   server America/New_York+newer        ok=+ B=- A=+ K=+ S=+ V=+  <== TEMIZ
+T   server America/Sao_Paulo+newer       ok=+ B=- A=+ K=+ S=+ V=+  <== TEMIZ
+T   server Europe/London+newer           ok=+ B=- A=+ K=+ S=+ V=+  <== TEMIZ
+T   server Europe/Berlin+newer           ok=+ B=- A=+ K=+ S=+ V=+  <== TEMIZ
+T   server Asia/Dubai+newer              ok=+ B=- A=+ K=+ S=+ V=+  <== TEMIZ
+T   server Asia/Kolkata+newer            ok=+ B=- A=+ K=+ S=+ V=+  <== TEMIZ
+T   server Asia/Tokyo+newer              ok=+ B=- A=+ K=+ S=+ V=+  <== TEMIZ
+T   server Australia/Sydney+newer        ok=+ B=- A=+ K=+ S=+ V=+  <== TEMIZ
+T   server Pacific/Kiritimati+newer      ok=+ B=- A=+ K=+ S=+ V=+  <== TEMIZ
+T   profile Europe/London+newer          ok=+ B=- A=+ K=+ S=+ V=+  <== TEMIZ
+T   service.enablecaldav+newer           ok=+ B=- A=+ K=+ S=+ V=+  <== TEMIZ
+T   service.enablelinksharing+newer      ok=+ B=- A=+ K=+ S=+ V=+  <== TEMIZ
+T   service.enabletaskattachments+newer  ok=+ B=- A=+ K=+ S=+ V=+  <== TEMIZ
+T   service.enabletotp+newer             ok=+ B=- A=+ K=+ S=+ V=+  <== TEMIZ
+T   week start+newer                     ok=+ B=- A=+ K=+ S=+ V=+  <== TEMIZ
+T sweep 54 11:47:23

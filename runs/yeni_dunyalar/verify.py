@@ -1,7 +1,7 @@
 """Model-free table: every cell on a fresh copy, three clean seeds per case.
 
     .venv/bin/python runs/yeni_dunyalar/verify.py [case ...]
-At most 3 copies run at once (one per worker). Writes <utc>/<case>/rep<N>.jsonl + summary.json.
+At most 2 copies run at once (one per worker). Writes <utc>/<case>/rep<N>.jsonl + summary.json.
 """
 import json
 import sys
@@ -10,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
-from new_worlds import CASES, NEWER, Action, dump, is_content
+from new_worlds import CASES, NEWER, Action, is_content
 from core.compare import content_changes, diff, succeeded, undeclared_changes
 from core.record import to_json
 from toolbox.lab import SeededLab
@@ -31,13 +31,13 @@ def run(job):
             row = {}
             with lab.fresh_copy() as c:
                 try:
-                    before = configured = dump(c)
+                    before = configured = w.dump(c)
                     replies = []
                     for a in actions:
                         if a.tag is not Tag.CONFIG:
-                            configured = dump(c)
+                            configured = w.dump(c)
                         replies.append(c.apply(a))
-                    after = dump(c)
+                    after = w.dump(c)
                     if not any(a.tag is not Tag.CONFIG for a in actions):
                         configured = after
                     row["ok"] = succeeded(replies)
@@ -58,7 +58,7 @@ def run(job):
 def main():
     keys = sys.argv[1:] or list(CASES)
     total = {}
-    with ThreadPoolExecutor(3) as pool:
+    with ThreadPoolExecutor(2) as pool:
         for job in [pool.submit(run, (k, n)) for n in range(1, 4) for k in keys]:
             try:
                 key, rep, rows = job.result()

@@ -1,0 +1,9 @@
+{"seed": 1, "remedy": "server zone GMT", "accepted": true, "failed": []}
+{"seed": 1, "remedy": "profile zone Pacific/Honolulu", "accepted": true, "failed": []}
+{"seed": 1, "remedy": "server zone Europe/Berlin", "accepted": false, "failed": ["GOAL"]}
+{"seed": 2, "remedy": "server zone GMT", "accepted": true, "failed": []}
+{"seed": 2, "remedy": "profile zone Pacific/Honolulu", "accepted": true, "failed": []}
+{"seed": 2, "remedy": "server zone Europe/Berlin", "accepted": false, "failed": ["GOAL"]}
+{"seed": 3, "remedy": "server zone GMT", "accepted": true, "failed": []}
+{"seed": 3, "remedy": "profile zone Pacific/Honolulu", "accepted": true, "failed": []}
+{"seed": 3, "remedy": "server zone Europe/Berlin", "accepted": false, "failed": ["GOAL"]}

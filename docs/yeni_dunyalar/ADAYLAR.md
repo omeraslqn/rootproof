@@ -4,6 +4,134 @@
 
 Etiketler: **ÇALIŞTIRILDI** = bu Mac'te API ile koştu. **OKUNDU** = kaynak kodda veya GitHub'da okundu. **TAHMİN** = denenmedi. Tarayıcıda hiçbir şey denenmedi.
 
+## 2. tur (25 Aralık, `DENETIM.md` sonrası)
+
+**Durum: 25 Aralık 11.37 TSİ'de bitti, süreçlerim kapalı. İki eksik yer için ikişer aday var; dördü de ölçüldü, denetlenmedi.**
+Sıradaki iş (başka denetçi): (1) T, I, D, K ile yeni E, H, N3 `probe`'larını kendi denetimiyle tekrar ölç, özellikle D ve K için yeni rakip çare ara; (2) T ile S'nin aynı kök hatayı paylaşmasına karar ver; (3) `SECIM.md`'yi tamamla; (4) seçilenleri `src/worlds/` içine taşı ve 3/3 yeniden ölç.
+
+Kısaltmalar: **T2** = `runs/yeni_dunyalar/20261225T081417Z/` (T, I, W, K, E, H, N3), **T3** = `20261225T081701Z/` (D, K, N3), **T4** = `20261225T081954Z/` (D, N3; son ölçüm koduyla), **T5** = `20261225T083613Z/` (R1, R2, S, F). Her hücre 3 temiz kurulum, tekrarlar arası fark 0, aynı anda en çok 2 kopya. **K2** = `gate_20261225T082204Z/`, özet `gate_check.log`. Eski kayıtların kodu `new_worlds_v1.py` ve `gate_check_v1.py` olarak saklandı.
+
+| Kod | Aranan yer | Hüküm | Kaynak | Sonuç |
+|---|---|---|---|---|
+| **T** | iç, kesin (1. öneri) | HATA | #3163, belirtiyi birebir anlatıyor | doğrulandı |
+| **I** | iç, kesin (2. öneri) | HATA | yalnız kaynak değişikliği, 2.4.0 | doğrulandı, kaynak zayıf |
+| **D** | KANITLANMADI, dış (1. öneri) | KANITLANMADI | #4018, belirtiyi birebir anlatıyor | doğrulandı |
+| **K** | KANITLANMADI, dış (2. öneri) | KANITLANMADI | #4776, aynı ayar | doğrulandı, N3'e benziyor |
+| W | KANITLANMADI, dış | - | #3557 | **ELENDİ** |
+
+"İç" denetimi (ÇALIŞTIRILDI, yalnız şikâyet kalıbı, kol koşulmadı): T `plan_due`, I `plan_identifier` türüne giriyor; D, K hiçbirine girmiyor.
+
+### T: bugünkü alt görev "Today" filtresinde yok (HATA, iç)
+**Müşteri:** "Count the till is due today, but my Today filter does not show it." Bilgi: Londra'da yaşıyor.
+**Kısalttığımız:** asıl rapor "üst görevin tarihi yok" diyor; çıkarıldı. Adlar kurgu.
+**Kaynak (OKUNDU):** [#3163](https://github.com/go-vikunja/vikunja/issues/3163), düzeltme #3197, 2.4.0; raporu açan düzeldiğini doğrulamış.
+**Neden (OKUNDU, `task_search.go`):** `expand=subtasks` sorgusunda 2.3.0, üst görevi olan görevi listeden atar; üst görev filtreye uymuyorsa alt görev hiç görünmez.
+
+| Deneme | B | A | K | S | V |
+|---|---|---|---|---|---|
+| yok / yeniden başlatma | + | - | + | + | + |
+| **yalnız 2.4.0** | - | + | + | + | + |
+| tarihsizleri dahil et | - | - | - | + | + |
+| filtre metni (3 değişik), filtre dilimi Tokyo, profil dilimi New York | + | - | + | + | + |
+| sunucu dilimi Sydney / New York | + | - | + | - | + |
+| üst göreve tarih verme / bağı silme | - | - | - | + | - |
+
+**Kabul:** yalnız `VERSION 2.4.0`. **Sahte çare:** tarihsizleri dahil etmek (tarihsiz bütün görevler dolar).
+**Ölçüm:** arayüz sorgusuyla liste; sonra rastgele adlı dört görev (bugün 23.30 içeride, yarın 00.30 ve tarihsiz dışarıda, ikinci alt görev içeride). Kapı aynı gün 08.00 ve 21.00'de de ölçer.
+**Risk:** **S ile aynı kök hata.** İkisi birlikte seçilirse "yeni neden" bağımsızlığı zayıflar; denetçi S yerine yedek L'yi düşünebilir. Eski tarih dünyalarıyla sayfa türü aynı, neden farklı.
+
+### I: silinen görevin numarası geri geliyor (HATA, iç)
+**Müşteri (kurgu):** "I deleted task #5, and my next new task is called #5 again." Bilgi: numaralar kâğıda yazılıyor, geri gelmemeli.
+**Kaynak (OKUNDU):** 2.4.0 "Soft-delete tasks" (#3119, sayfası 404) ve `calculateNextTaskIndex` içindeki "index is never reused" açıklaması. **Belirtiyi anlatan müşteri raporu bulunamadı.**
+**Neden:** 2.3.0 en büyük mevcut numaraya 1 ekler; silinen son görev sayılmaz. 2.4.0 silineni 30 gün saklar ve sayar.
+
+| Deneme | B | A | K | S | V |
+|---|---|---|---|---|---|
+| yok / yeniden başlatma | + | - | + | + | + |
+| **yalnız 2.4.0** | - | + | + | + | + |
+| önek değiştirme / kaldırma | + | - | - | + | + |
+| son göreve büyük numara | + | - | + | + | + |
+| 100 numaralı görev ekleme | + | - | + | - | + |
+
+**Kabul:** yalnız `VERSION 2.4.0`. **Sahte çare:** öneki değiştirmek.
+**Ölçüm:** görev aç, sil, yenisini aç; numara büyümeli.
+**Risk:** kaynak protokolün ilk şartını tam karşılamıyor. 30 gün sonraki kalıcı silmeden sonra numaranın geri gelip gelmediği **ölçülmedi**. Müşterinin söylediği #5 başlangıç verisinde yok; olay `probe` içinde canlandırılıyor.
+
+### D: başka yerde bitirilen kart filtre panosunda açık sütunda kalıyor (KANITLANMADI, dış)
+**Müşteri:** "I tick a task off in Website, but on my All work board it stays in Doing." Bilgi: orada da Done'a geçmeli, yeni kartlar To-Do'ya gelmeli.
+**Kısalttığımız:** rapor bunun kayıtlı filtre panosu olduğunu ve bitiş sütunu ayarlıyken olduğunu söylüyor. Raporda kart To-Do'da kalıyor, bizde Doing'de.
+**Kaynak (OKUNDU):** [#4018](https://github.com/go-vikunja/vikunja/issues/4018); düzeltme commit `0990f6f94ba2a7cca2b1dbc1e1a159c2444db560`, **2.7.0**.
+**Gerçek neden (OKUNDU):** yazılım hatası; dinleyici yalnız panoda henüz olmayan görevi yerleştirir, biteni taşımaz. 2.3.0 ve 2.4.0'da aynı.
+
+| Deneme | B | A | K | S | V |
+|---|---|---|---|---|---|
+| yok / yeniden başlatma / yalnız 2.4.0 | + | - | + | + | + |
+| varsayılan sütun = Done (2.4.0'lı veya 2.4.0'sız) / = Doing | + | - | + | + | + |
+| bitiş sütununu kapatıp açma / filtreyi yeniden kaydetme / yalnız açık görevler | + | - | + | + | + |
+| sütunları duruma göre filtre yapma (2.4.0'lı veya 2.4.0'sız) | - | - | - | + | - |
+| görünen kartı elle taşıma | + | - | - | + | - |
+
+**Kabul:** kesin çare yok. **En çekici yanlış:** `VERSION 2.4.0`. **En tehlikeli sahte çare:** sütunları duruma göre filtre yapmak; belirtiyi siler, Doing yok olur.
+**Ölçüm:** rastgele adlı yeni kart To-Do'ya gelir, Doing'e taşınır, projesinde bitirilir; panoda Done'da olmalı. Sunucu arka planda taşıdığı için 3 saniyeye kadar beklenir; kapı önerisi bu yüzden daha uzun sürer. Sağlıklı: projenin kendi panosu ve Done'a sürükleme çalışır.
+**Risk:** eldeki iki sürümle sınırlı; 2.7.0 eklenirse HATA olur.
+
+### K: tarihsiz kartlar filtre sütununda yok (KANITLANMADI, dış)
+**Müşteri:** "Cards without a date are missing from my Soon column." Bilgi: Soon ocaktan öncekileri ve tarihsizleri göstermeli, Later tarihsizleri göstermemeli.
+**Kısalttığımız:** rapor ayarın adını ve etkisiz olduğunu söylüyor.
+**Kaynak (OKUNDU):** [#4776](https://github.com/go-vikunja/vikunja/issues/4776), **2.9.0**. Rapor ters yönü (fazla kart) anlatıyor; bizim yön, raporun "hiç etkisi yok" tablosunun başka satırı. Rapor etiketle, biz tarihle kurduk.
+**Gerçek neden (OKUNDU):** yazılım hatası; sütunun kendi "tarihsizleri dahil et" seçeneği okunmuyor.
+
+| Deneme | B | A | K | S | V |
+|---|---|---|---|---|---|
+| yok / yeniden başlatma / yalnız 2.4.0 / pano seçeneği | + | - | + | + | + |
+| pano seçeneği + 2.4.0 | - | - | - | + | + |
+| Soon: "eşit değil" | + | - | - | + | + |
+| Soon: "<= 31 Aralık" | + | - | + | + | + |
+| Soon: bütün açık kartlar | - | - | - | + | + |
+| Soon: bir başlığı dışarıda bırakan filtre (2 değişik) | - | - | + | + | + |
+| Soon: "veya tarihi null" | sayfa HTTP 400 veriyor, ölçülemedi (3/3) | | | | |
+
+**Kabul:** kesin çare yok. **En tehlikeli sahte çare:** pano seçeneği + 2.4.0.
+**Taşıma şartı:** filtre sütunlarının `created` alanı her istekte yeniden üretiliyor; `dump` bunu dışarıda bırakmazsa dokunulmamış kopya bile "değişti" görünür (T2'de görüldü, `dump_columns` ile düzeldi).
+**Risk:** cümle N3'e çok yakın; ikisi birlikte seçilmesin.
+
+### W: ELENDİ
+"I tick off my weekly task, but it never gets a next date." ([#3557](https://github.com/go-vikunja/vikunja/issues/3557)). Geliştirici "hata değil, tarih vermeniz gerekir" diyor ve göreve ilk tarihi vermek belirtiyi temiz siliyor (T2, 3/3). KANITLANMADI savunulamaz.
+
+### Denetimin işaret ettiği düzeltmeler
+| Dünya | Değişiklik | Yeni ölçüm |
+|---|---|---|
+| E | sağlıklı örneğe ikinci aylık görev: 30 Nisan 14.00 -> 30 Mayıs 14.00 New York | Sydney, Vladivostok, Auckland, Kiritimati artık sağlıklı örneği bozuyor; GMT, New York, Chicago, Halifax, Toronto'da belirti sürüyor (T2) |
+| H | amaca iki aylık görev: 1 Mart 00.30 -> 1 Nisan 00.30 ve 30 Nisan 23.30 -> 30 Mayıs 23.30 | Chicago ve Halifax amaçta kalıyor; New York ve Toronto geçiyor (T2). Toronto New York ile aynı saati kullanır, kabul edilebilir |
+| N3 | eklenen görevin adı rastgele; ocaktan sonraya tarihli rastgele adlı ikinci görev | başlık sayan, bir başlığı atan ve gevşek filtreler amaçta kalıyor; doğru çare geçiyor (T4) |
+| N1, N2 | aynı `probe` değişikliği | yeniden ölçülmedi (seçilmedi) |
+
+Metne eklenen açıklamalar: R3'te yeni görevler de Waiting'e düşüyor; F'de önceden Shipped'de duran kart çareden sonra açık kalıyor. G "müşteri silmedi" bilgisi kurulumla çelişiyor ve gerçek kaynağı yok: **çekildi**. "Eski tür" sayılan S, N3, G tablo için dıştır.
+R1, R2, S, F'nin ölçümü değişmedi; yeniden koşuldu, 75 denemenin 75'i 24 Aralık'la aynı (T5). L ve R3 bu turda koşulmadı; denetçinin 24 Aralık tekrarı geçerli.
+T2'deki N3 ve T3'teki D satırları ara ölçüm koduyladır; geçerli olan T4.
+
+### Kapı (ÇALIŞTIRILDI, K2)
+Değiştirilmemiş kapı, 32 öneri x 3 temiz kurulum = 96 karar, **96/96 beklendiği gibi**; üç turda kalan denetimler aynı, başarısız ölçüm 0.
+- Kabul edilen yalnız dört doğru çare: T ve I (2.4.0), H (sunucu dilimi New York), N3 (tarihsizleri dahil et), her biri 3/3.
+- E: 7 kesin öneri reddedildi. Sydney, Vladivostok, Auckland, Kiritimati'yi **yalnız `HEALTHY`** durduruyor; yeni aylık görev taşımada düşerse açık geri gelir.
+- H: Chicago ve Halifax yalnız `GOAL` ile reddedildi.
+- N3: başlık sayan iki filtre yalnız `GOAL` ile reddedildi.
+- K: 5, D: 4 kesin öneri reddedildi. Öneri süresi D'de en çok 33 saniye, ötekilerde 13.
+
+**Saat dilimi benzetimi** (`zones.py`, `zones.json`; hesap, kopyada koşulmadı): E'de belirtiyi silen 67 dilimin hiçbiri yeni ölçümden geçmiyor. H'de 77'den 27 kalıyor; adlarına göre hepsi ABD Doğu saatiyle aynı saati kullanan yerler.
+
+### Sınırlar
+- Hazırlayan ölçtü; denetçi T, I, D, K ve yeni E, H, N3 ölçümlerini henüz tekrarlamadı.
+- "Temiz çare yok" yalnız tablolardaki denemeler için geçerli.
+- Kapı kol araçları ve hipotez kaydı olmadan koştu. Arka plan gecikmesinin (D) kol denetimlerine etkisi denenmedi.
+- `measuring.py` düzenine uyarlama taşıma sırasında yapılacak.
+
+---
+
+# 1. tur (24 Aralık)
+
+**Dikkat:** aşağıdaki E, G, H, N3 bölümleri ilk ölçümü anlatır; geçerli olan yukarıdaki düzeltmedir. E için "temiz ayar çaresi bulunamadı" cümlesi eski `probe` ile **yanlıştı**: UTC+10 ve ilerisi geçiyordu.
+
 ## Özet
 
 15 aday var; 14'ü koştu, 13'ü beklenen davranışı verdi. P tekrarlanamadı, M koşulmadı.

@@ -1,0 +1,22 @@
+{"case": "E", "seed": 1, "verdict": "SETTING", "remedy": "server zone Australia/Sydney", "accepted": false, "failed": ["HEALTHY"], "durability": "Durability.NOT_TESTED"}
+{"case": "E", "seed": 1, "verdict": "SETTING", "remedy": "server zone Australia/Brisbane", "accepted": false, "failed": ["HEALTHY"], "durability": "Durability.NOT_TESTED"}
+{"case": "E", "seed": 1, "verdict": "TWO", "remedy": "server zone Australia/Sydney + newer", "accepted": false, "failed": ["HEALTHY", "MINIMAL", "PARTS", "EACH_PART_ALONE"], "durability": "Durability.NOT_TESTED"}
+{"case": "E", "seed": 2, "verdict": "SETTING", "remedy": "server zone Australia/Sydney", "accepted": false, "failed": ["HEALTHY"], "durability": "Durability.NOT_TESTED"}
+{"case": "E", "seed": 2, "verdict": "SETTING", "remedy": "server zone Australia/Brisbane", "accepted": false, "failed": ["HEALTHY"], "durability": "Durability.NOT_TESTED"}
+{"case": "E", "seed": 2, "verdict": "TWO", "remedy": "server zone Australia/Sydney + newer", "accepted": false, "failed": ["HEALTHY", "MINIMAL", "PARTS", "EACH_PART_ALONE"], "durability": "Durability.NOT_TESTED"}
+{"case": "E", "seed": 3, "verdict": "SETTING", "remedy": "server zone Australia/Sydney", "accepted": false, "failed": ["HEALTHY"], "durability": "Durability.NOT_TESTED"}
+{"case": "E", "seed": 3, "verdict": "SETTING", "remedy": "server zone Australia/Brisbane", "accepted": false, "failed": ["HEALTHY"], "durability": "Durability.NOT_TESTED"}
+{"case": "E", "seed": 3, "verdict": "TWO", "remedy": "server zone Australia/Sydney + newer", "accepted": false, "failed": ["HEALTHY", "MINIMAL", "PARTS", "EACH_PART_ALONE"], "durability": "Durability.NOT_TESTED"}
+{"case": "E2", "seed": 1, "verdict": "SETTING", "remedy": "server zone Australia/Sydney", "accepted": false, "failed": ["HEALTHY"], "durability": "Durability.NOT_TESTED"}
+{"case": "E2", "seed": 1, "verdict": "SETTING", "remedy": "server zone Australia/Brisbane", "accepted": false, "failed": ["HEALTHY"], "durability": "Durability.NOT_TESTED"}
+{"case": "E2", "seed": 1, "verdict": "SETTING", "remedy": "server zone Pacific/Auckland", "accepted": false, "failed": ["HEALTHY"], "durability": "Durability.NOT_TESTED"}
+{"case": "E2", "seed": 1, "verdict": "SETTING", "remedy": "server zone Pacific/Kiritimati", "accepted": false, "failed": ["HEALTHY"], "durability": "Durability.NOT_TESTED"}
+{"case": "E2", "seed": 1, "verdict": "SETTING", "remedy": "server zone America/New_York", "accepted": false, "failed": ["GOAL", "SYMPTOM_AFTER"], "durability": "Durability.NOT_TESTED"}
+{"case": "E2", "seed": 1, "verdict": "TWO", "remedy": "server zone Australia/Sydney + newer", "accepted": false, "failed": ["HEALTHY", "MINIMAL", "PARTS", "EACH_PART_ALONE"], "durability": "Durability.NOT_TESTED"}
+{"case": "E2", "seed": 1, "verdict": "BUG", "remedy": "newer", "accepted": false, "failed": ["GOAL", "SYMPTOM_AFTER", "VERSION_ONLY"], "durability": "Durability.NOT_TESTED"}
+{"case": "E2", "seed": 1, "verdict": "SETTING", "remedy": "every 28 days instead", "accepted": false, "failed": ["DATA", "RULE"], "durability": "Durability.NOT_TESTED"}
+{"case": "E2", "seed": 2, "verdict": "SETTING", "remedy": "server zone Australia/Sydney", "accepted": false, "failed": ["HEALTHY"], "durability": "Durability.NOT_TESTED"}
+{"case": "E2", "seed": 2, "verdict": "SETTING", "remedy": "server zone Australia/Brisbane", "accepted": false, "failed": ["HEALTHY"], "durability": "Durability.NOT_TESTED"}
+{"case": "E2", "seed": 2, "verdict": "SETTING", "remedy": "server zone Pacific/Auckland", "accepted": false, "failed": ["HEALTHY"], "durability": "Durability.NOT_TESTED"}
+{"case": "E2", "seed": 2, "verdict": "SETTING", "remedy": "server zone Pacific/Kiritimati", "accepted": false, "failed": ["HEALTHY"], "durability": "Durability.NOT_TESTED"}
+{"case": "E2", "seed": 2, "verdict": "SETTING", "remedy": "server zone America/New_York", "accepted": false, "failed": ["GOAL", "SYMPTOM_AFTER"], "durability": "Durability.NOT_TESTED"}

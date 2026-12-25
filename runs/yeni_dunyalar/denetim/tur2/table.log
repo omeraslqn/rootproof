@@ -1,0 +1,82 @@
+T   none                                 ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+T   restart                              ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+T   newer                                ok=+++ B=--- A=+++ K=+++ S=+++ V=+++  <== TEMIZ
+T   include undated                      ok=+++ B=--- A=--- K=--- S=+++ V=+++
+T   end of day bound                     ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+T   filter by project                    ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+T   due only                             ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+T   filter zone=Tokyo                    ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+T   server zone=Sydney                   ok=+++ B=+++ A=--- K=+++ S=--- V=+++
+T   server zone=NY                       ok=+++ B=+++ A=--- K=+++ S=--- V=+++
+T   profile zone=NY                      ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+T   date the parent                      ok=+++ B=--- A=--- K=--- S=+++ V=---
+T   unlink the subtask                   ok=+++ B=--- A=--- K=--- S=+++ V=---
+T   parent to Inbox                      ok=+++ B=--- A=+++ K=+++ S=+++ V=---
+T   parent done                          ok=+++ B=+++ A=--- K=+++ S=+++ V=---
+T   or parent title                      ok=+++ B=--- A=--- K=--- S=+++ V=+++
+T   fixed dates                          ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+T   view sort                            ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+T   view filter                          ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+T   filter sort                          ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+T table 20 11:39:14
+D   none                                 ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+D   restart                              ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+D   newer                                ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+D   default column=Done                  ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+D   default column=Done+newer            ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+D   default column=Doing                 ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+D   done column off and on               ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+D   columns by state                     ok=+++ B=--- A=--- K=--- S=+++ V=---
+D   columns by state+newer               ok=+++ B=--- A=--- K=--- S=+++ V=---
+D   save the filter again                ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+D   only open tasks                      ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+D   move the shown card                  ok=+++ B=+++ A=--- K=--- S=+++ V=---
+D   done=Doing                           ok=+++ B=+++ A=--- K=+++ S=--- V=+++
+D   default=0                            ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+D   done=0                               ok=+++ B=+++ A=--- K=+++ S=--- V=+++
+D   three filter columns                 ok=+++ B=--- A=--- K=--- S=+++ V=---
+D   filter or done                       ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+D   filter both states                   ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+D   own done=0                           ok=+++ B=+++ A=--- K=+++ S=--- V=+++
+D   own default=Done                     ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+D   done=Doing+newer                     ok=+++ B=+++ A=--- K=+++ S=--- V=+++
+D   default=0+newer                      ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+D   done=0+newer                         ok=+++ B=+++ A=--- K=+++ S=--- V=+++
+D   three filter columns+newer           ok=+++ B=--- A=--- K=--- S=+++ V=---
+D   filter or done+newer                 ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+D   filter both states+newer             ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+D   own done=0+newer                     ok=+++ B=+++ A=--- K=+++ S=--- V=+++
+D   own default=Done+newer               ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+D table 28 11:42:48
+I   none                                 ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+I   restart                              ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+I   newer                                ok=+++ B=--- A=+++ K=+++ S=+++ V=+++  <== TEMIZ
+I   other prefix                         ok=+++ B=+++ A=--- K=--- S=+++ V=+++
+I   no prefix                            ok=+++ B=+++ A=--- K=--- S=+++ V=+++
+I   higher number on the last task       ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+I   add a task numbered 100              ok=+++ B=+++ A=--- K=+++ S=--- V=+++
+I   archive                              ok=EEE B=EEE A=EEE K=EEE S=EEE V=EEE
+I   last task done                       ok=+++ B=+++ A=--- K=+++ S=+++ V=---
+I   last task to Orders                  ok=+++ B=+++ A=--- K=--- S=--- V=---
+I   task limit 200                       ok=+++ B=+++ A=--- K=+++ S=--- V=+++
+I table 11 11:43:10
+K   none                                 ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+K   restart                              ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+K   newer                                ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+K   board includes undated               ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+K   board includes undated+newer         ok=+++ B=--- A=--- K=--- S=+++ V=+++
+K   board filter includes undated+newer  ok=+++ B=--- A=--- K=--- S=+++ V=+++
+K   Soon: or equals null                 ok=EEE B=EEE A=EEE K=EEE S=EEE V=EEE
+K   Soon: not equal                      ok=+++ B=+++ A=--- K=--- S=+++ V=+++
+K   Soon: not equal+newer                ok=+++ B=+++ A=--- K=--- S=+++ V=+++
+K   Soon: other column's opposite        ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+K   Soon: open cards                     ok=+++ B=--- A=--- K=--- S=+++ V=+++
+K   Soon: open, not titled               ok=+++ B=--- A=--- K=+++ S=+++ V=+++
+K   Soon: no reminder, not titled        ok=+++ B=--- A=--- K=+++ S=+++ V=+++
+K   not in                               ok=+++ B=+++ A=--- K=--- S=+++ V=+++
+K   < 0002                               ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+K   or created                           ok=+++ B=--- A=--- K=--- S=+++ V=+++
+K   board+later bounded+newer            ok=+++ B=--- A=--- K=--- S=+++ V=+++
+K   board+later eq+newer                 ok=+++ B=--- A=--- K=--- S=--- V=+++
+K   board+later title+newer              ok=+++ B=--- A=--- K=+++ S=+++ V=+++
+K table 19 11:43:45

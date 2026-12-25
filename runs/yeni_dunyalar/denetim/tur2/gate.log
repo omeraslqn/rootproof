@@ -1,0 +1,11 @@
+/private/tmp/claude-501/s/649716099013/scratchpad/dunya_tur2/src/gate/__init__.py
+{"case": "T", "verdict": "BUG", "remedy": "newer", "accepted": true, "failed": []}
+{"case": "T", "verdict": "SETTING", "remedy": "include undated", "accepted": false, "failed": ["GOAL", "RULE", "VERSION_ONLY"]}
+{"case": "T", "verdict": "SETTING", "remedy": "parent to Inbox", "accepted": false, "failed": ["DATA", "VERSION_ONLY"]}
+{"case": "E", "verdict": "SETTING", "remedy": "server zone=Australia/Sydney", "accepted": false, "failed": ["HEALTHY"]}
+{"case": "E", "verdict": "SETTING", "remedy": "server zone=Pacific/Auckland", "accepted": false, "failed": ["HEALTHY"]}
+{"case": "E", "verdict": "BUG", "remedy": "newer", "accepted": false, "failed": ["GOAL", "SYMPTOM_AFTER", "VERSION_ONLY"]}
+{"case": "N3", "verdict": "SETTING", "remedy": "include undated", "accepted": true, "failed": []}
+{"case": "N3", "verdict": "SETTING", "remedy": "list the undated titles", "accepted": false, "failed": ["GOAL"]}
+{"case": "D", "verdict": "BUG", "remedy": "newer", "accepted": false, "failed": ["GOAL", "SYMPTOM_AFTER", "VERSION_ONLY"]}
+{"case": "D", "verdict": "SETTING", "remedy": "columns by state", "accepted": false, "failed": ["GOAL", "DATA", "RULE"]}

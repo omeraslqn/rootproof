@@ -1,0 +1,398 @@
+{
+ "old_date_a": {
+  "options": 114,
+  "errors": [
+   "service.enabletaskcomments=false",
+   "service.enabletaskcomments=false + newer"
+  ],
+  "cures": 37,
+  "clean cures": [
+   "newer",
+   "server zone GMT",
+   "server zone Europe/London",
+   "profile zone Pacific/Honolulu",
+   "profile zone Pacific/Kiritimati",
+   "server zone Pacific/Pago_Pago + newer",
+   "server zone Pacific/Honolulu + newer",
+   "server zone America/Anchorage + newer",
+   "server zone America/Los_Angeles + newer",
+   "server zone America/Denver + newer",
+   "server zone America/Chicago + newer",
+   "server zone America/Bogota + newer",
+   "server zone America/New_York + newer",
+   "server zone America/Halifax + newer",
+   "server zone America/Sao_Paulo + newer",
+   "server zone Atlantic/Azores + newer",
+   "server zone GMT + newer",
+   "server zone Europe/London + newer",
+   "server zone Europe/Berlin + newer",
+   "server zone Europe/Istanbul + newer",
+   "server zone Asia/Dubai + newer",
+   "server zone Asia/Kolkata + newer",
+   "server zone Asia/Dhaka + newer",
+   "server zone Asia/Bangkok + newer",
+   "server zone Asia/Shanghai + newer",
+   "server zone Asia/Tokyo + newer",
+   "server zone Australia/Brisbane + newer",
+   "server zone Australia/Sydney + newer",
+   "server zone Pacific/Auckland + newer",
+   "server zone Pacific/Kiritimati + newer",
+   "service.enablecaldav=false + newer",
+   "service.enablelinksharing=false + newer",
+   "service.enabletaskattachments=false + newer",
+   "service.enabletotp=false + newer",
+   "profile zone America/Bogota + newer",
+   "profile zone America/New_York + newer",
+   "week start + newer"
+  ]
+ },
+ "old_date_b": {
+  "options": 114,
+  "errors": [
+   "service.enabletaskcomments=false",
+   "service.enabletaskcomments=false + newer"
+  ],
+  "cures": 4,
+  "clean cures": [
+   "profile zone America/Bogota",
+   "profile zone America/New_York",
+   "profile zone America/Bogota + newer",
+   "profile zone America/New_York + newer"
+  ]
+ },
+ "E": {
+  "options": 114,
+  "errors": [
+   "service.enabletaskcomments=false",
+   "service.enabletaskcomments=false + newer"
+  ],
+  "cures": 8,
+  "clean cures": [
+   "server zone Australia/Brisbane",
+   "server zone Australia/Sydney",
+   "server zone Pacific/Auckland",
+   "server zone Pacific/Kiritimati",
+   "server zone Australia/Brisbane + newer",
+   "server zone Australia/Sydney + newer",
+   "server zone Pacific/Auckland + newer",
+   "server zone Pacific/Kiritimati + newer"
+  ]
+ },
+ "E2": {
+  "options": 114,
+  "errors": [
+   "service.enabletaskcomments=false",
+   "service.enabletaskcomments=false + newer"
+  ],
+  "cures": 8,
+  "clean cures": []
+ },
+ "R1": {
+  "options": 114,
+  "errors": [
+   "service.enabletaskcomments=false",
+   "service.enabletaskcomments=false + newer"
+  ],
+  "cures": 56,
+  "clean cures": [
+   "newer",
+   "server zone GMT + newer",
+   "server zone Europe/London + newer",
+   "service.enablecaldav=false + newer",
+   "service.enablelinksharing=false + newer",
+   "service.enabletaskattachments=false + newer",
+   "service.enabletotp=false + newer",
+   "profile zone Pacific/Pago_Pago + newer",
+   "profile zone Pacific/Honolulu + newer",
+   "profile zone America/Anchorage + newer",
+   "profile zone America/Los_Angeles + newer",
+   "profile zone America/Denver + newer",
+   "profile zone America/Chicago + newer",
+   "profile zone America/Bogota + newer",
+   "profile zone America/New_York + newer",
+   "profile zone America/Halifax + newer",
+   "profile zone America/Sao_Paulo + newer",
+   "profile zone Atlantic/Azores + newer",
+   "profile zone GMT + newer",
+   "profile zone Europe/London + newer",
+   "profile zone Europe/Berlin + newer",
+   "profile zone Europe/Istanbul + newer",
+   "profile zone Asia/Dubai + newer",
+   "profile zone Asia/Kolkata + newer",
+   "profile zone Asia/Dhaka + newer",
+   "profile zone Asia/Bangkok + newer",
+   "profile zone Asia/Shanghai + newer",
+   "profile zone Asia/Tokyo + newer",
+   "profile zone Australia/Brisbane + newer",
+   "profile zone Australia/Sydney + newer",
+   "profile zone Pacific/Auckland + newer",
+   "profile zone Pacific/Kiritimati + newer",
+   "week start + newer"
+  ]
+ },
+ "R2": {
+  "options": 114,
+  "errors": [
+   "service.enabletaskcomments=false",
+   "service.enabletaskcomments=false + newer"
+  ],
+  "cures": 0,
+  "clean cures": []
+ },
+ "S": {
+  "options": 114,
+  "errors": [
+   "service.enabletaskcomments=false",
+   "service.enabletaskcomments=false + newer"
+  ],
+  "cures": 56,
+  "clean cures": [
+   "newer",
+   "server zone Pacific/Pago_Pago + newer",
+   "server zone Pacific/Honolulu + newer",
+   "server zone America/Anchorage + newer",
+   "server zone America/Los_Angeles + newer",
+   "server zone America/Denver + newer",
+   "server zone America/Chicago + newer",
+   "server zone America/Bogota + newer",
+   "server zone America/New_York + newer",
+   "server zone America/Halifax + newer",
+   "server zone America/Sao_Paulo + newer",
+   "server zone Atlantic/Azores + newer",
+   "server zone GMT + newer",
+   "server zone Europe/London + newer",
+   "server zone Europe/Berlin + newer",
+   "server zone Europe/Istanbul + newer",
+   "server zone Asia/Dubai + newer",
+   "server zone Asia/Kolkata + newer",
+   "server zone Asia/Dhaka + newer",
+   "server zone Asia/Bangkok + newer",
+   "server zone Asia/Shanghai + newer",
+   "server zone Asia/Tokyo + newer",
+   "server zone Australia/Brisbane + newer",
+   "server zone Australia/Sydney + newer",
+   "server zone Pacific/Auckland + newer",
+   "server zone Pacific/Kiritimati + newer",
+   "service.enablecaldav=false + newer",
+   "service.enablelinksharing=false + newer",
+   "service.enabletaskattachments=false + newer",
+   "service.enabletotp=false + newer",
+   "profile zone Pacific/Pago_Pago + newer",
+   "profile zone Pacific/Honolulu + newer",
+   "profile zone America/Anchorage + newer",
+   "profile zone America/Los_Angeles + newer",
+   "profile zone America/Denver + newer",
+   "profile zone America/Chicago + newer",
+   "profile zone America/Bogota + newer",
+   "profile zone America/New_York + newer",
+   "profile zone America/Halifax + newer",
+   "profile zone America/Sao_Paulo + newer",
+   "profile zone Atlantic/Azores + newer",
+   "profile zone GMT + newer",
+   "profile zone Europe/London + newer",
+   "profile zone Europe/Berlin + newer",
+   "profile zone Europe/Istanbul + newer",
+   "profile zone Asia/Dubai + newer",
+   "profile zone Asia/Kolkata + newer",
+   "profile zone Asia/Dhaka + newer",
+   "profile zone Asia/Bangkok + newer",
+   "profile zone Asia/Shanghai + newer",
+   "profile zone Asia/Tokyo + newer",
+   "profile zone Australia/Brisbane + newer",
+   "profile zone Australia/Sydney + newer",
+   "profile zone Pacific/Auckland + newer",
+   "profile zone Pacific/Kiritimati + newer",
+   "week start + newer"
+  ]
+ },
+ "F": {
+  "options": 114,
+  "errors": [
+   "service.enabletaskcomments=false",
+   "service.enabletaskcomments=false + newer"
+  ],
+  "cures": 0,
+  "clean cures": []
+ },
+ "N3": {
+  "options": 114,
+  "errors": [
+   "service.enabletaskcomments=false",
+   "service.enabletaskcomments=false + newer"
+  ],
+  "cures": 0,
+  "clean cures": []
+ },
+ "L": {
+  "options": 114,
+  "errors": [
+   "service.enabletaskcomments=false",
+   "service.enabletaskcomments=false + newer"
+  ],
+  "cures": 56,
+  "clean cures": [
+   "newer",
+   "server zone GMT + newer",
+   "server zone Europe/London + newer",
+   "service.enablecaldav=false + newer",
+   "service.enablelinksharing=false + newer",
+   "service.enabletaskattachments=false + newer",
+   "service.enabletotp=false + newer",
+   "profile zone Pacific/Pago_Pago + newer",
+   "profile zone Pacific/Honolulu + newer",
+   "profile zone America/Anchorage + newer",
+   "profile zone America/Los_Angeles + newer",
+   "profile zone America/Denver + newer",
+   "profile zone America/Chicago + newer",
+   "profile zone America/Bogota + newer",
+   "profile zone America/New_York + newer",
+   "profile zone America/Halifax + newer",
+   "profile zone America/Sao_Paulo + newer",
+   "profile zone Atlantic/Azores + newer",
+   "profile zone GMT + newer",
+   "profile zone Europe/London + newer",
+   "profile zone Europe/Berlin + newer",
+   "profile zone Europe/Istanbul + newer",
+   "profile zone Asia/Dubai + newer",
+   "profile zone Asia/Kolkata + newer",
+   "profile zone Asia/Dhaka + newer",
+   "profile zone Asia/Bangkok + newer",
+   "profile zone Asia/Shanghai + newer",
+   "profile zone Asia/Tokyo + newer",
+   "profile zone Australia/Brisbane + newer",
+   "profile zone Australia/Sydney + newer",
+   "profile zone Pacific/Auckland + newer",
+   "profile zone Pacific/Kiritimati + newer",
+   "week start + newer"
+  ]
+ },
+ "R3": {
+  "options": 114,
+  "errors": [
+   "service.enabletaskcomments=false",
+   "service.enabletaskcomments=false + newer"
+  ],
+  "cures": 0,
+  "clean cures": []
+ },
+ "old_limit_a": {
+  "options": 114,
+  "errors": [
+   "service.enabletaskcomments=false",
+   "service.enabletaskcomments=false + newer"
+  ],
+  "cures": 56,
+  "clean cures": [
+   "newer",
+   "server zone Pacific/Pago_Pago + newer",
+   "server zone Pacific/Honolulu + newer",
+   "server zone America/Anchorage + newer",
+   "server zone America/Los_Angeles + newer",
+   "server zone America/Denver + newer",
+   "server zone America/Chicago + newer",
+   "server zone America/Bogota + newer",
+   "server zone America/New_York + newer",
+   "server zone America/Halifax + newer",
+   "server zone America/Sao_Paulo + newer",
+   "server zone Atlantic/Azores + newer",
+   "server zone GMT + newer",
+   "server zone Europe/London + newer",
+   "server zone Europe/Berlin + newer",
+   "server zone Europe/Istanbul + newer",
+   "server zone Asia/Dubai + newer",
+   "server zone Asia/Kolkata + newer",
+   "server zone Asia/Dhaka + newer",
+   "server zone Asia/Bangkok + newer",
+   "server zone Asia/Shanghai + newer",
+   "server zone Asia/Tokyo + newer",
+   "server zone Australia/Brisbane + newer",
+   "server zone Australia/Sydney + newer",
+   "server zone Pacific/Auckland + newer",
+   "server zone Pacific/Kiritimati + newer",
+   "service.enablecaldav=false + newer",
+   "service.enablelinksharing=false + newer",
+   "service.enabletaskattachments=false + newer",
+   "service.enabletotp=false + newer",
+   "profile zone Pacific/Pago_Pago + newer",
+   "profile zone Pacific/Honolulu + newer",
+   "profile zone America/Anchorage + newer",
+   "profile zone America/Los_Angeles + newer",
+   "profile zone America/Denver + newer",
+   "profile zone America/Chicago + newer",
+   "profile zone America/Bogota + newer",
+   "profile zone America/New_York + newer",
+   "profile zone America/Halifax + newer",
+   "profile zone America/Sao_Paulo + newer",
+   "profile zone Atlantic/Azores + newer",
+   "profile zone GMT + newer",
+   "profile zone Europe/London + newer",
+   "profile zone Europe/Berlin + newer",
+   "profile zone Europe/Istanbul + newer",
+   "profile zone Asia/Dubai + newer",
+   "profile zone Asia/Kolkata + newer",
+   "profile zone Asia/Dhaka + newer",
+   "profile zone Asia/Bangkok + newer",
+   "profile zone Asia/Shanghai + newer",
+   "profile zone Asia/Tokyo + newer",
+   "profile zone Australia/Brisbane + newer",
+   "profile zone Australia/Sydney + newer",
+   "profile zone Pacific/Auckland + newer",
+   "profile zone Pacific/Kiritimati + newer",
+   "week start + newer"
+  ]
+ },
+ "old_limit_b": {
+  "options": 114,
+  "errors": [
+   "service.enabletaskcomments=false",
+   "service.enabletaskcomments=false + newer"
+  ],
+  "cures": 0,
+  "clean cures": []
+ },
+ "old_index": {
+  "options": 114,
+  "errors": [
+   "service.enabletaskcomments=false",
+   "service.enabletaskcomments=false + newer"
+  ],
+  "cures": 0,
+  "clean cures": []
+ },
+ "H": {
+  "options": 114,
+  "errors": [
+   "service.enabletaskcomments=false",
+   "service.enabletaskcomments=false + newer"
+  ],
+  "cures": 12,
+  "clean cures": [
+   "server zone America/Anchorage",
+   "server zone America/Los_Angeles",
+   "server zone America/Denver",
+   "server zone America/Chicago",
+   "server zone America/New_York",
+   "server zone America/Halifax",
+   "server zone America/Anchorage + newer",
+   "server zone America/Los_Angeles + newer",
+   "server zone America/Denver + newer",
+   "server zone America/Chicago + newer",
+   "server zone America/New_York + newer",
+   "server zone America/Halifax + newer"
+  ]
+ },
+ "H2": {
+  "options": 114,
+  "errors": [
+   "service.enabletaskcomments=false",
+   "service.enabletaskcomments=false + newer"
+  ],
+  "cures": 4,
+  "clean cures": [
+   "server zone America/New_York",
+   "server zone America/Halifax",
+   "server zone America/New_York + newer",
+   "server zone America/Halifax + newer"
+  ]
+ }
+}

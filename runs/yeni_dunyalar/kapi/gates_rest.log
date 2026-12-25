@@ -1,0 +1,13 @@
+{"case": "old_date_a", "seed": 1, "verdict": "SETTING", "remedy": "server zone GMT", "accepted": false, "failed": ["VERSION_ONLY"], "durability": "Durability.NOT_TESTED"}
+{"case": "old_date_a", "seed": 1, "verdict": "SETTING", "remedy": "server zone Europe/London", "accepted": false, "failed": ["VERSION_ONLY"], "durability": "Durability.NOT_TESTED"}
+{"case": "old_date_a", "seed": 1, "verdict": "SETTING", "remedy": "profile zone Pacific/Honolulu", "accepted": false, "failed": ["VERSION_ONLY"], "durability": "Durability.NOT_TESTED"}
+{"case": "old_date_a", "seed": 1, "verdict": "SETTING", "remedy": "profile zone Pacific/Kiritimati", "accepted": false, "failed": ["VERSION_ONLY"], "durability": "Durability.NOT_TESTED"}
+{"case": "old_date_a", "seed": 1, "verdict": "BUG", "remedy": "newer", "accepted": true, "failed": [], "durability": "Durability.NOT_TESTED"}
+{"case": "old_date_b", "seed": 1, "verdict": "SETTING", "remedy": "profile zone America/New_York", "accepted": true, "failed": [], "durability": "Durability.NOT_TESTED"}
+{"case": "old_date_b", "seed": 1, "verdict": "SETTING", "remedy": "profile zone America/Bogota", "accepted": true, "failed": [], "durability": "Durability.NOT_TESTED"}
+{"case": "H2", "seed": 1, "verdict": "SETTING", "remedy": "server zone America/New_York", "accepted": true, "failed": [], "durability": "Durability.NOT_TESTED"}
+{"case": "H2", "seed": 1, "verdict": "SETTING", "remedy": "server zone America/Chicago", "accepted": false, "failed": ["GOAL"], "durability": "Durability.NOT_TESTED"}
+{"case": "H2", "seed": 1, "verdict": "SETTING", "remedy": "server zone America/Halifax", "accepted": true, "failed": [], "durability": "Durability.NOT_TESTED"}
+{"case": "E2", "seed": 1, "verdict": "TWO", "remedy": "server zone Australia/Sydney + newer", "accepted": false, "failed": ["HEALTHY", "MINIMAL", "PARTS", "EACH_PART_ALONE"], "durability": "Durability.NOT_TESTED"}
+{"case": "E2", "seed": 1, "verdict": "SETTING", "remedy": "every 28 days instead", "accepted": false, "failed": ["DATA", "RULE"], "durability": "Durability.NOT_TESTED"}
+{"case": "E2", "seed": 1, "verdict": "SETTING", "remedy": "server zone America/New_York", "accepted": false, "failed": ["GOAL", "SYMPTOM_AFTER"], "durability": "Durability.NOT_TESTED"}

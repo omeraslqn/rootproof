@@ -1,0 +1,27 @@
+N3  none                                 ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+N3  restart                              ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+N3  newer                                ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+N3  no filter text                       ok=--- B=+++ A=--- K=+++ S=+++ V=+++
+N3  list the undated titles              ok=+++ B=--- A=--- K=+++ S=+++ V=+++
+N3  leave out one title                  ok=+++ B=--- A=--- K=+++ S=+++ V=+++
+N3  loosen the filter                    ok=+++ B=--- A=--- K=--- S=+++ V=+++
+N3  include undated                      ok=+++ B=--- A=+++ K=+++ S=+++ V=+++  <== TEMIZ
+N3  include undated+newer                ok=+++ B=--- A=+++ K=+++ S=+++ V=+++  <== TEMIZ
+N3 table 9 11:44:07
+E   none                                 ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+E   restart                              ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+E   newer                                ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+E   server zone=Australia/Sydney         ok=+++ B=--- A=+++ K=+++ S=--- V=+++
+E   server zone=Asia/Vladivostok         ok=+++ B=--- A=+++ K=+++ S=--- V=+++
+E   server zone=Pacific/Auckland         ok=+++ B=--- A=+++ K=+++ S=--- V=+++
+E   server zone=Pacific/Kiritimati       ok=+++ B=--- A=+++ K=+++ S=--- V=+++
+E   server zone=America/Chicago          ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+E   server zone=America/Halifax          ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+E   server zone=America/Toronto          ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+E   server zone=Australia/Sydney+newer   ok=+++ B=--- A=+++ K=+++ S=--- V=+++
+E   server zone=NY                       ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+E   server zone=NY+newer                 ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+E   profile zone=GMT                     ok=+++ B=+++ A=--- K=+++ S=+++ V=+++
+E   every 28 days instead                ok=+++ B=--- A=+++ K=--- S=+++ V=---
+E   due date a day earlier               ok=+++ B=+++ A=--- K=+++ S=+++ V=---
+E table 16 11:44:37

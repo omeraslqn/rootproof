@@ -1,0 +1,5 @@
+/Users/user/devpost/.venv/bin/python tur2.py /private/tmp/claude-501/s/649716099013/scratchpad/dunya_tur2 solve T I D K > solve.log 2>&1
+/Users/user/devpost/.venv/bin/python tur2.py /private/tmp/claude-501/s/649716099013/scratchpad/dunya_tur2 table T D I K > table.log 2>&1
+/Users/user/devpost/.venv/bin/python tur2.py /private/tmp/claude-501/s/649716099013/scratchpad/dunya_tur2 gate 'T|BUG|newer|include undated' 'T|SETTING|include undated' 'T|SETTING|parent to Inbox' 'D|BUG|newer|default column=Done' 'D|SETTING|columns by state' 'D|SETTING|three filter columns' 'D|TWO|default column=Done+newer' 'E|SETTING|server zone=Australia/Sydney' 'E|SETTING|server zone=Pacific/Auckland' 'E|BUG|newer|server zone=NY' 'N3|SETTING|include undated' 'N3|SETTING|list the undated titles' 'H|SETTING|server zone=NY' 'H|SETTING|server zone=America/Halifax' 'I|BUG|newer|other prefix' > gate.log 2>&1
+/Users/user/devpost/.venv/bin/python tur2.py /private/tmp/claude-501/s/649716099013/scratchpad/dunya_tur2 sweep T K I D > sweep.log 2>&1
+/Users/user/devpost/.venv/bin/python tur2.py /private/tmp/claude-501/s/649716099013/scratchpad/dunya_tur2 table E N3 H > table2.log 2>&1

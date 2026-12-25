@@ -1,0 +1,3 @@
+defect in both versions, one example measured: MISCONFIGURATION with the compensating setting -> accepted=True failed=[]
+defect in both versions, second example measured: MISCONFIGURATION with the compensating setting -> accepted=False failed=['HEALTHY']
+defect fixed in the newer version, one example measured: MISCONFIGURATION with the compensating setting -> accepted=False failed=['VERSION_ONLY']

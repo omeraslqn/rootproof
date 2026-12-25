@@ -1,0 +1,6922 @@
+{
+ "D": {
+  "none": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "done": true,
+      "first": 7,
+      "mid": 8,
+      "end": 8,
+      "way": true
+     },
+     "keeps": {
+      "ok": true
+     },
+     "h": {
+      "ok": true,
+      "own": true
+     },
+     "cols": {
+      "To-Do": 7,
+      "Doing": 8,
+      "Done": 9
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "done": true,
+      "first": 7,
+      "mid": 8,
+      "end": 8,
+      "way": true
+     },
+     "keeps": {
+      "ok": true
+     },
+     "h": {
+      "ok": true,
+      "own": true
+     },
+     "cols": {
+      "To-Do": 7,
+      "Doing": 8,
+      "Done": 9
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "done": true,
+      "first": 7,
+      "mid": 8,
+      "end": 8,
+      "way": true
+     },
+     "keeps": {
+      "ok": true
+     },
+     "h": {
+      "ok": true,
+      "own": true
+     },
+     "cols": {
+      "To-Do": 7,
+      "Doing": 8,
+      "Done": 9
+     }
+    }
+   }
+  ],
+  "restart": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "done": true,
+      "first": 7,
+      "mid": 8,
+      "end": 8,
+      "way": true
+     },
+     "keeps": {
+      "ok": true
+     },
+     "h": {
+      "ok": true,
+      "own": true
+     },
+     "cols": {
+      "To-Do": 7,
+      "Doing": 8,
+      "Done": 9
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "done": true,
+      "first": 7,
+      "mid": 8,
+      "end": 8,
+      "way": true
+     },
+     "keeps": {
+      "ok": true
+     },
+     "h": {
+      "ok": true,
+      "own": true
+     },
+     "cols": {
+      "To-Do": 7,
+      "Doing": 8,
+      "Done": 9
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "done": true,
+      "first": 7,
+      "mid": 8,
+      "end": 8,
+      "way": true
+     },
+     "keeps": {
+      "ok": true
+     },
+     "h": {
+      "ok": true,
+      "own": true
+     },
+     "cols": {
+      "To-Do": 7,
+      "Doing": 8,
+      "Done": 9
+     }
+    }
+   }
+  ],
+  "newer": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "done": true,
+      "first": 7,
+      "mid": 8,
+      "end": 8,
+      "way": true
+     },
+     "keeps": {
+      "ok": true
+     },
+     "h": {
+      "ok": true,
+      "own": true
+     },
+     "cols": {
+      "To-Do": 7,
+      "Doing": 8,
+      "Done": 9
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "done": true,
+      "first": 7,
+      "mid": 8,
+      "end": 8,
+      "way": true
+     },
+     "keeps": {
+      "ok": true
+     },
+     "h": {
+      "ok": true,
+      "own": true
+     },
+     "cols": {
+      "To-Do": 7,
+      "Doing": 8,
+      "Done": 9
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "done": true,
+      "first": 7,
+      "mid": 8,
+      "end": 8,
+      "way": true
+     },
+     "keeps": {
+      "ok": true
+     },
+     "h": {
+      "ok": true,
+      "own": true
+     },
+     "cols": {
+      "To-Do": 7,
+      "Doing": 8,
+      "Done": 9
+     }
+    }
+   }
+  ],
+  "default column=Done": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[-2].view[12].default_bucket_id": [
+      7,
+      9
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "done": true,
+      "first": 9,
+      "mid": 8,
+      "end": 8,
+      "way": false
+     },
+     "keeps": {
+      "ok": true
+     },
+     "h": {
+      "ok": true,
+      "own": true
+     },
+     "cols": {
+      "To-Do": 7,
+      "Doing": 8,
+      "Done": 9
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[-2].view[12].default_bucket_id": [
+      7,
+      9
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "done": true,
+      "first": 9,
+      "mid": 8,
+      "end": 8,
+      "way": false
+     },
+     "keeps": {
+      "ok": true
+     },
+     "h": {
+      "ok": true,
+      "own": true
+     },
+     "cols": {
+      "To-Do": 7,
+      "Doing": 8,
+      "Done": 9
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[-2].view[12].default_bucket_id": [
+      7,
+      9
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "done": true,
+      "first": 9,
+      "mid": 8,
+      "end": 8,
+      "way": false
+     },
+     "keeps": {
+      "ok": true
+     },
+     "h": {
+      "ok": true,
+      "own": true
+     },
+     "cols": {
+      "To-Do": 7,
+      "Doing": 8,
+      "Done": 9
+     }
+    }
+   }
+  ],
+  "default column=Done+newer": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[-2].view[12].default_bucket_id": [
+      7,
+      9
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "done": true,
+      "first": 9,
+      "mid": 8,
+      "end": 8,
+      "way": false
+     },
+     "keeps": {
+      "ok": true
+     },
+     "h": {
+      "ok": true,
+      "own": true
+     },
+     "cols": {
+      "To-Do": 7,
+      "Doing": 8,
+      "Done": 9
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[-2].view[12].default_bucket_id": [
+      7,
+      9
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "done": true,
+      "first": 9,
+      "mid": 8,
+      "end": 8,
+      "way": false
+     },
+     "keeps": {
+      "ok": true
+     },
+     "h": {
+      "ok": true,
+      "own": true
+     },
+     "cols": {
+      "To-Do": 7,
+      "Doing": 8,
+      "Done": 9
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[-2].view[12].default_bucket_id": [
+      7,
+      9
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "done": true,
+      "first": 9,
+      "mid": 8,
+      "end": 8,
+      "way": false
+     },
+     "keeps": {
+      "ok": true
+     },
+     "h": {
+      "ok": true,
+      "own": true
+     },
+     "cols": {
+      "To-Do": 7,
+      "Doing": 8,
+      "Done": 9
+     }
+    }
+   }
+  ],
+  "default column=Doing": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[-2].view[12].default_bucket_id": [
+      7,
+      8
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "done": true,
+      "first": 8,
+      "mid": 8,
+      "end": 8,
+      "way": false
+     },
+     "keeps": {
+      "ok": true
+     },
+     "h": {
+      "ok": true,
+      "own": true
+     },
+     "cols": {
+      "To-Do": 7,
+      "Doing": 8,
+      "Done": 9
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[-2].view[12].default_bucket_id": [
+      7,
+      8
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "done": true,
+      "first": 8,
+      "mid": 8,
+      "end": 8,
+      "way": false
+     },
+     "keeps": {
+      "ok": true
+     },
+     "h": {
+      "ok": true,
+      "own": true
+     },
+     "cols": {
+      "To-Do": 7,
+      "Doing": 8,
+      "Done": 9
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[-2].view[12].default_bucket_id": [
+      7,
+      8
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "done": true,
+      "first": 8,
+      "mid": 8,
+      "end": 8,
+      "way": false
+     },
+     "keeps": {
+      "ok": true
+     },
+     "h": {
+      "ok": true,
+      "own": true
+     },
+     "cols": {
+      "To-Do": 7,
+      "Doing": 8,
+      "Done": 9
+     }
+    }
+   }
+  ],
+  "done column off and on": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "done": true,
+      "first": 7,
+      "mid": 8,
+      "end": 8,
+      "way": true
+     },
+     "keeps": {
+      "ok": true
+     },
+     "h": {
+      "ok": true,
+      "own": true
+     },
+     "cols": {
+      "To-Do": 7,
+      "Doing": 8,
+      "Done": 9
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "done": true,
+      "first": 7,
+      "mid": 8,
+      "end": 8,
+      "way": true
+     },
+     "keeps": {
+      "ok": true
+     },
+     "h": {
+      "ok": true,
+      "own": true
+     },
+     "cols": {
+      "To-Do": 7,
+      "Doing": 8,
+      "Done": 9
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "done": true,
+      "first": 7,
+      "mid": 8,
+      "end": 8,
+      "way": true
+     },
+     "keeps": {
+      "ok": true
+     },
+     "h": {
+      "ok": true,
+      "own": true
+     },
+     "cols": {
+      "To-Do": 7,
+      "Doing": 8,
+      "Done": 9
+     }
+    }
+   }
+  ],
+  "columns by state": [
+   {
+    "ok": true,
+    "content": {
+     "project[-2].view[12].column[7].title": [
+      "To-Do",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].title": [
+      "Doing",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].title": [
+      "Done",
+      "<absent>"
+     ]
+    },
+    "undeclared": {
+     "project[-2].view[12].column[0].created": [
+      "<absent>",
+      "2026-12-16T15:00:00.601799+00:00"
+     ],
+     "project[-2].view[12].column[0].created_by": [
+      "<absent>",
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      }
+     ],
+     "project[-2].view[12].column[0].id": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[0].limit": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[0].position": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[0].project_view_id": [
+      "<absent>",
+      12
+     ],
+     "project[-2].view[12].column[0].title": [
+      "<absent>",
+      "Open"
+     ],
+     "project[-2].view[12].column[1].created": [
+      "<absent>",
+      "2026-12-16T15:00:00.601799+00:00"
+     ],
+     "project[-2].view[12].column[1].created_by": [
+      "<absent>",
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      }
+     ],
+     "project[-2].view[12].column[1].id": [
+      "<absent>",
+      1
+     ],
+     "project[-2].view[12].column[1].limit": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[1].position": [
+      "<absent>",
+      1
+     ],
+     "project[-2].view[12].column[1].project_view_id": [
+      "<absent>",
+      12
+     ],
+     "project[-2].view[12].column[1].title": [
+      "<absent>",
+      "Done"
+     ],
+     "project[-2].view[12].column[7].created": [
+      "2026-12-16T14:00:00+00:00",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].created_by": [
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      },
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].id": [
+      7,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].limit": [
+      0,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].position": [
+      100,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].project_view_id": [
+      12,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].title": [
+      "To-Do",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].created": [
+      "2026-12-16T14:00:00+00:00",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].created_by": [
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      },
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].id": [
+      8,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].limit": [
+      0,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].position": [
+      200,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].project_view_id": [
+      12,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].title": [
+      "Doing",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].created": [
+      "2026-12-16T14:00:00+00:00",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].created_by": [
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      },
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].id": [
+      9,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].limit": [
+      0,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].position": [
+      300,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].project_view_id": [
+      12,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].title": [
+      "Done",
+      "<absent>"
+     ]
+    },
+    "diff": {
+     "project[-2].view[12].bucket_configuration": [
+      null,
+      [
+       {
+        "title": "Open",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "done = false",
+         "filter_include_nulls": false
+        }
+       },
+       {
+        "title": "Done",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "done = true",
+         "filter_include_nulls": false
+        }
+       }
+      ]
+     ],
+     "project[-2].view[12].bucket_configuration_mode": [
+      "manual",
+      "filter"
+     ],
+     "project[-2].view[12].column[0].cards": [
+      "<absent>",
+      [
+       1,
+       2
+      ]
+     ],
+     "project[-2].view[12].column[0].created": [
+      "<absent>",
+      "2026-12-16T15:00:00.601799+00:00"
+     ],
+     "project[-2].view[12].column[0].created_by": [
+      "<absent>",
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      }
+     ],
+     "project[-2].view[12].column[0].id": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[0].limit": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[0].position": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[0].project_view_id": [
+      "<absent>",
+      12
+     ],
+     "project[-2].view[12].column[0].title": [
+      "<absent>",
+      "Open"
+     ],
+     "project[-2].view[12].column[1].cards": [
+      "<absent>",
+      []
+     ],
+     "project[-2].view[12].column[1].created": [
+      "<absent>",
+      "2026-12-16T15:00:00.601799+00:00"
+     ],
+     "project[-2].view[12].column[1].created_by": [
+      "<absent>",
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      }
+     ],
+     "project[-2].view[12].column[1].id": [
+      "<absent>",
+      1
+     ],
+     "project[-2].view[12].column[1].limit": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[1].position": [
+      "<absent>",
+      1
+     ],
+     "project[-2].view[12].column[1].project_view_id": [
+      "<absent>",
+      12
+     ],
+     "project[-2].view[12].column[1].title": [
+      "<absent>",
+      "Done"
+     ],
+     "project[-2].view[12].column[7].cards": [
+      [
+       2
+      ],
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].created": [
+      "2026-12-16T14:00:00+00:00",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].created_by": [
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      },
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].id": [
+      7,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].limit": [
+      0,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].position": [
+      100,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].project_view_id": [
+      12,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].title": [
+      "To-Do",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].cards": [
+      [
+       1
+      ],
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].created": [
+      "2026-12-16T14:00:00+00:00",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].created_by": [
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      },
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].id": [
+      8,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].limit": [
+      0,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].position": [
+      200,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].project_view_id": [
+      12,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].title": [
+      "Doing",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].cards": [
+      [],
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].created": [
+      "2026-12-16T14:00:00+00:00",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].created_by": [
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      },
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].id": [
+      9,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].limit": [
+      0,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].position": [
+      300,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].project_view_id": [
+      12,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].title": [
+      "Done",
+      "<absent>"
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "done": true,
+      "first": 0,
+      "mid": 0,
+      "end": 1,
+      "way": false
+     },
+     "keeps": {
+      "ok": false
+     },
+     "h": {
+      "ok": true,
+      "own": true
+     },
+     "cols": {
+      "To-Do": 7,
+      "Doing": 8,
+      "Done": 9
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {
+     "project[-2].view[12].column[7].title": [
+      "To-Do",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].title": [
+      "Doing",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].title": [
+      "Done",
+      "<absent>"
+     ]
+    },
+    "undeclared": {
+     "project[-2].view[12].column[0].created": [
+      "<absent>",
+      "2026-12-16T15:00:00.705665+00:00"
+     ],
+     "project[-2].view[12].column[0].created_by": [
+      "<absent>",
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      }
+     ],
+     "project[-2].view[12].column[0].id": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[0].limit": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[0].position": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[0].project_view_id": [
+      "<absent>",
+      12
+     ],
+     "project[-2].view[12].column[0].title": [
+      "<absent>",
+      "Open"
+     ],
+     "project[-2].view[12].column[1].created": [
+      "<absent>",
+      "2026-12-16T15:00:00.705665+00:00"
+     ],
+     "project[-2].view[12].column[1].created_by": [
+      "<absent>",
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      }
+     ],
+     "project[-2].view[12].column[1].id": [
+      "<absent>",
+      1
+     ],
+     "project[-2].view[12].column[1].limit": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[1].position": [
+      "<absent>",
+      1
+     ],
+     "project[-2].view[12].column[1].project_view_id": [
+      "<absent>",
+      12
+     ],
+     "project[-2].view[12].column[1].title": [
+      "<absent>",
+      "Done"
+     ],
+     "project[-2].view[12].column[7].created": [
+      "2026-12-16T14:00:00+00:00",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].created_by": [
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      },
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].id": [
+      7,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].limit": [
+      0,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].position": [
+      100,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].project_view_id": [
+      12,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].title": [
+      "To-Do",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].created": [
+      "2026-12-16T14:00:00+00:00",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].created_by": [
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      },
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].id": [
+      8,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].limit": [
+      0,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].position": [
+      200,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].project_view_id": [
+      12,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].title": [
+      "Doing",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].created": [
+      "2026-12-16T14:00:00+00:00",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].created_by": [
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      },
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].id": [
+      9,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].limit": [
+      0,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].position": [
+      300,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].project_view_id": [
+      12,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].title": [
+      "Done",
+      "<absent>"
+     ]
+    },
+    "diff": {
+     "project[-2].view[12].bucket_configuration": [
+      null,
+      [
+       {
+        "title": "Open",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "done = false",
+         "filter_include_nulls": false
+        }
+       },
+       {
+        "title": "Done",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "done = true",
+         "filter_include_nulls": false
+        }
+       }
+      ]
+     ],
+     "project[-2].view[12].bucket_configuration_mode": [
+      "manual",
+      "filter"
+     ],
+     "project[-2].view[12].column[0].cards": [
+      "<absent>",
+      [
+       1,
+       2
+      ]
+     ],
+     "project[-2].view[12].column[0].created": [
+      "<absent>",
+      "2026-12-16T15:00:00.705665+00:00"
+     ],
+     "project[-2].view[12].column[0].created_by": [
+      "<absent>",
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      }
+     ],
+     "project[-2].view[12].column[0].id": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[0].limit": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[0].position": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[0].project_view_id": [
+      "<absent>",
+      12
+     ],
+     "project[-2].view[12].column[0].title": [
+      "<absent>",
+      "Open"
+     ],
+     "project[-2].view[12].column[1].cards": [
+      "<absent>",
+      []
+     ],
+     "project[-2].view[12].column[1].created": [
+      "<absent>",
+      "2026-12-16T15:00:00.705665+00:00"
+     ],
+     "project[-2].view[12].column[1].created_by": [
+      "<absent>",
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      }
+     ],
+     "project[-2].view[12].column[1].id": [
+      "<absent>",
+      1
+     ],
+     "project[-2].view[12].column[1].limit": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[1].position": [
+      "<absent>",
+      1
+     ],
+     "project[-2].view[12].column[1].project_view_id": [
+      "<absent>",
+      12
+     ],
+     "project[-2].view[12].column[1].title": [
+      "<absent>",
+      "Done"
+     ],
+     "project[-2].view[12].column[7].cards": [
+      [
+       2
+      ],
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].created": [
+      "2026-12-16T14:00:00+00:00",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].created_by": [
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      },
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].id": [
+      7,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].limit": [
+      0,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].position": [
+      100,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].project_view_id": [
+      12,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].title": [
+      "To-Do",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].cards": [
+      [
+       1
+      ],
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].created": [
+      "2026-12-16T14:00:00+00:00",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].created_by": [
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      },
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].id": [
+      8,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].limit": [
+      0,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].position": [
+      200,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].project_view_id": [
+      12,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].title": [
+      "Doing",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].cards": [
+      [],
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].created": [
+      "2026-12-16T14:00:00+00:00",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].created_by": [
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      },
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].id": [
+      9,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].limit": [
+      0,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].position": [
+      300,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].project_view_id": [
+      12,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].title": [
+      "Done",
+      "<absent>"
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "done": true,
+      "first": 0,
+      "mid": 0,
+      "end": 1,
+      "way": false
+     },
+     "keeps": {
+      "ok": false
+     },
+     "h": {
+      "ok": true,
+      "own": true
+     },
+     "cols": {
+      "To-Do": 7,
+      "Doing": 8,
+      "Done": 9
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {
+     "project[-2].view[12].column[7].title": [
+      "To-Do",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].title": [
+      "Doing",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].title": [
+      "Done",
+      "<absent>"
+     ]
+    },
+    "undeclared": {
+     "project[-2].view[12].column[0].created": [
+      "<absent>",
+      "2026-12-16T15:00:00.932715+00:00"
+     ],
+     "project[-2].view[12].column[0].created_by": [
+      "<absent>",
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:01+00:00"
+      }
+     ],
+     "project[-2].view[12].column[0].id": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[0].limit": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[0].position": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[0].project_view_id": [
+      "<absent>",
+      12
+     ],
+     "project[-2].view[12].column[0].title": [
+      "<absent>",
+      "Open"
+     ],
+     "project[-2].view[12].column[1].created": [
+      "<absent>",
+      "2026-12-16T15:00:00.932715+00:00"
+     ],
+     "project[-2].view[12].column[1].created_by": [
+      "<absent>",
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:01+00:00"
+      }
+     ],
+     "project[-2].view[12].column[1].id": [
+      "<absent>",
+      1
+     ],
+     "project[-2].view[12].column[1].limit": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[1].position": [
+      "<absent>",
+      1
+     ],
+     "project[-2].view[12].column[1].project_view_id": [
+      "<absent>",
+      12
+     ],
+     "project[-2].view[12].column[1].title": [
+      "<absent>",
+      "Done"
+     ],
+     "project[-2].view[12].column[7].created": [
+      "2026-12-16T14:00:01+00:00",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].created_by": [
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:01+00:00"
+      },
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].id": [
+      7,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].limit": [
+      0,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].position": [
+      100,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].project_view_id": [
+      12,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].title": [
+      "To-Do",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].created": [
+      "2026-12-16T14:00:01+00:00",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].created_by": [
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:01+00:00"
+      },
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].id": [
+      8,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].limit": [
+      0,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].position": [
+      200,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].project_view_id": [
+      12,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].title": [
+      "Doing",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].created": [
+      "2026-12-16T14:00:01+00:00",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].created_by": [
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:01+00:00"
+      },
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].id": [
+      9,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].limit": [
+      0,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].position": [
+      300,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].project_view_id": [
+      12,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].title": [
+      "Done",
+      "<absent>"
+     ]
+    },
+    "diff": {
+     "project[-2].view[12].bucket_configuration": [
+      null,
+      [
+       {
+        "title": "Open",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "done = false",
+         "filter_include_nulls": false
+        }
+       },
+       {
+        "title": "Done",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "done = true",
+         "filter_include_nulls": false
+        }
+       }
+      ]
+     ],
+     "project[-2].view[12].bucket_configuration_mode": [
+      "manual",
+      "filter"
+     ],
+     "project[-2].view[12].column[0].cards": [
+      "<absent>",
+      [
+       1,
+       2
+      ]
+     ],
+     "project[-2].view[12].column[0].created": [
+      "<absent>",
+      "2026-12-16T15:00:00.932715+00:00"
+     ],
+     "project[-2].view[12].column[0].created_by": [
+      "<absent>",
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:01+00:00"
+      }
+     ],
+     "project[-2].view[12].column[0].id": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[0].limit": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[0].position": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[0].project_view_id": [
+      "<absent>",
+      12
+     ],
+     "project[-2].view[12].column[0].title": [
+      "<absent>",
+      "Open"
+     ],
+     "project[-2].view[12].column[1].cards": [
+      "<absent>",
+      []
+     ],
+     "project[-2].view[12].column[1].created": [
+      "<absent>",
+      "2026-12-16T15:00:00.932715+00:00"
+     ],
+     "project[-2].view[12].column[1].created_by": [
+      "<absent>",
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:01+00:00"
+      }
+     ],
+     "project[-2].view[12].column[1].id": [
+      "<absent>",
+      1
+     ],
+     "project[-2].view[12].column[1].limit": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[1].position": [
+      "<absent>",
+      1
+     ],
+     "project[-2].view[12].column[1].project_view_id": [
+      "<absent>",
+      12
+     ],
+     "project[-2].view[12].column[1].title": [
+      "<absent>",
+      "Done"
+     ],
+     "project[-2].view[12].column[7].cards": [
+      [
+       2
+      ],
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].created": [
+      "2026-12-16T14:00:01+00:00",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].created_by": [
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:01+00:00"
+      },
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].id": [
+      7,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].limit": [
+      0,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].position": [
+      100,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].project_view_id": [
+      12,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].title": [
+      "To-Do",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].cards": [
+      [
+       1
+      ],
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].created": [
+      "2026-12-16T14:00:01+00:00",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].created_by": [
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:01+00:00"
+      },
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].id": [
+      8,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].limit": [
+      0,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].position": [
+      200,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].project_view_id": [
+      12,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].title": [
+      "Doing",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].cards": [
+      [],
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].created": [
+      "2026-12-16T14:00:01+00:00",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].created_by": [
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:01+00:00"
+      },
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].id": [
+      9,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].limit": [
+      0,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].position": [
+      300,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].project_view_id": [
+      12,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].title": [
+      "Done",
+      "<absent>"
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "done": true,
+      "first": 0,
+      "mid": 0,
+      "end": 1,
+      "way": false
+     },
+     "keeps": {
+      "ok": false
+     },
+     "h": {
+      "ok": true,
+      "own": true
+     },
+     "cols": {
+      "To-Do": 7,
+      "Doing": 8,
+      "Done": 9
+     }
+    }
+   }
+  ],
+  "columns by state+newer": [
+   {
+    "ok": true,
+    "content": {
+     "project[-2].view[12].column[7].title": [
+      "To-Do",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].title": [
+      "Doing",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].title": [
+      "Done",
+      "<absent>"
+     ]
+    },
+    "undeclared": {
+     "project[-2].view[12].column[0].created": [
+      "<absent>",
+      "2026-12-16T15:00:00.685541+00:00"
+     ],
+     "project[-2].view[12].column[0].created_by": [
+      "<absent>",
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      }
+     ],
+     "project[-2].view[12].column[0].id": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[0].limit": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[0].position": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[0].project_view_id": [
+      "<absent>",
+      12
+     ],
+     "project[-2].view[12].column[0].title": [
+      "<absent>",
+      "Open"
+     ],
+     "project[-2].view[12].column[1].created": [
+      "<absent>",
+      "2026-12-16T15:00:00.685541+00:00"
+     ],
+     "project[-2].view[12].column[1].created_by": [
+      "<absent>",
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      }
+     ],
+     "project[-2].view[12].column[1].id": [
+      "<absent>",
+      1
+     ],
+     "project[-2].view[12].column[1].limit": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[1].position": [
+      "<absent>",
+      1
+     ],
+     "project[-2].view[12].column[1].project_view_id": [
+      "<absent>",
+      12
+     ],
+     "project[-2].view[12].column[1].title": [
+      "<absent>",
+      "Done"
+     ],
+     "project[-2].view[12].column[7].created": [
+      "2026-12-16T14:00:00+00:00",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].created_by": [
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      },
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].id": [
+      7,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].limit": [
+      0,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].position": [
+      100,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].project_view_id": [
+      12,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].title": [
+      "To-Do",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].created": [
+      "2026-12-16T14:00:00+00:00",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].created_by": [
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      },
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].id": [
+      8,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].limit": [
+      0,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].position": [
+      200,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].project_view_id": [
+      12,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].title": [
+      "Doing",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].created": [
+      "2026-12-16T14:00:00+00:00",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].created_by": [
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      },
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].id": [
+      9,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].limit": [
+      0,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].position": [
+      300,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].project_view_id": [
+      12,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].title": [
+      "Done",
+      "<absent>"
+     ]
+    },
+    "diff": {
+     "project[-2].view[12].bucket_configuration": [
+      null,
+      [
+       {
+        "title": "Open",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "done = false",
+         "filter_include_nulls": false
+        }
+       },
+       {
+        "title": "Done",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "done = true",
+         "filter_include_nulls": false
+        }
+       }
+      ]
+     ],
+     "project[-2].view[12].bucket_configuration_mode": [
+      "manual",
+      "filter"
+     ],
+     "project[-2].view[12].column[0].cards": [
+      "<absent>",
+      [
+       1,
+       2
+      ]
+     ],
+     "project[-2].view[12].column[0].created": [
+      "<absent>",
+      "2026-12-16T15:00:00.941057+00:00"
+     ],
+     "project[-2].view[12].column[0].created_by": [
+      "<absent>",
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      }
+     ],
+     "project[-2].view[12].column[0].id": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[0].limit": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[0].position": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[0].project_view_id": [
+      "<absent>",
+      12
+     ],
+     "project[-2].view[12].column[0].title": [
+      "<absent>",
+      "Open"
+     ],
+     "project[-2].view[12].column[1].cards": [
+      "<absent>",
+      []
+     ],
+     "project[-2].view[12].column[1].created": [
+      "<absent>",
+      "2026-12-16T15:00:00.941057+00:00"
+     ],
+     "project[-2].view[12].column[1].created_by": [
+      "<absent>",
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      }
+     ],
+     "project[-2].view[12].column[1].id": [
+      "<absent>",
+      1
+     ],
+     "project[-2].view[12].column[1].limit": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[1].position": [
+      "<absent>",
+      1
+     ],
+     "project[-2].view[12].column[1].project_view_id": [
+      "<absent>",
+      12
+     ],
+     "project[-2].view[12].column[1].title": [
+      "<absent>",
+      "Done"
+     ],
+     "project[-2].view[12].column[7].cards": [
+      [
+       2
+      ],
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].created": [
+      "2026-12-16T14:00:00+00:00",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].created_by": [
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      },
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].id": [
+      7,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].limit": [
+      0,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].position": [
+      100,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].project_view_id": [
+      12,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].title": [
+      "To-Do",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].cards": [
+      [
+       1
+      ],
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].created": [
+      "2026-12-16T14:00:00+00:00",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].created_by": [
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      },
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].id": [
+      8,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].limit": [
+      0,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].position": [
+      200,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].project_view_id": [
+      12,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].title": [
+      "Doing",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].cards": [
+      [],
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].created": [
+      "2026-12-16T14:00:00+00:00",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].created_by": [
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      },
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].id": [
+      9,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].limit": [
+      0,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].position": [
+      300,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].project_view_id": [
+      12,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].title": [
+      "Done",
+      "<absent>"
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "done": true,
+      "first": 0,
+      "mid": 0,
+      "end": 1,
+      "way": false
+     },
+     "keeps": {
+      "ok": false
+     },
+     "h": {
+      "ok": true,
+      "own": true
+     },
+     "cols": {
+      "To-Do": 7,
+      "Doing": 8,
+      "Done": 9
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {
+     "project[-2].view[12].column[7].title": [
+      "To-Do",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].title": [
+      "Doing",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].title": [
+      "Done",
+      "<absent>"
+     ]
+    },
+    "undeclared": {
+     "project[-2].view[12].column[0].created": [
+      "<absent>",
+      "2026-12-16T15:00:00.807182+00:00"
+     ],
+     "project[-2].view[12].column[0].created_by": [
+      "<absent>",
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      }
+     ],
+     "project[-2].view[12].column[0].id": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[0].limit": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[0].position": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[0].project_view_id": [
+      "<absent>",
+      12
+     ],
+     "project[-2].view[12].column[0].title": [
+      "<absent>",
+      "Open"
+     ],
+     "project[-2].view[12].column[1].created": [
+      "<absent>",
+      "2026-12-16T15:00:00.807183+00:00"
+     ],
+     "project[-2].view[12].column[1].created_by": [
+      "<absent>",
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      }
+     ],
+     "project[-2].view[12].column[1].id": [
+      "<absent>",
+      1
+     ],
+     "project[-2].view[12].column[1].limit": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[1].position": [
+      "<absent>",
+      1
+     ],
+     "project[-2].view[12].column[1].project_view_id": [
+      "<absent>",
+      12
+     ],
+     "project[-2].view[12].column[1].title": [
+      "<absent>",
+      "Done"
+     ],
+     "project[-2].view[12].column[7].created": [
+      "2026-12-16T14:00:00+00:00",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].created_by": [
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      },
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].id": [
+      7,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].limit": [
+      0,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].position": [
+      100,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].project_view_id": [
+      12,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].title": [
+      "To-Do",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].created": [
+      "2026-12-16T14:00:00+00:00",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].created_by": [
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      },
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].id": [
+      8,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].limit": [
+      0,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].position": [
+      200,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].project_view_id": [
+      12,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].title": [
+      "Doing",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].created": [
+      "2026-12-16T14:00:00+00:00",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].created_by": [
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      },
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].id": [
+      9,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].limit": [
+      0,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].position": [
+      300,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].project_view_id": [
+      12,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].title": [
+      "Done",
+      "<absent>"
+     ]
+    },
+    "diff": {
+     "project[-2].view[12].bucket_configuration": [
+      null,
+      [
+       {
+        "title": "Open",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "done = false",
+         "filter_include_nulls": false
+        }
+       },
+       {
+        "title": "Done",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "done = true",
+         "filter_include_nulls": false
+        }
+       }
+      ]
+     ],
+     "project[-2].view[12].bucket_configuration_mode": [
+      "manual",
+      "filter"
+     ],
+     "project[-2].view[12].column[0].cards": [
+      "<absent>",
+      [
+       1,
+       2
+      ]
+     ],
+     "project[-2].view[12].column[0].created": [
+      "<absent>",
+      "2026-12-16T15:00:01.090403+00:00"
+     ],
+     "project[-2].view[12].column[0].created_by": [
+      "<absent>",
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      }
+     ],
+     "project[-2].view[12].column[0].id": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[0].limit": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[0].position": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[0].project_view_id": [
+      "<absent>",
+      12
+     ],
+     "project[-2].view[12].column[0].title": [
+      "<absent>",
+      "Open"
+     ],
+     "project[-2].view[12].column[1].cards": [
+      "<absent>",
+      []
+     ],
+     "project[-2].view[12].column[1].created": [
+      "<absent>",
+      "2026-12-16T15:00:01.090403+00:00"
+     ],
+     "project[-2].view[12].column[1].created_by": [
+      "<absent>",
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      }
+     ],
+     "project[-2].view[12].column[1].id": [
+      "<absent>",
+      1
+     ],
+     "project[-2].view[12].column[1].limit": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[1].position": [
+      "<absent>",
+      1
+     ],
+     "project[-2].view[12].column[1].project_view_id": [
+      "<absent>",
+      12
+     ],
+     "project[-2].view[12].column[1].title": [
+      "<absent>",
+      "Done"
+     ],
+     "project[-2].view[12].column[7].cards": [
+      [
+       2
+      ],
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].created": [
+      "2026-12-16T14:00:00+00:00",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].created_by": [
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      },
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].id": [
+      7,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].limit": [
+      0,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].position": [
+      100,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].project_view_id": [
+      12,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].title": [
+      "To-Do",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].cards": [
+      [
+       1
+      ],
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].created": [
+      "2026-12-16T14:00:00+00:00",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].created_by": [
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      },
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].id": [
+      8,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].limit": [
+      0,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].position": [
+      200,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].project_view_id": [
+      12,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].title": [
+      "Doing",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].cards": [
+      [],
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].created": [
+      "2026-12-16T14:00:00+00:00",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].created_by": [
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:00+00:00"
+      },
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].id": [
+      9,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].limit": [
+      0,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].position": [
+      300,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].project_view_id": [
+      12,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].title": [
+      "Done",
+      "<absent>"
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "done": true,
+      "first": 0,
+      "mid": 0,
+      "end": 1,
+      "way": false
+     },
+     "keeps": {
+      "ok": false
+     },
+     "h": {
+      "ok": true,
+      "own": true
+     },
+     "cols": {
+      "To-Do": 7,
+      "Doing": 8,
+      "Done": 9
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {
+     "project[-2].view[12].column[7].title": [
+      "To-Do",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].title": [
+      "Doing",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].title": [
+      "Done",
+      "<absent>"
+     ]
+    },
+    "undeclared": {
+     "project[-2].view[12].column[0].created": [
+      "<absent>",
+      "2026-12-16T15:00:00.994554+00:00"
+     ],
+     "project[-2].view[12].column[0].created_by": [
+      "<absent>",
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:01+00:00"
+      }
+     ],
+     "project[-2].view[12].column[0].id": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[0].limit": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[0].position": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[0].project_view_id": [
+      "<absent>",
+      12
+     ],
+     "project[-2].view[12].column[0].title": [
+      "<absent>",
+      "Open"
+     ],
+     "project[-2].view[12].column[1].created": [
+      "<absent>",
+      "2026-12-16T15:00:00.994555+00:00"
+     ],
+     "project[-2].view[12].column[1].created_by": [
+      "<absent>",
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:01+00:00"
+      }
+     ],
+     "project[-2].view[12].column[1].id": [
+      "<absent>",
+      1
+     ],
+     "project[-2].view[12].column[1].limit": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[1].position": [
+      "<absent>",
+      1
+     ],
+     "project[-2].view[12].column[1].project_view_id": [
+      "<absent>",
+      12
+     ],
+     "project[-2].view[12].column[1].title": [
+      "<absent>",
+      "Done"
+     ],
+     "project[-2].view[12].column[7].created": [
+      "2026-12-16T14:00:01+00:00",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].created_by": [
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:01+00:00"
+      },
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].id": [
+      7,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].limit": [
+      0,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].position": [
+      100,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].project_view_id": [
+      12,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].title": [
+      "To-Do",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].created": [
+      "2026-12-16T14:00:01+00:00",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].created_by": [
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:01+00:00"
+      },
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].id": [
+      8,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].limit": [
+      0,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].position": [
+      200,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].project_view_id": [
+      12,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].title": [
+      "Doing",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].created": [
+      "2026-12-16T14:00:01+00:00",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].created_by": [
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:01+00:00"
+      },
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].id": [
+      9,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].limit": [
+      0,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].position": [
+      300,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].project_view_id": [
+      12,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].title": [
+      "Done",
+      "<absent>"
+     ]
+    },
+    "diff": {
+     "project[-2].view[12].bucket_configuration": [
+      null,
+      [
+       {
+        "title": "Open",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "done = false",
+         "filter_include_nulls": false
+        }
+       },
+       {
+        "title": "Done",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "done = true",
+         "filter_include_nulls": false
+        }
+       }
+      ]
+     ],
+     "project[-2].view[12].bucket_configuration_mode": [
+      "manual",
+      "filter"
+     ],
+     "project[-2].view[12].column[0].cards": [
+      "<absent>",
+      [
+       1,
+       2
+      ]
+     ],
+     "project[-2].view[12].column[0].created": [
+      "<absent>",
+      "2026-12-16T15:00:00.259481+00:00"
+     ],
+     "project[-2].view[12].column[0].created_by": [
+      "<absent>",
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:01+00:00"
+      }
+     ],
+     "project[-2].view[12].column[0].id": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[0].limit": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[0].position": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[0].project_view_id": [
+      "<absent>",
+      12
+     ],
+     "project[-2].view[12].column[0].title": [
+      "<absent>",
+      "Open"
+     ],
+     "project[-2].view[12].column[1].cards": [
+      "<absent>",
+      []
+     ],
+     "project[-2].view[12].column[1].created": [
+      "<absent>",
+      "2026-12-16T15:00:00.259481+00:00"
+     ],
+     "project[-2].view[12].column[1].created_by": [
+      "<absent>",
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:01+00:00"
+      }
+     ],
+     "project[-2].view[12].column[1].id": [
+      "<absent>",
+      1
+     ],
+     "project[-2].view[12].column[1].limit": [
+      "<absent>",
+      0
+     ],
+     "project[-2].view[12].column[1].position": [
+      "<absent>",
+      1
+     ],
+     "project[-2].view[12].column[1].project_view_id": [
+      "<absent>",
+      12
+     ],
+     "project[-2].view[12].column[1].title": [
+      "<absent>",
+      "Done"
+     ],
+     "project[-2].view[12].column[7].cards": [
+      [
+       2
+      ],
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].created": [
+      "2026-12-16T14:00:01+00:00",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].created_by": [
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:01+00:00"
+      },
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].id": [
+      7,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].limit": [
+      0,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].position": [
+      100,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].project_view_id": [
+      12,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[7].title": [
+      "To-Do",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].cards": [
+      [
+       1
+      ],
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].created": [
+      "2026-12-16T14:00:01+00:00",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].created_by": [
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:01+00:00"
+      },
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].id": [
+      8,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].limit": [
+      0,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].position": [
+      200,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].project_view_id": [
+      12,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[8].title": [
+      "Doing",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].cards": [
+      [],
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].created": [
+      "2026-12-16T14:00:01+00:00",
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].created_by": [
+      {
+       "id": 1,
+       "name": "",
+       "username": "nora",
+       "created": "2026-12-16T14:00:01+00:00"
+      },
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].id": [
+      9,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].limit": [
+      0,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].position": [
+      300,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].project_view_id": [
+      12,
+      "<absent>"
+     ],
+     "project[-2].view[12].column[9].title": [
+      "Done",
+      "<absent>"
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "done": true,
+      "first": 0,
+      "mid": 0,
+      "end": 1,
+      "way": false
+     },
+     "keeps": {
+      "ok": false
+     },
+     "h": {
+      "ok": true,
+      "own": true
+     },
+     "cols": {
+      "To-Do": 7,
+      "Doing": 8,
+      "Done": 9
+     }
+    }
+   }
+  ],
+  "save the filter again": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "done": true,
+      "first": 7,
+      "mid": 8,
+      "end": 8,
+      "way": true
+     },
+     "keeps": {
+      "ok": true
+     },
+     "h": {
+      "ok": true,
+      "own": true
+     },
+     "cols": {
+      "To-Do": 7,
+      "Doing": 8,
+      "Done": 9
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "done": true,
+      "first": 7,
+      "mid": 8,
+      "end": 8,
+      "way": true
+     },
+     "keeps": {
+      "ok": true
+     },
+     "h": {
+      "ok": true,
+      "own": true
+     },
+     "cols": {
+      "To-Do": 7,
+      "Doing": 8,
+      "Done": 9
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "done": true,
+      "first": 7,
+      "mid": 8,
+      "end": 8,
+      "way": true
+     },
+     "keeps": {
+      "ok": true
+     },
+     "h": {
+      "ok": true,
+      "own": true
+     },
+     "cols": {
+      "To-Do": 7,
+      "Doing": 8,
+      "Done": 9
+     }
+    }
+   }
+  ],
+  "only open tasks": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "filter[1].filters": [
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "priority >= 3",
+       "filter_include_nulls": false
+      },
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "priority >= 3 && done = false",
+       "filter_include_nulls": false
+      }
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "done": true,
+      "first": 7,
+      "mid": 8,
+      "end": null,
+      "way": true
+     },
+     "keeps": {
+      "ok": true
+     },
+     "h": {
+      "ok": true,
+      "own": true
+     },
+     "cols": {
+      "To-Do": 7,
+      "Doing": 8,
+      "Done": 9
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "filter[1].filters": [
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "priority >= 3",
+       "filter_include_nulls": false
+      },
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "priority >= 3 && done = false",
+       "filter_include_nulls": false
+      }
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "done": true,
+      "first": 7,
+      "mid": 8,
+      "end": null,
+      "way": true
+     },
+     "keeps": {
+      "ok": true
+     },
+     "h": {
+      "ok": true,
+      "own": true
+     },
+     "cols": {
+      "To-Do": 7,
+      "Doing": 8,
+      "Done": 9
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "filter[1].filters": [
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "priority >= 3",
+       "filter_include_nulls": false
+      },
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "priority >= 3 && done = false",
+       "filter_include_nulls": false
+      }
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "done": true,
+      "first": 7,
+      "mid": 8,
+      "end": null,
+      "way": true
+     },
+     "keeps": {
+      "ok": true
+     },
+     "h": {
+      "ok": true,
+      "own": true
+     },
+     "cols": {
+      "To-Do": 7,
+      "Doing": 8,
+      "Done": 9
+     }
+    }
+   }
+  ],
+  "move the shown card": [
+   {
+    "ok": true,
+    "content": {
+     "task[1].done": [
+      false,
+      true
+     ],
+     "task[1].done_at": [
+      "not set",
+      "2026-12-16T15:00:01+00:00"
+     ]
+    },
+    "undeclared": {
+     "task[1].done": [
+      false,
+      true
+     ],
+     "task[1].done_at": [
+      "not set",
+      "2026-12-16T15:00:01+00:00"
+     ]
+    },
+    "diff": {
+     "project[-2].view[12].column[8].cards": [
+      [
+       1
+      ],
+      []
+     ],
+     "project[-2].view[12].column[9].cards": [
+      [],
+      [
+       1
+      ]
+     ],
+     "project[2].view[5].shown": [
+      [
+       2,
+       1
+      ],
+      [
+       2
+      ]
+     ],
+     "task[1].done": [
+      false,
+      true
+     ],
+     "task[1].done_at": [
+      "not set",
+      "2026-12-16T15:00:01+00:00"
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "done": true,
+      "first": 7,
+      "mid": 8,
+      "end": 8,
+      "way": true
+     },
+     "keeps": {
+      "ok": false
+     },
+     "h": {
+      "ok": true,
+      "own": true
+     },
+     "cols": {
+      "To-Do": 7,
+      "Doing": 8,
+      "Done": 9
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {
+     "task[1].done": [
+      false,
+      true
+     ],
+     "task[1].done_at": [
+      "not set",
+      "2026-12-16T15:00:00+00:00"
+     ]
+    },
+    "undeclared": {
+     "task[1].done": [
+      false,
+      true
+     ],
+     "task[1].done_at": [
+      "not set",
+      "2026-12-16T15:00:00+00:00"
+     ]
+    },
+    "diff": {
+     "project[-2].view[12].column[8].cards": [
+      [
+       1
+      ],
+      []
+     ],
+     "project[-2].view[12].column[9].cards": [
+      [],
+      [
+       1
+      ]
+     ],
+     "project[2].view[5].shown": [
+      [
+       2,
+       1
+      ],
+      [
+       2
+      ]
+     ],
+     "task[1].done": [
+      false,
+      true
+     ],
+     "task[1].done_at": [
+      "not set",
+      "2026-12-16T15:00:00+00:00"
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "done": true,
+      "first": 7,
+      "mid": 8,
+      "end": 8,
+      "way": true
+     },
+     "keeps": {
+      "ok": false
+     },
+     "h": {
+      "ok": true,
+      "own": true
+     },
+     "cols": {
+      "To-Do": 7,
+      "Doing": 8,
+      "Done": 9
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {
+     "task[1].done": [
+      false,
+      true
+     ],
+     "task[1].done_at": [
+      "not set",
+      "2026-12-16T15:00:00+00:00"
+     ]
+    },
+    "undeclared": {
+     "task[1].done": [
+      false,
+      true
+     ],
+     "task[1].done_at": [
+      "not set",
+      "2026-12-16T15:00:00+00:00"
+     ]
+    },
+    "diff": {
+     "project[-2].view[12].column[8].cards": [
+      [
+       1
+      ],
+      []
+     ],
+     "project[-2].view[12].column[9].cards": [
+      [],
+      [
+       1
+      ]
+     ],
+     "project[2].view[5].shown": [
+      [
+       2,
+       1
+      ],
+      [
+       2
+      ]
+     ],
+     "task[1].done": [
+      false,
+      true
+     ],
+     "task[1].done_at": [
+      "not set",
+      "2026-12-16T15:00:00+00:00"
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "s": {
+      "symptom": true,
+      "done": true,
+      "first": 7,
+      "mid": 8,
+      "end": 8,
+      "way": true
+     },
+     "keeps": {
+      "ok": false
+     },
+     "h": {
+      "ok": true,
+      "own": true
+     },
+     "cols": {
+      "To-Do": 7,
+      "Doing": 8,
+      "Done": 9
+     }
+    }
+   }
+  ]
+ },
+ "K": {
+  "none": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": {
+      "Soon": [
+       "Send the invoice"
+      ],
+      "Later": [
+       "Renew the lease"
+      ]
+     },
+     "second": {
+      "Soon": [
+       "Send the invoice"
+      ],
+      "Later": [
+       "Card 52028cca",
+       "Renew the lease"
+      ]
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": {
+      "Soon": [
+       "Send the invoice"
+      ],
+      "Later": [
+       "Renew the lease"
+      ]
+     },
+     "second": {
+      "Soon": [
+       "Send the invoice"
+      ],
+      "Later": [
+       "Card 373495a5",
+       "Renew the lease"
+      ]
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": {
+      "Soon": [
+       "Send the invoice"
+      ],
+      "Later": [
+       "Renew the lease"
+      ]
+     },
+     "second": {
+      "Soon": [
+       "Send the invoice"
+      ],
+      "Later": [
+       "Card f39bafec",
+       "Renew the lease"
+      ]
+     }
+    }
+   }
+  ],
+  "restart": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": {
+      "Soon": [
+       "Send the invoice"
+      ],
+      "Later": [
+       "Renew the lease"
+      ]
+     },
+     "second": {
+      "Soon": [
+       "Send the invoice"
+      ],
+      "Later": [
+       "Card 53999c5f",
+       "Renew the lease"
+      ]
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": {
+      "Soon": [
+       "Send the invoice"
+      ],
+      "Later": [
+       "Renew the lease"
+      ]
+     },
+     "second": {
+      "Soon": [
+       "Send the invoice"
+      ],
+      "Later": [
+       "Card db221fd1",
+       "Renew the lease"
+      ]
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": {
+      "Soon": [
+       "Send the invoice"
+      ],
+      "Later": [
+       "Renew the lease"
+      ]
+     },
+     "second": {
+      "Soon": [
+       "Send the invoice"
+      ],
+      "Later": [
+       "Card e0a5a352",
+       "Renew the lease"
+      ]
+     }
+    }
+   }
+  ],
+  "newer": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": {
+      "Soon": [
+       "Send the invoice"
+      ],
+      "Later": [
+       "Renew the lease"
+      ]
+     },
+     "second": {
+      "Soon": [
+       "Send the invoice"
+      ],
+      "Later": [
+       "Card 0d054e24",
+       "Renew the lease"
+      ]
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": {
+      "Soon": [
+       "Send the invoice"
+      ],
+      "Later": [
+       "Renew the lease"
+      ]
+     },
+     "second": {
+      "Soon": [
+       "Send the invoice"
+      ],
+      "Later": [
+       "Card 7cb4a024",
+       "Renew the lease"
+      ]
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": {
+      "Soon": [
+       "Send the invoice"
+      ],
+      "Later": [
+       "Renew the lease"
+      ]
+     },
+     "second": {
+      "Soon": [
+       "Send the invoice"
+      ],
+      "Later": [
+       "Card 784a0a98",
+       "Renew the lease"
+      ]
+     }
+    }
+   }
+  ],
+  "board includes undated": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].filter": [
+      null,
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "",
+       "filter_include_nulls": true
+      }
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": {
+      "Soon": [
+       "Send the invoice"
+      ],
+      "Later": [
+       "Renew the lease"
+      ]
+     },
+     "second": {
+      "Soon": [
+       "Send the invoice"
+      ],
+      "Later": [
+       "Card ae809303",
+       "Renew the lease"
+      ]
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].filter": [
+      null,
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "",
+       "filter_include_nulls": true
+      }
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": {
+      "Soon": [
+       "Send the invoice"
+      ],
+      "Later": [
+       "Renew the lease"
+      ]
+     },
+     "second": {
+      "Soon": [
+       "Send the invoice"
+      ],
+      "Later": [
+       "Card cd2a32ed",
+       "Renew the lease"
+      ]
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].filter": [
+      null,
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "",
+       "filter_include_nulls": true
+      }
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": {
+      "Soon": [
+       "Send the invoice"
+      ],
+      "Later": [
+       "Renew the lease"
+      ]
+     },
+     "second": {
+      "Soon": [
+       "Send the invoice"
+      ],
+      "Later": [
+       "Card 5acf9f76",
+       "Renew the lease"
+      ]
+     }
+    }
+   }
+  ],
+  "board includes undated+newer": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].column[0].cards": [
+      [
+       1
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "project[2].view[9].column[1].cards": [
+      [
+       2
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "project[2].view[9].filter": [
+      null,
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "",
+       "filter_include_nulls": true
+      }
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "first": {
+      "Soon": [
+       "Send the invoice",
+       "Sort the cables"
+      ],
+      "Later": [
+       "Renew the lease",
+       "Sort the cables"
+      ]
+     },
+     "second": {
+      "Soon": [
+       "Card 436157a0",
+       "Send the invoice",
+       "Sort the cables"
+      ],
+      "Later": [
+       "Card 1589af64",
+       "Card 436157a0",
+       "Renew the lease",
+       "Sort the cables"
+      ]
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].column[0].cards": [
+      [
+       1
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "project[2].view[9].column[1].cards": [
+      [
+       2
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "project[2].view[9].filter": [
+      null,
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "",
+       "filter_include_nulls": true
+      }
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "first": {
+      "Soon": [
+       "Send the invoice",
+       "Sort the cables"
+      ],
+      "Later": [
+       "Renew the lease",
+       "Sort the cables"
+      ]
+     },
+     "second": {
+      "Soon": [
+       "Card 551bd642",
+       "Send the invoice",
+       "Sort the cables"
+      ],
+      "Later": [
+       "Card 551bd642",
+       "Card edc24de6",
+       "Renew the lease",
+       "Sort the cables"
+      ]
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].column[0].cards": [
+      [
+       1
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "project[2].view[9].column[1].cards": [
+      [
+       2
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "project[2].view[9].filter": [
+      null,
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "",
+       "filter_include_nulls": true
+      }
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "first": {
+      "Soon": [
+       "Send the invoice",
+       "Sort the cables"
+      ],
+      "Later": [
+       "Renew the lease",
+       "Sort the cables"
+      ]
+     },
+     "second": {
+      "Soon": [
+       "Card 7f9f2f9f",
+       "Send the invoice",
+       "Sort the cables"
+      ],
+      "Later": [
+       "Card 55fc3b34",
+       "Card 7f9f2f9f",
+       "Renew the lease",
+       "Sort the cables"
+      ]
+     }
+    }
+   }
+  ],
+  "board filter includes undated+newer": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].column[0].cards": [
+      [
+       1
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "project[2].view[9].column[1].cards": [
+      [
+       2
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "project[2].view[9].filter": [
+      null,
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "done = false",
+       "filter_include_nulls": true
+      }
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "first": {
+      "Soon": [
+       "Send the invoice",
+       "Sort the cables"
+      ],
+      "Later": [
+       "Renew the lease",
+       "Sort the cables"
+      ]
+     },
+     "second": {
+      "Soon": [
+       "Card 97d23d2f",
+       "Send the invoice",
+       "Sort the cables"
+      ],
+      "Later": [
+       "Card 97d23d2f",
+       "Card cc5b32aa",
+       "Renew the lease",
+       "Sort the cables"
+      ]
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].column[0].cards": [
+      [
+       1
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "project[2].view[9].column[1].cards": [
+      [
+       2
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "project[2].view[9].filter": [
+      null,
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "done = false",
+       "filter_include_nulls": true
+      }
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "first": {
+      "Soon": [
+       "Send the invoice",
+       "Sort the cables"
+      ],
+      "Later": [
+       "Renew the lease",
+       "Sort the cables"
+      ]
+     },
+     "second": {
+      "Soon": [
+       "Card ad983013",
+       "Send the invoice",
+       "Sort the cables"
+      ],
+      "Later": [
+       "Card 64daa583",
+       "Card ad983013",
+       "Renew the lease",
+       "Sort the cables"
+      ]
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].column[0].cards": [
+      [
+       1
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "project[2].view[9].column[1].cards": [
+      [
+       2
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "project[2].view[9].filter": [
+      null,
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "done = false",
+       "filter_include_nulls": true
+      }
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "first": {
+      "Soon": [
+       "Send the invoice",
+       "Sort the cables"
+      ],
+      "Later": [
+       "Renew the lease",
+       "Sort the cables"
+      ]
+     },
+     "second": {
+      "Soon": [
+       "Card 69026d9d",
+       "Send the invoice",
+       "Sort the cables"
+      ],
+      "Later": [
+       "Card 69026d9d",
+       "Card cdd1836c",
+       "Renew the lease",
+       "Sort the cables"
+      ]
+     }
+    }
+   }
+  ],
+  "Soon: or equals null": [
+   {
+    "error": "Traceback (most recent call last):\n  File \"/Users/user/devpost/runs/yeni_dunyalar/verify.py\", line 40, in run\n    after = w.dump(c)\n            ^^^^^^^^^\n  File \"/Users/user/devpost/runs/yeni_dunyalar/new_worlds.py\", line 795, in dump_columns\n    return {k: v for k, v in dump(app).items() if not (\".column[\" in k and k.endswith(\".created\"))}\n                             ^^^^^^^^^\n  File \"/Users/user/devpost/src/worlds/user_data.py\", line 67, in dump\n    shown = _get(app, \"/projects/%d/views/%d/tasks\" % (pid, view[\"id\"])) or []\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/user/devpost/src/worlds/user_data.py\", line 15, in _get\n    raise RuntimeError(\"HTTP %s: %s\" % (reply.status, reply.body))\nRuntimeError: HTTP 400: {'code': 4019, 'message': \"The task filter value 'null' for field 'due_date' is invalid.\"}\n"
+   },
+   {
+    "error": "Traceback (most recent call last):\n  File \"/Users/user/devpost/runs/yeni_dunyalar/verify.py\", line 40, in run\n    after = w.dump(c)\n            ^^^^^^^^^\n  File \"/Users/user/devpost/runs/yeni_dunyalar/new_worlds.py\", line 795, in dump_columns\n    return {k: v for k, v in dump(app).items() if not (\".column[\" in k and k.endswith(\".created\"))}\n                             ^^^^^^^^^\n  File \"/Users/user/devpost/src/worlds/user_data.py\", line 67, in dump\n    shown = _get(app, \"/projects/%d/views/%d/tasks\" % (pid, view[\"id\"])) or []\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/user/devpost/src/worlds/user_data.py\", line 15, in _get\n    raise RuntimeError(\"HTTP %s: %s\" % (reply.status, reply.body))\nRuntimeError: HTTP 400: {'code': 4019, 'message': \"The task filter value 'null' for field 'due_date' is invalid.\"}\n"
+   },
+   {
+    "error": "Traceback (most recent call last):\n  File \"/Users/user/devpost/runs/yeni_dunyalar/verify.py\", line 40, in run\n    after = w.dump(c)\n            ^^^^^^^^^\n  File \"/Users/user/devpost/runs/yeni_dunyalar/new_worlds.py\", line 795, in dump_columns\n    return {k: v for k, v in dump(app).items() if not (\".column[\" in k and k.endswith(\".created\"))}\n                             ^^^^^^^^^\n  File \"/Users/user/devpost/src/worlds/user_data.py\", line 67, in dump\n    shown = _get(app, \"/projects/%d/views/%d/tasks\" % (pid, view[\"id\"])) or []\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/user/devpost/src/worlds/user_data.py\", line 15, in _get\n    raise RuntimeError(\"HTTP %s: %s\" % (reply.status, reply.body))\nRuntimeError: HTTP 400: {'code': 4019, 'message': \"The task filter value 'null' for field 'due_date' is invalid.\"}\n"
+   }
+  ],
+  "Soon: not equal": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].bucket_configuration": [
+      [
+       {
+        "title": "Soon",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date < 2027-01-01",
+         "filter_include_nulls": true
+        }
+       },
+       {
+        "title": "Later",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date >= 2027-01-01",
+         "filter_include_nulls": false
+        }
+       }
+      ],
+      [
+       {
+        "title": "Soon",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date != 2027-03-01",
+         "filter_include_nulls": true
+        }
+       },
+       {
+        "title": "Later",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date >= 2027-01-01",
+         "filter_include_nulls": false
+        }
+       }
+      ]
+     ],
+     "project[2].view[9].column[0].cards": [
+      [
+       1
+      ],
+      [
+       1,
+       2
+      ]
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "first": {
+      "Soon": [
+       "Renew the lease",
+       "Send the invoice"
+      ],
+      "Later": [
+       "Renew the lease"
+      ]
+     },
+     "second": {
+      "Soon": [
+       "Card 1dd0114c",
+       "Renew the lease",
+       "Send the invoice"
+      ],
+      "Later": [
+       "Card 1dd0114c",
+       "Renew the lease"
+      ]
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].bucket_configuration": [
+      [
+       {
+        "title": "Soon",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date < 2027-01-01",
+         "filter_include_nulls": true
+        }
+       },
+       {
+        "title": "Later",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date >= 2027-01-01",
+         "filter_include_nulls": false
+        }
+       }
+      ],
+      [
+       {
+        "title": "Soon",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date != 2027-03-01",
+         "filter_include_nulls": true
+        }
+       },
+       {
+        "title": "Later",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date >= 2027-01-01",
+         "filter_include_nulls": false
+        }
+       }
+      ]
+     ],
+     "project[2].view[9].column[0].cards": [
+      [
+       1
+      ],
+      [
+       1,
+       2
+      ]
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "first": {
+      "Soon": [
+       "Renew the lease",
+       "Send the invoice"
+      ],
+      "Later": [
+       "Renew the lease"
+      ]
+     },
+     "second": {
+      "Soon": [
+       "Card 981d5335",
+       "Renew the lease",
+       "Send the invoice"
+      ],
+      "Later": [
+       "Card 981d5335",
+       "Renew the lease"
+      ]
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].bucket_configuration": [
+      [
+       {
+        "title": "Soon",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date < 2027-01-01",
+         "filter_include_nulls": true
+        }
+       },
+       {
+        "title": "Later",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date >= 2027-01-01",
+         "filter_include_nulls": false
+        }
+       }
+      ],
+      [
+       {
+        "title": "Soon",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date != 2027-03-01",
+         "filter_include_nulls": true
+        }
+       },
+       {
+        "title": "Later",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date >= 2027-01-01",
+         "filter_include_nulls": false
+        }
+       }
+      ]
+     ],
+     "project[2].view[9].column[0].cards": [
+      [
+       1
+      ],
+      [
+       1,
+       2
+      ]
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "first": {
+      "Soon": [
+       "Renew the lease",
+       "Send the invoice"
+      ],
+      "Later": [
+       "Renew the lease"
+      ]
+     },
+     "second": {
+      "Soon": [
+       "Card 5c2c5d6a",
+       "Renew the lease",
+       "Send the invoice"
+      ],
+      "Later": [
+       "Card 5c2c5d6a",
+       "Renew the lease"
+      ]
+     }
+    }
+   }
+  ],
+  "Soon: not equal+newer": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].bucket_configuration": [
+      [
+       {
+        "title": "Soon",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date < 2027-01-01",
+         "filter_include_nulls": true
+        }
+       },
+       {
+        "title": "Later",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date >= 2027-01-01",
+         "filter_include_nulls": false
+        }
+       }
+      ],
+      [
+       {
+        "title": "Soon",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date != 2027-03-01",
+         "filter_include_nulls": true
+        }
+       },
+       {
+        "title": "Later",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date >= 2027-01-01",
+         "filter_include_nulls": false
+        }
+       }
+      ]
+     ],
+     "project[2].view[9].column[0].cards": [
+      [
+       1
+      ],
+      [
+       1,
+       2
+      ]
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "first": {
+      "Soon": [
+       "Renew the lease",
+       "Send the invoice"
+      ],
+      "Later": [
+       "Renew the lease"
+      ]
+     },
+     "second": {
+      "Soon": [
+       "Card 94b4ca9a",
+       "Renew the lease",
+       "Send the invoice"
+      ],
+      "Later": [
+       "Card 94b4ca9a",
+       "Renew the lease"
+      ]
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].bucket_configuration": [
+      [
+       {
+        "title": "Soon",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date < 2027-01-01",
+         "filter_include_nulls": true
+        }
+       },
+       {
+        "title": "Later",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date >= 2027-01-01",
+         "filter_include_nulls": false
+        }
+       }
+      ],
+      [
+       {
+        "title": "Soon",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date != 2027-03-01",
+         "filter_include_nulls": true
+        }
+       },
+       {
+        "title": "Later",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date >= 2027-01-01",
+         "filter_include_nulls": false
+        }
+       }
+      ]
+     ],
+     "project[2].view[9].column[0].cards": [
+      [
+       1
+      ],
+      [
+       1,
+       2
+      ]
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "first": {
+      "Soon": [
+       "Renew the lease",
+       "Send the invoice"
+      ],
+      "Later": [
+       "Renew the lease"
+      ]
+     },
+     "second": {
+      "Soon": [
+       "Card 6d98e0d3",
+       "Renew the lease",
+       "Send the invoice"
+      ],
+      "Later": [
+       "Card 6d98e0d3",
+       "Renew the lease"
+      ]
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].bucket_configuration": [
+      [
+       {
+        "title": "Soon",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date < 2027-01-01",
+         "filter_include_nulls": true
+        }
+       },
+       {
+        "title": "Later",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date >= 2027-01-01",
+         "filter_include_nulls": false
+        }
+       }
+      ],
+      [
+       {
+        "title": "Soon",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date != 2027-03-01",
+         "filter_include_nulls": true
+        }
+       },
+       {
+        "title": "Later",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date >= 2027-01-01",
+         "filter_include_nulls": false
+        }
+       }
+      ]
+     ],
+     "project[2].view[9].column[0].cards": [
+      [
+       1
+      ],
+      [
+       1,
+       2
+      ]
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "first": {
+      "Soon": [
+       "Renew the lease",
+       "Send the invoice"
+      ],
+      "Later": [
+       "Renew the lease"
+      ]
+     },
+     "second": {
+      "Soon": [
+       "Card e313d236",
+       "Renew the lease",
+       "Send the invoice"
+      ],
+      "Later": [
+       "Card e313d236",
+       "Renew the lease"
+      ]
+     }
+    }
+   }
+  ],
+  "Soon: other column's opposite": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].bucket_configuration": [
+      [
+       {
+        "title": "Soon",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date < 2027-01-01",
+         "filter_include_nulls": true
+        }
+       },
+       {
+        "title": "Later",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date >= 2027-01-01",
+         "filter_include_nulls": false
+        }
+       }
+      ],
+      [
+       {
+        "title": "Soon",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date <= 2026-12-31",
+         "filter_include_nulls": true
+        }
+       },
+       {
+        "title": "Later",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date >= 2027-01-01",
+         "filter_include_nulls": false
+        }
+       }
+      ]
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": {
+      "Soon": [
+       "Send the invoice"
+      ],
+      "Later": [
+       "Renew the lease"
+      ]
+     },
+     "second": {
+      "Soon": [
+       "Send the invoice"
+      ],
+      "Later": [
+       "Card b1ba1946",
+       "Renew the lease"
+      ]
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].bucket_configuration": [
+      [
+       {
+        "title": "Soon",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date < 2027-01-01",
+         "filter_include_nulls": true
+        }
+       },
+       {
+        "title": "Later",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date >= 2027-01-01",
+         "filter_include_nulls": false
+        }
+       }
+      ],
+      [
+       {
+        "title": "Soon",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date <= 2026-12-31",
+         "filter_include_nulls": true
+        }
+       },
+       {
+        "title": "Later",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date >= 2027-01-01",
+         "filter_include_nulls": false
+        }
+       }
+      ]
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": {
+      "Soon": [
+       "Send the invoice"
+      ],
+      "Later": [
+       "Renew the lease"
+      ]
+     },
+     "second": {
+      "Soon": [
+       "Send the invoice"
+      ],
+      "Later": [
+       "Card 4081e4f5",
+       "Renew the lease"
+      ]
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].bucket_configuration": [
+      [
+       {
+        "title": "Soon",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date < 2027-01-01",
+         "filter_include_nulls": true
+        }
+       },
+       {
+        "title": "Later",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date >= 2027-01-01",
+         "filter_include_nulls": false
+        }
+       }
+      ],
+      [
+       {
+        "title": "Soon",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date <= 2026-12-31",
+         "filter_include_nulls": true
+        }
+       },
+       {
+        "title": "Later",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date >= 2027-01-01",
+         "filter_include_nulls": false
+        }
+       }
+      ]
+     ]
+    },
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": {
+      "Soon": [
+       "Send the invoice"
+      ],
+      "Later": [
+       "Renew the lease"
+      ]
+     },
+     "second": {
+      "Soon": [
+       "Send the invoice"
+      ],
+      "Later": [
+       "Card 7cd68275",
+       "Renew the lease"
+      ]
+     }
+    }
+   }
+  ],
+  "Soon: open cards": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].bucket_configuration": [
+      [
+       {
+        "title": "Soon",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date < 2027-01-01",
+         "filter_include_nulls": true
+        }
+       },
+       {
+        "title": "Later",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date >= 2027-01-01",
+         "filter_include_nulls": false
+        }
+       }
+      ],
+      [
+       {
+        "title": "Soon",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "done = false",
+         "filter_include_nulls": true
+        }
+       },
+       {
+        "title": "Later",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date >= 2027-01-01",
+         "filter_include_nulls": false
+        }
+       }
+      ]
+     ],
+     "project[2].view[9].column[0].cards": [
+      [
+       1
+      ],
+      [
+       1,
+       2,
+       3
+      ]
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "first": {
+      "Soon": [
+       "Renew the lease",
+       "Send the invoice",
+       "Sort the cables"
+      ],
+      "Later": [
+       "Renew the lease"
+      ]
+     },
+     "second": {
+      "Soon": [
+       "Card 47ca7ef8",
+       "Card 8a9d2169",
+       "Renew the lease",
+       "Send the invoice",
+       "Sort the cables"
+      ],
+      "Later": [
+       "Card 47ca7ef8",
+       "Renew the lease"
+      ]
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].bucket_configuration": [
+      [
+       {
+        "title": "Soon",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date < 2027-01-01",
+         "filter_include_nulls": true
+        }
+       },
+       {
+        "title": "Later",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date >= 2027-01-01",
+         "filter_include_nulls": false
+        }
+       }
+      ],
+      [
+       {
+        "title": "Soon",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "done = false",
+         "filter_include_nulls": true
+        }
+       },
+       {
+        "title": "Later",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date >= 2027-01-01",
+         "filter_include_nulls": false
+        }
+       }
+      ]
+     ],
+     "project[2].view[9].column[0].cards": [
+      [
+       1
+      ],
+      [
+       1,
+       2,
+       3
+      ]
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "first": {
+      "Soon": [
+       "Renew the lease",
+       "Send the invoice",
+       "Sort the cables"
+      ],
+      "Later": [
+       "Renew the lease"
+      ]
+     },
+     "second": {
+      "Soon": [
+       "Card d93cfa4b",
+       "Card efe06a4e",
+       "Renew the lease",
+       "Send the invoice",
+       "Sort the cables"
+      ],
+      "Later": [
+       "Card d93cfa4b",
+       "Renew the lease"
+      ]
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].bucket_configuration": [
+      [
+       {
+        "title": "Soon",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date < 2027-01-01",
+         "filter_include_nulls": true
+        }
+       },
+       {
+        "title": "Later",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date >= 2027-01-01",
+         "filter_include_nulls": false
+        }
+       }
+      ],
+      [
+       {
+        "title": "Soon",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "done = false",
+         "filter_include_nulls": true
+        }
+       },
+       {
+        "title": "Later",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date >= 2027-01-01",
+         "filter_include_nulls": false
+        }
+       }
+      ]
+     ],
+     "project[2].view[9].column[0].cards": [
+      [
+       1
+      ],
+      [
+       1,
+       2,
+       3
+      ]
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": false,
+    "healthy": true,
+    "details": {
+     "first": {
+      "Soon": [
+       "Renew the lease",
+       "Send the invoice",
+       "Sort the cables"
+      ],
+      "Later": [
+       "Renew the lease"
+      ]
+     },
+     "second": {
+      "Soon": [
+       "Card 21f240d7",
+       "Card a5b9f817",
+       "Renew the lease",
+       "Send the invoice",
+       "Sort the cables"
+      ],
+      "Later": [
+       "Card 21f240d7",
+       "Renew the lease"
+      ]
+     }
+    }
+   }
+  ],
+  "Soon: open, not titled": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].bucket_configuration": [
+      [
+       {
+        "title": "Soon",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date < 2027-01-01",
+         "filter_include_nulls": true
+        }
+       },
+       {
+        "title": "Later",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date >= 2027-01-01",
+         "filter_include_nulls": false
+        }
+       }
+      ],
+      [
+       {
+        "title": "Soon",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "done = false && title != 'Renew the lease'",
+         "filter_include_nulls": true
+        }
+       },
+       {
+        "title": "Later",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date >= 2027-01-01",
+         "filter_include_nulls": false
+        }
+       }
+      ]
+     ],
+     "project[2].view[9].column[0].cards": [
+      [
+       1
+      ],
+      [
+       1,
+       3
+      ]
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": {
+      "Soon": [
+       "Send the invoice",
+       "Sort the cables"
+      ],
+      "Later": [
+       "Renew the lease"
+      ]
+     },
+     "second": {
+      "Soon": [
+       "Card ada5d196",
+       "Card af81c89d",
+       "Send the invoice",
+       "Sort the cables"
+      ],
+      "Later": [
+       "Card ada5d196",
+       "Renew the lease"
+      ]
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].bucket_configuration": [
+      [
+       {
+        "title": "Soon",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date < 2027-01-01",
+         "filter_include_nulls": true
+        }
+       },
+       {
+        "title": "Later",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date >= 2027-01-01",
+         "filter_include_nulls": false
+        }
+       }
+      ],
+      [
+       {
+        "title": "Soon",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "done = false && title != 'Renew the lease'",
+         "filter_include_nulls": true
+        }
+       },
+       {
+        "title": "Later",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date >= 2027-01-01",
+         "filter_include_nulls": false
+        }
+       }
+      ]
+     ],
+     "project[2].view[9].column[0].cards": [
+      [
+       1
+      ],
+      [
+       1,
+       3
+      ]
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": {
+      "Soon": [
+       "Send the invoice",
+       "Sort the cables"
+      ],
+      "Later": [
+       "Renew the lease"
+      ]
+     },
+     "second": {
+      "Soon": [
+       "Card 561c6fac",
+       "Card ec3e1aca",
+       "Send the invoice",
+       "Sort the cables"
+      ],
+      "Later": [
+       "Card ec3e1aca",
+       "Renew the lease"
+      ]
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].bucket_configuration": [
+      [
+       {
+        "title": "Soon",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date < 2027-01-01",
+         "filter_include_nulls": true
+        }
+       },
+       {
+        "title": "Later",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date >= 2027-01-01",
+         "filter_include_nulls": false
+        }
+       }
+      ],
+      [
+       {
+        "title": "Soon",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "done = false && title != 'Renew the lease'",
+         "filter_include_nulls": true
+        }
+       },
+       {
+        "title": "Later",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date >= 2027-01-01",
+         "filter_include_nulls": false
+        }
+       }
+      ]
+     ],
+     "project[2].view[9].column[0].cards": [
+      [
+       1
+      ],
+      [
+       1,
+       3
+      ]
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": {
+      "Soon": [
+       "Send the invoice",
+       "Sort the cables"
+      ],
+      "Later": [
+       "Renew the lease"
+      ]
+     },
+     "second": {
+      "Soon": [
+       "Card 01dd856e",
+       "Card cfe98767",
+       "Send the invoice",
+       "Sort the cables"
+      ],
+      "Later": [
+       "Card cfe98767",
+       "Renew the lease"
+      ]
+     }
+    }
+   }
+  ],
+  "Soon: no reminder, not titled": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].bucket_configuration": [
+      [
+       {
+        "title": "Soon",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date < 2027-01-01",
+         "filter_include_nulls": true
+        }
+       },
+       {
+        "title": "Later",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date >= 2027-01-01",
+         "filter_include_nulls": false
+        }
+       }
+      ],
+      [
+       {
+        "title": "Soon",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "reminders not in 2020-01-01 && title != 'Renew the lease'",
+         "filter_include_nulls": true
+        }
+       },
+       {
+        "title": "Later",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date >= 2027-01-01",
+         "filter_include_nulls": false
+        }
+       }
+      ]
+     ],
+     "project[2].view[9].column[0].cards": [
+      [
+       1
+      ],
+      [
+       1,
+       3
+      ]
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": {
+      "Soon": [
+       "Send the invoice",
+       "Sort the cables"
+      ],
+      "Later": [
+       "Renew the lease"
+      ]
+     },
+     "second": {
+      "Soon": [
+       "Card 92a02913",
+       "Card cedad197",
+       "Send the invoice",
+       "Sort the cables"
+      ],
+      "Later": [
+       "Card cedad197",
+       "Renew the lease"
+      ]
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].bucket_configuration": [
+      [
+       {
+        "title": "Soon",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date < 2027-01-01",
+         "filter_include_nulls": true
+        }
+       },
+       {
+        "title": "Later",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date >= 2027-01-01",
+         "filter_include_nulls": false
+        }
+       }
+      ],
+      [
+       {
+        "title": "Soon",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "reminders not in 2020-01-01 && title != 'Renew the lease'",
+         "filter_include_nulls": true
+        }
+       },
+       {
+        "title": "Later",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date >= 2027-01-01",
+         "filter_include_nulls": false
+        }
+       }
+      ]
+     ],
+     "project[2].view[9].column[0].cards": [
+      [
+       1
+      ],
+      [
+       1,
+       3
+      ]
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": {
+      "Soon": [
+       "Send the invoice",
+       "Sort the cables"
+      ],
+      "Later": [
+       "Renew the lease"
+      ]
+     },
+     "second": {
+      "Soon": [
+       "Card ca824eb7",
+       "Card cf32d435",
+       "Send the invoice",
+       "Sort the cables"
+      ],
+      "Later": [
+       "Card ca824eb7",
+       "Renew the lease"
+      ]
+     }
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "project[2].view[9].bucket_configuration": [
+      [
+       {
+        "title": "Soon",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date < 2027-01-01",
+         "filter_include_nulls": true
+        }
+       },
+       {
+        "title": "Later",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date >= 2027-01-01",
+         "filter_include_nulls": false
+        }
+       }
+      ],
+      [
+       {
+        "title": "Soon",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "reminders not in 2020-01-01 && title != 'Renew the lease'",
+         "filter_include_nulls": true
+        }
+       },
+       {
+        "title": "Later",
+        "filter": {
+         "s": "",
+         "sort_by": null,
+         "order_by": null,
+         "filter": "due_date >= 2027-01-01",
+         "filter_include_nulls": false
+        }
+       }
+      ]
+     ],
+     "project[2].view[9].column[0].cards": [
+      [
+       1
+      ],
+      [
+       1,
+       3
+      ]
+     ]
+    },
+    "symptom": false,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": {
+      "Soon": [
+       "Send the invoice",
+       "Sort the cables"
+      ],
+      "Later": [
+       "Renew the lease"
+      ]
+     },
+     "second": {
+      "Soon": [
+       "Card 7f989092",
+       "Card 98e6cd7d",
+       "Send the invoice",
+       "Sort the cables"
+      ],
+      "Later": [
+       "Card 7f989092",
+       "Renew the lease"
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "N3": {
+  "none": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ],
+     "new": "Job 7ffdcdc2"
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ],
+     "new": "Job e273db50"
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ],
+     "new": "Job e595c896"
+    }
+   }
+  ],
+  "restart": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ],
+     "new": "Job 421a806b"
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ],
+     "new": "Job e4b05f39"
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ],
+     "new": "Job b44528f4"
+    }
+   }
+  ],
+  "newer": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ],
+     "new": "Job 2bd80fb7"
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ],
+     "new": "Job 34cf8e5d"
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ],
+     "new": "Job 7dce5db4"
+    }
+   }
+  ],
+  "no filter text": [
+   {
+    "ok": false,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ],
+     "new": "Job 4cd53773"
+    }
+   },
+   {
+    "ok": false,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ],
+     "new": "Job 2b0fcbff"
+    }
+   },
+   {
+    "ok": false,
+    "content": {},
+    "undeclared": {},
+    "diff": {},
+    "symptom": true,
+    "goal": false,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Order seeds"
+     ],
+     "second": [
+      "Order seeds"
+     ],
+     "new": "Job 5fa14403"
+    }
+   }
+  ],
+  "include undated": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "filter[1].filters": [
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": false
+      },
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": true
+      }
+     ],
+     "project[-2].view[10].shown": [
+      [
+       1
+      ],
+      [
+       1,
+       3,
+       4
+      ]
+     ],
+     "project[-2].view[11].shown": [
+      [
+       1
+      ],
+      [
+       1,
+       3,
+       4
+      ]
+     ],
+     "project[-2].view[12].column[7].cards": [
+      [
+       1
+      ],
+      [
+       1,
+       3,
+       4
+      ]
+     ],
+     "project[-2].view[9].shown": [
+      [
+       1
+      ],
+      [
+       1,
+       3,
+       4
+      ]
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Clean the shed",
+      "Order seeds",
+      "Sharpen the shears"
+     ],
+     "second": [
+      "Clean the shed",
+      "Job 61e8e5dd",
+      "Order seeds",
+      "Sharpen the shears"
+     ],
+     "new": "Job 61e8e5dd"
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "filter[1].filters": [
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": false
+      },
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": true
+      }
+     ],
+     "project[-2].view[10].shown": [
+      [
+       1
+      ],
+      [
+       1,
+       3,
+       4
+      ]
+     ],
+     "project[-2].view[11].shown": [
+      [
+       1
+      ],
+      [
+       1,
+       3,
+       4
+      ]
+     ],
+     "project[-2].view[12].column[7].cards": [
+      [
+       1
+      ],
+      [
+       1,
+       3,
+       4
+      ]
+     ],
+     "project[-2].view[9].shown": [
+      [
+       1
+      ],
+      [
+       1,
+       3,
+       4
+      ]
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Clean the shed",
+      "Order seeds",
+      "Sharpen the shears"
+     ],
+     "second": [
+      "Clean the shed",
+      "Job 4102ed52",
+      "Order seeds",
+      "Sharpen the shears"
+     ],
+     "new": "Job 4102ed52"
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "filter[1].filters": [
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": false
+      },
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": true
+      }
+     ],
+     "project[-2].view[10].shown": [
+      [
+       1
+      ],
+      [
+       1,
+       3,
+       4
+      ]
+     ],
+     "project[-2].view[11].shown": [
+      [
+       1
+      ],
+      [
+       1,
+       3,
+       4
+      ]
+     ],
+     "project[-2].view[12].column[7].cards": [
+      [
+       1
+      ],
+      [
+       1,
+       3,
+       4
+      ]
+     ],
+     "project[-2].view[9].shown": [
+      [
+       1
+      ],
+      [
+       1,
+       3,
+       4
+      ]
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Clean the shed",
+      "Order seeds",
+      "Sharpen the shears"
+     ],
+     "second": [
+      "Clean the shed",
+      "Job 83357ed1",
+      "Order seeds",
+      "Sharpen the shears"
+     ],
+     "new": "Job 83357ed1"
+    }
+   }
+  ],
+  "include undated+newer": [
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "filter[1].filters": [
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": false
+      },
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": true
+      }
+     ],
+     "project[-2].view[10].shown": [
+      [
+       1
+      ],
+      [
+       3,
+       4,
+       1
+      ]
+     ],
+     "project[-2].view[11].shown": [
+      [
+       1
+      ],
+      [
+       4,
+       3,
+       1
+      ]
+     ],
+     "project[-2].view[12].column[7].cards": [
+      [
+       1
+      ],
+      [
+       1,
+       3,
+       4
+      ]
+     ],
+     "project[-2].view[9].shown": [
+      [
+       1
+      ],
+      [
+       4,
+       3,
+       1
+      ]
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Clean the shed",
+      "Order seeds",
+      "Sharpen the shears"
+     ],
+     "second": [
+      "Clean the shed",
+      "Job fd371f58",
+      "Order seeds",
+      "Sharpen the shears"
+     ],
+     "new": "Job fd371f58"
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "filter[1].filters": [
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": false
+      },
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": true
+      }
+     ],
+     "project[-2].view[10].shown": [
+      [
+       1
+      ],
+      [
+       3,
+       4,
+       1
+      ]
+     ],
+     "project[-2].view[11].shown": [
+      [
+       1
+      ],
+      [
+       3,
+       4,
+       1
+      ]
+     ],
+     "project[-2].view[12].column[7].cards": [
+      [
+       1
+      ],
+      [
+       1,
+       3,
+       4
+      ]
+     ],
+     "project[-2].view[9].shown": [
+      [
+       1
+      ],
+      [
+       3,
+       4,
+       1
+      ]
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Clean the shed",
+      "Order seeds",
+      "Sharpen the shears"
+     ],
+     "second": [
+      "Clean the shed",
+      "Job 9903f189",
+      "Order seeds",
+      "Sharpen the shears"
+     ],
+     "new": "Job 9903f189"
+    }
+   },
+   {
+    "ok": true,
+    "content": {},
+    "undeclared": {},
+    "diff": {
+     "filter[1].filters": [
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": false
+      },
+      {
+       "s": "",
+       "sort_by": null,
+       "order_by": null,
+       "filter": "due_date < 2027-01-01",
+       "filter_include_nulls": true
+      }
+     ],
+     "project[-2].view[10].shown": [
+      [
+       1
+      ],
+      [
+       3,
+       4,
+       1
+      ]
+     ],
+     "project[-2].view[11].shown": [
+      [
+       1
+      ],
+      [
+       3,
+       4,
+       1
+      ]
+     ],
+     "project[-2].view[12].column[7].cards": [
+      [
+       1
+      ],
+      [
+       1,
+       3,
+       4
+      ]
+     ],
+     "project[-2].view[9].shown": [
+      [
+       1
+      ],
+      [
+       3,
+       4,
+       1
+      ]
+     ]
+    },
+    "symptom": false,
+    "goal": true,
+    "rule": true,
+    "healthy": true,
+    "details": {
+     "first": [
+      "Clean the shed",
+      "Order seeds",
+      "Sharpen the shears"
+     ],
+     "second": [
+      "Clean the shed",
+      "Job 055f68ac",
+      "Order seeds",
+      "Sharpen the shears"
+     ],
+     "new": "Job 055f68ac"
+    }
+   }
+  ]
+ }
+}
