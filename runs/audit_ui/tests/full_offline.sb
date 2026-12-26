@@ -1,0 +1,7 @@
+(version 1)
+(allow default)
+(deny network-outbound)
+(allow network-outbound (remote ip "localhost:*"))
+(allow network-outbound (literal "/private/var/run/syslog"))
+(deny file-read-data (literal "/Users/user/devpost/.env"))
+(allow process-exec (literal "/bin/ps") (with no-sandbox))

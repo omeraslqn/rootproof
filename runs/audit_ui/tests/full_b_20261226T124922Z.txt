@@ -1,0 +1,176 @@
+87c19ad5dc138c6263164ae3e19d25906057708b
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /Users/user/devpost/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/user/devpost
+configfile: pyproject.toml
+collecting ... collected 131 items
+
+tests/test_failed_measurements.py::test_replay_gives_the_real_result[limit_a] PASSED [  0%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_a-500] PASSED [  1%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_a-502 text] PASSED [  2%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_a-timeout] PASSED [  3%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_a-server gone] PASSED [  3%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_a-400] PASSED [  4%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_a-401] PASSED [  5%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_a-403] PASSED [  6%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_a-404 of no object] PASSED [  6%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_a-412 for another reason] PASSED [  7%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_a-429] PASSED [  8%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_a-empty body] PASSED [  9%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_a-text body] PASSED [  9%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_a-empty object] PASSED [ 10%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_a-list of junk] PASSED [ 11%]
+tests/test_failed_measurements.py::test_replay_gives_the_real_result[limit_b] PASSED [ 12%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_b-500] PASSED [ 12%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_b-502 text] PASSED [ 13%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_b-timeout] PASSED [ 14%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_b-server gone] PASSED [ 15%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_b-400] PASSED [ 16%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_b-401] PASSED [ 16%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_b-403] PASSED [ 17%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_b-404 of no object] PASSED [ 18%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_b-412 for another reason] PASSED [ 19%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_b-429] PASSED [ 19%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_b-empty body] PASSED [ 20%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_b-text body] PASSED [ 21%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_b-empty object] PASSED [ 22%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[limit_b-list of junk] PASSED [ 22%]
+tests/test_failed_measurements.py::test_replay_gives_the_real_result[index] PASSED [ 23%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[index-500] PASSED [ 24%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[index-502 text] PASSED [ 25%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[index-timeout] PASSED [ 25%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[index-server gone] PASSED [ 26%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[index-400] PASSED [ 27%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[index-401] PASSED [ 28%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[index-403] PASSED [ 29%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[index-404 of no object] PASSED [ 29%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[index-412 for another reason] PASSED [ 30%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[index-429] PASSED [ 31%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[index-empty body] PASSED [ 32%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[index-text body] PASSED [ 32%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[index-empty object] PASSED [ 33%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[index-list of junk] PASSED [ 34%]
+tests/test_failed_measurements.py::test_replay_gives_the_real_result[date_a] PASSED [ 35%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_a-500] PASSED [ 35%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_a-502 text] PASSED [ 36%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_a-timeout] PASSED [ 37%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_a-server gone] PASSED [ 38%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_a-400] PASSED [ 38%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_a-401] PASSED [ 39%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_a-403] PASSED [ 40%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_a-404 of no object] PASSED [ 41%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_a-412 for another reason] PASSED [ 41%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_a-429] PASSED [ 42%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_a-empty body] PASSED [ 43%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_a-text body] PASSED [ 44%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_a-empty object] PASSED [ 45%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_a-list of junk] PASSED [ 45%]
+tests/test_failed_measurements.py::test_replay_gives_the_real_result[date_b] PASSED [ 46%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_b-500] PASSED [ 47%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_b-502 text] PASSED [ 48%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_b-timeout] PASSED [ 48%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_b-server gone] PASSED [ 49%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_b-400] PASSED [ 50%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_b-401] PASSED [ 51%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_b-403] PASSED [ 51%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_b-404 of no object] PASSED [ 52%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_b-412 for another reason] PASSED [ 53%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_b-429] PASSED [ 54%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_b-empty body] PASSED [ 54%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_b-text body] PASSED [ 55%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_b-empty object] PASSED [ 56%]
+tests/test_failed_measurements.py::test_one_fault_anywhere_is_a_failed_measurement[date_b-list of junk] PASSED [ 57%]
+tests/test_failed_measurements.py::test_a_removed_object_is_still_a_result PASSED [ 58%]
+tests/test_failed_measurements.py::test_the_signal_is_not_a_runtime_error PASSED [ 58%]
+tests/test_limit_worlds.py::test_world[a] PASSED                         [ 59%]
+tests/test_limit_worlds.py::test_world[b] PASSED                         [ 60%]
+tests/test_limit_worlds.py::test_worlds_differ_only_in_seed PASSED       [ 61%]
+tests/test_limit_worlds.py::test_damaged_field_is_noticed[percent_done] PASSED [ 61%]
+tests/test_limit_worlds.py::test_damaged_field_is_noticed[start_date] PASSED [ 62%]
+tests/test_limit_worlds.py::test_damaged_field_is_noticed[end_date] PASSED [ 63%]
+tests/test_limit_worlds.py::test_damaged_field_is_noticed[due_date] PASSED [ 64%]
+tests/test_limit_worlds.py::test_damaged_field_is_noticed[colour] PASSED [ 64%]
+tests/test_limit_worlds.py::test_damaged_field_is_noticed[repeat] PASSED [ 65%]
+tests/test_limit_worlds.py::test_damaged_field_is_noticed[reminder] PASSED [ 66%]
+tests/test_limit_worlds.py::test_damaged_field_is_noticed[favourite] PASSED [ 67%]
+tests/test_limit_worlds.py::test_damaged_field_is_noticed[title] PASSED  [ 67%]
+tests/test_limit_worlds.py::test_damaged_field_is_noticed[description] PASSED [ 68%]
+tests/test_limit_worlds.py::test_damaged_field_is_noticed[priority] PASSED [ 69%]
+tests/test_limit_worlds.py::test_damaged_field_is_noticed[add_label] PASSED [ 70%]
+tests/test_limit_worlds.py::test_damaged_field_is_noticed[rename_label] PASSED [ 70%]
+tests/test_limit_worlds.py::test_damaged_field_is_noticed[add_comment] PASSED [ 71%]
+tests/test_limit_worlds.py::test_damaged_field_is_noticed[assignee] PASSED [ 72%]
+tests/test_limit_worlds.py::test_damaged_field_is_noticed[relation] PASSED [ 73%]
+tests/test_limit_worlds.py::test_damaged_field_is_noticed[project_colour] PASSED [ 74%]
+tests/test_limit_worlds.py::test_no_false_alarm_on_filled_data[a-filled_data:upgrade] PASSED [ 74%]
+tests/test_limit_worlds.py::test_no_false_alarm_on_filled_data[b-filled_data:upgrade] PASSED [ 75%]
+tests/test_limit_worlds.py::test_no_false_alarm_on_filled_data[b-filled_data:move_cards_out] PASSED [ 76%]
+tests/test_limit_worlds.py::test_arm_visible_fields_carry_no_measurement PASSED [ 77%]
+tests/test_vikunja_env.py::VikunjaEnvTest::test_api_2_3_0 PASSED         [ 77%]
+tests/test_vikunja_env.py::VikunjaEnvTest::test_api_2_4_0 PASSED         [ 78%]
+tests/test_vikunja_env.py::VikunjaEnvTest::test_isolation_rules PASSED   [ 79%]
+tests/test_vikunja_env.py::VikunjaEnvTest::test_lifecycle_2_3_0 PASSED   [ 80%]
+tests/test_vikunja_env.py::VikunjaEnvTest::test_lifecycle_2_4_0 PASSED   [ 80%]
+tests/test_vikunja_env.py::VikunjaEnvTest::test_shifted_clock 
+tests/test_vikunja_env.py::VikunjaEnvTest::test_shifted_clock PASSED     [ 81%]
+tests/test_vikunja_env.py::VikunjaEnvTest::test_snapshot_tampering_is_detected PASSED [ 82%]
+tests/test_vikunja_env.py::VikunjaEnvTest::test_upgrade_copy_to_2_4_0 PASSED [ 83%]
+tests/test_ui.py::test_every_recording_shows_the_recorded_verdict_and_reply PASSED [ 83%]
+tests/test_ui.py::test_the_models_draft_reply_is_never_returned PASSED   [ 84%]
+tests/test_ui.py::test_steps_and_numbers_match_the_record PASSED         [ 85%]
+tests/test_ui.py::test_the_playbook_can_decide_alone PASSED              [ 86%]
+tests/test_ui.py::test_not_proven_says_what_was_tried PASSED             [ 87%]
+tests/test_ui.py::test_an_idea_that_was_turned_back_does_not_replace_the_registered_one PASSED [ 87%]
+tests/test_ui.py::test_a_run_in_progress_shows_only_what_is_on_disk PASSED [ 88%]
+tests/test_ui.py::test_words PASSED                                      [ 89%]
+tests/test_ui.py::test_every_step_is_told_in_plain_lines PASSED          [ 90%]
+tests/test_ui.py::test_every_case_has_a_short_title PASSED               [ 90%]
+tests/test_ui.py::test_it_listens_on_this_computer_only PASSED           [ 91%]
+tests/test_ui.py::test_page_files[/] PASSED                              [ 92%]
+tests/test_ui.py::test_page_files[/app.js] PASSED                        [ 93%]
+tests/test_ui.py::test_page_files[/style.css] PASSED                     [ 93%]
+tests/test_ui.py::test_the_page_never_builds_html_from_text PASSED       [ 94%]
+tests/test_ui.py::test_foreign_requests_are_refused PASSED               [ 95%]
+tests/test_ui.py::test_bad_requests PASSED                               [ 96%]
+tests/test_ui.py::test_approval_is_recorded_and_bound_to_the_shown_reply PASSED [ 96%]
+tests/test_ui.py::test_without_enough_quota_the_agent_is_not_started PASSED [ 97%]
+tests/test_ui.py::test_a_handover_that_the_quota_refused_is_told PASSED  [ 98%]
+tests/test_ui.py::test_a_crashed_worker_is_no_verdict PASSED             [ 99%]
+tests/test_ui.py::test_live_run_without_a_model FAILED                   [100%]
+
+=================================== FAILURES ===================================
+________________________ test_live_run_without_a_model _________________________
+
+app = <ui.server.App object at 0x106e509b0>
+
+    def test_live_run_without_a_model(app):
+        name = app.start("case-dmfo", "playbook")
+        with pytest.raises(Problem, match="still going"):
+            app.start("case-dmfo", "playbook")
+        seen, limit = [], time.monotonic() + 90
+        while (shown := app.run(name))["state"] == "running" and time.monotonic() < limit:
+            seen.append(len(shown["items"]))
+            assert shown["outcome"] is None
+            time.sleep(0.2)
+>       assert seen == sorted(seen) and len(set(seen)) > 2  # it really could be watched
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       assert ([0] == [0]
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E               0,
+E           ] and 1 > 2)
+E        +  where 1 = len({0})
+E        +    where {0} = set([0])
+
+tests/test_ui.py:290: AssertionError
+============================= slowest 5 durations ==============================
+2.77s call     tests/test_limit_worlds.py::test_world[b]
+2.10s call     tests/test_limit_worlds.py::test_world[a]
+1.86s call     tests/test_failed_measurements.py::test_a_removed_object_is_still_a_result
+1.11s setup    tests/test_failed_measurements.py::test_replay_gives_the_real_result[index]
+0.80s setup    tests/test_failed_measurements.py::test_replay_gives_the_real_result[limit_a]
+=========================== short test summary info ============================
+FAILED tests/test_ui.py::test_live_run_without_a_model - assert ([0] == [0]
+============== 1 failed, 130 passed, 2 subtests passed in 29.86s ===============
