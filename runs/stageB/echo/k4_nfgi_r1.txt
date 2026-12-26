@@ -1,0 +1,12 @@
+replay of k4_case-nfgi_r1_20261226T062824289983Z; not a result
+before:
+  e1 check present=None charged=False {} malformed request: hypotheses[0].{statement: an unknown field, allowed: id, statement, implies, remedy, replaces; hypotheses[0].statement: missing, but required. Nothing was run or registered; the experiment was not charged
+  e2 check present=True charged=True {'h1': 'OPEN', 'h2': 'OPEN'} NOTE[So far this check has only said that the symptom is present.] 
+  e3 API present=False charged=True {'h1': 'SUPPORTED', 'h2': 'REFUTED'} 
+  e4 VERSION present=True charged=True {'h1': 'SUPPORTED', 'h2': 'REFUTED', 'h3': 'REFUTED'} 
+now:
+  e1 check present=None charged=False {} malformed request: hypotheses[0].{statement: an unknown field, allowed: id, statement, implies, remedy, replaces; hypotheses[0].statement: missing, but required. Nothing was run or registered; the experiment was not charged
+  e2 check present=True charged=True {'h1': 'OPEN', 'h2': 'OPEN'} NOTE[So far this check has only said that the symptom is present.] 
+  e3 API present=False charged=True {'h1': 'SUPPORTED', 'h2': 'REFUTED'} 
+  e4 VERSION present=True charged=True {'h1': 'SUPPORTED', 'h2': 'REFUTED', 'h3': 'REFUTED'} 
+  proposal: accepted=True [] []

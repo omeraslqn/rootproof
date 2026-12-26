@@ -1,0 +1,10 @@
+slot 1 of 10: finished
+slot 2 of 10: finished
+slot 3 of 10: finished
+slot 4 of 10: finished
+slot 5 of 10: finished
+slot 6 of 10: finished
+slot 7 of 10: finished
+slot 8 of 10: finished
+slot 9 of 10: finished
+slot 10 of 10: finished

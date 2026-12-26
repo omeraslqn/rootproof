@@ -1,0 +1,31 @@
+email {}
+login name {}
+home path {}
+host name {}
+git name part {}
+google key {}
+bearer/jwt {}
+sk/fi key {}
+hex32+ near key {}
+('http.jsonl', 'annotator', 'str') 105
+('http.jsonl', 'annotator_email', '[PERSONAL]') 105
+('http.jsonl', 'annotator_name', '[PERSONAL]') 105
+('http.jsonl', 'label_name', 'str') 105
+('http.jsonl', 'name', 'str') 25
+('http.jsonl', 'organization', 'str') 20
+('read_back', 'annotator', 'str') 50
+('read_back', 'annotator_email', '[PERSONAL]') 50
+('read_back', 'annotator_name', '[PERSONAL]') 50
+('read_back', 'label_name', 'str') 50
+('traces', '/user', 'dict') 1
+('traces', 'created_by', 'dict') 298
+('traces', 'discoverable_by_email', 'bool') 7
+('traces', 'discoverable_by_name', 'bool') 7
+('traces', 'email_reminders_enabled', 'bool') 8
+('traces', 'gen_ai.provider.name', 'str') 58
+('traces', 'gen_ai.tool.name', 'str') 57
+('traces', 'is_local_user', 'bool') 1
+('traces', 'name', 'str') 572
+('traces', 'owner', 'dict') 5
+('traces', 'user_deletion_enabled', 'bool') 1
+('traces', 'username', 'str') 304

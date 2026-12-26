@@ -1,0 +1,16 @@
+STANDS reordered limit query first miss predicted guess False unlock True check finds symptom untouched: False
+STANDS reordered limit query first miss predicted guess False unlock False check finds symptom untouched: False
+STANDS reordered limit query first miss unpredicted guess False unlock True check finds symptom untouched: False
+STANDS reordered limit query first miss unpredicted guess False unlock False check finds symptom untouched: False
+STANDS no-op step first limit query first miss predicted guess False unlock True check finds symptom untouched: False
+STANDS no-op step first limit query first miss predicted guess False unlock False check finds symptom untouched: False
+STANDS no-op step first limit query first miss unpredicted guess False unlock True check finds symptom untouched: False
+STANDS no-op step first limit query first miss unpredicted guess False unlock False check finds symptom untouched: False
+STANDS no-op step last limit query first miss predicted guess False unlock True check finds symptom untouched: False
+STANDS no-op step last limit query first miss predicted guess False unlock False check finds symptom untouched: False
+STANDS no-op step last limit query first miss unpredicted guess False unlock True check finds symptom untouched: False
+STANDS no-op step last limit query first miss unpredicted guess False unlock False check finds symptom untouched: False
+STANDS step twice limit query first miss unpredicted guess False unlock True check finds symptom untouched: False
+STANDS step twice limit query first miss unpredicted guess False unlock False check finds symptom untouched: False
+1 grid done
+2 fuzz 8000: stood 238 | refuted or not working but standing 0 | on the limit query 32

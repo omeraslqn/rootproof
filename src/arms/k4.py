@@ -54,7 +54,9 @@ predict only what follows from the hypothesis:
 some other change might also hide the symptom, so make no prediction there.
    Results belong to the check they were measured with, and they count only once \
 that check has said present on the untouched copy and absent in some experiment. \
-Until then "check_note" says what is missing. If you change the check, test the \
+Until then "check_note" says what is missing. If the check said absent only because \
+an action wrote the very value it reads, a result against a hypothesis is \
+inconclusive and the hypothesis stays OPEN. If you change the check, test the \
 hypotheses again with the new one; "to_test_again" lists experiments that went \
 against a hypothesis. Each must be repeated with the same prediction, and the \
 prediction must come true, before the hypothesis can be proposed. Change a \

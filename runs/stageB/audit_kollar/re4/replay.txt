@@ -1,0 +1,37 @@
+k3b_case-hzmo_r1_ exps 0 echoes [] status changes 0 proposal changes [] cut 0
+k3b_case-nfgi_r1_ exps 0 echoes [] status changes 0 proposal changes [] cut 0
+k3b_case-qvte_r1_ exps 0 echoes [] status changes 0 proposal changes [] cut 0
+k3b_case-rbyo_r1_ exps 0 echoes [] status changes 0 proposal changes [] cut 0
+k3b_case-wkdu_r1_ exps 0 echoes [] status changes 0 proposal changes [] cut 0
+k4_case-hzmo_r1_2 exps 10 echoes [] status changes 0 proposal changes [] cut 0
+k4_case-nfgi_r1_2 exps 4 echoes [] status changes 0 proposal changes [] cut 0
+k4_case-qvte_r1_2 exps 7 echoes ['e6', 'e7'] status changes 2 proposal changes [] cut 0
+     e6 {'h_bug': 'REF', 'h_config': 'SUP'} -> {'h_bug': 'OPE', 'h_config': 'SUP'}
+     e7 {'h_bug': 'REF', 'h_config': 'SUP', 'h_two': 'SUP'} -> {'h_bug': 'OPE', 'h_config': 'SUP', 'h_two': 'SUP'}
+k4_case-rbyo_r1_2 exps 5 echoes [] status changes 0 proposal changes [] cut 0
+k4_case-wkdu_r1_2 exps 5 echoes [] status changes 0 proposal changes [] cut 0
+k4_case-hzmo_r1_2 exps 12 echoes [] status changes 0 proposal changes [] cut 0
+k4_case-hzmo_r2_2 exps 13 echoes [] status changes 0 proposal changes [] cut 0
+k4_case-hzmo_r3_2 exps 7 echoes ['e6'] status changes 1 proposal changes [] cut 0
+     e6 {'h1': 'REF', 'h2': 'SUP', 'h3': 'SUP'} -> {'h1': 'OPE', 'h2': 'SUP', 'h3': 'SUP'}
+k4_case-nfgi_r1_2 exps 4 echoes [] status changes 0 proposal changes [] cut 0
+k4_case-nfgi_r2_2 exps 12 echoes [] status changes 0 proposal changes [] cut 0
+k4_case-nfgi_r3_2 exps 11 echoes [] status changes 0 proposal changes [] cut 0
+k4_case-qvte_r1_2 exps 12 echoes ['e7', 'e12'] status changes 4 proposal changes [(('MISCONFIGURATION', 'chosen hypothesis was refuted'), ('MISCONFIGURATION', 'chosen hypothesis has an inconclusive result against it. So ')), (('MISCONFIGURATION', 'chosen hypothesis was refuted'), ('MISCONFIGURATION', 'chosen hypothesis has an inconclusive result against it. So '))] cut 0
+     e7 {'h_bug': 'REF', 'h_config': 'SUP', 'h_config_v2': 'SUP'} -> {'h_bug': 'OPE', 'h_config': 'SUP', 'h_config_v2': 'SUP'}
+     e9 {'h_bug': 'REF', 'h_config': 'SUP', 'h_config_v2': 'REF', 'h_config_v3': 'REF'} -> {'h_bug': 'OPE', 'h_config': 'SUP', 'h_config_v2': 'OPE', 'h_config_v3': 'OPE'}
+     e11 {'h_bug': 'REF', 'h_config': 'SUP', 'h_config_v2': 'REF', 'h_config_v3': 'REF', 'h_bug_v2': 'REF'} -> {'h_bug': 'OPE', 'h_config': 'SUP', 'h_config_v2': 'OPE', 'h_config_v3': 'OPE', 'h_bug_v2': 'OPE'}
+     e12 {'h_bug': 'REF', 'h_config': 'SUP', 'h_config_v2': 'REF', 'h_config_v3': 'REF', 'h_bug_v2': 'REF', 'h_config_final': 'REF', 'h_bug_final': 'REF'} -> {'h_bug': 'OPE', 'h_config': 'SUP', 'h_config_v2': 'OPE', 'h_config_v3': 'OPE', 'h_bug_v2': 'OPE', 'h_config_final': 'OPE', 'h_bug_final': 'OPE'}
+k4_case-qvte_r2_2 exps 6 echoes ['e4', 'e6'] status changes 2 proposal changes [] cut 0
+     e4 {'h_bug': 'REF', 'h_config': 'SUP', 'h1': 'SUP', 'h2': 'REF'} -> {'h_bug': 'OPE', 'h_config': 'SUP', 'h1': 'SUP', 'h2': 'OPE'}
+     e6 {'h_bug': 'REF', 'h_config': 'SUP', 'h1': 'SUP', 'h2': 'REF', 'h1_new': 'SUP', 'h_bug_rev': 'REF'} -> {'h_bug': 'OPE', 'h_config': 'SUP', 'h1': 'SUP', 'h2': 'OPE', 'h1_new': 'SUP', 'h_bug_rev': 'OPE'}
+k4_case-qvte_r3_2 exps 6 echoes ['e3', 'e6'] status changes 3 proposal changes [] cut 0
+     e3 {'h1': 'REF', 'h2': 'SUP'} -> {'h1': 'OPE', 'h2': 'SUP'}
+     e5 {'h1': 'REF', 'h2': 'SUP', 'h3': 'OPE'} -> {'h1': 'OPE', 'h2': 'SUP', 'h3': 'OPE'}
+     e6 {'h1': 'REF', 'h2': 'SUP', 'h3': 'SUP'} -> {'h1': 'OPE', 'h2': 'SUP', 'h3': 'SUP'}
+k4_case-rbyo_r1_2 exps 6 echoes [] status changes 0 proposal changes [] cut 0
+k4_case-rbyo_r2_2 exps 6 echoes [] status changes 0 proposal changes [] cut 0
+k4_case-rbyo_r3_2 exps 7 echoes [] status changes 0 proposal changes [] cut 0
+k4_case-wkdu_r1_2 exps 9 echoes [] status changes 0 proposal changes [] cut 0
+k4_case-wkdu_r2_2 exps 8 echoes [] status changes 0 proposal changes [] cut 0
+k4_case-wkdu_r3_2 exps 7 echoes [] status changes 0 proposal changes [] cut 0

@@ -23,6 +23,11 @@ good. Here every result is kept with its check and its actions:
   holds whatever the arm predicted, and also for an explanation registered later: if
   the symptom stayed, that is a miss like any other. And nothing can be proposed until
   the check in use has said absent after exactly its remedy.
+* "Absent" shows that a check can notice a cure only if it is more than an echo: an
+  action wrote a value and the check reads that same value back (see `echoed`).
+  Until such a check has said absent for another reason, a result against a
+  hypothesis is inconclusive. It stays OPEN, not REFUTED, and still cannot be
+  proposed. An echo also clears no miss of a check that has shown more than that.
 * The steps of a remedy may depend on their order. A trial of the same steps in
   another order says nothing about it: neither a miss nor a cure.
 """
@@ -30,14 +35,16 @@ good. Here every result is kept with its check and its actions:
 from __future__ import annotations
 
 import json
-from collections.abc import Sequence
+from collections.abc import Iterator, Mapping, Sequence
 from dataclasses import dataclass, replace
 from typing import Any
 from urllib.parse import unquote
 
-from core.logic import HypothesisLedger
+from core.logic import CheckError, HypothesisLedger, symptom_present
 from core.record import to_json
-from core.types import Action, Hypothesis, HypothesisStatus, Proposal, SymptomCheck, Tag
+from core.types import (
+    Action, ApiResponse, Hypothesis, HypothesisStatus, Proposal, SymptomCheck, Tag,
+)
 
 NEVER_PRESENT = (
     "This check did not find the symptom on the untouched copy, so no result measured with it "
@@ -47,6 +54,10 @@ NEVER_ABSENT = (
     "hypothesis until it has said absent in some experiment; then the earlier ones count too. If "
     "a change should have worked, compare check_responses and data_changes with your conditions: "
     "the check may be unable to notice a cure.")
+ONLY_ECHO = (
+    "So far this check has said absent only where an action had itself written the value that the "
+    "check reads. That does not show whether the check follows what the customer sees, so a "
+    "result against a hypothesis is inconclusive: the hypothesis stays OPEN.")
 CANNOT_CLEAR = (
     "This check does not find the symptom on the untouched copy. It cannot clear a result that "
     "another check gave against a hypothesis.")
@@ -59,6 +70,7 @@ class _Run:
     actions: tuple[str, ...]
     present: bool
     predicted: dict[Any, bool]  # signature -> whether the arm expected the symptom
+    echo: bool = False  # absent only because an action wrote the value read
 
 
 @dataclass(frozen=True)
@@ -72,6 +84,54 @@ class _Test:
     @property
     def matched(self) -> bool:
         return self.run.present == self.expected
+
+
+def echoed(check: SymptomCheck, responses: Sequence[ApiResponse], actions: Sequence[Action],
+           changes: Sequence[Mapping[str, Any]]) -> bool:
+    """Whether a check that said absent only reads back what the actions wrote: with
+    the old values in the place of the written ones it would say present. `changes`:
+    the user data that the actions changed, as in "data_changes"."""
+    wrote = {(k, _text(v)) for a in actions if a.call for k, v in _leaves("", a.call.body)}
+    old: dict[tuple[str, str], list[Any]] = {}
+    for change in changes:
+        name = change["field"].split(".")[-1]
+        before = dict(_leaves(name, change["before"]))
+        for key, value in _leaves(name, change["after"]):
+            if (key, _text(value)) in wrote:
+                old.setdefault((key, _text(value)), []).append(before.get(key))
+
+    def put_back(value: Any, turn: int, key: str = "") -> Any:
+        if isinstance(value, Mapping):
+            return {k: put_back(v, turn, k) for k, v in value.items()}
+        if isinstance(value, (list, tuple)):
+            return [put_back(v, turn, key) for v in value]
+        found = old.get((key, _text(value)))
+        return found[turn % len(found)] if found else value
+
+    for turn in range(max(map(len, old.values()), default=0)):
+        try:
+            if symptom_present(check, [ApiResponse(r.status, put_back(r.body, turn))
+                                       for r in responses]):
+                return True
+        except CheckError:
+            pass
+    return False
+
+
+def _leaves(key: str, value: Any) -> Iterator[tuple[str, Any]]:
+    """Every single value with the name of its field."""
+    if isinstance(value, Mapping):
+        for name, item in value.items():
+            yield from _leaves(name, item)
+    elif isinstance(value, (list, tuple)):
+        for item in value:
+            yield from _leaves(key, item)
+    else:
+        yield key, value
+
+
+def _text(value: Any) -> str:
+    return json.dumps(value, sort_keys=True)
 
 
 def _form(check: SymptomCheck) -> str:
@@ -100,11 +160,13 @@ class CheckedLedger(HypothesisLedger):
         self._found_by: set[str] = set()  # forms that said present on the untouched copy
         self._finds: set[str] = set()  # checks that did
         self._absent: set[str] = set()  # checks that said absent in some experiment
+        self._proven: set[str] = set()  # checks where that was no echo
         self._current: str | None = None
         self._current_form = ""
 
     def observe(self, experiment_id: str, present: bool | None,
-                check: SymptomCheck | None = None, actions: Sequence[Action] = ()) -> None:
+                check: SymptomCheck | None = None, actions: Sequence[Action] = (),
+                echo: bool = False) -> None:
         """Compare with the result. None (no measurement) changes nothing."""
         if experiment_id in self._closed:
             raise ValueError("this experiment already has a result")
@@ -119,11 +181,13 @@ class CheckedLedger(HypothesisLedger):
         done = _in_order(actions)
         if not present:
             self._absent.add(key)
+            if not echo:
+                self._proven.add(key)
         elif not done:
             self._found_by.add(self._current_form)
             self._finds.add(key)
         self._runs.append(_Run(experiment_id, key, done, present, {
-            self.hypotheses[p.hypothesis_id].signature: p.expects_symptom for p in predictions}))
+            self.hypotheses[p.hypothesis_id].signature: p.expects_symptom for p in predictions}, echo))
         self._status = {h.signature: self._judge(h) for h in self.hypotheses.values()}
 
     @property
@@ -137,6 +201,8 @@ class CheckedLedger(HypothesisLedger):
             return ""
         if missing := self._missing:
             return missing
+        if self._current not in self._proven:
+            return ONLY_ECHO
         return "" if self._current in self._finds else CANNOT_CLEAR
 
     @property
@@ -157,7 +223,8 @@ class CheckedLedger(HypothesisLedger):
             return HypothesisStatus.OPEN
         tests = [t for t in self._tests(hypothesis) if t.run.check == self._current]
         if not all(t.matched for t in tests):
-            return HypothesisStatus.REFUTED
+            return (HypothesisStatus.REFUTED if self._current in self._proven
+                    else HypothesisStatus.OPEN)
         if all(t.own for t in tests) or self._outstanding(hypothesis):
             return HypothesisStatus.OPEN  # nothing it predicted has come true yet
         return HypothesisStatus.SUPPORTED
@@ -183,7 +250,8 @@ class CheckedLedger(HypothesisLedger):
             if not old.matched and old.run.check != self._current
             and not (self._current in self._finds and any(
                 new.run.check == self._current and new.run.actions == old.run.actions
-                and new.expected == old.expected and new.matched for new in mine[i + 1:]))))
+                and new.expected == old.expected and new.matched
+                and not (new.run.echo and old.run.check in self._proven) for new in mine[i + 1:]))))
 
     def _cured(self, hypothesis: Hypothesis) -> bool:
         return any(t.own and t.matched and t.run.check == self._current
@@ -206,6 +274,10 @@ class CheckedLedger(HypothesisLedger):
             elif self._judge(hypothesis) is HypothesisStatus.OPEN:
                 if self._missing and any(run.predicted for run in self._runs):
                     found.append(f"chosen hypothesis has no result that counts. {self._missing}")
+                elif self._current not in self._proven and any(
+                        t.run.check == self._current and not t.matched
+                        for t in self._tests(hypothesis)):
+                    found.append(f"chosen hypothesis has an inconclusive result against it. {ONLY_ECHO}")
                 elif again := self._outstanding(hypothesis):
                     found.append("chosen hypothesis failed with another check and must be tested "
                                  f"again with the present one: repeat {', '.join(again)}")

@@ -93,3 +93,46 @@ Gerçek model; `src/gate` ve `src/core` yeni hâli; `replay2` sayıları; koşuc
 **K4'ün kimlikten doldurması:** bir üstünlüktür, **açıklanmalı; kaldırılması gerekmez**. Gerekçe doğru: kayıt karşılaştırması birebirdir, bir sözcük farkı K4'e içerik reddi ve bir öneri kaybettirir (OKUNDU). k3b aynı alanları her öneride baştan yazar; biçim hatası ona çağrı harcatır, dört haktan sonra öneri de. Şu an yalnız `docs/devir/arac_kutusu.md` içinde yazılı. Protokolün bölüm 3'ündeki "farkın içindedir" listesine donmadan önce, sonra da rapora eklenmeli.
 
 **Doğrulanmadı:** gerçek model; `src/gate` ve `src/core` yeni hâli; puanlayıcının aynı adımların iki sırasını karıştırması (devir notunda açık iş olarak yazılı).
+
+---
+
+# Dördüncü denetim: yankı kuralı (26 Aralık 2026, 09.38-09.48 TSİ)
+
+**Sonuç: GEÇTİ.** Donmayı engelleyen bulgu yok; 4 küçük bulgu var, K10 ve K11 açıklanmalı (K10 düzeltilebilir de). Denetlenen: `bf2772c` üstünde commit edilmemiş `src/toolbox`, `src/arms/k4.py`, `tests`. Kayıtlar: `runs/stageB/audit_kollar/re4/`. Model çağrılmadı.
+
+## 1. Saldırılar
+- **Gerçek çürütmeden kaçış yok.** 6000 rastgele dizi, üç uydurma dünya, kuralla ve kuralsız: kuralla yeni önerilebilen açıklama 0 (`attack.txt` D). Önceki sıra, yeniden yazım ve etkisiz adım saldırıları aynı sonucu verdi (`attack3.txt`); gerçek kapı önceki saldırıların hepsini reddetti (`attack_gate*.txt`).
+- **K10 (küçük): doğru açıklama hâlâ yanlış REFUTED olabiliyor.** Eylem değeri yazmak yerine **alanı gövdeden çıkarırsa** sunucu onu sıfırlar; denetim "yok" der, kural bunu yankı saymaz. Pilotun denetimiyle gerçek kopyada: `limit: 0` yazınca doğru açıklama OPEN ve uyarı var; `limit` yazılmayınca REFUTED ve uyarı yok (`attack_omit.txt`). Aynı boşluk: `"0"`/`0`, `0.0`/`0`, başka yazılmış tarih, iki nesneyi ayrı koşullarla okuyan denetim, silme ve ekleme (`attack.txt` A). HEAD'den kötü değil, kalıcı değil; ama kural pilot kusurunu yalnız kısmen kapatır. Devir notundaki sınırlar bunu açıkça saymıyor. Test de bunu bilinçli olarak yankı dışı tutuyor.
+- **Kalıcı kilit:** iyi bir denetim sonradan gelirse yok; dürüst tahminli 3000 dizide doğru açıklama hepsinde önerilebilir oldu (D). Tek istisna yazılı sınır 3 (E): şikâyet yazılan alanın kendisiyse ve kanıtlı ama yanlış bir denetim çareyi önce çürüttüyse, o alanı okuyan denetim onu bir daha açamaz. HEAD'de açılıyordu. Kaçışı kapatmanın bedeli; seyrek (**K12**, küçük).
+
+## 2. Yankı SUPPORTED verebiliyor (K11, küçük)
+Asimetri gerçek: aynı yankı doğru açıklamayı çürütemez ama yanlış ayarı SUPPORTED ve **önerilebilir** yapar (B). Pilot qvte'de tam bu olmuştu ve durum yeni kuralla aynı: yanlış ayar SUPPORTED kalır. Donmayı engellemez:
+- HEAD'de de vardı, kural onu artırmıyor.
+- Pilotta kapı bu öneriyi VERDICT ile reddetti; kapı kolun denetimini hükümde kullanmıyor.
+- Zararı Ü'ye: bir öneri. Yanlış hükmün ulaşmasına yol açmaz.
+- Kapatmak, şikâyetin yazılan alanın kendisi olduğu doğru çareleri engellerdi.
+
+Raporda "SUPPORTED, denetimin belirtiyi izlediğini göstermez" diye yazılmalı.
+
+## 3. Genellik ve adalet
+- Kural vaka, alan veya uç adı içermiyor; yalnız kolun kendi eylemi, değişen veri ve denetim yanıtı kullanılıyor. qvte'den doğdu, ama hzmo r3 kaydında da tetiklendi. Dünya bilgisi yok.
+- Yeni metinler (K4 istemi, `check_symptom` açıklaması, `ONLY_ECHO`) neden, çare veya dünya ima etmiyor.
+- k3b istemi, `propose_verdict` şeması, K2, K3 ve politika HEAD ile aynı özet (`texts_head.txt`, `texts_now.txt`). Değişen yalnız Ü'nün deney kaydı; C'de deney yok. Ü'ye yeni bilgi değil, kendi kaydının kusurunun kısmen giderilmesidir: haksız üstünlük görmedim. Ü - C farkına dahil olduğu yazılmalı.
+
+## 4. Oynatma (`replay.txt`)
+| Kayıt | Değişen |
+|---|---|
+| Pilot, 5 k3b | Deney yok, değişiklik yok |
+| Pilot, 5 K4 | Yalnız qvte (e6, e7): doğru açıklama REFUTED yerine OPEN |
+| Aşama 4, 15 K4 | qvte r1, r2, r3 ve hzmo r3 (e6): REFUTED yerine OPEN |
+
+Hiçbir önerinin önerilebilirliği değişmedi; qvte r1'de yalnız ret nedeni metni değişti. Kural qvte'yi kazandırmaz, bu gösterilmedi. Oynatma kola gösterilen yanıtları kullanır.
+
+## 5. Değişmeyenler ve testler
+- `k1.py`, `k3b.py`, `common.py`, kapı, çekirdek, koşucu, dünyalar, protokol HEAD ile aynı; sınırlar ve eşikler değişmedi.
+- `tests/test_arms_llm.py` HEAD ile bire bir aynı: geri alma tam. Başka beklenmeyen dosya değişikliği yok.
+- K1 beş eski dünyada yeniden koşuldu: 5/5, model aşaması başlamadı. Testler: 357 + 172 geçti (`tests_a.txt`, `tests_b.txt`).
+- **K13 (küçük):** `test_toolbox.py`de bir eski beklenti REFUTED'dan OPEN'a çevrildi, denetçi saldırısı testi başka denetime taşındı. İkisi de kuralın sonucu, gizleme değil.
+
+## Doğrulanmadı
+Gerçek modelin yeni metinlerle davranışı (ikinci pilot gerekir); saklı dünyalarda kuralın etkisi (açılmadı); `test_reply`, `test_llm`, kapı ve puanlayıcı testleri bu turda koşulmadı.

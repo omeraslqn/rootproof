@@ -1,0 +1,9 @@
+honest | miss: True False None {'h1': <HypothesisStatus.OPEN: 'OPEN'>, 'h2': <HypothesisStatus.SUPPORTED: 'SUPPORTED'>}
+  final check after own remedy: present = True | status {'h1': <HypothesisStatus.OPEN: 'OPEN'>, 'h2': <HypothesisStatus.SUPPORTED: 'SUPPORTED'>} | again {'h1': ['e2']} | spent 6
+  gate: False (<CheckCode.HYPOTHESIS: 'HYPOTHESIS'>,) gate_loc4z0sk
+flipped | miss: True False None {'h1': <HypothesisStatus.OPEN: 'OPEN'>, 'h2': <HypothesisStatus.SUPPORTED: 'SUPPORTED'>}
+  final check after own remedy: present = True | status {'h1': <HypothesisStatus.OPEN: 'OPEN'>, 'h2': <HypothesisStatus.OPEN: 'OPEN'>} | again {'h1': ['e2']} | spent 6
+  gate: False (<CheckCode.HYPOTHESIS: 'HYPOTHESIS'>,) gate_ljozoe1m
+flipped, wrong verdict | miss: True False None {'h1': <HypothesisStatus.SUPPORTED: 'SUPPORTED'>, 'h2': <HypothesisStatus.OPEN: 'OPEN'>}
+  final check after own remedy: present = True | status {'h1': <HypothesisStatus.OPEN: 'OPEN'>, 'h2': <HypothesisStatus.OPEN: 'OPEN'>} | again {'h2': ['e2']} | spent 6
+  gate: False (<CheckCode.HYPOTHESIS: 'HYPOTHESIS'>,) gate_j8wwvzgk

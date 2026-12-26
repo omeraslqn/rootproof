@@ -1,0 +1,11 @@
+k3b_case-hzmo_ no yes yes not measured yes {'log': 2, 'model': 2, 'http': 2, 'llm_events': 2, 'checks': []}
+k3b_case-nfgi_ yes yes yes not measured yes {'log': 1, 'model': 1, 'http': 1, 'llm_events': 1, 'checks': []}
+k3b_case-qvte_ yes yes yes not measured yes {'log': 1, 'model': 1, 'http': 1, 'llm_events': 1, 'checks': []}
+k3b_case-rbyo_ yes yes yes not measured yes {'log': 1, 'model': 1, 'http': 1, 'llm_events': 1, 'checks': []}
+k3b_case-wkdu_ no yes no not measured yes {'log': 3, 'model': 3, 'http': 3, 'llm_events': 3, 'checks': []}
+k4_case-hzmo_r yes yes yes yes yes {'log': 15, 'model': 13, 'http': 15, 'llm_events': 13, 'checks': [[('before', True), ('other', True), ('accepted', True)], [('before', False)], [('before', True), ('accepted', False)]]}
+k4_case-nfgi_r yes yes yes yes yes {'log': 5, 'model': 5, 'http': 5, 'llm_events': 5, 'checks': [[('before', True), ('accepted', False), ('other', True)]]}
+k4_case-qvte_r no yes yes no yes {'log': 12, 'model': 12, 'http': 12, 'llm_events': 12, 'checks': [[('before', True), ('accepted', True), ('other', False), ('other', False)]]}
+k4_case-rbyo_r yes yes yes yes yes {'log': 9, 'model': 8, 'http': 9, 'llm_events': 8, 'checks': [[('before', True), ('accepted', False), ('other', True), ('other', False)]]}
+k4_case-wkdu_r yes yes yes yes yes {'log': 12, 'model': 12, 'http': 12, 'llm_events': 12, 'checks': [[('before', True), ('other', False), ('other', True), ('other', False), ('accepted', False)]]}
+values 50 differences 0

@@ -1,0 +1,31 @@
+A several rewordings: done {}
+B same remedy, new id {'check': 'same check', 'expects': True, 'status': 'REFUTED', 'proposable': False}
+B same remedy, new id {'check': 'same check', 'expects': False, 'status': 'REFUTED', 'proposable': False}
+B same remedy, new id {'check': 'reworded', 'expects': True, 'status': 'OPEN', 'proposable': False}
+B same remedy, new id {'check': 'reworded', 'expects': False, 'status': 'OPEN', 'proposable': False}
+B same remedy, new id {'check': 'limit query', 'expects': True, 'status': 'REFUTED', 'proposable': False}
+B same remedy, new id {'check': 'limit query', 'expects': False, 'status': 'OPEN', 'proposable': False}
+B superset {'check': 'same check', 'expects': True, 'status': 'REFUTED', 'proposable': False}
+B superset {'check': 'same check', 'expects': False, 'status': 'REFUTED', 'proposable': False}
+B superset {'check': 'reworded', 'expects': True, 'status': 'OPEN', 'proposable': False}
+B superset {'check': 'reworded', 'expects': False, 'status': 'OPEN', 'proposable': False}
+B superset {'check': 'limit query', 'expects': True, 'status': 'REFUTED', 'proposable': False}
+B superset {'check': 'limit query', 'expects': False, 'status': 'SUPPORTED', 'proposable': True}
+B combined run proves neither part {'c': ('the present check has not said absent after exactly the remedy of the chosen hypothesis: test the complete remedy, with nothing else', 'rival hypothesis was never tested')}
+C limit, never refuted {'b': 'SUPPORTED', 'problems': (), 'note': 'This check does not find the symptom on the untouched copy. It cannot clear a result that another check gave against a hypothesis.', 'spent': 3}
+C limit, refuted before {'problems': ('chosen hypothesis failed with another check and must be tested again with the present one: repeat e3',)}
+D wrong check, then right {'problems': ('rival hypothesis was never tested',)}
+E wrong order first {'status': 'SUPPORTED', 'absent': True}
+E new check {'status': 'SUPPORTED', 'again': {'b': ['e3']}}
+E wrong order without any prediction {'status': 'SUPPORTED'}
+F blind text-in-objects after an empty list {'present': True, 'error': None, 'status': 'OPEN', 'note': True}
+F corrected {'b': 'SUPPORTED'}
+G {'call': "POST /projects/2/views/4/buckets/3 {'limit': 0}", 'out': 'actions[0].call.body.title: missing, but this request needs it'}
+G {'call': "POST projects/2/views/4/buckets/3/ {'title': '', 'limit': 0}", 'out': 'pass'}
+G {'call': "PUT /projects/2/tasks {'title': None}", 'out': 'actions[0].call.body.title: missing, but this request needs it'}
+G {'call': "PUT /filters {'title': 'a', 'filters': {}}", 'out': 'pass'}
+G {'call': "POST /tasks/8 {'done': True}", 'out': 'pass'}
+G {'call': "POST /projects/2/views/4/buckets/3/tasks {'task_id': 8}", 'out': 'pass'}
+G {'call': "POST /projects/2/views/4/buckets/3?x=1 {'limit': 1}", 'out': 'actions[0].call.body.title: missing, but this request needs it'}
+G {'call': "POST /user/settings/general {'timezone': 'x'}", 'out': 'pass'}
+H fuzz {'sequences': 6000, 'stood': 218, 'refuted_but_standing': 0, 'standing_on_limit_query': 33}

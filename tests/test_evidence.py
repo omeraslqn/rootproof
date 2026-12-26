@@ -10,7 +10,9 @@ from core import (
     Action, ActionKind, ApiCall, ApiResponse, CheckCode, Condition, Hypothesis, HypothesisStatus,
     Op, Prediction, Proposal, Remedy, SymptomCheck, Verdict, symptom_present,
 )
-from toolbox.evidence import CANNOT_CLEAR, NEVER_ABSENT, NEVER_PRESENT, check_key
+from toolbox.evidence import (
+    CANNOT_CLEAR, NEVER_ABSENT, NEVER_PRESENT, ONLY_ECHO, check_key, echoed,
+)
 from toolbox.parsing import unreadable, unreadable_in_state
 
 OPEN, SUPPORTED, REFUTED = HypothesisStatus.OPEN, HypothesisStatus.SUPPORTED, HypothesisStatus.REFUTED
@@ -399,3 +401,164 @@ def test_a_version_step_is_run_last_wherever_the_remedy_names_it():
     assert result.hypothesis_status["w"] is SUPPORTED
     assert not any("chosen" in p for p in tools.ledger.problems(
         Proposal(Verdict.TWO_CAUSES, (both, CONFIG), "w", "c")))
+
+
+# --- a check that only reads back what an action wrote -----------------------------------------
+#
+# An invented fan is too loud. The new version repairs it. Its "speed" is a setting that
+# anybody can write; "noise" is what the customer hears, and the page does not show it.
+
+SLOW = Action.api("POST", "/fan", {"speed": 0, "name": "fan"})
+OIL = Action.api("POST", "/oil", {"drops": 3})
+SLOWER = Hypothesis("s", "too fast", Verdict.MISCONFIGURATION, Remedy((SLOW,)))
+DEFECT = Hypothesis("d", "a defect", Verdict.SOFTWARE_BUG, Remedy((NEW,)))
+OILED = Hypothesis("o", "dry", Verdict.MISCONFIGURATION, Remedy((OIL,)))
+WEAK = check(Op.GT, 0, "body.speed", request="/fan")
+TRUE = check(Op.GT, 5, "body.noise", request="/noise")
+
+
+def fan(call, actions):
+    speed = 0 if SLOW in actions else 2
+    if call.path == "/noise":
+        return ApiResponse(200, {"noise": 1 if NEW in actions or speed == 0 else 9})
+    return ApiResponse(200, {"speed": speed, "name": "fan", "drops": 3 if OIL in actions else 0})
+
+
+def fan_changes(actions):
+    return ([{"field": "fan[1].speed", "before": 2, "after": 0}] if SLOW in actions else []) + (
+        [{"field": "fan[1].drops", "before": 0, "after": 3}] if OIL in actions else [])
+
+
+def fan_box(**kw):
+    return FakeToolbox(demo_case(), respond=fan, changes=fan_changes, **kw)
+
+
+def stands(one, rival):
+    return Proposal(one.implies, (one, rival), one.id, rival.id)
+
+
+def test_an_echo_refutes_nothing_and_the_right_explanation_can_still_be_shown():
+    tools = fan_box()
+    tools.check_symptom(WEAK, (SLOWER, DEFECT))
+    tools.try_version_or_restart(NEW, (), (), expect(d=False, s=True))
+    result = tools.try_actions((SLOW,), (), expect(s=False))
+    assert result.symptom_present is False and result.check_note == ONLY_ECHO
+    assert result.hypothesis_status == {"s": SUPPORTED, "d": OPEN}
+    problems = tools.ledger.problems(stands(DEFECT, SLOWER))  # still not to be proposed
+    assert "inconclusive" in problems[0]
+    assert tools.check_symptom(TRUE).to_test_again == {"d": ["e2"]}
+    result = tools.try_version_or_restart(NEW, (), (), expect(d=False))
+    assert result.hypothesis_status["d"] is SUPPORTED and result.check_note == ""
+    assert tools.ledger.problems(stands(DEFECT, SLOWER)) == ()
+
+
+def test_a_check_that_follows_more_than_the_written_value_refutes():
+    """The same field in the action, but the check reads its effect."""
+    tools = fan_box()
+    tools.check_symptom(TRUE, (SLOWER, OILED))
+    tools.try_actions((OIL,), (), expect(o=False))
+    result = tools.try_actions((SLOW,), (), expect(s=False))
+    assert result.check_note == "" and result.hypothesis_status == {"s": SUPPORTED, "o": REFUTED}
+
+
+def test_a_later_proof_makes_the_waiting_results_count():
+    both = SymptomCheck("x", (*WEAK.steps, *TRUE.steps), (
+        *WEAK.present_when, Condition(1, "body.noise", Op.GT, 5)))
+    tools = fan_box()
+    tools.check_symptom(both, (SLOWER, DEFECT, OILED))
+    assert tools.try_actions((OIL,), (), expect(o=False)).hypothesis_status["o"] is OPEN
+    result = tools.try_version_or_restart(NEW, (), (), expect(d=False))
+    assert result.hypothesis_status["o"] is REFUTED and result.check_note == ""
+
+
+def test_a_weak_check_is_no_way_out_of_a_real_refutation():
+    """The setting was tried and shown not to help with a check that can tell. Reading
+    the setting back afterwards does not clear that."""
+    def loud(call, actions):
+        reply = fan(call, actions)
+        return ApiResponse(200, {"noise": 1 if NEW in actions else 9}) if call.path == "/noise" else reply
+
+    tools = FakeToolbox(demo_case(), respond=loud, changes=fan_changes)
+    tools.check_symptom(TRUE, (SLOWER, DEFECT))
+    tools.try_actions((SLOW,), (), expect(s=False))
+    assert tools.try_version_or_restart(NEW, (), (), expect(d=False)).hypothesis_status == {
+        "s": REFUTED, "d": SUPPORTED}
+    tools.check_symptom(WEAK)
+    result = tools.try_actions((SLOW,), (), expect(s=False))
+    assert result.symptom_present is False and result.hypothesis_status["s"] is OPEN
+    assert result.to_test_again["s"] == ["e2"]
+    assert any("chosen" in p for p in tools.ledger.problems(stands(SLOWER, DEFECT)))
+
+
+def test_a_complaint_about_the_written_value_itself_can_be_solved():
+    tools = fan_box()
+    tools.check_symptom(WEAK, (SLOWER, DEFECT))
+    tools.try_actions((SLOW,), (), expect(s=False))
+    tools.try_version_or_restart(NEW, (), (), expect(s=True, d=False))
+    assert tools.ledger.problems(stands(SLOWER, DEFECT)) == ()
+
+
+@pytest.mark.parametrize("path, op, value, body, change, answer, echo", [
+    ("body.limit", Op.GT, 0, {"limit": 0}, ("box[1].limit", 2, 0), {"limit": 0}, True),
+    ("body.*.name", Op.NOT_CONTAINS, "a", {"name": "a"}, ("box[9].name", "<absent>", "a"),
+     [{"name": "b"}, {"name": "a"}], True),
+    ("body.set.mode", Op.EQ, "x", {"set": {"mode": "y", "k": 1}},
+     ("box[1].set", {"mode": "x", "k": 1}, {"mode": "y", "k": 1}), {"set": {"mode": "y", "k": 1}}, True),
+    # The object was sent complete: its name was written, but not changed.
+    ("body.*.name", Op.NOT_CONTAINS, "a", {"name": "a", "day": 2}, ("box[1].day", 1, 2),
+     [{"name": "a", "day": 2}], False),
+    # The value read is made from the written one, or is another field.
+    ("body.*.label", Op.CONTAINS, "#1", {"label": "AB"}, ("box[1].label", "", "AB"),
+     [{"label": "AB-1"}], False),
+    ("body.count", Op.GT, 0, {"limit": 0}, ("box[1].limit", 2, 0), {"count": 0}, False),
+    # It changed, but the server did that, not the action.
+    ("body.state", Op.EQ, "on", {"limit": 0}, ("box[1].state", "on", "off"), {"state": "off"}, False)])
+def test_what_an_echo_is(path, op, value, body, change, answer, echo):
+    changes = [dict(zip(("field", "before", "after"), change))]
+    responses = [ApiResponse(200, answer)]
+    asked = check(op, value, path)
+    assert not symptom_present(asked, responses)
+    assert echoed(asked, responses, (Action.api("POST", "/box", body),), changes) is echo
+
+
+def test_writing_the_same_value_elsewhere_does_not_hide_an_echo():
+    changes = [{"field": f"box[{i}].limit", "before": old, "after": 1} for i, old in ((1, 5), (2, 0))]
+    actions = tuple(Action.api("POST", f"/box/{i}", {"limit": 1}) for i in (1, 2))
+    asked = check(Op.GT, 2, "body.limit")
+    for order in (changes, changes[::-1]):
+        assert echoed(asked, [ApiResponse(200, {"limit": 1})], actions, order)
+
+
+def test_the_echo_rule_lets_nothing_new_be_proposed(monkeypatch):
+    """The same random runs with and without the rule: it only takes away certainty."""
+    explanations = [SLOWER, DEFECT, OILED]
+    checks = [WEAK, TRUE, check(Op.LT, 3, "body.drops", request="/fan"),
+              SymptomCheck("w", WEAK.steps, (*WEAK.present_when, Condition(0, "status", Op.EQ, 200)))]
+
+    def play(seed):
+        rng, tools, seen = random.Random(seed), fan_box(experiments=12), []
+        tools.check_symptom(rng.choice(checks), tuple(explanations))
+        for _ in range(11):
+            if rng.random() < 0.3:
+                tools.check_symptom(rng.choice(checks))
+            else:
+                actions = rng.choice([(SLOW,), (OIL,), (NEW,), (SLOW, OIL), (OIL, NEW)])
+                guess = expect(**{h.id: rng.random() < 0.5 for h in explanations if rng.random() < 0.6})
+                if NEW in actions:
+                    tools.try_version_or_restart(NEW, actions[:-1], (), guess)
+                else:
+                    tools.try_actions(actions, (), guess)
+            seen.append(({h.id for h in explanations if not tools.ledger.problems(
+                stands(h, DEFECT if h is not DEFECT else SLOWER))}, dict(tools.ledger.status)))
+        return seen
+
+    new = [play(seed) for seed in range(600)]
+    monkeypatch.setattr("arm_support.fake_toolbox.echoed", lambda *_: False)
+    softened = 0
+    for seed, after in enumerate(new):
+        for (stand, status), (stood, was) in zip(after, play(seed)):
+            assert stand <= stood
+            for name in status:
+                assert status[name] is was[name] or status[name] is OPEN
+                softened += status[name] is not was[name] and was[name] is REFUTED
+    assert softened > 50

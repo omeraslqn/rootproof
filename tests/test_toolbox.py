@@ -29,6 +29,7 @@ from toolbox import (
     MAX_TURNED_BACK, TOOL_NAMES, ArmToolbox, EnvironmentFault, RunAborted, SeededLab, build_case,
     tool_definitions,
 )
+from toolbox.evidence import ONLY_ECHO
 from toolbox.leakscan import notes, scan
 from toolbox.tools import form_problems
 from worlds.index_date_adapter import WORLDS as INDEX_DATE
@@ -247,7 +248,8 @@ def test_experiments_are_independent_and_predictions_come_first(make):
                                ("/projects",))
     assert "Brand new" in json.dumps(to_json(result.reads["/projects"]))
     assert result.hypothesis_status == {"h1": HypothesisStatus.SUPPORTED,
-                                        "h2": HypothesisStatus.REFUTED}
+                                        "h2": HypothesisStatus.OPEN}  # the action wrote the title
+    assert result.check_note == ONLY_ECHO
     assert "Brand new" not in json.dumps(to_json(tools.read_state("/projects")))
     kinds = [e["type"] for e in tools.events()]
     assert kinds == ["prediction", "experiment", "prediction", "experiment", "read"]
@@ -800,12 +802,13 @@ def test_the_audits_attack_on_a_refutation_fails_on_real_copies(make):
     """A condition that changes nothing, the same experiment again, the prediction
     turned round. The real gate gets the real ledger and rejects."""
     tools = make(gate=CodeGate(None))
-    tools.check_symptom(no_project("Brand new"), (VERSION, SETTING))
+    same = SymptomCheck("a project is missing", (ApiCall("GET", "/projects"),), (
+        Condition(0, "body", Op.LEN_EQ, len(tools.read_state("/projects").body)),))
+    tools.check_symptom(same, (VERSION, SETTING))
     create = Action.api("PUT", "/projects", {"title": "Brand new"})
     upgrade = Action.version("2.4.0")
     tools.try_version_or_restart(upgrade, (), (), (Prediction("h1", False), Prediction("h2", True)))
     assert tools.try_actions((create,)).hypothesis_status["h1"] is HypothesisStatus.REFUTED
-    same = no_project("Brand new")
     tools.check_symptom(replace(same, present_when=(
         *same.present_when, Condition(0, "status", Op.EQ, 200))))
     again = tools.try_version_or_restart(upgrade, (), (), (Prediction("h1", True),))

@@ -1,0 +1,16 @@
+A number as text {'echo': False}
+A 0.0 / 0 {'echo': False}
+A date written otherwise {'echo': False}
+A field left out, reset by the server {'echo': False}
+A two objects, both read {'echo': False}
+A deleted object, length {'echo': False}
+A created object, length {'echo': False}
+A2 same field and value also set by a real effect elsewhere {'echo': True}
+B wrong setting supported by its own echo, proposable {'new': ({'s': 'SUPPORTED', 'd': 'OPEN'}, True), 'old': ({'s': 'SUPPORTED', 'd': 'REFUTED'}, True)}
+C honest check never absent, then echo check {'rule': True, 'status': 'SUPPORTED', 'problems': ()}
+C honest check never absent, then echo check {'rule': False, 'status': 'SUPPORTED', 'problems': ()}
+D 6000 runs {'proposable': 5517, 'newly_proposable_with_rule': 0}
+D good check afterwards, right explanation standing {'rule': True, 'result': {('bug', (True, 'SUPPORTED')): 1000, ('setting', (True, 'SUPPORTED')): 1000, ('both', (True, 'SUPPORTED')): 1000}}
+D good check afterwards, right explanation standing {'rule': False, 'result': {('bug', (True, 'SUPPORTED')): 1000, ('setting', (True, 'SUPPORTED')): 1000, ('both', (True, 'SUPPORTED')): 1000}}
+E field is the complaint, wrong proven check first {'rule': True, 'status': 'OPEN', 'problems': ['chosen hypothesis failed with another check and must be tested again w']}
+E field is the complaint, wrong proven check first {'rule': False, 'status': 'SUPPORTED', 'problems': []}

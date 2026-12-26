@@ -1,0 +1,15 @@
+replay of k4_case-wkdu_r1_20261226T062419042465Z; not a result
+before:
+  e1 check present=True charged=True {'h1': 'OPEN', 'h2': 'OPEN'} NOTE[So far this check has only said that the symptom is present.] 
+  e2 API present=False charged=True {'h1': 'SUPPORTED', 'h2': 'REFUTED'} 
+  e3 VERSION present=True charged=True {'h1': 'SUPPORTED', 'h2': 'REFUTED', 'h3': 'REFUTED'} 
+  e4 API present=False charged=True {'h1': 'SUPPORTED', 'h2': 'REFUTED', 'h3': 'REFUTED'} 
+  e5 API+VERSION present=False charged=True {'h1': 'SUPPORTED', 'h2': 'REFUTED', 'h3': 'REFUTED', 'h5': 'SUPPORTED', 'h6': 'REFUTED'} 
+now:
+  e1 check present=True charged=True {'h1': 'OPEN', 'h2': 'OPEN'} NOTE[So far this check has only said that the symptom is present.] 
+  e2 API present=False charged=True {'h1': 'SUPPORTED', 'h2': 'REFUTED'} 
+  e3 VERSION present=True charged=True {'h1': 'SUPPORTED', 'h2': 'REFUTED', 'h3': 'REFUTED'} 
+  proposal: accepted=False ['GOAL', 'SYMPTOM_AFTER'] ['The customer still cannot do what they were trying to do.', 'The symptom is not reliably gone after the remedy.']
+  e4 API present=False charged=True {'h1': 'SUPPORTED', 'h2': 'REFUTED', 'h3': 'REFUTED'} 
+  e5 API+VERSION present=False charged=True {'h1': 'SUPPORTED', 'h2': 'REFUTED', 'h3': 'REFUTED', 'h5': 'SUPPORTED', 'h6': 'REFUTED'} 
+  proposal: accepted=True [] []

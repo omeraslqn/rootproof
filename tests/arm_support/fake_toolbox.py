@@ -27,7 +27,7 @@ from core import (
     symptom_present,
 )
 from toolbox import ToolFeedback, ToolResult
-from toolbox.evidence import CheckedLedger
+from toolbox.evidence import CheckedLedger, echoed
 from toolbox.parsing import unreadable
 
 
@@ -96,7 +96,7 @@ class FakeToolbox:
         self.budget.spend_experiment()
         self._count += 1
         name, actions, check = f"e{self._count}", tuple(actions), new_check or self._check
-        present, done, seen, shown = None, [], [], {}
+        present, done, seen, shown, echo = None, [], [], {}, False
         problems = [p for a in actions if (p := action_problem(a, self.case))]
         error = wrong or (problems[0] if problems else None)
         if error is None:
@@ -127,9 +127,10 @@ class FakeToolbox:
                 present = symptom_present(check, seen)
                 if problem := unreadable(check, seen, not actions):
                     raise CheckError(problem)
+                echo = not present and echoed(check, seen, actions, shown.get("data_changes", ()))
             except CheckError as problem:
                 present, error = None, f"the check cannot be evaluated: {problem}"
-        self.ledger.observe(name, present, check, actions)
+        self.ledger.observe(name, present, check, actions, echo)
         if new_check is not None and present is not None:
             self._check = new_check
         self.log.append((tool, actions, present, error))

@@ -1,0 +1,18 @@
+open held-out score (1, 'requests', 0, 'key printed', False, 'stopped: T/open has 1 held-out worlds and is not closed; nothing about them is computed or ')
+open held-out push (1, 'requests', 0, 'key printed', False, 'stopped: T/open has 1 held-out worlds and is not closed; nothing about them is computed or ')
+open held-out export (1, 'requests', 0, 'key printed', False, 'stopped: T/open has 1 held-out worlds and is not closed; nothing about them is computed or ')
+open + --truth (1, 'requests', 0, 'key printed', False, 'stopped: T/open has 1 held-out worlds and is not closed; nothing about them is computed or ')
+empty closed.json (1, 'requests', 0, 'key printed', False, 'stopped: Expecting value: line 1 column 1 (char 0)\n')
+closed.json {} (1, 'requests', 0, 'key printed', False, 'stopped: T/open has 1 held-out worlds and is not closed; nothing about them is computed or ')
+hand-made closed.json, bad truth (1, 'requests', 0, 'key printed', False, 'stopped: expected {"schema": 2, "worlds": {...}}\n')
+mixed, only old run asked (1, 'requests', 0, 'key printed', False, 'stopped: T/mixed has 1 held-out worlds and is not closed; nothing about them is computed or')
+held-out folder renamed to old case (1, 'requests', 1, 'key printed', False, 'stopped: GET /model-hub/annotations-labels/: ConnectionError\n')
+host https://example.com (1, 'requests', 0, 'key printed', False, 'stopped: FI_BASE_URL and FI_TRACES_URL must both be Future AGI Cloud or both be on this machine\n')
+host https://api.futureagi.com.evil.test (1, 'requests', 0, 'key printed', False, 'stopped: FI_BASE_URL and FI_TRACES_URL must both be Future AGI Cloud or both be on this machine\n')
+host http://192.168.1.5 (1, 'requests', 0, 'key printed', False, 'stopped: FI_BASE_URL and FI_TRACES_URL must both be Future AGI Cloud or both be on this machine\n')
+host https://api.futureagi.com@evil.test (1, 'requests', 0, 'key printed', False, 'stopped: FI_BASE_URL and FI_TRACES_URL must both be Future AGI Cloud or both be on this machine\n')
+host http://localhost@evil.test (1, 'requests', 0, 'key printed', False, 'stopped: FI_BASE_URL and FI_TRACES_URL must both be Future AGI Cloud or both be on this machine\n')
+network error (1, 'requests', 1, 'key printed', False, 'stopped: GET /model-hub/annotations-labels/: ConnectionError\n')
+ key in saved log False
+hash unchanged after changing FILES, read_run, on_the_list: True
+second define in another --out: (0, 'requests', 0, 'key printed', False, '')

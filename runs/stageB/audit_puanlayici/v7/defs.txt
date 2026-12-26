@@ -1,0 +1,3 @@
+one well-formed proposal      form_valid = yes
++ a late proposal, form fine  form_valid = no
+hzmo: some other task moved, symptom rightly stays  own_check = no

@@ -102,7 +102,8 @@ _TOOLS = {
         "says so. If that fails too, measurement_failed is true: this or any other experiment "
         "is then no evidence, changes no hypothesis and stays charged. The results of a check count "
         "once it has said present on the untouched copy and absent in some experiment; check_note "
-        "says what is missing. They belong to that check: after a change of check, to_test_again "
+        "says what is missing. If it said absent only because an action wrote the very value it "
+        "reads, a result against a hypothesis is inconclusive. Results belong to that check: after a change of check, to_test_again "
         "lists the experiments to repeat for each hypothesis.",
         _object({"check": CHECK, "hypotheses": _HYPOTHESES}, ["check"])),
     "try_actions": (

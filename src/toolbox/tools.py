@@ -57,7 +57,7 @@ from llm.secrets import redact
 from worlds.measuring import MeasurementError
 
 from .case import clean_error, visible
-from .evidence import CheckedLedger
+from .evidence import CheckedLedger, echoed
 from .lab import EnvironmentFault, SeededLab
 from .parsing import (
     NOT_COMPARABLE, check_problems, path_problem, read_arguments, unreadable, unreadable_in_state, with_slash,
@@ -459,7 +459,7 @@ class ArmToolbox:
         self._started += 1
         name, started = f"e{self._started}", time.monotonic()
         check = new_check or self._check
-        present, error, charged, failed = None, None, True, False
+        present, error, charged, failed, echo = None, None, True, False, False
         failures = self._failed_measurements
         done: list[ApiResponse] = []
         seen: list[ApiResponse] = []
@@ -483,7 +483,7 @@ class ArmToolbox:
                     **({"malformed": malformed} if malformed is not None else {})})
             self._budget.spend_experiment()  # before anything runs, and for good
             self._ledger = ledger
-            present, error = self._measure(
+            present, error, echo = self._measure(
                 name, actions, reads, check, done, seen, shown_reads)
         except _Invalid as problem:
             if charged := self._turned_back >= MAX_TURNED_BACK:
@@ -493,7 +493,7 @@ class ArmToolbox:
                 "the experiment was charged" if charged else "the experiment was not charged")
         except _MeasurementFailed:  # the record has the detail
             failed, error = True, FAILED_TEXT
-        self._ledger.observe(name, present, check, actions if present is not None else ())
+        self._ledger.observe(name, present, check, actions if present is not None else (), echo)
         if new_check is not None and present is not None:
             self._check = new_check
         result = ToolResult(
@@ -552,8 +552,9 @@ class ArmToolbox:
     def _measure(
         self, name: str, actions: tuple, reads: tuple, check: SymptomCheck,
         done: list, seen: list, shown_reads: dict,
-    ) -> tuple[bool | None, str | None]:
-        """Run on a fresh copy and, if that fails, once more on another one."""
+    ) -> tuple[bool | None, str | None, bool]:
+        """Run on a fresh copy and, if that fails, once more on another one. Returns
+        the answer of the check, the error, and whether "absent" was only an echo."""
         for attempt in range(1, ATTEMPTS + 1):
             last = attempt == ATTEMPTS
             try:
@@ -576,15 +577,16 @@ class ArmToolbox:
     def _run(
         self, copy: Any, actions: tuple, reads: tuple, check: SymptomCheck,
         done: list, seen: list, shown_reads: dict, last: bool,
-    ) -> tuple[bool | None, str | None]:
+    ) -> tuple[bool | None, str | None, bool]:
         config = [a for a in actions if a.tag is Tag.CONFIG]
-        before = self._user_data(copy) if config else None
+        before, changes = self._user_data(copy) if config else None, []
         failed = self._apply(copy, config, len(actions), done)
         if config:
-            shown_reads[CHANGES] = _changes(copy, before, self._user_data(copy))
+            changes = _changes(before, self._user_data(copy))
+            shown_reads[CHANGES] = visible(copy, ApiResponse(200, changes)).body
         failed = failed or self._apply(copy, actions[len(config):], len(actions), done)
         if failed:
-            return None, failed
+            return None, failed, False
         for path in reads:
             reply = copy.request("GET", path)
             if not last and (trouble := _broken(reply)):
@@ -602,8 +604,8 @@ class ArmToolbox:
         except CheckError:
             present, problem = None, unreadable(check, full, not actions) or NOT_COMPARABLE
         if problem:
-            return None, f"the check ran but cannot be evaluated: check.{problem}"
-        return present, None
+            return None, f"the check ran but cannot be evaluated: check.{problem}", False
+        return present, None, present is False and echoed(check, full, actions, changes)
 
     def _apply(self, copy: Any, actions: Sequence[Action], total: int, done: list) -> str | None:
         """Apply until one fails. Config actions always come first."""
@@ -679,14 +681,13 @@ class ArmToolbox:
         return self._aborted
 
 
-def _changes(copy: Any, before: Mapping[str, Any], after: Mapping[str, Any]) -> Any:
+def _changes(before: Mapping[str, Any], after: Mapping[str, Any]) -> list[dict[str, Any]]:
     """Every difference in user data around the config actions, intended or not.
 
     It does not sort them into wanted and unwanted; that is the gate's job.
     """
-    listed = [{"field": key, "before": old, "after": new}
-              for key, (old, new) in diff(before, after).items()]
-    return visible(copy, ApiResponse(200, listed)).body
+    return [{"field": key, "before": old, "after": new}
+            for key, (old, new) in diff(before, after).items()]
 
 
 def _path_problem(path: str, case: Case) -> str | None:
