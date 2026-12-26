@@ -1,0 +1,37 @@
+{
+ "run": "k1_check6/k1_case-wkdu_r1_20261226T072335657719Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "TWO_CAUSES",
+ "decided_by": "arm",
+ "own_action_failed": false,
+ "arm_failure": null,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 6,
+  "proposals": 1,
+  "reads": 2,
+  "failed_measurements": 0,
+  "turned_back": 0,
+  "unjudged_proposals": 0,
+  "form_repairs": 0
+ },
+ "llm": {
+  "cap": 0,
+  "model_calls": 0,
+  "http_requests": 0,
+  "calls": 0,
+  "cap_reached": false
+ },
+ "gate_copies": 23,
+ "trace": {
+  "target": "none",
+  "trace_id": null,
+  "spans": [],
+  "sending_s": 0.0
+ },
+ "seed_sha256_after": "de4e56d69e003a3ff6a49d68eb7d23460088421049def774e9a2fd49da0302c4",
+ "leaks": [],
+ "seconds": 10.54,
+ "reply": "About your report: \"My tasks show up like #25.\"\n\nThere are two separate causes, and both have to be corrected.\n\nWhat to do:\n1. Change identifier of the project \"Warehouse refit\" from empty to \"WRF\".\n2. Update to version 2.4.0.\n\nWhat else changed on the copy:\n- In \"Warehouse refit\", the task \"Set up the visitor desk\" is no longer listed more than once.\n\nWhat we measured, through the API on copies of your data, not in a browser:\n- The problem appeared on every untouched copy.\n- With the steps above it was gone on every copy.\n- What you were trying to do then worked.\n- The rule you ran into stayed the same and was still enforced.\n- Your content was unchanged, and no setting changed besides the ones named.\n- Unrelated examples kept working.\n- Restarting alone did not help.\n- Neither of the two corrections was enough alone.\n- The newer version alone did not remove the problem.\n\nThe problem stayed away when normal use continued on a copy.\n"
+}

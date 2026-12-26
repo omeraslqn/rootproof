@@ -1,0 +1,14 @@
+Spans of the replay with the present tracing (pilot 2 answers). No model, nothing sent.
+k3b_hzmo.spans.jsonl output 7710 of which reasoning 6560 tools {'rejected/OK': 2} {"reasoning_effort": "medium", "tool_choice": "auto"}
+k3b_nfgi.spans.jsonl output 3803 of which reasoning 2902 tools {'rejected/OK': 2} {"reasoning_effort": "medium", "tool_choice": "auto"}
+k3b_qvte.spans.jsonl output 3667 of which reasoning 3312 tools {'ok/OK': 1} {"reasoning_effort": "medium", "tool_choice": "auto"}
+k3b_rbyo.spans.jsonl output 3761 of which reasoning 3233 tools {'rejected/OK': 1, 'ok/OK': 1} {"reasoning_effort": "medium", "tool_choice": "auto"}
+k3b_wkdu.spans.jsonl output 3693 of which reasoning 2927 tools {'rejected/OK': 2} {"reasoning_effort": "medium", "tool_choice": "auto"}
+k4_hzmo.spans.jsonl output 20694 of which reasoning 17157 tools {'ok/OK': 14, 'refused/ERROR': 8, 'rejected/OK': 2} {"reasoning_effort": "medium", "tool_choice": "auto"}
+k4_nfgi.spans.jsonl output 3645 of which reasoning 1971 tools {'refused/ERROR': 2, 'ok/OK': 4} {"reasoning_effort": "medium", "tool_choice": "auto"}
+k4_qvte.spans.jsonl output 8851 of which reasoning 6771 tools {'ok/OK': 12, 'failed/ERROR': 2, 'refused/ERROR': 2} {"reasoning_effort": "medium", "tool_choice": "auto"}
+k4_rbyo.spans.jsonl output 7108 of which reasoning 5140 tools {'ok/OK': 10, 'rejected/OK': 2} {"reasoning_effort": "medium", "tool_choice": "auto"}
+k4_wkdu.spans.jsonl output 11002 of which reasoning 7288 tools {'ok/OK': 11, 'refused/ERROR': 4, 'rejected/OK': 2} {"reasoning_effort": "medium", "tool_choice": "auto"}
+sum output 73934 reasoning 57261 visible 16673
+attributes added: ['error.type', 'gen_ai.request.parameters', 'gen_ai.tool.definitions', 'tool.outcome', 'tool.outcome_reason']
+account words: {'organization_id': 0, 'workspace_id': 0, 'annotator': 0, 'x-api-key': 0, 'AIza': 0, 'user': 0, '@gmail': 0, 'projects/\\d{6,}': 0}

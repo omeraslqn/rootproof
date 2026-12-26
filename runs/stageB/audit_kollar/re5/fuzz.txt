@@ -1,0 +1,5 @@
+changed non-null measurement 0
+newly proposable (truth,id) {('setting', 'hide'): 1023, ('bug', 'both'): 671, ('bug', 'bug'): 273, ('setting', 'both'): 655, ('both', 'hide'): 791, ('setting', 'setting'): 476, ('bug', 'hide'): 988, ('bug', 'setting'): 46, ('both', 'both'): 547, ('both', 'setting'): 34}
+no longer proposable {('both', 'setting'): 58, ('bug', 'both'): 24, ('both', 'both'): 18, ('bug', 'setting'): 123, ('setting', 'both'): 20, ('bug', 'hide'): 10, ('bug', 'bug'): 12, ('setting', 'hide'): 13, ('setting', 'setting'): 21, ('both', 'hide'): 13}
+old REFUTED, new not {}
+right explanation refuted new/old steps [13497, 5573]

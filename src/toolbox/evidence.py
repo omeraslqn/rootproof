@@ -86,6 +86,24 @@ class _Test:
         return self.run.present == self.expected
 
 
+def decided_part(check: SymptomCheck, responses: Sequence[ApiResponse]) -> SymptomCheck | None:
+    """For a check that cannot be evaluated completely after a change: the conditions
+    that can, if one of them is false. "Present" needs all of them, so the symptom is
+    then absent, whatever the others would say. A cure may remove the very field that
+    another condition reads, such as an error message. None if nothing is decided, or
+    if an answer is a refusal: that is not taken for a cure."""
+    if not all(200 <= r.status < 300 for r in responses):
+        return None
+    readable, absent = [], False
+    for condition in check.present_when:
+        try:
+            absent |= not symptom_present(replace(check, present_when=(condition,)), responses)
+            readable.append(condition)
+        except CheckError:
+            pass
+    return replace(check, present_when=tuple(readable)) if absent else None
+
+
 def echoed(check: SymptomCheck, responses: Sequence[ApiResponse], actions: Sequence[Action],
            changes: Sequence[Mapping[str, Any]]) -> bool:
     """Whether a check that said absent only reads back what the actions wrote: with
@@ -128,6 +146,10 @@ def _leaves(key: str, value: Any) -> Iterator[tuple[str, Any]]:
             yield from _leaves(key, item)
     else:
         yield key, value
+
+
+def _said(present: bool) -> str:
+    return "present" if present else "absent"
 
 
 def _text(value: Any) -> str:
@@ -218,6 +240,20 @@ class CheckedLedger(HypothesisLedger):
         found = {i: self._outstanding(h) for i, h in self.hypotheses.items()}
         return {i: names for i, names in found.items() if names}
 
+    @property
+    def refuted_by(self) -> dict[str, str]:
+        """Refuted hypothesis id -> the first result that did it, from the arm's own record."""
+        return {i: self._against(h)[0] for i, h in self.hypotheses.items()
+                if self._judge(h) is HypothesisStatus.REFUTED}
+
+    def _against(self, hypothesis: Hypothesis) -> list[str]:
+        """Every missed prediction under the check in use. It belongs to the verdict
+        and the remedy, so it is listed for each id that shares them."""
+        return list(dict.fromkeys(
+            f"{t.run.experiment}: expected {_said(t.expected)}, was {_said(t.run.present)}"
+            for t in self._tests(hypothesis)
+            if t.run.check == self._current and not t.matched))
+
     def _judge(self, hypothesis: Hypothesis) -> HypothesisStatus:
         if self._missing:
             return HypothesisStatus.OPEN
@@ -270,7 +306,9 @@ class CheckedLedger(HypothesisLedger):
                 if not any(hypothesis.signature in run.predicted for run in self._runs):
                     found.append("rival hypothesis was never tested")
             elif self._judge(hypothesis) is HypothesisStatus.REFUTED:
-                found.append("chosen hypothesis was refuted")
+                found.append(f"chosen hypothesis was refuted ({'; '.join(self._against(hypothesis))}). "
+                             "With this check, a new id with the same verdict and the same "
+                             "steps in the same order is refuted too")
             elif self._judge(hypothesis) is HypothesisStatus.OPEN:
                 if self._missing and any(run.predicted for run in self._runs):
                     found.append(f"chosen hypothesis has no result that counts. {self._missing}")

@@ -1,0 +1,24 @@
+replay of k4_case-qvte_r1_20261226T065523905595Z; not a result
+before:
+  e1 check present=True charged=True {'h1': 'OPEN', 'h2': 'OPEN'} NOTE[So far this check has only said that the symptom is present.] 
+  e2 VERSION present=True charged=True {'h1': 'OPEN', 'h2': 'OPEN'} NOTE[So far this check has only said that the symptom is present.] 
+  e3 API present=None charged=True {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN'} NOTE[So far this check has only said that the symptom is present.] action 1 of 1 did not succeed, so nothing after it was run
+  e4 check present=None charged=False {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN'} NOTE[So far this check has only said that the symptom is present.] malformed request: check.user_data_changes_allowed: an unknown field, allowed: description, steps, present_when. Nothing was run or registered; the experiment was not charged
+  e5 check present=None charged=False {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN'} NOTE[So far this check has only said that the symptom is present.] hypotheses[0].id: already registered with other content; allowed: an id not yet in use (in use: h1, h2, h3), or the registered content unchanged. Nothing was run or registered; the experiment was not charged
+  e6 check present=True charged=True {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN'} again={'h1': ['e2'], 'h4': ['e2']} NOTE[So far this check has only said that the symptom is present.] 
+  e7 VERSION present=None charged=True {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN'} again={'h1': ['e2'], 'h4': ['e2']} NOTE[So far this check has only said that the symptom is present.] the check ran but cannot be evaluated: check.present_when[1].path: cannot be followed in the response: part 1 after 'body' does not exist, allowed there: an existing key of an object
+  e8 check present=True charged=True {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN', 'h6': 'OPEN', 'h7': 'OPEN'} again={'h1': ['e2'], 'h4': ['e2'], 'h6': ['e2']} NOTE[So far this check has only said that the symptom is present.] 
+  e9 VERSION present=False charged=True {'h1': 'SUPPORTED', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'SUPPORTED', 'h5': 'REFUTED', 'h6': 'SUPPORTED', 'h7': 'REFUTED'} 
+  e10 RESTART present=True charged=True {'h1': 'SUPPORTED', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'SUPPORTED', 'h5': 'REFUTED', 'h6': 'SUPPORTED', 'h7': 'REFUTED'} 
+now:
+  e1 check present=True charged=True {'h1': 'OPEN', 'h2': 'OPEN'} NOTE[So far this check has only said that the symptom is present.] 
+  e2 VERSION present=True charged=True {'h1': 'OPEN', 'h2': 'OPEN'} NOTE[So far this check has only said that the symptom is present.] 
+  e3 API present=None charged=True {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN'} NOTE[So far this check has only said that the symptom is present.] action 1 of 1 did not succeed, so nothing after it was run
+  e4 check present=None charged=False {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN'} NOTE[So far this check has only said that the symptom is present.] malformed request: check.user_data_changes_allowed: an unknown field, allowed: description, steps, present_when. Nothing was run or registered; the experiment was not charged
+  e5 check present=None charged=False {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN'} NOTE[So far this check has only said that the symptom is present.] hypotheses[0].id: already registered with other content; allowed: an id not yet in use (in use: h1, h2, h3), or the registered content unchanged. Nothing was run or registered; the experiment was not charged
+  e6 check present=True charged=True {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN'} again={'h1': ['e2'], 'h4': ['e2']} NOTE[So far this check has only said that the symptom is present.] 
+  e7 VERSION present=False charged=True {'h1': 'SUPPORTED', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'SUPPORTED', 'h5': 'REFUTED'} refuted_by={'h5': 'e7: expected present, was absent'} 
+  e8 check present=True charged=True {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN', 'h6': 'OPEN', 'h7': 'OPEN'} again={'h1': ['e2'], 'h4': ['e2'], 'h5': ['e7'], 'h6': ['e2'], 'h7': ['e7']} NOTE[So far this check has only said that the symptom is present.] 
+  e9 VERSION present=False charged=True {'h1': 'SUPPORTED', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'SUPPORTED', 'h5': 'REFUTED', 'h6': 'SUPPORTED', 'h7': 'REFUTED'} again={'h5': ['e7'], 'h7': ['e7']} refuted_by={'h5': 'e9: expected present, was absent', 'h7': 'e9: expected present, was absent'} 
+  e10 RESTART present=True charged=True {'h1': 'SUPPORTED', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'SUPPORTED', 'h5': 'REFUTED', 'h6': 'SUPPORTED', 'h7': 'REFUTED'} again={'h5': ['e7'], 'h7': ['e7']} refuted_by={'h5': 'e9: expected present, was absent', 'h7': 'e9: expected present, was absent'} 
+  proposal: accepted=True [] []

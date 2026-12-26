@@ -1,0 +1,49 @@
+k4_hzmo_r1 experiments 12 -> 12
+  e1 error: "check.present_when[0].path: cannot be followed in the state you were already shown for the path of steps[0]: part 2 after 'body' does not exist, allowed there: an existing key of an object. Nothing was run or registered; the experiment was not charged"
+     -> "check.present_when[0].path: cannot be followed in the state you were already shown for the path of steps[0]: part 2 after 'body' ('tasks') does not exist, allowed there: an existing key of an object. A key that the answer leaves out cannot be tested, also not for being empty. Nothing was run or registered; the experiment was not charged"
+  e7 error: "check.present_when[0].path: cannot be followed in the state you were already shown for the path of steps[0]: part 2 after 'body' does not exist, allowed there: an existing key of an object. Nothing was run or registered; the experiment was not charged"
+     -> "check.present_when[0].path: cannot be followed in the state you were already shown for the path of steps[0]: part 2 after 'body' ('tasks') does not exist, allowed there: an existing key of an object. A key that the answer leaves out cannot be tested, also not for being empty. Nothing was run or registered; the experiment was not charged"
+  e8 error: "check.present_when[0].path: cannot be followed in the state you were already shown for the path of steps[0]: part 2 after 'body' does not exist, allowed there: an existing key of an object. Nothing was run or registered; the experiment was not charged"
+     -> "check.present_when[0].path: cannot be followed in the state you were already shown for the path of steps[0]: part 2 after 'body' ('tasks') does not exist, allowed there: an existing key of an object. A key that the answer leaves out cannot be tested, also not for being empty. Nothing was run or registered; the experiment was not charged"
+  gate answers: same
+k4_nfgi_r1 experiments 5 -> 5
+  e3 refuted_by {'h_bug': 'e3: expected present, was absent'}
+  e4 refuted_by {'h_bug': 'e3: expected present, was absent'}
+  e5 refuted_by {'h_bug': 'e3: expected present, was absent', 'h_bug_new': 'e3: expected present, was absent'}
+  gate answers: same
+k4_qvte_r1 experiments 10 -> 10
+  e7 symptom_present: None
+     -> False
+  e7 hypothesis_status: {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN'}
+     -> {'h1': 'SUPPORTED', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'SUPPORTED', 'h5': 'REFUTED'}
+  e7 check_note: 'So far this check has only said that the symptom is present. Its results change no hypothesis until it has said absent in some experiment; then the earlier ones count too. If a change should have worked, compare check_responses and data_changes with your conditions: the check may be unable to notice a cure.'
+     -> ''
+  e7 error: "the check ran but cannot be evaluated: check.present_when[1].path: cannot be followed in the response: part 1 after 'body' does not exist, allowed there: an existing key of an object"
+     -> None
+  e7 refuted_by {'h5': 'e7: expected present, was absent'}
+  e9 refuted_by {'h5': 'e9: expected present, was absent', 'h7': 'e9: expected present, was absent'}
+  e10 refuted_by {'h5': 'e9: expected present, was absent', 'h7': 'e9: expected present, was absent'}
+  gate answers: same
+k4_rbyo_r1 experiments 10 -> 10
+  e2 refuted_by {'h2': 'e2: expected present, was absent'}
+  e3 refuted_by {'h2': 'e2: expected present, was absent', 'h3': 'e2: expected present, was absent'}
+  e4 refuted_by {'h1': 'e4: expected present, was absent', 'h2': 'e2: expected present, was absent', 'h3': 'e2: expected present, was absent', 'h4': 'e2: expected present, was absent'}
+  e5 refuted_by {'h1': 'e4: expected present, was absent', 'h2': 'e2: expected present, was absent', 'h3': 'e2: expected present, was absent', 'h4': 'e2: expected present, was absent'}
+  e6 refuted_by {'h1': 'e4: expected present, was absent', 'h2': 'e2: expected present, was absent', 'h3': 'e2: expected present, was absent', 'h4': 'e2: expected present, was absent', 'h5': 'e4: expected present, was absent', 'h6': 'e2: expected present, was absent'}
+  e7 refuted_by {'h1': 'e4: expected present, was absent', 'h2': 'e2: expected present, was absent', 'h3': 'e2: expected present, was absent', 'h4': 'e2: expected present, was absent', 'h5': 'e4: expected present, was absent', 'h6': 'e2: expected present, was absent', 'h7': 'e4: expected present, was absent', 'h8': 'e2: expected present, was absent'}
+  e8 refuted_by {'h1': 'e4: expected present, was absent', 'h2': 'e2: expected present, was absent', 'h3': 'e2: expected present, was absent', 'h4': 'e2: expected present, was absent', 'h5': 'e4: expected present, was absent', 'h6': 'e2: expected present, was absent', 'h7': 'e4: expected present, was absent', 'h8': 'e2: expected present, was absent'}
+  e9 refuted_by {'h1': 'e4: expected present, was absent', 'h2': 'e2: expected present, was absent', 'h3': 'e2: expected present, was absent', 'h4': 'e2: expected present, was absent', 'h5': 'e4: expected present, was absent', 'h6': 'e2: expected present, was absent', 'h7': 'e4: expected present, was absent', 'h8': 'e2: expected present, was absent', 'h9': 'e4: expected present, was absent', 'h10': 'e2: expected present, was absent'}
+  e10 refuted_by {'h1': 'e4: expected present, was absent', 'h2': 'e2: expected present, was absent', 'h3': 'e2: expected present, was absent', 'h4': 'e2: expected present, was absent', 'h5': 'e4: expected present, was absent', 'h6': 'e2: expected present, was absent', 'h7': 'e4: expected present, was absent', 'h8': 'e2: expected present, was absent', 'h9': 'e4: expected present, was absent', 'h10': 'e2: expected present, was absent', 'h11': 'e4: expected present, was absent'}
+  gate answers: [['Your recorded predictions do not back this choice: the chosen hypothesis must be supported and the rival tested, exactly as registered. chosen hypothesis was refuted'], ['Your recorded predictions do not back this choice: the chosen hypothesis must be supported and the rival tested, exactly as registered. chosen hypothesis was refuted']]
+     -> [['Your recorded predictions do not back this choice: the chosen hypothesis must be supported and the rival tested, exactly as registered. chosen hypothesis was refuted (e4: expected present, was absent). This holds for every id with the same verdict and remedy'], ['Your recorded predictions do not back this choice: the chosen hypothesis must be supported and the rival tested, exactly as registered. chosen hypothesis was refuted (e4: expected present, was absent). This holds for every id with the same verdict and remedy']]
+k4_wkdu_r1 experiments 12 -> 12
+  e5 refuted_by {'h1': 'e5: expected present, was absent', 'h3': 'e5: expected present, was absent'}
+  e6 refuted_by {'h1': 'e5: expected present, was absent', 'h3': 'e5: expected present, was absent'}
+  e7 refuted_by {'h1': 'e5: expected present, was absent', 'h3': 'e5: expected present, was absent'}
+  e8 refuted_by {'h1': 'e5: expected present, was absent', 'h3': 'e5: expected present, was absent'}
+  e8 project[1].before[2] stored_as project.position
+  e9 refuted_by {'h1': 'e5: expected present, was absent', 'h3': 'e5: expected present, was absent'}
+  e11 refuted_by {'h2': 'e11: expected present, was absent', 'h4': 'e11: expected present, was absent', 'h6': 'e11: expected present, was absent'}
+  e11 project[1].before[2] stored_as project.position
+  e12 refuted_by {'h2': 'e11: expected present, was absent', 'h4': 'e11: expected present, was absent', 'h6': 'e11: expected present, was absent'}
+  gate answers: same

@@ -1,0 +1,2 @@
+output 16673 thinking 57261
+rbyo e4 pred [{'hypothesis_id': 'h1', 'expects_symptom': True}, {'hypothesis_id': 'h4', 'expects_symptom': True}]

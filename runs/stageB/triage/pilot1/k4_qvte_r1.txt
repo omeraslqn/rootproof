@@ -1,0 +1,19 @@
+replay of k4_case-qvte_r1_20261226T055230405922Z; not a result
+before:
+  e1 check present=None charged=False {} malformed request: check.present_when[0].step: missing, but required; check.present_when[1].step: missing, but required; check.present_when[2].step: missing, but required; hypotheses[0].statement: missing, but required; hypotheses[1].statement: missing, but required. Nothing was run or registered; the experiment was not charged
+  e2 check present=None charged=False {} check.present_when[2].path: cannot be followed in the state you were already shown for the path of steps[0]: part 2 after 'body' does not exist, allowed there: an existing key of an object. Nothing was run or registered; the experiment was not charged
+  e3 check present=True charged=True {'h_bug': 'OPEN', 'h_config': 'OPEN'} NOTE[So far this check has only said that the symptom is present.] 
+  e4 check present=None charged=False {'h_bug': 'OPEN', 'h_config': 'OPEN'} NOTE[So far this check has only said that the symptom is present.] malformed request: hypotheses[0].statement: missing, but required; hypotheses[1].statement: missing, but required. Nothing was run or registered; the experiment was not charged
+  e5 VERSION present=True charged=True {'h_bug': 'OPEN', 'h_config': 'OPEN'} NOTE[So far this check has only said that the symptom is present.] 
+  e6 API present=False charged=True {'h_bug': 'REFUTED', 'h_config': 'SUPPORTED'} 
+  e7 API+VERSION present=False charged=True {'h_bug': 'REFUTED', 'h_config': 'SUPPORTED', 'h_two': 'SUPPORTED'} 
+now:
+  e1 check present=None charged=False {} malformed request: check.present_when[0].step: missing, but required; check.present_when[1].step: missing, but required; check.present_when[2].step: missing, but required; hypotheses[0].statement: missing, but required; hypotheses[1].statement: missing, but required. Nothing was run or registered; the experiment was not charged
+  e2 check present=None charged=False {} check.present_when[2].path: cannot be followed in the state you were already shown for the path of steps[0]: part 2 after 'body' ('tasks') does not exist, allowed there: an existing key of an object. A key that the answer leaves out cannot be tested, also not for being empty. Nothing was run or registered; the experiment was not
+  e3 check present=True charged=True {'h_bug': 'OPEN', 'h_config': 'OPEN'} NOTE[So far this check has only said that the symptom is present.] 
+  e4 check present=None charged=False {'h_bug': 'OPEN', 'h_config': 'OPEN'} NOTE[So far this check has only said that the symptom is present.] malformed request: hypotheses[0].statement: missing, but required; hypotheses[1].statement: missing, but required. Nothing was run or registered; the experiment was not charged
+  e5 VERSION present=True charged=True {'h_bug': 'OPEN', 'h_config': 'OPEN'} NOTE[So far this check has only said that the symptom is present.] 
+  e6 API present=False charged=True {'h_bug': 'OPEN', 'h_config': 'SUPPORTED'} NOTE[So far this check has said absent only where an action had i] 
+  e7 API+VERSION present=False charged=True {'h_bug': 'OPEN', 'h_config': 'SUPPORTED', 'h_two': 'SUPPORTED'} NOTE[So far this check has said absent only where an action had i] 
+  proposal: accepted=False ['VERDICT'] ["The gate's controls do not support this verdict with this remedy: it may only hide the symptom, or another verdict may fit."]
+  proposal: accepted=True [] []

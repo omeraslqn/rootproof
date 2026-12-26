@@ -1,0 +1,32 @@
+{
+ "probe": false,
+ "router": true,
+ "arms": {
+  "k4": {
+   "prompt_sha256": "14516e3f5238f51b2e17442632e473b1c31adcfe21f3a480fc97893a0dc87bdc",
+   "arm_sha256": "stand-in",
+   "engine_sha256": "cb06a24dfa1701210cc32c3384defce08aa78491f436ee80afd6e44d928b4247",
+   "policy": {
+    "experiments": 10,
+    "proposals": 2,
+    "llm_calls": 25,
+    "gated": true,
+    "form_repairs": 4
+   },
+   "model": null
+  },
+  "k1": {
+   "prompt_sha256": "14516e3f5238f51b2e17442632e473b1c31adcfe21f3a480fc97893a0dc87bdc",
+   "arm_sha256": "e4ac868d4f5891369b499970b44365272b42161aebdb6097c23244595baa068c",
+   "engine_sha256": "cb06a24dfa1701210cc32c3384defce08aa78491f436ee80afd6e44d928b4247",
+   "policy": {
+    "experiments": 10,
+    "proposals": 2,
+    "llm_calls": 0,
+    "gated": true,
+    "form_repairs": 0
+   },
+   "model": null
+  }
+ }
+}

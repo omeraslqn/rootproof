@@ -274,7 +274,9 @@ def test_a_check_that_cannot_be_evaluated_is_free_and_leaves_nothing_behind(make
     assert output["symptom_present"] is None and output["charged"] is False
     assert output["check_responses"] == [] and output["hypothesis_status"] == {}
     assert "check.present_when[0].path: cannot be followed" in output["error"]
-    assert "part 1 after 'body' does not exist, allowed there: an existing key" in output["error"]
+    assert "part 1 after 'body' ('summary') does not exist, allowed there: an existing key" \
+        in output["error"]
+    assert "leaves out cannot be tested, also not for being empty. Nothing" in output["error"]
     assert tools.raw() == []
     assert output["budget_left"]["experiments"] == 10
     # The same id with other content is fine now, because nothing was registered.

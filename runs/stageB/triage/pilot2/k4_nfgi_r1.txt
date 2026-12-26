@@ -1,0 +1,14 @@
+replay of k4_case-nfgi_r1_20261226T070844021813Z; not a result
+before:
+  e1 check present=None charged=False {} malformed request: hypotheses[0].statement: missing, but required; hypotheses[1].statement: missing, but required. Nothing was run or registered; the experiment was not charged
+  e2 check present=True charged=True {'h_config': 'OPEN', 'h_bug': 'OPEN'} NOTE[So far this check has only said that the symptom is present.] 
+  e3 API present=False charged=True {'h_config': 'SUPPORTED', 'h_bug': 'REFUTED'} 
+  e4 check present=None charged=False {'h_config': 'SUPPORTED', 'h_bug': 'REFUTED'} malformed request: hypotheses[0].\{statement: an unknown field, allowed: id, statement, implies, remedy, replaces; hypotheses[0].statement: missing, but required. Nothing was run or registered; the experiment was not charged
+  e5 VERSION present=True charged=True {'h_config': 'SUPPORTED', 'h_bug': 'REFUTED', 'h_bug_new': 'REFUTED'} 
+now:
+  e1 check present=None charged=False {} malformed request: hypotheses[0].statement: missing, but required; hypotheses[1].statement: missing, but required. Nothing was run or registered; the experiment was not charged
+  e2 check present=True charged=True {'h_config': 'OPEN', 'h_bug': 'OPEN'} NOTE[So far this check has only said that the symptom is present.] 
+  e3 API present=False charged=True {'h_config': 'SUPPORTED', 'h_bug': 'REFUTED'} refuted_by={'h_bug': 'e3: expected present, was absent'} 
+  e4 check present=None charged=False {'h_config': 'SUPPORTED', 'h_bug': 'REFUTED'} refuted_by={'h_bug': 'e3: expected present, was absent'} malformed request: hypotheses[0].\{statement: an unknown field, allowed: id, statement, implies, remedy, replaces; hypotheses[0].statement: missing, but required. Nothing was run or registered; the experiment was not charged
+  e5 VERSION present=True charged=True {'h_config': 'SUPPORTED', 'h_bug': 'REFUTED', 'h_bug_new': 'REFUTED'} refuted_by={'h_bug': 'e3: expected present, was absent', 'h_bug_new': 'e3: expected present, was absent'} 
+  proposal: accepted=True [] []

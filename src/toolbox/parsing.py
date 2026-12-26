@@ -1,6 +1,7 @@
 """Turn a model's JSON request into core objects, or say exactly what is wrong.
 
-Every message names the field, the kind of mistake and the allowed form. It never
+Every message names the field, the kind of mistake and the allowed form. It may
+repeat a key from the path of a condition, which the arm wrote itself. It never
 repeats a value, reports anything the application answered, or proposes a value
 of its own. Two spellings are accepted beside the schema: a path
 without its leading '/', and null for a field that is left out.
@@ -301,14 +302,16 @@ def _follow(path: str, body: Any, filtered: bool = False) -> str | None:
                 except (KeyError, IndexError, TypeError, ValueError):
                     if filtered and key in BULKY_FIELDS and isinstance(value, Mapping):
                         continue  # left out of what is shown, so nothing is known
-            return f"part {number} after 'body' does not exist, allowed there: {_allowed(value)}"
+            return (f"part {number} after 'body' ('{key}') does not exist, allowed there: "
+                    f"{_allowed(value)}")
         values = following
     return None
 
 
 def _allowed(value: Any) -> str:
     if isinstance(value, Mapping):
-        return "an existing key of an object"
+        return ("an existing key of an object. A key that the answer leaves out cannot be "
+                "tested, also not for being empty")
     if isinstance(value, list):
         return "an existing index of a list, or '*'"
     return "nothing, the path must end before it"

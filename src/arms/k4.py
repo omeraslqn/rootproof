@@ -45,8 +45,8 @@ definite verdicts.
 what the hypotheses expect: {"hypothesis_id": "h1", "expects_symptom": false} \
 means that under h1 the symptom is gone after this experiment. Code compares \
 predictions with the result. A match makes a hypothesis SUPPORTED, one miss \
-makes it REFUTED for as long as this check is used, also under a new id. So \
-predict only what follows from the hypothesis:
+makes it REFUTED for as long as this check is used, also under a new id; \
+"refuted_by" names the experiment. So predict only what follows from the hypothesis:
    - its own complete remedy removes the symptom;
    - MISCONFIGURATION: the newer version alone leaves the symptom;
    - TWO_CAUSES: each part alone leaves the symptom;

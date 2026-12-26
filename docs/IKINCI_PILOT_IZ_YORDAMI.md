@@ -53,5 +53,6 @@ Hiçbiri "izle bulundu" sayılamaz; aynı nedenin başka bir dünyada görülmes
 - B15. Gemini 503 ve yinelenen istek; iz sunucusuna ulaşılamaması, DNS; tek kontrolde doğrulanmayan iz.
 - B16. `own_check_notices_fix` yanlış hedefe uygulanan çareyi de çare sayar; "no" elle incelenmelidir. `evidence_complete` ilk sürümde istek yerine çağrı sayıyordu.
 - B17. Çok jeton ve istek harcanması (birinci pilotta Ü koşu başına yaklaşık 262.000 jeton).
+- B18. İzde çıkış jetonu yalnız görünür jetondur, düşünme ayrı özniteliktedir (`docs/arastirma/futureagi_yerel.md` satır 43, 23 Aralık). Bu madde listeye ikinci pilottan **sonra** eklendi (26 Aralık, denetim K14); neden pilottan önce yazılıydı.
 
 **Genel:** koşudan önceki commit'te `docs/denetim/`, `docs/devir/`, `docs/analiz_k4.md`, `docs/TASARIM.md` veya `runs/stageB/pilot1/NOTES.md` içinde yazılı olan her hata ve sınır da bilinendir; bu liste onların özetidir.

@@ -1,0 +1,5 @@
+20000 11 {'h1': 'e1: expected present, was absent', 'h2': 'e2: expected present, was absent', 'h3': 'e3: expected present, was absent', 'h4': 'e4: expected present, was absent', '
+8000 11 {'h1': 'e1: expected present, was absent', 'h2': 'e2: expected present, was absent', 'h3': 'e3: expected present, was absent', 'h4': 'e4: expected present, was absent', '
+4000 11 {'h1': 'e1: expected present, was absent', 'h2': 'e2: expected present, was absent', 'h3': 'e3: expected present, was absent', 'h4': 'e4: expected present, was absent', '
+2500 11 {'h1': 'e1: expected present, was absent', 'h2': 'e2: expected present, was absent', 'h3': 'e3: expected present, was absent', 'h4': 'e4: expected present, was absent', '
+1500 11 {'h1': 'e1: expected present, was absent', 'h2': 'e2: expected present, was absent', 'h3': 'e3: expected present, was absent', 'h4': 'e4: expected present, was absent', '

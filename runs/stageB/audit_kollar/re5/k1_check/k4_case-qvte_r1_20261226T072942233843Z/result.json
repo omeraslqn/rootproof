@@ -1,0 +1,38 @@
+{
+ "run": "k1_check/k4_case-qvte_r1_20261226T072942233843Z",
+ "status": "completed",
+ "reason": "the gate accepted the playbook's verdict",
+ "verdict": "SOFTWARE_BUG",
+ "decided_by": "playbook",
+ "playbook_run": "k1_case-qvte_r1_20261226T072930481048Z",
+ "own_action_failed": false,
+ "arm_failure": null,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 0,
+  "proposals": 0,
+  "reads": 0,
+  "failed_measurements": 0,
+  "turned_back": 0,
+  "unjudged_proposals": 0,
+  "form_repairs": 0
+ },
+ "llm": {
+  "cap": 25,
+  "model_calls": 0,
+  "http_requests": 0,
+  "calls": 0,
+  "cap_reached": false
+ },
+ "gate_copies": 0,
+ "trace": {
+  "target": "none",
+  "trace_id": null,
+  "spans": [],
+  "sending_s": 0.0
+ },
+ "seed_sha256_after": "6231d91946070cff7bfbd14a772ece5043c3b52ef7f9c29ed02d04e749bef8f7",
+ "leaks": [],
+ "seconds": 0.0,
+ "reply": "About your report: \"The Doing column is empty, but it says the limit is exceeded.\"\n\nThe cause is a fault in version 2.3.0, not something you set up wrongly.\n\nWhat to do:\n1. Update to version 2.4.0.\n\nWhat we measured, through the API on copies of your data, not in a browser:\n- The problem appeared on every untouched copy.\n- With the steps above it was gone on every copy.\n- What you were trying to do then worked.\n- The rule you ran into stayed the same and was still enforced.\n- Your content was unchanged, and no setting changed besides the ones named.\n- Unrelated examples kept working.\n- Restarting alone did not help.\n- The newer version alone, with the same data and settings, removed the problem.\n\nWhether the solution lasts was not measured.\n"
+}

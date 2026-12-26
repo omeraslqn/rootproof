@@ -1,0 +1,16 @@
+[(0, 1, 'Inbox'), (1, 2, 'Spring event'), (2, -2, 'Due today')]
+slip untouched: None False check.present_when[1].path: cannot be followed in the state you were already shown for the path of steps[0]: part 2 after 'body' ('titel') does not ex
+object check: True
+deleted object, 404: None the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 1 after 'bod
+list check: True None
+version: True {'d': <HypothesisStatus.OPEN: 'OPEN'>, 'h1': <HypothesisStatus.OPEN: 'OPEN'>}
+Traceback (most recent call last):
+  File "/Users/user/devpost/runs/stageB/audit_kollar/re5/attack_gate_vanish.py", line 26, in <module>
+    r=t.try_actions((D,),(),(Prediction("d",False),)); print("  data",[(c["field"],c.get("stored_as")) for c in r.reads.get("data_changes",[])][:4],(r.error or "")[:200],[ (x.status) for x in r.action_responses]); print("delete:",r.symptom_present,{k:v.value for k,v in r.hypothesis_status.items()},r.refuted_by,r.check_note[:60])
+                                                                        ~^^^^^^^^^
+TypeError: string indices must be integers, not 'str'
+list check: True None
+version: True {'d': <HypothesisStatus.OPEN: 'OPEN'>, 'h1': <HypothesisStatus.OPEN: 'OPEN'>}
+  data {'truncated': True, 'total_chars': 21315, 'start': '[{"field": "project[-2].view[10].shown", "before": [1, 2], "after": []}, {"field": "project[-2].view[11].shown", "before": [1, 2], "after": []}, {"field": "project[-2].view[12].column[7].cards", "before": [1, 2], "after": []}, {"field": "project[-2 [200] 
+delete: False {'d': 'SUPPORTED', 'h1': 'REFUTED'} {'h1': 'e5: expected absent, was present'} 
+gate: False ['GOAL', 'SYMPTOM_AFTER', 'HEALTHY', 'DATA'] vanish_tunuiycj

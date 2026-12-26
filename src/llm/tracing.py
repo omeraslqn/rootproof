@@ -18,7 +18,7 @@ from fi_instrumentation.fi_types import FiSpanKindValues, ProjectType, SpanAttri
 from opentelemetry.sdk.resources import Resource
 from opentelemetry.sdk.trace import Event, ReadableSpan
 from opentelemetry.sdk.trace.export import SimpleSpanProcessor, SpanExporter, SpanExportResult
-from opentelemetry.trace import Status
+from opentelemetry.trace import Status, StatusCode
 
 from .secrets import add_secrets, redact
 
@@ -138,26 +138,62 @@ def start_tracing(project_name, target, jsonl_path):
 
 
 def traced_chat(tracer, client, messages, tools=None, name="llm-call", **kwargs):
-    """Run client.chat inside an LLM span."""
+    """Run client.chat inside an LLM span. The span copies what is sent and changes nothing.
+
+    The platform prices output tokens only, so thinking counts as output here, as it
+    does in the total. `reply.usage` keeps the two apart.
+    """
+    settings = {"reasoning_effort": getattr(client, "reasoning_effort", None), **kwargs}
+    settings = {k: v for k, v in settings.items() if v}
     with tracer.start_as_current_span(name, fi_span_kind=FiSpanKindValues.LLM) as span:
         span.set_input(json.dumps(messages, ensure_ascii=False))
         span.set_attributes(
             {
                 SpanAttributes.GEN_AI_PROVIDER_NAME: client.provider,
                 SpanAttributes.GEN_AI_REQUEST_MODEL: client.model,
+                SpanAttributes.GEN_AI_REQUEST_PARAMETERS: json.dumps(settings),
             }
         )
+        if tools:
+            span.set_attribute(SpanAttributes.GEN_AI_TOOL_DEFINITIONS,
+                               json.dumps(tools, ensure_ascii=False))
         reply = client.chat(messages, tools, **kwargs)
         span.set_output(json.dumps(reply.message, ensure_ascii=False))
+        usage = dict(reply.usage)
+        if "output" in usage:
+            usage["output"] += usage.get("thinking", 0)
         for attribute, key in (
             (SpanAttributes.GEN_AI_USAGE_INPUT_TOKENS, "input"),
             (SpanAttributes.GEN_AI_USAGE_OUTPUT_TOKENS, "output"),
             (SpanAttributes.GEN_AI_USAGE_OUTPUT_TOKENS_REASONING, "thinking"),
             (SpanAttributes.GEN_AI_USAGE_TOTAL_TOKENS, "total"),
         ):
-            if reply.usage.get(key) is not None:
-                span.set_attribute(attribute, reply.usage[key])
+            if usage.get(key) is not None:
+                span.set_attribute(attribute, usage[key])
         return reply
+
+
+def tool_outcome(result):
+    """(outcome, reason) of a tool result, read from the result alone.
+
+    "refused": turned back, nothing was measured and nothing charged, or a proposal
+    with a mistake in its form. "failed": it ran or was charged, but gave no result, also
+    if the gate could not measure.
+    "rejected": the gate measured or checked the evidence and said no. Else "ok".
+    """
+    if not isinstance(result, dict):
+        return "ok", ""
+    if result.get("accepted") is False:
+        codes = [str(code) for code in result.get("failed") or ()]
+        outcome = {"FORM": "refused", "MEASUREMENT": "failed"}.get(",".join(codes), "rejected")
+        return outcome, ", ".join(codes)
+    body = result.get("body")
+    inner = body.get("error") if result.get("status") == 0 and isinstance(body, dict) else None
+    reason = result.get("error") or inner
+    if not reason:
+        return "ok", ""
+    ran = inner or result.get("charged")
+    return "failed" if ran else "refused", str(reason)
 
 
 def traced_tool(tracer, call, function):
@@ -177,6 +213,12 @@ def traced_tool(tracer, call, function):
             raise ValueError("tool arguments are not a JSON object")
         result = function(**call.arguments)
         span.set_output(json.dumps(result, ensure_ascii=False))
+        outcome, reason = tool_outcome(result)
+        span.set_attribute("tool.outcome", outcome)
+        if reason:
+            span.set_attribute("tool.outcome_reason", reason)
+        if outcome in ("refused", "failed"):  # "rejected" is a proper answer of the gate
+            span.set_status(Status(StatusCode.ERROR, reason))
         return result
 
 

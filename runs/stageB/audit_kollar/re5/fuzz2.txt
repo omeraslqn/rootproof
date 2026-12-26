@@ -1,0 +1,3 @@
+steps where the right explanation is REFUTED {'new': 1717, 'old': 1717}
+[]
+newly proposable {('bug', 'hide'): 3901, 'right lost': 0, ('bug', 'both'): 2414, ('setting', 'hide'): 3551, ('setting', 'both'): 2342, ('setting', 'setting'): 2382, ('both', 'hide'): 3570, ('bug', 'bug'): 1149, ('both', 'both'): 2419}

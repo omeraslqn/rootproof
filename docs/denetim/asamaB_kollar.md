@@ -136,3 +136,51 @@ Hiçbir önerinin önerilebilirliği değişmedi; qvte r1'de yalnız ret nedeni 
 
 ## Doğrulanmadı
 Gerçek modelin yeni metinlerle davranışı (ikinci pilot gerekir); saklı dünyalarda kuralın etkisi (açılmadı); `test_reply`, `test_llm`, kapı ve puanlayıcı testleri bu turda koşulmadı.
+
+---
+
+# Beşinci denetim: ikinci pilot düzeltmeleri (26 Aralık 2026, 10.24-10.36 TSİ)
+
+**Sonuç: GEÇTİ.** Kodda engelleyen bulgu yok. Bir belge düzeltmesi (K14) "izle bulundu" iddiası kullanılmadan önce **zorunlu**; K15 ve K16 küçük. Denetlenen: `0003551` üstünde commit edilmemiş `src/toolbox`, `src/arms/k4.py`, `src/llm/tracing.py` (10.26.05 hali; 10.32'de aynıydı), `tests`, `TRIAGE.md` (10.29.48 hali). Kayıtlar: `runs/stageB/audit_kollar/re5/`. Gemini çağrılmadı. Aksi yazılmadıkça ÇALIŞTIRILDI.
+
+## 1. Yeni metinler
+- Neden, çare, dünya veya kapı gerekçesi ima eden yok (OKUNDU). `refuted_by` yalnız kolun tahmini ile kendi sonucunu, eksik anahtar iletisi yalnız kolun yazdığı anahtarı yineler. `stored_as` genel alan adı üretir (`project.position`, `bucket.position`); kapının ret iletisi zaten aynı adı kullanıyordu. Kolun kendi kopyasındaki değişikliği anlatır.
+- **K16 (küçük): bir cümle her durumda doğru değil.** Reddin sonundaki "aynı hüküm ve çare" genellemesi, aynı adımları **başka sırayla** taşıyan kimlik için yanlış: `ab` REFUTED iken `ba` SUPPORTED (`texts_claims.txt`). Sıra farklıysa çare de farklı sayılırsa cümle savunulabilir; metin bunu söylemiyor. Ayrıca kol hiç tahmin yazmadan çaresi işe yaramazsa "expected absent" yazılır; bu, kuralın ima ettiği beklentidir, kolun yazdığı değil.
+- Uzun sonuç kısaltılırken `refuted_by` 11 kimlikle de tam kaldı (`short.txt`); korunan alanlar listesinde olmadığı için güvence değildir.
+
+## 2. Kaybolan alan "yok" sayılıyor
+| Saldırı | Sonuç |
+|---|---|
+| 9000 rastgele dizi, eski ve yeni kural (`fuzz.txt`) | Eski kuralın verdiği hiçbir "var/yok" değişmedi (0). Eskiden REFUTED olup kurtulan açıklama 0 |
+| 9000 dizi, yalnız dürüst tahmin (`fuzz2.txt`) | Doğru açıklamanın REFUTED olduğu adım 1717 ve 1717: artış yok; önerilebilirliği hiç kaybolmadı |
+| Yazım hatalı yol, dokunulmamış kopya, gerçek araç | Geri çevrildi, ücretsiz |
+| Nesne silindi, yanıt 404 | Sonuç null; hata yanıtı çare sayılmıyor |
+| Eski saldırılar (`attack`, `attack3`, `attack_gate2`, `attack_gate3`) | İlk ikisi önceki kayıtla bire bir aynı; gerçek kapı beş öneriyi de reddetti |
+
+- Yanlış yazılmış tahminlerle doğru açıklama daha sık REFUTED olur (5573 yerine 13497 adım): artık daha çok sonuç sayılıyor. Bilinen B4'ün büyümesidir, yeni bir kural değil.
+- **K15 (küçük, açıklanmalı): zararlı eylem yanlış SUPPORTED alabiliyor.** Gerçek kopyada liste uzunluğunu ve ikinci öğeyi okuyan denetimle bir projeyi silmek: ikinci öğe değişince bir koşul yanlış olur, sonuç "yok", silme açıklaması SUPPORTED, sürüm açıklaması REFUTED. Eskiden okunamayan koşul varsa bu null kalırdı; uydurma dünyada silme açıklaması yeni kuralla ek olarak önerilebilir oldu (`fuzz.txt`). Sınıf yeni değil: tek koşullu sayım denetimi aynı sonucu eskiden de veriyordu (B3, B3b). Gerçek kapı öneriyi GOAL, SYMPTOM_AFTER, HEALTHY ve DATA ile reddetti (`attack_gate_vanish.txt`, `vanish_tunuiycj/`). `TRIAGE.md` bu bedeli yazmıyor.
+
+Not: `attack_gate_vanish.py` üç kez koşuldu. İlk ikisi benim betiğimin hatasıydı (yerleşik proje silinemedi; yanlış alan okundu); klasörleri duruyor.
+
+## 3. Ayıklama tablosu
+- Gözlemcinin notu 757329f'den beri değişmedi. Sayılar tuttu: 16.673 çıktı, 57.261 düşünme jetonu; rbyo e4'teki yanlış tahmin; qvte e7'nin null ve ücretli oluşu; e5-e10 (`facts.txt`, `tokens.txt`).
+- Bilinen denen satırlar dürüst; 3 numara kuşkulu olduğu için bilinen sayılmış, doğru.
+- **K14 (iddiadan önce düzeltilmeli): 14 numara "yeni" değil, en az kuşkulu.** Aynı neden 23 Aralık'ta yazılmıştı: `docs/arastirma/futureagi_yerel.md` satır 43 (izde çıkış yalnız görünür jeton, düşünme ayrı öznitelikte) ve `docs/arastirma/model_olcum.md` satır 54. Bu klasör bilinenler listesinde sayılmadığı için tablo harfiyen doğru; ama yordamın 7. adımı belirsizi bilinen sayar. Yazılmamış olan yalnız platformun maliyeti eksik göstermesidir. "İzle bulundu" listesinden çıkarılmalı veya bu not yanında yazılmalı.
+- 6 numara: iki ad da önceden ayrı ayrı yazılı (`docs/denetim/asama1_son.md` satır 11, `docs/TASARIM.md` satır 209), uyuşmazlık yazılı değil. "Yeni" denebilir; iki kaynak anılmalı. 15 (geri çevrilen çağrının durumu) ve 16 için önceden yazılmış kayıt bulamadım.
+
+## 4. Yalnız Ü'ye yarayan düzeltmeler
+- Doğru: k3b, K2, K3 istemleri, `propose_verdict` şeması ve politika HEAD ile aynı özet; bütün araç şemaları da aynı, yalnız K4 istemi değişti (`texts_head.txt`, `texts_now.txt`). Yapanın `8889c1ed6beb7c76` özetini aynen üretmedim; kendi özetlerimle karşılaştırdım.
+- Açıklama yeterli: kusurlar deney kaydındaydı, C'de karşılığı yok; C'ye denk bir düzeltme de yok. Koşul: açıklama `TRIAGE.md` içinde kalmamalı, Ü - C sayısının yanında ve protokolün 3. bölümünde yazılmalı. Protokolde henüz yok. Üçüncü pilot ve ölçüm yeni Ü ile yapılmalı; eski Ü koşularıyla birleştirilemez.
+
+## 5. `src/llm`
+- `client.py` ve `secrets.py` değişmedi. İkinci pilotun kayıtlı 85 isteği HEAD ve yeni `traced_chat` ile 127.0.0.1'e yollandı: gövdelerin bayt özeti aynı, içerik kayıtla 85/85 aynı (`bodies_head.txt`, `bodies_now.txt`).
+- Yeni öznitelikler: araç şemaları, istek ayarları, araç sonucu ve nedeni. Şema ve ayarlarda anahtar, e-posta, hesap kimliği yok; yerleştirilen sahte sır neden alanında ve durum açıklamasında silindi (`spans.txt`). Kayıtlı araç yanıtlarında `tool_outcome` sınıfları makul.
+- Platformda görünüş doğrulanmadı: üçüncü pilot gerekir.
+
+## 6. Değişmeyenler ve testler
+- K1, k3b, `common.py`, kapı, çekirdek, koşucu, dünyalar HEAD ile aynı; sınır, eşik ve sayım değişmedi.
+- K1 beş dünyada yeniden: 5/5, model aşaması başlamadı.
+- Testler: 191 geçti (`tests_b.txt`); 424 geçti, 1 kaldı (`tests_a.txt`). Kalan `test_llm.py` içindeki yeni iz testiydi; koşu, yapanın o dosyayı düzenlediği dakikalara denk geldi. Olası neden budur (TAHMİN). Düzenleme bitince `test_llm.py` 63/63 geçti (`tests_llm2.txt`).
+
+## Doğrulanmadı
+Gerçek modelin yeni metinlere tepkisi; saklı dünyalarda etki (açılmadı); 74 puanlayıcı testi (yalnız konsolda görülmüş, kaydı yok); yapanın 20/20 istek karşılaştırması yeniden koşulmadı, yerine kendi 85 isteğim var.

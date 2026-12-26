@@ -57,6 +57,13 @@ Etiketler: ÇALIŞTIRILDI / OKUNDU / TAHMİN. Gemini çağrılmadı, `.env` okun
   - **Oynatma, modelsiz (`runs/stageB/echo/`, puan değildir):** beş K4 koşusundan yalnız qvte değişti: e6 ve e7'de doğru açıklama REFUTED yerine OPEN. hzmo, wkdu, rbyo, nfgi durumları aynı. Kayıtlı yanıtlar aynı kaldığı için qvte'nin sonu da aynıdır (KANITLANMADI); modelin denetimi düzelteceği gösterilmedi.
   - **Kanıt (ÇALIŞTIRILDI):** testler `runs/stageB/tests/echo_{a,b}.txt` (409 + 191 geçti); denetçinin saldırıları `runs/stageB/echo/attacks/` (kapı üç yolda yine HYPOTHESIS ile reddetti; durum orada artık OPEN, çünkü o denetim de yankı); K1 beş eski dünyada 5/5 (`runs/stageB/k1_check5/`). k3b istemi ve `propose_verdict` şeması HEAD ile aynı özet.
   - **Kaza:** Geçici klasördeki eski bir betik yanlışlıkla çalıştı ve `tests/test_arms_llm.py` dosyasını eski sürümle ezdi. Diskteki dosyanın tam o betiğin çıktısı olduğu doğrulandı, dosya HEAD'den geri alındı, testler yeniden geçti (`echo_arms_rerun.txt`).
+- **İkinci pilotun iz bulguları (26 Aralık 2026; denetlenmedi, commit edilmedi).** Ayrıntı: `runs/stageB/pilot2/TRIAGE.md`.
+  - **Çürütmenin nedeni yazılıyor:** sonuçta `refuted_by` (ör. `e4: expected present, was absent`), HYPOTHESIS iletisinde de deney adı ve "bu denetimle, aynı hüküm ve aynı sırada aynı adımlar yeni kimlikle de çürüktür" cümlesi. Durum kuralı değişmedi: yanlış yan tahmin doğru açıklamayı hâlâ çürütür.
+  - **Eksik anahtar adıyla söyleniyor;** yanıtta hiç bulunmayan alanın boş olduğu sınanamaz diye yazıyor. Var olan anahtarlar listelenmez.
+  - **Çare bir alanı ortadan kaldırırsa** (`evidence.decided_part`): değişiklikten sonra bütün yanıtlar 2xx ise ve okunabilen koşullardan biri yanlışsa sonuç "yok"tur. Dokunulmamış kopyada bütün koşullar yine okunabilmelidir. Yankı kuralı okunabilen koşullara uygulanır. Ücretlendirme değişmedi.
+  - **`data_changes` içinde sıra değişikliği** kapının kullandığı adı da taşır (`stored_as`: `project.position`).
+  - **C etkilenmez** (istem ve şema özeti aynı). Dört düzeltme de yalnız deney yapan kollara yarar; Ü - C yanında yazılmalı.
+  - **İzler (yalnız kayıt, bütün kollar için aynı, `src/llm/tracing.py`):** çıktı jetonu düşünmeyi de içerir; araç adımında `tool.outcome` ve gerekirse ERROR var; model adımında araç şemaları ve istek ayarları var. Kapının reddi hata sayılmaz. Modele giden istek gövdeleri 20/20 koşuda bayt bayt aynı (ÇALIŞTIRILDI, `runs/stageB/triage/spans/`). Önceki pilotların platform maliyetiyle karşılaştırılamaz.
 - **DENENMEDİ:** gerçek modelin yeni kurallarla davranışı; puanlayıcı testleri (dosyası düzenleniyor).
 
 **4. K3b** (`src/arms/k3b.py`, protokolde C'nin model aşaması): 0 deney, 2 öneri, en çok 6 çağrı. Şema, kip, vaka metni ve ret iletileri K4 ile ortak.

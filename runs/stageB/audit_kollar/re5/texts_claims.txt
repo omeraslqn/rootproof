@@ -1,0 +1,16 @@
+own miss never predicted: {'ab': 'e3: expected absent, was present'} {'ab': 'REFUTED', 'ba': 'OPEN', 'b': 'SUPPORTED'}
+order: {'ab': 'e3: expected absent, was present'} {'ab': 'REFUTED', 'ba': 'SUPPORTED', 'b': 'SUPPORTED'}
+('chosen hypothesis was refuted (e3: expected absent, was present). This holds for every id with the same verdict and remedy',)
+'body.*.tasks' -> part 2 after 'body' ('tasks') does not exist, allowed there: an existing key of an object. A key that the answer leaves out cannot be tested, also not for being empty 166
+'body.x\n127.0.0.1:3456' -> part 1 after 'body' ('x
+127') does not exist, allowed there: an existing key of an object. A key that the answer leaves out cannot be tested, also not for being empty 166
+'body.a.b' -> part 2 after 'body' ('b') does not exist, allowed there: nothing, the path must end before it 93
+'body.5' -> part 1 after 'body' ('5') does not exist, allowed there: an existing index of a list, or '*' 92
+'body.*' -> part 1 after 'body' ('*') does not exist, allowed there: an existing key of an object. A key that the answer leaves out cannot be tested, also not for being empty 162
+'body.a.b' -> part 2 after 'body' ('b') does not exist, allowed there: nothing, the path must end before it 93
+'body.kkkkkkkkkkkkkkkkkkkkkkkkk' -> part 1 after 'body' ('kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk 3161
+project[1].before[2] -> project.position
+project[3].view[1].before[-2] -> view.position
+project[3].view[1].bucket[4].before[9] -> bucket.position
+user.before[1] -> user.before
+task[2].labels.before[1] -> labels.before

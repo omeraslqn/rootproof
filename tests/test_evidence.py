@@ -2,6 +2,7 @@
 the check it was measured with. No copy runs here; the application is invented."""
 
 import random
+from dataclasses import replace
 
 import pytest
 
@@ -11,7 +12,7 @@ from core import (
     Op, Prediction, Proposal, Remedy, SymptomCheck, Verdict, symptom_present,
 )
 from toolbox.evidence import (
-    CANNOT_CLEAR, NEVER_ABSENT, NEVER_PRESENT, ONLY_ECHO, check_key, echoed,
+    CANNOT_CLEAR, NEVER_ABSENT, NEVER_PRESENT, ONLY_ECHO, check_key, decided_part, echoed,
 )
 from toolbox.parsing import unreadable, unreadable_in_state
 
@@ -111,7 +112,7 @@ def test_a_refutation_holds_as_long_as_the_check_stays():
     same = check(Op.LT, 9, "body.0.level", text="reworded")
     assert tools.check_symptom(same, (again,)).hypothesis_status["c2"] is REFUTED
     assert check_key(same) == check_key(STRICT) != check_key(DARK)
-    assert "chosen hypothesis was refuted" in tools.ledger.problems(PROPOSAL)
+    assert "chosen hypothesis was refuted" in tools.ledger.problems(PROPOSAL)[0]
 
 
 def test_a_new_check_asks_for_the_same_experiment_again():
@@ -232,7 +233,7 @@ def test_no_repeat_under_a_reworded_check_clears_a_real_refutation(name, predict
     for step in steps if unlock_first else reversed(steps):
         result = step()
     assert result.hypothesis_status["b"] is REFUTED
-    assert "chosen hypothesis was refuted" in tools.ledger.problems(CLAIM)
+    assert "chosen hypothesis was refuted" in tools.ledger.problems(CLAIM)[0]
 
 
 def test_a_flipped_prediction_does_not_clear_another_experiment():
@@ -369,7 +370,7 @@ def test_the_wrong_order_does_not_lock_the_right_one(guess):
     claim = Proposal(Verdict.MISCONFIGURATION, (RIGHT, BUG), "right", "b")
     assert tools.ledger.problems(claim) == ()
     turned = Proposal(Verdict.MISCONFIGURATION, (WRONG, BUG), "wrong", "b")
-    assert "chosen hypothesis was refuted" in tools.ledger.problems(turned)
+    assert "chosen hypothesis was refuted" in tools.ledger.problems(turned)[0]
 
 
 def test_turning_the_steps_round_does_not_save_a_refuted_remedy():
@@ -562,3 +563,55 @@ def test_the_echo_rule_lets_nothing_new_be_proposed(monkeypatch):
                 assert status[name] is was[name] or status[name] is OPEN
                 softened += status[name] is not was[name] and was[name] is REFUTED
     assert softened > 50
+
+
+@pytest.mark.parametrize("answer, present", [
+    (ApiResponse(200, {"id": 1}), False),  # the cure took the message away
+    (ApiResponse(404, {"id": 1}), None),  # a refusal without the message is no cure
+])
+def test_a_false_condition_decides_when_a_change_removed_the_field_of_another(answer, present):
+    full = SymptomCheck("x", (ApiCall("POST", "/seat", {"id": 1}),), (
+        Condition(0, "status", Op.EQ, 412), Condition(0, "body.message", Op.CONTAINS, "full")))
+    tools = FakeToolbox(demo_case(), respond=lambda call, actions: (
+        answer if NEW in actions else ApiResponse(412, {"message": "it is full"})
+        if call.path == "/seat" else ApiResponse(200, {})))
+    assert tools.check_symptom(full, (CONFIG, BUG)).symptom_present is True
+    result = tools.try_version_or_restart(NEW, (), (), expect(b=False))
+    assert result.symptom_present is present
+    assert result.hypothesis_status["b"] is (OPEN if present is None else SUPPORTED)
+
+
+def test_a_missing_field_decides_nothing_by_itself():
+    """Neither on the untouched copy, nor while the other conditions still hold."""
+    both = SymptomCheck("x", (ApiCall("GET", "/seat"),), (
+        Condition(0, "body.taken", Op.EQ, True), Condition(0, "body.note", Op.EQ, "full")))
+    tools = FakeToolbox(demo_case(), respond=lambda call, actions: ApiResponse(
+        200, {"taken": True, **({} if actions else {"note": "full"})}))
+    assert tools.check_symptom(both, (CONFIG, BUG)).symptom_present is True
+    assert tools.try_version_or_restart(NEW, (), (), expect(b=False)).symptom_present is None
+    slip = replace(both, present_when=(
+        Condition(0, "body.taken", Op.EQ, False), Condition(0, "body.nota", Op.EQ, "full")))
+    assert tools.check_symptom(slip).symptom_present is None
+
+
+def test_an_echo_stays_one_when_another_field_is_gone():
+    both = SymptomCheck("x", WEAK.steps, (*WEAK.present_when, Condition(0, "body.warning", Op.EQ, "hot")))
+    seen = [ApiResponse(200, {"speed": 0, "name": "fan"})]
+    rest = decided_part(both, seen)
+    assert rest.present_when == WEAK.present_when
+    assert echoed(rest, seen, (SLOW,), fan_changes((SLOW,)))
+
+
+def test_a_refutation_names_its_experiment_also_under_another_id():
+    """The remedy works, but a prediction about another change was wrong."""
+    tools = fan_box()
+    tools.check_symptom(TRUE, (SLOWER, DEFECT))
+    assert tools.try_version_or_restart(NEW, (), (), expect(d=False)).refuted_by == {}
+    result = tools.try_actions((SLOW,), (), expect(d=True))
+    assert result.refuted_by == {"d": "e3: expected present, was absent"}
+    again = replace(DEFECT, id="d2", statement="other words")
+    result = tools.try_version_or_restart(NEW, (), (again,), expect(d2=False))
+    assert result.hypothesis_status["d2"] is REFUTED  # as before: only the reason is new
+    assert result.refuted_by["d2"] == result.refuted_by["d"]
+    told = tools.ledger.problems(stands(again, SLOWER))[0]
+    assert "refuted (e3: expected present, was absent)" in told

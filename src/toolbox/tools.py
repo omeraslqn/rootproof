@@ -43,7 +43,7 @@ from dataclasses import dataclass, field
 from typing import Any
 from urllib.parse import unquote
 
-from core.compare import diff
+from core.compare import diff, field_name
 from core.logic import Budget, BudgetExceeded, CheckError
 from core.logic import symptom_present as evaluate
 from core.record import RunRecord, to_json
@@ -57,7 +57,7 @@ from llm.secrets import redact
 from worlds.measuring import MeasurementError
 
 from .case import clean_error, visible
-from .evidence import CheckedLedger, echoed
+from .evidence import CheckedLedger, decided_part, echoed
 from .lab import EnvironmentFault, SeededLab
 from .parsing import (
     NOT_COMPARABLE, check_problems, path_problem, read_arguments, unreadable, unreadable_in_state, with_slash,
@@ -91,6 +91,9 @@ class ToolResult(ExperimentResult):
     check_note: why the results of the check in use change no hypothesis yet.
     to_test_again: hypothesis id -> experiments that went against it with another
         check and have to be repeated with the present one.
+    refuted_by: refuted hypothesis id -> the first experiment that did it, with what was
+        expected and what was measured. Predictions count for every id with the same
+        verdict and the same steps in the same order.
     """
 
     measurement_failed: bool = False
@@ -98,6 +101,7 @@ class ToolResult(ExperimentResult):
     repeated: bool = False
     check_note: str = ""
     to_test_again: Mapping[str, Any] = field(default_factory=dict)
+    refuted_by: Mapping[str, Any] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -501,7 +505,8 @@ class ArmToolbox:
             tuple(seen), shown_reads, self._ledger.status, error and clean_error(error),
             measurement_failed=failed, charged=charged,
             repeated=self._failed_measurements > failures,
-            check_note=self._ledger.check_note, to_test_again=self._ledger.to_test_again)
+            check_note=self._ledger.check_note, to_test_again=self._ledger.to_test_again,
+            refuted_by=self._ledger.refuted_by)
         self._events.append("experiment", {
             "tool": tool, "result": result,
             "seconds": round(time.monotonic() - started, 3)})
@@ -602,6 +607,9 @@ class ArmToolbox:
         try:
             present, problem = evaluate(check, full), unreadable(check, full, not actions)
         except CheckError:
+            # On the untouched copy every condition has to work, so a slip in a path shows.
+            if actions and (rest := decided_part(check, full)):
+                return False, None, echoed(rest, full, actions, changes)
             present, problem = None, unreadable(check, full, not actions) or NOT_COMPARABLE
         if problem:
             return None, f"the check ran but cannot be evaluated: check.{problem}", False
@@ -684,9 +692,12 @@ class ArmToolbox:
 def _changes(before: Mapping[str, Any], after: Mapping[str, Any]) -> list[dict[str, Any]]:
     """Every difference in user data around the config actions, intended or not.
 
-    It does not sort them into wanted and unwanted; that is the gate's job.
+    It does not sort them into wanted and unwanted; that is the gate's job. An order
+    ("project[1].before[2]") also gets the name of the stored field it comes from, as
+    in the gate's messages.
     """
-    return [{"field": key, "before": old, "after": new}
+    return [{"field": key, "before": old, "after": new,
+             **({"stored_as": field_name(key)} if ".before[" in key else {})}
             for key, (old, new) in diff(before, after).items()]
 
 

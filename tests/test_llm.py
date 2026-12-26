@@ -16,7 +16,7 @@ import pytest
 import requests
 from opentelemetry.proto.collector.trace.v1.trace_service_pb2 import ExportTraceServiceRequest
 
-from llm import LLMClient, LLMError, QuotaExceeded
+from llm import LLMClient, LLMError, QuotaExceeded, ToolCall
 from llm import client as client_module
 from llm import tracing
 from llm.secrets import redact
@@ -194,7 +194,47 @@ def test_thinking_tokens_of_real_responses_are_counted_apart(
     ) == expected
     span = json.loads((tmp_path / "spans.jsonl").read_text())["span"]["attributes"]
     names = ("input_tokens", "output_tokens", "output_tokens.reasoning", "total_tokens")
-    assert tuple(span[f"gen_ai.usage.{name}"] for name in names) == expected
+    seen, visible, thinking, total = expected
+    assert tuple(span[f"gen_ai.usage.{name}"] for name in names) == (
+        seen, visible + thinking, thinking, total)  # the platform prices output only
+
+
+def test_the_span_holds_what_was_sent_and_changes_none_of_it(server, gemini, tmp_path):
+    server.replies = [text_reply(), text_reply()]
+    client, tools = gemini(), [{"type": "function", "function": {"name": "look"}}]
+    provider, tracer = tracing.start_tracing("test", None, tmp_path / "spans.jsonl")
+    messages = [{"role": "user", "content": "hello"}]
+    client.chat(messages, tools, tool_choice="auto")
+    tracing.traced_chat(tracer, client, messages, tools, tool_choice="auto")
+    provider.shutdown()
+    plain, traced = [r["request"] for r in records(tmp_path)]
+    assert json.dumps(plain) == json.dumps(traced)
+    span = json.loads((tmp_path / "spans.jsonl").read_text())["span"]["attributes"]
+    assert json.loads(span["gen_ai.tool.definitions"]) == tools == traced["tools"]
+    assert json.loads(span["gen_ai.request.parameters"]) == {
+        "reasoning_effort": traced["reasoning_effort"], "tool_choice": "auto"}
+
+
+@pytest.mark.parametrize("result, outcome, status", [
+    ({"symptom_present": True, "error": None, "charged": True}, "ok", "OK"),
+    ({"status": 404, "body": {"error": "no such task"}}, "ok", "OK"),  # the app's own answer
+    ({"status": 0, "body": {"error": "the read failed"}}, "failed", "ERROR"),
+    ({"error": "malformed request", "charged": False}, "refused", "ERROR"),
+    ({"error": "no experiments left"}, "refused", "ERROR"),
+    ({"error": "measurement failed", "charged": True}, "failed", "ERROR"),
+    ({"accepted": False, "failed": ["FORM"], "error": "x"}, "refused", "ERROR"),
+    ({"accepted": False, "failed": ["MEASUREMENT"]}, "failed", "ERROR"),
+    ({"accepted": False, "failed": ["GOAL", "DATA"]}, "rejected", "OK"),
+    ({"accepted": True, "failed": []}, "ok", "OK"),
+])
+def test_a_tool_span_says_how_the_call_ended(tmp_path, result, outcome, status):
+    provider, tracer = tracing.start_tracing("test", None, tmp_path / "spans.jsonl")
+    before = json.dumps(result)
+    assert tracing.traced_tool(tracer, ToolCall("1", "t", {}, "{}"), lambda: result) is result
+    provider.shutdown()
+    span = json.loads((tmp_path / "spans.jsonl").read_text())["span"]
+    assert (span["attributes"]["tool.outcome"], span["status"]["status_code"]) == (outcome, status)
+    assert json.dumps(result) == before
 
 
 @pytest.mark.parametrize(

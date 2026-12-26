@@ -1,0 +1,103 @@
+........................................................................ [ 16%]
+........................................................................ [ 33%]
+............................................................................................................................... [ 63%]
+......F................................................................. [ 80%]
+........................................................................ [ 97%]
+..........                                                               [100%]
+=================================== FAILURES ===================================
+___________ test_the_span_holds_what_was_sent_and_changes_none_of_it ___________
+
+server = <test_llm.FakeServer object at 0x10c345610>
+gemini = functools.partial(<class 'llm.client.LLMClient'>, 'gemini', api_key='fake+gemini/key="1"', log_path=PosixPath('/privat...folders/xx/user/T/pytest-of-user/pytest-250/test_the_span_holds_what_was_s0/raw.jsonl'))
+tmp_path = PosixPath('/private/var/folders/xx/user/T/pytest-of-user/pytest-250/test_the_span_holds_what_was_s0')
+
+    def test_the_span_holds_what_was_sent_and_changes_none_of_it(server, gemini, tmp_path):
+        client, tools = gemini(), [{"type": "function", "function": {"name": "look"}}]
+        provider, tracer = tracing.start_tracing("test", None, tmp_path / "spans.jsonl")
+        messages = [{"role": "user", "content": "hello"}]
+>       client.chat(messages, tools, tool_choice="auto")
+
+tests/test_llm.py:206: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/llm/client.py:124: in chat
+    status, data = self._post(body)
+                   ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <llm.client.LLMClient object at 0x10c23ff80>
+body = {'model': 'gemini-3.5-flash-lite', 'messages': [{'role': 'user', 'content': 'hello'}], 'tools': [{'type': 'function', 'function': {'name': 'look'}}], 'tool_choice': 'auto', ...}
+
+    def _post(self, body):
+        if self._last_call is not None:
+            wait = self._last_call + self.min_interval_s - time.monotonic()
+            if wait > 0:
+                time.sleep(wait)
+        self._last_call = time.monotonic()
+        self.calls += 1
+    
+        headers = {"Authorization": f"Bearer {self._api_key}"} if self._api_key else {}
+        started = datetime.now(timezone.utc).isoformat()
+        status, data, error = None, None, None
+        try:
+            response = self._session.post(
+                f"{self.base_url}/chat/completions",
+                json=body,
+                headers=headers,
+                timeout=self.timeout_s,
+                allow_redirects=False,
+                stream=True,  # keeps the status even if the body cannot be read
+            )
+            status = response.status_code
+            data = _read_body(response)
+        except requests.RequestException as exc:
+            error = redact(f"{type(exc).__name__}: {exc}")
+    
+        usage = _usage(data)
+        self.input_tokens += usage.get("input", 0)
+        self.output_tokens += usage.get("output", 0)
+        self.thinking_tokens += usage.get("thinking", 0)
+        self.total_tokens += usage.get("total", 0)
+        self._log(
+            {
+                "started_at": started,
+                "duration_s": round(time.monotonic() - self._last_call, 3),
+                "call": self.calls,
+                "provider": self.provider,
+                "base_url": self.base_url,
+                "reasoning_effort": self.reasoning_effort,
+                "min_interval_s": self.min_interval_s,
+                "request": body,
+                "status": status,
+                "response": data,
+                "tokens": usage,
+                "error": error,
+            }
+        )
+        if error and status != 429:
+>           raise LLMError(error)
+E           llm.client.LLMError: ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+src/llm/client.py:183: LLMError
+----------------------------- Captured stderr call -----------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 49688)
+Traceback (most recent call last):
+  File "/Users/user/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/Users/user/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/Users/user/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/socketserver.py", line 766, in __init__
+    self.handle()
+  File "/Users/user/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/http/server.py", line 440, in handle
+    self.handle_one_request()
+  File "/Users/user/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/http/server.py", line 428, in handle_one_request
+    method()
+  File "/Users/user/devpost/tests/test_llm.py", line 71, in do_POST
+    status, data = state.replies.pop(0)
+                   ^^^^^^^^^^^^^^^^^^^^
+IndexError: pop from empty list
+----------------------------------------
+=========================== short test summary info ============================
+FAILED tests/test_llm.py::test_the_span_holds_what_was_sent_and_changes_none_of_it
+1 failed, 424 passed, 17 subtests passed in 161.59s (0:02:41)
+done

@@ -1,0 +1,3 @@
+limit, wrong verdict, never refuted | present: [True, False] False None | SUPPORTED | spent 3 | gate False ['GOAL', 'HEALTHY'] gate2_9v46gxo8
+limit, wrong verdict, refuted first | present: [True, True, False] False None | OPEN | spent 4 | gate False ['HYPOTHESIS'] gate2_0yzndsos
+limit, version in a misconfiguration world | present: [True, False] False None | SUPPORTED | spent 3 | gate False ['GOAL', 'SYMPTOM_AFTER'] gate2_emkoktwy

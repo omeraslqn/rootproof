@@ -1,0 +1,15 @@
+replay of k4_case-rbyo_r1_20261226T062706871891Z; not a result
+before:
+  e1 check present=True charged=True {'h1': 'OPEN', 'h2': 'OPEN'} NOTE[So far this check has only said that the symptom is present.] 
+  e2 check present=None charged=False {'h1': 'OPEN', 'h2': 'OPEN'} NOTE[So far this check has only said that the symptom is present.] malformed request: hypotheses[0].hypothesis_id: an unknown field, allowed: id, statement, implies, remedy, replaces; hypotheses[0].expects_symptom: an unknown field, allowed: id, statement, implies, remedy, replaces; hypotheses[0].id: missing, but required; hypotheses[0].statement: missing, but required; hypotheses[0].implies: m
+  e3 VERSION present=False charged=True {'h1': 'SUPPORTED', 'h2': 'REFUTED'} 
+  e4 RESTART present=True charged=True {'h1': 'SUPPORTED', 'h2': 'REFUTED'} 
+  e5 API present=False charged=True {'h1': 'SUPPORTED', 'h2': 'REFUTED', 'h3': 'SUPPORTED'} 
+now:
+  e1 check present=True charged=True {'h1': 'OPEN', 'h2': 'OPEN'} NOTE[So far this check has only said that the symptom is present.] 
+  e2 check present=None charged=False {'h1': 'OPEN', 'h2': 'OPEN'} NOTE[So far this check has only said that the symptom is present.] malformed request: hypotheses[0].hypothesis_id: an unknown field, allowed: id, statement, implies, remedy, replaces; hypotheses[0].expects_symptom: an unknown field, allowed: id, statement, implies, remedy, replaces; hypotheses[0].id: missing, but required; hypotheses[0].statement: missing, but required; hypotheses[0].implies: m
+  e3 VERSION present=False charged=True {'h1': 'SUPPORTED', 'h2': 'REFUTED'} refuted_by={'h2': 'e3: expected present, was absent'} 
+  e4 RESTART present=True charged=True {'h1': 'SUPPORTED', 'h2': 'REFUTED'} refuted_by={'h2': 'e3: expected present, was absent'} 
+  proposal: accepted=False ['RIVAL'] ['The rival remedy is not a genuine alternative: it fails or has no effect.']
+  e5 API present=False charged=True {'h1': 'SUPPORTED', 'h2': 'REFUTED', 'h3': 'SUPPORTED'} refuted_by={'h2': 'e3: expected present, was absent'} 
+  proposal: accepted=True [] []

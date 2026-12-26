@@ -27,7 +27,7 @@ from core import (
     symptom_present,
 )
 from toolbox import ToolFeedback, ToolResult
-from toolbox.evidence import CheckedLedger, echoed
+from toolbox.evidence import CheckedLedger, decided_part, echoed
 from toolbox.parsing import unreadable
 
 
@@ -129,14 +129,19 @@ class FakeToolbox:
                     raise CheckError(problem)
                 echo = not present and echoed(check, seen, actions, shown.get("data_changes", ()))
             except CheckError as problem:
-                present, error = None, f"the check cannot be evaluated: {problem}"
+                if actions and (rest := decided_part(check, seen)):
+                    present = False
+                    echo = echoed(rest, seen, actions, shown.get("data_changes", ()))
+                else:
+                    present, error = None, f"the check cannot be evaluated: {problem}"
         self.ledger.observe(name, present, check, actions, echo)
         if new_check is not None and present is not None:
             self._check = new_check
         self.log.append((tool, actions, present, error))
         return ToolResult(name, actions, present, tuple(done), tuple(seen), shown,
                           self.ledger.status, error, check_note=self.ledger.check_note,
-                          to_test_again=self.ledger.to_test_again)
+                          to_test_again=self.ledger.to_test_again,
+                          refuted_by=self.ledger.refuted_by)
 
     def propose_verdict(self, proposal):
         self._open()

@@ -1,0 +1,32 @@
+k4_hzmo_r1 experiments 10 -> 10
+  e1 error: "the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 2 after 'body' does not exist, allowed there: an existing key of an object"
+     -> "the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 2 after 'body' ('tasks') does not exist, allowed there: an existing key of an object. A key that the answer leaves out cannot be tested, also not for being empty"
+  e10 refuted_by {'h2': 'e10: expected present, was absent', 'h4': 'e10: expected present, was absent', 'h6': 'e10: expected present, was absent', 'h8': 'e10: expected present, was absent', 'h10': 'e10: expected present, was absent', 'h12': 'e10: expected present, was absent', 'h14': 'e10: expected present, was absent'}
+  gate answers: same
+k4_nfgi_r1 experiments 4 -> 4
+  e3 refuted_by {'h2': 'e3: expected present, was absent'}
+  e4 refuted_by {'h2': 'e3: expected present, was absent', 'h3': 'e3: expected present, was absent'}
+  gate answers: same
+k4_qvte_r1 experiments 7 -> 7
+  e2 error: "check.present_when[2].path: cannot be followed in the state you were already shown for the path of steps[0]: part 2 after 'body' does not exist, allowed there: an existing key of an object. Nothing was run or registered; the experiment was not charged"
+     -> "check.present_when[2].path: cannot be followed in the state you were already shown for the path of steps[0]: part 2 after 'body' ('tasks') does not exist, allowed there: an existing key of an object. A key that the answer leaves out cannot be tested, also not for being empty. Nothing was run or registered; the experiment was not charged"
+  e6 hypothesis_status: {'h_bug': 'REFUTED', 'h_config': 'SUPPORTED'}
+     -> {'h_bug': 'OPEN', 'h_config': 'SUPPORTED'}
+  e6 check_note: ''
+     -> 'So far this check has said absent only where an action had itself written the value that the check reads. That does not show whether the check follows what the customer sees, so a result against a hypothesis is inconclusive: the hypothesis stays OPEN.'
+  e7 hypothesis_status: {'h_bug': 'REFUTED', 'h_config': 'SUPPORTED', 'h_two': 'SUPPORTED'}
+     -> {'h_bug': 'OPEN', 'h_config': 'SUPPORTED', 'h_two': 'SUPPORTED'}
+  e7 check_note: ''
+     -> 'So far this check has said absent only where an action had itself written the value that the check reads. That does not show whether the check follows what the customer sees, so a result against a hypothesis is inconclusive: the hypothesis stays OPEN.'
+  gate answers: same
+k4_rbyo_r1 experiments 5 -> 5
+  e3 refuted_by {'h2': 'e3: expected present, was absent'}
+  e4 refuted_by {'h2': 'e3: expected present, was absent'}
+  e5 refuted_by {'h2': 'e3: expected present, was absent'}
+  gate answers: same
+k4_wkdu_r1 experiments 5 -> 5
+  e2 refuted_by {'h2': 'e2: expected present, was absent'}
+  e3 refuted_by {'h2': 'e2: expected present, was absent', 'h3': 'e2: expected present, was absent'}
+  e4 refuted_by {'h2': 'e2: expected present, was absent', 'h3': 'e2: expected present, was absent'}
+  e5 refuted_by {'h2': 'e2: expected present, was absent', 'h3': 'e2: expected present, was absent', 'h6': 'e2: expected present, was absent'}
+  gate answers: same
