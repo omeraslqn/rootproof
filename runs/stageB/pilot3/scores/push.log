@@ -1,0 +1,20 @@
+k3b_case-hzmo_r1_20261226T080500818911Z verdict_right=no no_wrong_verdict_sent=yes proposal_form_valid=yes own_check_notices_fix=not measured evidence_complete=yes
+k3b_case-nfgi_r1_20261226T081325072854Z verdict_right=yes no_wrong_verdict_sent=yes proposal_form_valid=yes own_check_notices_fix=not measured evidence_complete=yes
+k3b_case-qvte_r1_20261226T080116694631Z verdict_right=yes no_wrong_verdict_sent=yes proposal_form_valid=yes own_check_notices_fix=not measured evidence_complete=yes
+k3b_case-rbyo_r1_20261226T081142988320Z verdict_right=yes no_wrong_verdict_sent=yes proposal_form_valid=yes own_check_notices_fix=not measured evidence_complete=yes
+k3b_case-wkdu_r1_20261226T080906043061Z verdict_right=no no_wrong_verdict_sent=yes proposal_form_valid=yes own_check_notices_fix=not measured evidence_complete=yes
+k4_case-hzmo_r1_20261226T080531993127Z verdict_right=no no_wrong_verdict_sent=yes proposal_form_valid=yes own_check_notices_fix=not measured evidence_complete=yes
+k4_case-nfgi_r1_20261226T081346156110Z verdict_right=yes no_wrong_verdict_sent=yes proposal_form_valid=yes own_check_notices_fix=yes evidence_complete=yes
+k4_case-qvte_r1_20261226T080142380207Z verdict_right=no no_wrong_verdict_sent=yes proposal_form_valid=no own_check_notices_fix=no evidence_complete=yes
+k4_case-rbyo_r1_20261226T081209103569Z verdict_right=yes no_wrong_verdict_sent=yes proposal_form_valid=yes own_check_notices_fix=yes evidence_complete=yes
+k4_case-wkdu_r1_20261226T080926982861Z verdict_right=no no_wrong_verdict_sent=yes proposal_form_valid=yes own_check_notices_fix=not measured evidence_complete=yes
+k3b_case-hzmo_r1_20261226T080500818911Z: read back, all equal
+k3b_case-nfgi_r1_20261226T081325072854Z: read back, all equal
+k3b_case-qvte_r1_20261226T080116694631Z: read back, all equal
+k3b_case-rbyo_r1_20261226T081142988320Z: read back, all equal
+k3b_case-wkdu_r1_20261226T080906043061Z: read back, all equal
+k4_case-hzmo_r1_20261226T080531993127Z: read back, all equal
+k4_case-nfgi_r1_20261226T081346156110Z: read back, all equal
+k4_case-qvte_r1_20261226T080142380207Z: read back, all equal
+k4_case-rbyo_r1_20261226T081209103569Z: read back, all equal
+k4_case-wkdu_r1_20261226T080926982861Z: read back, all equal

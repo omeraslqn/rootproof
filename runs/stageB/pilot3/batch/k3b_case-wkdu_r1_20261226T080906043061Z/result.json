@@ -1,0 +1,49 @@
+{
+ "run": "batch/k3b_case-wkdu_r1_20261226T080906043061Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "NOT_PROVEN",
+ "decided_by": "arm",
+ "own_action_failed": false,
+ "arm_failure": null,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 0,
+  "proposals": 2,
+  "reads": 0,
+  "failed_measurements": 0,
+  "turned_back": 0,
+  "unjudged_proposals": 0,
+  "form_repairs": 0
+ },
+ "llm": {
+  "cap": 6,
+  "model_calls": 2,
+  "http_requests": 2,
+  "calls": 2,
+  "http_attempts": 2,
+  "input": 32360,
+  "output": 692,
+  "thinking": 2415,
+  "total": 35467,
+  "waited_s": 0.0,
+  "cap_reached": false
+ },
+ "gate_copies": 19,
+ "trace": {
+  "target": "cloud",
+  "trace_id": "cd5fb9748fed4dd3b428838a7cac7432",
+  "spans": [
+   "k3b_case-wkdu_r1_20261226T080906043061Z",
+   "llm-01",
+   "tool-propose_verdict",
+   "llm-02",
+   "tool-propose_verdict"
+  ],
+  "sending_s": 0.3
+ },
+ "seed_sha256_after": "a481b9a1cb7c36065bd4c6efe4d7dbad0f3e8242ff1bdf12ec08133dc76a5be9",
+ "leaks": [],
+ "seconds": 14.95,
+ "reply": "About your report: \"My tasks show up like #25.\"\n\nWe looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not help. Nothing was changed in your installation. A person will look at it next.\n"
+}
