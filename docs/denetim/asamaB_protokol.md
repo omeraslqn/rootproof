@@ -165,3 +165,29 @@ Kodla ve doğru cevap olmadan uygulanabilir: koşu `completed` ve kabul edilmiş
 **Doğrulanmadı:** 7 kök neden, değişimin gerekçesi, yedeğin türü ve 8 dünyanın geçtiği. Bunlar dünya denetçisinin kaydına ve yönetici bildirimine dayanıyor; klasör bana yasak. "Hiçbir model koşusu yapılmadı" ifadesi de bağımsız sınanmadı.
 
 **Puanlayıcı (farkı OKUNDU, test yeniden koşulmadı):** eşik sabitleri aynı; kapanış kilidi, iddianın yanında yanlış hüküm sayısı ve önde olunan dünyaların kök neden sayısı eklenmiş, metinle uyumlu. Kök neden sayısını rapor cevap dosyasından hesaplıyor; 7 ile aynı çıktığı donmada bakılmalı. `src/scorer/heldout_truth.json` cevap içerdiği için bilerek açılmadı.
+
+---
+
+# Sürüm 7 denetimi (26 Aralık 2026, commit edilmemiş fark, taban `c3e813c`)
+
+**Sonuç: GEÇTİ, dört küçük not.** Yasaklı klasörler açılmadı. Gemini çağrılmadı. Sayımlar `runs/stageB/pilot{1,2}/**/llm.jsonl`, `events.jsonl` ve kota defteri üzerinde tek seferlik betikle yapıldı (ÇALIŞTIRILDI, betik kaydedilmedi).
+
+| Konu | Sonuç |
+|---|---|
+| Eşik, kol, sayım | Farkta bölüm 5, 6, 7 yok; bölüm 3'te kol tablosu ve biçim kuralı aynı |
+| Pilot 1 | 10/10 bitti, 61 HTTP isteği (C 8, Ü 53) |
+| Pilot 2 | 10/10 bitti, 85 HTTP isteği (C 9, Ü 76) |
+| Kota günü | İkisi de aynı günde: defterde 146 = 61 + 85 |
+| Toplam | 505 + 146 + 75 = 726 (yaklaşık 725); 505 + 146 + 130 = 781. Doğru |
+| Gövde kararı | Çelişmiyor: son pilot ve donacak kod şartı duruyor. Bilgi: C'nin POST/PUT eylemlerinde boş gövde pilot 1'de 0/5, pilot 2'de 0/8; karar üçüncü pilotundur |
+| Donma, bölüm 8 | Çelişmiyor; düzeltme donmadan önce, üçüncü pilotta bulunan yalnız açıklanıyor |
+| Yeni dünyalara göre ayar | Yol açmıyor: pilotlar eski dünyalarda, yeni dünyalardan bilgi gelmiyor, bölüm 7 körlüğü sürüyor, tur sayısı kapalı |
+| Açıklık | "Araçlar pilotlar görüldükten sonra iyileştirildi" ve "hiçbir iddiaya dayanak olmaz" açıkça yazılı |
+
+## Küçük (şart değil)
+1. "Yerel kayıtlar açılmadan commit edildi" kanıtlanmış gibi yazılmış. `docs/IKINCI_PILOT_IZ_YORDAMI.md` bunun beyan olarak yazılmasını istiyor; commit saati (10.13.58) yalnız notun o an var olduğunu gösterir. "(gözlemci ve yönetici beyanı)" eklensin.
+2. Üçüncü pilottan sonra kullanıcı kararıyla teknik düzeltme yapılırsa: "kod değiştiği ve dördüncü tur olmadığı için gövde kararı `false` olur, Ü - C iddiası düşer." Karar dosyası kuralından çıkıyor, açık yazılsın.
+3. Giriş ve sürüm notu "yeni dünyalarda hiçbir koşu yapılmadan" diyor; dünyalar kapıyla modelsiz ölçüldü. Sürüm 6'daki "hiçbir model koşusu" daha doğru.
+4. 130 tavanına varılınca kalan koşuların ne olacağı yazılmamış (çağrı sınırları toplamı 155). "Tavana varılırsa tur eksik sayılır; C'nin koşuları eksikse gövde kararı `false` olur" denebilir.
+
+**Doğrulanmadı:** kullanıcının üçüncü pilot onayı (yönetici bildirimi; `docs/DURUM.md` içinde kaydını bulmadım), kör gözlemin gerçekten kör olduğu, yeni dünyalarda hiçbir model koşusu yapılmadığı.

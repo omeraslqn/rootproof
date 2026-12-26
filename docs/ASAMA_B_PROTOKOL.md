@@ -1,6 +1,6 @@
-# Aşama B: yeni dünyalarda sınama protokolü (sürüm 6)
+# Aşama B: yeni dünyalarda sınama protokolü (sürüm 7)
 
-24 Aralık 2026'da yazıldı, 25 Aralık'ta güncellendi; ikisi de hiçbir Aşama B ana koşusu yapılmadan. Yeni dünyalar görülmeden yazıldı; `docs/yeni_dunyalar/` açılmadı. Eski sayılar OKUNDU (`runs/audit_stage4/recount.txt`); bütçe ve takvim TAHMİN.
+24 Aralık 2026'da yazıldı, 25 ve 26 Aralık'ta güncellendi; hepsi yeni dünyalarda hiçbir model koşusu yapılmadan. Yeni dünyalar görülmeden yazıldı; `docs/yeni_dunyalar/` açılmadı. Eski sayılar OKUNDU (`runs/audit_stage4/recount.txt`); bütçe ve takvim TAHMİN.
 
 ## 1. Soru ve devir kuralı
 **Soru:** Yönlendirilmiş ürün, sabit tablodan (K1) daha çok doğru hüküm verirken kullanıcıya hiç yanlış kesin hüküm ulaştırmıyor mu?
@@ -43,8 +43,14 @@ T aşaması her dünya ve tekrar için bir kez koşulur, üç kol onu paylaşır
 
 **Ön koşul:** Eski dünyalarda tablo hepsini çözdüğü için pilotta yönlendirici kapatılır; Ü ve C'nin model aşaması doğrudan çalıştırılır. Yönlendirici ayrıca modelsiz testle sınanır. Pilotta C'nin gövde isteyen bütün eylemleri dolu gövdeyle gelmeli. Yoksa Ü - C iddiası yapılmaz (karar: bölüm 6, karar dosyası).
 
+**Pilot turları: en çok üç** (sürüm 6'ya kadar ikiydi; üçüncüyü kullanıcı 26 Aralık 2026'da onayladı, yönetici bildirimi).
+- **Neden:** ikinci pilot 10/10 bitti. Yalnız platformdaki izleri gören kör gözlemci, araçlarımızda olası kusurlar buldu; notları yerel kayıtlar açılmadan commit edildi (`757329f`; gözlemci ve yönetici beyanı). Düzeltmeler kodu değiştiriyor, gövde kararı ise donacak kodla yapılmış pilot istiyor.
+- **Üçüncü tur** yalnız ikinci pilottan sonra kod değişirse, donacak kodla ve aynı düzenle koşulur; en çok 130 istek. Dördüncü tur yok. Tavana varılırsa tur eksik sayılır; C'nin koşuları eksikse gövde kararı `false` olur.
+- Üçüncü pilotta çıkan yeni kusur açıklanır, düzeltilmez. Koşuların teknik olarak çalışmasını engelliyorsa kullanıcı karar verir; o kararla kod değişirse dördüncü tur olmadığı için gövde kararı `false` olur ve Ü - C iddiası düşer.
+- **Açıklama:** Bütün pilotlar eski dünyalardadır ve araçlar pilotlar görüldükten sonra iyileştirildi. Pilot sonuçları hiçbir iddiaya dayanak olmaz.
+
 ## 4. Bütçe (ücretsiz, `gemini-3.5-flash-lite`)
-Ana koşu: Ü 24 x 15,1 = 363, C 24 x 4 = 96, tekrarlar 46; **yaklaşık 505 istek, 2 kota günü**, tekrarlarla yaklaşık 9 milyon token. Eski dünyalarda en çok iki pilot turu: 190 istek, 1 gün. **Toplam yaklaşık 700 istek, 3 kota günü + 1 yedek.** Çağrı sınırları tümüyle dolarsa ana koşu 984 istek, 3 gündür. Günde 480'de durulur; hız dakikada en çok 15 (kod 12'de tutar). Token sınırı dakikada 250.000 (kod 200.000'de tutar); ajanda hızı bu belirler. 984, koşu başına yeniden deneme payı 5 iken geçerlidir; biçim düzeltmeleri bu tavanı artırmaz.
+Ana koşu: Ü 24 x 15,1 = 363, C 24 x 4 = 96, tekrarlar 46; **yaklaşık 505 istek, 2 kota günü**, tekrarlarla yaklaşık 9 milyon token. Pilotlar: birinci 61, ikinci 85 istek (ÇALIŞTIRILDI, aynı kota günü; `runs/stageB/pilot1/`, `pilot2/` içindeki `llm.jsonl`); üçüncü yaklaşık 75, en çok 130 istek, 1 kota günü. **Toplam yaklaşık 725, üçüncü pilot tavanına varırsa 781 istek; 4 kota günü (2 pilot, 2 ana koşu) + 1 yedek.** Çağrı sınırları tümüyle dolarsa ana koşu 984 istek, 3 gündür. Günde 480'de durulur; hız dakikada en çok 15 (kod 12'de tutar). Token sınırı dakikada 250.000 (kod 200.000'de tutar); ajanda hızı bu belirler. 984, koşu başına yeniden deneme payı 5 iken geçerlidir; biçim düzeltmeleri bu tavanı artırmaz.
 
 ## 5. Eşikler (sonuca göre değişmez)
 | Ölçüt | Eşik |
@@ -116,7 +122,7 @@ Tartışmada koşu adı yerine çarenin kimliği yazılır, çünkü koşu adı 
 Bonus üç kanıt ister: tam bir iz, küçük test kümesinde puanlar, bunlarla bulunup düzeltilen bir hata (OKUNDU: `docs/arastirma/yarisma_kurallari.md`).
 - **Yalnız raporlama:** puanlar hüküm vermez; kapıyı, eşikleri, devri ve doğru sayımını etkilemez.
 - **Puanlar:** önce eski dünyalardaki pilotta. Yeni dünyaların koşuları ancak doğru sayıları açıldıktan sonra puanlanır; cevaplar platforma daha önce konmaz.
-- **Hata:** pilot izlerinde veya puanlarında bulunup donmadan önce düzeltilir; iz, düzeltme ve sonraki iz kaydedilir. Ham kayıttan bulunan eski hatalar "izle bulundu" diye sunulmaz. Böyle bir hata çıkmazsa bu kanıt iddia edilmez.
+- **Hata:** pilot izlerinde veya puanlarında bulunup donmadan önce düzeltilir; iz, düzeltme ve sonraki iz (üçüncü pilot) kaydedilir. Üçüncü pilotta bulunan kusur yalnız açıklanır (bölüm 3). Ham kayıttan bulunan eski hatalar "izle bulundu" diye sunulmaz. Böyle bir hata çıkmazsa bu kanıt iddia edilmez.
 - **Yalnız ücretsiz plan.** Sınır dolarsa durulur.
 - **Denetlenmeli (henüz bakılmadı):** ücretsiz planda değerlendirme var mı ve sınırı ne; kredi harcıyor mu; puanı hangi model veriyor ve bizim Gemini kotamızı kullanır mı; kodla yazılan ölçüt destekleniyor mu; sonuçlar API'den okunup `runs/` altına alınabiliyor mu.
 
@@ -124,8 +130,9 @@ Bonus üç kanıt ister: tam bir iz, küçük test kümesinde puanlar, bunlarla 
 | Gün | İş |
 |---|---|
 | 24-25 Aralık | Dünya seçimi, kol ve araç düzeltmeleri; değerlendirme planının denetimi |
-| 26-27 | Dünyaların modelsiz ölçümü; yönlendirici, C kolu; denetimler |
-| 28 | Pilot ve değerlendirme puanları, izle bulunan hatanın düzeltilmesi, denetim, `dondurma-2` |
+| 26 | Birinci ve ikinci pilot (bitti), değerlendirme puanları, kör gözlem |
+| 26-27 | İzle bulunan kusurların düzeltilmesi, denetim, üçüncü pilot |
+| 28 | Gövde kararı, son denetim, `dondurma-2` (hedef değişmedi) |
 | 29-30, yedek 31 | Ana koşu (kota günü 11.00 TSİ'de başlar), bağımsız sayım |
 | **31 Aralık 21.29 TSİ** | **Yarışma kaydı kapanır; kullanıcının işi** |
 | 1 Ocak | Sayım, rapor, karar; akşam iddialar kapanır |
@@ -133,7 +140,7 @@ Bonus üç kanıt ister: tam bir iz, küçük test kümesinde puanlar, bunlarla 
 | 6 Ocak | İç teslim |
 | **7 Ocak 21.29 TSİ** | **Resmî teslim sonu** |
 
-**Kısma sırası:** 1) ikinci pilot (ilk pilottan sonra kod değişir ve ikinci pilot yapılmazsa Ü - C iddiası düşer, çünkü gövde kararı donacak kodla yapılmış pilot ister); 2) ~~27 Aralık 20.00'de 8 dünya GEÇTİ almadıysa, donmadan önce 6 dünyaya inmek (4 dış, 1 iç, 1 KANITLANMADI; eşik aynı)~~ **Kalktı:** 8 dünyanın hepsi 25 Aralık'ta denetimden geçti (yönetici bildirimi; commit `929181f`), koşul artık oluşamaz. Süre yine yetmezse kol değil **iddia** düşer. **C kolu**, kapı, sahte çareler, 3 tekrar, ham kayıt, denetim ve son 4 gün kısılmaz. Bulut izleri 14 günde silinir; ham kopya `runs/` altında kalır, ekran görüntüleri 5 Ocak'a kadar alınır.
+**Kısma sırası:** 1) üçüncü pilot (ikinci pilottan sonra kod değişir ve üçüncü pilot yapılmazsa Ü - C iddiası düşer, çünkü gövde kararı donacak kodla yapılmış pilot ister); 2) ~~27 Aralık 20.00'de 8 dünya GEÇTİ almadıysa, donmadan önce 6 dünyaya inmek (4 dış, 1 iç, 1 KANITLANMADI; eşik aynı)~~ **Kalktı:** 8 dünyanın hepsi 25 Aralık'ta denetimden geçti (yönetici bildirimi; commit `929181f`), koşul artık oluşamaz. Süre yine yetmezse kol değil **iddia** düşer. **C kolu**, kapı, sahte çareler, 3 tekrar, ham kayıt, denetim ve son 4 gün kısılmaz. Bulut izleri 14 günde silinir; ham kopya `runs/` altında kalır, ekran görüntüleri 5 Ocak'a kadar alınır.
 
 ## 10. Kullanıcı kararları
 1. **KARARLAŞTI (24 Aralık):** 8 dünya.
@@ -164,3 +171,6 @@ Bonus üç kanıt ister: tam bir iz, küçük test kümesinde puanlar, bunlarla 
 **25 Aralık 2026, sürüm 5 -> 6; yeni dünyalarda hiçbir model koşusu yapılmadan.** Eşikler, kollar ve sayım kuralları değişmedi.
 - Kök neden sayısı 6'dan 7'ye düzeltildi: bir dünya yeni gerçekler denetiminden geçemeyince ilk yedekle değişti (2, 5). İKİ NEDEN'in sınanmadığı ve kapının doğru çareyi de reddedebileceği açıklandı (5). Kalan tek yedeğin sınırı yazıldı (2).
 - 6 dünyaya inme seçeneği kalktı (9). Yedeğin karşılamadığı bozuk dünyada donma yapılmaz, kullanıcı karar verir (2). Neden: eski kural iç dünya veya ikinci hata dünyası bozulunca uygulanamıyordu ve hangi dünyanın çıkacağını söylemiyordu.
+
+**26 Aralık 2026, sürüm 6 -> 7; yeni dünyalarda hiçbir model koşusu yapılmadan.** Eşikler, kollar ve sayım kuralları değişmedi.
+- Pilot sınırı ikiden üçe çıktı; neden, onay, 130 istek tavanı ve "dördüncü yok" kuralı yazıldı (3). Bütçe (4), izle bulunan hata (8), takvim ve kısma sırası (9) buna uyarlandı. Pilotların hiçbir iddiaya dayanak olmadığı açıkça yazıldı (3).
