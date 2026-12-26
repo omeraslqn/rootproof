@@ -308,6 +308,20 @@ class _Steps:
                 handler(event, event["data"])
         if self._judged and self._judged["status"] == "running":
             self._measuring(self._judged)
+        self._compare()
+
+    def _compare(self) -> None:
+        """An investigator's own check can be wrong. Say so where the gate measured the very same change
+        and every one of its copies showed the opposite."""
+        measured: dict[str, list[bool]] = {}
+        for copy in (c for r in self.gates for c in r["copies"]):
+            if copy.get("probe") and not copy.get("clock"):
+                measured.setdefault(_key(copy["actions"]), []).append(copy["probe"]["symptom_present"])
+        for item in self.items:
+            seen = measured.get(item.pop("change", None) or "", [])
+            if seen and item["status"] in ("present", "absent") and (item["status"] == "present") not in seen:
+                item["note"] = (f"This is the {self.who}'s own check. The gate measured the same on "
+                                f"{len(seen)} fresh copies: the problem was {'there' if seen[0] else 'gone'} on all {len(seen)}.")
 
     def _add(self, event: Mapping[str, Any], kind: str, title: str, status: str = "plain",
              **more: Any) -> dict[str, Any]:
@@ -396,6 +410,7 @@ class _Steps:
             item["status"], text = "absent", "The problem is gone." if actions else "The problem was not seen."
         item["result"] = text
         if not turned_back:
+            item["change"] = _key(actions)
             changed, full = _measured_changes(result, self.names)
             item["lines"] += full
             others = [action_text(a, self.names) for a in actions if a["kind"] != "API"]

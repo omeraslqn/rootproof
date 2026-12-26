@@ -330,7 +330,7 @@ function drawVerdict() {
   drawn = text;
   if (o.kind === "no_result") {
     box.replaceChildren(el("div", {class: "result"}, replaying ? tag(["recording", "warn"]) : null, el("p", {class: "name", text: o.name}),
-      el("p", {text: o.text}), o.detail ? el("p", {class: "mono", text: o.detail}) : null));
+      el("p", {text: o.text}), o.detail ? el("details", {}, el("summary", {text: "Details"}), el("p", {class: "mono", text: o.detail})) : null));
     return;
   }
   const u = view.usage, parts = [];
@@ -405,7 +405,7 @@ async function poll(id) {
   $("state").textContent = view.state === "running"
     ? (view.items.length ? `Running now, live. ${view.items.length} ${view.items.length === 1 ? "step" : "steps"} so far.` : "Starting: preparing the installation to copy from.")
     : view.state === "finished" ? `Finished.${view.note ? ` ${view.note}` : ""}${view.busy ? " Checking the trace." : ""}`
-    : view.state === "stopped" ? "Stopped. This run was not finished." : "The run broke off.";
+    : view.state === "stopped" ? "Stopped. This run was not finished." : view.outcome.name === "Not started" ? "The run did not begin." : "The run broke off.";
   if (view.outcome) drawVerdict();
   buttons();
   if (view.busy) timer = setTimeout(() => poll(id), 600);

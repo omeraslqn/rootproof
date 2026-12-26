@@ -181,7 +181,9 @@ def test_every_step_is_told_in_plain_lines(recorded):
             assert not re.search(r"\w\[\d|[a-z]_[a-z]|\b[A-Z]+_[A-Z]+\b|hypotheses", told), told
             if item["kind"] in ("experiment", "gate"):
                 assert item["result"] or item["status"] == "error", told
-            if item["note"]:
+            if item["note"] and item["kind"] == "experiment":  # the gate's copies showed the opposite
+                assert item["note"].startswith("This is the ") and item["status"] in ("present", "absent")
+            elif item["note"]:
                 silent += 1
                 assert item["status"] == "refused"
     assert silent == 4  # refusals whose feedback leaves out a failed check, counted in the records
@@ -429,7 +431,10 @@ def test_stopping_again_and_again_leaves_nothing(app, temp, n):
     not_approvable(app, name)
     app.stop()  # nothing is going any more
     if n % 2:
-        assert shown["reveal"] is None
+        assert shown["reveal"] is None  # written down by then, as the page says, but not shown
+        assert "wrong setting" not in json.dumps(shown)
+        assert "also after a stop, and shown and compared only if there is a verdict" in (
+            STATIC / "index.html").read_text()
         assert app.overview()["trap"]["runs"][0]["result"] == "Stopped" and not app.overview()["recordings"]
     else:
         assert next(r for r in app.overview()["recordings"] if r["id"] == name)["verdict"] == "Stopped"
@@ -511,6 +516,20 @@ def test_without_vikunja_the_page_says_what_to_do(app, monkeypatch, tmp_path):
     assert not list(app.live.iterdir())
 
 
+@pytest.mark.parametrize("message, said", [
+    ("leak scan of case and prompts: ['copied from notes: x y z']", "our own notes"),
+    ("another run is still going", "refused it")])
+def test_a_refusal_is_one_plain_sentence(app, message, said):
+    folder = app.live / "ui-20260101T000000Z-case-trap"
+    folder.mkdir()
+    (folder / "request.json").write_text(json.dumps(
+        {"case_id": "case-trap", "mode": "trap", "started": "2026-01-01T00:00:00+00:00"}))
+    (folder / "worker.json").write_text(json.dumps({"state": "refused", "message": message}))
+    outcome = app.run(folder.name)["outcome"]
+    assert outcome["name"] == "Not started" and said in outcome["text"] and message not in outcome["text"]
+    assert outcome["detail"] == message  # under Details
+
+
 def test_a_run_that_lacks_a_key_is_not_called_broken(app):
     folder = app.live / "ui-20260101T000000Z-case-abzg"
     folder.mkdir()
@@ -534,3 +553,17 @@ def test_a_playbook_run_does_not_read_the_keys():
     done = subprocess.run([sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True,
                           env={**os.environ, "PYTHONPATH": "src"})
     assert "'done'" in done.stdout, done.stderr
+
+
+def test_a_faulty_check_of_the_agent_is_marked_from_the_gate_record(tmp_path):
+    """In this recording the agent's check says that the update does not help; the gate's copies say it does."""
+    app = App(tmp_path / "ui", ledger=tmp_path / "ledger.jsonl")
+
+    def notes(part):
+        run = app.run(next(name for name in app.recordings if part in name))
+        return {t["title"]: t["note"] for t in run["items"] if t["kind"] == "experiment" and t["note"]}
+
+    assert notes("k4_case-qvte_r2") == {"On a copy: update to version 2.4.0": (
+        "This is the agent's own check. The gate measured the same on 3 fresh copies: "
+        "the problem was gone on all 3.")}
+    assert notes("k4_case-wmgo_r2") == {}  # there the agent and the gate agree

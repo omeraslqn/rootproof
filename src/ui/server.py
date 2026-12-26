@@ -71,6 +71,16 @@ TITLES = {
 }
 
 
+def _why_refused(message: str) -> str:
+    """One sentence for a visitor. The message itself is shown under Details."""
+    if message.startswith("leak scan"):
+        return ("The run did not begin: a check before every run found that the text of this case also stands "
+                "in our own notes, which could give the answer away.")
+    if "missing in .env" in message:
+        return "The run did not begin: a key that it needs is missing on this computer."
+    return "The run did not begin: a check before the start refused it."
+
+
 class Problem(Exception):
     def __init__(self, status: int, text: str) -> None:
         super().__init__(text)
@@ -250,7 +260,7 @@ class App:
             return {"kind": "no_result", "name": "Stopped", "detail": None, "text":
                     f"{ended['message']} The run was not finished, so there is no verdict and no reply."}
         if ended.get("state") == "refused":
-            return {"kind": "no_result", "name": "Not started", "text": "The run was refused before it began, for this reason:",
+            return {"kind": "no_result", "name": "Not started", "text": _why_refused(ended["message"]),
                     "detail": ended["message"]}
         return outcome or {"kind": "no_result", "name": "No result", "text": BROKE_OFF,
                            "detail": ended.get("message") or "The run left no outcome. Its log is in its folder."}

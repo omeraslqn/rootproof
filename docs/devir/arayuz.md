@@ -143,3 +143,8 @@ Gemini çağrısı, yayın ve commit yok. Aksi yazılmadıkça ÇALIŞTIRILDI. 5
 4. Onayda ad doğrulanmaz, "geri çevir" düğmesi yok.
 5. `worker.py` ile motor aynı anda SIGKILL alırsa kopyaları kapatacak kimse kalmaz; denetçi denedi: 2 denemenin 2'sinde kopya açık kaldı (docs/denetim/arayuz.md), bilinen sınır.
 6. 6. turun bağımsız denetimi yapılmadı.
+
+## 7. tur: son denetimin iki küçük notu
+- Tuzak sayfasındaki metin davranışa uyduruldu: seçim, koşu bitince (durdurulsa da) yazılır; yalnız hüküm varsa gösterilir ve karşılaştırılır.
+- Reddedilen başlangıç tek düz cümle gösterir; ham ileti "Details" altındadır. Test: `test_a_refusal_is_one_plain_sentence`, `test_a_run_that_lacks_a_key_is_not_called_broken`.
+- Araştıranın kendi denetimi kapının ölçümüyle tamamen çelişiyorsa deney kartında not çıkar: "This is the agent's own check. The gate later measured the same on 3 fresh copies: ...". Kayıttan hesaplanır. Test: `test_a_faulty_check_of_the_agent_is_marked_from_the_gate_record`.
