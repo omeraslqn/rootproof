@@ -1,0 +1,49 @@
+{
+ "run": "main/k3b_case-hudp_r2_20261226T112413298896Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "SOFTWARE_BUG",
+ "decided_by": "arm",
+ "own_action_failed": false,
+ "arm_failure": null,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 0,
+  "proposals": 2,
+  "reads": 0,
+  "failed_measurements": 0,
+  "turned_back": 0,
+  "unjudged_proposals": 0,
+  "form_repairs": 0
+ },
+ "llm": {
+  "cap": 6,
+  "model_calls": 2,
+  "http_requests": 2,
+  "calls": 2,
+  "http_attempts": 2,
+  "input": 18488,
+  "output": 1126,
+  "thinking": 5436,
+  "total": 25050,
+  "waited_s": 0.0,
+  "cap_reached": false
+ },
+ "gate_copies": 19,
+ "trace": {
+  "target": "cloud",
+  "trace_id": "3b2b41ac61b642b0a0b050dda70c298a",
+  "spans": [
+   "k3b_case-hudp_r2_20261226T112413298896Z",
+   "llm-01",
+   "tool-propose_verdict",
+   "llm-02",
+   "tool-propose_verdict"
+  ],
+  "sending_s": 0.27
+ },
+ "seed_sha256_after": "cac3e0da1d3c1cc1166233113d1ba9b4dad6ab6ff331a8b5048fd4b7c0a1edef",
+ "leaks": [],
+ "seconds": 20.36,
+ "reply": "About your report: \"When I tick off my weekly task, it ends up in the wrong column.\"\n\nThe cause is a fault in version 2.3.0, not something you set up wrongly.\n\nWhat to do:\n1. Update to version 2.4.0.\n\nWhat we measured, through the API on copies of your data, not in a browser:\n- The problem appeared on every untouched copy.\n- With the steps above it was gone on every copy.\n- What you were trying to do then worked.\n- The rule you ran into stayed the same and was still enforced.\n- Your content was unchanged, and no setting changed besides the ones named.\n- Unrelated examples kept working.\n- Restarting alone did not help.\n- The newer version alone, with the same data and settings, removed the problem.\n\nWhether the solution lasts was not measured.\n"
+}

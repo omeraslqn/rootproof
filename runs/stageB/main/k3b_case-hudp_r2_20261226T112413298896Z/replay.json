@@ -1,0 +1,165 @@
+{
+ "case_id": "case-hudp",
+ "installed_version": "2.3.0",
+ "clock": "2026-12-16T15:00:00Z",
+ "status": "completed",
+ "verdict": "SOFTWARE_BUG",
+ "proposal": {
+  "verdict": "SOFTWARE_BUG",
+  "hypotheses": [
+   {
+    "id": "h1",
+    "statement": "The Kanban view configuration has an incorrect done bucket ID.",
+    "implies": "MISCONFIGURATION",
+    "remedy": {
+     "actions": [
+      {
+       "kind": "API",
+       "call": {
+        "method": "POST",
+        "path": "/projects/2/views/8",
+        "body": {
+         "created": "2026-12-16T14:00:00Z",
+         "id": 8,
+         "done_bucket_id": 0,
+         "bucket_configuration_mode": "manual",
+         "default_bucket_id": 0,
+         "title": "Kanban",
+         "project_id": 2,
+         "filter": null,
+         "position": 400,
+         "bucket_configuration": null
+        }
+       },
+       "name": null,
+       "value": null
+      }
+     ]
+    },
+    "replaces": null
+   },
+   {
+    "id": "h2",
+    "statement": "Version 2.3.0 contains a bug where completed tasks in Kanban views are incorrectly moved to the done bucket regardless of configuration.",
+    "implies": "SOFTWARE_BUG",
+    "remedy": {
+     "actions": [
+      {
+       "kind": "VERSION",
+       "call": null,
+       "name": null,
+       "value": "2.4.0"
+      }
+     ]
+    },
+    "replaces": null
+   }
+  ],
+  "chosen_id": "h2",
+  "rival_id": "h1",
+  "symptom_check": {
+   "description": "Marking the weekly task as done causes it to end up in the Done column instead of staying in Routine.",
+   "steps": [
+    {
+     "method": "POST",
+     "path": "/tasks/1",
+     "body": {
+      "title": "Water the plants",
+      "done": true,
+      "priority": 0,
+      "project_id": 2,
+      "done_at": "2026-12-16T15:00:00Z",
+      "description": "",
+      "id": 1,
+      "created": "2026-12-16T14:00:00Z",
+      "identifier": "#1",
+      "due_date": "2026-12-16T12:00:00Z",
+      "bucket_id": 7,
+      "index": 1,
+      "position": 65536
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/projects/2/views/8/tasks",
+     "body": null
+    }
+   ],
+   "present_when": [
+    {
+     "step": 1,
+     "path": "body.2.tasks.*.id",
+     "op": "contains",
+     "value": 1
+    }
+   ]
+  }
+ },
+ "expected": [
+  {
+   "code": "FORM",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "code": "SYMPTOM_BEFORE",
+   "passed": true,
+   "detail": "symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True"
+  },
+  {
+   "code": "RIVAL",
+   "passed": true,
+   "detail": "symptom=False goal=False rule=True healthy=False | symptom=False goal=False rule=True healthy=False | symptom=False goal=False rule=True healthy=False"
+  },
+  {
+   "code": "ACTIONS",
+   "passed": true,
+   "detail": "symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True"
+  },
+  {
+   "code": "GOAL",
+   "passed": true,
+   "detail": "symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True"
+  },
+  {
+   "code": "SYMPTOM_AFTER",
+   "passed": true,
+   "detail": "symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True"
+  },
+  {
+   "code": "HEALTHY",
+   "passed": true,
+   "detail": "symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True"
+  },
+  {
+   "code": "DATA",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "code": "MINIMAL",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "code": "RULE",
+   "passed": true,
+   "detail": "symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True"
+  },
+  {
+   "code": "RESTART_ONLY",
+   "passed": true,
+   "detail": "symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True"
+  },
+  {
+   "code": "VERSION_ONLY",
+   "passed": true,
+   "detail": "symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True"
+  },
+  {
+   "code": "PARTS",
+   "passed": true,
+   "detail": "1 parts"
+  }
+ ]
+}

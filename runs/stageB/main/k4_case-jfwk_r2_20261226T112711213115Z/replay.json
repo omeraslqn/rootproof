@@ -1,0 +1,15 @@
+{
+ "case_id": "case-jfwk",
+ "installed_version": "2.3.0",
+ "clock": "2027-01-31T15:00:00Z",
+ "status": "completed",
+ "verdict": "NOT_PROVEN",
+ "proposal": {
+  "verdict": "NOT_PROVEN",
+  "hypotheses": [],
+  "chosen_id": "h5",
+  "rival_id": "h6",
+  "symptom_check": null
+ },
+ "expected": []
+}

@@ -1,0 +1,1 @@
+{"target": "cloud", "api_url": "https://api.futureagi.com", "confirmed": true, "trace_id": "0169b0c0e15c4d97ba253ea8af3d6f3a", "attempts": 3, "last_status": 200, "spans_on_server": ["k3b_case-jfwk_r2_20261226T112656352098Z", "llm-01", "llm-02", "tool-propose_verdict"], "missing_spans": {}, "spans_expected": 5, "waited_s": 4.86, "checked_at": "2026-12-26T11:27:11+00:00"}

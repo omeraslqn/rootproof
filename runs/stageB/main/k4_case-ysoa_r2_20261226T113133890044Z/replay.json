@@ -1,0 +1,192 @@
+{
+ "case_id": "case-ysoa",
+ "installed_version": "2.3.0",
+ "clock": "2026-12-16T15:00:00Z",
+ "status": "completed",
+ "verdict": "MISCONFIGURATION",
+ "proposal": {
+  "verdict": "MISCONFIGURATION",
+  "hypotheses": [
+   {
+    "id": "h13",
+    "statement": "The default bucket of the Kanban view is incorrectly set to Waiting instead of To-Do.",
+    "implies": "MISCONFIGURATION",
+    "remedy": {
+     "actions": [
+      {
+       "kind": "API",
+       "call": {
+        "method": "POST",
+        "path": "/projects/2/views/8",
+        "body": {
+         "id": 8,
+         "title": "Kanban",
+         "project_id": 2,
+         "default_bucket_id": 4,
+         "view_kind": "kanban",
+         "position": 400,
+         "bucket_configuration": null,
+         "done_bucket_id": 6,
+         "filter": null,
+         "bucket_configuration_mode": "manual"
+        }
+       },
+       "name": null,
+       "value": null
+      }
+     ]
+    },
+    "replaces": "h11"
+   },
+   {
+    "id": "h14",
+    "statement": "A bug in version 2.3.0 places completed repeating tasks in the wrong bucket.",
+    "implies": "SOFTWARE_BUG",
+    "remedy": {
+     "actions": [
+      {
+       "kind": "VERSION",
+       "call": null,
+       "name": null,
+       "value": "2.4.0"
+      }
+     ]
+    },
+    "replaces": "h12"
+   }
+  ],
+  "chosen_id": "h13",
+  "rival_id": "h14",
+  "symptom_check": {
+   "description": "Ticking off Water the plants results in bucket 8 (Waiting) having count > 0",
+   "steps": [
+    {
+     "method": "GET",
+     "path": "/tasks/1",
+     "body": null
+    },
+    {
+     "method": "POST",
+     "path": "/tasks/1",
+     "body": {
+      "start_date": "0001-01-01T00:00:00Z",
+      "description": "",
+      "reactions": null,
+      "due_date": "2026-12-16T12:00:00Z",
+      "index": 1,
+      "repeat_after": 604800,
+      "labels": null,
+      "position": 0,
+      "done": true,
+      "assignees": null,
+      "hex_color": "",
+      "priority": 0,
+      "attachments": null,
+      "end_date": "0001-01-01T00:00:00Z",
+      "title": "Water the plants",
+      "repeat_mode": 0,
+      "project_id": 2,
+      "related_tasks": {},
+      "percent_done": 0,
+      "bucket_id": 0,
+      "is_favorite": false,
+      "identifier": "#1",
+      "done_at": "2026-12-16T15:00:00Z",
+      "id": 1,
+      "cover_image_attachment_id": 0
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/projects/2/views/8/tasks",
+     "body": null
+    }
+   ],
+   "present_when": [
+    {
+     "step": 2,
+     "path": "body.4.count",
+     "op": "gt",
+     "value": 0
+    }
+   ]
+  }
+ },
+ "expected": [
+  {
+   "code": "FORM",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "code": "HYPOTHESIS",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "code": "SYMPTOM_BEFORE",
+   "passed": true,
+   "detail": "symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True"
+  },
+  {
+   "code": "RIVAL",
+   "passed": true,
+   "detail": "symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True"
+  },
+  {
+   "code": "ACTIONS",
+   "passed": true,
+   "detail": "symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True"
+  },
+  {
+   "code": "GOAL",
+   "passed": true,
+   "detail": "symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True"
+  },
+  {
+   "code": "SYMPTOM_AFTER",
+   "passed": true,
+   "detail": "symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True"
+  },
+  {
+   "code": "HEALTHY",
+   "passed": true,
+   "detail": "symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True"
+  },
+  {
+   "code": "DATA",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "code": "MINIMAL",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "code": "RULE",
+   "passed": true,
+   "detail": "symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True"
+  },
+  {
+   "code": "RESTART_ONLY",
+   "passed": true,
+   "detail": "symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True"
+  },
+  {
+   "code": "VERSION_ONLY",
+   "passed": true,
+   "detail": "symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True"
+  },
+  {
+   "code": "PARTS",
+   "passed": true,
+   "detail": "1 parts"
+  },
+  {
+   "code": "FACTS",
+   "passed": true,
+   "detail": ""
+  }
+ ]
+}

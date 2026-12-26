@@ -1,0 +1,51 @@
+slot 1 of 48: skipped, finished
+slot 2 of 48: skipped, finished
+slot 3 of 48: skipped, finished
+slot 4 of 48: skipped, finished
+slot 5 of 48: skipped, finished
+slot 6 of 48: skipped, finished
+slot 7 of 48: skipped, finished
+slot 8 of 48: skipped, finished
+slot 9 of 48: skipped, finished
+slot 10 of 48: skipped, finished
+slot 11 of 48: skipped, finished
+slot 12 of 48: skipped, finished
+slot 13 of 48: skipped, finished
+slot 14 of 48: skipped, finished
+slot 15 of 48: skipped, finished
+slot 16 of 48: skipped, finished
+slot 17 of 48: skipped, finished
+slot 18 of 48: skipped, finished
+slot 19 of 48: skipped, finished
+slot 20 of 48: skipped, finished
+slot 21 of 48: skipped, finished
+slot 22 of 48: skipped, finished
+slot 23 of 48: skipped, finished
+slot 24 of 48: skipped, finished
+slot 25 of 48: finished
+slot 26 of 48: finished
+slot 27 of 48: finished
+slot 28 of 48: finished
+slot 29 of 48: finished
+slot 30 of 48: finished
+slot 31 of 48: finished
+slot 32 of 48: finished
+slot 33 of 48: finished
+slot 34 of 48: finished
+slot 35 of 48: finished
+slot 36 of 48: finished
+slot 37 of 48: finished
+slot 38 of 48: finished
+slot 39 of 48: finished
+slot 40 of 48: finished
+slot 41 of 48: finished
+slot 42 of 48: finished
+slot 43 of 48: finished
+slot 44 of 48: finished
+slot 45 of 48: finished
+slot 46 of 48: finished
+slot 47 of 48: finished
+slot 48 of 48: finished
+0 runs without a result
+0 traces not confirmed; look again with `runner traces`
+HTTP requests to the model today: 340

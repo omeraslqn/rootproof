@@ -1,0 +1,49 @@
+{
+ "run": "main/k3b_case-cgia_r2_20261226T112107202381Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "NOT_PROVEN",
+ "decided_by": "arm",
+ "own_action_failed": false,
+ "arm_failure": null,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 0,
+  "proposals": 2,
+  "reads": 0,
+  "failed_measurements": 0,
+  "turned_back": 0,
+  "unjudged_proposals": 0,
+  "form_repairs": 0
+ },
+ "llm": {
+  "cap": 6,
+  "model_calls": 2,
+  "http_requests": 2,
+  "calls": 2,
+  "http_attempts": 2,
+  "input": 19804,
+  "output": 435,
+  "thinking": 3895,
+  "total": 24134,
+  "waited_s": 0.0,
+  "cap_reached": false
+ },
+ "gate_copies": 18,
+ "trace": {
+  "target": "cloud",
+  "trace_id": "76af5f28407a449fb29498fe41b1f60a",
+  "spans": [
+   "k3b_case-cgia_r2_20261226T112107202381Z",
+   "llm-01",
+   "tool-propose_verdict",
+   "llm-02",
+   "tool-propose_verdict"
+  ],
+  "sending_s": 0.24
+ },
+ "seed_sha256_after": "80c7866b97668acc3b5ecd1694b9a20f65ced651a2f9bed6eaa945887292dc08",
+ "leaks": [],
+ "seconds": 16.32,
+ "reply": "About your report: \"I drag cards to Shipped, but they still count as open.\"\n\nWe looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not help. Nothing was changed in your installation. A person will look at it next.\n"
+}
