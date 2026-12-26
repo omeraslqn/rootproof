@@ -71,3 +71,14 @@ Kullanıcı onaylarının özgün sözü; Google ekranındaki gerçek kota sayac
 
 ## GEÇTİ olması için
 1. E2'yi düzelt. 2. E1'deki dosyaları commit et. 3. `git diff --quiet e4a3d98 -- src tests scripts` boşsa `dondurma-2` atılabilir.
+
+---
+
+# Yeniden kontrol (26 Aralık 2026, commit `2a4bc06`)
+
+**Sonuç: GEÇTİ.** Yalnız iki engel ve ağacın durumu kontrol edildi (ÇALIŞTIRILDI).
+- **E1 kapandı:** `rulings.json` (`met: true`), `asamaB_kollar.md`, `re6/`, `audit_onkontrol/`, `ANA_KOSU_B.md` ve bu dosya commit'te.
+- **E2 kapandı:** `DURUM.md` satır 46 artık `--arms k1 k3b k4` diyor ve `docs/ANA_KOSU_B.md`'ye bağlanıyor.
+- `git status --porcelain` boştu; `git diff --quiet e4a3d98 -- src tests scripts` farksız; `e4a3d98` sonrası yalnız `runs/` ve `docs/` değişmiş.
+
+Bu ek, ağaçtaki tek yeni değişikliktir; `dondurma-2` etiketinden önce commit edilmeli.
