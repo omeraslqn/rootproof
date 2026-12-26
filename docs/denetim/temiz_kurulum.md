@@ -92,3 +92,70 @@ Kota sayacı: metin yetmez. Canlı sayaç git dışına alınmalı; eski kayıt 
 
 ## Temizlik
 Başlattığım arayüz ve Vikunja süreçleri kapandı (`pgrep` boş). Ana depoda yalnız bu dosya yazıldı. Commit yok.
+
+---
+
+# Yeniden denetim: commit `da1718b` (26 Aralık 2026, akşam)
+
+**Hüküm: KALDI, yalnız ölçüt 2 yüzünden.** İki README cümlesi düzeltilince kapanır. Önceki dört engelin üçü (lisans, platform sınırı, kota sayacı) kapandı. Dördüncüsü, kişisel iz, kod ve belgelerde kapandı; ham kayıt ve geçmiş ayrı iş.
+
+Yöntem: depo dışında yeni klon, boş HOME, `env -i`. Model çağrısı yok, `.env` okunmadı. `uv`, Python 3.12 ve `clang` bu Mac'te zaten kuruluydu. İki kopya sınırı için klonun `.venv` klasörüne işçi sayısını 1 yapan bir ek kondu; sayaçta en çok 2 kopya görüldü. README komutu olağan hâliyle 3 işçi kullanır, o hâli koşulmadı.
+
+| # | Ölçüt | Sonuç |
+|---|---|---|
+| 1 | Lisans | GEÇTİ |
+| 2 | Sınır, boyut, süre kurulumdan önce ve doğru | **KALDI** |
+| 3 | Kota sayacı | GEÇTİ |
+| 4 | Modelsiz koşu, körlük, Vikunja yokken | GEÇTİ |
+| 5 | Mutlak yol | GEÇTİ |
+| 6 | Ölçülen sonuca etki | GEÇTİ |
+| 7 | İddia sınırı | GEÇTİ |
+
+## 1. Lisans
+- `LICENSE` MIT metni, README bölümü var. Vikunja zip'lerindeki `LICENSE` AGPL v3; README doğru söylüyor. OKUNDU
+- Git'te ikili dosya, zip, dylib, Go kaynağı veya `vendor/` yok (`git ls-files`, `file`). ÇALIŞTIRILDI
+
+## 2. Sınır, boyut, süre
+- Platform sınırı Setup başında ve koda uygun (`env.py`, `missing()`). OKUNDU. Linux/Intel'de denenmedi.
+- Klon 1,4 GB; indirme paketi 54,5 MB. İkisi de doğru ve Setup başında. ÇALIŞTIRILDI
+- **Eksik: test süresi kurulumdan önce yazmıyor.** Run bölümünde, test komutundan da sonra (README satır 155). OKUNDU
+- **Yanlış: "Vikunja adds ... about 200 MB on disk".** Betik zip'leri `vendor/downloads/` içinde bırakıyor; `vendor/` 278 MB. ÇALIŞTIRILDI
+- Sürelerin kendisi tutuyor: parçalı koşu 12:13 + 2:33 (`full_summary_20261226T142007Z.txt`, o koşuda 2 test kalmıştı); tek komut 25:38 (önceki denetim). OKUNDU
+- Öneri, **Size** paragrafına: "Vikunja adds a 90 MB download and about 280 MB on disk. The full test suite takes 15 to 26 minutes; the playbook run about a minute."
+
+## 3. Kota sayacı
+- Yeni klonda `quota --status`: 0 kullanıldı, 479 kaldı; sayfa da 0. `state/` git'te yok ve yok sayılıyor. ÇALIŞTIRILDI
+- Eski sayaç `runs/stage3/quota/` içinde kanıt; README yazarın sayacı olduğunu söylüyor, kod artık okumuyor. OKUNDU
+- Ana klasörde iki kez `quota --status`: 459 kullanıldı. İlkinde önce ve sonra SHA-256 ve değişiklik zamanı aynı. ÇALIŞTIRILDI
+- Not: `docs/ANA_KOSU_B.md:56` hâlâ eski sayaç klasörünü commit ediyor. Zararsız. OKUNDU
+
+## 4. Modelsiz koşu ve körlük
+- `sh scripts/get_vikunja.sh` resmî adresten indirdi, sağlama `OK`, 18 sn. Bozuk zip reddedildi, çıkış 1. ÇALIŞTIRILDI
+- `run --arms k1 --repeats 1`: 5/5 bitti; sonda hükümler ve `result.json` yolları var, beklenen beş hüküm. ÇALIŞTIRILDI
+- `--worlds heldout --arms k1`: 8/8 bitti, konsolda hüküm yok. Aynı klasöre bilinen dünyalar eklenince de yok. ÇALIŞTIRILDI
+- Modelli kolla körlük gerçek modelle denenmedi; yalnız sahte modelli testler geçti. ÇALIŞTIRILDI (test)
+- Vikunja yokken üç `run` biçimi: tek satır `refused: ...`, çıkış 1, hata izi yok. Sayfa aynı cümleyle reddediyor. Dolu port da tek cümle. ÇALIŞTIRILDI
+- Vikunja'sız sayfada 61 kayıttan 59'u "finished"; git'teki canlı koşulardan 2'sinin kaydı "stopped". Eşleme tek tek yapılmadı.
+- Küçük: "2.3.0 and 2.4.0 **was** not found" dil hatası.
+
+## 5. Mutlak yol
+- `src/`, `scripts/`, README ve yaşayan belgelerde gerçek ev yolu yok. `docs/` altındaki 2 eşleşme denetim metnindeki kısaltılmış `/Users/...`; `tests/` içindeki 1 eşleşme uydurma yol. ÇALIŞTIRILDI
+- Ayrı işin güncel sayıları: `runs/` altında `/Users/` geçen 200 dosya, kullanıcı adı geçen 208 dosya, git geçmişinde 3 ayrı yazar adresi. ÇALIŞTIRILDI
+
+## 6. `dondurma-2..da1718b`
+- `gate`, `arms`, `toolbox`, `scorer`, `worlds`, `llm`, `core`: fark 0 satır. `runner/batch.py`, `policy.py`, `quota.py` de değişmemiş. ÇALIŞTIRILDI
+- `env.py`: yalnız `missing()` eklendi; `start()` onu çağırmıyor. Koşudan önce bir kez bakılıyor, ya reddediyor ya hiçbir şey yapmıyor. OKUNDU
+- `runner/__main__.py`: sayaç yolu, ön denetim, modelsiz koşuda `.env` okumama ve bitişte hüküm yazma. Hüküm yazma koşular bittikten sonra ve yalnız okur; held-out dünya veya modelli kol varsa çalışmaz. OKUNDU
+- Sayaç yolu bir koşunun *ne zaman* durduğunu etkiler, hükmünü değil. Sayaç klona özgü olduğundan aynı anahtarla iki klon birbirini saymaz. OKUNDU
+- `runner/reply.py` de değişti (önceki turlar). Yanıt, hüküm belirlendikten sonra yazılıyor. Puanlayıcı yanıt metnini yalnız "çürütülmüş açıklama sunuyor mu" ihlali için okuyor. Eski kayıtlar değişmez; yeni bir koşuda yalnız bu sayım etkilenebilir. OKUNDU
+- Sonuç: ölçülen bir hükmü değiştirecek yol bulunmadı. Aşama B yeniden koşulmadı.
+
+## 7. İddialar
+README ve arayüz farkında yeni sonuç iddiası yok; durum paragrafındaki sayılar aynı, eşik kaçırma yerinde. `SONUC_ASAMA_B.md` 3. bölümü aşan cümle bulunmadı. OKUNDU
+
+## Testler
+- Klonda `test_runner`, `test_ui`, `test_reply`, `test_vikunja_env`: 169 geçti, 6:55. `-k leak`: 17 geçti. ÇALIŞTIRILDI
+- Ana klasördeki tam takım bana ait değil. Yazarken c (571) ve a (327) geçmişti, b sürüyordu. OKUNDU
+
+## Temizlik
+Kendi klonlarım silindi, başlattığım süreçler kapandı. Ana depoda yalnız bu dosyaya eklendi; commit yok.

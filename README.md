@@ -93,7 +93,9 @@ How to read this:
 
 **Requirements.** Live runs and tests need an **Apple silicon Mac**. Linux and Intel Macs are not supported: the runner uses the macOS arm64 builds of Vikunja and a macOS-only test clock. You need `git`, [`uv`](https://docs.astral.sh/uv/) and the Xcode command line tools (`xcode-select --install`). Docker is needed only for a local Future AGI install.
 
-**Size.** The clone takes about 1.4 GB on disk, almost all of it raw evidence in `runs/`; the download is about 55 MB. Vikunja adds a 90 MB download and about 200 MB on disk.
+**Size.** The clone takes about 1.4 GB on disk, almost all of it raw evidence in `runs/`; the download is about 55 MB. Vikunja adds a 90 MB download and about 280 MB on disk.
+
+**Time.** The optional full test suite takes about 15 minutes in parallel parts, or about 25 minutes as one `pytest` command with one worker. You do not need it to try the product.
 
 **Quickest look: no keys, no Vikunja.** After step 1, run `PYTHONPATH=src .venv/bin/python -m ui`, open http://127.0.0.1:8765, pick a case and choose "Replay recording". If the port is taken, add `--port 8791`.
 
@@ -152,7 +154,7 @@ The same `run` command continues a batch stopped by the quota and skips finished
 
 In the page, "Playbook only" and the recordings need no keys; "Playbook, then the agent" needs a Gemini key and Future AGI keys.
 
-The runner stops before 480 model requests a day; check this against your own free quota. The counter is `state/quota/`, on your computer only, and starts at 0. The author's counter up to 26 December 2026 is kept as evidence in `runs/stage3/quota/`. The full test suite needs the Vikunja binaries. It takes about 15 minutes in parallel parts (`runs/stageB/tests/full_run.sh`); as one `pytest` command, an earlier version took 26 minutes with one worker. On the code of stage B, 993 tests passed (`runs/stageB/tests/full_*_20261226T081707Z.txt`).
+The runner stops before 480 model requests a day; check this against your own free quota. The counter is `state/quota/`, on your computer only, and starts at 0. The author's counter up to 26 December 2026 is kept as evidence in `runs/stage3/quota/`. The full test suite needs the Vikunja binaries. It takes about 15 minutes in parallel parts (`runs/stageB/tests/full_run.sh`); as one `pytest` command, an earlier version took 26 minutes with one worker. On the code of stage B, 993 tests passed (`runs/stageB/tests/full_*_20261226T081707Z.txt`). On commit `da1718b`, 1,045 tests passed (`runs/stageB/tests/full_*_20261226T173817Z.txt`).
 
 ## Limits
 
