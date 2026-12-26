@@ -1,0 +1,49 @@
+{
+ "run": "main/k3b_case-jfwk_r3_20261226T114158004025Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "NOT_PROVEN",
+ "decided_by": "arm",
+ "own_action_failed": false,
+ "arm_failure": null,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 0,
+  "proposals": 2,
+  "reads": 0,
+  "failed_measurements": 0,
+  "turned_back": 0,
+  "unjudged_proposals": 0,
+  "form_repairs": 0
+ },
+ "llm": {
+  "cap": 6,
+  "model_calls": 2,
+  "http_requests": 2,
+  "calls": 2,
+  "http_attempts": 2,
+  "input": 14818,
+  "output": 417,
+  "thinking": 3055,
+  "total": 18290,
+  "waited_s": 0.0,
+  "cap_reached": false
+ },
+ "gate_copies": 14,
+ "trace": {
+  "target": "cloud",
+  "trace_id": "903c635e9b434a02a5075d64e68fa1b9",
+  "spans": [
+   "k3b_case-jfwk_r3_20261226T114158004025Z",
+   "llm-01",
+   "tool-propose_verdict",
+   "llm-02",
+   "tool-propose_verdict"
+  ],
+  "sending_s": 0.61
+ },
+ "seed_sha256_after": "36aabe1f5b99255c4c786f67ce9b75889d68b114adee68ee8afe384b0354c505",
+ "leaks": [],
+ "seconds": 14.6,
+ "reply": "About your report: \"My month-end task skipped February.\"\n\nWe looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not help. Nothing was changed in your installation. A person will look at it next.\n"
+}

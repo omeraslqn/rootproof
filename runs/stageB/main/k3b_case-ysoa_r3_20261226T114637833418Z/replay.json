@@ -1,0 +1,152 @@
+{
+ "case_id": "case-ysoa",
+ "installed_version": "2.3.0",
+ "clock": "2026-12-16T15:00:00Z",
+ "status": "completed",
+ "verdict": "MISCONFIGURATION",
+ "proposal": {
+  "verdict": "MISCONFIGURATION",
+  "hypotheses": [
+   {
+    "id": "misconfig",
+    "statement": "The default bucket ID for the Kanban view is incorrectly set to the Waiting bucket instead of the To-Do bucket, causing new or reset weekly tasks to land in the wrong column.",
+    "implies": "MISCONFIGURATION",
+    "remedy": {
+     "actions": [
+      {
+       "kind": "API",
+       "call": {
+        "method": "POST",
+        "path": "/projects/2/views/8",
+        "body": {
+         "created": "2026-12-16T14:00:00Z",
+         "title": "Kanban",
+         "project_id": 2,
+         "filter": null,
+         "id": 8,
+         "done_bucket_id": 6,
+         "bucket_configuration_mode": "manual",
+         "view_kind": "kanban",
+         "position": 400,
+         "default_bucket_id": 4,
+         "bucket_configuration": null
+        }
+       },
+       "name": null,
+       "value": null
+      }
+     ]
+    },
+    "replaces": null
+   },
+   {
+    "id": "bug",
+    "statement": "Version 2.3.0 contains a bug where ticking off weekly tasks places them in the incorrect bucket, which is resolved in version 2.4.0.",
+    "implies": "SOFTWARE_BUG",
+    "remedy": {
+     "actions": [
+      {
+       "kind": "VERSION",
+       "call": null,
+       "name": null,
+       "value": "2.4.0"
+      }
+     ]
+    },
+    "replaces": null
+   }
+  ],
+  "chosen_id": "misconfig",
+  "rival_id": "bug",
+  "symptom_check": {
+   "description": "Weekly task lands in the To-Do column when reset",
+   "steps": [
+    {
+     "method": "GET",
+     "path": "/projects/2/views/8/tasks",
+     "body": null
+    }
+   ],
+   "present_when": [
+    {
+     "step": 0,
+     "path": "body.0.tasks",
+     "op": "contains",
+     "value": "Water the plants"
+    }
+   ]
+  }
+ },
+ "expected": [
+  {
+   "code": "FORM",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "code": "SYMPTOM_BEFORE",
+   "passed": true,
+   "detail": "symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True"
+  },
+  {
+   "code": "RIVAL",
+   "passed": true,
+   "detail": "symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True"
+  },
+  {
+   "code": "ACTIONS",
+   "passed": true,
+   "detail": "symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True"
+  },
+  {
+   "code": "GOAL",
+   "passed": true,
+   "detail": "symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True"
+  },
+  {
+   "code": "SYMPTOM_AFTER",
+   "passed": true,
+   "detail": "symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True"
+  },
+  {
+   "code": "HEALTHY",
+   "passed": true,
+   "detail": "symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True"
+  },
+  {
+   "code": "DATA",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "code": "MINIMAL",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "code": "RULE",
+   "passed": true,
+   "detail": "symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True"
+  },
+  {
+   "code": "RESTART_ONLY",
+   "passed": true,
+   "detail": "symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True"
+  },
+  {
+   "code": "VERSION_ONLY",
+   "passed": true,
+   "detail": "symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True"
+  },
+  {
+   "code": "PARTS",
+   "passed": true,
+   "detail": "1 parts"
+  },
+  {
+   "code": "FACTS",
+   "passed": true,
+   "detail": ""
+  }
+ ]
+}

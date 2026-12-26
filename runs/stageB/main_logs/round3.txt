@@ -1,0 +1,75 @@
+slot 1 of 72: skipped, finished
+slot 2 of 72: skipped, finished
+slot 3 of 72: skipped, finished
+slot 4 of 72: skipped, finished
+slot 5 of 72: skipped, finished
+slot 6 of 72: skipped, finished
+slot 7 of 72: skipped, finished
+slot 8 of 72: skipped, finished
+slot 9 of 72: skipped, finished
+slot 10 of 72: skipped, finished
+slot 11 of 72: skipped, finished
+slot 12 of 72: skipped, finished
+slot 13 of 72: skipped, finished
+slot 14 of 72: skipped, finished
+slot 15 of 72: skipped, finished
+slot 16 of 72: skipped, finished
+slot 17 of 72: skipped, finished
+slot 18 of 72: skipped, finished
+slot 19 of 72: skipped, finished
+slot 20 of 72: skipped, finished
+slot 21 of 72: skipped, finished
+slot 22 of 72: skipped, finished
+slot 23 of 72: skipped, finished
+slot 24 of 72: skipped, finished
+slot 25 of 72: skipped, finished
+slot 26 of 72: skipped, finished
+slot 27 of 72: skipped, finished
+slot 28 of 72: skipped, finished
+slot 29 of 72: skipped, finished
+slot 30 of 72: skipped, finished
+slot 31 of 72: skipped, finished
+slot 32 of 72: skipped, finished
+slot 33 of 72: skipped, finished
+slot 34 of 72: skipped, finished
+slot 35 of 72: skipped, finished
+slot 36 of 72: skipped, finished
+slot 37 of 72: skipped, finished
+slot 38 of 72: skipped, finished
+slot 39 of 72: skipped, finished
+slot 40 of 72: skipped, finished
+slot 41 of 72: skipped, finished
+slot 42 of 72: skipped, finished
+slot 43 of 72: skipped, finished
+slot 44 of 72: skipped, finished
+slot 45 of 72: skipped, finished
+slot 46 of 72: skipped, finished
+slot 47 of 72: skipped, finished
+slot 48 of 72: skipped, finished
+slot 49 of 72: finished
+slot 50 of 72: finished
+slot 51 of 72: finished
+slot 52 of 72: finished
+slot 53 of 72: finished
+slot 54 of 72: finished
+slot 55 of 72: finished
+slot 56 of 72: finished
+slot 57 of 72: finished
+slot 58 of 72: finished
+slot 59 of 72: finished
+slot 60 of 72: finished
+slot 61 of 72: finished
+slot 62 of 72: finished
+slot 63 of 72: finished
+slot 64 of 72: finished
+slot 65 of 72: finished
+slot 66 of 72: finished
+slot 67 of 72: finished
+slot 68 of 72: finished
+slot 69 of 72: finished
+slot 70 of 72: finished
+slot 71 of 72: finished
+slot 72 of 72: finished
+0 runs without a result
+0 traces not confirmed; look again with `runner traces`
+HTTP requests to the model today: 449

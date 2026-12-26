@@ -1,0 +1,53 @@
+{
+ "run": "main/k4_case-wmgo_r3_20261226T114603757030Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "MISCONFIGURATION",
+ "decided_by": "arm",
+ "own_action_failed": false,
+ "arm_failure": null,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 3,
+  "proposals": 1,
+  "reads": 0,
+  "failed_measurements": 0,
+  "turned_back": 0,
+  "unjudged_proposals": 0,
+  "form_repairs": 0
+ },
+ "llm": {
+  "cap": 25,
+  "model_calls": 4,
+  "http_requests": 4,
+  "calls": 4,
+  "http_attempts": 4,
+  "input": 59056,
+  "output": 986,
+  "thinking": 2258,
+  "total": 62300,
+  "waited_s": 1.62,
+  "cap_reached": false
+ },
+ "gate_copies": 17,
+ "trace": {
+  "target": "cloud",
+  "trace_id": "3e52af49438641aaa95394f3c1f0dc19",
+  "spans": [
+   "k4_case-wmgo_r3_20261226T114603757030Z",
+   "llm-01",
+   "tool-check_symptom",
+   "llm-02",
+   "tool-try_actions",
+   "llm-03",
+   "tool-try_version_or_restart",
+   "llm-04",
+   "tool-propose_verdict"
+  ],
+  "sending_s": 0.19
+ },
+ "seed_sha256_after": "bea24d242d8c084681b710310e620a26b111711b05d0375e2cd323aa614cb7f9",
+ "leaks": [],
+ "seconds": 27.52,
+ "reply": "About your report: \"Tasks without a date are missing from This year.\"\n\nThe cause is a setting or the way something is set up, not a fault that a newer version removes.\n\nWhat to do:\n1. Change filters of the filter \"This year\" (the new value is in the record of the reviewer).\n\nWhat else changed on the copy:\n- In \"This year\", the task \"Clean the shed\" is now listed.\n- In \"This year\", the task \"Sharpen the shears\" is now listed.\n\nWhat we measured, through the API on copies of your data, not in a browser:\n- The problem appeared on every untouched copy.\n- With the steps above it was gone on every copy.\n- What you were trying to do then worked.\n- The rule you ran into stayed the same and was still enforced.\n- Your content was unchanged, and no setting changed besides the ones named.\n- Unrelated examples kept working.\n- Restarting alone did not help.\n- The newer version alone did not remove the problem.\n\nWhether the solution lasts was not measured.\n"
+}

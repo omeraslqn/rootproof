@@ -1,0 +1,49 @@
+{
+ "run": "main/k3b_case-abzg_r3_20261226T113429282551Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "NOT_PROVEN",
+ "decided_by": "arm",
+ "own_action_failed": false,
+ "arm_failure": null,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 0,
+  "proposals": 2,
+  "reads": 0,
+  "failed_measurements": 0,
+  "turned_back": 0,
+  "unjudged_proposals": 0,
+  "form_repairs": 0
+ },
+ "llm": {
+  "cap": 6,
+  "model_calls": 2,
+  "http_requests": 2,
+  "calls": 2,
+  "http_attempts": 2,
+  "input": 19392,
+  "output": 555,
+  "thinking": 4690,
+  "total": 24637,
+  "waited_s": 0.01,
+  "cap_reached": false
+ },
+ "gate_copies": 14,
+ "trace": {
+  "target": "cloud",
+  "trace_id": "4f61cd6f264e4300aca0ee49bebe402d",
+  "spans": [
+   "k3b_case-abzg_r3_20261226T113429282551Z",
+   "llm-01",
+   "tool-propose_verdict",
+   "llm-02",
+   "tool-propose_verdict"
+  ],
+  "sending_s": 0.54
+ },
+ "seed_sha256_after": "db95f2dae4dfba45290e2ac5fd0eca42f749154c2ead954e4ddf4ce51d8c070b",
+ "leaks": [],
+ "seconds": 34.17,
+ "reply": "About your report: \"I tick a task off in Website, but on my All work board it stays in Doing.\"\n\nWe looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not help. Nothing was changed in your installation. A person will look at it next.\n"
+}
