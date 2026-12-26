@@ -6,7 +6,7 @@
 cd "${0:A:h}/../../.."
 here=runs/stageB/tests; stamp=$(date -u +%Y%m%dT%H%M%SZ)
 a=(gate_worlds heldout_worlds index_date_worlds project_order reply requests toolbox runner)
-b=(failed_measurements limit_worlds vikunja_env)
+b=(failed_measurements limit_worlds ui vikunja_env)
 c=(arm_k1 arms_llm core evidence gate llm push_scores scorer scorer_protocol)
 diff <(print -l $a $b $c | sort) <(ls tests/test_*.py | sed 's|tests/test_||;s|\.py||' | sort) || { echo "a test file is in no part"; exit 1; }
 part() {

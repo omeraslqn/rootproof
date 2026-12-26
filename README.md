@@ -4,7 +4,7 @@ A customer says "it is broken". Is it a software bug, a wrong setting, or both? 
 
 Verdicts: `SOFTWARE_BUG`, `MISCONFIGURATION`, `TWO_CAUSES`, `NOT_PROVEN`.
 
-**Status, 26 December 2026.** On eight held-out worlds, the product (playbook first, then an investigating agent) beat the playbook alone by the threshold fixed in advance, but only just: 18 against 9 right of 24, with 0 wrong firm verdicts reaching the user in 72 finished runs. **It was not shown to be better than a short arm that runs no experiments** (18 against 16; threshold missed), and it cost far more. An earlier trial on five other worlds missed its target. There is no user interface yet.
+**Status, 26 December 2026.** On eight held-out worlds, the product (playbook first, then an investigating agent) beat the playbook alone by the threshold fixed in advance, but only just: 18 against 9 right of 24, with 0 wrong firm verdicts reaching the user in 72 finished runs. **It was not shown to be better than a short arm that runs no experiments** (18 against 16; threshold missed), and it cost far more. An earlier trial on five other worlds missed its target. A local page shows the runs: `PYTHONPATH=src .venv/bin/python -m ui`, then http://127.0.0.1:8765.
 
 ## How it works
 

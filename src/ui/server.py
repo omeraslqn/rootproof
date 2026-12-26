@@ -11,7 +11,6 @@ import fcntl
 import hashlib
 import json
 import os
-import signal
 import subprocess
 import sys
 import threading
@@ -26,7 +25,8 @@ from runner.batch import RESERVE_MARGIN, ROOT, attempts, read_events
 from runner.policy import POLICIES
 from runner.quota import DAILY_STOP, QuotaLedger
 
-from .view import build, verdict_name
+from .view import BROKE_OFF, build, verdict_name
+from .worker import ask_to_stop
 
 STATIC = Path(__file__).with_name("static")
 FILES = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
@@ -76,8 +76,9 @@ class App:
     writes; `recorded` are finished batches that are only read."""
 
     def __init__(self, home: Path = ROOT / "runs" / "ui", recorded: dict[str, Path] | None = None,
-                 ledger: Path = LEDGER) -> None:
+                 ledger: Path = LEDGER, engine: tuple[str, ...] = ("-m", "ui.engine")) -> None:
         self.home, self.ledger = home, QuotaLedger(ledger)
+        self.engine = engine
         self.live = home / "live"
         self.live.mkdir(parents=True, exist_ok=True)
         self.sets = {"known": all_worlds(), "heldout": heldout_worlds()}
@@ -152,16 +153,14 @@ class App:
                   "newer": [v for v in w.available_versions if v != w.installed_version]}
                  for group, worlds in self.sets.items() for k, w in worlds.items()]
         shown = [{k: v for k, v in r.items() if k not in ("playbook", "agent")} for r in self.recordings.values()]
+        busy = self.busy()
         for name in self._live_names():
-            run = self._live_run(name)
-            last = run["agent"] or run["playbook"]
-            events = read_events(last / "events.jsonl") if last else []
-            if name != self.busy() and events and events[-1]["type"] == "end" and events[-1]["data"]["verdict"]:
+            if name != busy:
+                run, found = self.run(name), self._live_run(name)
                 shown.insert(0, {"id": name, "case_id": run["case_id"], "batch": "Started from this page",
-                                 "started": run["started"], "repeat": 1,
-                                 "arms": "playbook, then agent" if run["agent"] else "playbook only",
-                                 "verdict": verdict_name(events[-1]["data"]["verdict"])})
-        return {"cases": cases, "recordings": shown, "quota": self.quota(), "busy": self.busy()}
+                                 "started": run["started"], "repeat": 1, "verdict": run["outcome"]["name"],
+                                 "arms": "playbook, then agent" if found["agent"] else "playbook only"})
+        return {"cases": cases, "recordings": shown, "quota": self.quota(), "busy": busy}
 
     # --- one run ------------------------------------------------------------------------
 
@@ -174,26 +173,41 @@ class App:
         busy = self.busy() == name  # before reading, so that a last step is not missed
         found = self._live_run(name)
         shown = self._shown(found, "live", {})
-        outcome = _json(self.live / name / "worker.json") or {}
-        note = outcome.get("message")
-        if not busy and found["mode"] == "full" and found["agent"] is None and outcome.get("state") == "done":
-            # The router was about to start the agent; the ledger refused it.
-            note = (f"The agent was not started: it needs {HELD} free model requests set aside, and too few "
-                    "were left that day. This is the result of the playbook alone.")
-            shown["outcome"] = build(found["playbook"], None)["outcome"]
-        elif not busy and shown["outcome"] is None:
-            note = note or "The run ended without a result. Its log is in the run's folder."
-        if not busy:
+        ended = {} if busy else _json(self.live / name / "worker.json") or {}
+        note, agent_missing = None, found["mode"] == "full" and found["agent"] is None
+        if agent_missing:  # the playbook alone is not the run that was asked for
+            if ended.get("state") == "done" and not ended.get("model_available") and shown["outcome"]:
+                # The router was about to start the agent; the ledger refused it.
+                note = (f"The agent was not started: it needs {HELD} free model requests set aside, and too few "
+                        "were left that day. This is the result of the playbook alone.")
+            else:
+                shown["outcome"] = None
+        decided = (shown["outcome"] or {}).get("kind") == "verdict"
+        if busy and not decided:
+            shown["outcome"] = None
+        elif not busy:
             for item in shown["items"]:
                 if item["status"] == "running":  # nobody is working on it any more
                     item["status"] = "cut_off"
-        done = shown["outcome"] is not None
-        if busy and found["mode"] == "full" and found["agent"] is None:
-            shown["outcome"], done = None, False  # the playbook is done, the agent may follow
-        shown |= {"state": "finished" if done else "running" if busy else "stopped", "busy": busy, "note": note,
-                  "quota": self.quota(),
+            if decided and ended.get("state") == "stopped":
+                note = f"{ended['message']} The verdict had been reached before that."
+            elif not decided:
+                shown["outcome"] = self._no_result(shown["outcome"], ended)
+        state = "finished" if decided else "running" if busy else \
+            "stopped" if ended.get("state") == "stopped" else "failed"
+        shown |= {"state": state, "busy": busy, "note": note, "quota": self.quota(),
+                  "stopping": busy and (self.live / name / "stop.json").exists(),
                   "approval": next((a for a in reversed(self._approvals()) if a["run"] == name), None)}
         return shown
+
+    @staticmethod
+    def _no_result(outcome: dict[str, Any] | None, ended: dict[str, Any]) -> dict[str, Any]:
+        """Why a run that is over has no verdict. A stop is no technical failure."""
+        if ended.get("state") == "stopped":
+            return {"kind": "no_result", "name": "Stopped", "detail": None, "text":
+                    f"{ended['message']} The run was not finished, so there is no verdict and no reply."}
+        return outcome or {"kind": "no_result", "name": "No result", "text": BROKE_OFF,
+                           "detail": ended.get("message") or "The run left no outcome. Its log is in its folder."}
 
     @staticmethod
     def _shown(found: dict[str, Any], kind: str, more: dict[str, Any]) -> dict[str, Any]:
@@ -224,21 +238,23 @@ class App:
                 {"case_id": case, "mode": mode, "started": _now()}) + "\n", encoding="utf-8")
             with open(folder / "worker.log", "w") as log:
                 self._worker = subprocess.Popen(
-                    [sys.executable, "-m", "ui.worker", "--case", case, "--mode", mode, "--out", str(folder)],
+                    [sys.executable, "-m", "ui.worker", "--out", str(folder), "--",
+                     sys.executable, *self.engine, "--case", case, "--mode", mode, "--out", str(folder)],
                     cwd=ROOT, env={**os.environ, "PYTHONPATH": str(ROOT / "src")}, stdin=subprocess.DEVNULL,
                     stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
             self._current = name
             return name
 
-    def stop(self) -> None:
-        """Ask our own worker to end; it removes its copies and records the run as interrupted."""
-        if not self._worker or self._worker.poll() is not None:
-            raise Problem(409, "No run started by this server is going.")
-        self._worker.send_signal(signal.SIGINT)
+    def stop(self, by: str = "page") -> None:
+        """Ask the worker to end the run. Asking again, or when nothing is going, does nothing."""
+        name = self.busy()
+        if name in self._live_names():
+            ask_to_stop(self.live / name, by)
 
     def close(self) -> None:
+        """End a run that this server started, and wait until it is gone."""
         if self._worker and self._worker.poll() is None:
-            self._worker.send_signal(signal.SIGINT)
+            ask_to_stop(self.live / self._current, "server")
             self._worker.wait()
 
     def _approvals(self) -> list[dict[str, Any]]:

@@ -219,4 +219,4 @@ def test_columns_are_named_and_not_numbered():
     key = "project[2].view[8].done_bucket_id"
     text = changed(key, 0, 6, {"done_bucket_id": 6})
     assert 'Change the column for finished tasks of the view "Board" in "Shop" from no column to "Done".' in text
-    assert "from no column to a new column" in changed(key, 0, 77, {"done_bucket_id": 77})
+    assert "from no column to another column" in changed(key, 0, 77, {"done_bucket_id": 77})

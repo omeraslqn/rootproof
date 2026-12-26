@@ -7,7 +7,7 @@ Etiketler: ÇALIŞTIRILDI / OKUNDU / TAHMİN. Commit yapılmadı.
 PYTHONPATH=src .venv/bin/python -m ui     # http://127.0.0.1:8765, --port N ile başka kapı, Ctrl-C ile durur
 .venv/bin/python -m pytest tests/test_ui.py
 ```
-Yeni bağımlılık yok. Kod `src/ui/`: `server.py` (sunucu), `view.py` (kayıttan ekrana), `worker.py` (gerçek koşu, ayrı süreç), `static/`. Motorda yalnız `src/runner/reply.py` metni değişti (2. tur).
+Yeni bağımlılık yok. Kod `src/ui/`: `server.py` (sunucu), `view.py` (kayıttan ekrana), `worker.py` (koşuyu bekleyen ve temizleyen süreç), `engine.py` (gerçek koşu), `static/`. Motorda yalnız `src/runner/reply.py` metni değişti (2. tur).
 
 ## Nasıl çalışıyor
 - Koşu, `runner run`'ın yönlendiricisi açık hâlidir. Tek fark: kapı aynı anda en çok 2 kopya çalıştırır. Aynı anda tek koşu.
@@ -15,7 +15,7 @@ Yeni bağımlılık yok. Kod `src/ui/`: `server.py` (sunucu), `view.py` (kayıtt
 - Her adım `events.jsonl`, `gate.jsonl` ve `trace_checks.jsonl` dosyalarından okunur. Modelin yanıt taslağı tarayıcıya hiç gönderilmez.
 - 54 eski koşu tekrar oynatılabilir: Aşama B'nin 24, Aşama 4'ün 30 koşusu; seçme yapılmadı, kötü sonuçlar da listede. Hep "Recording" yazar.
 - Ajanlı koşu 30 istek ayırır. Kota yetmezse seçenek kapanır ve nedeni yazar.
-- Yalnız 127.0.0.1. Başlatma, durdurma ve onay, sayfanın kendi kaynağından (Origin) gelmezse geri çevrilir. Sunucu `.env` okumaz; onu yalnız koşu süreci okur.
+- Yalnız 127.0.0.1. Başlatma, durdurma ve onay, sayfanın kendi kaynağından (Origin) gelmezse geri çevrilir. Sunucu `.env` okumaz; onu yalnız ajanlı koşunun süreci okur.
 
 ## Denenenler
 | Ne | Etiket | Kayıt |
@@ -47,10 +47,25 @@ Model çağrısı yapılmadı. Hepsi ÇALIŞTIRILDI.
 | Canlı playbook koşuları, görüntü için başsız Chrome'da izlendi | `runs/ui/live/ui-20261226T122531Z-case-hzmo/`, `runs/ui/live/ui-20261226T122628Z-case-hzmo/` |
 | `tests/test_ui.py` 22, `tests/test_reply.py` ile `tests/test_runner.py` 117 geçti; sızıntı testleri geçti | kayıt tutulmadı |
 
+## 3. tur: denetimin altı bulgusu (26 Aralık)
+Gemini ve Future AGI çağrısı yok. Hepsi ÇALIŞTIRILDI; testler `tests/test_ui.py` içinde.
+1. **Durdurulan koşu:** durum "Stopped", metin "Stopped by a person. The run was not finished...". Teknik arıza, kota ve model hizmeti ayrı cümlelerdir.
+2. **Karardan önce duran veya çöken koşu:** hüküm ve onaylanacak yanıt yok. Playbook'un sonucu, istenen koşu ajanlıysa tek başına sayılmaz; tek istisna kotanın ajanı hiç başlatmamasıdır ve sayfa bunu yazar.
+3. **Durdurma:** istek artık koşu klasöründe bir dosyadır (`stop.json`), yinelemek bir şey değiştirmez. Motor tek SIGINT alır; 20 sn içinde bitmezse zorla kapatılır. Motor ve kopyaları tek süreç grubudur: `worker.py` grubun tümünü öldürür, bitmesini bekler, geçici klasörü siler, sonra sonucu yazar. `worker.py` öldürülürse motor bunu fark edip grubu kapatır. 40 yinelemeli durdurmada artık süreç ve klasör 0: `runs/ui/tests/stops_40.txt`.
+4. **Yarıda kesilen model çağrısı** "The model call was interrupted" yazar.
+5. **İz:** sunucunun yanıtı `trace_export.jsonl` dosyasına yazılır. "Sent" yalnız bütün parçalar kabul edildiyse; hiçbiri edilmediyse "Not delivered".
+6. **Tam takım:** `ui`, `runs/stageB/tests/full_run.sh` b bölümünde. Playbook koşusu `.env` okumaz. Yalıtılmış tam takım: 1036 geçti, kalan 0, en çok 4 kopya (`runs/stageB/tests/full_summary_20261226T131207Z.txt`).
+
+Benzetim (`tests/ui_fake_engine.py`: gerçek motor, bu bilgisayarda sahte model ve iz sunucusu): koşu ortasında HTTP 429, model yanıtlarken durdurma, kapalı ve kabul eden iz sunucusu.
+
+Küçük noktalar: model beklenirken süre yazıyor; uzun hata metni başlığa girmiyor; durdurma notu kalmıyor; dar ekranda başlatınca adımlara kayıyor; yarıda kalan koşular listede; "did nothing wrong" kalktı; yanıtta bilinmeyen sütun "another column"; SYMPTOM_BEFORE iki nedeni ayırıyor; README satırı güncellendi.
+
+Durdurma tarayıcıda da denendi: `runs/ui/live/ui-20261226T131138Z-case-dmfo/`.
+
 ## Eksikler
 1. **Serbest metin şikâyet yok.** 13 hazır vaka var; kapı her vakada elle yazılmış ölçüm ister. Sayfa bunu söylüyor.
-2. Ajanlı canlı koşu yeni tasarımla denenmedi (kota); yalnız kayıtlı ajan koşularıyla görüldü.
-3. İz için bağlantı yok, yalnız kimlik ve geri okuma durumu var; pano adresinin biçimi doğrulanmadı.
-4. Onayda ad doğrulanmaz, "geri çevir" düğmesi yok.
-5. README'de "There is no user interface yet" cümlesi ve başlatma komutu güncellenmeli.
-6. 2. turun bağımsız denetimi yapılmadı. Tam test takımı yeniden koşulmadı.
+2. Ajanlı canlı koşu yeni tasarımla gerçek modelle denenmedi (kota).
+3. İz için bağlantı yok, yalnız kimlik ve durum var; pano adresinin biçimi doğrulanmadı.
+4. Yabancı süreçlere dokunulmadığı bir deneme kopyasıyla görüldü (kayıt tutulmadı). Onayda ad doğrulanmaz, "geri çevir" düğmesi yok.
+5. `worker.py` ile motor aynı anda SIGKILL alırsa kopyaları kapatacak kimse kalmaz; denenmedi.
+6. 3. turun bağımsız denetimi yapılmadı.

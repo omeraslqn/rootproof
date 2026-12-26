@@ -1,0 +1,63 @@
+6b7591d6ae7c7dc8d8ff3d7c4ca991469431203e
+ M src/runner/reply.py
+ M src/ui/server.py
+ M src/ui/static/app.js
+ M src/ui/view.py
+ M src/ui/worker.py
+ M tests/test_reply.py
+ M tests/test_ui.py
+?? src/ui/engine.py
+?? tests/ui_fake_engine.py
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /Users/user/devpost/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/user/devpost
+configfile: pyproject.toml
+collecting ... collected 71 items / 31 deselected / 40 selected
+
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[0] PASSED [  2%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[1] PASSED [  5%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[2] PASSED [  7%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[3] PASSED [ 10%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[4] PASSED [ 12%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[5] PASSED [ 15%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[6] PASSED [ 17%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[7] PASSED [ 20%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[8] PASSED [ 22%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[9] PASSED [ 25%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[10] PASSED [ 27%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[11] PASSED [ 30%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[12] PASSED [ 32%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[13] PASSED [ 35%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[14] PASSED [ 37%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[15] PASSED [ 40%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[16] PASSED [ 42%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[17] PASSED [ 45%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[18] PASSED [ 47%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[19] PASSED [ 50%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[20] PASSED [ 52%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[21] PASSED [ 55%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[22] PASSED [ 57%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[23] PASSED [ 60%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[24] PASSED [ 62%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[25] PASSED [ 65%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[26] PASSED [ 67%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[27] PASSED [ 70%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[28] PASSED [ 72%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[29] PASSED [ 75%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[30] PASSED [ 77%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[31] PASSED [ 80%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[32] PASSED [ 82%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[33] PASSED [ 85%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[34] PASSED [ 87%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[35] PASSED [ 90%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[36] PASSED [ 92%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[37] PASSED [ 95%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[38] PASSED [ 97%]
+tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[39] PASSED [100%]
+
+============================= slowest 3 durations ==============================
+7.13s call     tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[7]
+7.01s call     tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[13]
+6.70s call     tests/test_ui.py::test_stopping_again_and_again_leaves_nothing[6]
+================ 40 passed, 31 deselected in 176.01s (0:02:56) =================

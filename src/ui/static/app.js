@@ -106,6 +106,8 @@ function buttons() {
   $("start").disabled = Boolean(overview.busy);
   $("start").textContent = overview.busy ? "A run is going" : "Investigate";
   $("stop").hidden = !(live && view.state === "running");
+  $("stop").disabled = Boolean(view && view.stopping);
+  $("stop").textContent = view && view.stopping ? "Stopping, copies are being removed" : "Stop this run";
 }
 
 function note(text, bad = false) {
@@ -254,8 +256,11 @@ function trace(t) {
   if (!t) return el("p", {class: "note", text: view.outcome.by === "playbook" ? "No trace: no model was used." : "No trace is recorded for this run."});
   const place = t.target === "cloud" ? "Future AGI Cloud" : "a local Future AGI install";
   const state = t.confirmed ? `Read back from ${place} on ${when(t.checked_at)}: all ${t.spans} spans were there.`
-    : t.checked ? `Sent to ${place}, but not confirmed there.` : `Sent to ${place}; not checked yet.`;
-  return el("div", {}, el("p", {class: "mono", text: t.id}), el("p", {class: "note", text: `${state} The free plan deletes traces after 14 days.`}));
+    : t.accepted === null ? `It is not known whether ${place} received it.`
+    : t.accepted === 0 ? `Not delivered: ${place} accepted none of the ${t.spans} spans. A copy is in the run's folder on this computer.`
+    : t.accepted < t.spans ? `Delivered only in part: ${place} accepted ${t.accepted} of ${t.spans} spans.`
+    : `Sent: ${place} accepted all ${t.spans} spans. ${t.checked ? "They could not be read back yet." : "Not read back yet."}`;
+  return el("div", {}, el("p", {class: "mono", text: t.id}), el("p", {class: "note", text: `${state}${t.confirmed ? " The free plan deletes traces after 14 days." : ""}`}));
 }
 
 function drawVerdict() {
@@ -265,9 +270,8 @@ function drawVerdict() {
   const typed = $("approver") ? $("approver").value : "", focused = document.activeElement === $("approver");
   drawn = text;
   if (o.kind === "no_result") {
-    box.replaceChildren(el("div", {class: "result"}, replaying ? tag(["recording", "warn"]) : null, el("p", {class: "name", text: "No result"}),
-      el("p", {text: "The run broke off for a technical reason. This says nothing about the complaint."}),
-      el("p", {class: "mono", text: `${o.status}: ${o.reason}`})));
+    box.replaceChildren(el("div", {class: "result"}, replaying ? tag(["recording", "warn"]) : null, el("p", {class: "name", text: o.name}),
+      el("p", {text: o.text}), o.detail ? el("p", {class: "mono", text: o.detail}) : null));
     return;
   }
   const u = view.usage, parts = [];
@@ -304,7 +308,7 @@ function noVerdict(text) {
 
 // --- showing a run ------------------------------------------------------------------------
 
-async function open(id) {
+async function open(id, byHand = false) {
   clearTimeout(timer);
   current = id; view = null; shown = 0; replaying = false; follow = true;
   $("steps").replaceChildren();
@@ -313,6 +317,9 @@ async function open(id) {
   $("path").hidden = true;
   noVerdict("The gate has not decided anything yet. A verdict appears here only after it has.");
   history.replaceState(null, "", `#${encodeURIComponent(id)}`);
+  note("");
+  // On a small screen the steps are below the form.
+  if (byHand && getComputedStyle($("steps-panel")).overflow !== "hidden") $("steps-panel").scrollIntoView({block: "start"});
   await poll(id);
 }
 
@@ -332,15 +339,14 @@ async function poll(id) {
   if (first && $("case").value !== view.case_id) { $("case").value = view.case_id; showCase(); }
   const chosen = overview.recordings.some((r) => r.id === id);
   if (first && chosen) { $("recording").value = id; showRecording(); }
-  if (view.kind === "recording" || (first && view.state === "finished" && !view.busy)) return replay(id);
+  if (view.kind === "recording" || (first && !view.busy)) return replay(id);
   drawSteps(view.items, view.state === "running" ? view.now || "Preparing the installation to copy from" : null);
   drawQuota(view.quota);
   $("state").textContent = view.state === "running"
     ? (view.items.length ? `Running now, live. ${view.items.length} steps so far.` : "Starting: preparing the installation to copy from.")
     : view.state === "finished" ? `Finished.${view.note ? ` ${view.note}` : ""}${view.busy ? " Checking the trace." : ""}`
-    : `Stopped. ${view.note || ""}`;
+    : view.state === "stopped" ? "Stopped. This run was not finished." : "The run broke off.";
   if (view.outcome) drawVerdict();
-  else if (view.state === "stopped") noVerdict("There is no verdict, because the run did not finish.");
   buttons();
   if (view.busy) timer = setTimeout(() => poll(id), 600);
   else loadOverview().catch((error) => note(error.message, true));
@@ -364,7 +370,7 @@ function replay(id) {
     if (shown >= total) {
       skip.hidden = true;
       $("state").textContent = `Recording shown in full: ${total} steps.${view.note ? ` ${view.note}` : ""}`;
-      if (view.outcome) drawVerdict(); else noVerdict("There is no verdict, because the run did not finish.");
+      drawVerdict();
       return;
     }
     $("state").textContent = `Replaying step ${shown} of ${total}.`;
@@ -386,16 +392,17 @@ $("start-form").addEventListener("submit", async (event) => {
     const mode = document.querySelector("input[name=mode]:checked").value;
     const {id} = await api("/api/start", {case_id: $("case").value, mode});
     overview.busy = id;
-    await open(id);
+    await open(id, true);
   } catch (error) { note(error.message, true); await loadOverview().catch(() => {}); }
 });
 $("stop").addEventListener("click", async () => {
-  try { await api("/api/stop", {}); note("Stopping. The copies are being removed."); }
+  $("stop").disabled = true;
+  try { await api("/api/stop", {}); }
   catch (error) { note(error.message, true); }
 });
 $("replay-form").addEventListener("submit", (event) => {
   event.preventDefault();
-  if ($("recording").value) open($("recording").value);
+  if ($("recording").value) open($("recording").value, true);
 });
 
 loadOverview().then(() => {

@@ -3,8 +3,11 @@ finished test; the one live run uses real Vikunja copies and no model."""
 
 import http.client
 import json
+import os
 import re
 import shutil
+import subprocess
+import sys
 import threading
 import time
 
@@ -275,7 +278,7 @@ def test_a_crashed_worker_is_no_verdict(app):
     (folder / "request.json").write_text(json.dumps(
         {"case_id": "case-abzg", "mode": "full", "started": "2026-01-01T00:00:00+00:00"}))
     shown = app.run(folder.name)
-    assert shown["state"] == "stopped" and shown["outcome"] is None and shown["note"]
+    assert shown["state"] == "failed" and shown["outcome"]["kind"] == "no_result" and shown["outcome"]["detail"]
 
 
 def test_live_run_without_a_model(app):
@@ -296,3 +299,146 @@ def test_live_run_without_a_model(app):
     assert entry["source"] == "live" and app.run(name)["approval"] == entry
     with pytest.raises(Problem, match="already approved"):
         app.approve(name, "Ada", shown["outcome"]["reply_sha256"])
+
+
+# --- runs that do not reach their end ------------------------------------------------------
+
+STOPS = int(os.environ.get("UI_STOPS", "4"))  # raise it for a longer trial
+FAKE = (str(ROOT / "tests" / "ui_fake_engine.py"),)  # the real engine with a model on this computer
+
+
+def group_of(app):
+    """The process group of the engine, once it runs."""
+    limit = time.monotonic() + 20
+    while time.monotonic() < limit:
+        for pid, parent in processes("pid=,ppid="):
+            if parent == app._worker.pid:
+                return pid
+        time.sleep(0.02)
+    raise AssertionError("no engine was started")
+
+
+def processes(columns):
+    out = subprocess.run(["/bin/ps", "-axo", columns], capture_output=True, text=True).stdout
+    return [tuple(map(int, line.split())) for line in out.splitlines()]
+
+
+def left_of(group):
+    return [pid for pid, g in processes("pid=,pgid=") if g == group]
+
+
+def wait_for(ready, seconds=60):
+    limit = time.monotonic() + seconds
+    while not (found := ready()):
+        assert time.monotonic() < limit, "it took too long"
+        time.sleep(0.05)
+    return found
+
+
+def not_approvable(app, name):
+    with pytest.raises(Problem, match="no reply to approve"):
+        app.approve(name, "Ada", "0" * 64)
+
+
+@pytest.fixture
+def temp(tmp_path, monkeypatch):
+    folder = tmp_path / "t"
+    folder.mkdir()
+    monkeypatch.setenv("TMPDIR", str(folder))
+    return folder
+
+
+@pytest.mark.parametrize("n", range(STOPS))
+def test_stopping_again_and_again_leaves_nothing(app, temp, n):
+    name = app.start("case-dmfo", "playbook")
+    group = group_of(app)
+    time.sleep(0.4 + (n * 0.77) % 5.5)  # another moment each time, from the start to the gate
+    app.stop()
+    while app._worker.poll() is None:
+        app.stop()  # as fast as a person never could
+        time.sleep(0.05)
+    assert not left_of(group) and not list(temp.iterdir())
+    shown = app.run(name)
+    assert shown["state"] == "stopped", shown["state"]
+    assert shown["outcome"]["name"] == "Stopped" and shown["outcome"]["text"].startswith("Stopped by a person.")
+    assert "technical" not in json.dumps(shown["outcome"]) and "verdict" not in shown["outcome"]
+    assert not [i for i in shown["items"] if i["status"] == "running"]
+    not_approvable(app, name)
+    app.stop()  # nothing is going any more
+    assert next(r for r in app.overview()["recordings"] if r["id"] == name)["verdict"] == "Stopped"
+
+
+def test_a_killed_worker_takes_its_copies_with_it(app, temp):
+    name = app.start("case-dmfo", "playbook")
+    group = group_of(app)
+    wait_for(lambda: len(left_of(group)) > 2)  # the engine, its keeper and a copy
+    app._worker.kill()
+    app._worker.wait()
+    wait_for(lambda: not left_of(group), 10)
+    assert app.run(name)["state"] == "failed"
+    not_approvable(app, name)
+
+
+@pytest.mark.parametrize("ended", [
+    {"state": "stopped", "message": "Stopped by a person."}, {"state": "failed", "message": "RuntimeError: x"}, None])
+def test_the_playbook_alone_is_no_verdict_of_a_run_that_broke_off(app, recorded, ended):
+    name = "ui-20260101T000000Z-case-abzg"
+    folder = app.live / name
+    folder.mkdir()
+    (folder / "request.json").write_text(json.dumps(
+        {"case_id": "case-abzg", "mode": "full", "started": "2026-01-01T00:00:00+00:00"}))
+    source = recorded.recordings[named(recorded, "k4_case-abzg_r1")]["playbook"]
+    shutil.copytree(source, folder / source.name)
+    if ended:
+        (folder / "worker.json").write_text(json.dumps(ended))
+    shown = app.run(name)
+    assert shown["state"] == ("stopped" if ended and ended["state"] == "stopped" else "failed")
+    assert shown["outcome"]["kind"] == "no_result" and "Not proven" not in json.dumps(shown["outcome"])
+    not_approvable(app, name)
+
+
+def fake_run(app, mode, stop_when=None):
+    app.engine = (*FAKE, "--fake", mode)
+    name = app.start("case-wmgo", "full")
+    if stop_when:
+        wait_for(lambda: stop_when(app.live / name))
+        app.stop()
+    app._worker.wait(120)
+    return app.run(name)
+
+
+def titles(shown):
+    return [i["title"] for i in shown["items"]]
+
+
+def test_stop_while_the_model_is_answering(app, temp):
+    shown = fake_run(app, "hang", lambda folder: (folder / "model-asked").exists())
+    assert shown["state"] == "stopped" and shown["outcome"]["name"] == "Stopped"
+    assert "The model call was interrupted" in titles(shown)
+    assert "The model answered without choosing a step" not in titles(shown)
+    not_approvable(app, shown["id"])
+
+
+def test_the_quota_runs_out_in_the_middle_of_a_run(app, temp):
+    shown = fake_run(app, "429")
+    assert shown["state"] == "failed" and "free model requests ran out" in shown["outcome"]["text"]
+    assert [i for i in shown["items"] if i["stage"] == "agent" and i["kind"] == "experiment"]  # it had begun
+    assert "The model gave no answer" in titles(shown)
+    not_approvable(app, shown["id"])
+
+
+@pytest.mark.parametrize("mode", ["trace-closed", "trace-taken"])
+def test_a_trace_is_called_sent_only_if_the_server_took_it(app, temp, mode):
+    shown = fake_run(app, mode)
+    assert shown["state"] == "finished" and shown["outcome"]["verdict"] == "MISCONFIGURATION"
+    trace = shown["trace"]
+    assert trace["checked"] and not trace["confirmed"] and trace["spans"] > 3
+    assert trace["accepted"] == (trace["spans"] if mode == "trace-taken" else 0)
+
+
+def test_a_playbook_run_does_not_read_the_keys():
+    code = "import ui.engine as e; e._environment = None; e.run_batch = lambda *a: True; " \
+           "print(e.work('case-dmfo', 'playbook', e.Path('unused')))"
+    done = subprocess.run([sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True,
+                          env={**os.environ, "PYTHONPATH": "src"})
+    assert "'done'" in done.stdout, done.stderr

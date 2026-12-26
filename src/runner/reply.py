@@ -180,7 +180,7 @@ def _column(names: Names, field: str, value: Any) -> str | None:
     if not field.endswith("_bucket_id") or not isinstance(value, int):
         return None
     title = names.titles.get(("column", value))
-    return _quote(title) if title else "no column" if value == 0 else "a new column"
+    return _quote(title) if title else "no column" if value == 0 else "another column"
 
 
 def _owner(key: str) -> list[Entity]:

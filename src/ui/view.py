@@ -14,7 +14,7 @@ from __future__ import annotations
 import json
 import re
 from collections.abc import Iterable, Mapping
-from datetime import datetime
+from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -33,10 +33,17 @@ TOOLS = {
     "propose_verdict": "propose a verdict",
 }
 VERDICTS = {
-    "SOFTWARE_BUG": ("Software bug", "The installed version has a fault. The customer did nothing wrong."),
+    "SOFTWARE_BUG": ("Software bug", "The installed version has a fault."),
     "MISCONFIGURATION": ("Misconfiguration", "Something is set up wrongly. Updating alone does not help."),
     "TWO_CAUSES": ("Two causes", "There are two separate causes. Correcting only one of them is not enough."),
     "NOT_PROVEN": ("Not proven", "No cause passed the tests, so none is named and no change is recommended."),
+}
+BROKE_OFF = "The run broke off for a technical reason. This says nothing about the complaint."
+NO_RESULT = {  # end status -> name and text; anything else broke off
+    "interrupted": ("Stopped", "The run was stopped before it was finished, so there is no verdict and no reply."),
+    "quota": ("No result", "The free model requests ran out in the middle of the run. This says nothing about the complaint."),
+    "llm_error": ("No result", "The model service did not answer, so the run ended. This says nothing about the complaint."),
+    "llm_refused": ("No result", "The model service refused the requests, so the run ended. This says nothing about the complaint."),
 }
 # What has to be true, and what is said when it is not.
 CHECKS = {
@@ -252,6 +259,8 @@ def check_texts(code: str, verdict: str, detail: str = "") -> tuple[str, str]:
     asks, failed = CHECKS_FOR.get((code, verdict)) or CHECKS.get(code) or (code, code)
     seen = _SEEN.findall(detail)
     gone = sum(copy[0] == "False" for copy in seen)
+    if code == "SYMPTOM_BEFORE" and seen and not gone:
+        return asks, "on an untouched copy, other things did not work either"
     if gone and code in ("RESTART_ONLY", "VERSION_ONLY") and (code, verdict) not in CHECKS_FOR:
         what = "a restart alone" if code == "RESTART_ONLY" else "updating alone"
         return asks, f"{what} also made the problem go away ({gone} of {len(seen)} copies)"
@@ -331,12 +340,15 @@ class _Steps:
             "label": f"Model call {data['turn']}", "text": f"{data['seconds']} s"
             + (f", {tokens:,} tokens" if tokens else "") + (f", chose to {calls}" if calls else "")}]
         if failed := data.get("failed_attempts"):
-            kinds = ", ".join(dict.fromkeys(str(f.get("trouble")) for f in failed))
+            kinds = ", ".join(dict.fromkeys(str(f.get("trouble")).split(":")[0][:40] for f in failed))
             self._notice(event, f"The free model service failed {_some(len(failed), 'time')} ({kinds})",
                          "; ".join(f"{f.get('trouble')}, waited {f.get('pause_s')} s" for f in failed))
         if data.get("error"):
             self._notice(event, "The model gave no answer", data["error"])
             self.items[-1]["id"] += "-error"
+        elif "tool_calls" not in data:  # neither an answer nor an error: it was cut off
+            self._notice(event, "The model call was interrupted", "the run was stopped before the model answered")
+            self.items[-1]["id"] += "-cut"
         elif not calls:
             self._notice(event, "The model answered without choosing a step", "no tool was called")
             self.items[-1]["id"] += "-idle"
@@ -417,7 +429,7 @@ class _Steps:
         self._notice(event, "The agent asked for a tool that does not exist", data["name"])
 
     def _on_abort(self, event: Any, data: Any) -> None:
-        self._notice(event, "The run was stopped", data["detail"])
+        self._notice(event, "The run broke off", data["detail"])
 
     def _on_proposal(self, event: Any, data: Any) -> None:
         proposal = data.get("proposal")
@@ -672,7 +684,8 @@ def build(playbook: Path | None, agent: Path | None) -> dict[str, Any]:
     by = "playbook" if second is None or last.get("decided_by") == "playbook" else "agent"
     source = first if by == "playbook" else second
     if last["status"] != "completed" or last["verdict"] is None:
-        out["outcome"] = {"kind": "no_result", "reason": str(last["reason"]), "status": last["status"]}
+        title, text = NO_RESULT.get(last["status"], ("No result", BROKE_OFF))
+        out["outcome"] = {"kind": "no_result", "name": title, "text": text, "detail": str(last["reason"])}
         return out
     name, meaning = VERDICTS[last["verdict"]]
     reply = next((e["data"]["text"] for s in reversed(stages) for e in s.events if e["type"] == "reply"), None)
@@ -688,7 +701,10 @@ def _now(steps: _Steps) -> str:
     last = steps.items[-1] if steps.items else None
     if last and last["status"] == "running":
         return last["title"]
-    return "The agent is choosing its next step" if steps.who == "agent" else "The playbook is working"
+    if steps.who != "agent":
+        return "The playbook is working"
+    since = _seconds(steps.events[-1]["ts"], datetime.now(timezone.utc).isoformat()) if steps.events else 0
+    return "Waiting for the model's answer" + (f", {since:.0f} s so far" if since >= 20 else "")
 
 
 def _limit(end: Mapping[str, Any]) -> str | None:
@@ -716,6 +732,9 @@ def _trace(folder: Path | None, end: Mapping[str, Any] | None) -> dict[str, Any]
         return None
     checks = read_events(folder / "trace_checks.jsonl")
     good = next((c for c in checks if c["confirmed"]), None)
-    return {"id": trace["trace_id"], "target": trace["target"], "spans": len(trace["spans"]),
+    # Only runs started from the page record what the server said to the spans.
+    sent = read_events(folder.parent / "trace_export.jsonl")
+    return {"id": trace["trace_id"], "accepted": sum(e["spans"] for e in sent if e["accepted"]) if sent else None,
+            "target": trace["target"], "spans": len(trace["spans"]),
             "checked": bool(checks), "confirmed": bool(good),
             "checked_at": (good or (checks[-1] if checks else {})).get("checked_at")}
