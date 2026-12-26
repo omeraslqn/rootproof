@@ -65,5 +65,7 @@ Answer: **both, and the first mistake is the model's.**
   in an accepted verdict.
 
 Nothing was fixed. Whether to change the rule or the prompt is the coordinator's decision; after a
-change the protocol asks for a second pilot. If it is fixed, the k4 qvte trace is the "found by a
-trace" record: 99e8e4035098483e83757ef62bfc7c03.
+change the protocol asks for a second pilot. This defect was found in the
+local records, so it must not be presented as found by a trace or by a score. (An earlier version of
+this file said the opposite; corrected on 26 Dec.) The same steps can be seen in the trace
+99e8e4035098483e83757ef62bfc7c03. Our scores on the ten traces: `scores/README.md`.

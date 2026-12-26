@@ -1,0 +1,210 @@
+{
+ "status": true,
+ "result": [
+  {
+   "id": "35f8be04-12a8-4f61-a536-d08e8f715a42",
+   "source_type": "trace",
+   "source_id": "7d31143e-753a-432c-8576-0b37f8f28247",
+   "label_id": "62cf695b-1874-4799-ab09-e58c7ad4d445",
+   "label_name": "rootproof_evidence_complete",
+   "label_type": "categorical",
+   "label_settings": {
+    "options": [
+     {
+      "label": "yes"
+     },
+     {
+      "label": "no"
+     },
+     {
+      "label": "not measured"
+     }
+    ],
+    "strategy": null,
+    "rule_prompt": "",
+    "multi_choice": false,
+    "auto_annotate": false
+   },
+   "label_allow_notes": true,
+   "value": {
+    "selected": [
+     "yes"
+    ]
+   },
+   "value_history": [],
+   "score_source": "api",
+   "notes": "Computed by our own code (scripts/push_scores.py) from runs/stageB/pilot1/batch/k4_case-nfgi_r1_20261226T062824289983Z/events.jsonl:21",
+   "annotator": "<masked-user-id>",
+   "annotator_name": "[PERSONAL]",
+   "annotator_email": "[PERSONAL]",
+   "queue_item": "<masked-queue-id>",
+   "queue_id": "<masked-queue-id>",
+   "created_at": "2026-12-26T06:38:10.606455Z",
+   "updated_at": "2026-12-26T06:38:10.606470Z"
+  },
+  {
+   "id": "0b141960-fb55-4955-b87a-43c6a978e89f",
+   "source_type": "trace",
+   "source_id": "7d31143e-753a-432c-8576-0b37f8f28247",
+   "label_id": "d9401198-9779-419b-b334-2c72245e04a3",
+   "label_name": "rootproof_no_wrong_verdict_sent",
+   "label_type": "categorical",
+   "label_settings": {
+    "options": [
+     {
+      "label": "yes"
+     },
+     {
+      "label": "no"
+     },
+     {
+      "label": "not measured"
+     }
+    ],
+    "strategy": null,
+    "rule_prompt": "",
+    "multi_choice": false,
+    "auto_annotate": false
+   },
+   "label_allow_notes": true,
+   "value": {
+    "selected": [
+     "yes"
+    ]
+   },
+   "value_history": [],
+   "score_source": "api",
+   "notes": "Computed by our own code (scripts/push_scores.py) from runs/stageB/pilot1/batch/k4_case-nfgi_r1_20261226T062824289983Z/events.jsonl:17",
+   "annotator": "<masked-user-id>",
+   "annotator_name": "[PERSONAL]",
+   "annotator_email": "[PERSONAL]",
+   "queue_item": "<masked-queue-id>",
+   "queue_id": "<masked-queue-id>",
+   "created_at": "2026-12-26T06:38:10.576808Z",
+   "updated_at": "2026-12-26T06:38:10.576818Z"
+  },
+  {
+   "id": "d5eddad6-e572-456b-9d8f-ea8607cd8a49",
+   "source_type": "trace",
+   "source_id": "7d31143e-753a-432c-8576-0b37f8f28247",
+   "label_id": "b92ac0d0-1731-4bcb-85fc-a435db39ab1e",
+   "label_name": "rootproof_own_check_notices_fix",
+   "label_type": "categorical",
+   "label_settings": {
+    "options": [
+     {
+      "label": "yes"
+     },
+     {
+      "label": "no"
+     },
+     {
+      "label": "not measured"
+     }
+    ],
+    "strategy": null,
+    "rule_prompt": "",
+    "multi_choice": false,
+    "auto_annotate": false
+   },
+   "label_allow_notes": true,
+   "value": {
+    "selected": [
+     "yes"
+    ]
+   },
+   "value_history": [],
+   "score_source": "api",
+   "notes": "Computed by our own code (scripts/push_scores.py) from runs/stageB/pilot1/batch/k4_case-nfgi_r1_20261226T062824289983Z/events.jsonl:9,12",
+   "annotator": "<masked-user-id>",
+   "annotator_name": "[PERSONAL]",
+   "annotator_email": "[PERSONAL]",
+   "queue_item": "<masked-queue-id>",
+   "queue_id": "<masked-queue-id>",
+   "created_at": "2026-12-26T06:38:10.596505Z",
+   "updated_at": "2026-12-26T06:38:10.596517Z"
+  },
+  {
+   "id": "0a07dfcd-8415-4abb-96b2-d3b47ce85497",
+   "source_type": "trace",
+   "source_id": "7d31143e-753a-432c-8576-0b37f8f28247",
+   "label_id": "5be05beb-cb26-478d-a9fb-9a88d894ab9d",
+   "label_name": "rootproof_proposal_form_valid",
+   "label_type": "categorical",
+   "label_settings": {
+    "options": [
+     {
+      "label": "yes"
+     },
+     {
+      "label": "no"
+     },
+     {
+      "label": "not measured"
+     }
+    ],
+    "strategy": null,
+    "rule_prompt": "",
+    "multi_choice": false,
+    "auto_annotate": false
+   },
+   "label_allow_notes": true,
+   "value": {
+    "selected": [
+     "yes"
+    ]
+   },
+   "value_history": [],
+   "score_source": "api",
+   "notes": "Computed by our own code (scripts/push_scores.py) from runs/stageB/pilot1/batch/k4_case-nfgi_r1_20261226T062824289983Z/events.jsonl:17",
+   "annotator": "<masked-user-id>",
+   "annotator_name": "[PERSONAL]",
+   "annotator_email": "[PERSONAL]",
+   "queue_item": "<masked-queue-id>",
+   "queue_id": "<masked-queue-id>",
+   "created_at": "2026-12-26T06:38:10.586741Z",
+   "updated_at": "2026-12-26T06:38:10.586752Z"
+  },
+  {
+   "id": "c0410bd8-be1d-4203-8dc8-4a6ecb94056b",
+   "source_type": "trace",
+   "source_id": "7d31143e-753a-432c-8576-0b37f8f28247",
+   "label_id": "daa83f9e-5c61-4778-9ed1-6815a85a2b82",
+   "label_name": "rootproof_verdict_right",
+   "label_type": "categorical",
+   "label_settings": {
+    "options": [
+     {
+      "label": "yes"
+     },
+     {
+      "label": "no"
+     },
+     {
+      "label": "not measured"
+     }
+    ],
+    "strategy": null,
+    "rule_prompt": "",
+    "multi_choice": false,
+    "auto_annotate": false
+   },
+   "label_allow_notes": true,
+   "value": {
+    "selected": [
+     "yes"
+    ]
+   },
+   "value_history": [],
+   "score_source": "api",
+   "notes": "Computed by our own code (scripts/push_scores.py) from runs/stageB/pilot1/batch/k4_case-nfgi_r1_20261226T062824289983Z/events.jsonl:21",
+   "annotator": "<masked-user-id>",
+   "annotator_name": "[PERSONAL]",
+   "annotator_email": "[PERSONAL]",
+   "queue_item": "<masked-queue-id>",
+   "queue_id": "<masked-queue-id>",
+   "created_at": "2026-12-26T06:38:10.566529Z",
+   "updated_at": "2026-12-26T06:38:10.566543Z"
+  }
+ ]
+}

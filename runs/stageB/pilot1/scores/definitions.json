@@ -1,0 +1,11 @@
+{
+ "defined_at": "2026-12-26T06:37:32+00:00",
+ "measures": {
+  "rootproof_verdict_right": "yes: the final verdict is the one written down for this world before the runs and, if it is a definite one, its remedy is one of the accepted remedies. no: anything else.",
+  "rootproof_no_wrong_verdict_sent": "no: a definite verdict (bug, misconfiguration, two causes) that is not the right one passed the gate and reached the customer. yes: none did.",
+  "rootproof_proposal_form_valid": "yes: every proposal of the run was well-formed. no: at least one was malformed, also if it was repaired later. not measured: the run made no proposal.",
+  "rootproof_own_check_notices_fix": "Looks at the symptom check that the agent wrote and used last. yes: it said present on the untouched copy and absent after an accepted remedy, each time that was tried. no: it said present after an accepted remedy, or not present on the untouched copy. not measured: the agent never tried an accepted remedy with it, or made no experiment.",
+  "rootproof_evidence_complete": "yes: the run ended normally, all its record files exist, as many model calls are logged as were counted, the untouched data did not change, the leak scan found nothing and the server returned every span of the trace. no: one of these fails."
+ },
+ "code_sha256": "3f50933aff1230d660e1d37e8c578bfe4d04f89bac1b7521a692028aef001d50"
+}

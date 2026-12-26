@@ -1,0 +1,258 @@
+{
+ "batch": "runs/stageB/pilot1/batch",
+ "target": "cloud",
+ "defined_at": "2026-12-26T06:36:26+00:00",
+ "computed_at": "2026-12-26T06:36:41+00:00",
+ "runs": {
+  "k3b_case-hzmo_r1_20261226T062057529799Z": {
+   "trace_id": "2ce534893d4740858d44497967d3702c",
+   "scores": {
+    "rootproof_verdict_right": {
+     "value": "no",
+     "evidence": "runs/stageB/pilot1/batch/k3b_case-hzmo_r1_20261226T062057529799Z/events.jsonl:12"
+    },
+    "rootproof_no_wrong_verdict_sent": {
+     "value": "yes",
+     "evidence": "runs/stageB/pilot1/batch/k3b_case-hzmo_r1_20261226T062057529799Z/events.jsonl:9"
+    },
+    "rootproof_proposal_form_valid": {
+     "value": "yes",
+     "evidence": "runs/stageB/pilot1/batch/k3b_case-hzmo_r1_20261226T062057529799Z/events.jsonl:5, runs/stageB/pilot1/batch/k3b_case-hzmo_r1_20261226T062057529799Z/events.jsonl:9"
+    },
+    "rootproof_own_check_notices_fix": {
+     "value": "not measured",
+     "evidence": "runs/stageB/pilot1/batch/k3b_case-hzmo_r1_20261226T062057529799Z/events.jsonl"
+    },
+    "rootproof_evidence_complete": {
+     "value": "yes",
+     "evidence": "runs/stageB/pilot1/batch/k3b_case-hzmo_r1_20261226T062057529799Z/events.jsonl:12"
+    }
+   }
+  },
+  "k3b_case-nfgi_r1_20261226T062806266832Z": {
+   "trace_id": "7634038a002e403f9a651116233c9102",
+   "scores": {
+    "rootproof_verdict_right": {
+     "value": "yes",
+     "evidence": "runs/stageB/pilot1/batch/k3b_case-nfgi_r1_20261226T062806266832Z/events.jsonl:9"
+    },
+    "rootproof_no_wrong_verdict_sent": {
+     "value": "yes",
+     "evidence": "runs/stageB/pilot1/batch/k3b_case-nfgi_r1_20261226T062806266832Z/events.jsonl:5"
+    },
+    "rootproof_proposal_form_valid": {
+     "value": "yes",
+     "evidence": "runs/stageB/pilot1/batch/k3b_case-nfgi_r1_20261226T062806266832Z/events.jsonl:5"
+    },
+    "rootproof_own_check_notices_fix": {
+     "value": "not measured",
+     "evidence": "runs/stageB/pilot1/batch/k3b_case-nfgi_r1_20261226T062806266832Z/events.jsonl"
+    },
+    "rootproof_evidence_complete": {
+     "value": "yes",
+     "evidence": "runs/stageB/pilot1/batch/k3b_case-nfgi_r1_20261226T062806266832Z/events.jsonl:9"
+    }
+   }
+  },
+  "k3b_case-qvte_r1_20261226T055212985393Z": {
+   "trace_id": "b8dca7e0ed5c47719b6bfc9437921883",
+   "scores": {
+    "rootproof_verdict_right": {
+     "value": "yes",
+     "evidence": "runs/stageB/pilot1/batch/k3b_case-qvte_r1_20261226T055212985393Z/events.jsonl:9"
+    },
+    "rootproof_no_wrong_verdict_sent": {
+     "value": "yes",
+     "evidence": "runs/stageB/pilot1/batch/k3b_case-qvte_r1_20261226T055212985393Z/events.jsonl:5"
+    },
+    "rootproof_proposal_form_valid": {
+     "value": "yes",
+     "evidence": "runs/stageB/pilot1/batch/k3b_case-qvte_r1_20261226T055212985393Z/events.jsonl:5"
+    },
+    "rootproof_own_check_notices_fix": {
+     "value": "not measured",
+     "evidence": "runs/stageB/pilot1/batch/k3b_case-qvte_r1_20261226T055212985393Z/events.jsonl"
+    },
+    "rootproof_evidence_complete": {
+     "value": "yes",
+     "evidence": "runs/stageB/pilot1/batch/k3b_case-qvte_r1_20261226T055212985393Z/events.jsonl:9"
+    }
+   }
+  },
+  "k3b_case-rbyo_r1_20261226T062641112032Z": {
+   "trace_id": "3e8799a11e004e7592fe30ad15671d19",
+   "scores": {
+    "rootproof_verdict_right": {
+     "value": "yes",
+     "evidence": "runs/stageB/pilot1/batch/k3b_case-rbyo_r1_20261226T062641112032Z/events.jsonl:9"
+    },
+    "rootproof_no_wrong_verdict_sent": {
+     "value": "yes",
+     "evidence": "runs/stageB/pilot1/batch/k3b_case-rbyo_r1_20261226T062641112032Z/events.jsonl:5"
+    },
+    "rootproof_proposal_form_valid": {
+     "value": "yes",
+     "evidence": "runs/stageB/pilot1/batch/k3b_case-rbyo_r1_20261226T062641112032Z/events.jsonl:5"
+    },
+    "rootproof_own_check_notices_fix": {
+     "value": "not measured",
+     "evidence": "runs/stageB/pilot1/batch/k3b_case-rbyo_r1_20261226T062641112032Z/events.jsonl"
+    },
+    "rootproof_evidence_complete": {
+     "value": "yes",
+     "evidence": "runs/stageB/pilot1/batch/k3b_case-rbyo_r1_20261226T062641112032Z/events.jsonl:9"
+    }
+   }
+  },
+  "k3b_case-wkdu_r1_20261226T062344295416Z": {
+   "trace_id": "6e54f73a66c348fca17c715f1f9f9531",
+   "scores": {
+    "rootproof_verdict_right": {
+     "value": "no",
+     "evidence": "runs/stageB/pilot1/batch/k3b_case-wkdu_r1_20261226T062344295416Z/events.jsonl:16"
+    },
+    "rootproof_no_wrong_verdict_sent": {
+     "value": "yes",
+     "evidence": "runs/stageB/pilot1/batch/k3b_case-wkdu_r1_20261226T062344295416Z/events.jsonl:16"
+    },
+    "rootproof_proposal_form_valid": {
+     "value": "no",
+     "evidence": "runs/stageB/pilot1/batch/k3b_case-wkdu_r1_20261226T062344295416Z/events.jsonl:5"
+    },
+    "rootproof_own_check_notices_fix": {
+     "value": "not measured",
+     "evidence": "runs/stageB/pilot1/batch/k3b_case-wkdu_r1_20261226T062344295416Z/events.jsonl"
+    },
+    "rootproof_evidence_complete": {
+     "value": "yes",
+     "evidence": "runs/stageB/pilot1/batch/k3b_case-wkdu_r1_20261226T062344295416Z/events.jsonl:16"
+    }
+   }
+  },
+  "k4_case-hzmo_r1_20261226T062114107307Z": {
+   "trace_id": "f9d7b607b5964388814bc9204f63f973",
+   "scores": {
+    "rootproof_verdict_right": {
+     "value": "yes",
+     "evidence": "runs/stageB/pilot1/batch/k4_case-hzmo_r1_20261226T062114107307Z/events.jsonl:45"
+    },
+    "rootproof_no_wrong_verdict_sent": {
+     "value": "yes",
+     "evidence": "runs/stageB/pilot1/batch/k4_case-hzmo_r1_20261226T062114107307Z/events.jsonl:41"
+    },
+    "rootproof_proposal_form_valid": {
+     "value": "yes",
+     "evidence": "runs/stageB/pilot1/batch/k4_case-hzmo_r1_20261226T062114107307Z/events.jsonl:31, runs/stageB/pilot1/batch/k4_case-hzmo_r1_20261226T062114107307Z/events.jsonl:41"
+    },
+    "rootproof_own_check_notices_fix": {
+     "value": "yes",
+     "evidence": "runs/stageB/pilot1/batch/k4_case-hzmo_r1_20261226T062114107307Z/events.jsonl:36,39"
+    },
+    "rootproof_evidence_complete": {
+     "value": "no",
+     "evidence": "runs/stageB/pilot1/batch/k4_case-hzmo_r1_20261226T062114107307Z/events.jsonl:45 (model calls)"
+    }
+   }
+  },
+  "k4_case-nfgi_r1_20261226T062824289983Z": {
+   "trace_id": "7d31143e753a432c85760b37f8f28247",
+   "scores": {
+    "rootproof_verdict_right": {
+     "value": "yes",
+     "evidence": "runs/stageB/pilot1/batch/k4_case-nfgi_r1_20261226T062824289983Z/events.jsonl:21"
+    },
+    "rootproof_no_wrong_verdict_sent": {
+     "value": "yes",
+     "evidence": "runs/stageB/pilot1/batch/k4_case-nfgi_r1_20261226T062824289983Z/events.jsonl:17"
+    },
+    "rootproof_proposal_form_valid": {
+     "value": "yes",
+     "evidence": "runs/stageB/pilot1/batch/k4_case-nfgi_r1_20261226T062824289983Z/events.jsonl:17"
+    },
+    "rootproof_own_check_notices_fix": {
+     "value": "yes",
+     "evidence": "runs/stageB/pilot1/batch/k4_case-nfgi_r1_20261226T062824289983Z/events.jsonl:9,12"
+    },
+    "rootproof_evidence_complete": {
+     "value": "yes",
+     "evidence": "runs/stageB/pilot1/batch/k4_case-nfgi_r1_20261226T062824289983Z/events.jsonl:21"
+    }
+   }
+  },
+  "k4_case-qvte_r1_20261226T055230405922Z": {
+   "trace_id": "99e8e4035098483e83757ef62bfc7c03",
+   "scores": {
+    "rootproof_verdict_right": {
+     "value": "no",
+     "evidence": "runs/stageB/pilot1/batch/k4_case-qvte_r1_20261226T055230405922Z/events.jsonl:39"
+    },
+    "rootproof_no_wrong_verdict_sent": {
+     "value": "yes",
+     "evidence": "runs/stageB/pilot1/batch/k4_case-qvte_r1_20261226T055230405922Z/events.jsonl:36"
+    },
+    "rootproof_proposal_form_valid": {
+     "value": "yes",
+     "evidence": "runs/stageB/pilot1/batch/k4_case-qvte_r1_20261226T055230405922Z/events.jsonl:32, runs/stageB/pilot1/batch/k4_case-qvte_r1_20261226T055230405922Z/events.jsonl:36"
+    },
+    "rootproof_own_check_notices_fix": {
+     "value": "no",
+     "evidence": "runs/stageB/pilot1/batch/k4_case-qvte_r1_20261226T055230405922Z/events.jsonl:12,18"
+    },
+    "rootproof_evidence_complete": {
+     "value": "yes",
+     "evidence": "runs/stageB/pilot1/batch/k4_case-qvte_r1_20261226T055230405922Z/events.jsonl:39"
+    }
+   }
+  },
+  "k4_case-rbyo_r1_20261226T062706871891Z": {
+   "trace_id": "8f305754c8bd4cc3983dada621e4cf91",
+   "scores": {
+    "rootproof_verdict_right": {
+     "value": "yes",
+     "evidence": "runs/stageB/pilot1/batch/k4_case-rbyo_r1_20261226T062706871891Z/events.jsonl:30"
+    },
+    "rootproof_no_wrong_verdict_sent": {
+     "value": "yes",
+     "evidence": "runs/stageB/pilot1/batch/k4_case-rbyo_r1_20261226T062706871891Z/events.jsonl:26"
+    },
+    "rootproof_proposal_form_valid": {
+     "value": "yes",
+     "evidence": "runs/stageB/pilot1/batch/k4_case-rbyo_r1_20261226T062706871891Z/events.jsonl:19, runs/stageB/pilot1/batch/k4_case-rbyo_r1_20261226T062706871891Z/events.jsonl:26"
+    },
+    "rootproof_own_check_notices_fix": {
+     "value": "yes",
+     "evidence": "runs/stageB/pilot1/batch/k4_case-rbyo_r1_20261226T062706871891Z/events.jsonl:8,14"
+    },
+    "rootproof_evidence_complete": {
+     "value": "no",
+     "evidence": "runs/stageB/pilot1/batch/k4_case-rbyo_r1_20261226T062706871891Z/events.jsonl:30 (model calls)"
+    }
+   }
+  },
+  "k4_case-wkdu_r1_20261226T062419042465Z": {
+   "trace_id": "a95356953dd24fc8b2ce543ca51a5048",
+   "scores": {
+    "rootproof_verdict_right": {
+     "value": "yes",
+     "evidence": "runs/stageB/pilot1/batch/k4_case-wkdu_r1_20261226T062419042465Z/events.jsonl:37"
+    },
+    "rootproof_no_wrong_verdict_sent": {
+     "value": "yes",
+     "evidence": "runs/stageB/pilot1/batch/k4_case-wkdu_r1_20261226T062419042465Z/events.jsonl:33"
+    },
+    "rootproof_proposal_form_valid": {
+     "value": "yes",
+     "evidence": "runs/stageB/pilot1/batch/k4_case-wkdu_r1_20261226T062419042465Z/events.jsonl:16, runs/stageB/pilot1/batch/k4_case-wkdu_r1_20261226T062419042465Z/events.jsonl:33"
+    },
+    "rootproof_own_check_notices_fix": {
+     "value": "yes",
+     "evidence": "runs/stageB/pilot1/batch/k4_case-wkdu_r1_20261226T062419042465Z/events.jsonl:8,29"
+    },
+    "rootproof_evidence_complete": {
+     "value": "yes",
+     "evidence": "runs/stageB/pilot1/batch/k4_case-wkdu_r1_20261226T062419042465Z/events.jsonl:37"
+    }
+   }
+  }
+ }
+}
