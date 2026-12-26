@@ -3,7 +3,7 @@
  "result": {
   "trace": {
    "id": "6e54f73a-66c3-48fc-a17c-715f1f9f9531",
-   "project": "<masked-project-id>",
+   "project": "[project]",
    "project_version": null,
    "name": "k3b_case-wkdu_r1_20261226T062344295416Z",
    "metadata": {},
@@ -18,7 +18,7 @@
    {
     "observation_span": {
      "id": "24fec21d1a544762",
-     "project": "<masked-project-id>",
+     "project": "[project]",
      "project_version": null,
      "trace": "6e54f73a-66c3-48fc-a17c-715f1f9f9531",
      "parent_span_id": null,
@@ -62,7 +62,7 @@
      {
       "observation_span": {
        "id": "d831d481810343ce",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "6e54f73a-66c3-48fc-a17c-715f1f9f9531",
        "parent_span_id": "24fec21d1a544762",
@@ -145,7 +145,7 @@
      {
       "observation_span": {
        "id": "6d9f84dc8ea242ee",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "6e54f73a-66c3-48fc-a17c-715f1f9f9531",
        "parent_span_id": "24fec21d1a544762",
@@ -270,7 +270,7 @@
      {
       "observation_span": {
        "id": "1119c7fb1d5944df",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "6e54f73a-66c3-48fc-a17c-715f1f9f9531",
        "parent_span_id": "24fec21d1a544762",
@@ -376,7 +376,7 @@
      {
       "observation_span": {
        "id": "c070961a40154e5f",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "6e54f73a-66c3-48fc-a17c-715f1f9f9531",
        "parent_span_id": "24fec21d1a544762",
@@ -507,7 +507,7 @@
      {
       "observation_span": {
        "id": "edad3dffe6c24707",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "6e54f73a-66c3-48fc-a17c-715f1f9f9531",
        "parent_span_id": "24fec21d1a544762",
@@ -636,7 +636,7 @@
      {
       "observation_span": {
        "id": "7cc4daca88c74905",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "6e54f73a-66c3-48fc-a17c-715f1f9f9531",
        "parent_span_id": "24fec21d1a544762",

@@ -1,0 +1,12 @@
+{
+ "defined_at": "2026-12-26T06:45:47+00:00",
+ "version": "v2",
+ "measures": {
+  "rootproof_verdict_right_v2": "yes: the final verdict is the one written down for this world before the runs and, if it is a definite one, its remedy is one of the accepted remedies. no: anything else.",
+  "rootproof_no_wrong_verdict_sent_v2": "no: a definite verdict (bug, misconfiguration, two causes) that is not the right one passed the gate and reached the customer. yes: none did.",
+  "rootproof_proposal_form_valid_v2": "yes: every proposal that the run sent within its allowance was well-formed. no: at least one was malformed, also if it was repaired later. A proposal sent after the allowance was used up is never examined and does not count. not measured: the run made no proposal.",
+  "rootproof_own_check_notices_fix_v2": "Looks at the symptom check that the agent wrote and used last. yes: it said present on the untouched copy and absent after an accepted remedy, each time that was tried. no: it said present after an accepted remedy, or not present on the untouched copy. not measured: the agent never tried an accepted remedy with it, or made no experiment. Limit: a remedy is recognised by the kind of change and the required values, not by its target. Moving the wrong task counts as an accepted remedy, so a 'no' needs a look.",
+  "rootproof_evidence_complete_v2": "yes: the run ended normally, all its record files exist, the model log has one entry for every HTTP request that was counted (failed attempts included), the untouched data did not change, the leak scan found nothing and the server returned every span of the trace. no: one of these fails."
+ },
+ "code_sha256": "2b54d5ed768f02fb770b82d6c8e75689770181a2c3b011a328671486e9bd0cbd"
+}

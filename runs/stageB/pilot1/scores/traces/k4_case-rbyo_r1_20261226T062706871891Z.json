@@ -3,7 +3,7 @@
  "result": {
   "trace": {
    "id": "8f305754-c8bd-4cc3-983d-ada621e4cf91",
-   "project": "<masked-project-id>",
+   "project": "[project]",
    "project_version": null,
    "name": "k4_case-rbyo_r1_20261226T062706871891Z",
    "metadata": {},
@@ -18,7 +18,7 @@
    {
     "observation_span": {
      "id": "2774be4c94ba40a4",
-     "project": "<masked-project-id>",
+     "project": "[project]",
      "project_version": null,
      "trace": "8f305754-c8bd-4cc3-983d-ada621e4cf91",
      "parent_span_id": null,
@@ -62,7 +62,7 @@
      {
       "observation_span": {
        "id": "bc654ca3ace848cb",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "8f305754-c8bd-4cc3-983d-ada621e4cf91",
        "parent_span_id": "2774be4c94ba40a4",
@@ -145,7 +145,7 @@
      {
       "observation_span": {
        "id": "029ef29b51e34d1e",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "8f305754-c8bd-4cc3-983d-ada621e4cf91",
        "parent_span_id": "2774be4c94ba40a4",
@@ -468,7 +468,7 @@
      {
       "observation_span": {
        "id": "a652ae426e694209",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "8f305754-c8bd-4cc3-983d-ada621e4cf91",
        "parent_span_id": "2774be4c94ba40a4",
@@ -574,7 +574,7 @@
      {
       "observation_span": {
        "id": "acadf66698104a92",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "8f305754-c8bd-4cc3-983d-ada621e4cf91",
        "parent_span_id": "2774be4c94ba40a4",
@@ -791,7 +791,7 @@
      {
       "observation_span": {
        "id": "a5d510bce7c94aaf",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "8f305754-c8bd-4cc3-983d-ada621e4cf91",
        "parent_span_id": "2774be4c94ba40a4",
@@ -920,7 +920,7 @@
      {
       "observation_span": {
        "id": "9d5e1caf0e2a4014",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "8f305754-c8bd-4cc3-983d-ada621e4cf91",
        "parent_span_id": "2774be4c94ba40a4",
@@ -1019,7 +1019,7 @@
      {
       "observation_span": {
        "id": "c3f6ea2596d74599",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "8f305754-c8bd-4cc3-983d-ada621e4cf91",
        "parent_span_id": "2774be4c94ba40a4",
@@ -1171,7 +1171,7 @@
      {
       "observation_span": {
        "id": "864dab8f48af4519",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "8f305754-c8bd-4cc3-983d-ada621e4cf91",
        "parent_span_id": "2774be4c94ba40a4",
@@ -1388,7 +1388,7 @@
      {
       "observation_span": {
        "id": "64e79fabae974216",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "8f305754-c8bd-4cc3-983d-ada621e4cf91",
        "parent_span_id": "2774be4c94ba40a4",
@@ -1563,7 +1563,7 @@
      {
       "observation_span": {
        "id": "bc5cbb71eff34a18",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "8f305754-c8bd-4cc3-983d-ada621e4cf91",
        "parent_span_id": "2774be4c94ba40a4",
@@ -1737,7 +1737,7 @@
      {
       "observation_span": {
        "id": "d19e2f3ea7074790",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "8f305754-c8bd-4cc3-983d-ada621e4cf91",
        "parent_span_id": "2774be4c94ba40a4",
@@ -1935,7 +1935,7 @@
      {
       "observation_span": {
        "id": "ba29a4855eeb46f4",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "8f305754-c8bd-4cc3-983d-ada621e4cf91",
        "parent_span_id": "2774be4c94ba40a4",
@@ -2067,7 +2067,7 @@
      {
       "observation_span": {
        "id": "85c735ee3b5d4e25",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "8f305754-c8bd-4cc3-983d-ada621e4cf91",
        "parent_span_id": "2774be4c94ba40a4",
@@ -2288,7 +2288,7 @@
      {
       "observation_span": {
        "id": "62a03bd638ee4202",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "8f305754-c8bd-4cc3-983d-ada621e4cf91",
        "parent_span_id": "2774be4c94ba40a4",
@@ -2721,7 +2721,7 @@
      {
       "observation_span": {
        "id": "fb177cc8c6174370",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "8f305754-c8bd-4cc3-983d-ada621e4cf91",
        "parent_span_id": "2774be4c94ba40a4",
@@ -2965,7 +2965,7 @@
      {
       "observation_span": {
        "id": "c5976a166b7d4662",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "8f305754-c8bd-4cc3-983d-ada621e4cf91",
        "parent_span_id": "2774be4c94ba40a4",

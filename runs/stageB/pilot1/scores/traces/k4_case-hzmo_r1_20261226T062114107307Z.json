@@ -3,7 +3,7 @@
  "result": {
   "trace": {
    "id": "f9d7b607-b596-4388-814b-c9204f63f973",
-   "project": "<masked-project-id>",
+   "project": "[project]",
    "project_version": null,
    "name": "k4_case-hzmo_r1_20261226T062114107307Z",
    "metadata": {},
@@ -18,7 +18,7 @@
    {
     "observation_span": {
      "id": "9a208711f2a246d1",
-     "project": "<masked-project-id>",
+     "project": "[project]",
      "project_version": null,
      "trace": "f9d7b607-b596-4388-814b-c9204f63f973",
      "parent_span_id": null,
@@ -62,7 +62,7 @@
      {
       "observation_span": {
        "id": "1b0cd240fdf1430d",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "f9d7b607-b596-4388-814b-c9204f63f973",
        "parent_span_id": "9a208711f2a246d1",
@@ -145,7 +145,7 @@
      {
       "observation_span": {
        "id": "21a2cf508752430d",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "f9d7b607-b596-4388-814b-c9204f63f973",
        "parent_span_id": "9a208711f2a246d1",
@@ -534,7 +534,7 @@
      {
       "observation_span": {
        "id": "64c40b2bcf304d42",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "f9d7b607-b596-4388-814b-c9204f63f973",
        "parent_span_id": "9a208711f2a246d1",
@@ -640,7 +640,7 @@
      {
       "observation_span": {
        "id": "6e1f0a18e4d2435b",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "f9d7b607-b596-4388-814b-c9204f63f973",
        "parent_span_id": "9a208711f2a246d1",
@@ -778,7 +778,7 @@
      {
       "observation_span": {
        "id": "2dad2ee248984a68",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "f9d7b607-b596-4388-814b-c9204f63f973",
        "parent_span_id": "9a208711f2a246d1",
@@ -907,7 +907,7 @@
      {
       "observation_span": {
        "id": "85bd72e987b24a44",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "f9d7b607-b596-4388-814b-c9204f63f973",
        "parent_span_id": "9a208711f2a246d1",
@@ -1286,7 +1286,7 @@
      {
       "observation_span": {
        "id": "d3808a56797048b5",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "f9d7b607-b596-4388-814b-c9204f63f973",
        "parent_span_id": "9a208711f2a246d1",
@@ -1438,7 +1438,7 @@
      {
       "observation_span": {
        "id": "a0564d0e6e0e4b56",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "f9d7b607-b596-4388-814b-c9204f63f973",
        "parent_span_id": "9a208711f2a246d1",
@@ -1577,7 +1577,7 @@
      {
       "observation_span": {
        "id": "2ca1c3c787c44f54",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "f9d7b607-b596-4388-814b-c9204f63f973",
        "parent_span_id": "9a208711f2a246d1",
@@ -1752,7 +1752,7 @@
      {
       "observation_span": {
        "id": "a84596d88a9641c6",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "f9d7b607-b596-4388-814b-c9204f63f973",
        "parent_span_id": "9a208711f2a246d1",
@@ -2138,7 +2138,7 @@
      {
       "observation_span": {
        "id": "ee75d6210567456a",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "f9d7b607-b596-4388-814b-c9204f63f973",
        "parent_span_id": "9a208711f2a246d1",
@@ -2336,7 +2336,7 @@
      {
       "observation_span": {
        "id": "70cde97e962242f8",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "f9d7b607-b596-4388-814b-c9204f63f973",
        "parent_span_id": "9a208711f2a246d1",
@@ -3144,7 +3144,7 @@
      {
       "observation_span": {
        "id": "e8a37f41dfd34284",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "f9d7b607-b596-4388-814b-c9204f63f973",
        "parent_span_id": "9a208711f2a246d1",
@@ -3365,7 +3365,7 @@
      {
       "observation_span": {
        "id": "a104c7bde2f04c7b",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "f9d7b607-b596-4388-814b-c9204f63f973",
        "parent_span_id": "9a208711f2a246d1",
@@ -3523,7 +3523,7 @@
      {
       "observation_span": {
        "id": "0e0f7a6504c94747",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "f9d7b607-b596-4388-814b-c9204f63f973",
        "parent_span_id": "9a208711f2a246d1",
@@ -3767,7 +3767,7 @@
      {
       "observation_span": {
        "id": "48c5cfc1cc944204",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "f9d7b607-b596-4388-814b-c9204f63f973",
        "parent_span_id": "9a208711f2a246d1",
@@ -4184,7 +4184,7 @@
      {
       "observation_span": {
        "id": "4187c27def624eaf",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "f9d7b607-b596-4388-814b-c9204f63f973",
        "parent_span_id": "9a208711f2a246d1",
@@ -4451,7 +4451,7 @@
      {
       "observation_span": {
        "id": "dc8ef11ecc8a4a17",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "f9d7b607-b596-4388-814b-c9204f63f973",
        "parent_span_id": "9a208711f2a246d1",
@@ -4829,7 +4829,7 @@
      {
       "observation_span": {
        "id": "fed431d606984a75",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "f9d7b607-b596-4388-814b-c9204f63f973",
        "parent_span_id": "9a208711f2a246d1",
@@ -5119,7 +5119,7 @@
      {
       "observation_span": {
        "id": "9ef1362a3d654198",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "f9d7b607-b596-4388-814b-c9204f63f973",
        "parent_span_id": "9a208711f2a246d1",
@@ -5259,7 +5259,7 @@
      {
       "observation_span": {
        "id": "b0895244972143c5",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "f9d7b607-b596-4388-814b-c9204f63f973",
        "parent_span_id": "9a208711f2a246d1",
@@ -5572,7 +5572,7 @@
      {
       "observation_span": {
        "id": "31f25b5aa52b4d89",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "f9d7b607-b596-4388-814b-c9204f63f973",
        "parent_span_id": "9a208711f2a246d1",
@@ -6073,7 +6073,7 @@
      {
       "observation_span": {
        "id": "f6f608186a474e3d",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "f9d7b607-b596-4388-814b-c9204f63f973",
        "parent_span_id": "9a208711f2a246d1",
@@ -6409,7 +6409,7 @@
      {
       "observation_span": {
        "id": "f8ffce53a350409f",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "f9d7b607-b596-4388-814b-c9204f63f973",
        "parent_span_id": "9a208711f2a246d1",
@@ -7397,7 +7397,7 @@
      {
       "observation_span": {
        "id": "b055939707ab4a4a",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "f9d7b607-b596-4388-814b-c9204f63f973",
        "parent_span_id": "9a208711f2a246d1",
@@ -7756,7 +7756,7 @@
      {
       "observation_span": {
        "id": "6dadfb6b01a945d4",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "f9d7b607-b596-4388-814b-c9204f63f973",
        "parent_span_id": "9a208711f2a246d1",

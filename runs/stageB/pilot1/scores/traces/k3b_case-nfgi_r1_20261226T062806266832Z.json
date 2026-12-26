@@ -3,7 +3,7 @@
  "result": {
   "trace": {
    "id": "7634038a-002e-403f-9a65-1116233c9102",
-   "project": "<masked-project-id>",
+   "project": "[project]",
    "project_version": null,
    "name": "k3b_case-nfgi_r1_20261226T062806266832Z",
    "metadata": {},
@@ -18,7 +18,7 @@
    {
     "observation_span": {
      "id": "6e8183c4e35a4e4b",
-     "project": "<masked-project-id>",
+     "project": "[project]",
      "project_version": null,
      "trace": "7634038a-002e-403f-9a65-1116233c9102",
      "parent_span_id": null,
@@ -62,7 +62,7 @@
      {
       "observation_span": {
        "id": "a2362d76dd7945e5",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "7634038a-002e-403f-9a65-1116233c9102",
        "parent_span_id": "6e8183c4e35a4e4b",
@@ -145,7 +145,7 @@
      {
       "observation_span": {
        "id": "b427865363684f5f",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "7634038a-002e-403f-9a65-1116233c9102",
        "parent_span_id": "6e8183c4e35a4e4b",

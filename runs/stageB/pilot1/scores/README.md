@@ -14,6 +14,15 @@ Made by `scripts/push_scores.py`. Annotation Scores with source `api`: our code 
 - `scores.json`: final values with the raw record of each. `read_back/`: what the server returned.
 - `traces/`: the ten traces as JSON, saved before any score was added. The cloud deletes traces after 14 days.
 - `http.jsonl`: every request and answer. Keys, names and e-mail addresses are removed.
+- **Changed after saving (26 Dec):** in `http.jsonl`, `read_back/` and `traces/` the identifiers of the
+  platform account (annotator, organization, project, queue, queue item) were replaced with neutral
+  text such as `[annotator]`, by `mask_ids.py`, which checked that nothing else changed. The script now
+  does this on saving. The commit bf2772c still holds the original values.
+- Version 1 of the measures. Its text for `evidence_complete` says "model calls" while the code counts
+  HTTP requests; the same text stands in the label on the platform. The measure that matters is the
+  request, because a missing failed attempt would be missing evidence too; version 2 says so.
+  Version 2 also ignores proposals sent after the allowance was used up. It gives the same 50 values
+  (`../scores_v2/`), so nothing was sent again. `define` and `score` refuse this folder now.
 
 The case-qvte defect was found in the local records, not by a trace or by these scores.
 

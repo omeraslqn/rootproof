@@ -3,7 +3,7 @@
  "result": {
   "trace": {
    "id": "3e8799a1-1e00-4e75-92fe-30ad15671d19",
-   "project": "<masked-project-id>",
+   "project": "[project]",
    "project_version": null,
    "name": "k3b_case-rbyo_r1_20261226T062641112032Z",
    "metadata": {},
@@ -18,7 +18,7 @@
    {
     "observation_span": {
      "id": "cfb816fdc09a4d8e",
-     "project": "<masked-project-id>",
+     "project": "[project]",
      "project_version": null,
      "trace": "3e8799a1-1e00-4e75-92fe-30ad15671d19",
      "parent_span_id": null,
@@ -62,7 +62,7 @@
      {
       "observation_span": {
        "id": "b9a6d4cfe3e64d07",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "3e8799a1-1e00-4e75-92fe-30ad15671d19",
        "parent_span_id": "cfb816fdc09a4d8e",
@@ -145,7 +145,7 @@
      {
       "observation_span": {
        "id": "0e9bcbaba62d496e",
-       "project": "<masked-project-id>",
+       "project": "[project]",
        "project_version": null,
        "trace": "3e8799a1-1e00-4e75-92fe-30ad15671d19",
        "parent_span_id": "cfb816fdc09a4d8e",

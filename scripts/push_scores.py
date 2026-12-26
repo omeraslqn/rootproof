@@ -11,7 +11,7 @@ hosted evaluation and no judge model is used.
 
 Held-out worlds are refused until their batch is closed, and need --truth. The keys go only to
 the server that .env names. Any answer but 2xx stops the program. Every request and answer is
-saved in DIR/http.jsonl without keys, e-mail addresses and names of people.
+saved in DIR/http.jsonl without keys, names, e-mail addresses and account identifiers.
 """
 
 import argparse
@@ -39,31 +39,41 @@ from scorer.score import DEFINITE, TRUTH, Run, read_run  # noqa: E402
 from scorer.truth import load_truth, on_the_list  # noqa: E402
 
 YES, NO, NOT_MEASURED = "yes", "no", "not measured"
+# Part of every label name, so scores of different definitions never share a label. Version 1
+# (labels without a version) is on the traces of the first pilot; its values hold under 2 as well.
+VERSION = "v2"
 MEASURES = {
-    "rootproof_verdict_right":
+    f"rootproof_verdict_right_{VERSION}":
         "yes: the final verdict is the one written down for this world before the runs and, if it "
         "is a definite one, its remedy is one of the accepted remedies. no: anything else.",
-    "rootproof_no_wrong_verdict_sent":
+    f"rootproof_no_wrong_verdict_sent_{VERSION}":
         "no: a definite verdict (bug, misconfiguration, two causes) that is not the right one "
         "passed the gate and reached the customer. yes: none did.",
-    "rootproof_proposal_form_valid":
-        "yes: every proposal of the run was well-formed. no: at least one was malformed, also if "
-        "it was repaired later. not measured: the run made no proposal.",
-    "rootproof_own_check_notices_fix":
+    f"rootproof_proposal_form_valid_{VERSION}":
+        "yes: every proposal that the run sent within its allowance was well-formed. no: at least "
+        "one was malformed, also if it was repaired later. A proposal sent after the allowance "
+        "was used up is never examined and does not count. not measured: the run made no proposal.",
+    f"rootproof_own_check_notices_fix_{VERSION}":
         "Looks at the symptom check that the agent wrote and used last. yes: it said present on "
         "the untouched copy and absent after an accepted remedy, each time that was tried. no: it "
         "said present after an accepted remedy, or not present on the untouched copy. not "
-        "measured: the agent never tried an accepted remedy with it, or made no experiment.",
-    "rootproof_evidence_complete":
-        "yes: the run ended normally, all its record files exist, as many model calls are logged "
-        "as were counted, the untouched data did not change, the leak scan found nothing and the "
+        "measured: the agent never tried an accepted remedy with it, or made no experiment. "
+        "Limit: a remedy is recognised by the kind of change and the required values, not by its "
+        "target. Moving the wrong task counts as an accepted remedy, so a 'no' needs a look.",
+    f"rootproof_evidence_complete_{VERSION}":
+        "yes: the run ended normally, all its record files exist, the model log has one entry for "
+        "every HTTP request that was counted (failed attempts included), the untouched data did not change, the leak scan found nothing and the "
         "server returned every span of the trace. no: one of these fails.",
 }
 FILES = ("events.jsonl", "gate.jsonl", "raw.jsonl", "llm.jsonl", "spans.jsonl", "result.json",
          "replay.json", "trace_checks.jsonl")
+USES = ("scorer/score.py", "scorer/truth.py", "scorer/truth.json", "core/types.py", "core/record.py")
 SETTINGS = {"rule_prompt": "", "multi_choice": False, "auto_annotate": False, "strategy": None,
             "options": [{"label": YES}, {"label": NO}, {"label": NOT_MEASURED}]}
 PERSONAL = {"annotator_email", "annotator_name", "email", "user_email", "created_by_name"}
+ACCOUNT = {"annotator", "organization", "organization_id", "org_id", "org_user_id", "user_id",
+           "workspace", "workspace_id", "project", "project_id", "queue_id", "queue_item"}
+UUID = re.compile(r"[0-9a-f]{8}(?:-?[0-9a-f]{4}){3}-?[0-9a-f]{12}")
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 
 
@@ -80,13 +90,28 @@ def write(path: Path, data) -> None:
     path.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def clean(value):
-    """Without keys, and without the account owner's name and address: runs/ is public."""
+def account_ids(value) -> dict[str, str]:
+    """Identifiers of the platform account in an answer -> the neutral text that replaces them."""
     if isinstance(value, dict):
-        return {k: "[PERSONAL]" if k in PERSONAL and v else clean(v) for k, v in value.items()}
+        found = {v: f"[{k}]" for k, v in value.items()
+                 if k in ACCOUNT and isinstance(v, str) and UUID.fullmatch(v)}
+        return found | {k: v for part in value.values() for k, v in account_ids(part).items()}
+    return {k: v for part in value for k, v in account_ids(part).items()} if isinstance(value, list) else {}
+
+
+def clean(value, ids=None):
+    """Without keys, and without the account: its owner's name and address, and its
+    identifiers, wherever they stand. runs/ is public."""
+    ids = account_ids(value) if ids is None else ids
+    if isinstance(value, dict):
+        return {k: "[PERSONAL]" if k in PERSONAL and v else clean(v, ids) for k, v in value.items()}
     if isinstance(value, list):
-        return [clean(v) for v in value]
-    return EMAIL.sub("[PERSONAL]", redact(value)) if isinstance(value, str) else value
+        return [clean(v, ids) for v in value]
+    if not isinstance(value, str):
+        return value
+    for found, neutral in ids.items():
+        value = value.replace(found, neutral).replace(found.replace("-", ""), neutral)
+    return EMAIL.sub("[PERSONAL]", redact(value))
 
 
 # --- the measures ------------------------------------------------------------------------
@@ -152,15 +177,16 @@ def measure(run: Run, truth: Truth) -> dict[str, tuple[str, str]]:
     right = verdict == truth.verdict(case) and (
         verdict not in DEFINITE or bool(reached) and truth.accepts(case, reached.actions))
     wrong = bool(reached) and reached.definite and reached.verdict != truth.verdict(case)
-    malformed = [c.where for c in (*run.claims, *run.refused) if c.verdict is None or "FORM" in c.failed]
-    proposals = [c.where for c in (*run.claims, *run.refused)]
+    malformed = [c.where for c in run.claims if c.verdict is None or "FORM" in c.failed]
+    proposals = [c.where for c in run.claims]
     calls = run.folder / "llm.jsonl"
     checks = read_events(run.folder / "trace_checks.jsonl")
     faults = [name for name, bad in {
         "status": run.status != "completed",
         "files": any(not (run.folder / name).is_file() for name in FILES),
-        # The log has one line for every request, so a repeated model call has several.
-        "model calls": not calls.is_file()
+        # Requests, not model calls: a repeated call has several entries, and a missing
+        # failed attempt would be missing evidence too.
+        "model requests": not calls.is_file()
         or len(read_events(calls)) != (run.end.get("llm") or {}).get("http_requests"),
         "data": run.end.get("seed_sha256_after") != run.start.get("seed_sha256"),
         "leaks": bool(run.end.get("leaks")),
@@ -180,8 +206,10 @@ def measure(run: Run, truth: Truth) -> dict[str, tuple[str, str]]:
 
 def definitions() -> dict:
     """The words and the code that computes them: a change of either is a new definition."""
-    code = "".join(inspect.getsource(part) for part in (Truth, own_check, measure))
-    return {"measures": MEASURES, "code_sha256": hashlib.sha256(code.encode()).hexdigest()}
+    code = "".join(inspect.getsource(part) for part in (Truth, own_check, measure)) + repr(FILES)
+    used = [hashlib.sha256((ROOT / "src" / name).read_bytes()).hexdigest() for name in USES]
+    return {"version": VERSION, "measures": MEASURES,
+            "code_sha256": hashlib.sha256("".join([code, *used]).encode()).hexdigest()}
 
 
 def frozen(out: Path) -> dict:
@@ -346,7 +374,7 @@ def main(argv=None) -> int:
             raise Stop(f"no run with a confirmed trace on {target.name}: {', '.join(sorted(unknown))}")
         write(args.out / "scores.json", scores)
         for name, run in scores["runs"].items():
-            print(name, *(f"{label.removeprefix('rootproof_')}={s['value']}" for label, s in run["scores"].items()))
+            print(name, *(f"{label.removeprefix('rootproof_').removesuffix(f'_{VERSION}')}={s['value']}" for label, s in run["scores"].items()))
         if args.command == "score":
             return 0
         return 0 if push(Server(target, args.out / "http.jsonl"), scores, args.run or list(scores["runs"]), args.out) else 1

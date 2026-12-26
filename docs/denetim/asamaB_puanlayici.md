@@ -212,3 +212,47 @@ Ama komut daraltılırsa toplam, tek koşunun sayısı olur (`--cases`, `--arms`
 ## Doğrulanmadı
 - Gerçek model ve gerçek bulut iziyle ekran çıktısı görülmedi. Koşucu testlerinin tümü bu kodla yeniden koşulmadı, yalnız ekranla ilgili 13'ü.
 - Geçici kopya silinmedi (silme adımı engellendi): `/var/folders/xx/user/T/tmp.Wr6A30wSfn`. Proje dışındadır.
+
+---
+
+# Yedinci denetim: iz puanları (commit bf2772c, 26 Aralık 2026)
+
+**Sonuç: KALDI.** 50 değer doğru, gönderim güvenli. Ancak beş tanımdan ikisi dondurmaya uygun değil ve yordam, sağlamadığı bir kanıtı sağladığını söylüyor.
+
+Kayıtlar: `runs/stageB/audit_puanlayici/v7/` (betikler ve `.txt` çıktıları). Platforma hiçbir şey yazılmadı; yalnız 10 GET yapıldı. Bu okumada (`live.py`) `.env` süreç içinde yüklendi; değer yazdırılmadı.
+
+## 1. 50 değer: DOĞRU (ÇALIŞTIRILDI)
+- `recompute.py` projeden hiçbir kod almadan ham kayıttan hesapladı: 50 değer, 0 fark. Karşılaştırma `scores.json`, gönderilen istek gövdeleri ve `read_back/` ile yapıldı. İz kimlikleri `trace_checks.jsonl` ile aynı.
+- `live.py`: sunucuda şu an 50 değer var, 0 fark, fazladan puan yok. API'den okundu; arayüzde bakılmadı.
+- `tests/test_push_scores.py`: 33 geçti.
+
+## 2. Tanımlar: İKİSİ DÜZELMELİ
+`evidence_complete` düzeltmesi açıkça yazılmış (`scores/README.md`): iki "no" görüldükten sonra kod değişti. Eski değerler saklı. Kod doğru: günlükte istek başına bir satır var (k4 hzmo 15 satır, 15 istek, 13 model çağrısı; k4 rbyo 9, 9, 8). README ölçülerin kör yazılmadığını da söylüyor.
+
+- **D1 (düzelmeli), `evidence_complete` sözü koda uymuyor.** Söz "as many model calls are logged as were counted" diyor; kod HTTP isteklerini sayıyor. Sözü okuyan biri k4 hzmo ve rbyo için "no" bulur. Aynı söz platformdaki etikette de duruyor.
+- **D2 (düzelmeli), `proposal_form_valid`.** Hakkı bittikten sonra gelen, biçimi düzgün bir öneri "malformed" sayılıyor: puanlayıcı böyle önerinin hükmünü hep `None` bırakıyor (`defs.py`: yes iken no oldu). Pilotta böyle öneri yok, 10 değer etkilenmedi.
+- **D3 (küçük), `own_check_notices_fix`.** Çare yalnız bileşenle tanınıyor. Yanlış görevi taşıyan bir deney de "kabul edilen çare" sayılıyor ve haklı "present" diyen denetim "no" alıyor (`defs.py`). Tanımda sınır olarak yazılmalı.
+- **D4 (küçük), özet eksik.** `code_sha256`; `read_run`, `on_the_list` ve `FILES` değişince aynı kalıyor (`guard.py`). Yordamın "hesaplayan kod değişirse betik durur" sözü tam doğru değil. Başka bir `--out` ile yeniden `define` da mümkün.
+- `verdict_right` ve `no_wrong_verdict_sent` uygun.
+
+## 3. Güvenlik: GEÇTİ (ÇALIŞTIRILDI, `guard.py`)
+- Kapanmamış yeni dünya: score, push, export reddedildi, 0 istek. `--truth` verilmesi, boş veya `{}` `closed.json`, karışık grupta yalnız eski koşunun istenmesi de geçmedi.
+- Sınır: koruma klasör adındaki dünya kimliğine ve `closed.json` dosyasının varlığına dayanır. Klasörü eski dünya adıyla yeniden adlandıran veya dosyayı elle yazan aşar. Kazaya karşı yeterli, kasta karşı değil.
+- Beş yabancı veya taklit adres reddedildi, 0 istek. Yönlendirme izlenmiyor (test).
+- Ağ hatasında anahtar ne ekrana ne günlüğe yazıldı.
+- `src/` içinde bu puanları okuyan kod yok (grep). `src/scorer` kendi `<batch>/scores/` klasörüne yazar; `pilot1/scores/` ile çakışmıyor.
+
+## 4. Yordam: GARANTİ ETMİYOR
+- **Y1 (düzelmeli).** Adım 6 "Commit saati, yerel kayıtların notlardan sonra açıldığını gösterir" diyor. Göstermez: yalnız notun o saatte var olduğunu gösterir. Kayıtların önceden açılmadığı bakanın beyanıdır; böyle yazılmalı.
+- **Y2 (düzelmeli).** Yalnız case-qvte hatası dışarıda tutuluyor. `NOTES.md` aynı hata türünü k4 case-hzmo için de yazıyor. Koşudan önce bilinen hatalar listelenip commit edilmeli; listedeki bir hata "izle bulundu" sayılmamalı.
+- **Y3 (düzelmeli).** Bakan kişinin koşan ajandan ayrı olması yalnız sondaki bir notta; adım 5'in koşulu olmalı ve notta kimin baktığı yazmalı.
+- İyi yanlar: çıktı açılmıyor, not iz kimliği ve saat istiyor, yanlış neden silinmiyor, hata çıkmazsa iddia yok.
+
+## 5. Anahtar ve kişisel veri (`privacy.py`, `live.py`)
+- Anahtar: hayır. `.env` içindeki 3 gizli değer 178 dosyada (pilot1, docs, scripts; `yeni_dunyalar` hariç) düz biçimde aranıp bulunmadı.
+- E-posta: hayır. Ad, kullanıcı adı, ev klasörü yolu, makine adı: hayır. İzlerdeki kullanıcı adları yalnız sentetik deneme hesapları.
+- Hesap kimlikleri: evet, küçük. `http.jsonl` (`annotator`, `organization`) ve `read_back/` (`annotator`) hesabın kimlik numaralarını tutuyor. Ad veya adres değil; depo herkese açılmadan maskelenmesi önerilir.
+
+## Doğrulanamayan
+- Kredi harcanıp harcanmadığı ve kuyruğun yeni mi oluştuğu; README de bakılmadığını yazıyor.
+- İlk iki sürümün kodu: yalnız özeti saklı, metni yok.

@@ -23,6 +23,7 @@ UPGRADE = Action.version("2.4.0")
 LIMIT = Action.server_setting("service.x", "y")
 CHECK, OTHER = {"steps": ["a"]}, {"steps": ["b"]}
 A, B = str(uuid.UUID("a" * 32)), str(uuid.UUID("b" * 32))
+ACCOUNT = "0d9c1f8e-1111-4222-8333-444455556666"
 KEYS = {"FI_API_KEY": "key-one-123", "FI_SECRET_KEY": "secret-two-456"}
 
 
@@ -34,7 +35,7 @@ def proposal(verdict, action):
 
 
 def run(batch, case="case-qvte", arm="k4", claims=(), experiments=(), leaks=(), after="seed",
-        spans_missing=None, target="local", trace="a" * 32,
+        spans_missing=None, late=0, target="local", trace="a" * 32,
         requests=1):
     """claims: (proposal, or None if malformed; accepted). experiments: (check, actions, present)."""
     folder = batch / f"{arm}_{case}_r1_{len(list(batch.glob('*'))) if batch.exists() else 0:04d}"
@@ -54,6 +55,8 @@ def run(batch, case="case-qvte", arm="k4", claims=(), experiments=(), leaks=(), 
                 r.append("proposal", {"number": n, "proposal": plain})
                 verdict = made.verdict.value if accepted else verdict
             r.append("gate_feedback", {"feedback": {"accepted": accepted, "failed": [] if made else ["FORM"]}})
+        for _ in range(late):
+            r.append("refused", {"tool": "propose_verdict", "claimed_verdict": "SOFTWARE_BUG"})
         r.append("end", {"status": "completed", "verdict": verdict, "seed_sha256_after": after,
                          "leaks": list(leaks), "llm": {"model_calls": 1, "http_requests": requests}})
     for name in ps.FILES[1:]:
@@ -75,6 +78,8 @@ def values(batch, truth=None):
     ({"claims": [(proposal(SETTING, LIMIT), True)]}, ["no", "no", "yes", "not measured", "yes"]),
     ({"claims": [(proposal(SETTING, LIMIT), False)]}, ["no", "yes", "yes", "not measured", "yes"]),
     ({"claims": [(None, False), (proposal(BUG, UPGRADE), True)]}, ["yes", "yes", "no", "not measured", "yes"]),
+    ({"claims": [(proposal(BUG, UPGRADE), True)], "late": 1}, ["yes", "yes", "yes", "not measured", "yes"]),
+    ({"claims": [(None, False)], "late": 1}, ["no", "yes", "no", "not measured", "yes"]),
     ({}, ["no", "yes", "not measured", "not measured", "yes"]),
     ({"leaks": ["docs/"]}, ["no", "yes", "not measured", "not measured", "no"]),
     ({"after": "other"}, ["no", "yes", "not measured", "not measured", "no"]),
@@ -131,7 +136,8 @@ def server():
                 data = {"results": [x for x in state["labels"] if body or query["search"] in x["name"]]}
             elif url.path.endswith("/bulk/"):
                 kept = state["scores"].setdefault(body["source_id"], {})
-                kept |= {s["label_id"]: {**s, "annotator_email": "someone@example.com"} for s in body["scores"]}
+                kept |= {s["label_id"]: {**s, "annotator_email": "someone@example.com",
+                                           "annotator": ACCOUNT, "queue_id": ACCOUNT} for s in body["scores"]}
                 data = {"status": True, "result": {"scores": list(kept.values()), "errors": []}}
             elif "for-source" in url.path and query.keys() != {"source_type", "source_id"}:
                 status, data = 400, {"status": False, "detail": "Unknown field."}
@@ -141,7 +147,9 @@ def server():
                     found[0]["score_source"] = "human"
                 data = {"status": True, "result": found}
             elif "/tracer/trace/" in url.path:
-                data = {"status": True, "result": {"id": url.path, "user": "someone@example.com"}}
+                data = {"status": True, "result": {
+                    "id": url.path, "project": ACCOUNT, "user": "someone@example.com",
+                    "link": f"https://x/{ACCOUNT.replace('-', '')}/y"}}
             text = json.dumps(data).encode()
             self.send_response(status)
             if status == 302:
@@ -194,9 +202,24 @@ def test_one_trace_then_the_rest_and_a_repeat_adds_nothing(cli, server):
 def test_nothing_is_computed_before_the_definitions_or_after_a_change(cli, server, monkeypatch):
     assert cli("score") == 1 and cli("push") == 1
     assert cli("define") == 0 and cli("define") == 1
-    monkeypatch.setitem(ps.MEASURES, "rootproof_verdict_right", "something else")
+    monkeypatch.setitem(ps.MEASURES, f"rootproof_verdict_right_{ps.VERSION}", "something else")
     assert cli("score") == 1 and cli("push") == 1
     assert not server["requests"] and not (cli.out / "scores.json").exists()
+
+
+def test_a_change_in_the_code_it_uses_is_a_new_definition(monkeypatch, tmp_path):
+    before = ps.definitions()
+    assert before["version"] == ps.VERSION and all(ps.VERSION in name for name in ps.MEASURES)
+    monkeypatch.setattr(ps, "FILES", ps.FILES[:-1])
+    assert ps.definitions() != before
+    monkeypatch.undo()
+    for name in ps.USES:
+        (tmp_path / "src" / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / "src" / name).write_bytes((ps.ROOT / "src" / name).read_bytes())
+    monkeypatch.setattr(ps, "ROOT", tmp_path)
+    assert ps.definitions() == before
+    (tmp_path / "src" / ps.USES[0]).write_text("changed")
+    assert ps.definitions() != before
 
 
 def test_scoring_sends_nothing(cli, server):
@@ -251,6 +274,7 @@ def test_no_key_and_no_person_is_saved_or_printed(cli, server, capsys):
     assert cli("push") == 1
     shown = capsys.readouterr()
     text = shown.out + shown.err + "".join(f.read_text() for f in cli.out.rglob("*") if f.is_file())
-    assert not any(value in text for value in (*KEYS.values(), "someone@example.com"))
+    assert not any(value in text for value in (*KEYS.values(), "someone@example.com", ACCOUNT, ACCOUNT.replace("-", "")))
+    assert "[queue_id]" in text and "[project]" in text and A in text
     assert sent(server)[0][3]["X-Api-Key"] == KEYS["FI_API_KEY"]
     assert len(list((cli.out / "traces").iterdir())) == 2
