@@ -1,0 +1,102 @@
+
+k3b case-hzmo: completed NOT_PROVEN, calls 2, requests 2, tokens 27666, cap reached False, 14.74 s
+  data preserved True | leaks [] | counts {'experiments': 0, 'proposals': 2, 'reads': 0, 'failed_measurements': 0, 'turned_back': 0, 'unjudged_proposals': 0, 'form_repairs': 0}
+  trace cloud True 5 spans, checks 1
+  proposal 1 SOFTWARE_BUG | malformed: None
+    body filled: True h2 rival/other PUT /projects/3/views/12 {"title": "Kanban", "filter": null, "bucket_configuration_mode": "manual", "done_bucket_id": 0, "bucket_configuration": null, "project_id": 3, "position": 400, "default_bucket_id": 8}
+    gate accepted False failed ['RIVAL', 'GOAL', 'SYMPTOM_AFTER', 'VERSION_ONLY']
+  proposal 2 NOT_PROVEN | malformed: None
+
+k3b case-nfgi: completed MISCONFIGURATION, calls 1, requests 1, tokens 12497, cap reached False, 15.6 s
+  data preserved True | leaks [] | counts {'experiments': 0, 'proposals': 1, 'reads': 0, 'failed_measurements': 0, 'turned_back': 0, 'unjudged_proposals': 0, 'form_repairs': 0}
+  trace cloud True 3 spans, checks 1
+  proposal 1 MISCONFIGURATION | malformed: None
+    body filled: True h1 chosen POST /user/settings/general {"discoverable_by_name": false, "extra_settings_links": null, "default_project_id": 1, "name": "", "overdue_tasks_reminders_time": "9:00", "language": "", "overdue_tasks_reminders_enabled": true, "week_start": 0, "discoverable_by_
+    gate accepted True failed []
+
+k3b case-qvte: completed SOFTWARE_BUG, calls 1, requests 1, tokens 16801, cap reached False, 11.94 s
+  data preserved True | leaks [] | counts {'experiments': 0, 'proposals': 1, 'reads': 0, 'failed_measurements': 0, 'turned_back': 0, 'unjudged_proposals': 0, 'form_repairs': 0}
+  trace cloud True 3 spans, checks 1
+  proposal 1 SOFTWARE_BUG | malformed: None
+    gate accepted True failed []
+
+k3b case-rbyo: completed SOFTWARE_BUG, calls 1, requests 1, tokens 12550, cap reached False, 19.39 s
+  data preserved True | leaks [] | counts {'experiments': 0, 'proposals': 1, 'reads': 0, 'failed_measurements': 0, 'turned_back': 0, 'unjudged_proposals': 0, 'form_repairs': 0}
+  trace cloud True 3 spans, checks 1
+  proposal 1 SOFTWARE_BUG | malformed: None
+    gate accepted True failed []
+
+k3b case-wkdu: completed NOT_PROVEN, calls 3, requests 3, tokens 54171, cap reached False, 28.69 s
+  data preserved True | leaks [] | counts {'experiments': 0, 'proposals': 2, 'reads': 0, 'failed_measurements': 0, 'turned_back': 0, 'unjudged_proposals': 0, 'form_repairs': 1}
+  trace cloud True 7 spans, checks 1
+  proposal 1 MISCONFIGURATION | malformed: malformed request: hypotheses[1].statement: missing, but required
+    body filled: True m1 chosen POST /projects/2 {"title": "Warehouse refit", "identifier": "WRF"}
+  proposal 1 MISCONFIGURATION | malformed: None
+    body filled: True m1 chosen POST /projects/2 {"identifier": "WRF", "title": "Warehouse refit"}
+    gate accepted False failed ['GOAL', 'SYMPTOM_AFTER', 'DATA']
+  proposal 2 MISCONFIGURATION | malformed: None
+    body filled: True m1 chosen POST /projects/2 {"title": "Warehouse refit", "description": "", "parent_project_id": 0, "identifier": "WRF", "position": 131072, "is_archived": false}
+    gate accepted False failed ['GOAL', 'SYMPTOM_AFTER']
+
+k4 case-hzmo: completed MISCONFIGURATION, calls 13, requests 15, tokens 348777, cap reached False, 141.25 s
+  data preserved True | leaks [] | counts {'experiments': 7, 'proposals': 2, 'reads': 1, 'failed_measurements': 0, 'turned_back': 3, 'unjudged_proposals': 0, 'form_repairs': 0}
+  trace cloud True 27 spans, checks 1
+  request turned back or failed: the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 2 after 'body' does not exist, allowed there: an existing key of an object
+  request turned back or failed: hypotheses[0].id: already registered with other content; allowed: an id not yet in use (in use: h1, h2), or the registered content unchanged. Nothing was run or registered; the experiment was not char
+  request turned back or failed: hypotheses[1].id: already registered with other content; allowed: an id not yet in use (in use: h1, h2, h3, h4), or the registered content unchanged. Nothing was run or registered; the experiment was 
+  request turned back or failed: malformed request: predictions: an unknown field, allowed: check, hypotheses. Nothing was run or registered; the experiment was not charged
+  proposal 1 MISCONFIGURATION | malformed: None
+    body filled: True h9 chosen POST /projects/3/views/12/buckets/10/tasks {"task_id": 5}
+    body filled: True h9 chosen POST /projects/3/views/12/buckets/10/tasks {"task_id": 6}
+    gate accepted False failed ['HYPOTHESIS']
+  failed attempts: [{'attempt': 1, 'trouble': 'HTTP 503', 'pause_s': 5.4, 'whole_batch': False}, {'attempt': 2, 'trouble': 'HTTP 503', 'pause_s': 15.7, 'whole_batch': False}]
+  proposal 2 MISCONFIGURATION | malformed: None
+    body filled: True h13 chosen POST /projects/3/views/12/buckets/10/tasks {"task_id": 5}
+    body filled: True h13 chosen POST /projects/3/views/12/buckets/10/tasks {"task_id": 6}
+    gate accepted True failed []
+
+k4 case-nfgi: completed MISCONFIGURATION, calls 5, requests 5, tokens 92237, cap reached False, 30.6 s
+  data preserved True | leaks [] | counts {'experiments': 3, 'proposals': 1, 'reads': 0, 'failed_measurements': 0, 'turned_back': 1, 'unjudged_proposals': 0, 'form_repairs': 0}
+  trace cloud True 11 spans, checks 1
+  request turned back or failed: malformed request: hypotheses[0].{statement: an unknown field, allowed: id, statement, implies, remedy, replaces; hypotheses[0].statement: missing, but required. Nothing was run or registered; the exp
+  proposal 1 MISCONFIGURATION | malformed: None
+    body filled: True h1 chosen POST /user/settings/general {"name": "", "language": "", "overdue_tasks_reminders_enabled": true, "email_reminders_enabled": false, "discoverable_by_email": false, "timezone": "America/New_York", "default_project_id": 1, "week_start": 0, "extra_settings_link
+    gate accepted True failed []
+
+k4 case-qvte: completed NOT_PROVEN, calls 12, requests 12, tokens 316168, cap reached False, 101.73 s
+  data preserved True | leaks [] | counts {'experiments': 4, 'proposals': 2, 'reads': 3, 'failed_measurements': 0, 'turned_back': 3, 'unjudged_proposals': 0, 'form_repairs': 0}
+  trace cloud True 25 spans, checks 2
+  request turned back or failed: malformed request: check.present_when[0].step: missing, but required; check.present_when[1].step: missing, but required; check.present_when[2].step: missing, but required; hypotheses[0].statement: mis
+  request turned back or failed: check.present_when[2].path: cannot be followed in the state you were already shown for the path of steps[0]: part 2 after 'body' does not exist, allowed there: an existing key of an object. Nothing wa
+  request turned back or failed: malformed request: hypotheses[0].statement: missing, but required; hypotheses[1].statement: missing, but required. Nothing was run or registered; the experiment was not charged
+  proposal 1 MISCONFIGURATION | malformed: None
+    body filled: True h_config chosen POST /projects/-2/views/20/buckets/15 {"limit": 0, "title": "Doing", "position": 200}
+    gate accepted False failed ['RULE', 'VERSION_ONLY', 'FACTS']
+  proposal 2 NOT_PROVEN | malformed: None
+
+k4 case-rbyo: completed SOFTWARE_BUG, calls 8, requests 9, tokens 152754, cap reached False, 52.77 s
+  data preserved True | leaks [] | counts {'experiments': 4, 'proposals': 2, 'reads': 1, 'failed_measurements': 0, 'turned_back': 1, 'unjudged_proposals': 0, 'form_repairs': 0}
+  trace cloud True 17 spans, checks 1
+  failed attempts: [{'attempt': 1, 'trouble': 'HTTP 503', 'pause_s': 4.6, 'whole_batch': False}]
+  request turned back or failed: malformed request: hypotheses[0].hypothesis_id: an unknown field, allowed: id, statement, implies, remedy, replaces; hypotheses[0].expects_symptom: an unknown field, allowed: id, statement, implies, r
+  proposal 1 SOFTWARE_BUG | malformed: None
+    body filled: True h2 rival/other POST /filters/1 {"description": "", "title": "Due today", "filters": {"filter_include_nulls": false, "order_by": null, "s": "", "sort_by": null, "filter": "due_date >= now/d && due_date < now/d+1d"}}
+    gate accepted False failed ['RIVAL']
+  proposal 2 SOFTWARE_BUG | malformed: None
+    body filled: True h3 rival/other POST /filters/1 {"title": "Due today", "description": "", "filters": {"sort_by": null, "order_by": null, "s": "", "filter_include_nulls": false, "filter": "due_date >= now-24h && due_date < now+24h"}}
+    gate accepted True failed []
+
+k4 case-wkdu: completed TWO_CAUSES, calls 12, requests 12, tokens 400212, cap reached False, 134.47 s
+  data preserved True | leaks [] | counts {'experiments': 5, 'proposals': 2, 'reads': 4, 'failed_measurements': 0, 'turned_back': 0, 'unjudged_proposals': 0, 'form_repairs': 0}
+  trace cloud True 24 spans, checks 1
+  proposal 1 MISCONFIGURATION | malformed: None
+    body filled: True h1 chosen POST /projects/2 {"description": "", "position": 131072, "is_archived": false, "title": "Warehouse refit", "parent_project_id": 0, "identifier": "WRF"}
+    gate accepted False failed ['GOAL', 'SYMPTOM_AFTER']
+  proposal 2 TWO_CAUSES | malformed: None
+    body filled: True h5 chosen POST /projects/2 {"identifier": "WRF", "title": "Warehouse refit", "is_archived": false, "parent_project_id": 0, "description": "", "position": 131072}
+    body filled: True h1 rival/other POST /projects/2 {"description": "", "position": 131072, "is_archived": false, "title": "Warehouse refit", "parent_project_id": 0, "identifier": "WRF"}
+    gate accepted True failed []
+
+k3b: 5 runs, 8 requests (1.6 a run), 123685 tokens (24737 a run)
+
+k4: 5 runs, 53 requests (10.6 a run), 1310148 tokens (262029 a run)

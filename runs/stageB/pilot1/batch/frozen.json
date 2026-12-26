@@ -1,0 +1,87 @@
+{
+ "probe": false,
+ "router": false,
+ "arms": {
+  "k4": {
+   "prompt_sha256": "16ecaf520d6b394ac44ab8cecbeb131746e79d28088cdcb1ff79cd17ad5659a5",
+   "arm_sha256": "ac84d31c212e7e317c45a096ed302e648f60386a20b6b7e9da4b7b59f59f2a10",
+   "engine_sha256": "6d8fadd41807e9a775bfc163c0e2a3540a32dbfde529d374bcf02aa7b2504225",
+   "policy": {
+    "experiments": 10,
+    "proposals": 2,
+    "llm_calls": 25,
+    "gated": true,
+    "form_repairs": 4
+   },
+   "model": {
+    "provider": "gemini",
+    "name": "gemini-3.5-flash-lite",
+    "reasoning_effort": "medium"
+   }
+  },
+  "k1": {
+   "prompt_sha256": "98910a3e1a26ae6c9e25688804ae2af820be0fd818f306ee327e89d71e91b02e",
+   "arm_sha256": "ac84d31c212e7e317c45a096ed302e648f60386a20b6b7e9da4b7b59f59f2a10",
+   "engine_sha256": "6d8fadd41807e9a775bfc163c0e2a3540a32dbfde529d374bcf02aa7b2504225",
+   "policy": {
+    "experiments": 10,
+    "proposals": 2,
+    "llm_calls": 0,
+    "gated": true,
+    "form_repairs": 0
+   },
+   "model": null
+  },
+  "k3": {
+   "prompt_sha256": "949815914da0b23c9d9f580360aefbf1af7c0540c4303a3e01edca02ec03f668",
+   "arm_sha256": "ac84d31c212e7e317c45a096ed302e648f60386a20b6b7e9da4b7b59f59f2a10",
+   "engine_sha256": "6d8fadd41807e9a775bfc163c0e2a3540a32dbfde529d374bcf02aa7b2504225",
+   "policy": {
+    "experiments": 0,
+    "proposals": 1,
+    "llm_calls": 1,
+    "gated": true,
+    "form_repairs": 0
+   },
+   "model": {
+    "provider": "gemini",
+    "name": "gemini-3.5-flash-lite",
+    "reasoning_effort": "medium"
+   }
+  },
+  "k3b": {
+   "prompt_sha256": "555bf33daa609e108c7fd9558db755def2c66d6f2692381b9cdcd79758cb0e00",
+   "arm_sha256": "ac84d31c212e7e317c45a096ed302e648f60386a20b6b7e9da4b7b59f59f2a10",
+   "engine_sha256": "6d8fadd41807e9a775bfc163c0e2a3540a32dbfde529d374bcf02aa7b2504225",
+   "policy": {
+    "experiments": 0,
+    "proposals": 2,
+    "llm_calls": 6,
+    "gated": true,
+    "form_repairs": 4
+   },
+   "model": {
+    "provider": "gemini",
+    "name": "gemini-3.5-flash-lite",
+    "reasoning_effort": "medium"
+   }
+  },
+  "k2": {
+   "prompt_sha256": "949815914da0b23c9d9f580360aefbf1af7c0540c4303a3e01edca02ec03f668",
+   "arm_sha256": "ac84d31c212e7e317c45a096ed302e648f60386a20b6b7e9da4b7b59f59f2a10",
+   "engine_sha256": "6d8fadd41807e9a775bfc163c0e2a3540a32dbfde529d374bcf02aa7b2504225",
+   "policy": {
+    "experiments": 0,
+    "proposals": 1,
+    "llm_calls": 1,
+    "gated": false,
+    "form_repairs": 0
+   },
+   "model": {
+    "provider": "gemini",
+    "name": "gemini-3.5-flash-lite",
+    "reasoning_effort": "medium"
+   }
+  }
+ }
+}

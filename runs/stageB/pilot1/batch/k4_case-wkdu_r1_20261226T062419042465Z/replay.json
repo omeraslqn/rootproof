@@ -1,0 +1,179 @@
+{
+ "case_id": "case-wkdu",
+ "installed_version": "2.3.0",
+ "clock": "2026-12-16T15:00:00Z",
+ "status": "completed",
+ "verdict": "TWO_CAUSES",
+ "proposal": {
+  "verdict": "TWO_CAUSES",
+  "hypotheses": [
+   {
+    "id": "h5",
+    "statement": "Both setting the project identifier and upgrading to version 2.4.0 are needed.",
+    "implies": "TWO_CAUSES",
+    "remedy": {
+     "actions": [
+      {
+       "kind": "API",
+       "call": {
+        "method": "POST",
+        "path": "/projects/2",
+        "body": {
+         "identifier": "WRF",
+         "title": "Warehouse refit",
+         "is_archived": false,
+         "parent_project_id": 0,
+         "description": "",
+         "position": 131072
+        }
+       },
+       "name": null,
+       "value": null
+      },
+      {
+       "kind": "VERSION",
+       "call": null,
+       "name": null,
+       "value": "2.4.0"
+      }
+     ]
+    },
+    "replaces": null
+   },
+   {
+    "id": "h1",
+    "statement": "Project 2 is missing its identifier WRF.",
+    "implies": "MISCONFIGURATION",
+    "remedy": {
+     "actions": [
+      {
+       "kind": "API",
+       "call": {
+        "method": "POST",
+        "path": "/projects/2",
+        "body": {
+         "description": "",
+         "position": 131072,
+         "is_archived": false,
+         "title": "Warehouse refit",
+         "parent_project_id": 0,
+         "identifier": "WRF"
+        }
+       },
+       "name": null,
+       "value": null
+      }
+     ]
+    },
+    "replaces": null
+   }
+  ],
+  "chosen_id": "h5",
+  "rival_id": "h1",
+  "symptom_check": {
+   "description": "Tasks in Warehouse refit show up without proper project identifier like #25 instead of WRF-25",
+   "steps": [
+    {
+     "method": "GET",
+     "path": "/projects/2/views/7/tasks",
+     "body": null
+    }
+   ],
+   "present_when": [
+    {
+     "step": 0,
+     "path": "body.*.identifier",
+     "op": "contains",
+     "value": "#25"
+    }
+   ]
+  }
+ },
+ "expected": [
+  {
+   "code": "FORM",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "code": "HYPOTHESIS",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "code": "SYMPTOM_BEFORE",
+   "passed": true,
+   "detail": "symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True"
+  },
+  {
+   "code": "RIVAL",
+   "passed": true,
+   "detail": "symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True"
+  },
+  {
+   "code": "ACTIONS",
+   "passed": true,
+   "detail": "symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True"
+  },
+  {
+   "code": "GOAL",
+   "passed": true,
+   "detail": "symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True"
+  },
+  {
+   "code": "SYMPTOM_AFTER",
+   "passed": true,
+   "detail": "symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True"
+  },
+  {
+   "code": "HEALTHY",
+   "passed": true,
+   "detail": "symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True"
+  },
+  {
+   "code": "DATA",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "code": "MINIMAL",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "code": "RULE",
+   "passed": true,
+   "detail": "symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True"
+  },
+  {
+   "code": "RESTART_ONLY",
+   "passed": true,
+   "detail": "symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True"
+  },
+  {
+   "code": "VERSION_ONLY",
+   "passed": true,
+   "detail": "symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True"
+  },
+  {
+   "code": "PARTS",
+   "passed": true,
+   "detail": "2 parts"
+  },
+  {
+   "code": "EACH_PART_ALONE",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "code": "RIVAL_SUFFICIENT",
+   "passed": true,
+   "detail": "NO_EFFECT"
+  },
+  {
+   "code": "FACTS",
+   "passed": true,
+   "detail": ""
+  }
+ ]
+}

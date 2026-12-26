@@ -1,0 +1,42 @@
+round limit: 130 requests, daily count must stay below 133
+k3b_case-qvte_r1: skipped, completed
+k4_case-qvte_r1: skipped, completed
+08:59:14 trace host: ConnectionError
+09:00:14 trace host: ConnectionError
+09:01:14 trace host: ConnectionError
+09:02:14 trace host: ConnectionError
+09:03:14 trace host: ConnectionError
+09:04:14 trace host: ConnectionError
+09:05:14 trace host: ConnectionError
+09:06:14 trace host: ConnectionError
+09:07:15 trace host answers 302 over verified TLS
+09:08:16 trace host answers 302 over verified TLS
+09:09:16 trace host: ConnectionError
+09:10:16 trace host: ConnectionError
+09:11:16 trace host: ConnectionError
+09:12:16 trace host: ConnectionError
+09:13:16 trace host: ConnectionError
+09:14:16 trace host: ConnectionError
+09:15:16 trace host: ConnectionError
+09:16:16 trace host: ConnectionError
+09:17:17 trace host: ConnectionError
+09:18:17 trace host: ConnectionError
+09:19:17 trace host answers 302 over verified TLS
+k3b_case-hzmo_r1: not started, quota: not the quota: the trace host was wrong for 20 minutes
+k4_case-hzmo_r1: not started, quota or model service
+k3b_case-wkdu_r1: not started, quota or model service
+k4_case-wkdu_r1: not started, quota or model service
+k3b_case-rbyo_r1: not started, quota or model service
+k4_case-rbyo_r1: not started, quota or model service
+k3b_case-nfgi_r1: not started, quota or model service
+k4_case-nfgi_r1: not started, quota or model service
+8 runs without a result
+  k3b_case-hzmo_r1: run the same command again
+  k4_case-hzmo_r1: run the same command again
+  k3b_case-wkdu_r1: run the same command again
+  k4_case-wkdu_r1: run the same command again
+  k3b_case-rbyo_r1: run the same command again
+  k4_case-rbyo_r1: run the same command again
+  k3b_case-nfgi_r1: run the same command again
+  k4_case-nfgi_r1: run the same command again
+exit 75

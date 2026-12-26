@@ -1,0 +1,14 @@
+Sat Dec 26 09:20:41 +03 2026
+
+; <<>> DiG 9.10.6 <<>> api.futureagi.com A +noall +answer
+;; global options: +cmd
+api.futureagi.com.	60	IN	A	34.54.117.255
+byron.ns.cloudflare.com. 86400 galilea.ns.cloudflare.com. 86400 
+byron.ns.cloudflare.com. 86399 galilea.ns.cloudflare.com. 86399 
+byron.ns.cloudflare.com. 86398 galilea.ns.cloudflare.com. 86398 
+byron.ns.cloudflare.com. 86397 galilea.ns.cloudflare.com. 86397 
+byron.ns.cloudflare.com. 86396 galilea.ns.cloudflare.com. 86396 
+byron.ns.cloudflare.com. 86400 galilea.ns.cloudflare.com. 86400 
+1.1.1.1 34.54.117.255
+8.8.8.8 34.54.117.255
+9.9.9.9 34.54.117.255

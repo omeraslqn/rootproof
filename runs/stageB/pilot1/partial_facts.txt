@@ -1,0 +1,9 @@
+k3b_case-qvte_r1_20261226T055212985393Z seed before==after: True ['seed_sha256']
+ proposal 1 h1 VERSION None
+ proposal 1 h2 SERVER_SETTING None
+k4_case-qvte_r1_20261226T055230405922Z seed before==after: True ['seed_sha256']
+  turned back: malformed request: check.present_when[0].step: missing, but required; check.present_when[1].step: missing, but required; check.present_when[2].step: missing, bu
+  turned back: check.present_when[2].path: cannot be followed in the state you were already shown for the path of steps[0]: part 2 after 'body' does not exist, allowed there: 
+  turned back: malformed request: hypotheses[0].statement: missing, but required; hypotheses[1].statement: missing, but required. Nothing was run or registered; the experiment
+ proposal 1 h_config API ('POST', '/projects/-2/views/20/buckets/15', {'limit': 0, 'title': 'Doing', 'position': 200})
+ proposal 1 h_bug VERSION None

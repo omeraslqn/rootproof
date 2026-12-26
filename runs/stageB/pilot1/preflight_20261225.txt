@@ -1,0 +1,12 @@
+keys present: {'GEMINI_API_KEY': True, 'FI_API_KEY': True, 'FI_SECRET_KEY': True}
+model: gemini-3.5-flash-lite
+trace target: cloud
+trace API answers for an unknown trace: None SSLError
+tools: 5
+k4 prompt leaks: []
+k3b prompt leaks: []
+case-qvte seeded, case leaks: [] size: 36362
+case-hzmo seeded, case leaks: [] size: 20996
+case-wkdu seeded, case leaks: [] size: 46447
+case-rbyo seeded, case leaks: [] size: 19897
+case-nfgi seeded, case leaks: [] size: 19354

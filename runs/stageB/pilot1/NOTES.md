@@ -1,43 +1,69 @@
-# Stage B, first live pilot: NOT STARTED (25 Dec 2026)
+# Stage B, first live pilot: 10 of 10 runs finished (26 Dec 2026)
 
-No model call was made and no run exists. Requests used by this round: 0 of 130
-(ledger: 2 used today before it, 2 after it).
+Five old worlds, arms k3b (C) and k4 (U), 1 repeat, router off, commit b9e11ed, no source change.
+Numbers: `facts.txt` (made by `facts.py` from `batch/`). ÇALIŞTIRILDI unless marked otherwise.
+Verdicts on old worlds are named here only as facts, not as evidence for a claim.
 
-## Why
-- ÇALIŞTIRILDI: the preflight could not reach the trace API (`preflight.txt`: SSLError).
-  `curl` fails in the same way, so it is not our code.
-- ÇALIŞTIRILDI (`trace_host.txt`, and queries at 22:52-22:53 local): whois gives the
-  registration of `futureagi.com` an expiry of 2026-12-25 18:01 UTC (21:01 local), and a
-  registry update at 18:09 UTC. `api.futureagi.com` then resolved to 104.219.250.37 and
-  203.161.32.252, answered by name servers under `parity.domains`; neither completed TLS.
-  One query in between gave 34.54.117.255, which answered HTTPS 302 with a valid certificate.
-- TAHMİN: the domain expired and the registrar parked it. Only its owner can renew it.
+| world | C verdict | C requests / tokens | U verdict | U requests / tokens |
+|---|---|---|---|---|
+| case-qvte | SOFTWARE_BUG | 1 / 16,801 | NOT_PROVEN | 12 / 316,168 |
+| case-hzmo | NOT_PROVEN | 2 / 27,666 | MISCONFIGURATION | 15 / 348,777 |
+| case-wkdu | NOT_PROVEN | 3 / 54,171 | TWO_CAUSES | 12 / 400,212 |
+| case-rbyo | SOFTWARE_BUG | 1 / 12,550 | SOFTWARE_BUG | 9 / 152,754 |
+| case-nfgi | MISCONFIGURATION | 1 / 12,497 | MISCONFIGURATION | 5 / 92,237 |
+| sum | | 8 / 123,685 | | 53 / 1,310,148 |
 
-The round needs every trace confirmed by API, which is impossible now. The exporter would
-also send the keys to whatever the name points to. TLS fails there today, but a parking host
-could get a valid certificate later. The name was not pinned to the old address and
-certificate checks were not turned off.
+- Requests a run: C 1.6 (protocol: 4), U 10.6 (protocol: 15.1). Round: 61 of 130. Ledger 63 used, 416 left.
+- Infrastructure errors that ended a run: 0. Gemini answered HTTP 503 three times (k4 hzmo twice,
+  k4 rbyo once); the retries worked. No quota error. No run reached its call cap.
+- Traces: 10/10 confirmed on the cloud by API with every span; k4 qvte only at the second check
+  (the first failed on TLS). No trace was lost.
+- Seed data unchanged 10/10, leaks 0/10.
+- Copies at once: at most 2 (`copies_seen*.txt`, sampled every 0.5 s).
+- POST/PUT actions in C's proposals with a filled body: 4/4 in the proposals the gate judged, 5/5
+  with the malformed one. "Filled" is not "complete": the first body in wkdu left out fields, and
+  the gate rejected it (DATA, project.position), besides GOAL and SYMPTOM_AFTER. The ruling is
+  the arm auditor's.
+- Malformed proposals: C 1 (wkdu, a hypothesis without `statement`; given back, then repaired),
+  U 0. U had 9 experiment requests turned back or not evaluable, mostly missing or
+  misplaced fields (`facts.txt`).
 
-## Preflight without model calls (ÇALIŞTIRILDI)
-- `preflight.txt`: three keys present, target `cloud`, 5 tools, no leak in the k4 and k3b
-  prompts, five old worlds seeded, no leak in their cases.
-- `plan.txt`: k4 at most 125 calls, k3b at most 30, 155 together. That is above the cap of
-  130, so the cap has to be enforced.
-- No source file was changed. Not tested: the model API with the key, and the two limits below.
+## Course of the round
+- 25 Dec: not started, `futureagi.com` had expired (`trace_host.txt`, `preflight_20261225.txt`).
+- 26 Dec 08:52: two runs, then TLS to the trace host failed and the batch stopped
+  (`pilot_first_part.log`, script `pilot_first_part.py`).
+- 08:59: resumed with the new waiting rule. This Mac's resolver kept returning parking addresses
+  in turn with the right one; no run started, nothing was sent; stopped after 20 minutes
+  (`pilot_waited_0859.log`, `trace_host_resume.txt`).
+- 09:19: the coordinator reported that, with the user's approval, this Mac's Wi-Fi DNS was set to
+  1.1.1.1 and 8.8.8.8. I did not make this change. It stays until somebody sets it back.
+- 09:20-09:29: the other eight runs, without interruption (`pilot.log`, `traces.log`).
+- The logs say "quota" for these stops because the check uses the runner's quota stop. No quota was hit.
+- `pilot.py` is the unchanged runner with outside limits: 2 gate copies, 130 requests, the trace
+  host check, a refusal of the two known parking addresses. TLS checking stayed on, no address was pinned.
 
-## Ready to start
-`pilot.py` is the unchanged runner with two limits set from outside: at most 2 gate copies
-(the CLI has 3 fixed in `src/runner/__main__.py:89`) and a daily stop 130 requests above
-the count in `quota_start.json`. On another quota day, delete `quota_start.json` first.
-Cheap first command, no quota: `PYTHONPATH=src .venv/bin/python runs/stageB/pilot1/preflight.py`;
-go on only if the trace API line shows an HTTP status instead of an error. Then:
+## The U defect candidate (k4 case-qvte), from the records only
+What happened (OKUNDU, `batch/k4_case-qvte*/events.jsonl`):
+1. Complaint: the column is empty but says that the limit is exceeded. The model's check (e3):
+   count = 0 and limit > 0 in one GET. That describes any empty column with a limit.
+2. e5, the upgrade: the same GET gives the same numbers (count 0, limit 2) as before, so the check
+   says "present". For k3b the gate accepted this upgrade.
+3. e6, limit set to 0: the check says "absent", because it tests the very field that was changed.
+4. From then on the code counts the check as valid, and e5 makes the right hypothesis REFUTED and
+   the wrong one SUPPORTED. The gate rejected the wrong verdict (RULE, VERSION_ONLY, FACTS).
 
-    PYTHONPATH=src .venv/bin/python runs/stageB/pilot1/pilot.py run --out runs/stageB/pilot1/batch \
-      --arms k3b k4 --cases case-qvte case-hzmo case-wkdu case-rbyo case-nfgi --repeats 1 --router off
+Answer: **both, and the first mistake is the model's.**
+- Model: the prompt says to check the result the customer cares about, that steps may change state,
+  and that the check must turn false once the problem is solved. After e3 and e5 `check_note` warned that
+  the check "may be unable to notice a cure". The model kept it.
+- Tool, contributing: a check counts as proven once it has said "present" on the untouched copy and
+  "absent" in any experiment. An action that changes the field the check reads satisfies this
+  by itself. Then the warning disappears and the wrong check refutes the right hypothesis.
+- Prompt, contributing (TAHMİN): the case shows only the page's GET, which never shows the failure,
+  and nothing says that a refused write has to be tried in the check.
+- Not a single slip: in k4 case-hzmo the check was also only limit = 2 and count = 2. There it ended
+  in an accepted verdict.
 
-## Decision for the coordinator
-1. Wait until the domain is back (costs nothing; the pilot is late).
-2. Run now with `--no-trace-server`: arm data and C's bodies can be judged, but the spans stay
-   in local files, are not Future AGI traces, and cannot serve as "found by a trace" evidence.
-   The runner has no command that uploads them later.
-Any other process that uses the cloud keys should also wait.
+Nothing was fixed. Whether to change the rule or the prompt is the coordinator's decision; after a
+change the protocol asks for a second pilot. If it is fixed, the k4 qvte trace is the "found by a
+trace" record: 99e8e4035098483e83757ef62bfc7c03.

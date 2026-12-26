@@ -1,0 +1,61 @@
+{
+ "run": "batch/k4_case-rbyo_r1_20261226T062706871891Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "SOFTWARE_BUG",
+ "decided_by": "arm",
+ "own_action_failed": false,
+ "arm_failure": null,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 4,
+  "proposals": 2,
+  "reads": 1,
+  "failed_measurements": 0,
+  "turned_back": 1,
+  "unjudged_proposals": 0,
+  "form_repairs": 0
+ },
+ "llm": {
+  "cap": 25,
+  "model_calls": 8,
+  "http_requests": 9,
+  "calls": 8,
+  "http_attempts": 9,
+  "input": 149014,
+  "output": 1066,
+  "thinking": 2674,
+  "total": 152754,
+  "waited_s": 19.58,
+  "cap_reached": false
+ },
+ "gate_copies": 43,
+ "trace": {
+  "target": "cloud",
+  "trace_id": "8f305754c8bd4cc3983dada621e4cf91",
+  "spans": [
+   "k4_case-rbyo_r1_20261226T062706871891Z",
+   "llm-01",
+   "tool-read_state",
+   "llm-02",
+   "tool-check_symptom",
+   "llm-03",
+   "tool-try_version_or_restart",
+   "llm-04",
+   "tool-try_version_or_restart",
+   "llm-05",
+   "tool-try_version_or_restart",
+   "llm-06",
+   "tool-propose_verdict",
+   "llm-07",
+   "tool-try_actions",
+   "llm-08",
+   "tool-propose_verdict"
+  ],
+  "sending_s": 0.24
+ },
+ "seed_sha256_after": "11394a4c6fd2a57aaa9946c4571fbb2c78834c3a2dee419af7dd5dc371eedc90",
+ "leaks": [],
+ "seconds": 52.77,
+ "reply": "About your report: \"My task for today is not in the filter.\"\n\nThe cause is a fault in version 2.3.0, not something you set up wrongly.\n\nWhat to do:\n1. Update to version 2.4.0.\n\nWhat else changed on the copy:\n- In \"Due today\", the task \"Call the venue\" is now listed.\n\nWhat we measured, through the API on copies of your data, not in a browser:\n- The problem appeared on every untouched copy.\n- With the steps above it was gone on every copy.\n- What you were trying to do then worked.\n- The rule you ran into stayed the same and was still enforced.\n- Your content was unchanged, and no setting changed besides the ones named.\n- Unrelated examples kept working.\n- Restarting alone did not help.\n- The newer version alone, with the same data and settings, removed the problem.\n\nWhether the solution lasts was not measured.\n"
+}

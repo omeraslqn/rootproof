@@ -1,6 +1,6 @@
 round limit: 130 requests, daily count must stay below 133
-k4: 5 runs to do, at most 125 model calls
 k3b: 5 runs to do, at most 30 model calls
+k4: 5 runs to do, at most 125 model calls
 total: at most 155 model calls, each one HTTP request and one more for every failed attempt; nothing was started
 a run starts only if its calls and 5 more HTTP requests still fit today
 today: 2 used, 0 held; the count must stay below 480, so the whole plan fits today without retries
