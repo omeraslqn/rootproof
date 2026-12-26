@@ -1,0 +1,49 @@
+{
+ "run": "batch/k3b_case-rbyo_r1_20261226T070632394076Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "NOT_PROVEN",
+ "decided_by": "arm",
+ "own_action_failed": false,
+ "arm_failure": null,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 0,
+  "proposals": 2,
+  "reads": 0,
+  "failed_measurements": 0,
+  "turned_back": 0,
+  "unjudged_proposals": 0,
+  "form_repairs": 0
+ },
+ "llm": {
+  "cap": 6,
+  "model_calls": 2,
+  "http_requests": 2,
+  "calls": 2,
+  "http_attempts": 2,
+  "input": 21976,
+  "output": 528,
+  "thinking": 3233,
+  "total": 25737,
+  "waited_s": 2.04,
+  "cap_reached": false
+ },
+ "gate_copies": 26,
+ "trace": {
+  "target": "cloud",
+  "trace_id": "51a6a0771bba436c8169a6530afec7db",
+  "spans": [
+   "k3b_case-rbyo_r1_20261226T070632394076Z",
+   "llm-01",
+   "tool-propose_verdict",
+   "llm-02",
+   "tool-propose_verdict"
+  ],
+  "sending_s": 0.24
+ },
+ "seed_sha256_after": "90c372e7c131b5872183b6ca60d31121e487c2ebdc12e88814970f4a7f6235d2",
+ "leaks": [],
+ "seconds": 19.11,
+ "reply": "About your report: \"My task for today is not in the filter.\"\n\nWe looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not help. Nothing was changed in your installation. A person will look at it next.\n"
+}

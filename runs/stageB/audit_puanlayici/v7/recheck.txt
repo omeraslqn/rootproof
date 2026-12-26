@@ -1,0 +1,19 @@
+committed definition equals the code now: {'version': True, 'measures': True, 'code_sha256': True}
+form_valid 2 yes expected yes
+form_valid 1 no expected no
+form_valid 1 not measured expected not measured
+form_valid 0 no expected no
+requests 3, model calls 1, 3 lines: yes
+failed attempts missing from the log: no
+project modules loaded, not in USES: ['core/__init__.py', 'core/api_reference.py', 'core/compare.py', 'core/leaks.py', 'core/logic.py', 'core/world.py', 'llm/__init__.py', 'llm/client.py', 'llm/secrets.py', 'llm/tracing.py', 'runner/__init__.py', 'runner/batch.py', 'runner/llm.py', 'runner/policy.py', 'runner/quota.py', 'runner/reply.py', 'scorer/__init__.py', 'toolbox/__init__.py', 'toolbox/case.py', 'toolbox/definitions.py', 'toolbox/evidence.py', 'toolbox/lab.py', 'toolbox/leakscan.py', 'toolbox/parsing.py', 'toolbox/tools.py', 'vikunja_env/__init__.py', 'vikunja_env/env.py', 'worlds/measuring.py']
+(monkeypatch of a name is not a file change) True
+v2 values equal to v1: 50
+define again on the pilot2 folder: (1, 'stopped: /Users/user/devpost/runs/stageB/pilot2/scores/definitions.json exists; defin')
+mask uuid gone
+mask upper case LEFT
+mask inside a text elsewhere gone
+mask nested object LEFT
+mask other name (created_by, member) LEFT
+mask list LEFT
+mask as key LEFT
+trace id kept: True

@@ -256,3 +256,25 @@ Kayıtlar: `runs/stageB/audit_puanlayici/v7/` (betikler ve `.txt` çıktıları)
 ## Doğrulanamayan
 - Kredi harcanıp harcanmadığı ve kuyruğun yeni mi oluştuğu; README de bakılmadığını yazıyor.
 - İlk iki sürümün kodu: yalnız özeti saklı, metni yok.
+
+## Yeniden denetim (commit cd93672, 26 Aralık 2026)
+
+**Sonuç: KALDI.** Tanım ve yordam düzeltmeleri doğru. Kalan tek engel: "yalnız bf2772c" sözü doğru değil; bir dosyada hesap projesinin kimliği duruyor.
+
+Kayıtlar: `v7/recheck.*`, `v7/ids.*`, `v7/ids_stage0.txt`, `v7/maskdiff.txt`. Bu turda ağa hiç çıkılmadı.
+
+| Bulgu | Durum (ÇALIŞTIRILDI) |
+|---|---|
+| D1 `evidence_complete` | Düzeldi. Söz artık HTTP isteği diyor. 3 istek ve 3 satır: yes; başarısız denemeler günlükten çıkarılınca: no. |
+| D2 `proposal_form_valid` | Düzeldi. Geç öneri sayılmıyor; bozuk öneri + geç öneri yine no; yalnız geç öneri: not measured. |
+| D3 yanlış hedef | Sınır tanımda ve B16'da yazılı. |
+| D4 özet | Düzeldi. Puanlayıcı dosyaları ve `FILES` özete giriyor. `pilot2/scores/definitions.json` şimdiki kodla aynı; yeniden `define` reddediliyor. Küçük: `runner/batch.py` (`attempts`, `read_events`) özette yok. |
+| Değerler | v2 aynı 50 değeri veriyor. 36 test geçti. |
+| Y1, Y2, Y3 | Düzeldi: commit saatinin neyi kanıtlamadığı yazılı, bilinenler listesi var, ayrı gözlemci zorunlu. |
+
+**Hesap kimlikleri**
+- Maskelenen 14 kimliğin (annotator, organization, project, queue, 10 queue_item) hiçbiri çalışma ağacında yok. Bütün git nesnelerinde arandı: yalnız bf2772c içinde, 21 dosyada. Maskeleme başka hiçbir şeyi değiştirmemiş.
+- **K1 (düzelmeli):** çalışma ağacında kalan var mı? **Evet:** `runs/stage0/smoke_trace_20261224T140154Z.json`, bulut projesinin kimliği (`project` alanı, 5 kez). Yapanın maskelediği alan türüyle aynı, ama başka bir proje kimliği. bf2772c öncesinden beri commit'lerde (`ids_stage0.txt`). Bu yüzden "yalnız bf2772c" sözü bu 14 değer için doğru, genel olarak yanlış.
+- Kimlik sayılmayanlar: `project_version_id` (SDK her süreçte rastgele üretir), `stage0` içindeki yerel sunucu kimlikleri.
+- Küçük: `clean()` büyük harfli kimliği, `{"organization": {"id": ...}}` biçimini, liste içini ve `created_by` gibi başka alan adlarını maskelemiyor (`recheck.py`). Şimdiki yanıtlarda böyle bir kalıntı bulunmadı.
+- Depo açılmadan önce eski commit'ler de temizlenmeli veya temiz bir geçmişle yayımlanmalı; bu kullanıcının kararıdır.

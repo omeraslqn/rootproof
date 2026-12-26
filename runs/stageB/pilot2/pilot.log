@@ -1,0 +1,32 @@
+round limit: 130 requests, daily count must stay below 194
+09:55:02 trace host answers 302 over verified TLS
+k3b_case-qvte_r1: completed SOFTWARE_BUG in 16.57s (1 model calls, 1 HTTP requests) runs/stageB/pilot2/batch/k3b_case-qvte_r1_20261226T065501743145Z
+k3b_case-qvte_r1_20261226T065501743145Z: trace confirmed on cloud Future AGI
+09:55:24 trace host answers 302 over verified TLS
+k4_case-qvte_r1: completed SOFTWARE_BUG in 147.79s (16 model calls, 16 HTTP requests) runs/stageB/pilot2/batch/k4_case-qvte_r1_20261226T065523905595Z
+k4_case-qvte_r1_20261226T065523905595Z: trace confirmed on cloud Future AGI
+09:57:55 trace host answers 302 over verified TLS
+k3b_case-hzmo_r1: completed NOT_PROVEN in 26.02s (2 model calls, 2 HTTP requests) runs/stageB/pilot2/batch/k3b_case-hzmo_r1_20261226T065755564168Z
+k3b_case-hzmo_r1_20261226T065755564168Z: trace confirmed on cloud Future AGI
+09:58:24 trace host answers 302 over verified TLS
+k4_case-hzmo_r1: completed NOT_PROVEN in 254.04s (24 model calls, 25 HTTP requests) runs/stageB/pilot2/batch/k4_case-hzmo_r1_20261226T065823980529Z
+k4_case-hzmo_r1_20261226T065823980529Z: trace confirmed on cloud Future AGI
+10:02:47 trace host answers 302 over verified TLS
+k3b_case-wkdu_r1: completed NOT_PROVEN in 18.73s (2 model calls, 2 HTTP requests) runs/stageB/pilot2/batch/k3b_case-wkdu_r1_20261226T070247312582Z
+k3b_case-wkdu_r1_20261226T070247312582Z: trace confirmed on cloud Future AGI
+10:03:12 trace host answers 302 over verified TLS
+k4_case-wkdu_r1: completed NOT_PROVEN in 191.59s (17 model calls, 17 HTTP requests) runs/stageB/pilot2/batch/k4_case-wkdu_r1_20261226T070312162760Z
+k4_case-wkdu_r1_20261226T070312162760Z: trace confirmed on cloud Future AGI
+10:06:32 trace host answers 302 over verified TLS
+k3b_case-rbyo_r1: completed NOT_PROVEN in 19.11s (2 model calls, 2 HTTP requests) runs/stageB/pilot2/batch/k3b_case-rbyo_r1_20261226T070632394076Z
+k3b_case-rbyo_r1_20261226T070632394076Z: trace confirmed on cloud Future AGI
+10:06:57 trace host answers 302 over verified TLS
+k4_case-rbyo_r1: completed NOT_PROVEN in 78.15s (12 model calls, 12 HTTP requests) runs/stageB/pilot2/batch/k4_case-rbyo_r1_20261226T070657481760Z
+k4_case-rbyo_r1_20261226T070657481760Z: trace confirmed on cloud Future AGI
+10:08:24 trace host answers 302 over verified TLS
+k3b_case-nfgi_r1: completed NOT_PROVEN in 18.43s (2 model calls, 2 HTTP requests) runs/stageB/pilot2/batch/k3b_case-nfgi_r1_20261226T070823422253Z
+k3b_case-nfgi_r1_20261226T070823422253Z: trace confirmed on cloud Future AGI
+10:08:44 trace host answers 302 over verified TLS
+k4_case-nfgi_r1: completed MISCONFIGURATION in 35.21s (6 model calls, 6 HTTP requests) runs/stageB/pilot2/batch/k4_case-nfgi_r1_20261226T070844021813Z
+k4_case-nfgi_r1_20261226T070844021813Z: trace confirmed on cloud Future AGI
+0 runs without a result
