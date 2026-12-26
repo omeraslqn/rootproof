@@ -4,7 +4,7 @@ A customer says "it is broken". Is it a software bug, a wrong setting, or both? 
 
 Verdicts: `SOFTWARE_BUG`, `MISCONFIGURATION`, `TWO_CAUSES`, `NOT_PROVEN`.
 
-**Status: technical trial, 23 December 2026. The agent missed its main target: 6 of 15 right verdicts, 12 needed.** The gate let no wrong definite verdict through, but it also turned back right ones. A fixed playbook without a model got 15 of 15, but it was written from the same five cases. There is no user interface.
+**Status, 26 December 2026.** On eight held-out worlds, the product (playbook first, then an investigating agent) beat the playbook alone by the threshold fixed in advance, but only just: 18 against 9 right of 24, with 0 wrong firm verdicts reaching the user in 72 finished runs. **It was not shown to be better than a short arm that runs no experiments** (18 against 16; threshold missed), and it cost far more. An earlier trial on five other worlds missed its target. There is no user interface yet.
 
 ## How it works
 
@@ -18,7 +18,7 @@ The test application is [Vikunja](https://github.com/go-vikunja/vikunja) 2.3.0 (
 
 **Five tools** (`src/toolbox/`): `read_state`, `check_symptom`, `try_actions`, `try_version_or_restart`, `propose_verdict`.
 
-**Four arms** (`src/arms/`):
+**Four arms of the first trial, stage 4** (`src/arms/`; the arms of stage B are under Results):
 
 | Arm | What it is | Experiments | Proposals | Model calls | Gate |
 |---|---|---|---|---|---|
@@ -28,6 +28,43 @@ The test application is [Vikunja](https://github.com/go-vikunja/vikunja) 2.3.0 (
 | K4 | agent | up to 10 | 2 | up to 25 | yes |
 
 ## Results
+
+### Stage B: eight held-out worlds (26 December 2026)
+
+Rules, thresholds, worlds and answers were frozen before the run (tag `dondurma-2`, `docs/ASAMA_B_PROTOKOL.md`). Every arm starts with the same playbook run and passes the same gate. If the playbook reaches no accepted firm verdict, the model stage takes over; that happened in 21 of 24 slots. Model: `gemini-3.5-flash-lite`, medium reasoning effort.
+
+| Right verdicts | T: playbook only | U: playbook, then agent | C: playbook, then short arm without experiments |
+|---|---|---|---|
+| **All worlds, of 24** | 9 | **18** | 16 |
+| Worlds with a firm answer, of 18 | 3 | **12** | 10 |
+| Worlds whose answer is `NOT_PROVEN`, of 6 | 6 | 6 | 6 |
+| Wrong firm verdicts that reached the user | 0 | 0 | 0 |
+| HTTP requests | 0 | 314 | 44 |
+| Tokens | 0 | 6,673,677 | 470,521 |
+
+| Claim, threshold fixed in advance | Needed | Measured | |
+|---|---|---|---|
+| The model stage adds value to the playbook (U against T, firm worlds) | 8 more right runs, and 2 or more ahead in 3 worlds | 9 runs, exactly 3 worlds | **met, just barely** |
+| Investigating beats the short arm (U against C, firm worlds) | 4 more right runs, and 2 or more ahead in 2 worlds | 2 runs, 1 world | **missed** |
+
+The gate accepted 0 of 30 planted fake remedies. It stopped wrong firm claims in 12 runs of C and 1 of U. All 43 runs that called the model (42 finished and the one that was repeated) have a trace on **Future AGI Cloud**, read back through its API.
+
+How to read this:
+- **We do not claim that the agent beats the short arm.** U used about 7 times the requests and 14 times the tokens of C for 2 more right runs.
+- C lost four runs with the right verdict and value because one field was missing from its request body. With that field it might have passed U (an estimate, not run).
+- **We do not claim that it finds the root cause.** Two of U's right verdicts came with a wrong or missing explanation. The protocol counts the verdict and a working remedy, not the explanation. Had it counted the cause, U against T would have missed its threshold too.
+- In the worlds outside the playbook, always answering "upgrade" would score 6 (calculated, not run).
+- The eight worlds rest on seven root causes, and repeats are not independent. No statistical or general claim is made.
+- `TWO_CAUSES` was not tested here.
+- The tools were improved after the first two of three pilots on old worlds, which helped only U. U's proposals are also filled in from its own records, while C writes everything out each time.
+- One run of C was repeated after a failed gate measurement that its own rival remedy had caused. It did not change the result.
+- The gate is not proven safe in general. A real gap was found and closed the day before this run (`docs/denetim/kapi_genel_bosluk.md`).
+
+Raw records: `runs/stageB/main/`. Independent recount: `runs/audit_stageB/count.txt`. Report and audit (in Turkish): `docs/SONUC_ASAMA_B.md`, `docs/denetim/asamaB_sonuc.md`.
+
+### Stage 4: the first trial, five worlds (23 December 2026)
+
+**The agent (K4) missed its target: 6 of 15 right, 12 needed.** This result stands on its own and is not combined with stage B.
 
 Five worlds x 3 repeats per arm. These are not 15 independent samples, so no statistical claim is made. Model: `gemini-3.5-flash-lite`, medium reasoning effort. Code and prompts were frozen at commit `df6657c` (tag `dondurma-1`).
 
@@ -72,7 +109,7 @@ Used on an Apple silicon Mac with Python 3.12. These steps have not been repeate
 
 3. **Keys.** Copy `.env.example` to `.env` and fill it in. Never commit `.env`. Use a Gemini project without billing.
 
-4. **Local Future AGI** (needed for K2 to K4 unless you pass `--no-trace-server`). The trial used [future-agi](https://github.com/future-agi/future-agi) v1.68.1, commit `9b929de6662a18e31ef9a0fb05af34a67864f4fa`, installed with `./bin/install --no-telemetry`. Its compose file opens ports 3000, 8000 and 8090 on all interfaces; bind them to 127.0.0.1 with a compose override before the first start. Create an account and keys at http://localhost:3000, then set:
+4. **Future AGI** (needed for arms with a model unless you pass `--no-trace-server`). For Future AGI Cloud, as in stage B, leave `FI_BASE_URL` and `FI_TRACES_URL` empty and use cloud keys. For a local install, as in stage 4: the trial used [future-agi](https://github.com/future-agi/future-agi) v1.68.1, commit `9b929de6662a18e31ef9a0fb05af34a67864f4fa`, installed with `./bin/install --no-telemetry`. Its compose file opens ports 3000, 8000 and 8090 on all interfaces; bind them to 127.0.0.1 with a compose override before the first start. Create an account and keys at http://localhost:3000, then set:
 
    ```
    FI_BASE_URL=http://localhost:8000
@@ -87,27 +124,32 @@ From the repository root:
 # Playbook only: no model, no keys
 PYTHONPATH=src .venv/bin/python -m runner run --arms k1 --repeats 1 --out runs/my_k1
 
-# All four arms, then the fake remedies and the score
-PYTHONPATH=src .venv/bin/python -m runner run --out runs/my_batch
+# The four arms of stage 4 (router off, as in that trial), then the fake remedies and the score
+PYTHONPATH=src .venv/bin/python -m runner run --router off --out runs/my_batch
 PYTHONPATH=src .venv/bin/python -m scorer fakes runs/my_batch
 PYTHONPATH=src .venv/bin/python -m scorer score runs/my_batch
+
+# The arms and worlds of stage B (T = k1, U = k4, C = k3b)
+PYTHONPATH=src .venv/bin/python -m runner run --worlds heldout --arms k1 k3b k4 --out runs/my_heldout
 
 # Requests counted today, and the tests
 PYTHONPATH=src .venv/bin/python -m runner quota --status
 .venv/bin/python -m pytest
 ```
 
-The same `run` command continues a batch stopped by the quota and skips finished runs. Runs that ended in a crash or a model service failure are repeated, once, only with `--retry-failed`. The runner stops before 480 model requests a day; check this against your own free quota. The full test suite needs the Vikunja binaries and took about 17 minutes in three parts before the freeze (`runs/stage3/tests/freeze_2106_*.txt`).
+The same `run` command continues a batch stopped by the quota and skips finished runs. Runs that ended in a crash or a model service failure are repeated, once, only with `--retry-failed`. The runner stops before 480 model requests a day; check this against your own free quota. The full test suite needs the Vikunja binaries; 993 tests passed on the code of stage B, in about 13 minutes (`runs/stageB/tests/full_*_20261226T081707Z.txt`).
 
 ## Limits
 
-- Everything was measured through the API, nothing in a browser. The traces have not yet been confirmed by eye in the Future AGI interface.
-- The bugs are real ([#2672](https://github.com/go-vikunja/vikunja/issues/2672), [#2725](https://github.com/go-vikunja/vikunja/issues/2725), [#3181](https://github.com/go-vikunja/vikunja/issues/3181)); the misconfiguration sides are invented. Customer sentences are our shortened versions. The original #2672 and #3181 reports contain details that tell the cases apart.
-- The three bug reports are public, so the model may know them from training. K2 answered `SOFTWARE_BUG` in 6 of 6 runs of the two bug worlds without testing anything. Whether it knew them was not measured. The same applies to the agent that wrote K1.
-- The two-cause world is our own combination, and its verdict depends on the customer expecting a task prefix. The project in the original #2725 report already had an identifier.
+- Everything was measured through the API, nothing in a browser.
+- The bugs of stage 4 are real ([#2672](https://github.com/go-vikunja/vikunja/issues/2672), [#2725](https://github.com/go-vikunja/vikunja/issues/2725), [#3181](https://github.com/go-vikunja/vikunja/issues/3181)); the misconfiguration sides are invented. Customer sentences are our shortened versions. The original #2672 and #3181 reports contain details that tell the cases apart.
+- All the bug reports are public, so the model may know them from training, in both stages. In stage 4, K2 answered `SOFTWARE_BUG` in 6 of 6 runs of the two bug worlds without testing anything. Whether it knew them was not measured. The same applies to the agent that wrote K1.
+- The two-cause world of stage 4 is our own combination, and its verdict depends on the customer expecting a task prefix. The project in the original #2725 report already had an identifier.
 - Each world has a hand-written measurement (`probe`) that the gate relies on. A new kind of complaint needs a new one.
+- The gate can also reject a correct remedy. In stage B, U lost four and C five runs in which they had proposed the right verdict and remedy; U's four failed on its own hypothesis record, not on a measurement.
+- In the pilots and in stage B, some of the model's draft replies said that a change had been made when nobody had made it. These drafts are recorded but not sent; the reply to the customer is written by code.
 - The gate does not compare subscriptions, shares, avatars, reactions, teams or attachment contents.
 - All arms get the same short API notes, which narrow the topic. One prompt rule, about the time of day, came from a test world.
-- Two pilots ran on test worlds before the freeze, and code changed after each. A short unscored K4 probe also ran on a test world (`runs/probe_k4/`). See `docs/pilot.md`.
+- Two pilots ran on test worlds before the freeze of stage 4, and code changed after each. A short unscored K4 probe also ran on a test world (`runs/probe_k4/`). See `docs/pilot.md`.
 
-Decision report, plan and audits (in Turkish): `docs/KARAR_24_ARALIK.md`, `docs/PLAN.md`, `docs/denetim/`.
+Stage 4 report, plan and audits (in Turkish): `docs/KARAR_24_ARALIK.md`, `docs/PLAN.md`, `docs/denetim/`.

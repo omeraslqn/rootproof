@@ -123,3 +123,53 @@ Bulut izlerinin şu anki durumu ve arayüzdeki görünüşü; ara kontrollerin o
 ## 9. Yapılması gereken
 1. `runs/stageB/main/closed.json`, `runs/stageB/main/scores/`, `runs/audit_stageB/` ve bu dosya commit edilmeli.
 2. Altyapı hatasının nedeni raporda bölüm 4'teki gibi yazılmalı.
+
+---
+
+# Metin denetimi: `SONUC_ASAMA_B.md`, `README.md`, `DURUM.md` (26 Aralık 2026, commit edilmemiş hâl, taban `a2717df`)
+
+**Sonuç: KALDI, üç düzeltme.** Sonuç sayıları ve iddialar doğru; Ü - T dar farkla izinli, Ü - C'nin tutmadığı açıkça yazılmış. Hatalar bir komutta, bir yanlış kusur anlatımında ve pilot sayısında. Metinlere dokunmadım. Aksi yazılmadıkça ÇALIŞTIRILDI.
+
+## Zorunlu
+**M1. README, "Run": Aşama 4 komutları yazıldığı gibi çalışmıyor.** Yönlendirici artık varsayılan olarak açık. Temiz kopyada denedim: varsayılanla açılan grupta `scorer score` "a stage B batch is scored with `protocol`" deyip çıkış 2 veriyor. Üstelik yönlendirici açıkken tablo eski dünyaları çözdüğü için K4'ün modeli hiç başlamaz (OKUNDU, `batch.py`). `--router off` ile `score` çıkış 0, sahte çareler 6/6 ret. Doğru satırlar:
+```
+# The four arms of stage 4 (router off, as in that trial), then the fake remedies and the score
+PYTHONPATH=src .venv/bin/python -m runner run --router off --out runs/my_batch
+```
+
+**M2. "Müşteri yanıtı yapılmamış işi yapılmış gibi anlatıyor" yanlış; bu metin müşteriye gitmiyor.** "We have updated…" yalnız modelin `unverified_draft_reply` taslağındadır. Gönderilen yanıtı kod yazar (`written_by: code`): pilot 3'te 10, ana koşuda 66 yanıtın hiçbirinde bu kalıp yok; taslaklarda 3 ve 13 kez var. Düzeltilmiş cümleler:
+- README, Limits: "In the pilots and in stage B, some of the model's draft replies said that a change had been made when nobody had made it. These drafts are recorded but not sent; the reply to the customer is written by code."
+- SONUC bölüm 4: "**Modelin yanıt taslağı kusurlu.** Bazı taslaklar yapılmamış işlemi "yaptık" diye anlattı. Taslak kaydedilir, gönderilmez; müşteriye giden yanıtı kod yazar."
+- DURUM, Sıradaki işler 2, ilk madde: "Modelin yanıt taslağı (gönderilmiyor) yapılmamış işlemi "We have updated…" diye anlatabiliyor; arayüzde müşteri yanıtı gibi gösterilmesin."
+
+**M3. Araçlar üç pilottan sonra değil, ilk iki pilottan sonra düzeltildi.** Üçüncü pilot donacak kodla koşuldu ve bulguları düzeltilmedi (`e4a3d98` = `dondurma-2` kodu).
+- README: "The tools were improved after the first two of three pilots on old worlds, which helped only U."
+- SONUC bölüm 4: "Araçlar eski dünyalardaki üç pilotun ilk ikisinden sonra düzeltildi; bu yalnız Ü'yü iyileştirdi."
+
+## Küçük (şart değil)
+- Protokol bölüm 5, "hep 2.4.0" puanının her tabloda yanında yazılmasını ister. İki belgede de var, ama tablonun altında değil; SONUC bölüm 2 tablosunun altına bir satır yeter.
+- README, `my_heldout` grubunun nasıl sayılacağını söylemiyor (`scorer protocol ... --truth src/scorer/heldout_truth.json`; grubu kapatır).
+- SONUC bölüm 4 "günlük toplam istek" diyor; puanlayıcı denetiminin istediği ifade daha geniş: grup başına istek, iz ve süre görülebiliyordu.
+- DURUM'daki "henüz denetlenmedi" cümlesi bu denetimden sonra güncellenmeli.
+
+## Kontrol edilenler
+| Konu | Sonuç |
+|---|---|
+| Sonuç, istek, token, eşik, kapı ve iz sayıları (üç belge) | Kayıtla aynı; alt kırılımlar (3/3/3, 0/5/2, 0/4/5) ve 43 = 42 + 1 doğru |
+| İddialar | Ü - T "kıl payı", Ü - C "gösterilemedi"; kök neden, genel kapı sözü, İKİ NEDEN, yüzde: hepsi reddedilmiş |
+| Sınırlar | Gizlenen yok; `view_kind` kaybı, yanlış açıklamalar, yinelenen yuva, betik düzeltmesi yazılı |
+| İzler | Aşama 4 **yerel**, Aşama B **Cloud**; üç belgede de karışmamış |
+| Temiz kopyada komutlar (`.env` yok, model yok) | `k1` koşusu 5/5, çıkış 0; `heldout` komutu anahtar eksik deyip duruyor, planı 24 + 24 + 24; `quota` çalışıyor; 993 test toplanıyor |
+| Kurulum | İki zip'in SHA-256'sı tabloyla aynı; `uv venv` ve paket listesi çevrimdışı deneme kurulumunda çözülüyor; `.env.example` ile Cloud / yerel anlatımı aynı |
+| Kişisel veri | E-posta, hesap kimliği, kullanıcı yolu, anahtar yok. Tek dünya kimliği SONUC'ta bir kayıt yolunda; gerekli ve tarafsız |
+| Anılan dosya yolları | Hepsi var |
+
+**Doğrulanmadı:** indirme bağlantıları (ağa çıkılmadı, yerel zip'lerle karşılaştırıldı); paketlerin gerçek kurulumu; modelli komutlar; yerel Future AGI kurulumu; 13 dakikalık tam test (kayıttan OKUNDU).
+
+## Yeniden kontrol (26 Aralık 2026, commit edilmemiş hâl)
+
+**Sonuç: GEÇTİ.** Yalnız üç düzeltmeye bakıldı (ÇALIŞTIRILDI).
+- **M1 kapandı.** Temiz kopyada, `.env` ve model yokken: README'deki komut anahtar eksik deyip duruyor (beklenen). Aynı komut `--arms k1` ile 15/15 koştu, sahte çareler 6/6 ret, `scorer score` çıkış 0. Modelli üç kol denenmedi.
+- **M2 kapandı.** Üç belgede de metnin gönderilmeyen taslak olduğu yazıyor; eski ifade kalmamış.
+- **M3 kapandı.** README ve SONUC "ilk iki pilot" diyor; DURUM'da bu ifade zaten yoktu.
+- **Başka değişiklik:** önceki denetimde okuduğum metinlerle karşılaştırdım. README ve SONUC'ta yok. DURUM'da iki durum satırı daha güncellenmiş: izlerin dışa aktarımı ve DNS'in otomatiğe dönmesi. İkisi de sonuç sayısı veya iddia içermiyor; doğruluklarını kontrol etmedim.
