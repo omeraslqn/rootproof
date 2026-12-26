@@ -25,6 +25,8 @@ from runner.batch import RESERVE_MARGIN, ROOT, attempts, read_events
 from runner.policy import POLICIES
 from runner.quota import DAILY_STOP, QuotaLedger
 
+from vikunja_env.env import missing
+
 from .view import BROKE_OFF, build, verdict_name
 from .worker import ask_to_stop
 
@@ -206,6 +208,9 @@ class App:
         if ended.get("state") == "stopped":
             return {"kind": "no_result", "name": "Stopped", "detail": None, "text":
                     f"{ended['message']} The run was not finished, so there is no verdict and no reply."}
+        if ended.get("state") == "refused":
+            return {"kind": "no_result", "name": "Not started", "text": "Something this run needs is missing.",
+                    "detail": ended["message"]}
         return outcome or {"kind": "no_result", "name": "No result", "text": BROKE_OFF,
                            "detail": ended.get("message") or "The run left no outcome. Its log is in its folder."}
 
@@ -222,6 +227,8 @@ class App:
     def start(self, case: Any, mode: Any) -> str:
         if not isinstance(case, str) or case not in self.worlds or mode not in MODES:
             raise Problem(400, "Unknown case or mode.")
+        if why := missing():
+            raise Problem(409, why)
         with self._lock:
             if self.busy():
                 raise Problem(409, "Another run is still going. Only one runs at a time.")

@@ -62,10 +62,29 @@ Küçük noktalar: model beklenirken süre yazıyor; uzun hata metni başlığa 
 
 Durdurma tarayıcıda da denendi: `runs/ui/live/ui-20261226T131138Z-case-dmfo/`.
 
+## 4. tur: temiz klon bulguları (26 Aralık)
+Gemini çağrısı yok. Aksi yazılmadıkça ÇALIŞTIRILDI.
+- **Kota sayacı:** canlı dosya artık `state/quota/gemini-3.5-flash-lite.jsonl`; git yok sayar. Eski dosya `runs/stage3/quota/` içinde kanıt olarak durur ve artık yazılmaz. Bu Mac'te sayaç kilit altında bire bir kopyalandı (SHA-256 aynı); `quota --status`: 459 kullanıldı. Klonda aynı komut 0 gösterdi. **`state/` silinirse o günün sayısı kaybolur;** o zaman `runner quota --console-count N` ile konsoldaki sayı girilir.
+- **Vikunja yoksa:** `runner` ve sayfa tek cümle söyler ve `sh scripts/get_vikunja.sh` komutunu verir. Betik eldeki resmî zip'lerle denendi; bozuk zip reddedildi. İnternetten indirme yeniden denenmedi.
+- Modelsiz komut satırı koşusu artık `.env` okumaz.
+- **Konsol:** modelsiz koşu sonunda hükümleri ve `result.json` yolunu yazar. Modelli kol veya held-out dünya içeren klasörde konsol kör kalır.
+- Dolu port ve eksik anahtar da tek cümledir.
+- Klonda denenen: Vikunja'sız ret, sonra beş vakalık playbook koşusu, 50 sn, 5/5. Klon silindi.
+- **Mutlak yollar:** kod, betik ve yaşayan belgelerde göreli yapıldı. `full_offline.sb` `.env` yolunu artık `full_run.sh`'den alır; eskiden başka bir klonda `.env` yasağı çalışmazdı.
+- **Ham kayıtlarda kalan** (dokunulmadı; `git grep`): kullanıcının ev yolu `runs/` altında, git'teki 192 dosyada: 65 .txt, 60 .py, 30 .jsonl, 24 .json, 7 .sh, 5 .log, 1 .sb. Kullanıcı adı 203 dosyada. Bu turun yeni test günlükleri sayıma girmedi; onlarda da yol olabilir. En çok: `audit_stage3` 47, `stageB` 33, `yeni_dunyalar` 32, `stage1` 25.
+- **Lisans:** README'ye bölüm eklendi: kodumuz MIT; Vikunja AGPL-3.0 (resmî zip'teki `LICENSE`), biz dağıtmıyoruz.
+
+### Kalınan yer (26 Aralık, 17.45; <private note removed> durduruldu)
+- **Sayaç taşıması TAMAM, geri alınmadı.** Canlı: `state/quota/gemini-3.5-flash-lite.jsonl`, 459 kullanıldı, 0 ayrılmış. Eski dosyayla bire bir aynı. `state/` silinmemeli, `git clean -x` çalıştırılmamalı. Gün 27 Aralık 11.00'de sıfırlanır.
+- **Son kodla tam takım BİTMEDİ.** `full_*_20261226T143504Z.txt`: c 571 geçti; a yarıda elle durduruldu; b hiç başlamadı.
+- Ondan önceki tam koşu (`full_summary_20261226T142007Z.txt`): c 571 geçti; b 147 geçti; a 325 geçti, **2 kaldı** (`test_without_vikunja_one_sentence_is_said`). Neden: modelsiz komut yalıtımda `.env` okuyordu. `runner/__main__.py` `_run` düzeltildi; bu testler yalnız yalıtım dışında geçti.
+- Kod tutarlı durumda, commit yok, çalışan süreç yok.
+- **Devam:** (1) `zsh runs/stageB/tests/full_run.sh`, yaklaşık 15 dk, model çağrısı yok. (2) Geçerse sonucu ve günlük adını buraya ve README "Run" bölümündeki test cümlesine yaz. (3) `.venv/bin/python -m pytest tests -k leak`: belgeler değişti, yeniden koşulmadı. (4) Bağımsız denetim.
+
 ## Eksikler
 1. **Serbest metin şikâyet yok.** 13 hazır vaka var; kapı her vakada elle yazılmış ölçüm ister. Sayfa bunu söylüyor.
 2. Ajanlı canlı koşu yeni tasarımla gerçek modelle denenmedi (kota).
 3. İz için bağlantı yok, yalnız kimlik ve durum var; pano adresinin biçimi doğrulanmadı.
-4. Yabancı süreçlere dokunulmadığı bir deneme kopyasıyla görüldü (kayıt tutulmadı). Onayda ad doğrulanmaz, "geri çevir" düğmesi yok.
+4. Onayda ad doğrulanmaz, "geri çevir" düğmesi yok.
 5. `worker.py` ile motor aynı anda SIGKILL alırsa kopyaları kapatacak kimse kalmaz; denetçi denedi: 2 denemenin 2'sinde kopya açık kaldı (docs/denetim/arayuz.md), bilinen sınır.
-6. 3. turun bağımsız denetimi yapılmadı.
+6. 4. turun bağımsız denetimi yapılmadı.

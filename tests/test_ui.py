@@ -436,6 +436,30 @@ def test_a_trace_is_called_sent_only_if_the_server_took_it(app, temp, mode):
     assert trace["accepted"] == (trace["spans"] if mode == "trace-taken" else 0)
 
 
+def test_without_vikunja_the_page_says_what_to_do(app, monkeypatch, tmp_path):
+    monkeypatch.setattr("vikunja_env.env.VENDOR", tmp_path / "none")
+    with pytest.raises(Problem, match="sh scripts/get_vikunja.sh"):
+        app.start("case-dmfo", "playbook")
+    assert not list(app.live.iterdir())
+
+
+def test_a_run_that_lacks_a_key_is_not_called_broken(app):
+    folder = app.live / "ui-20260101T000000Z-case-abzg"
+    folder.mkdir()
+    (folder / "request.json").write_text(json.dumps(
+        {"case_id": "case-abzg", "mode": "full", "started": "2026-01-01T00:00:00+00:00"}))
+    (folder / "worker.json").write_text('{"state": "refused", "message": "GEMINI_API_KEY is missing in .env"}')
+    outcome = app.run(folder.name)["outcome"]
+    assert outcome["name"] == "Not started" and "GEMINI_API_KEY" in outcome["detail"]
+
+
+def test_a_taken_port_is_one_sentence(web):
+    port = web.address[1]
+    done = subprocess.run([sys.executable, "-m", "ui", "--port", str(port)], cwd=ROOT, text=True,
+                          capture_output=True, env={**os.environ, "PYTHONPATH": "src"}, timeout=60)
+    assert done.returncode == 1 and "--port" in done.stderr and "Traceback" not in done.stderr
+
+
 def test_a_playbook_run_does_not_read_the_keys():
     code = "import ui.engine as e; e._environment = None; e.run_batch = lambda *a: True; " \
            "print(e.work('case-dmfo', 'playbook', e.Path('unused')))"

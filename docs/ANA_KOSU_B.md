@@ -13,7 +13,7 @@ Kollar: T = `k1`, Ü = `k4`, C = `k3b`. Yönlendirici varsayılan olarak açıkt
 Mac prize takılı, kapak açık. Aynı anda başka Gemini işi veya ikinci koşucu yok.
 
 ```zsh
-cd /Users/user/devpost
+cd "$(git rev-parse --show-toplevel)"   # depo klasörü
 B=runs/stageB/main; T=src/scorer/heldout_truth.json; R=runs/stageB/rulings.json; L=runs/stageB/main_logs
 ARGS=(--out $B --worlds heldout --arms k1 k3b k4)
 mkdir -p $L

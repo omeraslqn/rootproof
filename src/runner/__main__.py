@@ -15,6 +15,8 @@
 `probe-k4` runs K4 with very few calls, to see its last turns. Neither is a result,
 and neither may use the folder of a batch.
 
+The console names verdicts only if no arm uses a model and the worlds are the known ones;
+a comparison stays blind until its batch is closed.
 With the router on (the default of `run`), k1 goes first for every case and repeat, once
 for all arms. k3b and k4 start only if the gate accepted no definite verdict of it, and
 they are not told. --router off starts them directly, for a pilot on known worlds.
@@ -46,6 +48,7 @@ from llm.tracing import trace_target
 from toolbox import tool_definitions
 from toolbox.leakscan import ROOT
 from toolbox.parsing import read_arguments
+from vikunja_env.env import missing
 
 from .batch import (
     RESERVE_MARGIN, Refused, Settings, Slot, attempts, blind_labels, blind_skip, check_trace,
@@ -57,7 +60,8 @@ from .policy import PLAYBOOK, POLICIES, ROUTED
 from .quota import DAILY_STOP, DailyLimit, QuotaLedger, quota_day
 
 CAFFEINATE = "/usr/bin/caffeinate"
-LEDGER = ROOT / "runs" / "stage3" / "quota" / f"{GEMINI_MODEL}.jsonl"
+# Not in git: a clone starts at 0. The count up to 26 December 2026 is in runs/stage3/quota/.
+LEDGER = ROOT / "state" / "quota" / f"{GEMINI_MODEL}.jsonl"
 
 PROBE = ("This is a test of the tool format. Call try_actions once: one API action, POST /labels "
          "with the body {\"title\": \"sample\"}, no hypotheses, no predictions, no reads.")
@@ -86,6 +90,8 @@ def _environment() -> dict:
 def _settings(out: Path, env: dict, uses_model: bool) -> Settings:
     from gate import CodeGate
 
+    if why := missing():
+        raise Refused(why)
     settings = Settings(out, lambda lab, record: CodeGate(lab, record, workers=3))
     settings.model = {"provider": "gemini", "name": GEMINI_MODEL,
                       "reasoning_effort": DEFAULT_REASONING_EFFORT}
@@ -116,8 +122,10 @@ def awake() -> Iterator[None]:
 
 
 def _run(args, worlds) -> int:
-    env, arms = _environment(), {name: load_arm(name) for name in args.arms}
-    settings = _settings(args.out, env, any(POLICIES[a].llm_calls for a in arms))
+    arms = {name: load_arm(name) for name in args.arms}
+    uses_model = any(POLICIES[a].llm_calls for a in arms)
+    env = _environment() if uses_model else {}  # no keys are read without need
+    settings = _settings(args.out, env, uses_model)
     settings.router = args.router == "on"
     if settings.make_client:
         if env.get("FI_API_KEY") and env.get("FI_SECRET_KEY"):
@@ -136,11 +144,22 @@ def _run(args, worlds) -> int:
             f"\n  {labels[s]}: {blind_skip(known.get(s, []), False)}" for s in undone))
         print(f"{len(_unconfirmed(known))} traces not confirmed; look again with `runner traces`")
         print(f"HTTP requests to the model today: {QuotaLedger(LEDGER).used_today()}")
+        cases = {*worlds, *(s.case_id for s in known)}
+        if not cases & heldout_worlds().keys() and not any(
+                POLICIES[name].llm_calls for name in (*args.arms, *(s.arm for s in known))):
+            _show_verdicts(known)  # nothing here is compared, so nothing has to stay hidden
         return 75 if not quota_left else 1 if undone else 0
     print(f"{len(undone)} runs without a result" + "".join(
         f"\n  {s}: {why_skip(known.get(s, []), False) or 'run the same command again'}"
         for s in undone))
     return 75 if not quota_left else 1 if undone else 0
+
+
+def _show_verdicts(known) -> None:
+    for slot, runs in known.items():
+        for run in runs:
+            if run["status"] == "completed":
+                print(f"  {slot}: {run['end']['verdict']}, reply and details in {run['folder']}/result.json")
 
 
 def _probe_k4(args) -> int:

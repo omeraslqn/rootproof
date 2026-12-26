@@ -9,6 +9,7 @@ import atexit
 import hashlib
 import json
 import os
+import platform
 import secrets
 import shutil
 import signal
@@ -87,6 +88,17 @@ def binary(version: str) -> Path:
     if version not in VERSIONS:
         raise VikunjaError("unknown version %r" % version)
     return VENDOR / ("vikunja-" + version) / ("vikunja-v%s-darwin-10.15-arm64" % version)
+
+
+def missing() -> Optional[str]:
+    """Why no copy can run on this computer, in one sentence for a person, or None."""
+    if (platform.system(), platform.machine()) != ("Darwin", "arm64"):
+        return "Live runs need an Apple silicon Mac; the recorded runs can be viewed without one."
+    absent = [v for v in VERSIONS if not binary(v).exists()]
+    if absent:
+        return ("Vikunja %s was not found: run `sh scripts/get_vikunja.sh` in the repository folder, "
+                "then try again." % " and ".join(absent))
+    return None
 
 
 def tree_hash(root: Path) -> str:

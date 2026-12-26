@@ -4,7 +4,7 @@ A customer says "it is broken". Is it a software bug, a wrong setting, or both? 
 
 Verdicts: `SOFTWARE_BUG`, `MISCONFIGURATION`, `TWO_CAUSES`, `NOT_PROVEN`.
 
-**Status, 26 December 2026.** On eight held-out worlds, the product (playbook first, then an investigating agent) beat the playbook alone by the threshold fixed in advance, but only just: 18 against 9 right of 24, with 0 wrong firm verdicts reaching the user in 72 finished runs. **It was not shown to be better than a short arm that runs no experiments** (18 against 16; threshold missed), and it cost far more. An earlier trial on five other worlds missed its target. A local page shows the runs: `PYTHONPATH=src .venv/bin/python -m ui`, then http://127.0.0.1:8765.
+**Status, 26 December 2026.** On eight held-out worlds, the product (playbook first, then an investigating agent) beat the playbook alone by the threshold fixed in advance, but only just: 18 against 9 right of 24, with 0 wrong firm verdicts reaching the user in 72 finished runs. **It was not shown to be better than a short arm that runs no experiments** (18 against 16; threshold missed), and it cost far more. An earlier trial on five other worlds missed its target. A local page shows the runs, live and recorded (see Setup).
 
 ## How it works
 
@@ -91,7 +91,13 @@ How to read this:
 
 ## Setup
 
-Used on an Apple silicon Mac with Python 3.12. These steps have not been repeated on a clean machine. You also need `clang` (for the fixed test clock) and, for traces, Docker.
+**Requirements.** Live runs and tests need an **Apple silicon Mac**. Linux and Intel Macs are not supported: the runner uses the macOS arm64 builds of Vikunja and a macOS-only test clock. You need `git`, [`uv`](https://docs.astral.sh/uv/) and the Xcode command line tools (`xcode-select --install`). Docker is needed only for a local Future AGI install.
+
+**Size.** The clone takes about 1.4 GB on disk, almost all of it raw evidence in `runs/`; the download is about 55 MB. Vikunja adds a 90 MB download and about 200 MB on disk.
+
+**Quickest look: no keys, no Vikunja.** After step 1, run `PYTHONPATH=src .venv/bin/python -m ui`, open http://127.0.0.1:8765, pick a case and choose "Replay recording". If the port is taken, add `--port 8791`.
+
+The steps were repeated on 26 December 2026 in a fresh clone with an empty home folder, on the Mac used for development, where `uv`, Python 3.12 and `clang` were already installed. Steps 3 and 4 were not part of that check.
 
 1. **Python packages**, in the versions that were used:
 
@@ -100,7 +106,12 @@ Used on an Apple silicon Mac with Python 3.12. These steps have not been repeate
    uv pip install -r runs/stage0/pip_freeze.txt
    ```
 
-2. **Vikunja.** Download both zips, check the SHA-256, and unpack them into `vendor/vikunja-2.3.0/` and `vendor/vikunja-2.4.0/`. `vendor/` is not in git.
+2. **Vikunja**, both versions. The script downloads the official releases, checks the SHA-256 and unpacks them into `vendor/`, which is not in git:
+
+   ```bash
+   sh scripts/get_vikunja.sh
+   ```
+
 
    | Release file | SHA-256 |
    |---|---|
@@ -121,7 +132,7 @@ Used on an Apple silicon Mac with Python 3.12. These steps have not been repeate
 From the repository root:
 
 ```bash
-# Playbook only: no model, no keys
+# Playbook only: no model, no keys, about a minute. The verdicts are listed at the end
 PYTHONPATH=src .venv/bin/python -m runner run --arms k1 --repeats 1 --out runs/my_k1
 
 # The four arms of stage 4 (router off, as in that trial), then the fake remedies and the score
@@ -137,7 +148,11 @@ PYTHONPATH=src .venv/bin/python -m runner quota --status
 .venv/bin/python -m pytest
 ```
 
-The same `run` command continues a batch stopped by the quota and skips finished runs. Runs that ended in a crash or a model service failure are repeated, once, only with `--retry-failed`. The runner stops before 480 model requests a day; check this against your own free quota. The full test suite needs the Vikunja binaries; 993 tests passed on the code of stage B, in about 13 minutes (`runs/stageB/tests/full_*_20261226T081707Z.txt`).
+The same `run` command continues a batch stopped by the quota and skips finished runs. Runs that ended in a crash or a model service failure are repeated, once, only with `--retry-failed`. A comparison of arms does not show verdicts in the console, so that nobody can steer it; they are in each run's `result.json`.
+
+In the page, "Playbook only" and the recordings need no keys; "Playbook, then the agent" needs a Gemini key and Future AGI keys.
+
+The runner stops before 480 model requests a day; check this against your own free quota. The counter is `state/quota/`, on your computer only, and starts at 0. The author's counter up to 26 December 2026 is kept as evidence in `runs/stage3/quota/`. The full test suite needs the Vikunja binaries. It takes about 15 minutes in parallel parts (`runs/stageB/tests/full_run.sh`); as one `pytest` command, an earlier version took 26 minutes with one worker. On the code of stage B, 993 tests passed (`runs/stageB/tests/full_*_20261226T081707Z.txt`).
 
 ## Limits
 
@@ -153,3 +168,7 @@ The same `run` command continues a batch stopped by the quota and skips finished
 - Two pilots ran on test worlds before the freeze of stage 4, and code changed after each. A short unscored K4 probe also ran on a test world (`runs/probe_k4/`). See `docs/pilot.md`.
 
 Stage 4 report, plan and audits (in Turkish): `docs/KARAR_24_ARALIK.md`, `docs/PLAN.md`, `docs/denetim/`.
+
+## License
+
+The code of this repository is under the MIT License, see `LICENSE`. Vikunja is a separate program under its own license, the GNU Affero General Public License v3 (the `LICENSE` file in its official releases). We do not distribute it: the setup script downloads it from its official releases.

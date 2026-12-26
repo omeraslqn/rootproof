@@ -170,6 +170,6 @@ Pilot düzeltmeleri (yalnız protokol ve altyapı, denetlenmedi):
 - Testler: `runs/stage3/tests/suite_{a4,b,c}_20261223T073412Z.txt` (bütün takım, üç parça; `suite_a`, `a2`, `a3` test hatası yüzünden kalan eski denemeler). `test_reply` ve bir koşucu testi gerçek kapıyı kullanır; öteki koşucu testlerinde kapı sahte, hepsinde model sahte.
 - Betikli deneme kolu (beş dünya) ve iki sahte çare x 3, o anki kodla: `runs/stage3/check_20261223T065643Z/`. Kolun hükümleri sonuç değildir. Kod o günden beri değişti; puanlayıcı bu sahte çareleri eksik sayar, dondurulan kodla yeniden koşulmalı.
 - Eski, artık kullanılmayan denemeler: `runs/stage3/dummy/`, `runs/stage3/fakes_check/`, `runs/stage3/check_20261223T063956Z/`.
-- Kota sayacı: `runs/stage3/quota/`, ilk gün payı 14.
+- Kota sayacı: 26 Aralık 2026'ya kadar `runs/stage3/quota/`, ilk gün payı 14. Canlı sayaç artık git dışındaki `state/quota/` içinde.
 
 DENENMEDİ: gerçek Gemini çağrısı, araç şemalarının Gemini'de kabulü, Future AGI sunucusunda iz doğrulama.

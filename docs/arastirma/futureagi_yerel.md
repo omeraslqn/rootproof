@@ -24,7 +24,7 @@ Düğme adları arayüz kaynağından okundu; yalnız ilk ekran tarayıcıda gö
 1. http://localhost:3000 aç, **Test flight** seç, **Continue**. Denetim bitince yine **Continue**.
 2. Ad, e-posta, parola ile **Create account**. Kişisel e-posta kabul edilir; hesap yalnız bu makinede.
 3. Sol menüde **Keys**, **Add API Key**, bir ad yaz, **Next**. İki anahtarı da kopyala düğmeleriyle al; yalnız burada görünürler. **Done**.
-4. `/Users/user/devpost/.env` içine (GEMINI satırı kalsın; aynı adlı satır varsa onu değiştir):
+4. Depo klasöründeki `.env` içine (GEMINI satırı kalsın; aynı adlı satır varsa onu değiştir):
 
 ```
 FI_API_KEY=<API key>

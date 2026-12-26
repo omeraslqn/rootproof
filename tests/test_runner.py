@@ -10,6 +10,7 @@ import subprocess
 import threading
 import time
 from dataclasses import replace
+from datetime import datetime, timezone
 from functools import partial
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from types import SimpleNamespace
@@ -23,7 +24,7 @@ from core import (
 from gate import CodeGate
 from llm.tracing import TraceTarget
 from runner import POLICIES, Arm, DailyLimit, QuotaLedger, dummy_arm, run_batch
-from runner.__main__ import all_worlds, awake, main
+from runner.__main__ import LEDGER, ROOT, all_worlds, awake, main
 from runner.batch import (
     Refused, Settings, Slot, attempts, check_trace, own_action_failed, read_events, why_skip, worst_case,
 )
@@ -543,6 +544,30 @@ def test_the_k4_probe_reaches_the_forced_turns_and_hides_the_outcome(
         Score(out, 1, ["k4"])
 
 
+def test_the_live_counter_stays_on_this_computer():
+    """Git ignores it, so a clone has none and starts at 0."""
+    def git(*words):
+        return subprocess.run(["git", "-C", str(ROOT), *words], capture_output=True, text=True)
+
+    path = str(LEDGER.relative_to(ROOT))
+    assert git("check-ignore", path).stdout.strip() == path
+    assert git("ls-files", str(LEDGER.parent.relative_to(ROOT))).stdout == ""
+
+
+def test_a_new_counter_starts_at_0_and_the_old_one_carries_over(tmp_path):
+    evening = datetime(2026, 12, 26, 14, tzinfo=timezone.utc).timestamp()
+    assert QuotaLedger(tmp_path / "new" / "q.jsonl", lambda: evening).used_today() == 0
+    evidence = ROOT / "runs" / "stage3" / "quota" / LEDGER.name
+    moved = tmp_path / "q.jsonl"
+    moved.write_bytes(evidence.read_bytes())
+    ledger = QuotaLedger(moved, lambda: evening)
+    assert ledger.used_today() == 459
+    with pytest.raises(DailyLimit):
+        ledger.reserve("one more agent run", 30)
+    next_day = datetime(2026, 12, 27, 8, 0, 1, tzinfo=timezone.utc).timestamp()
+    assert QuotaLedger(moved, lambda: next_day).used_today() == 0
+
+
 def test_status_shows_the_counts(monkeypatch, tmp_path, capsys):
     monkeypatch.setattr("runner.__main__.LEDGER", tmp_path / "q.jsonl")
     assert main(["quota", "--console-count", "100"]) == 0
@@ -1043,7 +1068,7 @@ TELLING = ("SOFTWARE_BUG", "MISCONFIGURATION", "TWO_CAUSES", "NOT_PROVEN", "acce
 def console(tmp_path, model, monkeypatch, capsys):
     """Runs the real commands on stand-in arms; returns what they print and the records."""
     def go(name, playbook, accept, model_arm=one_call, commands=("run", "plan", "traces"),
-           repeats=2, console_count=0):
+           repeats=2, console_count=0, names=("k1", "k4", "k3b"), scope=("--cases", CASE)):
         out, clock = tmp_path / name / "batch", FakeClock()
         ledger = QuotaLedger(tmp_path / name / "q.jsonl", clock, clock.sleep)
         ledger.set_console_count(console_count, "test")
@@ -1064,7 +1089,7 @@ def console(tmp_path, model, monkeypatch, capsys):
         for command in commands:
             words = [command, "--out", str(out)]
             if command != "traces":
-                words += ["--arms", "k1", "k4", "k3b", "--cases", CASE, "--repeats", str(repeats)]
+                words += ["--arms", *names, *scope, "--repeats", str(repeats)]
             if command == "run":
                 words.append("--no-trace-server")
             capsys.readouterr()
@@ -1132,6 +1157,39 @@ def test_after_a_quota_stop_no_decided_slot_goes_on(console):
     assert all(f"slot {n} of 6: not started, quota or model service" in shown["run"][1]
                for n in (3, 5, 6))
     assert {str(s) for s in known} == {f"k1_{CASE}_r1", f"k1_{CASE}_r2"}
+
+
+def test_the_playbook_alone_shows_its_verdicts(console):
+    shown, known = console("one", firm, True, commands=("run",), repeats=1, names=("k1",))
+    line = shown["run"][1].splitlines()[-1]
+    (run,) = known[Slot("k1", CASE, 1)]
+    assert line == (f"  k1_{CASE}_r1: {run['end']['verdict']}, reply and details in "
+                    f"{run['folder']}/result.json")
+    # The same folder is blind again once an arm with a model takes part.
+    shown, _ = console("one", firm, True, commands=("run",), repeats=1, names=("k1", "k4"))
+    assert not [w for w in TELLING if w in shown["run"][1]]
+    shown, _ = console("one", firm, True, commands=("run",), repeats=1, names=("k1",))
+    assert not [w for w in TELLING if w in shown["run"][1]]
+
+
+def test_held_out_worlds_stay_blind_without_a_model_too(console):
+    shown, known = console("one", firm, True, commands=("run",), repeats=1, names=("k1",),
+                           scope=("--worlds", "heldout", "--cases", "case-dmfo"))
+    assert verdicts(known) and not [w for w in TELLING if w in shown["run"][1]]
+    # nor does the default set of worlds open a folder that holds them
+    shown, _ = console("one", firm, True, commands=("run",), repeats=1, names=("k1",))
+    assert not [w for w in TELLING if w in shown["run"][1]]
+
+
+@pytest.mark.parametrize("system, machine, said", [
+    ("Darwin", "arm64", "sh scripts/get_vikunja.sh"), ("Linux", "x86_64", "Apple silicon Mac")])
+def test_without_vikunja_one_sentence_is_said(monkeypatch, tmp_path, capsys, system, machine, said):
+    monkeypatch.setattr("vikunja_env.env.VENDOR", tmp_path)
+    monkeypatch.setattr("platform.system", lambda: system)
+    monkeypatch.setattr("platform.machine", lambda: machine)
+    assert main(["run", "--arms", "k1", "--repeats", "1", "--out", str(tmp_path / "b")]) == 1
+    shown = capsys.readouterr().err
+    assert said in shown and shown.startswith("refused: ") and len(shown.splitlines()) == 1
 
 
 def test_without_the_router_the_console_is_as_before(batch):

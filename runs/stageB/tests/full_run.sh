@@ -12,7 +12,7 @@ diff <(print -l $a $b $c | sort) <(ls tests/test_*.py | sed 's|tests/test_||;s|\
 part() {
   local log=$here/full_$1_$stamp.txt
   { git rev-parse HEAD; git status --short src tests; } > $log
-  sandbox-exec -f $here/full_offline.sb env -i PATH=$PATH HOME=$HOME TMPDIR=$TMPDIR LANG=en_US.UTF-8 \
+  sandbox-exec -D ENV_FILE=$PWD/.env -f $here/full_offline.sb env -i PATH=$PATH HOME=$HOME TMPDIR=$TMPDIR LANG=en_US.UTF-8 \
     PYTHONPATH=src:tests .venv/bin/python -m pytest -v -ra --durations=5 tests/test_${^@[2,-1]}.py >> $log 2>&1
   echo "$1 exit $?: $(tail -1 $log)" | tee -a $here/full_summary_$stamp.txt
 }

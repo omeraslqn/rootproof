@@ -6,6 +6,9 @@
 # Third-party binaries and scratch data
 vendor/
 tmp/
+
+# Live counter of model requests: belongs to one computer and one key
+state/
 *.db
 
 # Python

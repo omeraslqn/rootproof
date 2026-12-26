@@ -3,5 +3,5 @@
 (deny network-outbound)
 (allow network-outbound (remote ip "localhost:*"))
 (allow network-outbound (literal "/private/var/run/syslog"))
-(deny file-read-data (literal "/Users/user/devpost/.env"))
+(deny file-read-data (literal (param "ENV_FILE")))
 (allow process-exec (literal "/bin/ps") (with no-sandbox))
