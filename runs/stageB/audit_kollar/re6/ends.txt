@@ -1,0 +1,23 @@
+k3b_case-hzmo {'status': 'completed', 'reason': 'arm finished', 'decided_by': 'arm', 'arm_failure': None, 'quota_stopped': False, 'leaks': []} counts {'experiments': 0, 'proposals': 2, 'reads': 0, 'failed_measurements': 0, 'turned_back': 0, 'unjudged_proposals': 0, 'form_repairs': 0} http 2 2 seed same True
+   trace [{'confirmed': True, 'missing_spans': {}}]
+k3b_case-nfgi {'status': 'completed', 'reason': 'arm finished', 'decided_by': 'arm', 'arm_failure': None, 'quota_stopped': False, 'leaks': []} counts {'experiments': 0, 'proposals': 1, 'reads': 0, 'failed_measurements': 0, 'turned_back': 0, 'unjudged_proposals': 0, 'form_repairs': 0} http 1 1 seed same True
+   trace [{'confirmed': True, 'missing_spans': {}}]
+k3b_case-qvte {'status': 'completed', 'reason': 'arm finished', 'decided_by': 'arm', 'arm_failure': None, 'quota_stopped': False, 'leaks': []} counts {'experiments': 0, 'proposals': 1, 'reads': 0, 'failed_measurements': 0, 'turned_back': 0, 'unjudged_proposals': 0, 'form_repairs': 0} http 1 1 seed same True
+   trace [{'confirmed': True, 'missing_spans': {}}]
+k3b_case-rbyo {'status': 'completed', 'reason': 'arm finished', 'decided_by': 'arm', 'arm_failure': None, 'quota_stopped': False, 'leaks': []} counts {'experiments': 0, 'proposals': 1, 'reads': 0, 'failed_measurements': 0, 'turned_back': 0, 'unjudged_proposals': 0, 'form_repairs': 0} http 1 1 seed same True
+   trace [{'confirmed': True, 'missing_spans': {}}]
+k3b_case-wkdu {'status': 'completed', 'reason': 'arm finished', 'decided_by': 'arm', 'arm_failure': None, 'quota_stopped': False, 'leaks': []} counts {'experiments': 0, 'proposals': 2, 'reads': 0, 'failed_measurements': 0, 'turned_back': 0, 'unjudged_proposals': 0, 'form_repairs': 0} http 2 2 seed same True
+   trace [{'confirmed': True, 'missing_spans': {}}]
+k4_case-hzmo_ {'status': 'completed', 'reason': 'arm finished', 'decided_by': 'arm', 'arm_failure': None, 'quota_stopped': False, 'leaks': []} counts {'experiments': 10, 'proposals': 1, 'reads': 6, 'failed_measurements': 0, 'turned_back': 6, 'unjudged_proposals': 0, 'form_repairs': 0} http 23 23 seed same True
+   trace [{'confirmed': True, 'missing_spans': {}}]
+    check_symptom e6 [] None True the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 2 after 'body' ('tasks') does not exist, allowed there: an existing key of an object. A key 
+    check_symptom e7 [] False True 
+    check_symptom e8 [] None True the check ran but cannot be evaluated: check.present_when[1].path: cannot be followed in the response: part 2 after 'body' ('tasks') does not exist, allowed there: an existing key of an object. A key 
+k4_case-nfgi_ {'status': 'completed', 'reason': 'arm finished', 'decided_by': 'arm', 'arm_failure': None, 'quota_stopped': False, 'leaks': []} counts {'experiments': 10, 'proposals': 2, 'reads': 0, 'failed_measurements': 0, 'turned_back': 5, 'unjudged_proposals': 0, 'form_repairs': 0} http 18 18 seed same True
+   trace [{'confirmed': True, 'missing_spans': {}}]
+k4_case-qvte_ {'status': 'completed', 'reason': 'arm finished', 'decided_by': 'arm', 'arm_failure': None, 'quota_stopped': False, 'leaks': []} counts {'experiments': 3, 'proposals': 2, 'reads': 9, 'failed_measurements': 0, 'turned_back': 3, 'unjudged_proposals': 0, 'form_repairs': 1} http 19 19 seed same True
+   trace [{'confirmed': True, 'missing_spans': {}}]
+k4_case-rbyo_ {'status': 'completed', 'reason': 'arm finished', 'decided_by': 'arm', 'arm_failure': None, 'quota_stopped': False, 'leaks': []} counts {'experiments': 6, 'proposals': 2, 'reads': 1, 'failed_measurements': 0, 'turned_back': 2, 'unjudged_proposals': 0, 'form_repairs': 0} http 11 11 seed same True
+   trace [{'confirmed': True, 'missing_spans': {}}]
+k4_case-wkdu_ {'status': 'completed', 'reason': 'arm finished', 'decided_by': 'arm', 'arm_failure': None, 'quota_stopped': False, 'leaks': []} counts {'experiments': 8, 'proposals': 2, 'reads': 2, 'failed_measurements': 0, 'turned_back': 1, 'unjudged_proposals': 0, 'form_repairs': 0} http 13 13 seed same True
+   trace [{'confirmed': True, 'missing_spans': {}}]

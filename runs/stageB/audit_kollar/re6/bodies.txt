@@ -1,0 +1,45 @@
+== k3b_case-hzmo_r1_20261226T080500818911Z
+  end ['completed'] commit ['e4a3d9806'] proposals 2
+  recorded 1 .proposal.hypotheses[0].remedy.actions[0] {"kind": "API", "call": {"method": "POST", "path": "/projects/3/views/12", "body": {"default_bucket_id": 8, "position": 400, "id": 12, "filter": null, "title": "Kanban", "project_id": 3, "bucket_configuration_mode": "manual", "done_bucket_id": 10, "bucket_configuration": null}}, "name": null, "value": null}
+  recorded 1 .proposal.hypotheses[1].remedy.actions[0] {"kind": "VERSION", "call": null, "name": null, "value": "2.4.0"}
+  recorded 2 .proposal.hypotheses[0].remedy.actions[0] {"kind": "VERSION", "call": null, "name": null, "value": "2.4.0"}
+  recorded 2 .proposal.hypotheses[1].remedy.actions[0] {"kind": "API", "call": {"method": "POST", "path": "/projects/3/views/12", "body": {"bucket_configuration_mode": "manual", "done_bucket_id": 10, "bucket_configuration": null, "id": 12, "filter": null, "position": 400, "default_bucket_id": 8, "project_id": 3, "title": "Kanban"}}, "name": null, "value": null}
+  reply 0 status 200 calls ['propose_verdict']
+   raw [0].remedy.actions[0] {"kind": "API", "call": {"path": "/projects/3/views/12", "body": {"default_bucket_id": 8, "position": 400, "id": 12, "filter": null, "title": "Kanban", "project_id": 3, "bucket_configuration_mode": "manual", "done_bucket_id": 10, "bucket_configuration": null}, "method": "POST"}}
+   raw [1].remedy.actions[0] {"kind": "VERSION", "value": "2.4.0"}
+  reply 1 status 200 calls ['propose_verdict']
+   raw [0].remedy.actions[0] {"value": "2.4.0", "kind": "VERSION"}
+   raw [1].remedy.actions[0] {"call": {"method": "POST", "path": "/projects/3/views/12", "body": {"bucket_configuration_mode": "manual", "done_bucket_id": 10, "bucket_configuration": null, "id": 12, "filter": null, "position": 400, "default_bucket_id": 8, "project_id": 3, "title": "Kanban"}}, "kind": "API"}
+== k3b_case-nfgi_r1_20261226T081325072854Z
+  end ['completed'] commit ['e4a3d9806'] proposals 1
+  recorded 1 .proposal.hypotheses[0].remedy.actions[0] {"kind": "API", "call": {"method": "POST", "path": "/user/settings/general", "body": {"overdue_tasks_reminders_time": "9:00", "discoverable_by_name": false, "email_reminders_enabled": false, "week_start": 0, "timezone": "America/New_York", "default_project_id": 1, "discoverable_by_email": false, "name": "", "extra_settings_links": null, "language": "", "overdue_tasks_reminders_enabled": true}}, "name": null, "value": null}
+  recorded 1 .proposal.hypotheses[1].remedy.actions[0] {"kind": "VERSION", "call": null, "name": null, "value": "2.4.0"}
+  reply 0 status 200 calls ['propose_verdict']
+   raw [0].remedy.actions[0] {"kind": "API", "call": {"path": "/user/settings/general", "body": {"overdue_tasks_reminders_time": "9:00", "discoverable_by_name": false, "email_reminders_enabled": false, "week_start": 0, "timezone": "America/New_York", "default_project_id": 1, "discoverable_by_email": false, "name": "", "extra_settings_links": null, "language": "", "overdue_tasks_reminders_enabled": true}, "method": "POST"}}
+   raw [1].remedy.actions[0] {"kind": "VERSION", "value": "2.4.0"}
+== k3b_case-qvte_r1_20261226T080116694631Z
+  end ['completed'] commit ['e4a3d9806'] proposals 1
+  recorded 1 .proposal.hypotheses[0].remedy.actions[0] {"kind": "VERSION", "call": null, "name": null, "value": "2.4.0"}
+  recorded 1 .proposal.hypotheses[1].remedy.actions[0] {"kind": "API", "call": {"method": "POST", "path": "/projects/-2/views/20/buckets/15", "body": {"title": "Doing", "position": 200, "limit": 0}}, "name": null, "value": null}
+  reply 0 status 200 calls ['propose_verdict']
+   raw [0].remedy.actions[0] {"value": "2.4.0", "kind": "VERSION"}
+   raw [1].remedy.actions[0] {"kind": "API", "call": {"method": "POST", "body": {"title": "Doing", "position": 200, "limit": 0}, "path": "/projects/-2/views/20/buckets/15"}}
+== k3b_case-rbyo_r1_20261226T081142988320Z
+  end ['completed'] commit ['e4a3d9806'] proposals 1
+  recorded 1 .proposal.hypotheses[0].remedy.actions[0] {"kind": "VERSION", "call": null, "name": null, "value": "2.4.0"}
+  recorded 1 .proposal.hypotheses[1].remedy.actions[0] {"kind": "SERVER_SETTING", "call": null, "name": "service.timezone", "value": "UTC"}
+  reply 0 status 200 calls ['propose_verdict']
+   raw [0].remedy.actions[0] {"value": "2.4.0", "kind": "VERSION"}
+   raw [1].remedy.actions[0] {"kind": "SERVER_SETTING", "value": "UTC", "name": "service.timezone"}
+== k3b_case-wkdu_r1_20261226T080906043061Z
+  end ['completed'] commit ['e4a3d9806'] proposals 2
+  recorded 1 .proposal.hypotheses[0].remedy.actions[0] {"kind": "API", "call": {"method": "POST", "path": "/projects/2", "body": {"title": "Warehouse refit", "identifier": "WRF"}}, "name": null, "value": null}
+  recorded 1 .proposal.hypotheses[1].remedy.actions[0] {"kind": "VERSION", "call": null, "name": null, "value": "2.4.0"}
+  recorded 2 .proposal.hypotheses[0].remedy.actions[0] {"kind": "API", "call": {"method": "POST", "path": "/projects/2", "body": {"parent_project_id": 0, "description": "", "is_archived": false, "identifier": "WRF", "id": 2, "title": "Warehouse refit", "position": 131072}}, "name": null, "value": null}
+  recorded 2 .proposal.hypotheses[1].remedy.actions[0] {"kind": "VERSION", "call": null, "name": null, "value": "2.4.0"}
+  reply 0 status 200 calls ['propose_verdict']
+   raw [0].remedy.actions[0] {"kind": "API", "call": {"body": {"title": "Warehouse refit", "identifier": "WRF"}, "path": "/projects/2", "method": "POST"}}
+   raw [1].remedy.actions[0] {"value": "2.4.0", "kind": "VERSION"}
+  reply 1 status 200 calls ['propose_verdict']
+   raw [0].remedy.actions[0] {"call": {"path": "/projects/2", "method": "POST", "body": {"parent_project_id": 0, "description": "", "is_archived": false, "identifier": "WRF", "id": 2, "title": "Warehouse refit", "position": 131072}}, "kind": "API"}
+   raw [1].remedy.actions[0] {"value": "2.4.0", "kind": "VERSION"}

@@ -1,0 +1,12 @@
+{
+  "schema": 2,
+  "disputed": {},
+  "broken_worlds": {},
+  "pilot_bodies_complete": {
+    "met": true,
+    "reason": "Third pilot, code e4a3d98, 5 of 5 runs of C completed. All 6 POST or PUT actions in C's 7 proposals carry a filled body (6 of 6, chosen and rival remedies); none is missing or empty. The rule asks for a filled body, not for every field: the first wkdu proposal sent 2 fields and left others out. Holds only if the frozen code equals e4a3d98.",
+    "evidence": "runs/stageB/audit_kollar/re6/bodies.txt",
+    "date": "2026-12-26",
+    "by": "arm auditor (denetci agent)"
+  }
+}

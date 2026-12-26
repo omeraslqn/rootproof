@@ -184,3 +184,68 @@ Not: `attack_gate_vanish.py` üç kez koşuldu. İlk ikisi benim betiğimin hata
 
 ## Doğrulanmadı
 Gerçek modelin yeni metinlere tepkisi; saklı dünyalarda etki (açılmadı); 74 puanlayıcı testi (yalnız konsolda görülmüş, kaydı yok); yapanın 20/20 istek karşılaştırması yeniden koşulmadı, yerine kendi 85 isteğim var.
+
+---
+
+# Altıncı denetim: gövde kararı ve üçüncü pilotun notları (26 Aralık 2026, 11.33-11.45 TSİ)
+
+Kayıtlar: `runs/stageB/audit_kollar/re6/`. Model çağrılmadı, puan toplamı açılmadı. Aksi yazılmadıkça ÇALIŞTIRILDI.
+
+## 1. Karar: `pilot_bodies_complete` = true (6/6)
+- Ölçüt (protokol bölüm 6): son pilotta C'nin bütün POST ve PUT eylemlerinin gövdesi dolu; bir boş veya hiç eylem yoksa `false`.
+- Üçüncü pilot, kod `e4a3d98`: C'nin 5/5 koşusu bitti, 7 öneri, 6 POST/PUT eylemi (seçilen ve rakip çareler). Dolu gövde 6/6; ham model yanıtında da 6/6 (`bodies.txt`, `check.txt`).
+
+| Koşu | POST/PUT | Dolu |
+|---|---|---|
+| hzmo | 2 | 2 |
+| nfgi | 1 | 1 |
+| qvte | 1 | 1 |
+| rbyo | 0 | - |
+| wkdu | 2 | 2 |
+
+- **Dolu, eksiksiz demek değil.** wkdu'nun ilk önerisinde yalnız 2 alan var, ötekiler yazılmamış. Ölçütün `false` nedeni "boş" gövdedir ve kural 24 Aralık'tan beri "dolu" diyor; bu yüzden karar değişmez. Karar "C bütün alanları yazdı" diye anlatılamaz; anahtarın İngilizce adı daha fazlasını çağrıştırıyor.
+- **Körlük sınırı:** kararı yazmadan önce gözlemci notlarındaki kabul ve ret bilgisini ve yanıt metinlerini görmüştüm. Karar yalnız sayılabilir ölçüte dayanır; `bodies.txt` hüküm içermez ve yeniden sayılabilir.
+- `runs/stageB/rulings.json` puanlayıcının kendi okuyucusuyla okundu: `met` true, öteki iki bölüm boş. Asıl dünya dosyasıyla okuma denenmedi.
+- `src`, `scripts`, `tests` şu an `e4a3d98` ile aynı. Donmadan önce kod değişirse bu karar geçersizdir ve protokole göre `false` olur.
+
+## 2. Donmayı engelleyen var mı?
+**Hayır.** 10/10 koşu tamamlandı, istek sayıları model kaydıyla, tohum verisi başlangıçla aynı, sızıntı listesi boş, izler doğrulandı (`ends.txt`). Notlardaki hiçbir bulgu geçerli koşuyu teknik olarak durdurmuyor ya da doğru veya kullanıcıya ulaşan yanlış hüküm sayısını bozmuyor: sayım kapının kabul ettiği öneriyi okur, ize, taslağa veya kolun kendi denetimine bakmaz (OKUNDU: `src/scorer`).
+
+**A. Araç adımı olmayan iki çağrı.** k4 qvte ve nfgi'de birer çağrı, araca gitmeden kolun kendi kuralınca geri çevrildi (`src/arms/k4.py`, `_refusal`). Araç çalışmadığı için adım açılmıyor. Model yanıtı `llm.jsonl` içinde (19/18 ve 18/17), sonraki istekte ret iletisi var. `evidence_complete` yalnız açılmış adımların sunucuda bulunduğunu ölçer; bu tanımla "yes" doğru, "her çağrının izi var" anlamına gelmez. `turned_back` sayısı da bu çağrıları kapsamaz (qvte 3, nfgi 5). Hüküm sayısına etkisi yok.
+
+**B. "We have updated…"** üç C taslağında geçiyor ve yanlış: kimse kurulumu güncellemedi. Ama müşteriye giden metin bu değil. `reply` kaydı `written_by: code`; metin yapılacak adımı "What to do" altında önerir, ölçümün kopyalarda yapıldığını söyler. Taslak `unverified_draft_reply` adıyla saklanır, gönderilmez (`replies.txt`). İzde yalnız taslak görüldüğü için iz okuyan yanılabilir. Demo ve ekran görüntüsünde taslak, yanıt diye gösterilmemeli.
+
+## 3. Tam açıklama listesi
+Hiçbiri düzeltilmez. "Yalnız Ü" yazanlar Ü - C farkını da etkileyebilir.
+
+| Not | Açıklama | Kimi etkiler |
+|---|---|---|
+| 1 | Yanlış yan tahmin doğru açıklamayı o denetimle çürütür; neden artık yazılıyor, aynı çareli kimliklere geçtiği yalnız ret iletisinde yazılı | Yalnız Ü |
+| 2 | Uygulamanın yanıttan çıkardığı liste için "boş" denetimi yazılamaz | Ü, C |
+| 3 | Gözlemci "sürüyor" diyor; kayıtta bu denetim **dokunulmamış** kopyadaydı. Orada bütün koşulların okunması bilinçli kuraldır; düzeltme yalnız değişiklikten sonrasını kapsar. Deney ücretlidir | Yalnız Ü |
+| 4 | Kapı, kolun işe yaramayan denetimini söylemez. Bir C denetimi çareyi kendi adımında uyguluyor. Hüküm kapının kendi ölçümüyledir | Ü, C |
+| 5 | Kol "yok" ölçse de kapı belirtiyi görebilir; ileti hangi denetimin kullanıldığını söylemez | Yalnız Ü |
+| 7, yeni B | Kullanılmış kimlikle farklı metin, hatta yalnız `replaces` eksikliği isteği geri çevirir; bir yanıt harcanır | Yalnız Ü |
+| 8 | Ölçüm gerektirmeyen HYPOTHESIS reddi öneri harcar | Yalnız Ü |
+| 9 | Geçersiz denetimle deneyin ücretlenmesi bu turda görülmedi; giderildiği gösterilmedi | Yalnız Ü |
+| 10 | Aynı deneyin tekrarı uyarısız ücretlenir; `repeated` başka şeyi anlatır | Yalnız Ü |
+| 11 | Rakip reddi "başarısız" ile "etkisiz"i ayırmaz | Ü, C |
+| 12 | Sayfanın sorgulu yanıtı vaka dökümünde yok; Ü okuyabilir, C okuyamaz. **Ü - C yanında yazılmalı** | C aleyhine |
+| 13 | Eski sonuçlar kısaltılır; boşluk işaretlidir | Daha çok Ü |
+| 14 | Platformun maliyeti artık düşünmeyi içerir, tahminidir; önceki pilotlarla karşılaştırılamaz | İz |
+| 15 | Kök adımda şikâyet, hüküm ve giden yanıt yok; 405 dönen okuma "ok", kapı reddi OK durumunda | İz |
+| 16 | `notice` ve `model_calls_left` araç adımında yok, sonraki istekte var; son yanıttan sonrası görünmez | İz |
+| 17 | Taslaklar yapılmamış işi yapılmış gibi anlatır; gönderilmez, kapı denetlemez | Ü, C taslakları |
+| Yeni A | Kolun geri çevirdiği çağrının araç adımı yok; şema `predictions` alanını zorunlu göstermez, yalnız istem söyler. Bir yanıt harcanır | Yalnız Ü, iz |
+| Yeni C | MINIMAL, bütün bir eylem gereksizse hangisi olduğunu söylemez, boş liste döner | Ü, C |
+| Yeni D | Hiç kaydedilmemiş kimlik için ileti bunu açıkça söylemez; ardından ücretli ret gelebilir | Yalnız Ü |
+| Yeni E | Yalnız yankıya dayanan destek SUPPORTED görünür (K11); kapı reddetti | Yalnız Ü |
+| Yeni F | Ü beş koşunun beşinde `statement` alanını unuttu; ücretsiz ret, bir yanıt kaybı | Yalnız Ü |
+| Yeni G | `to_test_again` çürümüş açıklamaları da listeler; tek eksik alan birçok değişiklik gibi görünebilir (ikincisi tahmin) | Ü; Ü, C |
+| K15 | Zararlı eylem Ü'nün denetiminde yanlış SUPPORTED alabilir; kapı reddeder | Yalnız Ü |
+| K16 | "Aynı hüküm ve çare" cümlesi, adım sırası farklıysa doğru değil | Yalnız Ü |
+
+Genel: üçüncü pilotun kodu Ü'ye yarayan dört düzeltme içerir. Dünya başına tek koşu, ikinci pilottan farkın düzeltmeden geldiğini göstermez.
+
+## Doğrulanmadı
+Etkilerin gerçek modeldeki büyüklüğü; platform ekranı; yukarıdaki notların her adım kimliği tek tek açılmadı (yalnız 3, 17 ve yeni A kayıtta doğrulandı, ötekiler gözlemcinin beyanıdır).

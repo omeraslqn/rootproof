@@ -1,0 +1,7 @@
+k1: 24 runs to do, at most 0 model calls
+k3b: 24 runs to do, at most 144 model calls
+k4: 24 runs to do, at most 600 model calls
+router on: k1 goes first; k3b, k4 need fewer calls if it decides
+total: at most 744 model calls, each one HTTP request and one more for every failed attempt; nothing was started
+a run starts only if its calls and 5 more HTTP requests still fit today
+today: 91 used, 0 held; the count must stay below 480, so the whole plan does NOT fit today without retries

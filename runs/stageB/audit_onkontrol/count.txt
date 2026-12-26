@@ -1,0 +1,9 @@
+top keys ['schema', 'worlds']
+truth 8 worlds 8 same ids True overlap with old 0
+fields Counter({'verdict': 8, 'inside_playbook': 8, 'root_cause': 8, 'remedies': 8, 'fake': 8})
+verdict Counter({'MISCONFIGURATION': 3, 'SOFTWARE_BUG': 3, 'NOT_PROVEN': 2})
+root causes 7 missing 0
+list lengths {'remedies': [0, 0, 1, 1, 1, 1, 1, 1], 'fake': [3, 3, 3, 3, 3, 3, 3, 3]}
+facts declared 8 of 8 customer_facts 7 | firm setting worlds with facts 3
+probe present 8
+outside firm Counter({'MISCONFIGURATION': 3, 'SOFTWARE_BUG': 2}) inside firm 1 NOT_PROVEN inside flags Counter({False: 2})

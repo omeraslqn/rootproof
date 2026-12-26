@@ -1,0 +1,13 @@
+slots 10 attempts 10 Counter({'completed': 10}) Counter({'k3b': 5, 'k4': 5})
+commits Counter({('e4a3d98', False): 10})
+trace 10 Counter({'cloud': 10})
+http in llm.jsonl 91
+ledger by day Counter({'2026-12-23': 337, '2026-12-25': 148, '2026-12-26': 91, '2026-12-22': 46})
+ledger today by batch Counter({'batch': 91})
+offsets [('2026-12-22', 14), ('2026-12-24', 2)]
+model {'provider': 'gemini', 'name': 'gemini-3.5-flash-lite', 'reasoning_effort': 'medium'} limits 12 200000 480
+k1 same as pilot3 True {'prompt_sha256': '14516e3f5238', 'arm_sha256': 'e4ac868d4f58', 'engine_sha256': 'd0741a2f7f80'} {'experiments': 10, 'proposals': 2, 'llm_calls': 0, 'gated': True, 'form_repairs': 0}
+k3b same as pilot3 True {'prompt_sha256': '72466273823b', 'arm_sha256': 'e4ac868d4f58', 'engine_sha256': 'd0741a2f7f80'} {'experiments': 0, 'proposals': 2, 'llm_calls': 6, 'gated': True, 'form_repairs': 4}
+k4 same as pilot3 True {'prompt_sha256': 'e05ba00d153c', 'arm_sha256': 'e4ac868d4f58', 'engine_sha256': 'd0741a2f7f80'} {'experiments': 10, 'proposals': 2, 'llm_calls': 25, 'gated': True, 'form_repairs': 4}
+slots 72 Counter({'k1': 24, 'k3b': 24, 'k4': 24}) arm order ['k1', 'k3b', 'k4', 'k1'] repeat order [1, 2, 3]
+C events {'start': 5, 'gate_used': 5, 'trace': 5, 'llm': 7, 'proposal': 7, 'gate': 7, 'gate_feedback': 7, 'reply': 5, 'end': 5}
