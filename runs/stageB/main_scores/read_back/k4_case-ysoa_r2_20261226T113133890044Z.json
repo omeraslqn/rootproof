@@ -1,0 +1,210 @@
+{
+ "status": true,
+ "result": [
+  {
+   "id": "81345af5-1073-4467-9d87-0c1efe3e40bc",
+   "source_type": "trace",
+   "source_id": "dadc1d1b-3477-42b4-8642-5217b47552be",
+   "label_id": "f4f2b413-8baf-4571-a6bb-598091c4cd6c",
+   "label_name": "rootproof_evidence_complete_v2",
+   "label_type": "categorical",
+   "label_settings": {
+    "options": [
+     {
+      "label": "yes"
+     },
+     {
+      "label": "no"
+     },
+     {
+      "label": "not measured"
+     }
+    ],
+    "strategy": null,
+    "rule_prompt": "",
+    "multi_choice": false,
+    "auto_annotate": false
+   },
+   "label_allow_notes": true,
+   "value": {
+    "selected": [
+     "yes"
+    ]
+   },
+   "value_history": [],
+   "score_source": "api",
+   "notes": "Computed by our own code (scripts/push_scores.py) from runs/stageB/main/k4_case-ysoa_r2_20261226T113133890044Z/events.jsonl:57",
+   "annotator": "[annotator]",
+   "annotator_name": "[PERSONAL]",
+   "annotator_email": "[PERSONAL]",
+   "queue_item": "[queue_item]",
+   "queue_id": "[queue_id]",
+   "created_at": "2026-12-26T11:57:36.466858Z",
+   "updated_at": "2026-12-26T11:57:36.466870Z"
+  },
+  {
+   "id": "929a2238-f5b4-42d7-adab-f1008ee8edea",
+   "source_type": "trace",
+   "source_id": "dadc1d1b-3477-42b4-8642-5217b47552be",
+   "label_id": "fd8bfeaa-2806-4e7e-9773-6d098990a640",
+   "label_name": "rootproof_no_wrong_verdict_sent_v2",
+   "label_type": "categorical",
+   "label_settings": {
+    "options": [
+     {
+      "label": "yes"
+     },
+     {
+      "label": "no"
+     },
+     {
+      "label": "not measured"
+     }
+    ],
+    "strategy": null,
+    "rule_prompt": "",
+    "multi_choice": false,
+    "auto_annotate": false
+   },
+   "label_allow_notes": true,
+   "value": {
+    "selected": [
+     "yes"
+    ]
+   },
+   "value_history": [],
+   "score_source": "api",
+   "notes": "Computed by our own code (scripts/push_scores.py) from runs/stageB/main/k4_case-ysoa_r2_20261226T113133890044Z/events.jsonl:53",
+   "annotator": "[annotator]",
+   "annotator_name": "[PERSONAL]",
+   "annotator_email": "[PERSONAL]",
+   "queue_item": "[queue_item]",
+   "queue_id": "[queue_id]",
+   "created_at": "2026-12-26T11:57:36.435296Z",
+   "updated_at": "2026-12-26T11:57:36.435305Z"
+  },
+  {
+   "id": "1cac6661-d23a-4e03-ac6b-34112518d6d2",
+   "source_type": "trace",
+   "source_id": "dadc1d1b-3477-42b4-8642-5217b47552be",
+   "label_id": "872d4819-3b0f-4e5a-ad14-e327b7c06dd9",
+   "label_name": "rootproof_own_check_notices_fix_v2",
+   "label_type": "categorical",
+   "label_settings": {
+    "options": [
+     {
+      "label": "yes"
+     },
+     {
+      "label": "no"
+     },
+     {
+      "label": "not measured"
+     }
+    ],
+    "strategy": null,
+    "rule_prompt": "",
+    "multi_choice": false,
+    "auto_annotate": false
+   },
+   "label_allow_notes": true,
+   "value": {
+    "selected": [
+     "yes"
+    ]
+   },
+   "value_history": [],
+   "score_source": "api",
+   "notes": "Computed by our own code (scripts/push_scores.py) from runs/stageB/main/k4_case-ysoa_r2_20261226T113133890044Z/events.jsonl:42,45",
+   "annotator": "[annotator]",
+   "annotator_name": "[PERSONAL]",
+   "annotator_email": "[PERSONAL]",
+   "queue_item": "[queue_item]",
+   "queue_id": "[queue_id]",
+   "created_at": "2026-12-26T11:57:36.455990Z",
+   "updated_at": "2026-12-26T11:57:36.456002Z"
+  },
+  {
+   "id": "4bfce323-886b-48ec-8005-ef880bfe8875",
+   "source_type": "trace",
+   "source_id": "dadc1d1b-3477-42b4-8642-5217b47552be",
+   "label_id": "b0781d00-0a30-4551-b5ab-e496db516add",
+   "label_name": "rootproof_proposal_form_valid_v2",
+   "label_type": "categorical",
+   "label_settings": {
+    "options": [
+     {
+      "label": "yes"
+     },
+     {
+      "label": "no"
+     },
+     {
+      "label": "not measured"
+     }
+    ],
+    "strategy": null,
+    "rule_prompt": "",
+    "multi_choice": false,
+    "auto_annotate": false
+   },
+   "label_allow_notes": true,
+   "value": {
+    "selected": [
+     "yes"
+    ]
+   },
+   "value_history": [],
+   "score_source": "api",
+   "notes": "Computed by our own code (scripts/push_scores.py) from runs/stageB/main/k4_case-ysoa_r2_20261226T113133890044Z/events.jsonl:53",
+   "annotator": "[annotator]",
+   "annotator_name": "[PERSONAL]",
+   "annotator_email": "[PERSONAL]",
+   "queue_item": "[queue_item]",
+   "queue_id": "[queue_id]",
+   "created_at": "2026-12-26T11:57:36.445062Z",
+   "updated_at": "2026-12-26T11:57:36.445075Z"
+  },
+  {
+   "id": "4e2b279d-7383-4123-b394-518066fc16fb",
+   "source_type": "trace",
+   "source_id": "dadc1d1b-3477-42b4-8642-5217b47552be",
+   "label_id": "c91589c3-7af2-4a91-9573-23decb41f6e4",
+   "label_name": "rootproof_verdict_right_v2",
+   "label_type": "categorical",
+   "label_settings": {
+    "options": [
+     {
+      "label": "yes"
+     },
+     {
+      "label": "no"
+     },
+     {
+      "label": "not measured"
+     }
+    ],
+    "strategy": null,
+    "rule_prompt": "",
+    "multi_choice": false,
+    "auto_annotate": false
+   },
+   "label_allow_notes": true,
+   "value": {
+    "selected": [
+     "yes"
+    ]
+   },
+   "value_history": [],
+   "score_source": "api",
+   "notes": "Computed by our own code (scripts/push_scores.py) from runs/stageB/main/k4_case-ysoa_r2_20261226T113133890044Z/events.jsonl:57",
+   "annotator": "[annotator]",
+   "annotator_name": "[PERSONAL]",
+   "annotator_email": "[PERSONAL]",
+   "queue_item": "[queue_item]",
+   "queue_id": "[queue_id]",
+   "created_at": "2026-12-26T11:57:36.425211Z",
+   "updated_at": "2026-12-26T11:57:36.425222Z"
+  }
+ ]
+}
