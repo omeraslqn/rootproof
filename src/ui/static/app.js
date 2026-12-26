@@ -1,0 +1,394 @@
+"use strict";
+// All text from the server goes through textContent; nothing is ever parsed as HTML.
+
+const $ = (id) => document.getElementById(id);
+const REPLAY_MAX_WAIT = 900; // ms; recorded waits longer than this are shortened
+const REPLAY_MIN_WAIT = 150;
+const STAGES = {playbook: "Playbook: fixed experiments, no model", agent: "Agent: chooses its own experiments"};
+const TAGS = {
+  running: ["running", ""], present: ["problem present", "bad"], absent: ["problem gone", "good"],
+  unclear: ["no answer", "warn"], turned_back: ["not run", "warn"], accepted: ["accepted", "good"],
+  refused: ["refused", "bad"], error: ["error", "warn"], cut_off: ["cut off", "warn"],
+};
+const IDEA = {supported: ["supported", "good"], refuted: ["refuted", "bad"], open: ["not settled", ""]};
+
+let overview = null;
+let current = null;   // id of the run on the page
+let view = null;      // its latest data
+let shown = 0;        // how many steps a replay has revealed
+let timer = null;
+let replaying = false; // everything on the page comes from an earlier run
+let drawn = "";       // the verdict panel as last drawn, so typing is not lost
+
+function el(tag, options = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(options)) {
+    if (key === "text") node.textContent = value;
+    else if (key === "class") node.className = value;
+    else if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+    else node.setAttribute(key, value);
+  }
+  node.append(...children.filter((c) => c !== null && c !== undefined));
+  return node;
+}
+
+async function api(path, body) {
+  const options = body === undefined ? {} : {
+    method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)};
+  let answer;
+  try {
+    answer = await fetch(path, options);
+  } catch {
+    throw new Error("The local server does not answer. Is it still running?");
+  }
+  const data = await answer.json();
+  if (!answer.ok) throw new Error(data.error);
+  return data;
+}
+
+function when(iso) {
+  return new Date(iso).toLocaleString("en-GB", {day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"});
+}
+
+function tag([word, tone]) { return el("span", {class: `tag ${tone}`, text: word}); }
+
+// --- left: the case -------------------------------------------------------------
+
+async function loadOverview() {
+  overview = await api("/api/overview");
+  const q = overview.quota;
+  drawQuota(q);
+  $("full-note").textContent = q.enough
+    ? `Free Gemini tier; sets ${q.needed} requests aside`
+    : `Not available now: needs ${q.needed} free requests, ${q.left} left today`;
+  const full = document.querySelector("input[value=full]");
+  full.disabled = !q.enough;
+  if (!q.enough) document.querySelector("input[value=playbook]").checked = true;
+  if (!$("case").options.length) {
+    for (const [group, label] of [["known", "Cases the playbook was written from"], ["heldout", "Cases first used in the December test"]]) {
+      const box = el("optgroup", {label});
+      for (const c of overview.cases.filter((c) => c.group === group))
+        box.append(el("option", {value: c.id, text: `${c.id.replace("case-", "")}: ${c.complaint}`}));
+      $("case").append(box);
+    }
+  }
+  showCase();
+  buttons();
+}
+
+function drawQuota(q) {
+  $("quota").textContent = `Free model requests today: ${q.used} used, ${q.held ? `${q.held} set aside, ` : ""}${q.left} left before our own stop at ${q.stop}`;
+}
+
+function showCase() {
+  const c = overview.cases.find((c) => c.id === $("case").value);
+  $("complaint").textContent = `\u201c${c.complaint}\u201d`;
+  $("facts").replaceChildren(
+    ...c.facts.map((f) => el("p", {text: `Also known from the customer: ${f}`})),
+    el("p", {text: `Installed: Vikunja ${c.installed}. Newer: ${c.newer.join(", ")}.`}));
+  const kept = $("recording").value;
+  const runs = overview.recordings.filter((r) => r.case_id === c.id);
+  $("recording").replaceChildren(...runs.map((r) =>
+    el("option", {value: r.id, text: `${r.verdict}, ${when(r.started)}`})));
+  if (runs.some((r) => r.id === kept)) $("recording").value = kept;
+  showRecording();
+  $("replay").disabled = !runs.length;
+}
+
+function showRecording() {
+  const r = overview.recordings.find((r) => r.id === $("recording").value);
+  $("recording-note").textContent = r ? `${r.batch}, run ${r.repeat}: ${r.arms}.` : "No recorded run of this case.";
+}
+
+function buttons() {
+  const live = view && view.kind === "live" && view.busy;
+  $("start").disabled = Boolean(overview.busy);
+  $("start").textContent = overview.busy ? "A run is going" : "Investigate";
+  $("stop").hidden = !(live && view.state === "running");
+}
+
+function note(text, bad = false) {
+  $("start-note").textContent = text;
+  $("start-note").classList.toggle("problem", bad);
+}
+
+// --- middle: the steps -------------------------------------------------------------
+
+function pairs(lines) {
+  const list = el("dl", {class: "pairs"});
+  for (const line of lines) {
+    const value = el("dd", {class: line.label === "Measured" ? "strong" : ""}, line.text);
+    if (line.badge) value.append(" ", tag(IDEA[line.badge] || [line.badge, ""]));
+    if (line.words === "agent") value.append(" ", el("span", {class: "by", text: "(agent's words)"}));
+    list.append(el("dt", {text: line.label}), value);
+  }
+  return list;
+}
+
+function raw(entries) {
+  if (!entries.length) return null;
+  return el("details", {}, el("summary", {text: "Raw record"}),
+    ...entries.flatMap((r) => [el("div", {class: "by", text: r.label}), el("pre", {text: r.text})]));
+}
+
+function checks(list) {
+  return el("ul", {class: "checks"}, ...list.map((c) => el("li", {class: c.passed ? "yes" : "no"},
+    el("span", {class: "word", text: c.passed ? "passed" : "refused"}), el("span", {text: c.text}),
+    c.detail ? el("small", {text: c.detail}) : null)));
+}
+
+function step(item) {
+  const quiet = item.kind === "model" || item.kind === "read";
+  const head = el("div", {class: "head"}, el("strong", {text: item.title}));
+  if (TAGS[item.status] && item.kind !== "handover") {
+    // On an untouched copy "gone" would be the wrong word.
+    const untouched = item.kind === "experiment" && item.status === "absent" && item.title === "Reproduce the problem";
+    head.append(tag(untouched ? ["problem not seen", "warn"] : TAGS[item.status]));
+  }
+  if (item.at !== null) head.append(el("span", {class: "time", text: [item.meta, `at ${item.at.toFixed(1)} s`].filter(Boolean).join(" \u00b7 ")}));
+  const node = el("li", {class: quiet ? "quiet" : item.kind, id: `step-${item.id}`}, head);
+  if (item.copies && item.copies.length) {
+    const text = item.copies.map((c) => `${c.text} ${c.count}`).join(", ");
+    node.append(pairs([{label: "Copies", text: `${item.measured} measured: ${text}`}]));
+  }
+  if (item.lines.length) node.append(pairs(item.lines));
+  if (item.checks && item.checks.length) {
+    const refused = item.checks.filter((c) => !c.passed);
+    const passed = item.checks.filter((c) => c.passed);
+    if (refused.length) node.append(checks(refused));
+    const box = el("details", {}, el("summary", {text: `${passed.length} ${passed.length === 1 ? "check" : "checks"} passed`}), checks(passed));
+    box.open = item.status === "accepted";
+    if (passed.length) node.append(box);
+  }
+  if (item.raw.length) node.append(raw(item.raw));
+  return node;
+}
+
+function drawSteps(items) {
+  const list = $("steps"), box = $("scroller");
+  const atEnd = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
+  const wanted = [];
+  let stage = null;
+  for (const item of items) {
+    if (item.stage !== stage && STAGES[item.stage]) wanted.push({id: `stage-${item.stage}`, stage: STAGES[item.stage]});
+    stage = item.stage;
+    wanted.push(item);
+  }
+  let changed = false;
+  wanted.forEach((item, n) => {
+    const text = JSON.stringify(item), old = list.children[n];
+    if (old && old.record === text) return;
+    const node = item.kind ? step(item) : el("li", {class: "stage", id: item.id, text: item.stage});
+    node.record = text;
+    if (old) old.replaceWith(node); else list.append(node);
+    changed = true;
+  });
+  while (list.children.length > wanted.length) list.lastChild.remove();
+  if (changed && atEnd) box.scrollTop = box.scrollHeight;
+}
+
+// --- right: the verdict ----------------------------------------------------------------
+
+function evidence(e) {
+  const share = (n, of, good) => el("td", {class: n === (good ? of : 0) ? "good" : "bad", text: `${n} of ${of}`});
+  const table = el("table", {},
+    el("thead", {}, el("tr", {}, ...["Copies", "Problem present", "Customer's goal works", "Healthy examples work"].map((t) => el("th", {scope: "col", text: t})))),
+    el("tbody", {}, ...e.columns.map((c) => el("tr", {}, el("th", {scope: "row", text: c.name}),
+      share(c.problem, c.copies, false), share(c.goal, c.copies, true), share(c.healthy, c.copies, true)))));
+  const fields = (rows) => el("div", {class: "scroll-x"}, el("table", {},
+    el("thead", {}, el("tr", {}, ...["Field", "Before", "After"].map((t) => el("th", {scope: "col", text: t})))),
+    el("tbody", {}, ...rows.map((c) => el("tr", {}, ...[c.field, c.old, c.new].map((t) => el("td", {class: "mono", text: t})))))));
+  const parts = [
+    el("h3", {text: "Before and after, measured by the gate"}), el("div", {class: "scroll-x"}, table),
+    el("p", {class: "note", text: `${e.checks} checks passed. The gate used ${e.copies} fresh copies of its own, through the API, not in a browser.`}),
+    el("h3", {text: "Fix that was tested"}), el("ul", {class: "plain-list"}, ...e.fix.map((t) => el("li", {text: t}))),
+    e.changes.length ? fields(e.changes) : null,
+    el("p", {class: "note", text: e.lasting}),
+    el("h3", {text: "Rival explanation"}),
+    el("p", {}, e.rival, el("span", {class: "by", text: ` Its fix: ${e.rival_fix.join("; ")}.`})), el("p", {text: e.rival_outcome})];
+  const record = el("details", {}, el("summary", {text: "Listings that changed, and the raw measurements"}));
+  if (e.listings.length) record.append(fields(e.listings));
+  for (const [label, text] of [["Untouched copy 1", e.before], ["Fixed copy 1", e.after]])
+    if (text) record.append(el("div", {class: "by", text: label}), el("pre", {text}));
+  parts.push(record);
+  return parts.filter(Boolean);
+}
+
+function openQuestion(o) {
+  const parts = [el("h3", {text: "What the next person can build on"})];
+  parts.push(el("p", {text: `${o.experiments} ${o.experiments === 1 ? "experiment" : "experiments"} ran on copies. ` + (o.withdrew
+    ? "In the end the investigation itself reported that it had no proof." : "The gate accepted none of the proposals.")}));
+  if (o.ideas.length) {
+    const box = el("details", {}, el("summary", {text: `Ideas that were considered: ${o.ideas.length}`}),
+      el("ul", {class: "plain-list"}, ...o.ideas.map((i) => el("li", {}, tag(IDEA[i.status] || [i.status, ""]), ` ${i.verdict}: ${i.text}`))),
+      el("p", {class: "note", text: "Supported or refuted by the investigator's own check only. The gate confirmed none of these ideas."}));
+    box.open = o.ideas.length <= 4;
+    parts.push(box);
+  }
+  if (o.refusals.length) parts.push(el("p", {text: "Requirements the proposals did not meet:"}),
+    el("ul", {class: "plain-list"}, ...o.refusals.map((t) => el("li", {text: t}))));
+  return parts;
+}
+
+function approval() {
+  if (view.approval) return el("p", {class: "done", text: `Approved by ${view.approval.approved_by}, ${when(view.approval.at)}. Recorded on this computer only. Nothing was sent.`});
+  const name = el("input", {type: "text", id: "approver", maxlength: "80", autocomplete: "off", required: ""});
+  const problem = el("p", {class: "note problem", role: "alert"});
+  return el("form", {class: "approve", onsubmit: async (event) => {
+    event.preventDefault();
+    const id = current;
+    try {
+      const entry = await api("/api/approve", {run: id, approved_by: name.value, reply_sha256: view.outcome.reply_sha256});
+      if (id !== current) return;
+      view.approval = entry;
+      drawVerdict();
+      document.querySelector(".done").setAttribute("tabindex", "-1");
+      document.querySelector(".done").focus();
+    } catch (error) { problem.textContent = error.message; }
+  }}, el("label", {for: "approver", text: "Your name"}), name,
+    el("button", {class: "primary", text: replaying ? "Approve reply (recorded run)" : "Approve reply"}),
+    el("p", {class: "note", text: "Approval is only written to a file on this computer. RootProof sends nothing."}), problem);
+}
+
+function trace(t) {
+  if (!t) return el("p", {class: "note", text: view.outcome.by === "playbook" ? "No trace: no model was used." : "No trace is recorded for this run."});
+  const place = t.target === "cloud" ? "Future AGI Cloud" : "a local Future AGI install";
+  const state = t.confirmed ? `Read back from ${place} on ${when(t.checked_at)}: all ${t.spans} spans were there.`
+    : t.checked ? `Sent to ${place}, but not confirmed there.` : `Sent to ${place}; not checked yet.`;
+  return el("div", {}, el("p", {class: "mono", text: t.id}), el("p", {class: "note", text: `${state} The free plan deletes traces after 14 days.`}));
+}
+
+function drawVerdict() {
+  const o = view.outcome, box = $("verdict");
+  const text = JSON.stringify([current, view.kind, o, view.trace, view.approval, view.note, view.usage]);
+  if (text === drawn) return;
+  const typed = $("approver") ? $("approver").value : "", focused = document.activeElement === $("approver");
+  drawn = text;
+  if (o.kind === "no_result") {
+    box.replaceChildren(el("div", {class: "result"}, replaying ? tag(["recording", "warn"]) : null, el("p", {class: "name", text: "No result"}),
+      el("p", {text: "The run broke off for a technical reason. This says nothing about the complaint."}),
+      el("p", {class: "mono", text: `${o.status}: ${o.reason}`})));
+    return;
+  }
+  const u = view.usage, parts = [];
+  const facts = [`${u.experiments} experiments`, `${u.gate_copies} gate copies`, `${u.model_calls} model calls`];
+  if (u.tokens) facts.push(`${u.tokens.toLocaleString("en-GB")} tokens`);
+  parts.push(el("div", {class: `result ${o.verdict}`},
+    replaying ? tag(["recording", "warn"]) : null,
+    el("p", {class: "name", text: o.name}), el("p", {text: o.meaning}),
+    el("p", {class: "note", text: `${o.verdict === "NOT_PROVEN" ? "Last investigated" : "Proposed"} by the ${o.by}${o.verdict === "NOT_PROVEN" ? "" : ", accepted by the code gate"}. ${facts.join(", ")}, ${u.seconds} s.`}),
+    o.limit ? el("p", {class: "note", text: o.limit}) : null));
+  if (o.evidence) {
+    parts.push(...evidence(o.evidence));
+    parts.push(el("h3", {text: `Explanation by the ${o.by}`}), el("p", {text: o.evidence.explanation}),
+      el("p", {class: "note", text: "The gate tested the verdict and the fix, not this wording. It can be incomplete or wrong."}));
+  }
+  if (o.open) parts.push(...openQuestion(o.open));
+  parts.push(el("h3", {text: "Reply to the customer, written by code"}), el("pre", {class: "reply", text: o.reply}), approval());
+  parts.push(el("h3", {text: "Trace on Future AGI"}), trace(view.trace));
+  box.replaceChildren(...parts);
+  if (typed && $("approver")) { $("approver").value = typed; if (focused) $("approver").focus(); }
+}
+
+function noVerdict(text) {
+  drawn = "";
+  $("verdict").replaceChildren(el("p", {class: "empty", text}));
+}
+
+// --- showing a run ------------------------------------------------------------------------
+
+async function open(id) {
+  clearTimeout(timer);
+  current = id; view = null; shown = 0; replaying = false;
+  $("steps").replaceChildren();
+  $("banner").hidden = true;
+  noVerdict("The gate has not decided anything yet. A verdict appears here only after it has.");
+  history.replaceState(null, "", `#${encodeURIComponent(id)}`);
+  await poll(id);
+}
+
+async function poll(id) {
+  let data;
+  try {
+    data = await api(`/api/run?id=${encodeURIComponent(id)}`);
+  } catch (error) {
+    if (id !== current) return;
+    $("state").textContent = error.message;
+    if (view) timer = setTimeout(() => poll(id), 2000);
+    return;
+  }
+  if (id !== current) return;
+  const first = view === null;
+  view = data;
+  if (first && $("case").value !== view.case_id) { $("case").value = view.case_id; showCase(); }
+  const chosen = overview.recordings.some((r) => r.id === id);
+  if (first && chosen) { $("recording").value = id; showRecording(); }
+  if (view.kind === "recording" || (first && view.state === "finished" && !view.busy)) return replay(id);
+  drawSteps(view.items);
+  drawQuota(view.quota);
+  $("state").textContent = view.state === "running"
+    ? (view.items.length ? `Running now, live. ${view.items.length} steps so far.` : "Starting: preparing the installation to copy from.")
+    : view.state === "finished" ? `Finished.${view.note ? ` ${view.note}` : ""}${view.busy ? " Checking the trace." : ""}`
+    : `Stopped. ${view.note || ""}`;
+  if (view.outcome) drawVerdict();
+  else if (view.state === "stopped") noVerdict("There is no verdict, because the run did not finish.");
+  buttons();
+  if (view.busy) timer = setTimeout(() => poll(id), 600);
+  else loadOverview().catch((error) => note(error.message, true));
+}
+
+function replay(id) {
+  replaying = true;
+  const live = view.kind === "live";
+  const skip = el("button", {type: "button", text: "Show all steps now", onclick: () => { clearTimeout(timer); shown = view.items.length; frame(); }});
+  $("banner").replaceChildren(el("strong", {text: "Recording. "}),
+    `This run took place on ${when(view.started)}${live ? ", started from this page" : ""}. Nothing is being run now, and waiting times are shortened. `, skip);
+  $("banner").hidden = false;
+  shown = 0;
+  buttons();
+  frame();
+
+  function frame() {
+    if (id !== current) return;
+    const total = view.items.length;
+    drawSteps(view.items.slice(0, shown));
+    if (shown >= total) {
+      skip.hidden = true;
+      $("state").textContent = `Recording shown in full: ${total} steps.${view.note ? ` ${view.note}` : ""}`;
+      if (view.outcome) drawVerdict(); else noVerdict("There is no verdict, because the run did not finish.");
+      return;
+    }
+    $("state").textContent = `Replaying step ${shown} of ${total}.`;
+    const before = view.items[shown - 1], next = view.items[shown];
+    const gap = before && before.stage === next.stage && next.at !== null ? (next.at - before.at) * 1000 : REPLAY_MAX_WAIT;
+    shown += 1;
+    timer = setTimeout(frame, Math.min(REPLAY_MAX_WAIT, Math.max(REPLAY_MIN_WAIT, gap)));
+  }
+}
+
+$("case").addEventListener("change", showCase);
+$("recording").addEventListener("change", showRecording);
+$("start-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  note("");
+  $("start").disabled = true;
+  try {
+    const mode = document.querySelector("input[name=mode]:checked").value;
+    const {id} = await api("/api/start", {case_id: $("case").value, mode});
+    overview.busy = id;
+    await open(id);
+  } catch (error) { note(error.message, true); await loadOverview().catch(() => {}); }
+});
+$("stop").addEventListener("click", async () => {
+  try { await api("/api/stop", {}); note("Stopping. The copies are being removed."); }
+  catch (error) { note(error.message, true); }
+});
+$("replay-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  if ($("recording").value) open($("recording").value);
+});
+
+loadOverview().then(() => {
+  const id = decodeURIComponent(location.hash.slice(1)) || overview.busy;
+  if (id) open(id);
+}).catch((error) => note(error.message, true));

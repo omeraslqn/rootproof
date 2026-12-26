@@ -1,0 +1,37 @@
+{
+ "run": "ui-20261226T121039Z-case-dmfo/k1_case-dmfo_r1_20261226T121040620834Z",
+ "status": "interrupted",
+ "reason": "stopped by the user",
+ "verdict": null,
+ "decided_by": "arm",
+ "own_action_failed": false,
+ "arm_failure": null,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 4,
+  "proposals": 1,
+  "reads": 5,
+  "failed_measurements": 0,
+  "turned_back": 0,
+  "unjudged_proposals": 0,
+  "form_repairs": 0
+ },
+ "llm": {
+  "cap": 0,
+  "model_calls": 0,
+  "http_requests": 0,
+  "calls": 0,
+  "cap_reached": false
+ },
+ "gate_copies": 14,
+ "trace": {
+  "target": "none",
+  "trace_id": null,
+  "spans": [],
+  "sending_s": 0.0
+ },
+ "seed_sha256_after": "53bce05f08c68373d3e9c35c0b0cce60ae6e58d655c873e73a8280cb75d0c49c",
+ "leaks": [],
+ "seconds": 5.97,
+ "reply": null
+}

@@ -1,0 +1,331 @@
+"""The local web server: static page, run records as JSON, start, stop and approve.
+
+It listens on 127.0.0.1 only and never reads `.env`. Reading needs a local Host header
+(so a foreign name that points here is refused); starting, stopping and approving also
+need this page's own Origin.
+"""
+
+from __future__ import annotations
+
+import fcntl
+import hashlib
+import json
+import os
+import signal
+import subprocess
+import sys
+import threading
+from datetime import datetime, timezone
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from typing import Any
+from urllib.parse import parse_qs, urlsplit
+
+from runner.__main__ import LEDGER, all_worlds, heldout_worlds
+from runner.batch import RESERVE_MARGIN, ROOT, attempts, read_events
+from runner.policy import POLICIES
+from runner.quota import DAILY_STOP, QuotaLedger
+
+from .view import build, verdict_name
+
+STATIC = Path(__file__).with_name("static")
+FILES = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
+         "/style.css": ("style.css", "text/css")}
+HEADERS = {
+    "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; "
+                               "img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+    "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer", "Cache-Control": "no-store",
+    "Cross-Origin-Resource-Policy": "same-origin"}
+MAX_BODY = 10_000
+HELD = POLICIES["k4"].llm_calls + RESERVE_MARGIN  # requests a run with the agent sets aside
+MODES = ("playbook", "full")
+
+
+class Problem(Exception):
+    def __init__(self, status: int, text: str) -> None:
+        super().__init__(text)
+        self.status = status
+
+
+def _json(path: Path) -> dict[str, Any] | None:
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def _now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+class App:
+    """Finds runs, starts the worker and records approvals. `home` holds everything it
+    writes; `recorded` are finished batches that are only read."""
+
+    def __init__(self, home: Path = ROOT / "runs" / "ui", recorded: dict[str, Path] | None = None,
+                 ledger: Path = LEDGER) -> None:
+        self.home, self.ledger = home, QuotaLedger(ledger)
+        self.live = home / "live"
+        self.live.mkdir(parents=True, exist_ok=True)
+        self.sets = {"known": all_worlds(), "heldout": heldout_worlds()}
+        self.worlds = {k: w for group in self.sets.values() for k, w in group.items()}
+        self._lock = threading.Lock()
+        self._worker: subprocess.Popen | None = None
+        self._current: str | None = None
+        self.recordings: dict[str, dict[str, Any]] = {}
+        for label, folder in (recorded if recorded is not None else {
+                "Test of 26 December": ROOT / "runs" / "stageB" / "main",
+                "First trial, 23 December": ROOT / "runs" / "stage4" / "main"}).items():
+            self._find_recordings(label, folder)
+
+    # --- what exists ----------------------------------------------------------------
+
+    def _find_recordings(self, label: str, batch: Path) -> None:
+        """Every completed run of the playbook or the agent, good or bad."""
+        if not batch.is_dir():
+            return
+        runs = [r for slot, found in attempts(batch).items() if slot.arm in ("k1", "k4")
+                for r in found if r["status"] == "completed"]
+        by_name = {r["folder"].name: r["folder"] for r in runs}
+        used = set()
+        for run in runs:
+            route = run["start"].get("route") or {}
+            if run["start"]["arm"] == "k4":
+                playbook = by_name.get(route.get("playbook_run"))
+                used.add(route.get("playbook_run"))
+                self._recording(label, run, playbook, run["folder"])
+        for name, run in ((r["folder"].name, r) for r in runs if r["start"]["arm"] == "k1"):
+            if name not in used:
+                self._recording(label, run, run["folder"], None)
+
+    def _recording(self, label: str, run: dict[str, Any], playbook: Path | None, agent: Path | None) -> None:
+        name = f"{run['folder'].parent.parent.name}.{run['folder'].name}"
+        self.recordings[name] = {
+            "id": name, "case_id": run["start"]["case_id"], "batch": label, "playbook": playbook, "agent": agent,
+            "started": read_events((playbook or agent) / "events.jsonl")[0]["ts"],
+            "arms": "playbook, then agent" if playbook and agent else "agent only" if agent else "playbook only",
+            "verdict": verdict_name(run["end"]["verdict"]), "repeat": run["start"]["repeat"]}
+
+    def _live_run(self, name: str) -> dict[str, Any] | None:
+        request = _json(self.live / name / "request.json") if name in self._live_names() else None
+        if request is None:
+            return None
+        found = {slot.arm: runs[-1]["folder"] for slot, runs in attempts(self.live / name).items()}
+        return {**request, "id": name, "playbook": found.get("k1"), "agent": found.get("k4")}
+
+    def _live_names(self) -> list[str]:
+        return sorted((p.name for p in self.live.iterdir() if (p / "request.json").exists()), reverse=True)
+
+    def busy(self) -> str | None:
+        """The run whose worker is still going, also one that an earlier server started."""
+        if self._worker and self._worker.poll() is None:
+            return self._current
+        with open(self.home / "worker.lock", "a") as lock:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_SH | fcntl.LOCK_NB)
+                return None
+            except BlockingIOError:
+                pass
+        return next((n for n in self._live_names() if not (self.live / n / "worker.json").exists()), "unknown")
+
+    def quota(self) -> dict[str, Any]:
+        used, held = self.ledger.used_today(), self.ledger.reserved()
+        return {"used": used, "held": held, "stop": DAILY_STOP, "needed": HELD,
+                "left": max(0, DAILY_STOP - 1 - used - held), "enough": used + held + HELD < DAILY_STOP}
+
+    def overview(self) -> dict[str, Any]:
+        cases = [{"id": k, "group": group, "complaint": w.complaint, "facts": list(w.customer_facts),
+                  "installed": w.installed_version,
+                  "newer": [v for v in w.available_versions if v != w.installed_version]}
+                 for group, worlds in self.sets.items() for k, w in worlds.items()]
+        shown = [{k: v for k, v in r.items() if k not in ("playbook", "agent")} for r in self.recordings.values()]
+        for name in self._live_names():
+            run = self._live_run(name)
+            last = run["agent"] or run["playbook"]
+            events = read_events(last / "events.jsonl") if last else []
+            if name != self.busy() and events and events[-1]["type"] == "end" and events[-1]["data"]["verdict"]:
+                shown.insert(0, {"id": name, "case_id": run["case_id"], "batch": "Started from this page",
+                                 "started": run["started"], "repeat": 1,
+                                 "arms": "playbook, then agent" if run["agent"] else "playbook only",
+                                 "verdict": verdict_name(events[-1]["data"]["verdict"])})
+        return {"cases": cases, "recordings": shown, "quota": self.quota(), "busy": self.busy()}
+
+    # --- one run ------------------------------------------------------------------------
+
+    def run(self, name: str) -> dict[str, Any]:
+        if found := self.recordings.get(name):
+            return self._shown(found, "recording", {"state": "finished", "note": None})
+        found = self._live_run(name)
+        if found is None:
+            raise Problem(404, "There is no such run.")
+        busy = self.busy() == name  # before reading, so that a last step is not missed
+        found = self._live_run(name)
+        shown = self._shown(found, "live", {})
+        outcome = _json(self.live / name / "worker.json") or {}
+        note = outcome.get("message")
+        if not busy and found["mode"] == "full" and found["agent"] is None and outcome.get("state") == "done":
+            # The router was about to start the agent; the ledger refused it.
+            note = (f"The agent was not started: it needs {HELD} free model requests set aside, and too few "
+                    "were left that day. This is the result of the playbook alone.")
+            shown["outcome"] = build(found["playbook"], None)["outcome"]
+        elif not busy and shown["outcome"] is None:
+            note = note or "The run ended without a result. Its log is in the run's folder."
+        if not busy:
+            for item in shown["items"]:
+                if item["status"] == "running":  # nobody is working on it any more
+                    item["status"] = "cut_off"
+        done = shown["outcome"] is not None
+        if busy and found["mode"] == "full" and found["agent"] is None:
+            shown["outcome"], done = None, False  # the playbook is done, the agent may follow
+        shown |= {"state": "finished" if done else "running" if busy else "stopped", "busy": busy, "note": note,
+                  "quota": self.quota(),
+                  "approval": next((a for a in reversed(self._approvals()) if a["run"] == name), None)}
+        return shown
+
+    @staticmethod
+    def _shown(found: dict[str, Any], kind: str, more: dict[str, Any]) -> dict[str, Any]:
+        out = build(found["playbook"], found["agent"])
+        if (out["outcome"] or {}).get("reply"):
+            out["outcome"]["reply_sha256"] = hashlib.sha256(out["outcome"]["reply"].encode()).hexdigest()
+        return {"id": found["id"], "kind": kind, "case_id": found["case_id"], "started": found["started"],
+                "batch": found.get("batch"), "mode": found.get("mode"), **out, "approval": None, **more}
+
+    # --- actions ---------------------------------------------------------------------------
+
+    def start(self, case: Any, mode: Any) -> str:
+        if not isinstance(case, str) or case not in self.worlds or mode not in MODES:
+            raise Problem(400, "Unknown case or mode.")
+        with self._lock:
+            if self.busy():
+                raise Problem(409, "Another run is still going. Only one runs at a time.")
+            if mode == "full" and not (quota := self.quota())["enough"]:
+                raise Problem(409, f"Not enough free model requests are left today: {quota['left']} left, "
+                                   f"{HELD} are set aside for a run. Run the playbook only, or replay a recording.")
+            name = f"ui-{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}-{case}"
+            folder = self.live / name
+            try:
+                folder.mkdir()
+            except FileExistsError:
+                raise Problem(409, "A run was started a moment ago.") from None
+            (folder / "request.json").write_text(json.dumps(
+                {"case_id": case, "mode": mode, "started": _now()}) + "\n", encoding="utf-8")
+            with open(folder / "worker.log", "w") as log:
+                self._worker = subprocess.Popen(
+                    [sys.executable, "-m", "ui.worker", "--case", case, "--mode", mode, "--out", str(folder)],
+                    cwd=ROOT, env={**os.environ, "PYTHONPATH": str(ROOT / "src")}, stdin=subprocess.DEVNULL,
+                    stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+            self._current = name
+            return name
+
+    def stop(self) -> None:
+        """Ask our own worker to end; it removes its copies and records the run as interrupted."""
+        if not self._worker or self._worker.poll() is not None:
+            raise Problem(409, "No run started by this server is going.")
+        self._worker.send_signal(signal.SIGINT)
+
+    def close(self) -> None:
+        if self._worker and self._worker.poll() is None:
+            self._worker.send_signal(signal.SIGINT)
+            self._worker.wait()
+
+    def _approvals(self) -> list[dict[str, Any]]:
+        return read_events(self.home / "approvals.jsonl")
+
+    def approve(self, name: Any, person: Any, sha256: Any) -> dict[str, Any]:
+        """Record that a person approved exactly the reply that was shown. Nothing is sent."""
+        person = " ".join(person.split()) if isinstance(person, str) else ""
+        if not 1 <= len(person) <= 80 or not person.isprintable():
+            raise Problem(400, "Enter the name of the person who approves (up to 80 characters).")
+        with self._lock:
+            run = self.run(name if isinstance(name, str) else "")
+            outcome = run["outcome"] or {}
+            if run["state"] != "finished" or not outcome.get("reply"):
+                raise Problem(409, "This run has no reply to approve.")
+            if outcome["reply_sha256"] != sha256:
+                raise Problem(409, "The reply on the page is not the recorded one. Reload the page.")
+            if run["approval"]:
+                raise Problem(409, "This reply was already approved.")
+            entry = {"at": _now(), "run": name, "source": run["kind"], "case_id": run["case_id"],
+                     "verdict": outcome["verdict"], "approved_by": person, "reply_sha256": sha256,
+                     "reply": outcome["reply"], "sent": False}
+            with open(self.home / "approvals.jsonl", "a", encoding="utf-8") as file:
+                file.write(json.dumps(entry, ensure_ascii=False) + "\n")
+        return entry
+
+
+class Handler(BaseHTTPRequestHandler):
+    app: App
+    server_version, sys_version = "RootProof", ""
+    timeout = 30
+
+    def _hosts(self) -> tuple[str, str]:
+        port = self.server.server_address[1]
+        return f"127.0.0.1:{port}", f"localhost:{port}"
+
+    def _answer(self, status: int, body: bytes, kind: str) -> None:
+        self.send_response(status)
+        for name, value in {**HEADERS, "Content-Type": f"{kind}; charset=utf-8",
+                            "Content-Length": str(len(body))}.items():
+            self.send_header(name, value)
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _reply(self, make: Any) -> None:
+        try:
+            if self.headers.get("Host") not in self._hosts():
+                raise Problem(403, "Only local requests are answered.")
+            status, value = 200, make()
+        except Problem as error:
+            status, value = error.status, {"error": str(error)}
+        except Exception as error:  # the detail stays in the terminal
+            print(f"{self.command} failed: {type(error).__name__}: {error}", file=sys.stderr)
+            status, value = 500, {"error": "Something went wrong on the server. See its terminal."}
+        self._answer(status, json.dumps(value, ensure_ascii=False).encode(), "application/json")
+
+    def do_GET(self) -> None:
+        url = urlsplit(self.path)
+        if url.path in FILES and self.headers.get("Host") in self._hosts():
+            name, kind = FILES[url.path]
+            self._answer(200, (STATIC / name).read_bytes(), kind)
+            return
+
+        def make() -> Any:
+            if url.path == "/api/overview":
+                return self.app.overview()
+            if url.path == "/api/run":
+                return self.app.run((parse_qs(url.query).get("id") or [""])[0])
+            raise Problem(404, "Not found.")
+        self._reply(make)
+
+    def do_POST(self) -> None:
+        def make() -> Any:
+            # A browser always names the origin here; other sites cannot forge it.
+            if self.headers.get("Origin") != f"http://{self.headers.get('Host')}":
+                raise Problem(403, "This action is only accepted from the page itself.")
+            if self.headers.get_content_type() != "application/json":
+                raise Problem(415, "Send JSON.")
+            length = self.headers.get("Content-Length", "")
+            if not length.isdigit() or int(length) > MAX_BODY:
+                raise Problem(413, "The request is too large or has no length.")
+            try:
+                data = json.loads(self.rfile.read(int(length)))
+            except ValueError:
+                raise Problem(400, "Send valid JSON.") from None
+            if not isinstance(data, dict):
+                raise Problem(400, "Send a JSON object.")
+            if self.path == "/api/start":
+                return {"id": self.app.start(data.get("case_id"), data.get("mode"))}
+            if self.path == "/api/stop":
+                self.app.stop()
+                return {}
+            if self.path == "/api/approve":
+                return self.app.approve(data.get("run"), data.get("approved_by"), data.get("reply_sha256"))
+            raise Problem(404, "Not found.")
+        self._reply(make)
+
+    def log_message(self, *args: Any) -> None:
+        """No access log."""
+
+
+def make_server(app: App, port: int) -> ThreadingHTTPServer:
+    handler = type("BoundHandler", (Handler,), {"app": app})
+    server = ThreadingHTTPServer(("127.0.0.1", port), handler)
+    server.daemon_threads = True
+    return server
