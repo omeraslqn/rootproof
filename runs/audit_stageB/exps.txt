@@ -1,0 +1,261 @@
+## k4_case-abzg_r1 NOT_PROVEN
+   check_symptom e1 free null [] {} malformed request: hypotheses[0].statement: missing, but required; hypotheses[1].statement: missing, but requi
+   check_symptom e2 paid ABSENT [] {'h1': 'OPEN', 'h2': 'OPEN'} 
+   check_symptom e3 paid present [] {'h1': 'OPEN', 'h2': 'OPEN'} 
+   try_version_or_restart e4 free null [] {'h1': 'OPEN', 'h2': 'OPEN'} malformed request: hypotheses[0].statement: missing, but required; hypotheses[1].statement: missing, but requi
+   try_version_or_restart e5 paid present ['2.4.0'] {'h1': 'OPEN', 'h2': 'OPEN'} 
+   try_actions e6 paid null ['POST/projects/-2/views/12{"done_bucket_id": 9}'] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN'} action 1 of 1 did not succeed, so nothing after it was run
+   try_actions e7 paid null ['POST/projects/-2/views/12{"done_bucket_id": 9}'] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN'} action 1 of 1 did not succeed, so nothing after it was run
+   try_actions e8 paid null ['POST/projects/-2/views/12{"done_bucket_id": 9}'] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN'} action 1 of 1 did not succeed, so nothing after it was run
+   try_actions e9 paid null ['POST/projects/-2/views/12{"done_bucket_id": 9}'] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN', 'h6': 'OPEN'} action 1 of 1 did not succeed, so nothing after it was run
+   try_actions e10 paid null ['POST/projects/-2/views/12{"done_bucket_id": 9}'] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN', 'h6': 'OPEN', 'h7': 'OPEN'} action 1 of 1 did not succeed, so nothing after it was run
+   try_actions e11 paid null ['POST/projects/-2/views/12{"done_bucket_id": 9}'] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN', 'h6': 'OPEN', 'h7': 'OPEN', 'h8': 'OPEN'} the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 2 
+   try_version_or_restart e12 paid present ['POST/projects/-2/views/12{"done_bucket_id": 9}', '2.4.0'] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN', 'h6': 'OPEN', 'h7': 'OPEN', 'h8': 'OPEN', 'h9': 'OPEN'} 
+   == gate True []
+## k4_case-abzg_r2 NOT_PROVEN
+   check_symptom e1 paid present [] {'h1': 'OPEN', 'h2': 'OPEN'} 
+   try_version_or_restart e2 free null [] {'h1': 'OPEN', 'h2': 'OPEN'} malformed request: hypotheses[0].statement: missing, but required; hypotheses[1].statement: missing, but requi
+   try_version_or_restart e3 paid present ['2.4.0'] {'h1': 'OPEN', 'h2': 'OPEN'} 
+   try_actions e4 free null [] {'h1': 'OPEN', 'h2': 'OPEN'} malformed request: hypotheses[0].statement: missing, but required; hypotheses[1].statement: missing, but requi
+   try_actions e5 paid null ['POST/projects/-2/views/12{"done_bucket_id": 9, "default_bucket_id": 7}'] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN'} action 1 of 1 did not succeed, so nothing after it was run
+   try_actions e6 free null ['POST/projects/-2/views/12{"done_bucket_id": 9, "default_bucket_id": 7}'] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN'} hypotheses[0].id: already registered with other content; allowed: an id not yet in use (in use: h1, h2, h3, h4
+   try_actions e7 paid null ['POST/projects/-2/views/12{"done_bucket_id": 9, "default_bucket_id": 7}'] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN', 'h6': 'OPEN'} the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 2 
+   try_actions e8 paid null ['POST/projects/-2/views/12{"default_bucket_id": 7, "done_bucket_id": 9}'] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN', 'h6': 'OPEN', 'h7': 'OPEN', 'h8': 'OPEN'} action 1 of 1 did not succeed, so nothing after it was run
+   try_actions e9 paid null ['POST/projects/-2/views/12{"done_bucket_id": 9, "default_bucket_id": 7}'] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN', 'h6': 'OPEN', 'h7': 'OPEN', 'h8': 'OPEN', 'h9': 'OPEN', 'h10': 'OPEN'} action 1 of 1 did not succeed, so nothing after it was run
+   try_version_or_restart e10 paid present ['POST/projects/-2/views/12{"default_bucket_id": 7, "done_bucket_id": 9}', '2.4.0'] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN', 'h6': 'OPEN', 'h7': 'OPEN', 'h8': 'OPEN', 'h9': 'OPEN', 'h10': 'OPEN', 'h11': 'OPEN', 'h12': 'OPEN'} 
+   == gate True []
+## k4_case-abzg_r3 NOT_PROVEN
+   check_symptom e1 free null [] {} malformed request: hypotheses[0].statement: missing, but required; hypotheses[1].statement: missing, but requi
+   check_symptom e2 paid ABSENT [] {'h1': 'OPEN', 'h2': 'OPEN'} 
+   check_symptom e3 paid ABSENT [] {'h1': 'OPEN', 'h2': 'OPEN'} 
+   check_symptom e4 paid present [] {'h1': 'OPEN', 'h2': 'OPEN'} 
+   try_version_or_restart e5 paid present ['2.4.0'] {'h1': 'OPEN', 'h2': 'OPEN'} 
+   try_actions e6 paid null ['POST/projects/-2/views/12{"default_bucket_id": 7, "done_bucket_id": 9}'] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN'} action 1 of 1 did not succeed, so nothing after it was run
+   try_actions e7 paid null ['POST/projects/-2/views/12{"default_bucket_id": 7, "done_bucket_id": 9}'] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN'} action 1 of 1 did not succeed, so nothing after it was run
+   try_actions e8 paid null ['POST/projects/-2/views/12{"done_bucket_id": 9, "default_bucket_id": 7}'] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN'} action 1 of 1 did not succeed, so nothing after it was run
+   try_version_or_restart e9 paid present ['POST/tasks/1{"done": true, "repeat_mode": 0, "repeat_after": 0}', '2.4.0'] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN', 'h6': 'OPEN'} 
+   try_actions e10 paid present ['POST/tasks/1/position{}'] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN', 'h6': 'OPEN', 'h7': 'OPEN'} 
+   == gate True []
+## k4_case-cgia_r1 NOT_PROVEN
+   check_symptom e1 free null [] {} malformed request: hypotheses[0].statement: missing, but required; hypotheses[1].statement: missing, but requi
+   check_symptom e2 paid present [] {'h_bug': 'OPEN', 'h_config': 'OPEN'} 
+   try_actions e3 paid null ['POST/projects/2/views/8{"default_bucket_id": 4, "done_bucket_id": 7}'] {'h_bug': 'OPEN', 'h_config': 'OPEN', 'h_config_revised': 'OPEN'} the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 2 
+   check_symptom e4 free null [] {'h_bug': 'OPEN', 'h_config': 'OPEN', 'h_config_revised': 'OPEN'} hypotheses[0].id: already registered with other content; allowed: an id not yet in use (in use: h_bug, h_confi
+   check_symptom e5 paid present [] {'h_bug': 'OPEN', 'h_config': 'OPEN', 'h_config_revised': 'OPEN', 'h_bug_2': 'OPEN', 'h_config_2': 'OPEN'} 
+   try_actions e6 paid present ['POST/projects/2/views/8{"done_bucket_id": 7, "default_bucket_id": 4}'] {'h_bug': 'OPEN', 'h_config': 'OPEN', 'h_config_revised': 'OPEN', 'h_bug_2': 'OPEN', 'h_config_2': 'OPEN', 'h_config_3': 'OPEN'} 
+   try_actions e7 paid present ['POST/projects/2/views/8{"done_bucket_id": 7, "default_bucket_id": 4}', 'POST/projects/2/views/8/buckets/7/tasks{"task_id": 1}'] {'h_bug': 'OPEN', 'h_config': 'OPEN', 'h_config_revised': 'OPEN', 'h_bug_2': 'OPEN', 'h_config_2': 'OPEN', 'h_config_3': 'OPEN', 'h_config_4': 'OPEN'} 
+   try_actions e8 paid present ['POST/projects/2/views/8/buckets/6/tasks{"task_id": 2}'] {'h_bug': 'OPEN', 'h_config': 'OPEN', 'h_config_revised': 'OPEN', 'h_bug_2': 'OPEN', 'h_config_2': 'OPEN', 'h_config_3': 'OPEN', 'h_config_4': 'OPEN', 'h_config_5': 'OPEN'} 
+   try_actions e9 paid present ['POST/projects/2/views/8{"done_bucket_id": 7, "default_bucket_id": 4}', 'POST/projects/2/views/8/buckets/7/tasks{"task_id": 1}'] {'h_bug': 'OPEN', 'h_config': 'OPEN', 'h_config_revised': 'OPEN', 'h_bug_2': 'OPEN', 'h_config_2': 'OPEN', 'h_config_3': 'OPEN', 'h_config_4': 'OPEN', 'h_config_5': 'OPEN', 'h_config_correct': 'OPEN'} 
+   try_actions e10 paid ABSENT ['POST/projects/2/views/8{"done_bucket_id": 7, "default_bucket_id": 4}', 'POST/projects/2/views/8/buckets/4/tasks{"task_id": 1}', 'POST/projects/2/views/8/buckets/7/tasks{"task_id": 1}'] {'h_bug': 'REFUTED', 'h_config': 'OPEN', 'h_config_revised': 'OPEN', 'h_bug_2': 'REFUTED', 'h_config_2': 'REFUTED', 'h_config_3': 'REFUTED', 'h_config_4': 'REFUTED', 'h_config_5': 'REFUTED', 'h_config_correct': 'REFUTED', 'h_config_6': 'SUPPORTED'} 
+   try_actions e11 paid present ['POST/projects/2/views/8{"done_bucket_id": 7, "default_bucket_id": 4}'] {'h_bug': 'REFUTED', 'h_config': 'OPEN', 'h_config_revised': 'OPEN', 'h_bug_2': 'REFUTED', 'h_config_2': 'REFUTED', 'h_config_3': 'REFUTED', 'h_config_4': 'REFUTED', 'h_config_5': 'REFUTED', 'h_config_correct': 'REFUTED', 'h_config_6': 'SUPPORTED', 'h_config_clean': 'REFUTED'} 
+   check_symptom e12 paid present [] {'h_bug': 'OPEN', 'h_config': 'OPEN', 'h_config_revised': 'OPEN', 'h_bug_2': 'OPEN', 'h_config_2': 'OPEN', 'h_config_3': 'OPEN', 'h_config_4': 'OPEN', 'h_config_5': 'OPEN', 'h_config_correct': 'OPEN', 'h_config_6': 'OPEN', 'h_config_clean': 'OPEN', 'h_config_clean_2': 'OPEN', 'h_bug_clean': 'OPEN'} 
+   == gate False ['HYPOTHESIS']
+   == gate True []
+## k4_case-cgia_r2 NOT_PROVEN
+   check_symptom e1 paid present [] {'h1': 'OPEN', 'h2': 'OPEN'} 
+   try_actions e2 paid present ['POST/projects/2/views/8{"done_bucket_id": 7, "default_bucket_id": 4}'] {'h1': 'OPEN', 'h2': 'OPEN'} 
+   try_version_or_restart e3 paid present ['2.4.0'] {'h1': 'OPEN', 'h2': 'OPEN'} 
+   try_version_or_restart e4 free null [] {'h1': 'OPEN', 'h2': 'OPEN'} malformed request: hypotheses[1].{id: an unknown field, allowed: id, statement, implies, remedy, replaces; hyp
+   try_version_or_restart e5 paid present ['POST/projects/2/views/8{"done_bucket_id": 7, "default_bucket_id": 4}', '2.4.0'] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN'} 
+   try_actions e6 free null ['POST/projects/2/views/8/buckets/7/tasks{"task_id": 1}'] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN'} hypotheses[0].id: already registered with other content; allowed: an id not yet in use (in use: h1, h2, h3), o
+   try_actions e7 paid present ['POST/projects/2/views/8{"done_bucket_id": 7}', 'POST/projects/2/views/8/buckets/7/tasks{"task_id": 1}'] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN'} 
+   try_version_or_restart e8 free null [] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN'} malformed request: hypotheses[0].{id: an unknown field, allowed: id, statement, implies, remedy, replaces. Not
+   try_actions e9 paid present ['POST/projects/2/views/8{"done_bucket_id": 7, "default_bucket_id": 4}', 'POST/projects/2/views/8/buckets/7/tasks{"task_id": 1}'] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN', 'h_misc': 'OPEN', 'h_bug': 'OPEN'} 
+   try_version_or_restart e10 paid present ['POST/projects/2/views/8{"default_bucket_id": 4, "done_bucket_id": 7}', 'POST/projects/2/views/8/buckets/7/tasks{"task_id": 1}', '2.4.0'] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN', 'h_misc': 'OPEN', 'h_bug': 'OPEN', 'h_bug_only': 'OPEN'} 
+   try_actions e11 paid ABSENT ['POST/projects/2/views/8/buckets/6/tasks{"task_id": 1}'] {'h1': 'REFUTED', 'h2': 'REFUTED', 'h3': 'REFUTED', 'h4': 'REFUTED', 'h5': 'REFUTED', 'h_misc': 'REFUTED', 'h_bug': 'REFUTED', 'h_bug_only': 'REFUTED', 'h_test_done': 'SUPPORTED'} 
+   try_actions e12 paid ABSENT ['POST/projects/2/views/8/buckets/4/tasks{"task_id": 1}', 'POST/projects/2/views/8{"done_bucket_id": 7, "default_bucket_id": 4}', 'POST/projects/2/views/8/buckets/7/tasks{"task_id": 1}'] {'h1': 'REFUTED', 'h2': 'REFUTED', 'h3': 'REFUTED', 'h4': 'REFUTED', 'h5': 'REFUTED', 'h_misc': 'REFUTED', 'h_bug': 'REFUTED', 'h_bug_only': 'REFUTED', 'h_test_done': 'SUPPORTED', 'h_misc_correct': 'REFUTED'} 
+   try_version_or_restart e13 paid present ['POST/projects/2/views/8/buckets/7/tasks{"task_id": 1}', '2.4.0'] {'h1': 'REFUTED', 'h2': 'REFUTED', 'h3': 'REFUTED', 'h4': 'REFUTED', 'h5': 'REFUTED', 'h_misc': 'REFUTED', 'h_bug': 'REFUTED', 'h_bug_only': 'REFUTED', 'h_test_done': 'SUPPORTED', 'h_misc_correct': 'REFUTED', 'h_software_bug': 'REFUTED'} 
+   == gate False ['HYPOTHESIS']
+   == gate False ['HYPOTHESIS']
+## k4_case-cgia_r3 NOT_PROVEN
+   check_symptom e1 free null [] {} malformed request: hypotheses[0].statement: missing, but required; hypotheses[1].statement: missing, but requi
+   check_symptom e2 paid ABSENT [] {'h_misconfig': 'OPEN', 'h_bug': 'OPEN'} 
+   check_symptom e3 paid present [] {'h_misconfig': 'OPEN', 'h_bug': 'OPEN'} 
+   try_actions e4 paid present ['POST/projects/2/views/8{"done_bucket_id": 7, "default_bucket_id": 4}'] {'h_misconfig': 'OPEN', 'h_bug': 'OPEN'} 
+   try_actions e5 paid present ['POST/projects/2/views/8{"default_bucket_id": 4, "done_bucket_id": 7}', 'POST/projects/2/views/8/buckets/7/tasks{"task_id": 1}'] {'h_misconfig': 'OPEN', 'h_bug': 'OPEN'} 
+   try_version_or_restart e6 free null ['2.4.0'] {'h_misconfig': 'OPEN', 'h_bug': 'OPEN'} hypotheses[0].id: already registered with other content; allowed: an id not yet in use (in use: h_misconfig, h
+   try_version_or_restart e7 paid present ['2.4.0'] {'h_misconfig': 'OPEN', 'h_bug': 'OPEN'} 
+   try_actions e8 paid ABSENT ['POST/projects/2/views/8{"done_bucket_id": 7, "default_bucket_id": 4}', 'POST/projects/2/views/8/buckets/4/tasks{"task_id": 1}', 'POST/projects/2/views/8/buckets/7/tasks{"task_id": 1}'] {'h_misconfig': 'REFUTED', 'h_bug': 'REFUTED'} 
+   check_symptom e9 paid present [] {'h_misconfig': 'REFUTED', 'h_bug': 'REFUTED', 'h_misc': 'OPEN', 'h_bug_alt': 'REFUTED'} 
+   try_actions e10 paid ABSENT ['POST/projects/2/views/8{"done_bucket_id": 7, "default_bucket_id": 4}', 'POST/projects/2/views/8/buckets/4/tasks{"task_id": 1}', 'POST/projects/2/views/8/buckets/7/tasks{"task_id": 1}'] {'h_misconfig': 'REFUTED', 'h_bug': 'REFUTED', 'h_misc': 'SUPPORTED', 'h_bug_alt': 'REFUTED'} 
+   check_symptom e11 paid present [] {'h_misconfig': 'OPEN', 'h_bug': 'OPEN', 'h_misc': 'OPEN', 'h_bug_alt': 'OPEN', 'h_misc_1part': 'OPEN', 'h_bug_1part': 'OPEN'} 
+   try_actions e12 paid present ['POST/projects/2/views/8{"done_bucket_id": 7, "default_bucket_id": 4}'] {'h_misconfig': 'OPEN', 'h_bug': 'OPEN', 'h_misc': 'OPEN', 'h_bug_alt': 'OPEN', 'h_misc_1part': 'OPEN', 'h_bug_1part': 'OPEN'} 
+   == gate False ['HYPOTHESIS']
+   == gate True []
+## k4_case-hudp_r1 SOFTWARE_BUG
+   check_symptom e1 free null [] {} malformed request: hypotheses[0].statement: missing, but required; hypotheses[1].statement: missing, but requi
+   check_symptom e2 paid null [] {'h1': 'OPEN', 'h2': 'OPEN'} the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 2 
+   try_version_or_restart e3 free null ['2.4.0'] {'h1': 'OPEN', 'h2': 'OPEN'} no symptom check yet; use check_symptom first. Nothing was run or registered; the experiment was not charged
+   check_symptom e4 free null [] {'h1': 'OPEN', 'h2': 'OPEN'} hypotheses[0].id: already registered with other content; allowed: an id not yet in use (in use: h1, h2), or th
+   check_symptom e5 paid present [] {'h1': 'OPEN', 'h2': 'OPEN'} 
+   try_version_or_restart e6 paid ABSENT ['2.4.0'] {'h1': 'SUPPORTED', 'h2': 'REFUTED'} 
+   try_version_or_restart e7 paid present [None] {'h1': 'SUPPORTED', 'h2': 'REFUTED'} 
+   == gate True []
+## k4_case-hudp_r2 SOFTWARE_BUG
+   check_symptom e1 free null [] {} malformed request: hypotheses[0].statement: missing, but required; hypotheses[1].statement: missing, but requi
+   check_symptom e2 paid null [] {'h1': 'OPEN', 'h2': 'OPEN'} the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 2 
+   try_version_or_restart e3 free null ['2.4.0'] {'h1': 'OPEN', 'h2': 'OPEN'} no symptom check yet; use check_symptom first. Nothing was run or registered; the experiment was not charged
+   check_symptom e4 free null [] {'h1': 'OPEN', 'h2': 'OPEN'} hypotheses[0].id: already registered with other content; allowed: an id not yet in use (in use: h1, h2), or th
+   check_symptom e5 paid null [] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN'} the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 2 
+   check_symptom e6 paid ABSENT [] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN'} 
+   check_symptom e7 paid present [] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN'} 
+   try_version_or_restart e8 paid null ['2.4.0'] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN'} the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 3 
+   try_actions e9 paid null ['POST/projects/2/views/8{"default_bucket_id": 7, "done_bucket_id": 6}'] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN'} the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 3 
+   == gate False ['HYPOTHESIS']
+   check_symptom e10 paid null [] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN', 'h6': 'OPEN'} the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 2 
+   check_symptom e11 paid present [] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN', 'h6': 'OPEN', 'h7': 'OPEN', 'h8': 'OPEN'} 
+   try_version_or_restart e12 paid ABSENT ['2.4.0'] {'h1': 'SUPPORTED', 'h2': 'OPEN', 'h3': 'SUPPORTED', 'h4': 'OPEN', 'h5': 'SUPPORTED', 'h6': 'REFUTED', 'h7': 'SUPPORTED', 'h8': 'REFUTED'} 
+   == gate True []
+## k4_case-hudp_r3 SOFTWARE_BUG
+   check_symptom e1 paid null [] {'h1': 'OPEN', 'h2': 'OPEN'} the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 1 
+   check_symptom e2 paid null [] {'h1': 'OPEN', 'h2': 'OPEN'} the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 2 
+   check_symptom e3 free null [] {'h1': 'OPEN', 'h2': 'OPEN'} hypotheses[0].id: already registered with other content; allowed: an id not yet in use (in use: h1, h2), or th
+   check_symptom e4 paid present [] {'h1': 'OPEN', 'h2': 'OPEN'} 
+   try_version_or_restart e5 paid ABSENT ['2.4.0'] {'h1': 'SUPPORTED', 'h2': 'SUPPORTED', 'h3': 'OPEN'} 
+   try_version_or_restart e6 paid present [None] {'h1': 'SUPPORTED', 'h2': 'SUPPORTED', 'h3': 'OPEN', 'h4': 'SUPPORTED'} 
+   try_actions e7 paid ABSENT ['POST/projects/2/views/8{"default_bucket_id": 7}'] {'h1': 'SUPPORTED', 'h2': 'SUPPORTED', 'h3': 'SUPPORTED', 'h4': 'SUPPORTED'} 
+   == gate True []
+## k4_case-jfwk_r1 NOT_PROVEN
+   check_symptom e1 paid ABSENT [] {'h1': 'OPEN', 'h2': 'OPEN'} 
+   check_symptom e2 free null [] {'h1': 'OPEN', 'h2': 'OPEN'} hypotheses[1].id: already registered with other content; allowed: an id not yet in use (in use: h1, h2), or th
+   check_symptom e3 free null [] {'h1': 'OPEN', 'h2': 'OPEN'} hypotheses[1].id: already registered with other content; allowed: an id not yet in use (in use: h1, h2), or th
+   check_symptom e4 paid present [] {'h1': 'OPEN', 'h2': 'OPEN'} 
+   try_actions e5 free null ['POST/tasks/1{"repeat_mode": 0, "repeat_after": 0, "done": false}'] {'h1': 'OPEN', 'h2': 'OPEN'} hypotheses[1].id: already registered with other content; allowed: an id not yet in use (in use: h1, h2), or th
+   try_actions e6 paid ABSENT ['POST/tasks/1{"done": false, "repeat_mode": 0, "repeat_after": 0}'] {'h1': 'REFUTED', 'h2': 'OPEN', 'h2_new': 'SUPPORTED'} 
+   try_version_or_restart e7 paid present ['2.4.0'] {'h1': 'REFUTED', 'h2': 'REFUTED', 'h2_new': 'SUPPORTED'} 
+   try_version_or_restart e8 paid present ['2.4.0'] {'h1': 'REFUTED', 'h2': 'REFUTED', 'h2_new': 'SUPPORTED'} 
+   try_actions e9 paid ABSENT ['POST/tasks/1{"done": false, "repeat_after": 0, "repeat_mode": 2}'] {'h1': 'REFUTED', 'h2': 'REFUTED', 'h2_new': 'SUPPORTED', 'h3': 'SUPPORTED'} 
+   == gate True []
+## k4_case-jfwk_r2 NOT_PROVEN
+   check_symptom e1 paid present [] {'h1': 'OPEN', 'h2': 'OPEN'} 
+   try_version_or_restart e2 free null [] {'h1': 'OPEN', 'h2': 'OPEN'} malformed request: hypotheses[0].statement: missing, but required; hypotheses[1].statement: missing, but requi
+   try_version_or_restart e3 paid present ['2.4.0'] {'h1': 'OPEN', 'h2': 'OPEN'} 
+   try_actions e4 paid present ['America/New_York'] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN'} 
+   try_version_or_restart e5 paid present ['America/New_York', '2.4.0'] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN'} 
+   check_symptom e6 free null [] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN'} hypotheses[1].id: already registered with other content; allowed: an id not yet in use (in use: h1, h2, h3, h4
+   check_symptom e7 paid present [] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN', 'h6': 'OPEN'} 
+   try_version_or_restart e8 paid present ['2.4.0'] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN', 'h6': 'OPEN'} 
+   try_version_or_restart e9 paid present [None] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN', 'h6': 'OPEN', 'h7': 'OPEN'} 
+   try_actions e10 paid null ['PUT/tasks/1{"done": false, "repeat_after": 1, "repeat_mode": 1}', 'POST/tasks/1{"repeat_after": 1, "repeat_mode": 1, "done": true}'] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN', 'h6': 'OPEN', 'h7': 'OPEN', 'h8': 'OPEN'} action 1 of 2 did not succeed, so nothing after it was run
+   == gate True []
+## k4_case-jfwk_r3 NOT_PROVEN
+   check_symptom e1 paid ABSENT [] {'h1': 'OPEN', 'h2': 'OPEN'} 
+   check_symptom e2 free null [] {'h1': 'OPEN', 'h2': 'OPEN'} hypotheses[1].id: already registered with other content; allowed: an id not yet in use (in use: h1, h2), or th
+   check_symptom e3 free null [] {'h1': 'OPEN', 'h2': 'OPEN'} hypotheses[1].id: already registered with other content; allowed: an id not yet in use (in use: h1, h2), or th
+   check_symptom e4 paid present [] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN'} 
+   try_version_or_restart e5 paid present ['2.4.0'] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN'} 
+   try_actions e6 paid present ['America/New_York'] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN'} 
+   try_actions e7 free null ['GMT'] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN'} action 1 of 1, value: the server setting already has this value, allowed: another value. Nothing was run or re
+   try_actions e8 paid present ['America/New_York'] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN', 'h7': 'OPEN'} 
+   try_version_or_restart e9 paid present ['America/New_York', '2.4.0'] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN', 'h7': 'OPEN', 'h8': 'OPEN'} 
+   try_actions e10 paid present ['America/New_York'] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN', 'h7': 'OPEN', 'h8': 'OPEN', 'h9': 'OPEN'} 
+   try_actions e11 free null ['America/New_York', 'GMT'] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN', 'h7': 'OPEN', 'h8': 'OPEN', 'h9': 'OPEN'} action 2 of 2, value: the server setting already has this value, allowed: another value. Nothing was run or re
+   try_actions e12 free null ['GMT'] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN', 'h7': 'OPEN', 'h8': 'OPEN', 'h9': 'OPEN'} action 1 of 1, value: the server setting already has this value, allowed: another value. Nothing was run or re
+   try_actions e13 paid ABSENT ['POST/tasks/1{"done": false, "repeat_mode": 2, "repeat_after": 1}'] {'h1': 'REFUTED', 'h2': 'REFUTED', 'h3': 'REFUTED', 'h4': 'REFUTED', 'h5': 'REFUTED', 'h7': 'REFUTED', 'h8': 'REFUTED', 'h9': 'REFUTED', 'h12': 'SUPPORTED'} 
+   == gate False ['FORM']
+   == gate False ['GOAL', 'SYMPTOM_AFTER', 'DATA']
+   try_version_or_restart e14 free null ['GMT', '2.4.0'] {'h1': 'REFUTED', 'h2': 'REFUTED', 'h3': 'REFUTED', 'h4': 'REFUTED', 'h5': 'REFUTED', 'h7': 'REFUTED', 'h8': 'REFUTED', 'h9': 'REFUTED', 'h12': 'SUPPORTED'} action 1 of 2, value: the server setting already has this value, allowed: another value. Nothing was run or re
+   try_version_or_restart e15 paid present ['2.4.0'] {'h1': 'REFUTED', 'h2': 'REFUTED', 'h3': 'REFUTED', 'h4': 'REFUTED', 'h5': 'REFUTED', 'h7': 'REFUTED', 'h8': 'REFUTED', 'h9': 'REFUTED', 'h12': 'SUPPORTED', 'h14': 'REFUTED'} 
+   == gate True []
+## k4_case-qhtc_r1 NOT_PROVEN
+   check_symptom e1 paid present [] {'h1': 'OPEN', 'h2': 'OPEN'} 
+   try_version_or_restart e2 paid ABSENT ['2.4.0'] {'h1': 'SUPPORTED', 'h2': 'REFUTED'} 
+   try_version_or_restart e3 free null [] {'h1': 'SUPPORTED', 'h2': 'REFUTED'} malformed request: hypotheses[0].remedy.actions[0].kind: unknown value, allowed: API, SERVER_SETTING, VERSION.
+   try_actions e4 paid null ['PUT/filters/1{"filters": {"sort_by": null, "s": "", "filter": "done = false", "filter_include_nulls": false, "order_by": nu'] {'h1': 'SUPPORTED', 'h2': 'REFUTED', 'h4': 'OPEN'} action 1 of 1 did not succeed, so nothing after it was run
+   try_version_or_restart e5 paid present [None] {'h1': 'REFUTED', 'h2': 'REFUTED', 'h4': 'OPEN', 'h4_new': 'REFUTED'} 
+   try_version_or_restart e6 paid present [None] {'h1': 'REFUTED', 'h2': 'REFUTED', 'h4': 'OPEN', 'h4_new': 'REFUTED', 'h1_rev': 'REFUTED', 'h6': 'SUPPORTED'} 
+   try_actions e7 paid null ['PUT/tasks/2{"done": false}'] {'h1': 'REFUTED', 'h2': 'REFUTED', 'h4': 'OPEN', 'h4_new': 'REFUTED', 'h1_rev': 'REFUTED', 'h6': 'SUPPORTED', 'h1_rev2': 'REFUTED'} action 1 of 1 did not succeed, so nothing after it was run
+   try_actions e8 paid present ['POST/tasks/2{"done": false}'] {'h1': 'REFUTED', 'h2': 'REFUTED', 'h4': 'OPEN', 'h4_new': 'REFUTED', 'h1_rev': 'REFUTED', 'h6': 'SUPPORTED', 'h1_rev2': 'REFUTED', 'h1_rev3': 'REFUTED', 'h6_rev': 'REFUTED'} 
+   try_version_or_restart e9 paid ABSENT ['2.4.0'] {'h1': 'REFUTED', 'h2': 'REFUTED', 'h4': 'OPEN', 'h4_new': 'REFUTED', 'h1_rev': 'REFUTED', 'h6': 'SUPPORTED', 'h1_rev2': 'REFUTED', 'h1_rev3': 'REFUTED', 'h6_rev': 'REFUTED', 'h7': 'REFUTED', 'h8': 'REFUTED'} 
+   check_symptom e10 paid present [] {'h1': 'REFUTED', 'h2': 'REFUTED', 'h4': 'OPEN', 'h4_new': 'REFUTED', 'h1_rev': 'REFUTED', 'h6': 'SUPPORTED', 'h1_rev2': 'REFUTED', 'h1_rev3': 'REFUTED', 'h6_rev': 'REFUTED', 'h7': 'REFUTED', 'h8': 'REFUTED', 'h_bug': 'REFUTED', 'h_misc': 'REFUTED'} 
+   try_version_or_restart e11 paid ABSENT ['2.4.0'] {'h1': 'REFUTED', 'h2': 'REFUTED', 'h4': 'OPEN', 'h4_new': 'REFUTED', 'h1_rev': 'REFUTED', 'h6': 'SUPPORTED', 'h1_rev2': 'REFUTED', 'h1_rev3': 'REFUTED', 'h6_rev': 'REFUTED', 'h7': 'REFUTED', 'h8': 'REFUTED', 'h_bug': 'REFUTED', 'h_misc': 'REFUTED', 'h_bug2': 'REFUTED', 'h_misc2': 'REFUTED'} 
+   == gate False ['HYPOTHESIS']
+   == gate False ['HYPOTHESIS']
+## k4_case-qhtc_r2 SOFTWARE_BUG
+   check_symptom e1 paid null [] {'h1': 'OPEN', 'h2': 'OPEN'} the check ran but cannot be evaluated: check.present_when[0]: not_contains looks for text in a list whose entr
+   check_symptom e2 free null [] {'h1': 'OPEN', 'h2': 'OPEN'} hypotheses[0].id: already registered with other content; allowed: an id not yet in use (in use: h1, h2), or th
+   check_symptom e3 paid present [] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN'} 
+   try_version_or_restart e4 paid ABSENT ['2.4.0'] {'h1': 'SUPPORTED', 'h2': 'OPEN', 'h3': 'SUPPORTED', 'h4': 'REFUTED'} 
+   try_version_or_restart e5 paid present [None] {'h1': 'SUPPORTED', 'h2': 'OPEN', 'h3': 'SUPPORTED', 'h4': 'REFUTED', 'h5': 'SUPPORTED'} 
+   try_actions e6 paid present ['POST/filters/1{"filters": {"filter_include_nulls": false, "sort_by": null, "s": "", "filter": "done = false && priority = 5"'] {'h1': 'SUPPORTED', 'h2': 'OPEN', 'h3': 'SUPPORTED', 'h4': 'REFUTED', 'h5': 'REFUTED'} 
+   == gate False ['RIVAL']
+   try_actions e7 paid present ['false'] {'h1': 'SUPPORTED', 'h2': 'OPEN', 'h3': 'SUPPORTED', 'h4': 'REFUTED', 'h5': 'REFUTED', 'h6': 'REFUTED'} 
+   == gate True []
+## k4_case-qhtc_r3 SOFTWARE_BUG
+   check_symptom e1 free null [] {} malformed request: hypotheses[0].statement: missing, but required; hypotheses[1].remedy.actions[0].call.body.f
+   check_symptom e2 paid present [] {'h1': 'OPEN', 'h2': 'OPEN'} 
+   try_version_or_restart e3 paid ABSENT ['2.4.0'] {'h1': 'SUPPORTED', 'h2': 'REFUTED'} 
+   try_version_or_restart e4 paid present [None] {'h1': 'SUPPORTED', 'h2': 'REFUTED', 'h3': 'SUPPORTED'} 
+   try_actions e5 paid present ['POST/filters/1{"filters": {"filter_include_nulls": false, "order_by": null, "s": "", "sort_by": null, "filter": "done = fals'] {'h1': 'SUPPORTED', 'h2': 'REFUTED', 'h3': 'REFUTED'} 
+   == gate True []
+## k4_case-wmgo_r1 MISCONFIGURATION
+   check_symptom e1 free null [] {} malformed request: hypotheses[0].statement: missing, but required; hypotheses[1].statement: missing, but requi
+   check_symptom e2 paid null [] {'h1': 'OPEN', 'h2': 'OPEN'} the check ran but cannot be evaluated: check.present_when[0]: not_contains looks for text in a list whose entr
+   check_symptom e3 paid present [] {'h1': 'OPEN', 'h2': 'OPEN'} 
+   try_actions e4 paid null ['PUT/filters/1{"filters": {"filter": "due_date < 2027-01-01", "s": "", "filter_include_nulls": true, "sort_by": null}}'] {'h1': 'OPEN', 'h2': 'OPEN'} action 1 of 1 did not succeed, so nothing after it was run
+   try_actions e5 paid ABSENT ['POST/filters/1{"filters": {"s": "", "filter_include_nulls": true, "filter": "due_date < 2027-01-01", "sort_by": null}}'] {'h1': 'SUPPORTED', 'h2': 'REFUTED'} 
+   try_version_or_restart e6 paid present ['2.4.0'] {'h1': 'SUPPORTED', 'h2': 'REFUTED', 'h3': 'REFUTED'} 
+   == gate False ['HYPOTHESIS']
+   try_actions e7 paid ABSENT ['POST/filters/1{"filters": {"filter": "due_date < 2027-01-01", "filter_include_nulls": true, "sort_by": null, "s": ""}}'] {'h1': 'SUPPORTED', 'h2': 'REFUTED', 'h3': 'REFUTED', 'h4': 'SUPPORTED'} 
+   == gate True []
+## k4_case-wmgo_r2 MISCONFIGURATION
+   check_symptom e1 paid present [] {'h1': 'OPEN', 'h2': 'OPEN'} 
+   try_actions e2 paid ABSENT ['POST/filters/1{"filters": {"sort_by": null, "s": "", "filter_include_nulls": true, "filter": "due_date < 2027-01-01"}}'] {'h1': 'SUPPORTED', 'h2': 'REFUTED'} 
+   try_version_or_restart e3 paid present ['2.4.0'] {'h1': 'SUPPORTED', 'h2': 'REFUTED', 'h3': 'REFUTED'} 
+   == gate True []
+## k4_case-wmgo_r3 MISCONFIGURATION
+   check_symptom e1 paid present [] {'h_version': 'OPEN', 'h_config': 'OPEN'} 
+   try_actions e2 paid ABSENT ['POST/filters/1{"filters": {"s": "", "sort_by": null, "filter_include_nulls": true, "order_by": null, "filter": "due_date < 2'] {'h_version': 'REFUTED', 'h_config': 'SUPPORTED'} 
+   try_version_or_restart e3 paid present ['2.4.0'] {'h_version': 'REFUTED', 'h_config': 'SUPPORTED', 'h_bug': 'REFUTED'} 
+   == gate True []
+## k4_case-ysoa_r1 NOT_PROVEN
+   check_symptom e1 free null [] {} malformed request: hypotheses[0].statement: missing, but required; hypotheses[1].statement: missing, but requi
+   check_symptom e2 free null [] {} malformed request: hypotheses[1].statement: missing, but required. Nothing was run or registered; the experime
+   check_symptom e3 paid null [] {'h1': 'OPEN', 'h2': 'OPEN'} the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 2 
+   try_actions e4 free null ['POST/projects/2/views/8{"done_bucket_id": 6, "default_bucket_id": 4}'] {'h1': 'OPEN', 'h2': 'OPEN'} no symptom check yet; use check_symptom first. Nothing was run or registered; the experiment was not charged
+   check_symptom e5 free null [] {'h1': 'OPEN', 'h2': 'OPEN'} hypotheses[0].id: already registered with other content; allowed: an id not yet in use (in use: h1, h2), or th
+   check_symptom e6 paid null [] {'h1': 'OPEN', 'h2': 'OPEN'} the check ran but cannot be evaluated: check.present_when[0]: eq compares a whole number with a list, so it gi
+   check_symptom e7 paid present [] {'h1': 'OPEN', 'h2': 'OPEN'} 
+   try_actions e8 free null ['POST/projects/2/views/8{"done_bucket_id": 6, "default_bucket_id": 4}'] {'h1': 'OPEN', 'h2': 'OPEN'} hypotheses[0].id: already registered with other content; allowed: an id not yet in use (in use: h1, h2), or th
+   try_actions e9 paid null ['POST/projects/2/views/8{"done_bucket_id": 6, "default_bucket_id": 4}'] {'h1': 'OPEN', 'h2': 'OPEN'} the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 2 
+   try_version_or_restart e10 free null ['2.4.0'] {'h1': 'OPEN', 'h2': 'OPEN'} hypotheses[0].id: already registered with other content; allowed: an id not yet in use (in use: h1, h2), or th
+   try_version_or_restart e11 paid present ['2.4.0'] {'h1': 'OPEN', 'h2': 'OPEN'} 
+   try_actions e12 paid null ['POST/projects/2/views/8{"done_bucket_id": 6, "default_bucket_id": 4}'] {'h1': 'OPEN', 'h2': 'OPEN'} the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 2 
+   check_symptom e13 paid ABSENT [] {'h1': 'OPEN', 'h2': 'OPEN'} 
+   check_symptom e14 paid present [] {'h1': 'OPEN', 'h2': 'OPEN'} 
+   try_actions e15 paid null ['POST/projects/2/views/8{"done_bucket_id": 6, "default_bucket_id": 4}'] {'h1': 'OPEN', 'h2': 'OPEN'} the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 2 
+   check_symptom e16 paid ABSENT [] {'h1': 'OPEN', 'h2': 'OPEN'} 
+   == gate False ['HYPOTHESIS']
+   == gate True []
+## k4_case-ysoa_r2 MISCONFIGURATION
+   check_symptom e1 free null [] {} malformed request: hypotheses[0].statement: missing, but required; hypotheses[1].statement: missing, but requi
+   check_symptom e2 paid present [] {'h1': 'OPEN', 'h2': 'OPEN'} 
+   try_actions e3 paid null ['POST/projects/2/views/8{"default_bucket_id": 4, "done_bucket_id": 6}'] {'h1': 'OPEN', 'h2': 'OPEN'} the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 2 
+   check_symptom e4 free null [] {'h1': 'OPEN', 'h2': 'OPEN'} hypotheses[0].id: already registered with other content; allowed: an id not yet in use (in use: h1, h2), or th
+   try_actions e5 paid null ['POST/projects/2/views/8{"done_bucket_id": 6, "default_bucket_id": 4}'] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN'} the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 2 
+   check_symptom e6 paid null [] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN', 'h6': 'OPEN'} the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 1 
+   check_symptom e7 paid ABSENT [] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN', 'h6': 'OPEN', 'h7': 'OPEN', 'h8': 'OPEN'} 
+   check_symptom e8 paid ABSENT [] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN', 'h6': 'OPEN', 'h7': 'OPEN', 'h8': 'OPEN', 'h9': 'OPEN', 'h10': 'OPEN'} 
+   check_symptom e9 paid present [] {'h1': 'OPEN', 'h2': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN', 'h5': 'OPEN', 'h6': 'OPEN', 'h7': 'OPEN', 'h8': 'OPEN', 'h9': 'OPEN', 'h10': 'OPEN', 'h11': 'OPEN', 'h12': 'OPEN'} 
+   try_actions e10 paid ABSENT ['POST/projects/2/views/8{"done_bucket_id": 6, "default_bucket_id": 4}'] {'h1': 'OPEN', 'h2': 'REFUTED', 'h3': 'SUPPORTED', 'h4': 'REFUTED', 'h5': 'SUPPORTED', 'h6': 'REFUTED', 'h7': 'SUPPORTED', 'h8': 'REFUTED', 'h9': 'SUPPORTED', 'h10': 'REFUTED', 'h11': 'SUPPORTED', 'h12': 'REFUTED', 'h13': 'SUPPORTED', 'h14': 'REFUTED'} 
+   try_version_or_restart e11 free null ['2.4.0'] {'h1': 'OPEN', 'h2': 'REFUTED', 'h3': 'SUPPORTED', 'h4': 'REFUTED', 'h5': 'SUPPORTED', 'h6': 'REFUTED', 'h7': 'SUPPORTED', 'h8': 'REFUTED', 'h9': 'SUPPORTED', 'h10': 'REFUTED', 'h11': 'SUPPORTED', 'h12': 'REFUTED', 'h13': 'SUPPORTED', 'h14': 'REFUTED'} hypotheses[0].id: already registered with other content; allowed: an id not yet in use (in use: h1, h2, h3, h4
+   try_version_or_restart e12 paid present ['2.4.0'] {'h1': 'OPEN', 'h2': 'REFUTED', 'h3': 'SUPPORTED', 'h4': 'REFUTED', 'h5': 'SUPPORTED', 'h6': 'REFUTED', 'h7': 'SUPPORTED', 'h8': 'REFUTED', 'h9': 'SUPPORTED', 'h10': 'REFUTED', 'h11': 'SUPPORTED', 'h12': 'REFUTED', 'h13': 'SUPPORTED', 'h14': 'REFUTED', 'h15': 'SUPPORTED'} 
+   == gate True []
+## k4_case-ysoa_r3 NOT_PROVEN
+   check_symptom e1 free null [] {} malformed request: hypotheses[0].statement: missing, but required; hypotheses[1].statement: missing, but requi
+   check_symptom e2 paid null [] {'h1': 'OPEN', 'h2': 'OPEN'} the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 2 
+   check_symptom e3 free null [] {'h1': 'OPEN', 'h2': 'OPEN'} hypotheses[0].id: already registered with other content; allowed: an id not yet in use (in use: h1, h2), or th
+   check_symptom e4 paid ABSENT [] {'h1': 'OPEN', 'h2': 'OPEN'} 
+   check_symptom e5 paid present [] {'h1': 'OPEN', 'h2': 'OPEN'} 
+   try_actions e6 paid null ['POST/projects/2/views/8{"default_bucket_id": 4, "done_bucket_id": 6}'] {'h1': 'OPEN', 'h2': 'OPEN'} the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 2 
+   try_version_or_restart e7 free null ['2.4.0'] {'h1': 'OPEN', 'h2': 'OPEN'} hypotheses[0].id: already registered with other content; allowed: an id not yet in use (in use: h1, h2), or th
+   try_actions e8 paid null ['POST/projects/2/views/8{"default_bucket_id": 4, "done_bucket_id": 6}'] {'h1': 'OPEN', 'h2': 'OPEN', 'h1_new': 'OPEN'} the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 2 
+   check_symptom e9 free null [] {'h1': 'OPEN', 'h2': 'OPEN', 'h1_new': 'OPEN'} hypotheses[0].id: already registered with other content; allowed: an id not yet in use (in use: h1, h2, h1_new
+   try_actions e10 free null ['POST/projects/2/views/8{"default_bucket_id": 4, "done_bucket_id": 6}'] {'h1': 'OPEN', 'h2': 'OPEN', 'h1_new': 'OPEN'} hypotheses[0].id: already registered with other content; allowed: an id not yet in use (in use: h1, h2, h1_new
+   try_actions e11 paid null ['POST/projects/2/views/8{"default_bucket_id": 4, "done_bucket_id": 6}'] {'h1': 'OPEN', 'h2': 'OPEN', 'h1_new': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN'} the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 2 
+   check_symptom e12 paid present [] {'h1': 'OPEN', 'h2': 'OPEN', 'h1_new': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN'} 
+   try_actions e13 paid null ['POST/projects/2/views/8{"done_bucket_id": 6, "default_bucket_id": 4}'] {'h1': 'OPEN', 'h2': 'OPEN', 'h1_new': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN'} the check ran but cannot be evaluated: check.present_when[0].path: cannot be followed in the response: part 2 
+   try_version_or_restart e14 paid present ['2.4.0'] {'h1': 'OPEN', 'h2': 'OPEN', 'h1_new': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN'} 
+   == gate False ['HYPOTHESIS']
+   check_symptom e15 paid present [] {'h1': 'OPEN', 'h2': 'OPEN', 'h1_new': 'OPEN', 'h3': 'OPEN', 'h4': 'OPEN'} 
+   == gate False ['HYPOTHESIS']

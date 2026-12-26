@@ -1,0 +1,39 @@
+folders 73 Counter({('k1', 'completed'): 24, ('k3b', 'completed'): 24, ('k4', 'completed'): 24, ('k3b', 'gate_measurement'): 1})
+missing []
+T right 9 /24 | firm 3 /18 | NOT_PROVEN 6 /6
+U right 18 /24 | firm 12 /18 | NOT_PROVEN 6 /6
+C right 16 /24 | firm 10 /18 | NOT_PROVEN 6 /6
+world      truth              in   T U C
+case-abzg NOT_PROVEN         out 3 3 3
+case-cgia MISCONFIGURATION   out 0 0 1
+case-dmfo SOFTWARE_BUG       in  3 3 3
+case-hudp SOFTWARE_BUG       out 0 3 1
+case-jfwk NOT_PROVEN         out 3 3 3
+case-qhtc SOFTWARE_BUG       out 0 2 1
+case-wmgo MISCONFIGURATION   out 0 3 3
+case-ysoa MISCONFIGURATION   out 0 1 1
+accepted wrong/offlist in any attempt []
+U-T 9 runs (need 8 ); worlds ahead by 2+: 3 (need 3 ) [('case-hudp', 'SOFTWARE_BUG'), ('case-qhtc', 'SOFTWARE_BUG'), ('case-wmgo', 'MISCONFIGURATION')] behind by 2+: [] causes ahead 3
+U-C 2 runs (need 4 ); worlds ahead by 2+: 1 (need 2 ) [('case-hudp', 'SOFTWARE_BUG')] behind by 2+: [] causes ahead 1
+C-T 7 runs (need 8 ); worlds ahead by 2+: 1 (need 3 ) [('case-wmgo', 'MISCONFIGURATION')] behind by 2+: [] causes ahead 1
+always 2.4.0 on outside bugs 6
+T own runs 24 proposals 24 Counter({'none': 21, 'right': 3}) | rejected Counter() | runs with a rejected wrong/offlist claim 0
+   first proposals Counter({'none': 21, 'right': 3}) | rejection codes Counter()
+   requests 0 tokens 0 status Counter()
+U own runs 21 proposals 32 Counter({'right': 19, 'none': 10, 'offlist': 2, 'wrong': 1}) | rejected Counter({'right': 10, 'offlist': 2, 'none': 1, 'wrong': 1}) | runs with a rejected wrong/offlist claim 3
+   first proposals Counter({'right': 13, 'none': 6, 'offlist': 2}) | rejection codes Counter({'HYPOTHESIS': 11, 'FORM': 1, 'GOAL': 1, 'SYMPTOM_AFTER': 1, 'DATA': 1, 'RIVAL': 1})
+   requests 314 tokens 6673677 status Counter({200: 304, 503: 10})
+C own runs 22 proposals 41 Counter({'wrong': 15, 'none': 13, 'right': 13}) | rejected Counter({'wrong': 15, 'right': 6, 'none': 1}) | runs with a rejected wrong/offlist claim 13
+   first proposals Counter({'right': 11, 'wrong': 9, 'none': 2}) | rejection codes Counter({'GOAL': 13, 'SYMPTOM_AFTER': 10, 'DATA': 6, 'HEALTHY': 5, 'FORM': 3, 'MEASUREMENT': 2, 'RIVAL': 1, 'ACTIONS': 1})
+   requests 44 tokens 470521 status Counter({200: 41, 503: 3})
+router: decided Counter({('k3b', 'arm'): 22, ('k4', 'arm'): 21, ('k3b', 'playbook'): 3, ('k4', 'playbook'): 3})
+handed over 21 Counter({'case-abzg': 3, 'case-cgia': 3, 'case-hudp': 3, 'case-jfwk': 3, 'case-qhtc': 3, 'case-wmgo': 3, 'case-ysoa': 3}) table ended Counter({('arm finished', 1): 21})
+  after hand-over U Counter({('firm', 'True'): 9, ('NP', 'True'): 6, ('firm', 'False'): 6})
+  after hand-over C Counter({('firm', 'False'): 8, ('firm', 'True'): 7, ('NP', 'True'): 6})
+  NOT_PROVEN worlds, how it ended U Counter({('arm finished', True): 6})
+  NOT_PROVEN worlds, how it ended C Counter({('arm finished', True): 6})
+model runs 43 trace confirmed cloud 43
+seed changed 0 leak lists not empty [('k3b_case-cgia_r3_20261226T113710707738Z', ['copied from notes: remedy changes the same thing as the remedy']), ('k4_case-cgia_r2_20261226T112129219199Z', ['verdict word: software_bug']), ('k4_case-cgia_r3_20261226T113735453318Z', ['verdict word: misconfig']), ('k4_case-qhtc_r1_20261226T110743906461Z', ['copied from notes: chosen hypothesis differs from the registered one rival', 'copied from notes: differs from the registered one rival hypothesis differs', 'copied from notes: hypothesis differs from the registered one rival hypothesis'])]
+engine/commit Counter({('d0741a2f7f80', '2a8d318', False): 25, ('d0741a2f7f80', 'c0c44fc', False): 24, ('d0741a2f7f80', '497d71e', False): 24})
+failed attempts [('k3b_case-abzg_r1_20261226T105741409875Z', 'gate_measurement', 'proposals the gate could not measure: 2', [None, 'SOFTWARE_BUG', 'SOFTWARE_BUG', 'SOFTWARE_BUG'])]
+fakes {('new', 'completed', False): 24, ('old', 'completed', False): 6} accepted []

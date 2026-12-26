@@ -1,0 +1,16 @@
+k4 completed runs: wrong claims rejected 1 of them after measuring 1 in runs 1 Counter({'case-jfwk': 1})
+   first claim wrong Counter()
+   listed right claim made but run not right: [('k4_case-cgia_r1', [['HYPOTHESIS']]), ('k4_case-cgia_r2', [['HYPOTHESIS'], ['HYPOTHESIS']]), ('k4_case-qhtc_r1', [['HYPOTHESIS'], ['HYPOTHESIS']]), ('k4_case-ysoa_r3', [['HYPOTHESIS'], ['HYPOTHESIS']])]
+   own statement per right run used first proposal: 6
+   tokens max per run 496408 calls cap reached 0 experiments 159 at 10: 7
+k3b completed runs: wrong claims rejected 12 of them after measuring 11 in runs 12 Counter({'case-abzg': 3, 'case-hudp': 3, 'case-jfwk': 3, 'case-ysoa': 2, 'case-cgia': 1})
+   first claim wrong Counter({'case-abzg': 3, 'case-hudp': 3, 'case-jfwk': 3})
+   listed right claim made but run not right: [('k3b_case-cgia_r2', [['DATA']]), ('k3b_case-cgia_r3', [['DATA']]), ('k3b_case-qhtc_r2', [['RIVAL']]), ('k3b_case-ysoa_r1', [['GOAL', 'HEALTHY', 'DATA']]), ('k3b_case-ysoa_r2', [['GOAL', 'HEALTHY', 'DATA']])]
+   own statement per right run used first proposal: 5
+   tokens max per run 37180 calls cap reached 0 experiments 0 at 10: 0
+router faults []
+trace: model span gaps []
+tool calls without own span: 2 runs, 4 calls Counter({'k4_': 2})
+accepted definite 19 with DATA/HEALTHY not passed or unwanted fields []
+models Counter({('gemini-3.5-flash-lite', 'medium'): 358}) temperature set False
+root cause names or docs path in requests 0 issue-number-like 0

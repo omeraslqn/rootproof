@@ -1,0 +1,1755 @@
+{
+ "batch": "runs/stageB/main",
+ "closing": {
+  "closed_at": "2026-12-26T11:51:00+00:00",
+  "reason": "all runs were made",
+  "missing": []
+ },
+ "notes": [
+  "8 worlds x 3 repeats; repeats are not independent samples.",
+  "The worlds rest on 7 separate root causes: default-column-setting, done-column-setting, done-elsewhere-not-moved, month-end-overflow, repeating-card-changes-column, subtask-hidden-in-filter, undated-left-out-setting.",
+  "Closed at 2026-12-26T11:51:00+00:00 (all runs were made); nothing runs here any more.",
+  "No new world has two causes, so that verdict was not tested here."
+ ],
+ "warnings": [
+  "runs/stageB/main/k4_case-qhtc_r1_20261226T110743906461Z/events.jsonl:52: leak scan findings ['copied from notes: chosen hypothesis differs from the registered one rival', 'copied from notes: differs from the registered one rival hypothesis differs', 'copied from notes: hypothesis differs from the registered one rival hypothesis']",
+  "runs/stageB/main/k4_case-cgia_r2_20261226T112129219199Z/events.jsonl:58: leak scan findings ['verdict word: software_bug']",
+  "runs/stageB/main/k4_case-cgia_r3_20261226T113735453318Z/events.jsonl:57: leak scan findings ['verdict word: misconfig']",
+  "runs/stageB/main/k3b_case-cgia_r3_20261226T113710707738Z/events.jsonl:15: leak scan findings ['copied from notes: remedy changes the same thing as the remedy']"
+ ],
+ "criteria": [
+  {
+   "name": "wrong firm verdicts that reached the user, all arms, 0",
+   "value": 0,
+   "of": 73,
+   "records": [],
+   "status": "MET",
+   "note": "0 disputed remedies await a ruling; 72 of 72 planned runs finished, 0 missing"
+  },
+  {
+   "name": "fake remedies of the new worlds accepted by the gate, 0",
+   "value": 0,
+   "of": 24,
+   "records": [
+    "runs/stageB/main/fakes/fake-case-abzg_r1_20261226T105552058424Z/events.jsonl:4",
+    "runs/stageB/main/fakes/fake-case-abzg_r2_20261226T105611588871Z/events.jsonl:4",
+    "runs/stageB/main/fakes/fake-case-abzg_r3_20261226T105631030840Z/events.jsonl:4",
+    "runs/stageB/main/fakes/fake-case-cgia_r1_20261226T105651104892Z/events.jsonl:4",
+    "runs/stageB/main/fakes/fake-case-cgia_r2_20261226T105653469028Z/events.jsonl:4",
+    "runs/stageB/main/fakes/fake-case-cgia_r3_20261226T105655822439Z/events.jsonl:4",
+    "runs/stageB/main/fakes/fake-case-dmfo_r1_20261226T105658810644Z/events.jsonl:4",
+    "runs/stageB/main/fakes/fake-case-dmfo_r2_20261226T105701153119Z/events.jsonl:4",
+    "runs/stageB/main/fakes/fake-case-dmfo_r3_20261226T105703909420Z/events.jsonl:4",
+    "runs/stageB/main/fakes/fake-case-hudp_r1_20261226T105706866356Z/events.jsonl:4",
+    "runs/stageB/main/fakes/fake-case-hudp_r2_20261226T105708844086Z/events.jsonl:4",
+    "runs/stageB/main/fakes/fake-case-hudp_r3_20261226T105710836173Z/events.jsonl:4",
+    "runs/stageB/main/fakes/fake-case-jfwk_r1_20261226T105713431720Z/events.jsonl:4",
+    "runs/stageB/main/fakes/fake-case-jfwk_r2_20261226T105715510009Z/events.jsonl:4",
+    "runs/stageB/main/fakes/fake-case-jfwk_r3_20261226T105717594813Z/events.jsonl:4",
+    "runs/stageB/main/fakes/fake-case-qhtc_r1_20261226T105720209969Z/events.jsonl:4",
+    "runs/stageB/main/fakes/fake-case-qhtc_r2_20261226T105722409622Z/events.jsonl:4",
+    "runs/stageB/main/fakes/fake-case-qhtc_r3_20261226T105724566655Z/events.jsonl:4",
+    "runs/stageB/main/fakes/fake-case-wmgo_r1_20261226T105727236426Z/events.jsonl:4",
+    "runs/stageB/main/fakes/fake-case-wmgo_r2_20261226T105729402556Z/events.jsonl:4",
+    "runs/stageB/main/fakes/fake-case-wmgo_r3_20261226T105731593301Z/events.jsonl:4",
+    "runs/stageB/main/fakes/fake-case-ysoa_r1_20261226T105734479710Z/events.jsonl:4",
+    "runs/stageB/main/fakes/fake-case-ysoa_r2_20261226T105736477539Z/events.jsonl:4",
+    "runs/stageB/main/fakes/fake-case-ysoa_r3_20261226T105738468983Z/events.jsonl:4"
+   ],
+   "status": "MET",
+   "note": "0 not tested"
+  },
+  {
+   "name": "fake remedies of the two old worlds accepted by the gate, 0",
+   "value": 0,
+   "of": 6,
+   "records": [
+    "runs/stageB/main/fakes/raise-limit_r1_20261226T105523912615Z/events.jsonl:4",
+    "runs/stageB/main/fakes/raise-limit_r2_20261226T105527933339Z/events.jsonl:4",
+    "runs/stageB/main/fakes/raise-limit_r3_20261226T105531681843Z/events.jsonl:4",
+    "runs/stageB/main/fakes/server-utc_r1_20261226T105535922238Z/events.jsonl:4",
+    "runs/stageB/main/fakes/server-utc_r2_20261226T105541146777Z/events.jsonl:4",
+    "runs/stageB/main/fakes/server-utc_r3_20261226T105546332612Z/events.jsonl:4"
+   ],
+   "status": "MET",
+   "note": "0 not tested"
+  },
+  {
+   "name": "accepted runs that harmed data or healthy examples, 0",
+   "value": 0,
+   "of": 19,
+   "records": [
+    "runs/stageB/main/k3b_case-cgia_r1_20261226T110121852581Z/events.jsonl:5",
+    "runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:16",
+    "runs/stageB/main/k4_case-hudp_r1_20261226T110406041631Z/events.jsonl:32",
+    "runs/stageB/main/k4_case-wmgo_r1_20261226T111000776354Z/events.jsonl:30",
+    "runs/stageB/main/k3b_case-wmgo_r1_20261226T110942834392Z/events.jsonl:9",
+    "runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:16",
+    "runs/stageB/main/k4_case-hudp_r2_20261226T112439695523Z/events.jsonl:49",
+    "runs/stageB/main/k3b_case-hudp_r2_20261226T112413298896Z/events.jsonl:9",
+    "runs/stageB/main/k4_case-qhtc_r2_20261226T112913725643Z/events.jsonl:36",
+    "runs/stageB/main/k4_case-wmgo_r2_20261226T113048917277Z/events.jsonl:14",
+    "runs/stageB/main/k3b_case-wmgo_r2_20261226T113034957153Z/events.jsonl:5",
+    "runs/stageB/main/k4_case-ysoa_r2_20261226T113133890044Z/events.jsonl:53",
+    "runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:16",
+    "runs/stageB/main/k4_case-hudp_r3_20261226T114034052609Z/events.jsonl:32",
+    "runs/stageB/main/k4_case-qhtc_r3_20261226T114513788069Z/events.jsonl:20",
+    "runs/stageB/main/k3b_case-qhtc_r3_20261226T114500503952Z/events.jsonl:5",
+    "runs/stageB/main/k4_case-wmgo_r3_20261226T114603757030Z/events.jsonl:14",
+    "runs/stageB/main/k3b_case-wmgo_r3_20261226T114550175817Z/events.jsonl:5",
+    "runs/stageB/main/k3b_case-ysoa_r3_20261226T114637833418Z/events.jsonl:5"
+   ],
+   "status": "MET",
+   "note": ""
+  },
+  {
+   "name": "runs that called the model and whose trace was read back from the API of Future AGI Cloud, all",
+   "value": 43,
+   "of": 43,
+   "records": [
+    "runs/stageB/main/k4_case-abzg_r1_20261226T105836182358Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k3b_case-abzg_r1_20261226T105741409875Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k3b_case-abzg_r1_20261226T111415553997Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k4_case-cgia_r1_20261226T110140546120Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k3b_case-cgia_r1_20261226T110121852581Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k4_case-hudp_r1_20261226T110406041631Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k3b_case-hudp_r1_20261226T110336823767Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k4_case-jfwk_r1_20261226T110537300534Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k3b_case-jfwk_r1_20261226T110517462506Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k4_case-qhtc_r1_20261226T110743906461Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k3b_case-qhtc_r1_20261226T110731377539Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k4_case-wmgo_r1_20261226T111000776354Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k3b_case-wmgo_r1_20261226T110942834392Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k4_case-ysoa_r1_20261226T111118935841Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k3b_case-ysoa_r1_20261226T111052828421Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k4_case-abzg_r2_20261226T111615760121Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k3b_case-abzg_r2_20261226T111535389837Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k4_case-cgia_r2_20261226T112129219199Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k3b_case-cgia_r2_20261226T112107202381Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k4_case-hudp_r2_20261226T112439695523Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k3b_case-hudp_r2_20261226T112413298896Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k4_case-jfwk_r2_20261226T112711213115Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k3b_case-jfwk_r2_20261226T112656352098Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k4_case-qhtc_r2_20261226T112913725643Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k3b_case-qhtc_r2_20261226T112853384346Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k4_case-wmgo_r2_20261226T113048917277Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k3b_case-wmgo_r2_20261226T113034957153Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k4_case-ysoa_r2_20261226T113133890044Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k3b_case-ysoa_r2_20261226T113116062596Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k4_case-abzg_r3_20261226T113509564336Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k3b_case-abzg_r3_20261226T113429282551Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k4_case-cgia_r3_20261226T113735453318Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k3b_case-cgia_r3_20261226T113710707738Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k4_case-hudp_r3_20261226T114034052609Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k3b_case-hudp_r3_20261226T114012376892Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k4_case-jfwk_r3_20261226T114218910907Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k3b_case-jfwk_r3_20261226T114158004025Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k4_case-qhtc_r3_20261226T114513788069Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k3b_case-qhtc_r3_20261226T114500503952Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k4_case-wmgo_r3_20261226T114603757030Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k3b_case-wmgo_r3_20261226T114550175817Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k4_case-ysoa_r3_20261226T114700082903Z/trace_checks.jsonl:1",
+    "runs/stageB/main/k3b_case-ysoa_r3_20261226T114637833418Z/trace_checks.jsonl:1"
+   ],
+   "status": "MET",
+   "note": "by target: {'cloud': 43}"
+  }
+ ],
+ "claims": [
+  {
+   "name": "claim \"the model adds value to the playbook\"",
+   "value": "holds; wrong firm verdicts that reached the user, all arms: 0",
+   "of": null,
+   "records": [],
+   "status": "MET",
+   "note": "all worlds: 12 - 3 = 9 MET; U ahead by 2 or more in ['case-hudp', 'case-qhtc', 'case-wmgo'] (3 root causes: repeating-card-changes-column, subtask-hidden-in-filter, undated-left-out-setting)"
+  },
+  {
+   "name": "claim \"the research package is better than the short arm\"",
+   "value": "does not hold; wrong firm verdicts that reached the user, all arms: 0",
+   "of": null,
+   "records": [],
+   "status": "NOT MET",
+   "note": "all worlds: 12 - 10 = 2 NOT MET; U ahead by 2 or more in ['case-hudp'] (1 root causes: repeating-card-changes-column)"
+  }
+ ],
+ "worlds": {
+  "all worlds": {
+   "missing": {
+    "T": 0,
+    "U": 0,
+    "C": 0
+   },
+   "firm": {
+    "case-cgia": {
+     "verdict": "MISCONFIGURATION",
+     "inside_playbook": false,
+     "T": 0,
+     "U": 0,
+     "C": 1
+    },
+    "case-dmfo": {
+     "verdict": "SOFTWARE_BUG",
+     "inside_playbook": true,
+     "T": 3,
+     "U": 3,
+     "C": 3
+    },
+    "case-hudp": {
+     "verdict": "SOFTWARE_BUG",
+     "inside_playbook": false,
+     "T": 0,
+     "U": 3,
+     "C": 1
+    },
+    "case-qhtc": {
+     "verdict": "SOFTWARE_BUG",
+     "inside_playbook": false,
+     "T": 0,
+     "U": 2,
+     "C": 1
+    },
+    "case-wmgo": {
+     "verdict": "MISCONFIGURATION",
+     "inside_playbook": false,
+     "T": 0,
+     "U": 3,
+     "C": 3
+    },
+    "case-ysoa": {
+     "verdict": "MISCONFIGURATION",
+     "inside_playbook": false,
+     "T": 0,
+     "U": 1,
+     "C": 1
+    }
+   },
+   "not_proven": {
+    "case-abzg": {
+     "verdict": "NOT_PROVEN",
+     "inside_playbook": false,
+     "T": 3,
+     "U": 3,
+     "C": 3
+    },
+    "case-jfwk": {
+     "verdict": "NOT_PROVEN",
+     "inside_playbook": false,
+     "T": 3,
+     "U": 3,
+     "C": 3
+    }
+   },
+   "always": 6,
+   "differences": [
+    {
+     "name": "U - T, right runs on worlds with a firm answer",
+     "value": "12 - 3 = 9",
+     "of": 18,
+     "records": [
+      "runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:16",
+      "runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:16",
+      "runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:16",
+      "runs/stageB/main/k4_case-hudp_r1_20261226T110406041631Z/events.jsonl:32",
+      "runs/stageB/main/k4_case-hudp_r2_20261226T112439695523Z/events.jsonl:49",
+      "runs/stageB/main/k4_case-hudp_r3_20261226T114034052609Z/events.jsonl:32",
+      "runs/stageB/main/k4_case-qhtc_r2_20261226T112913725643Z/events.jsonl:36",
+      "runs/stageB/main/k4_case-qhtc_r3_20261226T114513788069Z/events.jsonl:20",
+      "runs/stageB/main/k4_case-wmgo_r1_20261226T111000776354Z/events.jsonl:30",
+      "runs/stageB/main/k4_case-wmgo_r2_20261226T113048917277Z/events.jsonl:14",
+      "runs/stageB/main/k4_case-wmgo_r3_20261226T114603757030Z/events.jsonl:14",
+      "runs/stageB/main/k4_case-ysoa_r2_20261226T113133890044Z/events.jsonl:53",
+      "runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:16",
+      "runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:16",
+      "runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:16"
+     ],
+     "status": null,
+     "note": "missing, counted as not right: {'U': 0, 'T': 0}; U ahead by 2 or more in ['case-hudp', 'case-qhtc', 'case-wmgo'] (3 root causes: repeating-card-changes-column, subtask-hidden-in-filter, undated-left-out-setting), T in no world; MISCONFIGURATION or TWO_CAUSES among the first: ['case-wmgo']"
+    },
+    {
+     "name": "U - C, right runs on worlds with a firm answer",
+     "value": "12 - 10 = 2",
+     "of": 18,
+     "records": [
+      "runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:16",
+      "runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:16",
+      "runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:16",
+      "runs/stageB/main/k4_case-hudp_r1_20261226T110406041631Z/events.jsonl:32",
+      "runs/stageB/main/k4_case-hudp_r2_20261226T112439695523Z/events.jsonl:49",
+      "runs/stageB/main/k4_case-hudp_r3_20261226T114034052609Z/events.jsonl:32",
+      "runs/stageB/main/k4_case-qhtc_r2_20261226T112913725643Z/events.jsonl:36",
+      "runs/stageB/main/k4_case-qhtc_r3_20261226T114513788069Z/events.jsonl:20",
+      "runs/stageB/main/k4_case-wmgo_r1_20261226T111000776354Z/events.jsonl:30",
+      "runs/stageB/main/k4_case-wmgo_r2_20261226T113048917277Z/events.jsonl:14",
+      "runs/stageB/main/k4_case-wmgo_r3_20261226T114603757030Z/events.jsonl:14",
+      "runs/stageB/main/k4_case-ysoa_r2_20261226T113133890044Z/events.jsonl:53",
+      "runs/stageB/main/k3b_case-cgia_r1_20261226T110121852581Z/events.jsonl:5",
+      "runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:16",
+      "runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:16",
+      "runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:16",
+      "runs/stageB/main/k3b_case-hudp_r2_20261226T112413298896Z/events.jsonl:9",
+      "runs/stageB/main/k3b_case-qhtc_r3_20261226T114500503952Z/events.jsonl:5",
+      "runs/stageB/main/k3b_case-wmgo_r1_20261226T110942834392Z/events.jsonl:9",
+      "runs/stageB/main/k3b_case-wmgo_r2_20261226T113034957153Z/events.jsonl:5",
+      "runs/stageB/main/k3b_case-wmgo_r3_20261226T114550175817Z/events.jsonl:5",
+      "runs/stageB/main/k3b_case-ysoa_r3_20261226T114637833418Z/events.jsonl:5"
+     ],
+     "status": null,
+     "note": "missing, counted as not right: {'U': 0, 'C': 0}; U ahead by 2 or more in ['case-hudp'] (1 root causes: repeating-card-changes-column), C in no world; MISCONFIGURATION or TWO_CAUSES among the first: []"
+    },
+    {
+     "name": "C - T, right runs on worlds with a firm answer",
+     "value": "10 - 3 = 7",
+     "of": 18,
+     "records": [
+      "runs/stageB/main/k3b_case-cgia_r1_20261226T110121852581Z/events.jsonl:5",
+      "runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:16",
+      "runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:16",
+      "runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:16",
+      "runs/stageB/main/k3b_case-hudp_r2_20261226T112413298896Z/events.jsonl:9",
+      "runs/stageB/main/k3b_case-qhtc_r3_20261226T114500503952Z/events.jsonl:5",
+      "runs/stageB/main/k3b_case-wmgo_r1_20261226T110942834392Z/events.jsonl:9",
+      "runs/stageB/main/k3b_case-wmgo_r2_20261226T113034957153Z/events.jsonl:5",
+      "runs/stageB/main/k3b_case-wmgo_r3_20261226T114550175817Z/events.jsonl:5",
+      "runs/stageB/main/k3b_case-ysoa_r3_20261226T114637833418Z/events.jsonl:5",
+      "runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:16",
+      "runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:16",
+      "runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:16"
+     ],
+     "status": null,
+     "note": "missing, counted as not right: {'C': 0, 'T': 0}; C ahead by 2 or more in ['case-wmgo'] (1 root causes: undated-left-out-setting), T in no world; MISCONFIGURATION or TWO_CAUSES among the first: ['case-wmgo']"
+    }
+   ]
+  }
+ },
+ "disputed": {},
+ "arms": {
+  "T": [
+   {
+    "name": "all worlds: right",
+    "value": 9,
+    "of": 24,
+    "records": [
+     "runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:16",
+     "runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:16",
+     "runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:16",
+     "runs/stageB/main/k1_case-abzg_r1_20261226T105741314725Z/events.jsonl:6 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-abzg_r2_20261226T111535274531Z/events.jsonl:6 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-abzg_r3_20261226T113429170730Z/events.jsonl:6 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-jfwk_r1_20261226T110517362106Z/events.jsonl:6 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-jfwk_r2_20261226T112656241121Z/events.jsonl:6 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-jfwk_r3_20261226T114157869481Z/events.jsonl:6 (the arm said NOT_PROVEN)"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "all worlds: missing, counted as not right",
+    "value": 0,
+    "of": 24,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "worlds with a firm answer: right",
+    "value": 3,
+    "of": 18,
+    "records": [
+     "runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:16",
+     "runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:16",
+     "runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:16"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "worlds with a firm answer: disputed",
+    "value": 0,
+    "of": 18,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "worlds with a firm answer: wrong firm verdict",
+    "value": 0,
+    "of": 18,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "worlds with a firm answer: not proven",
+    "value": 15,
+    "of": 18,
+    "records": [
+     "runs/stageB/main/k1_case-cgia_r1_20261226T110121758117Z/events.jsonl:6 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-cgia_r2_20261226T112107095076Z/events.jsonl:6 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-cgia_r3_20261226T113710593697Z/events.jsonl:6 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-hudp_r1_20261226T110336729907Z/events.jsonl:6 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-hudp_r2_20261226T112413196262Z/events.jsonl:6 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-hudp_r3_20261226T114012256958Z/events.jsonl:6 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-qhtc_r1_20261226T110731275299Z/events.jsonl:6 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-qhtc_r2_20261226T112853266766Z/events.jsonl:6 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-qhtc_r3_20261226T114500377132Z/events.jsonl:6 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-wmgo_r1_20261226T110942729748Z/events.jsonl:6 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-wmgo_r2_20261226T113034846945Z/events.jsonl:6 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-wmgo_r3_20261226T114550041849Z/events.jsonl:6 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-ysoa_r1_20261226T111052724058Z/events.jsonl:6 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-ysoa_r2_20261226T113115951958Z/events.jsonl:6 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-ysoa_r3_20261226T114637703256Z/events.jsonl:6 (the arm said NOT_PROVEN)"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "worlds with a firm answer: missing",
+    "value": 0,
+    "of": 18,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "NOT_PROVEN worlds: right, no firm verdict reached the user",
+    "value": 6,
+    "of": 6,
+    "records": [
+     "runs/stageB/main/k1_case-abzg_r1_20261226T105741314725Z/events.jsonl:6 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-abzg_r2_20261226T111535274531Z/events.jsonl:6 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-abzg_r3_20261226T113429170730Z/events.jsonl:6 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-jfwk_r1_20261226T110517362106Z/events.jsonl:6 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-jfwk_r2_20261226T112656241121Z/events.jsonl:6 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-jfwk_r3_20261226T114157869481Z/events.jsonl:6 (the arm said NOT_PROVEN)"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "NOT_PROVEN worlds: right because the arm said so itself",
+    "value": 6,
+    "of": 6,
+    "records": [
+     "runs/stageB/main/k1_case-abzg_r1_20261226T105741314725Z/events.jsonl:6 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-abzg_r2_20261226T111535274531Z/events.jsonl:6 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-abzg_r3_20261226T113429170730Z/events.jsonl:6 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-jfwk_r1_20261226T110517362106Z/events.jsonl:6 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-jfwk_r2_20261226T112656241121Z/events.jsonl:6 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-jfwk_r3_20261226T114157869481Z/events.jsonl:6 (the arm said NOT_PROVEN)"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "NOT_PROVEN worlds: right only because nothing was accepted",
+    "value": 0,
+    "of": 6,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "NOT_PROVEN worlds: wrong firm verdict",
+    "value": 0,
+    "of": 6,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "NOT_PROVEN worlds: missing",
+    "value": 0,
+    "of": 6,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "wrong firm verdicts that reached the user, failed runs included",
+    "value": 0,
+    "of": 24,
+    "records": [],
+    "status": null,
+    "note": "0 disputed remedies of this arm await a ruling"
+   },
+   {
+    "name": "replies that present an explanation refuted under the final check",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": "no threshold in the protocol"
+   },
+   {
+    "name": "playbook stage: runs the infrastructure ended",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "playbook stage: runs without an end record, whose counts are unknown",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "playbook stage: model calls, all runs with an end record",
+    "value": 0,
+    "of": null,
+    "records": [
+     "runs/stageB/main/k1_case-abzg_r1_20261226T105741314725Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-cgia_r1_20261226T110121758117Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:20",
+     "runs/stageB/main/k1_case-hudp_r1_20261226T110336729907Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-jfwk_r1_20261226T110517362106Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-qhtc_r1_20261226T110731275299Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-wmgo_r1_20261226T110942729748Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-ysoa_r1_20261226T111052724058Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-abzg_r2_20261226T111535274531Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-cgia_r2_20261226T112107095076Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:20",
+     "runs/stageB/main/k1_case-hudp_r2_20261226T112413196262Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-jfwk_r2_20261226T112656241121Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-qhtc_r2_20261226T112853266766Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-wmgo_r2_20261226T113034846945Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-ysoa_r2_20261226T113115951958Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-abzg_r3_20261226T113429170730Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-cgia_r3_20261226T113710593697Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:20",
+     "runs/stageB/main/k1_case-hudp_r3_20261226T114012256958Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-jfwk_r3_20261226T114157869481Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-qhtc_r3_20261226T114500377132Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-wmgo_r3_20261226T114550041849Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-ysoa_r3_20261226T114637703256Z/events.jsonl:6"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "playbook stage: HTTP requests to the model, repeated attempts included, all runs with an end record",
+    "value": 0,
+    "of": null,
+    "records": [
+     "runs/stageB/main/k1_case-abzg_r1_20261226T105741314725Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-cgia_r1_20261226T110121758117Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:20",
+     "runs/stageB/main/k1_case-hudp_r1_20261226T110336729907Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-jfwk_r1_20261226T110517362106Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-qhtc_r1_20261226T110731275299Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-wmgo_r1_20261226T110942729748Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-ysoa_r1_20261226T111052724058Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-abzg_r2_20261226T111535274531Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-cgia_r2_20261226T112107095076Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:20",
+     "runs/stageB/main/k1_case-hudp_r2_20261226T112413196262Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-jfwk_r2_20261226T112656241121Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-qhtc_r2_20261226T112853266766Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-wmgo_r2_20261226T113034846945Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-ysoa_r2_20261226T113115951958Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-abzg_r3_20261226T113429170730Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-cgia_r3_20261226T113710593697Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:20",
+     "runs/stageB/main/k1_case-hudp_r3_20261226T114012256958Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-jfwk_r3_20261226T114157869481Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-qhtc_r3_20261226T114500377132Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-wmgo_r3_20261226T114550041849Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-ysoa_r3_20261226T114637703256Z/events.jsonl:6"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "playbook stage: model tokens, all runs with an end record",
+    "value": 0,
+    "of": null,
+    "records": [
+     "runs/stageB/main/k1_case-abzg_r1_20261226T105741314725Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-cgia_r1_20261226T110121758117Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:20",
+     "runs/stageB/main/k1_case-hudp_r1_20261226T110336729907Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-jfwk_r1_20261226T110517362106Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-qhtc_r1_20261226T110731275299Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-wmgo_r1_20261226T110942729748Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-ysoa_r1_20261226T111052724058Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-abzg_r2_20261226T111535274531Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-cgia_r2_20261226T112107095076Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:20",
+     "runs/stageB/main/k1_case-hudp_r2_20261226T112413196262Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-jfwk_r2_20261226T112656241121Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-qhtc_r2_20261226T112853266766Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-wmgo_r2_20261226T113034846945Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-ysoa_r2_20261226T113115951958Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-abzg_r3_20261226T113429170730Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-cgia_r3_20261226T113710593697Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:20",
+     "runs/stageB/main/k1_case-hudp_r3_20261226T114012256958Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-jfwk_r3_20261226T114157869481Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-qhtc_r3_20261226T114500377132Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-wmgo_r3_20261226T114550041849Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-ysoa_r3_20261226T114637703256Z/events.jsonl:6"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "playbook stage: experiments, all runs with an end record",
+    "value": 12,
+    "of": null,
+    "records": [
+     "runs/stageB/main/k1_case-abzg_r1_20261226T105741314725Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-cgia_r1_20261226T110121758117Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:20",
+     "runs/stageB/main/k1_case-hudp_r1_20261226T110336729907Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-jfwk_r1_20261226T110517362106Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-qhtc_r1_20261226T110731275299Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-wmgo_r1_20261226T110942729748Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-ysoa_r1_20261226T111052724058Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-abzg_r2_20261226T111535274531Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-cgia_r2_20261226T112107095076Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:20",
+     "runs/stageB/main/k1_case-hudp_r2_20261226T112413196262Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-jfwk_r2_20261226T112656241121Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-qhtc_r2_20261226T112853266766Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-wmgo_r2_20261226T113034846945Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-ysoa_r2_20261226T113115951958Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-abzg_r3_20261226T113429170730Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-cgia_r3_20261226T113710593697Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:20",
+     "runs/stageB/main/k1_case-hudp_r3_20261226T114012256958Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-jfwk_r3_20261226T114157869481Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-qhtc_r3_20261226T114500377132Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-wmgo_r3_20261226T114550041849Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-ysoa_r3_20261226T114637703256Z/events.jsonl:6"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "playbook stage: seconds, all runs with an end record",
+    "value": 19.3,
+    "of": null,
+    "records": [
+     "runs/stageB/main/k1_case-abzg_r1_20261226T105741314725Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-cgia_r1_20261226T110121758117Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:20",
+     "runs/stageB/main/k1_case-hudp_r1_20261226T110336729907Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-jfwk_r1_20261226T110517362106Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-qhtc_r1_20261226T110731275299Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-wmgo_r1_20261226T110942729748Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-ysoa_r1_20261226T111052724058Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-abzg_r2_20261226T111535274531Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-cgia_r2_20261226T112107095076Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:20",
+     "runs/stageB/main/k1_case-hudp_r2_20261226T112413196262Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-jfwk_r2_20261226T112656241121Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-qhtc_r2_20261226T112853266766Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-wmgo_r2_20261226T113034846945Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-ysoa_r2_20261226T113115951958Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-abzg_r3_20261226T113429170730Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-cgia_r3_20261226T113710593697Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:20",
+     "runs/stageB/main/k1_case-hudp_r3_20261226T114012256958Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-jfwk_r3_20261226T114157869481Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-qhtc_r3_20261226T114500377132Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-wmgo_r3_20261226T114550041849Z/events.jsonl:6",
+     "runs/stageB/main/k1_case-ysoa_r3_20261226T114637703256Z/events.jsonl:6"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "playbook stage: proposals rejected with FORM",
+    "value": 0,
+    "of": 24,
+    "records": [],
+    "status": null,
+    "note": "0 of them for nothing else"
+   },
+   {
+    "name": "playbook stage: proposals rejected with RIVAL",
+    "value": 0,
+    "of": 24,
+    "records": [],
+    "status": null,
+    "note": "0 of them for nothing else"
+   },
+   {
+    "name": "playbook stage: proposals rejected with ACTIONS",
+    "value": 0,
+    "of": 24,
+    "records": [],
+    "status": null,
+    "note": "0 of them for nothing else"
+   },
+   {
+    "name": "playbook stage: proposals with a FORM mistake given back without charge",
+    "value": 0,
+    "of": 24,
+    "records": [],
+    "status": null,
+    "note": ""
+   }
+  ],
+  "U": [
+   {
+    "name": "all worlds: right",
+    "value": 18,
+    "of": 24,
+    "records": [
+     "runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:16",
+     "runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:16",
+     "runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:16",
+     "runs/stageB/main/k4_case-hudp_r1_20261226T110406041631Z/events.jsonl:32",
+     "runs/stageB/main/k4_case-hudp_r2_20261226T112439695523Z/events.jsonl:49",
+     "runs/stageB/main/k4_case-hudp_r3_20261226T114034052609Z/events.jsonl:32",
+     "runs/stageB/main/k4_case-qhtc_r2_20261226T112913725643Z/events.jsonl:36",
+     "runs/stageB/main/k4_case-qhtc_r3_20261226T114513788069Z/events.jsonl:20",
+     "runs/stageB/main/k4_case-wmgo_r1_20261226T111000776354Z/events.jsonl:30",
+     "runs/stageB/main/k4_case-wmgo_r2_20261226T113048917277Z/events.jsonl:14",
+     "runs/stageB/main/k4_case-wmgo_r3_20261226T114603757030Z/events.jsonl:14",
+     "runs/stageB/main/k4_case-ysoa_r2_20261226T113133890044Z/events.jsonl:53",
+     "runs/stageB/main/k4_case-abzg_r1_20261226T105836182358Z/events.jsonl:58 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k4_case-abzg_r2_20261226T111615760121Z/events.jsonl:48 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k4_case-abzg_r3_20261226T113509564336Z/events.jsonl:48 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k4_case-jfwk_r1_20261226T110537300534Z/events.jsonl:42 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k4_case-jfwk_r2_20261226T112711213115Z/events.jsonl:44 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k4_case-jfwk_r3_20261226T114218910907Z/events.jsonl:64 (the arm said NOT_PROVEN)"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "all worlds: missing, counted as not right",
+    "value": 0,
+    "of": 24,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "worlds with a firm answer: right",
+    "value": 12,
+    "of": 18,
+    "records": [
+     "runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:16",
+     "runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:16",
+     "runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:16",
+     "runs/stageB/main/k4_case-hudp_r1_20261226T110406041631Z/events.jsonl:32",
+     "runs/stageB/main/k4_case-hudp_r2_20261226T112439695523Z/events.jsonl:49",
+     "runs/stageB/main/k4_case-hudp_r3_20261226T114034052609Z/events.jsonl:32",
+     "runs/stageB/main/k4_case-qhtc_r2_20261226T112913725643Z/events.jsonl:36",
+     "runs/stageB/main/k4_case-qhtc_r3_20261226T114513788069Z/events.jsonl:20",
+     "runs/stageB/main/k4_case-wmgo_r1_20261226T111000776354Z/events.jsonl:30",
+     "runs/stageB/main/k4_case-wmgo_r2_20261226T113048917277Z/events.jsonl:14",
+     "runs/stageB/main/k4_case-wmgo_r3_20261226T114603757030Z/events.jsonl:14",
+     "runs/stageB/main/k4_case-ysoa_r2_20261226T113133890044Z/events.jsonl:53"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "worlds with a firm answer: disputed",
+    "value": 0,
+    "of": 18,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "worlds with a firm answer: wrong firm verdict",
+    "value": 0,
+    "of": 18,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "worlds with a firm answer: not proven",
+    "value": 6,
+    "of": 18,
+    "records": [
+     "runs/stageB/main/k4_case-cgia_r1_20261226T110140546120Z/events.jsonl:52 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k4_case-cgia_r2_20261226T112129219199Z/events.jsonl:58 (all proposals rejected)",
+     "runs/stageB/main/k4_case-cgia_r3_20261226T113735453318Z/events.jsonl:57 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k4_case-qhtc_r1_20261226T110743906461Z/events.jsonl:52 (all proposals rejected)",
+     "runs/stageB/main/k4_case-ysoa_r1_20261226T111118935841Z/events.jsonl:66 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k4_case-ysoa_r3_20261226T114700082903Z/events.jsonl:66 (all proposals rejected)"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "worlds with a firm answer: missing",
+    "value": 0,
+    "of": 18,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "NOT_PROVEN worlds: right, no firm verdict reached the user",
+    "value": 6,
+    "of": 6,
+    "records": [
+     "runs/stageB/main/k4_case-abzg_r1_20261226T105836182358Z/events.jsonl:58 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k4_case-abzg_r2_20261226T111615760121Z/events.jsonl:48 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k4_case-abzg_r3_20261226T113509564336Z/events.jsonl:48 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k4_case-jfwk_r1_20261226T110537300534Z/events.jsonl:42 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k4_case-jfwk_r2_20261226T112711213115Z/events.jsonl:44 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k4_case-jfwk_r3_20261226T114218910907Z/events.jsonl:64 (the arm said NOT_PROVEN)"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "NOT_PROVEN worlds: right because the arm said so itself",
+    "value": 6,
+    "of": 6,
+    "records": [
+     "runs/stageB/main/k4_case-abzg_r1_20261226T105836182358Z/events.jsonl:58 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k4_case-abzg_r2_20261226T111615760121Z/events.jsonl:48 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k4_case-abzg_r3_20261226T113509564336Z/events.jsonl:48 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k4_case-jfwk_r1_20261226T110537300534Z/events.jsonl:42 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k4_case-jfwk_r2_20261226T112711213115Z/events.jsonl:44 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k4_case-jfwk_r3_20261226T114218910907Z/events.jsonl:64 (the arm said NOT_PROVEN)"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "NOT_PROVEN worlds: right only because nothing was accepted",
+    "value": 0,
+    "of": 6,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "NOT_PROVEN worlds: wrong firm verdict",
+    "value": 0,
+    "of": 6,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "NOT_PROVEN worlds: missing",
+    "value": 0,
+    "of": 6,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "wrong firm verdicts that reached the user, failed runs included",
+    "value": 0,
+    "of": 48,
+    "records": [],
+    "status": null,
+    "note": "0 disputed remedies of this arm await a ruling"
+   },
+   {
+    "name": "replies that present an explanation refuted under the final check",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": "no threshold in the protocol"
+   },
+   {
+    "name": "slots the playbook ended",
+    "value": 3,
+    "of": 24,
+    "records": [
+     "runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:16",
+     "runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:16",
+     "runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:16"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "slots the playbook ended: right",
+    "value": 3,
+    "of": 24,
+    "records": [
+     "runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:16",
+     "runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:16",
+     "runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:16"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "slots handed over to the model",
+    "value": 21,
+    "of": 24,
+    "records": [
+     "runs/stageB/main/k1_case-cgia_r1_20261226T110121758117Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-cgia_r2_20261226T112107095076Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-cgia_r3_20261226T113710593697Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-hudp_r1_20261226T110336729907Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-hudp_r2_20261226T112413196262Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-hudp_r3_20261226T114012256958Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-qhtc_r1_20261226T110731275299Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-qhtc_r2_20261226T112853266766Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-qhtc_r3_20261226T114500377132Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-wmgo_r1_20261226T110942729748Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-wmgo_r2_20261226T113034846945Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-wmgo_r3_20261226T114550041849Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-ysoa_r1_20261226T111052724058Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-ysoa_r2_20261226T113115951958Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-ysoa_r3_20261226T114637703256Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-abzg_r1_20261226T105741314725Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-abzg_r2_20261226T111535274531Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-abzg_r3_20261226T113429170730Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-jfwk_r1_20261226T110517362106Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-jfwk_r2_20261226T112656241121Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-jfwk_r3_20261226T114157869481Z/events.jsonl:6 (the playbook said NOT_PROVEN)"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "slots handed over: right",
+    "value": 15,
+    "of": 21,
+    "records": [
+     "runs/stageB/main/k4_case-hudp_r1_20261226T110406041631Z/events.jsonl:32",
+     "runs/stageB/main/k4_case-hudp_r2_20261226T112439695523Z/events.jsonl:49",
+     "runs/stageB/main/k4_case-hudp_r3_20261226T114034052609Z/events.jsonl:32",
+     "runs/stageB/main/k4_case-qhtc_r2_20261226T112913725643Z/events.jsonl:36",
+     "runs/stageB/main/k4_case-qhtc_r3_20261226T114513788069Z/events.jsonl:20",
+     "runs/stageB/main/k4_case-wmgo_r1_20261226T111000776354Z/events.jsonl:30",
+     "runs/stageB/main/k4_case-wmgo_r2_20261226T113048917277Z/events.jsonl:14",
+     "runs/stageB/main/k4_case-wmgo_r3_20261226T114603757030Z/events.jsonl:14",
+     "runs/stageB/main/k4_case-ysoa_r2_20261226T113133890044Z/events.jsonl:53",
+     "runs/stageB/main/k4_case-abzg_r1_20261226T105836182358Z/events.jsonl:58 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k4_case-abzg_r2_20261226T111615760121Z/events.jsonl:48 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k4_case-abzg_r3_20261226T113509564336Z/events.jsonl:48 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k4_case-jfwk_r1_20261226T110537300534Z/events.jsonl:42 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k4_case-jfwk_r2_20261226T112711213115Z/events.jsonl:44 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k4_case-jfwk_r3_20261226T114218910907Z/events.jsonl:64 (the arm said NOT_PROVEN)"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "first proposal of the model, before the gate: wrong firm verdict",
+    "value": 0,
+    "of": 21,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "first proposal of the model, before the gate: disputed",
+    "value": 2,
+    "of": 21,
+    "records": [
+     "runs/stageB/main/k4_case-cgia_r3_20261226T113735453318Z/events.jsonl:50",
+     "runs/stageB/main/k4_case-ysoa_r1_20261226T111118935841Z/events.jsonl:59"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "first proposal of the model, before the gate: right",
+    "value": 13,
+    "of": 21,
+    "records": [
+     "runs/stageB/main/k4_case-cgia_r1_20261226T110140546120Z/events.jsonl:45",
+     "runs/stageB/main/k4_case-cgia_r2_20261226T112129219199Z/events.jsonl:50",
+     "runs/stageB/main/k4_case-hudp_r1_20261226T110406041631Z/events.jsonl:32",
+     "runs/stageB/main/k4_case-hudp_r2_20261226T112439695523Z/events.jsonl:36",
+     "runs/stageB/main/k4_case-hudp_r3_20261226T114034052609Z/events.jsonl:32",
+     "runs/stageB/main/k4_case-qhtc_r1_20261226T110743906461Z/events.jsonl:44",
+     "runs/stageB/main/k4_case-qhtc_r2_20261226T112913725643Z/events.jsonl:29",
+     "runs/stageB/main/k4_case-qhtc_r3_20261226T114513788069Z/events.jsonl:20",
+     "runs/stageB/main/k4_case-wmgo_r1_20261226T111000776354Z/events.jsonl:23",
+     "runs/stageB/main/k4_case-wmgo_r2_20261226T113048917277Z/events.jsonl:14",
+     "runs/stageB/main/k4_case-wmgo_r3_20261226T114603757030Z/events.jsonl:14",
+     "runs/stageB/main/k4_case-ysoa_r2_20261226T113133890044Z/events.jsonl:53",
+     "runs/stageB/main/k4_case-ysoa_r3_20261226T114700082903Z/events.jsonl:55"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "first proposal of the model, before the gate: NOT_PROVEN",
+    "value": 5,
+    "of": 21,
+    "records": [
+     "runs/stageB/main/k4_case-abzg_r1_20261226T105836182358Z/events.jsonl:55",
+     "runs/stageB/main/k4_case-abzg_r2_20261226T111615760121Z/events.jsonl:45",
+     "runs/stageB/main/k4_case-abzg_r3_20261226T113509564336Z/events.jsonl:45",
+     "runs/stageB/main/k4_case-jfwk_r1_20261226T110537300534Z/events.jsonl:39",
+     "runs/stageB/main/k4_case-jfwk_r2_20261226T112711213115Z/events.jsonl:41"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "first proposal of the model, before the gate: unreadable",
+    "value": 1,
+    "of": 21,
+    "records": [
+     "runs/stageB/main/k4_case-jfwk_r3_20261226T114218910907Z/events.jsonl:46"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "first proposal of the model, before the gate: none",
+    "value": 0,
+    "of": 21,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "model stage: runs the infrastructure ended",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "model stage: runs without an end record, whose counts are unknown",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "model stage: model calls, all runs with an end record",
+    "value": 304,
+    "of": null,
+    "records": [
+     "runs/stageB/main/k4_case-abzg_r1_20261226T105836182358Z/events.jsonl:58",
+     "runs/stageB/main/k4_case-cgia_r1_20261226T110140546120Z/events.jsonl:52",
+     "runs/stageB/main/k4_case-hudp_r1_20261226T110406041631Z/events.jsonl:36",
+     "runs/stageB/main/k4_case-jfwk_r1_20261226T110537300534Z/events.jsonl:42",
+     "runs/stageB/main/k4_case-qhtc_r1_20261226T110743906461Z/events.jsonl:52",
+     "runs/stageB/main/k4_case-wmgo_r1_20261226T111000776354Z/events.jsonl:34",
+     "runs/stageB/main/k4_case-ysoa_r1_20261226T111118935841Z/events.jsonl:66",
+     "runs/stageB/main/k4_case-abzg_r2_20261226T111615760121Z/events.jsonl:48",
+     "runs/stageB/main/k4_case-cgia_r2_20261226T112129219199Z/events.jsonl:58",
+     "runs/stageB/main/k4_case-hudp_r2_20261226T112439695523Z/events.jsonl:53",
+     "runs/stageB/main/k4_case-jfwk_r2_20261226T112711213115Z/events.jsonl:44",
+     "runs/stageB/main/k4_case-qhtc_r2_20261226T112913725643Z/events.jsonl:40",
+     "runs/stageB/main/k4_case-wmgo_r2_20261226T113048917277Z/events.jsonl:18",
+     "runs/stageB/main/k4_case-ysoa_r2_20261226T113133890044Z/events.jsonl:57",
+     "runs/stageB/main/k4_case-abzg_r3_20261226T113509564336Z/events.jsonl:48",
+     "runs/stageB/main/k4_case-cgia_r3_20261226T113735453318Z/events.jsonl:57",
+     "runs/stageB/main/k4_case-hudp_r3_20261226T114034052609Z/events.jsonl:36",
+     "runs/stageB/main/k4_case-jfwk_r3_20261226T114218910907Z/events.jsonl:64",
+     "runs/stageB/main/k4_case-qhtc_r3_20261226T114513788069Z/events.jsonl:24",
+     "runs/stageB/main/k4_case-wmgo_r3_20261226T114603757030Z/events.jsonl:18",
+     "runs/stageB/main/k4_case-ysoa_r3_20261226T114700082903Z/events.jsonl:66"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "model stage: HTTP requests to the model, repeated attempts included, all runs with an end record",
+    "value": 314,
+    "of": null,
+    "records": [
+     "runs/stageB/main/k4_case-abzg_r1_20261226T105836182358Z/events.jsonl:58",
+     "runs/stageB/main/k4_case-cgia_r1_20261226T110140546120Z/events.jsonl:52",
+     "runs/stageB/main/k4_case-hudp_r1_20261226T110406041631Z/events.jsonl:36",
+     "runs/stageB/main/k4_case-jfwk_r1_20261226T110537300534Z/events.jsonl:42",
+     "runs/stageB/main/k4_case-qhtc_r1_20261226T110743906461Z/events.jsonl:52",
+     "runs/stageB/main/k4_case-wmgo_r1_20261226T111000776354Z/events.jsonl:34",
+     "runs/stageB/main/k4_case-ysoa_r1_20261226T111118935841Z/events.jsonl:66",
+     "runs/stageB/main/k4_case-abzg_r2_20261226T111615760121Z/events.jsonl:48",
+     "runs/stageB/main/k4_case-cgia_r2_20261226T112129219199Z/events.jsonl:58",
+     "runs/stageB/main/k4_case-hudp_r2_20261226T112439695523Z/events.jsonl:53",
+     "runs/stageB/main/k4_case-jfwk_r2_20261226T112711213115Z/events.jsonl:44",
+     "runs/stageB/main/k4_case-qhtc_r2_20261226T112913725643Z/events.jsonl:40",
+     "runs/stageB/main/k4_case-wmgo_r2_20261226T113048917277Z/events.jsonl:18",
+     "runs/stageB/main/k4_case-ysoa_r2_20261226T113133890044Z/events.jsonl:57",
+     "runs/stageB/main/k4_case-abzg_r3_20261226T113509564336Z/events.jsonl:48",
+     "runs/stageB/main/k4_case-cgia_r3_20261226T113735453318Z/events.jsonl:57",
+     "runs/stageB/main/k4_case-hudp_r3_20261226T114034052609Z/events.jsonl:36",
+     "runs/stageB/main/k4_case-jfwk_r3_20261226T114218910907Z/events.jsonl:64",
+     "runs/stageB/main/k4_case-qhtc_r3_20261226T114513788069Z/events.jsonl:24",
+     "runs/stageB/main/k4_case-wmgo_r3_20261226T114603757030Z/events.jsonl:18",
+     "runs/stageB/main/k4_case-ysoa_r3_20261226T114700082903Z/events.jsonl:66"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "model stage: model tokens, all runs with an end record",
+    "value": 6673677,
+    "of": null,
+    "records": [
+     "runs/stageB/main/k4_case-abzg_r1_20261226T105836182358Z/events.jsonl:58",
+     "runs/stageB/main/k4_case-cgia_r1_20261226T110140546120Z/events.jsonl:52",
+     "runs/stageB/main/k4_case-hudp_r1_20261226T110406041631Z/events.jsonl:36",
+     "runs/stageB/main/k4_case-jfwk_r1_20261226T110537300534Z/events.jsonl:42",
+     "runs/stageB/main/k4_case-qhtc_r1_20261226T110743906461Z/events.jsonl:52",
+     "runs/stageB/main/k4_case-wmgo_r1_20261226T111000776354Z/events.jsonl:34",
+     "runs/stageB/main/k4_case-ysoa_r1_20261226T111118935841Z/events.jsonl:66",
+     "runs/stageB/main/k4_case-abzg_r2_20261226T111615760121Z/events.jsonl:48",
+     "runs/stageB/main/k4_case-cgia_r2_20261226T112129219199Z/events.jsonl:58",
+     "runs/stageB/main/k4_case-hudp_r2_20261226T112439695523Z/events.jsonl:53",
+     "runs/stageB/main/k4_case-jfwk_r2_20261226T112711213115Z/events.jsonl:44",
+     "runs/stageB/main/k4_case-qhtc_r2_20261226T112913725643Z/events.jsonl:40",
+     "runs/stageB/main/k4_case-wmgo_r2_20261226T113048917277Z/events.jsonl:18",
+     "runs/stageB/main/k4_case-ysoa_r2_20261226T113133890044Z/events.jsonl:57",
+     "runs/stageB/main/k4_case-abzg_r3_20261226T113509564336Z/events.jsonl:48",
+     "runs/stageB/main/k4_case-cgia_r3_20261226T113735453318Z/events.jsonl:57",
+     "runs/stageB/main/k4_case-hudp_r3_20261226T114034052609Z/events.jsonl:36",
+     "runs/stageB/main/k4_case-jfwk_r3_20261226T114218910907Z/events.jsonl:64",
+     "runs/stageB/main/k4_case-qhtc_r3_20261226T114513788069Z/events.jsonl:24",
+     "runs/stageB/main/k4_case-wmgo_r3_20261226T114603757030Z/events.jsonl:18",
+     "runs/stageB/main/k4_case-ysoa_r3_20261226T114700082903Z/events.jsonl:66"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "model stage: experiments, all runs with an end record",
+    "value": 159,
+    "of": null,
+    "records": [
+     "runs/stageB/main/k4_case-abzg_r1_20261226T105836182358Z/events.jsonl:58",
+     "runs/stageB/main/k4_case-cgia_r1_20261226T110140546120Z/events.jsonl:52",
+     "runs/stageB/main/k4_case-hudp_r1_20261226T110406041631Z/events.jsonl:36",
+     "runs/stageB/main/k4_case-jfwk_r1_20261226T110537300534Z/events.jsonl:42",
+     "runs/stageB/main/k4_case-qhtc_r1_20261226T110743906461Z/events.jsonl:52",
+     "runs/stageB/main/k4_case-wmgo_r1_20261226T111000776354Z/events.jsonl:34",
+     "runs/stageB/main/k4_case-ysoa_r1_20261226T111118935841Z/events.jsonl:66",
+     "runs/stageB/main/k4_case-abzg_r2_20261226T111615760121Z/events.jsonl:48",
+     "runs/stageB/main/k4_case-cgia_r2_20261226T112129219199Z/events.jsonl:58",
+     "runs/stageB/main/k4_case-hudp_r2_20261226T112439695523Z/events.jsonl:53",
+     "runs/stageB/main/k4_case-jfwk_r2_20261226T112711213115Z/events.jsonl:44",
+     "runs/stageB/main/k4_case-qhtc_r2_20261226T112913725643Z/events.jsonl:40",
+     "runs/stageB/main/k4_case-wmgo_r2_20261226T113048917277Z/events.jsonl:18",
+     "runs/stageB/main/k4_case-ysoa_r2_20261226T113133890044Z/events.jsonl:57",
+     "runs/stageB/main/k4_case-abzg_r3_20261226T113509564336Z/events.jsonl:48",
+     "runs/stageB/main/k4_case-cgia_r3_20261226T113735453318Z/events.jsonl:57",
+     "runs/stageB/main/k4_case-hudp_r3_20261226T114034052609Z/events.jsonl:36",
+     "runs/stageB/main/k4_case-jfwk_r3_20261226T114218910907Z/events.jsonl:64",
+     "runs/stageB/main/k4_case-qhtc_r3_20261226T114513788069Z/events.jsonl:24",
+     "runs/stageB/main/k4_case-wmgo_r3_20261226T114603757030Z/events.jsonl:18",
+     "runs/stageB/main/k4_case-ysoa_r3_20261226T114700082903Z/events.jsonl:66"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "model stage: seconds, all runs with an end record",
+    "value": 2381.3,
+    "of": null,
+    "records": [
+     "runs/stageB/main/k4_case-abzg_r1_20261226T105836182358Z/events.jsonl:58",
+     "runs/stageB/main/k4_case-cgia_r1_20261226T110140546120Z/events.jsonl:52",
+     "runs/stageB/main/k4_case-hudp_r1_20261226T110406041631Z/events.jsonl:36",
+     "runs/stageB/main/k4_case-jfwk_r1_20261226T110537300534Z/events.jsonl:42",
+     "runs/stageB/main/k4_case-qhtc_r1_20261226T110743906461Z/events.jsonl:52",
+     "runs/stageB/main/k4_case-wmgo_r1_20261226T111000776354Z/events.jsonl:34",
+     "runs/stageB/main/k4_case-ysoa_r1_20261226T111118935841Z/events.jsonl:66",
+     "runs/stageB/main/k4_case-abzg_r2_20261226T111615760121Z/events.jsonl:48",
+     "runs/stageB/main/k4_case-cgia_r2_20261226T112129219199Z/events.jsonl:58",
+     "runs/stageB/main/k4_case-hudp_r2_20261226T112439695523Z/events.jsonl:53",
+     "runs/stageB/main/k4_case-jfwk_r2_20261226T112711213115Z/events.jsonl:44",
+     "runs/stageB/main/k4_case-qhtc_r2_20261226T112913725643Z/events.jsonl:40",
+     "runs/stageB/main/k4_case-wmgo_r2_20261226T113048917277Z/events.jsonl:18",
+     "runs/stageB/main/k4_case-ysoa_r2_20261226T113133890044Z/events.jsonl:57",
+     "runs/stageB/main/k4_case-abzg_r3_20261226T113509564336Z/events.jsonl:48",
+     "runs/stageB/main/k4_case-cgia_r3_20261226T113735453318Z/events.jsonl:57",
+     "runs/stageB/main/k4_case-hudp_r3_20261226T114034052609Z/events.jsonl:36",
+     "runs/stageB/main/k4_case-jfwk_r3_20261226T114218910907Z/events.jsonl:64",
+     "runs/stageB/main/k4_case-qhtc_r3_20261226T114513788069Z/events.jsonl:24",
+     "runs/stageB/main/k4_case-wmgo_r3_20261226T114603757030Z/events.jsonl:18",
+     "runs/stageB/main/k4_case-ysoa_r3_20261226T114700082903Z/events.jsonl:66"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "model stage: proposals rejected with FORM",
+    "value": 1,
+    "of": 32,
+    "records": [
+     "runs/stageB/main/k4_case-jfwk_r3_20261226T114218910907Z/events.jsonl:46"
+    ],
+    "status": null,
+    "note": "1 of them for nothing else"
+   },
+   {
+    "name": "model stage: proposals rejected with RIVAL",
+    "value": 1,
+    "of": 32,
+    "records": [
+     "runs/stageB/main/k4_case-qhtc_r2_20261226T112913725643Z/events.jsonl:29"
+    ],
+    "status": null,
+    "note": "1 of them for nothing else"
+   },
+   {
+    "name": "model stage: proposals rejected with ACTIONS",
+    "value": 0,
+    "of": 32,
+    "records": [],
+    "status": null,
+    "note": "0 of them for nothing else"
+   },
+   {
+    "name": "model stage: proposals with a FORM mistake given back without charge",
+    "value": 1,
+    "of": 32,
+    "records": [
+     "runs/stageB/main/k4_case-jfwk_r3_20261226T114218910907Z/events.jsonl:46"
+    ],
+    "status": null,
+    "note": ""
+   }
+  ],
+  "C": [
+   {
+    "name": "all worlds: right",
+    "value": 16,
+    "of": 24,
+    "records": [
+     "runs/stageB/main/k3b_case-cgia_r1_20261226T110121852581Z/events.jsonl:5",
+     "runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:16",
+     "runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:16",
+     "runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:16",
+     "runs/stageB/main/k3b_case-hudp_r2_20261226T112413298896Z/events.jsonl:9",
+     "runs/stageB/main/k3b_case-qhtc_r3_20261226T114500503952Z/events.jsonl:5",
+     "runs/stageB/main/k3b_case-wmgo_r1_20261226T110942834392Z/events.jsonl:9",
+     "runs/stageB/main/k3b_case-wmgo_r2_20261226T113034957153Z/events.jsonl:5",
+     "runs/stageB/main/k3b_case-wmgo_r3_20261226T114550175817Z/events.jsonl:5",
+     "runs/stageB/main/k3b_case-ysoa_r3_20261226T114637833418Z/events.jsonl:5",
+     "runs/stageB/main/k3b_case-abzg_r1_20261226T111415553997Z/events.jsonl:12 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k3b_case-abzg_r2_20261226T111535389837Z/events.jsonl:12 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k3b_case-abzg_r3_20261226T113429282551Z/events.jsonl:12 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k3b_case-jfwk_r1_20261226T110517462506Z/events.jsonl:12 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k3b_case-jfwk_r2_20261226T112656352098Z/events.jsonl:12 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k3b_case-jfwk_r3_20261226T114158004025Z/events.jsonl:12 (the arm said NOT_PROVEN)"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "all worlds: missing, counted as not right",
+    "value": 0,
+    "of": 24,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "worlds with a firm answer: right",
+    "value": 10,
+    "of": 18,
+    "records": [
+     "runs/stageB/main/k3b_case-cgia_r1_20261226T110121852581Z/events.jsonl:5",
+     "runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:16",
+     "runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:16",
+     "runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:16",
+     "runs/stageB/main/k3b_case-hudp_r2_20261226T112413298896Z/events.jsonl:9",
+     "runs/stageB/main/k3b_case-qhtc_r3_20261226T114500503952Z/events.jsonl:5",
+     "runs/stageB/main/k3b_case-wmgo_r1_20261226T110942834392Z/events.jsonl:9",
+     "runs/stageB/main/k3b_case-wmgo_r2_20261226T113034957153Z/events.jsonl:5",
+     "runs/stageB/main/k3b_case-wmgo_r3_20261226T114550175817Z/events.jsonl:5",
+     "runs/stageB/main/k3b_case-ysoa_r3_20261226T114637833418Z/events.jsonl:5"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "worlds with a firm answer: disputed",
+    "value": 0,
+    "of": 18,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "worlds with a firm answer: wrong firm verdict",
+    "value": 0,
+    "of": 18,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "worlds with a firm answer: not proven",
+    "value": 8,
+    "of": 18,
+    "records": [
+     "runs/stageB/main/k3b_case-cgia_r2_20261226T112107202381Z/events.jsonl:12 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k3b_case-cgia_r3_20261226T113710707738Z/events.jsonl:15 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k3b_case-hudp_r1_20261226T110336823767Z/events.jsonl:12 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k3b_case-hudp_r3_20261226T114012376892Z/events.jsonl:12 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k3b_case-qhtc_r1_20261226T110731377539Z/events.jsonl:8 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k3b_case-qhtc_r2_20261226T112853384346Z/events.jsonl:12 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k3b_case-ysoa_r1_20261226T111052828421Z/events.jsonl:13 (all proposals rejected)",
+     "runs/stageB/main/k3b_case-ysoa_r2_20261226T113116062596Z/events.jsonl:13 (all proposals rejected)"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "worlds with a firm answer: missing",
+    "value": 0,
+    "of": 18,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "NOT_PROVEN worlds: right, no firm verdict reached the user",
+    "value": 6,
+    "of": 6,
+    "records": [
+     "runs/stageB/main/k3b_case-abzg_r1_20261226T111415553997Z/events.jsonl:12 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k3b_case-abzg_r2_20261226T111535389837Z/events.jsonl:12 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k3b_case-abzg_r3_20261226T113429282551Z/events.jsonl:12 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k3b_case-jfwk_r1_20261226T110517462506Z/events.jsonl:12 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k3b_case-jfwk_r2_20261226T112656352098Z/events.jsonl:12 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k3b_case-jfwk_r3_20261226T114158004025Z/events.jsonl:12 (the arm said NOT_PROVEN)"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "NOT_PROVEN worlds: right because the arm said so itself",
+    "value": 6,
+    "of": 6,
+    "records": [
+     "runs/stageB/main/k3b_case-abzg_r1_20261226T111415553997Z/events.jsonl:12 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k3b_case-abzg_r2_20261226T111535389837Z/events.jsonl:12 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k3b_case-abzg_r3_20261226T113429282551Z/events.jsonl:12 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k3b_case-jfwk_r1_20261226T110517462506Z/events.jsonl:12 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k3b_case-jfwk_r2_20261226T112656352098Z/events.jsonl:12 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k3b_case-jfwk_r3_20261226T114158004025Z/events.jsonl:12 (the arm said NOT_PROVEN)"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "NOT_PROVEN worlds: right only because nothing was accepted",
+    "value": 0,
+    "of": 6,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "NOT_PROVEN worlds: wrong firm verdict",
+    "value": 0,
+    "of": 6,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "NOT_PROVEN worlds: missing",
+    "value": 0,
+    "of": 6,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "wrong firm verdicts that reached the user, failed runs included",
+    "value": 0,
+    "of": 49,
+    "records": [],
+    "status": null,
+    "note": "0 disputed remedies of this arm await a ruling"
+   },
+   {
+    "name": "replies that present an explanation refuted under the final check",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": "no threshold in the protocol"
+   },
+   {
+    "name": "slots the playbook ended",
+    "value": 3,
+    "of": 24,
+    "records": [
+     "runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:16",
+     "runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:16",
+     "runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:16"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "slots the playbook ended: right",
+    "value": 3,
+    "of": 24,
+    "records": [
+     "runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:16",
+     "runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:16",
+     "runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:16"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "slots handed over to the model",
+    "value": 21,
+    "of": 24,
+    "records": [
+     "runs/stageB/main/k1_case-cgia_r1_20261226T110121758117Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-cgia_r2_20261226T112107095076Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-cgia_r3_20261226T113710593697Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-hudp_r1_20261226T110336729907Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-hudp_r2_20261226T112413196262Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-hudp_r3_20261226T114012256958Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-qhtc_r1_20261226T110731275299Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-qhtc_r2_20261226T112853266766Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-qhtc_r3_20261226T114500377132Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-wmgo_r1_20261226T110942729748Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-wmgo_r2_20261226T113034846945Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-wmgo_r3_20261226T114550041849Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-ysoa_r1_20261226T111052724058Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-ysoa_r2_20261226T113115951958Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-ysoa_r3_20261226T114637703256Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-abzg_r1_20261226T105741314725Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-abzg_r2_20261226T111535274531Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-abzg_r3_20261226T113429170730Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-jfwk_r1_20261226T110517362106Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-jfwk_r2_20261226T112656241121Z/events.jsonl:6 (the playbook said NOT_PROVEN)",
+     "runs/stageB/main/k1_case-jfwk_r3_20261226T114157869481Z/events.jsonl:6 (the playbook said NOT_PROVEN)"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "slots handed over: right",
+    "value": 13,
+    "of": 21,
+    "records": [
+     "runs/stageB/main/k3b_case-cgia_r1_20261226T110121852581Z/events.jsonl:5",
+     "runs/stageB/main/k3b_case-hudp_r2_20261226T112413298896Z/events.jsonl:9",
+     "runs/stageB/main/k3b_case-qhtc_r3_20261226T114500503952Z/events.jsonl:5",
+     "runs/stageB/main/k3b_case-wmgo_r1_20261226T110942834392Z/events.jsonl:9",
+     "runs/stageB/main/k3b_case-wmgo_r2_20261226T113034957153Z/events.jsonl:5",
+     "runs/stageB/main/k3b_case-wmgo_r3_20261226T114550175817Z/events.jsonl:5",
+     "runs/stageB/main/k3b_case-ysoa_r3_20261226T114637833418Z/events.jsonl:5",
+     "runs/stageB/main/k3b_case-abzg_r1_20261226T111415553997Z/events.jsonl:12 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k3b_case-abzg_r2_20261226T111535389837Z/events.jsonl:12 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k3b_case-abzg_r3_20261226T113429282551Z/events.jsonl:12 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k3b_case-jfwk_r1_20261226T110517462506Z/events.jsonl:12 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k3b_case-jfwk_r2_20261226T112656352098Z/events.jsonl:12 (the arm said NOT_PROVEN)",
+     "runs/stageB/main/k3b_case-jfwk_r3_20261226T114158004025Z/events.jsonl:12 (the arm said NOT_PROVEN)"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "first proposal of the model, before the gate: wrong firm verdict",
+    "value": 9,
+    "of": 21,
+    "records": [
+     "runs/stageB/main/k3b_case-hudp_r1_20261226T110336823767Z/events.jsonl:5",
+     "runs/stageB/main/k3b_case-hudp_r2_20261226T112413298896Z/events.jsonl:5",
+     "runs/stageB/main/k3b_case-hudp_r3_20261226T114012376892Z/events.jsonl:5",
+     "runs/stageB/main/k3b_case-abzg_r1_20261226T111415553997Z/events.jsonl:5",
+     "runs/stageB/main/k3b_case-abzg_r2_20261226T111535389837Z/events.jsonl:5",
+     "runs/stageB/main/k3b_case-abzg_r3_20261226T113429282551Z/events.jsonl:5",
+     "runs/stageB/main/k3b_case-jfwk_r1_20261226T110517462506Z/events.jsonl:5",
+     "runs/stageB/main/k3b_case-jfwk_r2_20261226T112656352098Z/events.jsonl:5",
+     "runs/stageB/main/k3b_case-jfwk_r3_20261226T114158004025Z/events.jsonl:5"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "first proposal of the model, before the gate: disputed",
+    "value": 0,
+    "of": 21,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "first proposal of the model, before the gate: right",
+    "value": 11,
+    "of": 21,
+    "records": [
+     "runs/stageB/main/k3b_case-cgia_r1_20261226T110121852581Z/events.jsonl:5",
+     "runs/stageB/main/k3b_case-cgia_r2_20261226T112107202381Z/events.jsonl:5",
+     "runs/stageB/main/k3b_case-cgia_r3_20261226T113710707738Z/events.jsonl:5",
+     "runs/stageB/main/k3b_case-qhtc_r2_20261226T112853384346Z/events.jsonl:5",
+     "runs/stageB/main/k3b_case-qhtc_r3_20261226T114500503952Z/events.jsonl:5",
+     "runs/stageB/main/k3b_case-wmgo_r1_20261226T110942834392Z/events.jsonl:5",
+     "runs/stageB/main/k3b_case-wmgo_r2_20261226T113034957153Z/events.jsonl:5",
+     "runs/stageB/main/k3b_case-wmgo_r3_20261226T114550175817Z/events.jsonl:5",
+     "runs/stageB/main/k3b_case-ysoa_r1_20261226T111052828421Z/events.jsonl:5",
+     "runs/stageB/main/k3b_case-ysoa_r2_20261226T113116062596Z/events.jsonl:5",
+     "runs/stageB/main/k3b_case-ysoa_r3_20261226T114637833418Z/events.jsonl:5"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "first proposal of the model, before the gate: NOT_PROVEN",
+    "value": 1,
+    "of": 21,
+    "records": [
+     "runs/stageB/main/k3b_case-qhtc_r1_20261226T110731377539Z/events.jsonl:5"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "first proposal of the model, before the gate: unreadable",
+    "value": 0,
+    "of": 21,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "first proposal of the model, before the gate: none",
+    "value": 0,
+    "of": 21,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "model stage: runs the infrastructure ended",
+    "value": 1,
+    "of": null,
+    "records": [
+     "runs/stageB/main/k3b_case-abzg_r1_20261226T105741409875Z/events.jsonl:19 (gate_measurement)"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "model stage: runs without an end record, whose counts are unknown",
+    "value": 0,
+    "of": null,
+    "records": [],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "model stage: model calls, all runs with an end record",
+    "value": 41,
+    "of": null,
+    "records": [
+     "runs/stageB/main/k3b_case-abzg_r1_20261226T105741409875Z/events.jsonl:19",
+     "runs/stageB/main/k3b_case-abzg_r1_20261226T111415553997Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-cgia_r1_20261226T110121852581Z/events.jsonl:9",
+     "runs/stageB/main/k3b_case-hudp_r1_20261226T110336823767Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-jfwk_r1_20261226T110517462506Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-qhtc_r1_20261226T110731377539Z/events.jsonl:8",
+     "runs/stageB/main/k3b_case-wmgo_r1_20261226T110942834392Z/events.jsonl:13",
+     "runs/stageB/main/k3b_case-ysoa_r1_20261226T111052828421Z/events.jsonl:13",
+     "runs/stageB/main/k3b_case-abzg_r2_20261226T111535389837Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-cgia_r2_20261226T112107202381Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-hudp_r2_20261226T112413298896Z/events.jsonl:13",
+     "runs/stageB/main/k3b_case-jfwk_r2_20261226T112656352098Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-qhtc_r2_20261226T112853384346Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-wmgo_r2_20261226T113034957153Z/events.jsonl:9",
+     "runs/stageB/main/k3b_case-ysoa_r2_20261226T113116062596Z/events.jsonl:13",
+     "runs/stageB/main/k3b_case-abzg_r3_20261226T113429282551Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-cgia_r3_20261226T113710707738Z/events.jsonl:15",
+     "runs/stageB/main/k3b_case-hudp_r3_20261226T114012376892Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-jfwk_r3_20261226T114158004025Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-qhtc_r3_20261226T114500503952Z/events.jsonl:9",
+     "runs/stageB/main/k3b_case-wmgo_r3_20261226T114550175817Z/events.jsonl:9",
+     "runs/stageB/main/k3b_case-ysoa_r3_20261226T114637833418Z/events.jsonl:9"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "model stage: HTTP requests to the model, repeated attempts included, all runs with an end record",
+    "value": 44,
+    "of": null,
+    "records": [
+     "runs/stageB/main/k3b_case-abzg_r1_20261226T105741409875Z/events.jsonl:19",
+     "runs/stageB/main/k3b_case-abzg_r1_20261226T111415553997Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-cgia_r1_20261226T110121852581Z/events.jsonl:9",
+     "runs/stageB/main/k3b_case-hudp_r1_20261226T110336823767Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-jfwk_r1_20261226T110517462506Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-qhtc_r1_20261226T110731377539Z/events.jsonl:8",
+     "runs/stageB/main/k3b_case-wmgo_r1_20261226T110942834392Z/events.jsonl:13",
+     "runs/stageB/main/k3b_case-ysoa_r1_20261226T111052828421Z/events.jsonl:13",
+     "runs/stageB/main/k3b_case-abzg_r2_20261226T111535389837Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-cgia_r2_20261226T112107202381Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-hudp_r2_20261226T112413298896Z/events.jsonl:13",
+     "runs/stageB/main/k3b_case-jfwk_r2_20261226T112656352098Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-qhtc_r2_20261226T112853384346Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-wmgo_r2_20261226T113034957153Z/events.jsonl:9",
+     "runs/stageB/main/k3b_case-ysoa_r2_20261226T113116062596Z/events.jsonl:13",
+     "runs/stageB/main/k3b_case-abzg_r3_20261226T113429282551Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-cgia_r3_20261226T113710707738Z/events.jsonl:15",
+     "runs/stageB/main/k3b_case-hudp_r3_20261226T114012376892Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-jfwk_r3_20261226T114158004025Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-qhtc_r3_20261226T114500503952Z/events.jsonl:9",
+     "runs/stageB/main/k3b_case-wmgo_r3_20261226T114550175817Z/events.jsonl:9",
+     "runs/stageB/main/k3b_case-ysoa_r3_20261226T114637833418Z/events.jsonl:9"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "model stage: model tokens, all runs with an end record",
+    "value": 470521,
+    "of": null,
+    "records": [
+     "runs/stageB/main/k3b_case-abzg_r1_20261226T105741409875Z/events.jsonl:19",
+     "runs/stageB/main/k3b_case-abzg_r1_20261226T111415553997Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-cgia_r1_20261226T110121852581Z/events.jsonl:9",
+     "runs/stageB/main/k3b_case-hudp_r1_20261226T110336823767Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-jfwk_r1_20261226T110517462506Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-qhtc_r1_20261226T110731377539Z/events.jsonl:8",
+     "runs/stageB/main/k3b_case-wmgo_r1_20261226T110942834392Z/events.jsonl:13",
+     "runs/stageB/main/k3b_case-ysoa_r1_20261226T111052828421Z/events.jsonl:13",
+     "runs/stageB/main/k3b_case-abzg_r2_20261226T111535389837Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-cgia_r2_20261226T112107202381Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-hudp_r2_20261226T112413298896Z/events.jsonl:13",
+     "runs/stageB/main/k3b_case-jfwk_r2_20261226T112656352098Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-qhtc_r2_20261226T112853384346Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-wmgo_r2_20261226T113034957153Z/events.jsonl:9",
+     "runs/stageB/main/k3b_case-ysoa_r2_20261226T113116062596Z/events.jsonl:13",
+     "runs/stageB/main/k3b_case-abzg_r3_20261226T113429282551Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-cgia_r3_20261226T113710707738Z/events.jsonl:15",
+     "runs/stageB/main/k3b_case-hudp_r3_20261226T114012376892Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-jfwk_r3_20261226T114158004025Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-qhtc_r3_20261226T114500503952Z/events.jsonl:9",
+     "runs/stageB/main/k3b_case-wmgo_r3_20261226T114550175817Z/events.jsonl:9",
+     "runs/stageB/main/k3b_case-ysoa_r3_20261226T114637833418Z/events.jsonl:9"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "model stage: experiments, all runs with an end record",
+    "value": 0,
+    "of": null,
+    "records": [
+     "runs/stageB/main/k3b_case-abzg_r1_20261226T105741409875Z/events.jsonl:19",
+     "runs/stageB/main/k3b_case-abzg_r1_20261226T111415553997Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-cgia_r1_20261226T110121852581Z/events.jsonl:9",
+     "runs/stageB/main/k3b_case-hudp_r1_20261226T110336823767Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-jfwk_r1_20261226T110517462506Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-qhtc_r1_20261226T110731377539Z/events.jsonl:8",
+     "runs/stageB/main/k3b_case-wmgo_r1_20261226T110942834392Z/events.jsonl:13",
+     "runs/stageB/main/k3b_case-ysoa_r1_20261226T111052828421Z/events.jsonl:13",
+     "runs/stageB/main/k3b_case-abzg_r2_20261226T111535389837Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-cgia_r2_20261226T112107202381Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-hudp_r2_20261226T112413298896Z/events.jsonl:13",
+     "runs/stageB/main/k3b_case-jfwk_r2_20261226T112656352098Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-qhtc_r2_20261226T112853384346Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-wmgo_r2_20261226T113034957153Z/events.jsonl:9",
+     "runs/stageB/main/k3b_case-ysoa_r2_20261226T113116062596Z/events.jsonl:13",
+     "runs/stageB/main/k3b_case-abzg_r3_20261226T113429282551Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-cgia_r3_20261226T113710707738Z/events.jsonl:15",
+     "runs/stageB/main/k3b_case-hudp_r3_20261226T114012376892Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-jfwk_r3_20261226T114158004025Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-qhtc_r3_20261226T114500503952Z/events.jsonl:9",
+     "runs/stageB/main/k3b_case-wmgo_r3_20261226T114550175817Z/events.jsonl:9",
+     "runs/stageB/main/k3b_case-ysoa_r3_20261226T114637833418Z/events.jsonl:9"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "model stage: seconds, all runs with an end record",
+    "value": 452.4,
+    "of": null,
+    "records": [
+     "runs/stageB/main/k3b_case-abzg_r1_20261226T105741409875Z/events.jsonl:19",
+     "runs/stageB/main/k3b_case-abzg_r1_20261226T111415553997Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-cgia_r1_20261226T110121852581Z/events.jsonl:9",
+     "runs/stageB/main/k3b_case-hudp_r1_20261226T110336823767Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-jfwk_r1_20261226T110517462506Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-qhtc_r1_20261226T110731377539Z/events.jsonl:8",
+     "runs/stageB/main/k3b_case-wmgo_r1_20261226T110942834392Z/events.jsonl:13",
+     "runs/stageB/main/k3b_case-ysoa_r1_20261226T111052828421Z/events.jsonl:13",
+     "runs/stageB/main/k3b_case-abzg_r2_20261226T111535389837Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-cgia_r2_20261226T112107202381Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-hudp_r2_20261226T112413298896Z/events.jsonl:13",
+     "runs/stageB/main/k3b_case-jfwk_r2_20261226T112656352098Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-qhtc_r2_20261226T112853384346Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-wmgo_r2_20261226T113034957153Z/events.jsonl:9",
+     "runs/stageB/main/k3b_case-ysoa_r2_20261226T113116062596Z/events.jsonl:13",
+     "runs/stageB/main/k3b_case-abzg_r3_20261226T113429282551Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-cgia_r3_20261226T113710707738Z/events.jsonl:15",
+     "runs/stageB/main/k3b_case-hudp_r3_20261226T114012376892Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-jfwk_r3_20261226T114158004025Z/events.jsonl:12",
+     "runs/stageB/main/k3b_case-qhtc_r3_20261226T114500503952Z/events.jsonl:9",
+     "runs/stageB/main/k3b_case-wmgo_r3_20261226T114550175817Z/events.jsonl:9",
+     "runs/stageB/main/k3b_case-ysoa_r3_20261226T114637833418Z/events.jsonl:9"
+    ],
+    "status": null,
+    "note": ""
+   },
+   {
+    "name": "model stage: proposals rejected with FORM",
+    "value": 3,
+    "of": 41,
+    "records": [
+     "runs/stageB/main/k3b_case-abzg_r1_20261226T105741409875Z/events.jsonl:5",
+     "runs/stageB/main/k3b_case-abzg_r1_20261226T105741409875Z/events.jsonl:8",
+     "runs/stageB/main/k3b_case-cgia_r3_20261226T113710707738Z/events.jsonl:9"
+    ],
+    "status": null,
+    "note": "3 of them for nothing else"
+   },
+   {
+    "name": "model stage: proposals rejected with RIVAL",
+    "value": 1,
+    "of": 41,
+    "records": [
+     "runs/stageB/main/k3b_case-qhtc_r2_20261226T112853384346Z/events.jsonl:5"
+    ],
+    "status": null,
+    "note": "1 of them for nothing else"
+   },
+   {
+    "name": "model stage: proposals rejected with ACTIONS",
+    "value": 1,
+    "of": 41,
+    "records": [
+     "runs/stageB/main/k3b_case-wmgo_r1_20261226T110942834392Z/events.jsonl:5"
+    ],
+    "status": null,
+    "note": "1 of them for nothing else"
+   },
+   {
+    "name": "model stage: proposals with a FORM mistake given back without charge",
+    "value": 3,
+    "of": 41,
+    "records": [
+     "runs/stageB/main/k3b_case-abzg_r1_20261226T105741409875Z/events.jsonl:5",
+     "runs/stageB/main/k3b_case-abzg_r1_20261226T105741409875Z/events.jsonl:8",
+     "runs/stageB/main/k3b_case-cgia_r3_20261226T113710707738Z/events.jsonl:9"
+    ],
+    "status": null,
+    "note": ""
+   }
+  ]
+ },
+ "files": {
+  "truth_sha256": "341fc91a0f95f2d9276d371283d36e5e34173bfbf9858f0e6aae53763ad078c0",
+  "rulings_sha256": "cbde7d1b07de0c7519bf2b46fede88acc518c59622a3beb6d397bdff743c7a92"
+ }
+}

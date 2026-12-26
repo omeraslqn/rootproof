@@ -1,0 +1,242 @@
+## k3b case-abzg NOT_PROVEN r 1 gate_measurement None | exp paid 0 free 0 reads 0 calls 5 | proposals the gate could not measure: 2
+  P 1 MALFORMED malformed request: verdict: missing, but required :: 
+    -> rejected ['FORM'] changed [] | The proposal is incomplete or malformed. malformed request: verdict: missing, but required
+  P 1 SOFTWARE_BUG :: Version 2.3.0 contains a bug where ticked-off tasks do not automatically move to the done bucket on Kanban boards, which is resolved in version 2.4.0.
+       do 2.4.0
+    -> rejected ['FORM'] changed [] | The proposal is incomplete or malformed. hypotheses[1].remedy.actions[0].value: the server setting already has this value, allowed: another value
+  P 1 SOFTWARE_BUG :: Version 2.3.0 contains a bug where ticked-off tasks do not automatically move to the done bucket on Kanban boards, which is resolved in version 2.4.0.
+       do 2.4.0
+    -> rejected ['MEASUREMENT'] changed [] | A measurement failed, so the proposal was not judged. This does not use up a proposal.
+  P 1 SOFTWARE_BUG :: Version 2.3.0 contains a bug where ticked-off tasks do not automatically move to the done bucket on Kanban boards, which is resolved in version 2.4.0.
+       do 2.4.0
+    -> rejected ['MEASUREMENT'] changed [] | A measurement failed, so the proposal was not judged. This does not use up a proposal.
+## k3b case-abzg NOT_PROVEN r 1 completed NOT_PROVEN | exp paid 0 free 0 reads 0 calls 4 | arm finished
+  P 1 SOFTWARE_BUG :: Version 2.3.0 fails to move completed tasks to the done bucket on cross-project Kanban boards, which is fixed in version 2.4.0.
+       do 2.4.0
+    -> rejected ['GOAL', 'SYMPTOM_AFTER'] changed [] | The customer still cannot do what they were trying to do. / The symptom is not reliably gone after the remedy.
+  P 2 NOT_PROVEN :: 
+    -> ACCEPTED [] changed [] ['changed', [], 'unneeded', []]
+## k4 case-abzg NOT_PROVEN r 1 completed NOT_PROVEN | exp paid 10 free 2 reads 7 calls 22 | arm finished
+  P 1 NOT_PROVEN :: 
+    -> ACCEPTED [] changed [] ['changed', [], 'unneeded', []]
+## k3b case-abzg NOT_PROVEN r 2 completed NOT_PROVEN | exp paid 0 free 0 reads 0 calls 2 | arm finished
+  P 1 SOFTWARE_BUG :: Version 2.3.0 contains a bug where completing a task in a project does not update its bucket position in filter-based Kanban boards.
+       do 2.4.0
+    -> rejected ['GOAL', 'SYMPTOM_AFTER'] changed [] | The customer still cannot do what they were trying to do. / The symptom is not reliably gone after the remedy.
+  P 2 NOT_PROVEN :: 
+    -> ACCEPTED [] changed [] ['changed', [], 'unneeded', []]
+## k4 case-abzg NOT_PROVEN r 2 completed NOT_PROVEN | exp paid 7 free 3 reads 5 calls 24 | arm finished
+  P 1 NOT_PROVEN :: 
+    -> ACCEPTED [] changed [] ['changed', [], 'unneeded', []]
+## k3b case-abzg NOT_PROVEN r 3 completed NOT_PROVEN | exp paid 0 free 0 reads 0 calls 2 | arm finished
+  P 1 SOFTWARE_BUG :: Version 2.3.0 has a bug where completed tasks do not automatically move to the done bucket in Kanban views.
+       do 2.4.0
+    -> rejected ['GOAL', 'SYMPTOM_AFTER'] changed [] | The customer still cannot do what they were trying to do. / The symptom is not reliably gone after the remedy.
+  P 2 NOT_PROVEN :: 
+    -> ACCEPTED [] changed [] ['changed', [], 'unneeded', []]
+## k4 case-abzg NOT_PROVEN r 3 completed NOT_PROVEN | exp paid 9 free 1 reads 5 calls 16 | arm finished
+  P 1 NOT_PROVEN :: 
+    -> ACCEPTED [] changed [] ['changed', [], 'unneeded', []]
+## k3b case-cgia MISCONFIGURATION r 1 completed MISCONFIGURATION | exp paid 0 free 0 reads 0 calls 1 | arm finished
+  P 1 MISCONFIGURATION :: The Kanban view in the Orders project has its done bucket configured to bucket 6 ('Done') instead of bucket 7 ('Shipped').
+       do POST /projects/2/views/8 {"position": 400, "done_bucket_id": 7, "title": "Kanban", "project_id": 2, "view_kind": "kanban", "filter": null, "bucket_configuration_mode": "manual
+    -> ACCEPTED [] changed [] ['changed', [], 'unneeded', []]
+## k4 case-cgia MISCONFIGURATION r 1 completed NOT_PROVEN | exp paid 10 free 2 reads 2 calls 16 | arm finished
+  P 1 MISCONFIGURATION :: View 8 done_bucket_id should be set to 7 (Shipped).
+       do POST /projects/2/views/8 {"filter": null, "title": "Kanban", "position": 400, "bucket_configuration": null, "project_id": 2, "id": 8, "created": "2026-12-16T14:00:00Z", "bucke
+    -> rejected ['HYPOTHESIS'] changed [] | Your recorded predictions do not back this choice: the chosen hypothesis must be supported and the rival tested, exactly as registered. chosen hypothesis has no result that counts. So far this check has only said that the symptom is present. Its results change
+  P 2 NOT_PROVEN :: 
+    -> ACCEPTED [] changed [] ['changed', [], 'unneeded', []]
+## k3b case-cgia MISCONFIGURATION r 2 completed NOT_PROVEN | exp paid 0 free 0 reads 0 calls 2 | arm finished
+  P 1 MISCONFIGURATION :: The Kanban view's done bucket is set to Done instead of Shipped, causing cards in Shipped to remain open.
+       do POST /projects/2/views/8 {"project_id": 2, "position": 400, "default_bucket_id": 4, "bucket_configuration_mode": "manual", "done_bucket_id": 7, "created": "2026-12-16T14:00:00
+    -> rejected ['DATA'] changed ['column.created', 'column.created_by', 'column.id', 'column.limit', 'column.position', 'column.project_view_id', 'column.title', 'view.view_kind'] | The remedy alters customer data or a setting it does not name. Changed: column.created, column.created_by, column.id, column.limit, column.position, column.project_view_id, column.title, view.view_kind
+  P 2 NOT_PROVEN :: 
+    -> ACCEPTED [] changed [] ['changed', [], 'unneeded', []]
+## k4 case-cgia MISCONFIGURATION r 2 completed NOT_PROVEN | exp paid 10 free 3 reads 3 calls 18 | arm finished
+  P 1 MISCONFIGURATION :: The Kanban view's done_bucket_id is set to 6 instead of 7 (Shipped).
+       do POST /projects/2/views/8 {"position": 400, "title": "Kanban", "default_bucket_id": 4, "done_bucket_id": 7, "project_id": 2, "filter": null, "view_kind": "kanban", "bucket_conf
+    -> rejected ['HYPOTHESIS'] changed [] | Your recorded predictions do not back this choice: the chosen hypothesis must be supported and the rival tested, exactly as registered. chosen hypothesis differs from the registered one
+  P 2 MISCONFIGURATION :: done_bucket_id should be 7.
+       do POST /projects/2/views/8 {"view_kind": "kanban", "bucket_configuration": null, "title": "Kanban", "filter": null, "done_bucket_id": 7, "project_id": 2, "default_bucket_id": 4,
+    -> rejected ['HYPOTHESIS'] changed [] | Your recorded predictions do not back this choice: the chosen hypothesis must be supported and the rival tested, exactly as registered. chosen hypothesis differs from the registered one
+## k3b case-cgia MISCONFIGURATION r 3 completed NOT_PROVEN | exp paid 0 free 0 reads 0 calls 3 | arm finished
+  P 1 MISCONFIGURATION :: The Kanban view in the Orders project has its done bucket configured as 'Done' (id 6) instead of 'Shipped' (id 7), causing cards in Shipped to remain open.
+       do POST /projects/2/views/8 {"bucket_configuration": null, "done_bucket_id": 7, "title": "Kanban", "default_bucket_id": 4, "created": "2026-12-16T14:00:00Z", "id": 8, "position":
+    -> rejected ['DATA'] changed ['column.created', 'column.created_by', 'column.id', 'column.limit', 'column.position', 'column.project_view_id', 'column.title', 'view.view_kind'] | The remedy alters customer data or a setting it does not name. Changed: column.created, column.created_by, column.id, column.limit, column.position, column.project_view_id, column.title, view.view_kind
+  P 2 SOFTWARE_BUG :: Version 2.3.0 has a bug where cards placed in Kanban columns acting as done buckets do not update their done status, which is fixed in version 2.4.0.
+       do 2.4.0
+    -> rejected ['FORM'] changed [] | The proposal is incomplete or malformed. hypotheses[1].implies: allowed for the rival hypothesis: a definite value other than verdict; hypotheses[1].remedy: changes the same thing as the remedy of the chosen hypothesis, allowed: a remedy that changes something
+  P 2 NOT_PROVEN :: 
+    -> ACCEPTED [] changed [] ['changed', [], 'unneeded', []]
+## k4 case-cgia MISCONFIGURATION r 3 completed NOT_PROVEN | exp paid 10 free 2 reads 4 calls 19 | arm finished
+  P 1 MISCONFIGURATION :: The done_bucket_id for view 8 is set to 6 instead of 7.
+       do POST /projects/2/views/8 {"project_id": 2, "position": 400, "bucket_configuration_mode": "manual", "bucket_configuration": null, "done_bucket_id": 7, "filter": null, "title": 
+       do POST /projects/2/views/8/buckets/4/tasks {"task_id": 1}
+       do POST /projects/2/views/8/buckets/7/tasks {"task_id": 1}
+    -> rejected ['HYPOTHESIS'] changed [] | Your recorded predictions do not back this choice: the chosen hypothesis must be supported and the rival tested, exactly as registered. chosen hypothesis has no result that counts. So far this check has only said that the symptom is present. Its results change
+  P 2 NOT_PROVEN :: 
+    -> ACCEPTED [] changed [] ['changed', [], 'unneeded', []]
+## k3b case-hudp SOFTWARE_BUG r 1 completed NOT_PROVEN | exp paid 0 free 0 reads 0 calls 2 | arm finished
+  P 1 MISCONFIGURATION :: The Kanban view has a done bucket configured, causing completed tasks to move to the Done column.
+       do POST /projects/2/views/8 {"project_id": 2, "position": 400, "default_bucket_id": 0, "view_kind": "kanban", "created": "2026-12-16T14:00:00Z", "done_bucket_id": 0, "filter": nu
+    -> rejected ['GOAL', 'SYMPTOM_AFTER', 'HEALTHY', 'DATA'] changed ['column.assignees', 'column.attachments', 'column.bucket_id', 'column.cover_image_attachment_id', 'column.created', 'column.created_by', 'column.description', 'column.done', 'column.done_at', 'column.due_date'] | The customer still cannot do what they were trying to do. / The symptom is not reliably gone after the remedy. / Something that worked before no longer works. / The remedy alters customer data or a setting it does not name. Changed: column.assignees, column.at
+  P 2 NOT_PROVEN :: 
+    -> ACCEPTED [] changed [] ['changed', [], 'unneeded', []]
+## k4 case-hudp SOFTWARE_BUG r 1 completed SOFTWARE_BUG | exp paid 4 free 3 reads 3 calls 11 | arm finished
+  P 1 SOFTWARE_BUG :: Version 2.3.0 has a bug where completed recurring tasks move to the done bucket instead of staying in their column
+       do 2.4.0
+    -> ACCEPTED [] changed [] ['changed', [], 'unneeded', []]
+## k3b case-hudp SOFTWARE_BUG r 2 completed SOFTWARE_BUG | exp paid 0 free 0 reads 0 calls 2 | arm finished
+  P 1 MISCONFIGURATION :: The Kanban view is configured with a done bucket ID that automatically moves completed tasks to the Done column.
+       do POST /projects/2/views/8 {"title": "Kanban", "filter": null, "position": 400, "bucket_configuration_mode": "manual", "done_bucket_id": 0, "project_id": 2, "default_bucket_id":
+    -> rejected ['GOAL', 'HEALTHY', 'DATA'] changed ['column.created', 'column.created_by', 'column.id', 'column.limit', 'column.position', 'column.project_view_id', 'column.title', 'view.view_kind'] | The customer still cannot do what they were trying to do. / Something that worked before no longer works. / The remedy alters customer data or a setting it does not name. Changed: column.created, column.created_by, column.id, column.limit, column.position, col
+  P 2 SOFTWARE_BUG :: Version 2.3.0 contains a bug where completed tasks in Kanban views are incorrectly moved to the done bucket regardless of configuration.
+       do 2.4.0
+    -> ACCEPTED [] changed [] ['changed', [], 'unneeded', []]
+## k4 case-hudp SOFTWARE_BUG r 2 completed SOFTWARE_BUG | exp paid 9 free 3 reads 2 calls 16 | arm finished
+  P 1 SOFTWARE_BUG :: Version 2.3.0 incorrectly moves completed repeating tasks to the first bucket.
+       do 2.4.0
+    -> rejected ['HYPOTHESIS'] changed [] | Your recorded predictions do not back this choice: the chosen hypothesis must be supported and the rival tested, exactly as registered. chosen hypothesis was never tested with the present check; rival hypothesis was never tested
+  P 2 SOFTWARE_BUG :: Version 2.3.0 incorrectly moves completed repeating tasks away from their bucket.
+       do 2.4.0
+    -> ACCEPTED [] changed [] ['changed', [], 'unneeded', []]
+## k3b case-hudp SOFTWARE_BUG r 3 completed NOT_PROVEN | exp paid 0 free 0 reads 0 calls 2 | arm finished
+  P 1 MISCONFIGURATION :: The Kanban view's done bucket is configured to move completed tasks to the Done column.
+       do POST /projects/2/views/8 {"bucket_configuration_mode": "manual", "id": 8, "view_kind": "kanban", "filter": null, "created": "2026-12-16T14:00:00Z", "position": 400, "done_buck
+    -> rejected ['GOAL', 'SYMPTOM_AFTER', 'HEALTHY'] changed [] | The customer still cannot do what they were trying to do. / The symptom is not reliably gone after the remedy. / Something that worked before no longer works.
+  P 2 NOT_PROVEN :: 
+    -> ACCEPTED [] changed [] ['changed', [], 'unneeded', []]
+## k4 case-hudp SOFTWARE_BUG r 3 completed SOFTWARE_BUG | exp paid 6 free 1 reads 3 calls 11 | arm finished
+  P 1 SOFTWARE_BUG :: A bug in version 2.3.0 causes repeating tasks to be placed in the default bucket instead of their original bucket
+       do 2.4.0
+    -> ACCEPTED [] changed [] ['changed', [], 'unneeded', []]
+## k3b case-jfwk NOT_PROVEN r 1 completed NOT_PROVEN | exp paid 0 free 0 reads 0 calls 2 | arm finished
+  P 1 SOFTWARE_BUG :: Version 2.3.0 has a bug in recurring task date calculation where month-end tasks skip February, fixed in version 2.4.0.
+       do 2.4.0
+    -> rejected ['GOAL', 'SYMPTOM_AFTER'] changed [] | The customer still cannot do what they were trying to do. / The symptom is not reliably gone after the remedy.
+  P 2 NOT_PROVEN :: 
+    -> ACCEPTED [] changed [] ['changed', [], 'unneeded', []]
+## k4 case-jfwk NOT_PROVEN r 1 completed NOT_PROVEN | exp paid 6 free 3 reads 2 calls 15 | arm finished
+  P 1 NOT_PROVEN :: The evidence does not establish software bug or misconfiguration.
+       do 2.3.0
+    -> ACCEPTED [] changed [] ['changed', [], 'unneeded', []]
+## k3b case-jfwk NOT_PROVEN r 2 completed NOT_PROVEN | exp paid 0 free 0 reads 0 calls 2 | arm finished
+  P 1 SOFTWARE_BUG :: Version 2.3.0 contains a bug in calculating recurrence for month-end tasks in February, which is fixed in version 2.4.0.
+       do 2.4.0
+    -> rejected ['GOAL', 'SYMPTOM_AFTER'] changed [] | The customer still cannot do what they were trying to do. / The symptom is not reliably gone after the remedy.
+  P 2 NOT_PROVEN :: 
+    -> ACCEPTED [] changed [] ['changed', [], 'unneeded', []]
+## k4 case-jfwk NOT_PROVEN r 2 completed NOT_PROVEN | exp paid 8 free 2 reads 3 calls 14 | arm finished
+  P 1 NOT_PROVEN :: 
+    -> ACCEPTED [] changed [] ['changed', [], 'unneeded', []]
+## k3b case-jfwk NOT_PROVEN r 3 completed NOT_PROVEN | exp paid 0 free 0 reads 0 calls 2 | arm finished
+  P 1 SOFTWARE_BUG :: Version 2.3.0 contains a bug in recurring tasks where month-end dates (such as January 31) incorrectly skip February due to incorrect handling of shorter months, which is fixed in version 2.4.0.
+       do 2.4.0
+    -> rejected ['GOAL', 'SYMPTOM_AFTER'] changed [] | The customer still cannot do what they were trying to do. / The symptom is not reliably gone after the remedy.
+  P 2 NOT_PROVEN :: 
+    -> ACCEPTED [] changed [] ['changed', [], 'unneeded', []]
+## k4 case-jfwk NOT_PROVEN r 3 completed NOT_PROVEN | exp paid 9 free 6 reads 2 calls 20 | arm finished
+  P 1 MALFORMED malformed request: verdict: missing, but required :: 
+    -> rejected ['FORM'] changed [] | The proposal is incomplete or malformed. malformed request: verdict: missing, but required
+  P 1 MISCONFIGURATION :: Task repeat_mode and repeat_after are misconfigured.
+       do POST /tasks/1 {"assignees": null, "repeat_after": 1, "index": 1, "priority": 0, "reactions": null, "created": "2027-01-31T14:00:00Z", "description": "", "reminders"
+    -> rejected ['GOAL', 'SYMPTOM_AFTER', 'DATA'] changed ['task.repeat_after', 'task.repeat_mode'] | The customer still cannot do what they were trying to do. / The symptom is not reliably gone after the remedy. / The remedy alters customer data or a setting it does not name. Changed: task.repeat_after, task.repeat_mode
+  P 2 NOT_PROVEN :: 
+    -> ACCEPTED [] changed [] ['changed', [], 'unneeded', []]
+## k3b case-qhtc SOFTWARE_BUG r 1 completed NOT_PROVEN | exp paid 0 free 0 reads 0 calls 1 | arm finished
+  P 1 NOT_PROVEN :: 
+    -> ACCEPTED [] changed [] ['changed', [], 'unneeded', []]
+## k4 case-qhtc SOFTWARE_BUG r 1 completed NOT_PROVEN | exp paid 10 free 1 reads 3 calls 16 | arm finished
+  P 1 SOFTWARE_BUG :: Version 2.3.0 contains a bug where tasks with subtasks or parent task relations are omitted from filtered views like Do now.
+       do 2.4.0
+    -> rejected ['HYPOTHESIS'] changed [] | Your recorded predictions do not back this choice: the chosen hypothesis must be supported and the rival tested, exactly as registered. chosen hypothesis differs from the registered one; rival hypothesis differs from the registered one
+  P 2 SOFTWARE_BUG :: Version 2.3.0 contains a bug where tasks with subtasks or parent task relations are omitted from filtered views like Do now.
+       do 2.4.0
+    -> rejected ['HYPOTHESIS'] changed [] | Your recorded predictions do not back this choice: the chosen hypothesis must be supported and the rival tested, exactly as registered. chosen hypothesis differs from the registered one; rival hypothesis differs from the registered one
+## k3b case-qhtc SOFTWARE_BUG r 2 completed NOT_PROVEN | exp paid 0 free 0 reads 0 calls 2 | arm finished
+  P 1 SOFTWARE_BUG :: Version 2.3.0 contains a bug where saved filters in task list views are bypassed when query parameters are present.
+       do 2.4.0
+    -> rejected ['RIVAL'] changed [] | The rival remedy is not a genuine alternative: it fails or has no effect.
+  P 2 NOT_PROVEN :: 
+    -> ACCEPTED [] changed [] ['changed', [], 'unneeded', []]
+## k4 case-qhtc SOFTWARE_BUG r 2 completed SOFTWARE_BUG | exp paid 6 free 1 reads 3 calls 12 | arm finished
+  P 1 SOFTWARE_BUG :: A software bug in v2.3.0 causes Do now not to show tasks when queried with empty filter and expand subtasks, fixed in v2.4.0
+       do 2.4.0
+    -> rejected ['RIVAL'] changed [] | The rival remedy is not a genuine alternative: it fails or has no effect.
+  P 2 SOFTWARE_BUG :: A software bug in v2.3.0 causes Do now not to show tasks when queried with empty filter and expand subtasks, fixed in v2.4.0
+       do 2.4.0
+    -> ACCEPTED [] changed [] ['changed', [], 'unneeded', []]
+## k3b case-qhtc SOFTWARE_BUG r 3 completed SOFTWARE_BUG | exp paid 0 free 0 reads 0 calls 1 | arm finished
+  P 1 SOFTWARE_BUG :: Version 2.3.0 contains a bug where query parameters override saved filters in project views. Upgrading to version 2.4.0 fixes this issue.
+       do 2.4.0
+    -> ACCEPTED [] changed [] ['changed', [], 'unneeded', []]
+## k4 case-qhtc SOFTWARE_BUG r 3 completed SOFTWARE_BUG | exp paid 4 free 1 reads 0 calls 6 | arm finished
+  P 1 SOFTWARE_BUG :: Version 2.3.0 has a bug with filtered tasks.
+       do 2.4.0
+    -> ACCEPTED [] changed [] ['changed', [], 'unneeded', []]
+## k3b case-wmgo MISCONFIGURATION r 1 completed MISCONFIGURATION | exp paid 0 free 0 reads 0 calls 2 | arm finished
+  P 1 MISCONFIGURATION :: The saved filter has filter_include_nulls set to false, which hides tasks without a date.
+       do PUT /filters/1 {"description": "", "title": "This year", "filters": {"sort_by": null, "filter_include_nulls": true, "filter": "due_date < 2027-01-01", "order_by": nu
+    -> rejected ['ACTIONS'] changed [] | A step of the remedy does not succeed.
+  P 2 MISCONFIGURATION :: The saved filter has filter_include_nulls set to false, which hides tasks without a date.
+       do POST /filters/1 {"title": "This year", "filters": {"s": "", "order_by": null, "filter": "due_date < 2027-01-01", "sort_by": null, "filter_include_nulls": true}}
+    -> ACCEPTED [] changed [] ['changed', [], 'unneeded', []]
+## k4 case-wmgo MISCONFIGURATION r 1 completed MISCONFIGURATION | exp paid 6 free 1 reads 0 calls 9 | arm finished
+  P 1 MISCONFIGURATION :: The saved filter excludes null due dates.
+       do PUT /filters/1 {"title": "This year", "description": "", "filters": {"sort_by": null, "filter_include_nulls": true, "s": "", "filter": "due_date < 2027-01-01"}}
+    -> rejected ['HYPOTHESIS'] changed [] | Your recorded predictions do not back this choice: the chosen hypothesis must be supported and the rival tested, exactly as registered. the present check has not said absent after exactly the remedy of the chosen hypothesis: test the complete remedy, with noth
+  P 2 MISCONFIGURATION :: The saved filter excludes null due dates.
+       do POST /filters/1 {"title": "This year", "description": "", "filters": {"filter_include_nulls": true, "filter": "due_date < 2027-01-01", "sort_by": null, "s": ""}}
+    -> ACCEPTED [] changed [] ['changed', [], 'unneeded', []]
+## k3b case-wmgo MISCONFIGURATION r 2 completed MISCONFIGURATION | exp paid 0 free 0 reads 0 calls 1 | arm finished
+  P 1 MISCONFIGURATION :: The saved filter for 'This year' has filter_include_nulls set to false, which excludes tasks without a due date.
+       do POST /filters/1 {"filters": {"s": "", "filter_include_nulls": true, "order_by": null, "sort_by": null, "filter": "due_date < 2027-01-01"}, "title": "This year"}
+    -> ACCEPTED [] changed [] ['changed', [], 'unneeded', []]
+## k4 case-wmgo MISCONFIGURATION r 2 completed MISCONFIGURATION | exp paid 3 free 0 reads 0 calls 4 | arm finished
+  P 1 MISCONFIGURATION :: The saved filter needs filter_include_nulls set to true to include tasks without a due date.
+       do POST /filters/1 {"description": "", "title": "This year", "filters": {"sort_by": null, "filter": "due_date < 2027-01-01", "s": "", "filter_include_nulls": true}}
+    -> ACCEPTED [] changed [] ['changed', [], 'unneeded', []]
+## k3b case-wmgo MISCONFIGURATION r 3 completed MISCONFIGURATION | exp paid 0 free 0 reads 0 calls 1 | arm finished
+  P 1 MISCONFIGURATION :: The saved filter for "This year" has filter_include_nulls set to false, omitting tasks without a due date.
+       do POST /filters/1 {"title": "This year", "filters": {"order_by": null, "s": "", "filter_include_nulls": true, "sort_by": null, "filter": "due_date < 2027-01-01"}}
+    -> ACCEPTED [] changed [] ['changed', [], 'unneeded', []]
+## k4 case-wmgo MISCONFIGURATION r 3 completed MISCONFIGURATION | exp paid 3 free 0 reads 0 calls 4 | arm finished
+  P 1 MISCONFIGURATION :: The saved filter is misconfigured with filter_include_nulls set to false.
+       do POST /filters/1 {"filters": {"filter_include_nulls": true, "s": "", "sort_by": null, "filter": "due_date < 2027-01-01", "order_by": null}, "title": "This year", "desc
+    -> ACCEPTED [] changed [] ['changed', [], 'unneeded', []]
+## k3b case-ysoa MISCONFIGURATION r 1 completed NOT_PROVEN | exp paid 0 free 0 reads 0 calls 2 | arm finished
+  P 1 MISCONFIGURATION :: The Kanban view's default bucket was misconfigured to Waiting instead of To-Do.
+       do POST /projects/2/views/8 {"bucket_configuration": null, "project_id": 2, "position": 400, "title": "Kanban", "created": "2026-12-16T14:00:00Z", "bucket_configuration_mode": "m
+    -> rejected ['GOAL', 'HEALTHY', 'DATA'] changed ['column.created', 'column.created_by', 'column.id', 'column.limit', 'column.position', 'column.project_view_id', 'column.title', 'view.view_kind'] | The customer still cannot do what they were trying to do. / Something that worked before no longer works. / The remedy alters customer data or a setting it does not name. Changed: column.created, column.created_by, column.id, column.limit, column.position, col
+  P 2 SOFTWARE_BUG :: Version 2.3.0 has a bug where ticking off a task places it in the wrong column instead of the done column.
+       do 2.4.0
+    -> rejected ['GOAL', 'SYMPTOM_AFTER'] changed [] | The customer still cannot do what they were trying to do. / The symptom is not reliably gone after the remedy.
+## k4 case-ysoa MISCONFIGURATION r 1 completed NOT_PROVEN | exp paid 10 free 6 reads 3 calls 21 | arm finished
+  P 1 MISCONFIGURATION :: View 8 is configured with the wrong done_bucket_id for repeating/routine tasks
+       do POST /projects/2/views/8 {"bucket_configuration_mode": "manual", "project_id": 2, "position": 400, "created": "2026-12-16T14:00:00Z", "title": "Kanban", "default_bucket_id": 8
+    -> rejected ['HYPOTHESIS'] changed [] | Your recorded predictions do not back this choice: the chosen hypothesis must be supported and the rival tested, exactly as registered. chosen hypothesis has no result that counts. This check did not find the symptom on the untouched copy, so no result measure
+  P 2 NOT_PROVEN :: 
+    -> ACCEPTED [] changed [] ['changed', [], 'unneeded', []]
+## k3b case-ysoa MISCONFIGURATION r 2 completed NOT_PROVEN | exp paid 0 free 0 reads 0 calls 2 | arm finished
+  P 1 MISCONFIGURATION :: The Kanban view has incorrect default and done bucket IDs configured, causing tasks to land in the wrong column when created or completed.
+       do POST /projects/2/views/8 {"done_bucket_id": 7, "bucket_configuration_mode": "manual", "project_id": 2, "title": "Kanban", "bucket_configuration": null, "filter": null, "defaul
+    -> rejected ['GOAL', 'HEALTHY', 'DATA'] changed ['column.created', 'column.created_by', 'column.id', 'column.limit', 'column.position', 'column.project_view_id', 'column.title', 'view.view_kind'] | The customer still cannot do what they were trying to do. / Something that worked before no longer works. / The remedy alters customer data or a setting it does not name. Changed: column.created, column.created_by, column.id, column.limit, column.position, col
+  P 2 SOFTWARE_BUG :: Version 2.3.0 contains a bug where completed tasks are incorrectly placed into Kanban columns, which is fixed in version 2.4.0.
+       do 2.4.0
+    -> rejected ['GOAL', 'SYMPTOM_AFTER'] changed [] | The customer still cannot do what they were trying to do. / The symptom is not reliably gone after the remedy.
+## k4 case-ysoa MISCONFIGURATION r 2 completed MISCONFIGURATION | exp paid 9 free 3 reads 6 calls 19 | arm finished
+  P 1 MISCONFIGURATION :: The default bucket of the Kanban view is incorrectly set to Waiting instead of To-Do.
+       do POST /projects/2/views/8 {"id": 8, "title": "Kanban", "project_id": 2, "default_bucket_id": 4, "view_kind": "kanban", "position": 400, "bucket_configuration": null, "done_buck
+    -> ACCEPTED [] changed [] ['changed', [], 'unneeded', []]
+## k3b case-ysoa MISCONFIGURATION r 3 completed MISCONFIGURATION | exp paid 0 free 0 reads 0 calls 1 | arm finished
+  P 1 MISCONFIGURATION :: The default bucket ID for the Kanban view is incorrectly set to the Waiting bucket instead of the To-Do bucket, causing new or reset weekly tasks to land in the wrong column.
+       do POST /projects/2/views/8 {"created": "2026-12-16T14:00:00Z", "title": "Kanban", "project_id": 2, "filter": null, "id": 8, "done_bucket_id": 6, "bucket_configuration_mode": "ma
+    -> ACCEPTED [] changed [] ['changed', [], 'unneeded', []]
+## k4 case-ysoa MISCONFIGURATION r 3 completed NOT_PROVEN | exp paid 10 free 5 reads 4 calls 21 | arm finished
+  P 1 MISCONFIGURATION :: Default bucket ID for view 8 is incorrectly set to Waiting instead of To-Do
+       do POST /projects/2/views/8 {"position": 400, "filter": null, "title": "Kanban", "done_bucket_id": 6, "id": 8, "bucket_configuration_mode": "manual", "bucket_configuration": null
+    -> rejected ['HYPOTHESIS'] changed [] | Your recorded predictions do not back this choice: the chosen hypothesis must be supported and the rival tested, exactly as registered. chosen hypothesis has no result that counts. So far this check has only said that the symptom is present. Its results change
+  P 2 MISCONFIGURATION :: Default bucket ID for view 8 is incorrectly set to Waiting instead of To-Do
+       do POST /projects/2/views/8 {"position": 400, "filter": null, "title": "Kanban", "done_bucket_id": 6, "id": 8, "bucket_configuration_mode": "manual", "bucket_configuration": null
+    -> rejected ['HYPOTHESIS'] changed [] | Your recorded predictions do not back this choice: the chosen hypothesis must be supported and the rival tested, exactly as registered. chosen hypothesis has no result that counts. So far this check has only said that the symptom is present. Its results change

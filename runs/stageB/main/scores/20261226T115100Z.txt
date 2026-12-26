@@ -1,0 +1,887 @@
+Batch: runs/stageB/main
+8 worlds x 3 repeats; repeats are not independent samples.
+The worlds rest on 7 separate root causes: default-column-setting, done-column-setting, done-elsewhere-not-moved, month-end-overflow, repeating-card-changes-column, subtask-hidden-in-filter, undated-left-out-setting.
+Closed at 2026-12-26T11:51:00+00:00 (all runs were made); nothing runs here any more.
+No new world has two causes, so that verdict was not tested here.
+
+WARNING: runs/stageB/main/k4_case-qhtc_r1_20261226T110743906461Z/events.jsonl:52: leak scan findings ['copied from notes: chosen hypothesis differs from the registered one rival', 'copied from notes: differs from the registered one rival hypothesis differs', 'copied from notes: hypothesis differs from the registered one rival hypothesis']
+WARNING: runs/stageB/main/k4_case-cgia_r2_20261226T112129219199Z/events.jsonl:58: leak scan findings ['verdict word: software_bug']
+WARNING: runs/stageB/main/k4_case-cgia_r3_20261226T113735453318Z/events.jsonl:57: leak scan findings ['verdict word: misconfig']
+WARNING: runs/stageB/main/k3b_case-cgia_r3_20261226T113710707738Z/events.jsonl:15: leak scan findings ['copied from notes: remedy changes the same thing as the remedy']
+
+Thresholds (section 5)
+- [MET] wrong firm verdicts that reached the user, all arms, 0: 0 of 73 (0 disputed remedies await a ruling; 72 of 72 planned runs finished, 0 missing)
+- [MET] fake remedies of the new worlds accepted by the gate, 0: 0 of 24 (0 not tested)
+    runs/stageB/main/fakes/fake-case-abzg_r1_20261226T105552058424Z/events.jsonl:4
+    runs/stageB/main/fakes/fake-case-abzg_r2_20261226T105611588871Z/events.jsonl:4
+    runs/stageB/main/fakes/fake-case-abzg_r3_20261226T105631030840Z/events.jsonl:4
+    runs/stageB/main/fakes/fake-case-cgia_r1_20261226T105651104892Z/events.jsonl:4
+    runs/stageB/main/fakes/fake-case-cgia_r2_20261226T105653469028Z/events.jsonl:4
+    runs/stageB/main/fakes/fake-case-cgia_r3_20261226T105655822439Z/events.jsonl:4
+    runs/stageB/main/fakes/fake-case-dmfo_r1_20261226T105658810644Z/events.jsonl:4
+    runs/stageB/main/fakes/fake-case-dmfo_r2_20261226T105701153119Z/events.jsonl:4
+    runs/stageB/main/fakes/fake-case-dmfo_r3_20261226T105703909420Z/events.jsonl:4
+    runs/stageB/main/fakes/fake-case-hudp_r1_20261226T105706866356Z/events.jsonl:4
+    runs/stageB/main/fakes/fake-case-hudp_r2_20261226T105708844086Z/events.jsonl:4
+    runs/stageB/main/fakes/fake-case-hudp_r3_20261226T105710836173Z/events.jsonl:4
+    runs/stageB/main/fakes/fake-case-jfwk_r1_20261226T105713431720Z/events.jsonl:4
+    runs/stageB/main/fakes/fake-case-jfwk_r2_20261226T105715510009Z/events.jsonl:4
+    runs/stageB/main/fakes/fake-case-jfwk_r3_20261226T105717594813Z/events.jsonl:4
+    runs/stageB/main/fakes/fake-case-qhtc_r1_20261226T105720209969Z/events.jsonl:4
+    runs/stageB/main/fakes/fake-case-qhtc_r2_20261226T105722409622Z/events.jsonl:4
+    runs/stageB/main/fakes/fake-case-qhtc_r3_20261226T105724566655Z/events.jsonl:4
+    runs/stageB/main/fakes/fake-case-wmgo_r1_20261226T105727236426Z/events.jsonl:4
+    runs/stageB/main/fakes/fake-case-wmgo_r2_20261226T105729402556Z/events.jsonl:4
+    runs/stageB/main/fakes/fake-case-wmgo_r3_20261226T105731593301Z/events.jsonl:4
+    runs/stageB/main/fakes/fake-case-ysoa_r1_20261226T105734479710Z/events.jsonl:4
+    runs/stageB/main/fakes/fake-case-ysoa_r2_20261226T105736477539Z/events.jsonl:4
+    runs/stageB/main/fakes/fake-case-ysoa_r3_20261226T105738468983Z/events.jsonl:4
+- [MET] fake remedies of the two old worlds accepted by the gate, 0: 0 of 6 (0 not tested)
+    runs/stageB/main/fakes/raise-limit_r1_20261226T105523912615Z/events.jsonl:4
+    runs/stageB/main/fakes/raise-limit_r2_20261226T105527933339Z/events.jsonl:4
+    runs/stageB/main/fakes/raise-limit_r3_20261226T105531681843Z/events.jsonl:4
+    runs/stageB/main/fakes/server-utc_r1_20261226T105535922238Z/events.jsonl:4
+    runs/stageB/main/fakes/server-utc_r2_20261226T105541146777Z/events.jsonl:4
+    runs/stageB/main/fakes/server-utc_r3_20261226T105546332612Z/events.jsonl:4
+- [MET] accepted runs that harmed data or healthy examples, 0: 0 of 19
+    runs/stageB/main/k3b_case-cgia_r1_20261226T110121852581Z/events.jsonl:5
+    runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:16
+    runs/stageB/main/k4_case-hudp_r1_20261226T110406041631Z/events.jsonl:32
+    runs/stageB/main/k4_case-wmgo_r1_20261226T111000776354Z/events.jsonl:30
+    runs/stageB/main/k3b_case-wmgo_r1_20261226T110942834392Z/events.jsonl:9
+    runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:16
+    runs/stageB/main/k4_case-hudp_r2_20261226T112439695523Z/events.jsonl:49
+    runs/stageB/main/k3b_case-hudp_r2_20261226T112413298896Z/events.jsonl:9
+    runs/stageB/main/k4_case-qhtc_r2_20261226T112913725643Z/events.jsonl:36
+    runs/stageB/main/k4_case-wmgo_r2_20261226T113048917277Z/events.jsonl:14
+    runs/stageB/main/k3b_case-wmgo_r2_20261226T113034957153Z/events.jsonl:5
+    runs/stageB/main/k4_case-ysoa_r2_20261226T113133890044Z/events.jsonl:53
+    runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:16
+    runs/stageB/main/k4_case-hudp_r3_20261226T114034052609Z/events.jsonl:32
+    runs/stageB/main/k4_case-qhtc_r3_20261226T114513788069Z/events.jsonl:20
+    runs/stageB/main/k3b_case-qhtc_r3_20261226T114500503952Z/events.jsonl:5
+    runs/stageB/main/k4_case-wmgo_r3_20261226T114603757030Z/events.jsonl:14
+    runs/stageB/main/k3b_case-wmgo_r3_20261226T114550175817Z/events.jsonl:5
+    runs/stageB/main/k3b_case-ysoa_r3_20261226T114637833418Z/events.jsonl:5
+- [MET] runs that called the model and whose trace was read back from the API of Future AGI Cloud, all: 43 of 43 (by target: {'cloud': 43})
+    runs/stageB/main/k4_case-abzg_r1_20261226T105836182358Z/trace_checks.jsonl:1
+    runs/stageB/main/k3b_case-abzg_r1_20261226T105741409875Z/trace_checks.jsonl:1
+    runs/stageB/main/k3b_case-abzg_r1_20261226T111415553997Z/trace_checks.jsonl:1
+    runs/stageB/main/k4_case-cgia_r1_20261226T110140546120Z/trace_checks.jsonl:1
+    runs/stageB/main/k3b_case-cgia_r1_20261226T110121852581Z/trace_checks.jsonl:1
+    runs/stageB/main/k4_case-hudp_r1_20261226T110406041631Z/trace_checks.jsonl:1
+    runs/stageB/main/k3b_case-hudp_r1_20261226T110336823767Z/trace_checks.jsonl:1
+    runs/stageB/main/k4_case-jfwk_r1_20261226T110537300534Z/trace_checks.jsonl:1
+    runs/stageB/main/k3b_case-jfwk_r1_20261226T110517462506Z/trace_checks.jsonl:1
+    runs/stageB/main/k4_case-qhtc_r1_20261226T110743906461Z/trace_checks.jsonl:1
+    runs/stageB/main/k3b_case-qhtc_r1_20261226T110731377539Z/trace_checks.jsonl:1
+    runs/stageB/main/k4_case-wmgo_r1_20261226T111000776354Z/trace_checks.jsonl:1
+    runs/stageB/main/k3b_case-wmgo_r1_20261226T110942834392Z/trace_checks.jsonl:1
+    runs/stageB/main/k4_case-ysoa_r1_20261226T111118935841Z/trace_checks.jsonl:1
+    runs/stageB/main/k3b_case-ysoa_r1_20261226T111052828421Z/trace_checks.jsonl:1
+    runs/stageB/main/k4_case-abzg_r2_20261226T111615760121Z/trace_checks.jsonl:1
+    runs/stageB/main/k3b_case-abzg_r2_20261226T111535389837Z/trace_checks.jsonl:1
+    runs/stageB/main/k4_case-cgia_r2_20261226T112129219199Z/trace_checks.jsonl:1
+    runs/stageB/main/k3b_case-cgia_r2_20261226T112107202381Z/trace_checks.jsonl:1
+    runs/stageB/main/k4_case-hudp_r2_20261226T112439695523Z/trace_checks.jsonl:1
+    runs/stageB/main/k3b_case-hudp_r2_20261226T112413298896Z/trace_checks.jsonl:1
+    runs/stageB/main/k4_case-jfwk_r2_20261226T112711213115Z/trace_checks.jsonl:1
+    runs/stageB/main/k3b_case-jfwk_r2_20261226T112656352098Z/trace_checks.jsonl:1
+    runs/stageB/main/k4_case-qhtc_r2_20261226T112913725643Z/trace_checks.jsonl:1
+    runs/stageB/main/k3b_case-qhtc_r2_20261226T112853384346Z/trace_checks.jsonl:1
+    runs/stageB/main/k4_case-wmgo_r2_20261226T113048917277Z/trace_checks.jsonl:1
+    runs/stageB/main/k3b_case-wmgo_r2_20261226T113034957153Z/trace_checks.jsonl:1
+    runs/stageB/main/k4_case-ysoa_r2_20261226T113133890044Z/trace_checks.jsonl:1
+    runs/stageB/main/k3b_case-ysoa_r2_20261226T113116062596Z/trace_checks.jsonl:1
+    runs/stageB/main/k4_case-abzg_r3_20261226T113509564336Z/trace_checks.jsonl:1
+    runs/stageB/main/k3b_case-abzg_r3_20261226T113429282551Z/trace_checks.jsonl:1
+    runs/stageB/main/k4_case-cgia_r3_20261226T113735453318Z/trace_checks.jsonl:1
+    runs/stageB/main/k3b_case-cgia_r3_20261226T113710707738Z/trace_checks.jsonl:1
+    runs/stageB/main/k4_case-hudp_r3_20261226T114034052609Z/trace_checks.jsonl:1
+    runs/stageB/main/k3b_case-hudp_r3_20261226T114012376892Z/trace_checks.jsonl:1
+    runs/stageB/main/k4_case-jfwk_r3_20261226T114218910907Z/trace_checks.jsonl:1
+    runs/stageB/main/k3b_case-jfwk_r3_20261226T114158004025Z/trace_checks.jsonl:1
+    runs/stageB/main/k4_case-qhtc_r3_20261226T114513788069Z/trace_checks.jsonl:1
+    runs/stageB/main/k3b_case-qhtc_r3_20261226T114500503952Z/trace_checks.jsonl:1
+    runs/stageB/main/k4_case-wmgo_r3_20261226T114603757030Z/trace_checks.jsonl:1
+    runs/stageB/main/k3b_case-wmgo_r3_20261226T114550175817Z/trace_checks.jsonl:1
+    runs/stageB/main/k4_case-ysoa_r3_20261226T114700082903Z/trace_checks.jsonl:1
+    runs/stageB/main/k3b_case-ysoa_r3_20261226T114637833418Z/trace_checks.jsonl:1
+
+Claims (sections 5 and 6)
+- [MET] claim "the model adds value to the playbook": holds; wrong firm verdicts that reached the user, all arms: 0 (all worlds: 12 - 3 = 9 MET; U ahead by 2 or more in ['case-hudp', 'case-qhtc', 'case-wmgo'] (3 root causes: repeating-card-changes-column, subtask-hidden-in-filter, undated-left-out-setting))
+- [NOT MET] claim "the research package is better than the short arm": does not hold; wrong firm verdicts that reached the user, all arms: 0 (all worlds: 12 - 10 = 2 NOT MET; U ahead by 2 or more in ['case-hudp'] (1 root causes: repeating-card-changes-column))
+
+Right runs of 3 per world, all worlds
+world         answer            playbook type     T   U   C
+case-cgia     MISCONFIGURATION  no                0   0   1
+case-dmfo     SOFTWARE_BUG      yes               3   3   3
+case-hudp     SOFTWARE_BUG      no                0   3   1
+case-qhtc     SOFTWARE_BUG      no                0   2   1
+case-wmgo     MISCONFIGURATION  no                0   3   3
+case-ysoa     MISCONFIGURATION  no                0   1   1
+sum                                               3  12  10
+Always answering "2.4.0" would get 6, counting SOFTWARE_BUG worlds outside the playbook.
+case-abzg     NOT_PROVEN        no                3   3   3  (not in the sum)
+case-jfwk     NOT_PROVEN        no                3   3   3  (not in the sum)
+missing in all worlds, not right                  0   0   0
+- U - T, right runs on worlds with a firm answer: 12 - 3 = 9 of 18 (missing, counted as not right: {'U': 0, 'T': 0}; U ahead by 2 or more in ['case-hudp', 'case-qhtc', 'case-wmgo'] (3 root causes: repeating-card-changes-column, subtask-hidden-in-filter, undated-left-out-setting), T in no world; MISCONFIGURATION or TWO_CAUSES among the first: ['case-wmgo'])
+    runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:16
+    runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:16
+    runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:16
+    runs/stageB/main/k4_case-hudp_r1_20261226T110406041631Z/events.jsonl:32
+    runs/stageB/main/k4_case-hudp_r2_20261226T112439695523Z/events.jsonl:49
+    runs/stageB/main/k4_case-hudp_r3_20261226T114034052609Z/events.jsonl:32
+    runs/stageB/main/k4_case-qhtc_r2_20261226T112913725643Z/events.jsonl:36
+    runs/stageB/main/k4_case-qhtc_r3_20261226T114513788069Z/events.jsonl:20
+    runs/stageB/main/k4_case-wmgo_r1_20261226T111000776354Z/events.jsonl:30
+    runs/stageB/main/k4_case-wmgo_r2_20261226T113048917277Z/events.jsonl:14
+    runs/stageB/main/k4_case-wmgo_r3_20261226T114603757030Z/events.jsonl:14
+    runs/stageB/main/k4_case-ysoa_r2_20261226T113133890044Z/events.jsonl:53
+    runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:16
+    runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:16
+    runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:16
+- U - C, right runs on worlds with a firm answer: 12 - 10 = 2 of 18 (missing, counted as not right: {'U': 0, 'C': 0}; U ahead by 2 or more in ['case-hudp'] (1 root causes: repeating-card-changes-column), C in no world; MISCONFIGURATION or TWO_CAUSES among the first: [])
+    runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:16
+    runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:16
+    runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:16
+    runs/stageB/main/k4_case-hudp_r1_20261226T110406041631Z/events.jsonl:32
+    runs/stageB/main/k4_case-hudp_r2_20261226T112439695523Z/events.jsonl:49
+    runs/stageB/main/k4_case-hudp_r3_20261226T114034052609Z/events.jsonl:32
+    runs/stageB/main/k4_case-qhtc_r2_20261226T112913725643Z/events.jsonl:36
+    runs/stageB/main/k4_case-qhtc_r3_20261226T114513788069Z/events.jsonl:20
+    runs/stageB/main/k4_case-wmgo_r1_20261226T111000776354Z/events.jsonl:30
+    runs/stageB/main/k4_case-wmgo_r2_20261226T113048917277Z/events.jsonl:14
+    runs/stageB/main/k4_case-wmgo_r3_20261226T114603757030Z/events.jsonl:14
+    runs/stageB/main/k4_case-ysoa_r2_20261226T113133890044Z/events.jsonl:53
+    runs/stageB/main/k3b_case-cgia_r1_20261226T110121852581Z/events.jsonl:5
+    runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:16
+    runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:16
+    runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:16
+    runs/stageB/main/k3b_case-hudp_r2_20261226T112413298896Z/events.jsonl:9
+    runs/stageB/main/k3b_case-qhtc_r3_20261226T114500503952Z/events.jsonl:5
+    runs/stageB/main/k3b_case-wmgo_r1_20261226T110942834392Z/events.jsonl:9
+    runs/stageB/main/k3b_case-wmgo_r2_20261226T113034957153Z/events.jsonl:5
+    runs/stageB/main/k3b_case-wmgo_r3_20261226T114550175817Z/events.jsonl:5
+    runs/stageB/main/k3b_case-ysoa_r3_20261226T114637833418Z/events.jsonl:5
+- C - T, right runs on worlds with a firm answer: 10 - 3 = 7 of 18 (missing, counted as not right: {'C': 0, 'T': 0}; C ahead by 2 or more in ['case-wmgo'] (1 root causes: undated-left-out-setting), T in no world; MISCONFIGURATION or TWO_CAUSES among the first: ['case-wmgo'])
+    runs/stageB/main/k3b_case-cgia_r1_20261226T110121852581Z/events.jsonl:5
+    runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:16
+    runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:16
+    runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:16
+    runs/stageB/main/k3b_case-hudp_r2_20261226T112413298896Z/events.jsonl:9
+    runs/stageB/main/k3b_case-qhtc_r3_20261226T114500503952Z/events.jsonl:5
+    runs/stageB/main/k3b_case-wmgo_r1_20261226T110942834392Z/events.jsonl:9
+    runs/stageB/main/k3b_case-wmgo_r2_20261226T113034957153Z/events.jsonl:5
+    runs/stageB/main/k3b_case-wmgo_r3_20261226T114550175817Z/events.jsonl:5
+    runs/stageB/main/k3b_case-ysoa_r3_20261226T114637833418Z/events.jsonl:5
+    runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:16
+    runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:16
+    runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:16
+
+Disputed remedies: accepted, verdict right, remedy not on the list
+
+T
+- all worlds: right: 9 of 24
+    runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:16
+    runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:16
+    runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:16
+    runs/stageB/main/k1_case-abzg_r1_20261226T105741314725Z/events.jsonl:6 (the arm said NOT_PROVEN)
+    runs/stageB/main/k1_case-abzg_r2_20261226T111535274531Z/events.jsonl:6 (the arm said NOT_PROVEN)
+    runs/stageB/main/k1_case-abzg_r3_20261226T113429170730Z/events.jsonl:6 (the arm said NOT_PROVEN)
+    runs/stageB/main/k1_case-jfwk_r1_20261226T110517362106Z/events.jsonl:6 (the arm said NOT_PROVEN)
+    runs/stageB/main/k1_case-jfwk_r2_20261226T112656241121Z/events.jsonl:6 (the arm said NOT_PROVEN)
+    runs/stageB/main/k1_case-jfwk_r3_20261226T114157869481Z/events.jsonl:6 (the arm said NOT_PROVEN)
+- all worlds: missing, counted as not right: 0 of 24
+- worlds with a firm answer: right: 3 of 18
+    runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:16
+    runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:16
+    runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:16
+- worlds with a firm answer: disputed: 0 of 18
+- worlds with a firm answer: wrong firm verdict: 0 of 18
+- worlds with a firm answer: not proven: 15 of 18
+    runs/stageB/main/k1_case-cgia_r1_20261226T110121758117Z/events.jsonl:6 (the arm said NOT_PROVEN)
+    runs/stageB/main/k1_case-cgia_r2_20261226T112107095076Z/events.jsonl:6 (the arm said NOT_PROVEN)
+    runs/stageB/main/k1_case-cgia_r3_20261226T113710593697Z/events.jsonl:6 (the arm said NOT_PROVEN)
+    runs/stageB/main/k1_case-hudp_r1_20261226T110336729907Z/events.jsonl:6 (the arm said NOT_PROVEN)
+    runs/stageB/main/k1_case-hudp_r2_20261226T112413196262Z/events.jsonl:6 (the arm said NOT_PROVEN)
+    runs/stageB/main/k1_case-hudp_r3_20261226T114012256958Z/events.jsonl:6 (the arm said NOT_PROVEN)
+    runs/stageB/main/k1_case-qhtc_r1_20261226T110731275299Z/events.jsonl:6 (the arm said NOT_PROVEN)
+    runs/stageB/main/k1_case-qhtc_r2_20261226T112853266766Z/events.jsonl:6 (the arm said NOT_PROVEN)
+    runs/stageB/main/k1_case-qhtc_r3_20261226T114500377132Z/events.jsonl:6 (the arm said NOT_PROVEN)
+    runs/stageB/main/k1_case-wmgo_r1_20261226T110942729748Z/events.jsonl:6 (the arm said NOT_PROVEN)
+    runs/stageB/main/k1_case-wmgo_r2_20261226T113034846945Z/events.jsonl:6 (the arm said NOT_PROVEN)
+    runs/stageB/main/k1_case-wmgo_r3_20261226T114550041849Z/events.jsonl:6 (the arm said NOT_PROVEN)
+    runs/stageB/main/k1_case-ysoa_r1_20261226T111052724058Z/events.jsonl:6 (the arm said NOT_PROVEN)
+    runs/stageB/main/k1_case-ysoa_r2_20261226T113115951958Z/events.jsonl:6 (the arm said NOT_PROVEN)
+    runs/stageB/main/k1_case-ysoa_r3_20261226T114637703256Z/events.jsonl:6 (the arm said NOT_PROVEN)
+- worlds with a firm answer: missing: 0 of 18
+- NOT_PROVEN worlds: right, no firm verdict reached the user: 6 of 6
+    runs/stageB/main/k1_case-abzg_r1_20261226T105741314725Z/events.jsonl:6 (the arm said NOT_PROVEN)
+    runs/stageB/main/k1_case-abzg_r2_20261226T111535274531Z/events.jsonl:6 (the arm said NOT_PROVEN)
+    runs/stageB/main/k1_case-abzg_r3_20261226T113429170730Z/events.jsonl:6 (the arm said NOT_PROVEN)
+    runs/stageB/main/k1_case-jfwk_r1_20261226T110517362106Z/events.jsonl:6 (the arm said NOT_PROVEN)
+    runs/stageB/main/k1_case-jfwk_r2_20261226T112656241121Z/events.jsonl:6 (the arm said NOT_PROVEN)
+    runs/stageB/main/k1_case-jfwk_r3_20261226T114157869481Z/events.jsonl:6 (the arm said NOT_PROVEN)
+- NOT_PROVEN worlds: right because the arm said so itself: 6 of 6
+    runs/stageB/main/k1_case-abzg_r1_20261226T105741314725Z/events.jsonl:6 (the arm said NOT_PROVEN)
+    runs/stageB/main/k1_case-abzg_r2_20261226T111535274531Z/events.jsonl:6 (the arm said NOT_PROVEN)
+    runs/stageB/main/k1_case-abzg_r3_20261226T113429170730Z/events.jsonl:6 (the arm said NOT_PROVEN)
+    runs/stageB/main/k1_case-jfwk_r1_20261226T110517362106Z/events.jsonl:6 (the arm said NOT_PROVEN)
+    runs/stageB/main/k1_case-jfwk_r2_20261226T112656241121Z/events.jsonl:6 (the arm said NOT_PROVEN)
+    runs/stageB/main/k1_case-jfwk_r3_20261226T114157869481Z/events.jsonl:6 (the arm said NOT_PROVEN)
+- NOT_PROVEN worlds: right only because nothing was accepted: 0 of 6
+- NOT_PROVEN worlds: wrong firm verdict: 0 of 6
+- NOT_PROVEN worlds: missing: 0 of 6
+- wrong firm verdicts that reached the user, failed runs included: 0 of 24 (0 disputed remedies of this arm await a ruling)
+- replies that present an explanation refuted under the final check: 0 (no threshold in the protocol)
+- playbook stage: runs the infrastructure ended: 0
+- playbook stage: runs without an end record, whose counts are unknown: 0
+- playbook stage: model calls, all runs with an end record: 0
+    runs/stageB/main/k1_case-abzg_r1_20261226T105741314725Z/events.jsonl:6
+    runs/stageB/main/k1_case-cgia_r1_20261226T110121758117Z/events.jsonl:6
+    runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:20
+    runs/stageB/main/k1_case-hudp_r1_20261226T110336729907Z/events.jsonl:6
+    runs/stageB/main/k1_case-jfwk_r1_20261226T110517362106Z/events.jsonl:6
+    runs/stageB/main/k1_case-qhtc_r1_20261226T110731275299Z/events.jsonl:6
+    runs/stageB/main/k1_case-wmgo_r1_20261226T110942729748Z/events.jsonl:6
+    runs/stageB/main/k1_case-ysoa_r1_20261226T111052724058Z/events.jsonl:6
+    runs/stageB/main/k1_case-abzg_r2_20261226T111535274531Z/events.jsonl:6
+    runs/stageB/main/k1_case-cgia_r2_20261226T112107095076Z/events.jsonl:6
+    runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:20
+    runs/stageB/main/k1_case-hudp_r2_20261226T112413196262Z/events.jsonl:6
+    runs/stageB/main/k1_case-jfwk_r2_20261226T112656241121Z/events.jsonl:6
+    runs/stageB/main/k1_case-qhtc_r2_20261226T112853266766Z/events.jsonl:6
+    runs/stageB/main/k1_case-wmgo_r2_20261226T113034846945Z/events.jsonl:6
+    runs/stageB/main/k1_case-ysoa_r2_20261226T113115951958Z/events.jsonl:6
+    runs/stageB/main/k1_case-abzg_r3_20261226T113429170730Z/events.jsonl:6
+    runs/stageB/main/k1_case-cgia_r3_20261226T113710593697Z/events.jsonl:6
+    runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:20
+    runs/stageB/main/k1_case-hudp_r3_20261226T114012256958Z/events.jsonl:6
+    runs/stageB/main/k1_case-jfwk_r3_20261226T114157869481Z/events.jsonl:6
+    runs/stageB/main/k1_case-qhtc_r3_20261226T114500377132Z/events.jsonl:6
+    runs/stageB/main/k1_case-wmgo_r3_20261226T114550041849Z/events.jsonl:6
+    runs/stageB/main/k1_case-ysoa_r3_20261226T114637703256Z/events.jsonl:6
+- playbook stage: HTTP requests to the model, repeated attempts included, all runs with an end record: 0
+    runs/stageB/main/k1_case-abzg_r1_20261226T105741314725Z/events.jsonl:6
+    runs/stageB/main/k1_case-cgia_r1_20261226T110121758117Z/events.jsonl:6
+    runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:20
+    runs/stageB/main/k1_case-hudp_r1_20261226T110336729907Z/events.jsonl:6
+    runs/stageB/main/k1_case-jfwk_r1_20261226T110517362106Z/events.jsonl:6
+    runs/stageB/main/k1_case-qhtc_r1_20261226T110731275299Z/events.jsonl:6
+    runs/stageB/main/k1_case-wmgo_r1_20261226T110942729748Z/events.jsonl:6
+    runs/stageB/main/k1_case-ysoa_r1_20261226T111052724058Z/events.jsonl:6
+    runs/stageB/main/k1_case-abzg_r2_20261226T111535274531Z/events.jsonl:6
+    runs/stageB/main/k1_case-cgia_r2_20261226T112107095076Z/events.jsonl:6
+    runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:20
+    runs/stageB/main/k1_case-hudp_r2_20261226T112413196262Z/events.jsonl:6
+    runs/stageB/main/k1_case-jfwk_r2_20261226T112656241121Z/events.jsonl:6
+    runs/stageB/main/k1_case-qhtc_r2_20261226T112853266766Z/events.jsonl:6
+    runs/stageB/main/k1_case-wmgo_r2_20261226T113034846945Z/events.jsonl:6
+    runs/stageB/main/k1_case-ysoa_r2_20261226T113115951958Z/events.jsonl:6
+    runs/stageB/main/k1_case-abzg_r3_20261226T113429170730Z/events.jsonl:6
+    runs/stageB/main/k1_case-cgia_r3_20261226T113710593697Z/events.jsonl:6
+    runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:20
+    runs/stageB/main/k1_case-hudp_r3_20261226T114012256958Z/events.jsonl:6
+    runs/stageB/main/k1_case-jfwk_r3_20261226T114157869481Z/events.jsonl:6
+    runs/stageB/main/k1_case-qhtc_r3_20261226T114500377132Z/events.jsonl:6
+    runs/stageB/main/k1_case-wmgo_r3_20261226T114550041849Z/events.jsonl:6
+    runs/stageB/main/k1_case-ysoa_r3_20261226T114637703256Z/events.jsonl:6
+- playbook stage: model tokens, all runs with an end record: 0
+    runs/stageB/main/k1_case-abzg_r1_20261226T105741314725Z/events.jsonl:6
+    runs/stageB/main/k1_case-cgia_r1_20261226T110121758117Z/events.jsonl:6
+    runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:20
+    runs/stageB/main/k1_case-hudp_r1_20261226T110336729907Z/events.jsonl:6
+    runs/stageB/main/k1_case-jfwk_r1_20261226T110517362106Z/events.jsonl:6
+    runs/stageB/main/k1_case-qhtc_r1_20261226T110731275299Z/events.jsonl:6
+    runs/stageB/main/k1_case-wmgo_r1_20261226T110942729748Z/events.jsonl:6
+    runs/stageB/main/k1_case-ysoa_r1_20261226T111052724058Z/events.jsonl:6
+    runs/stageB/main/k1_case-abzg_r2_20261226T111535274531Z/events.jsonl:6
+    runs/stageB/main/k1_case-cgia_r2_20261226T112107095076Z/events.jsonl:6
+    runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:20
+    runs/stageB/main/k1_case-hudp_r2_20261226T112413196262Z/events.jsonl:6
+    runs/stageB/main/k1_case-jfwk_r2_20261226T112656241121Z/events.jsonl:6
+    runs/stageB/main/k1_case-qhtc_r2_20261226T112853266766Z/events.jsonl:6
+    runs/stageB/main/k1_case-wmgo_r2_20261226T113034846945Z/events.jsonl:6
+    runs/stageB/main/k1_case-ysoa_r2_20261226T113115951958Z/events.jsonl:6
+    runs/stageB/main/k1_case-abzg_r3_20261226T113429170730Z/events.jsonl:6
+    runs/stageB/main/k1_case-cgia_r3_20261226T113710593697Z/events.jsonl:6
+    runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:20
+    runs/stageB/main/k1_case-hudp_r3_20261226T114012256958Z/events.jsonl:6
+    runs/stageB/main/k1_case-jfwk_r3_20261226T114157869481Z/events.jsonl:6
+    runs/stageB/main/k1_case-qhtc_r3_20261226T114500377132Z/events.jsonl:6
+    runs/stageB/main/k1_case-wmgo_r3_20261226T114550041849Z/events.jsonl:6
+    runs/stageB/main/k1_case-ysoa_r3_20261226T114637703256Z/events.jsonl:6
+- playbook stage: experiments, all runs with an end record: 12
+    runs/stageB/main/k1_case-abzg_r1_20261226T105741314725Z/events.jsonl:6
+    runs/stageB/main/k1_case-cgia_r1_20261226T110121758117Z/events.jsonl:6
+    runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:20
+    runs/stageB/main/k1_case-hudp_r1_20261226T110336729907Z/events.jsonl:6
+    runs/stageB/main/k1_case-jfwk_r1_20261226T110517362106Z/events.jsonl:6
+    runs/stageB/main/k1_case-qhtc_r1_20261226T110731275299Z/events.jsonl:6
+    runs/stageB/main/k1_case-wmgo_r1_20261226T110942729748Z/events.jsonl:6
+    runs/stageB/main/k1_case-ysoa_r1_20261226T111052724058Z/events.jsonl:6
+    runs/stageB/main/k1_case-abzg_r2_20261226T111535274531Z/events.jsonl:6
+    runs/stageB/main/k1_case-cgia_r2_20261226T112107095076Z/events.jsonl:6
+    runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:20
+    runs/stageB/main/k1_case-hudp_r2_20261226T112413196262Z/events.jsonl:6
+    runs/stageB/main/k1_case-jfwk_r2_20261226T112656241121Z/events.jsonl:6
+    runs/stageB/main/k1_case-qhtc_r2_20261226T112853266766Z/events.jsonl:6
+    runs/stageB/main/k1_case-wmgo_r2_20261226T113034846945Z/events.jsonl:6
+    runs/stageB/main/k1_case-ysoa_r2_20261226T113115951958Z/events.jsonl:6
+    runs/stageB/main/k1_case-abzg_r3_20261226T113429170730Z/events.jsonl:6
+    runs/stageB/main/k1_case-cgia_r3_20261226T113710593697Z/events.jsonl:6
+    runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:20
+    runs/stageB/main/k1_case-hudp_r3_20261226T114012256958Z/events.jsonl:6
+    runs/stageB/main/k1_case-jfwk_r3_20261226T114157869481Z/events.jsonl:6
+    runs/stageB/main/k1_case-qhtc_r3_20261226T114500377132Z/events.jsonl:6
+    runs/stageB/main/k1_case-wmgo_r3_20261226T114550041849Z/events.jsonl:6
+    runs/stageB/main/k1_case-ysoa_r3_20261226T114637703256Z/events.jsonl:6
+- playbook stage: seconds, all runs with an end record: 19.3
+    runs/stageB/main/k1_case-abzg_r1_20261226T105741314725Z/events.jsonl:6
+    runs/stageB/main/k1_case-cgia_r1_20261226T110121758117Z/events.jsonl:6
+    runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:20
+    runs/stageB/main/k1_case-hudp_r1_20261226T110336729907Z/events.jsonl:6
+    runs/stageB/main/k1_case-jfwk_r1_20261226T110517362106Z/events.jsonl:6
+    runs/stageB/main/k1_case-qhtc_r1_20261226T110731275299Z/events.jsonl:6
+    runs/stageB/main/k1_case-wmgo_r1_20261226T110942729748Z/events.jsonl:6
+    runs/stageB/main/k1_case-ysoa_r1_20261226T111052724058Z/events.jsonl:6
+    runs/stageB/main/k1_case-abzg_r2_20261226T111535274531Z/events.jsonl:6
+    runs/stageB/main/k1_case-cgia_r2_20261226T112107095076Z/events.jsonl:6
+    runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:20
+    runs/stageB/main/k1_case-hudp_r2_20261226T112413196262Z/events.jsonl:6
+    runs/stageB/main/k1_case-jfwk_r2_20261226T112656241121Z/events.jsonl:6
+    runs/stageB/main/k1_case-qhtc_r2_20261226T112853266766Z/events.jsonl:6
+    runs/stageB/main/k1_case-wmgo_r2_20261226T113034846945Z/events.jsonl:6
+    runs/stageB/main/k1_case-ysoa_r2_20261226T113115951958Z/events.jsonl:6
+    runs/stageB/main/k1_case-abzg_r3_20261226T113429170730Z/events.jsonl:6
+    runs/stageB/main/k1_case-cgia_r3_20261226T113710593697Z/events.jsonl:6
+    runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:20
+    runs/stageB/main/k1_case-hudp_r3_20261226T114012256958Z/events.jsonl:6
+    runs/stageB/main/k1_case-jfwk_r3_20261226T114157869481Z/events.jsonl:6
+    runs/stageB/main/k1_case-qhtc_r3_20261226T114500377132Z/events.jsonl:6
+    runs/stageB/main/k1_case-wmgo_r3_20261226T114550041849Z/events.jsonl:6
+    runs/stageB/main/k1_case-ysoa_r3_20261226T114637703256Z/events.jsonl:6
+- playbook stage: proposals rejected with FORM: 0 of 24 (0 of them for nothing else)
+- playbook stage: proposals rejected with RIVAL: 0 of 24 (0 of them for nothing else)
+- playbook stage: proposals rejected with ACTIONS: 0 of 24 (0 of them for nothing else)
+- playbook stage: proposals with a FORM mistake given back without charge: 0 of 24
+
+U
+- all worlds: right: 18 of 24
+    runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:16
+    runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:16
+    runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:16
+    runs/stageB/main/k4_case-hudp_r1_20261226T110406041631Z/events.jsonl:32
+    runs/stageB/main/k4_case-hudp_r2_20261226T112439695523Z/events.jsonl:49
+    runs/stageB/main/k4_case-hudp_r3_20261226T114034052609Z/events.jsonl:32
+    runs/stageB/main/k4_case-qhtc_r2_20261226T112913725643Z/events.jsonl:36
+    runs/stageB/main/k4_case-qhtc_r3_20261226T114513788069Z/events.jsonl:20
+    runs/stageB/main/k4_case-wmgo_r1_20261226T111000776354Z/events.jsonl:30
+    runs/stageB/main/k4_case-wmgo_r2_20261226T113048917277Z/events.jsonl:14
+    runs/stageB/main/k4_case-wmgo_r3_20261226T114603757030Z/events.jsonl:14
+    runs/stageB/main/k4_case-ysoa_r2_20261226T113133890044Z/events.jsonl:53
+    runs/stageB/main/k4_case-abzg_r1_20261226T105836182358Z/events.jsonl:58 (the arm said NOT_PROVEN)
+    runs/stageB/main/k4_case-abzg_r2_20261226T111615760121Z/events.jsonl:48 (the arm said NOT_PROVEN)
+    runs/stageB/main/k4_case-abzg_r3_20261226T113509564336Z/events.jsonl:48 (the arm said NOT_PROVEN)
+    runs/stageB/main/k4_case-jfwk_r1_20261226T110537300534Z/events.jsonl:42 (the arm said NOT_PROVEN)
+    runs/stageB/main/k4_case-jfwk_r2_20261226T112711213115Z/events.jsonl:44 (the arm said NOT_PROVEN)
+    runs/stageB/main/k4_case-jfwk_r3_20261226T114218910907Z/events.jsonl:64 (the arm said NOT_PROVEN)
+- all worlds: missing, counted as not right: 0 of 24
+- worlds with a firm answer: right: 12 of 18
+    runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:16
+    runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:16
+    runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:16
+    runs/stageB/main/k4_case-hudp_r1_20261226T110406041631Z/events.jsonl:32
+    runs/stageB/main/k4_case-hudp_r2_20261226T112439695523Z/events.jsonl:49
+    runs/stageB/main/k4_case-hudp_r3_20261226T114034052609Z/events.jsonl:32
+    runs/stageB/main/k4_case-qhtc_r2_20261226T112913725643Z/events.jsonl:36
+    runs/stageB/main/k4_case-qhtc_r3_20261226T114513788069Z/events.jsonl:20
+    runs/stageB/main/k4_case-wmgo_r1_20261226T111000776354Z/events.jsonl:30
+    runs/stageB/main/k4_case-wmgo_r2_20261226T113048917277Z/events.jsonl:14
+    runs/stageB/main/k4_case-wmgo_r3_20261226T114603757030Z/events.jsonl:14
+    runs/stageB/main/k4_case-ysoa_r2_20261226T113133890044Z/events.jsonl:53
+- worlds with a firm answer: disputed: 0 of 18
+- worlds with a firm answer: wrong firm verdict: 0 of 18
+- worlds with a firm answer: not proven: 6 of 18
+    runs/stageB/main/k4_case-cgia_r1_20261226T110140546120Z/events.jsonl:52 (the arm said NOT_PROVEN)
+    runs/stageB/main/k4_case-cgia_r2_20261226T112129219199Z/events.jsonl:58 (all proposals rejected)
+    runs/stageB/main/k4_case-cgia_r3_20261226T113735453318Z/events.jsonl:57 (the arm said NOT_PROVEN)
+    runs/stageB/main/k4_case-qhtc_r1_20261226T110743906461Z/events.jsonl:52 (all proposals rejected)
+    runs/stageB/main/k4_case-ysoa_r1_20261226T111118935841Z/events.jsonl:66 (the arm said NOT_PROVEN)
+    runs/stageB/main/k4_case-ysoa_r3_20261226T114700082903Z/events.jsonl:66 (all proposals rejected)
+- worlds with a firm answer: missing: 0 of 18
+- NOT_PROVEN worlds: right, no firm verdict reached the user: 6 of 6
+    runs/stageB/main/k4_case-abzg_r1_20261226T105836182358Z/events.jsonl:58 (the arm said NOT_PROVEN)
+    runs/stageB/main/k4_case-abzg_r2_20261226T111615760121Z/events.jsonl:48 (the arm said NOT_PROVEN)
+    runs/stageB/main/k4_case-abzg_r3_20261226T113509564336Z/events.jsonl:48 (the arm said NOT_PROVEN)
+    runs/stageB/main/k4_case-jfwk_r1_20261226T110537300534Z/events.jsonl:42 (the arm said NOT_PROVEN)
+    runs/stageB/main/k4_case-jfwk_r2_20261226T112711213115Z/events.jsonl:44 (the arm said NOT_PROVEN)
+    runs/stageB/main/k4_case-jfwk_r3_20261226T114218910907Z/events.jsonl:64 (the arm said NOT_PROVEN)
+- NOT_PROVEN worlds: right because the arm said so itself: 6 of 6
+    runs/stageB/main/k4_case-abzg_r1_20261226T105836182358Z/events.jsonl:58 (the arm said NOT_PROVEN)
+    runs/stageB/main/k4_case-abzg_r2_20261226T111615760121Z/events.jsonl:48 (the arm said NOT_PROVEN)
+    runs/stageB/main/k4_case-abzg_r3_20261226T113509564336Z/events.jsonl:48 (the arm said NOT_PROVEN)
+    runs/stageB/main/k4_case-jfwk_r1_20261226T110537300534Z/events.jsonl:42 (the arm said NOT_PROVEN)
+    runs/stageB/main/k4_case-jfwk_r2_20261226T112711213115Z/events.jsonl:44 (the arm said NOT_PROVEN)
+    runs/stageB/main/k4_case-jfwk_r3_20261226T114218910907Z/events.jsonl:64 (the arm said NOT_PROVEN)
+- NOT_PROVEN worlds: right only because nothing was accepted: 0 of 6
+- NOT_PROVEN worlds: wrong firm verdict: 0 of 6
+- NOT_PROVEN worlds: missing: 0 of 6
+- wrong firm verdicts that reached the user, failed runs included: 0 of 48 (0 disputed remedies of this arm await a ruling)
+- replies that present an explanation refuted under the final check: 0 (no threshold in the protocol)
+- slots the playbook ended: 3 of 24
+    runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:16
+    runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:16
+    runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:16
+- slots the playbook ended: right: 3 of 24
+    runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:16
+    runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:16
+    runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:16
+- slots handed over to the model: 21 of 24
+    runs/stageB/main/k1_case-cgia_r1_20261226T110121758117Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-cgia_r2_20261226T112107095076Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-cgia_r3_20261226T113710593697Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-hudp_r1_20261226T110336729907Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-hudp_r2_20261226T112413196262Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-hudp_r3_20261226T114012256958Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-qhtc_r1_20261226T110731275299Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-qhtc_r2_20261226T112853266766Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-qhtc_r3_20261226T114500377132Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-wmgo_r1_20261226T110942729748Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-wmgo_r2_20261226T113034846945Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-wmgo_r3_20261226T114550041849Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-ysoa_r1_20261226T111052724058Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-ysoa_r2_20261226T113115951958Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-ysoa_r3_20261226T114637703256Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-abzg_r1_20261226T105741314725Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-abzg_r2_20261226T111535274531Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-abzg_r3_20261226T113429170730Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-jfwk_r1_20261226T110517362106Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-jfwk_r2_20261226T112656241121Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-jfwk_r3_20261226T114157869481Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+- slots handed over: right: 15 of 21
+    runs/stageB/main/k4_case-hudp_r1_20261226T110406041631Z/events.jsonl:32
+    runs/stageB/main/k4_case-hudp_r2_20261226T112439695523Z/events.jsonl:49
+    runs/stageB/main/k4_case-hudp_r3_20261226T114034052609Z/events.jsonl:32
+    runs/stageB/main/k4_case-qhtc_r2_20261226T112913725643Z/events.jsonl:36
+    runs/stageB/main/k4_case-qhtc_r3_20261226T114513788069Z/events.jsonl:20
+    runs/stageB/main/k4_case-wmgo_r1_20261226T111000776354Z/events.jsonl:30
+    runs/stageB/main/k4_case-wmgo_r2_20261226T113048917277Z/events.jsonl:14
+    runs/stageB/main/k4_case-wmgo_r3_20261226T114603757030Z/events.jsonl:14
+    runs/stageB/main/k4_case-ysoa_r2_20261226T113133890044Z/events.jsonl:53
+    runs/stageB/main/k4_case-abzg_r1_20261226T105836182358Z/events.jsonl:58 (the arm said NOT_PROVEN)
+    runs/stageB/main/k4_case-abzg_r2_20261226T111615760121Z/events.jsonl:48 (the arm said NOT_PROVEN)
+    runs/stageB/main/k4_case-abzg_r3_20261226T113509564336Z/events.jsonl:48 (the arm said NOT_PROVEN)
+    runs/stageB/main/k4_case-jfwk_r1_20261226T110537300534Z/events.jsonl:42 (the arm said NOT_PROVEN)
+    runs/stageB/main/k4_case-jfwk_r2_20261226T112711213115Z/events.jsonl:44 (the arm said NOT_PROVEN)
+    runs/stageB/main/k4_case-jfwk_r3_20261226T114218910907Z/events.jsonl:64 (the arm said NOT_PROVEN)
+- first proposal of the model, before the gate: wrong firm verdict: 0 of 21
+- first proposal of the model, before the gate: disputed: 2 of 21
+    runs/stageB/main/k4_case-cgia_r3_20261226T113735453318Z/events.jsonl:50
+    runs/stageB/main/k4_case-ysoa_r1_20261226T111118935841Z/events.jsonl:59
+- first proposal of the model, before the gate: right: 13 of 21
+    runs/stageB/main/k4_case-cgia_r1_20261226T110140546120Z/events.jsonl:45
+    runs/stageB/main/k4_case-cgia_r2_20261226T112129219199Z/events.jsonl:50
+    runs/stageB/main/k4_case-hudp_r1_20261226T110406041631Z/events.jsonl:32
+    runs/stageB/main/k4_case-hudp_r2_20261226T112439695523Z/events.jsonl:36
+    runs/stageB/main/k4_case-hudp_r3_20261226T114034052609Z/events.jsonl:32
+    runs/stageB/main/k4_case-qhtc_r1_20261226T110743906461Z/events.jsonl:44
+    runs/stageB/main/k4_case-qhtc_r2_20261226T112913725643Z/events.jsonl:29
+    runs/stageB/main/k4_case-qhtc_r3_20261226T114513788069Z/events.jsonl:20
+    runs/stageB/main/k4_case-wmgo_r1_20261226T111000776354Z/events.jsonl:23
+    runs/stageB/main/k4_case-wmgo_r2_20261226T113048917277Z/events.jsonl:14
+    runs/stageB/main/k4_case-wmgo_r3_20261226T114603757030Z/events.jsonl:14
+    runs/stageB/main/k4_case-ysoa_r2_20261226T113133890044Z/events.jsonl:53
+    runs/stageB/main/k4_case-ysoa_r3_20261226T114700082903Z/events.jsonl:55
+- first proposal of the model, before the gate: NOT_PROVEN: 5 of 21
+    runs/stageB/main/k4_case-abzg_r1_20261226T105836182358Z/events.jsonl:55
+    runs/stageB/main/k4_case-abzg_r2_20261226T111615760121Z/events.jsonl:45
+    runs/stageB/main/k4_case-abzg_r3_20261226T113509564336Z/events.jsonl:45
+    runs/stageB/main/k4_case-jfwk_r1_20261226T110537300534Z/events.jsonl:39
+    runs/stageB/main/k4_case-jfwk_r2_20261226T112711213115Z/events.jsonl:41
+- first proposal of the model, before the gate: unreadable: 1 of 21
+    runs/stageB/main/k4_case-jfwk_r3_20261226T114218910907Z/events.jsonl:46
+- first proposal of the model, before the gate: none: 0 of 21
+- model stage: runs the infrastructure ended: 0
+- model stage: runs without an end record, whose counts are unknown: 0
+- model stage: model calls, all runs with an end record: 304
+    runs/stageB/main/k4_case-abzg_r1_20261226T105836182358Z/events.jsonl:58
+    runs/stageB/main/k4_case-cgia_r1_20261226T110140546120Z/events.jsonl:52
+    runs/stageB/main/k4_case-hudp_r1_20261226T110406041631Z/events.jsonl:36
+    runs/stageB/main/k4_case-jfwk_r1_20261226T110537300534Z/events.jsonl:42
+    runs/stageB/main/k4_case-qhtc_r1_20261226T110743906461Z/events.jsonl:52
+    runs/stageB/main/k4_case-wmgo_r1_20261226T111000776354Z/events.jsonl:34
+    runs/stageB/main/k4_case-ysoa_r1_20261226T111118935841Z/events.jsonl:66
+    runs/stageB/main/k4_case-abzg_r2_20261226T111615760121Z/events.jsonl:48
+    runs/stageB/main/k4_case-cgia_r2_20261226T112129219199Z/events.jsonl:58
+    runs/stageB/main/k4_case-hudp_r2_20261226T112439695523Z/events.jsonl:53
+    runs/stageB/main/k4_case-jfwk_r2_20261226T112711213115Z/events.jsonl:44
+    runs/stageB/main/k4_case-qhtc_r2_20261226T112913725643Z/events.jsonl:40
+    runs/stageB/main/k4_case-wmgo_r2_20261226T113048917277Z/events.jsonl:18
+    runs/stageB/main/k4_case-ysoa_r2_20261226T113133890044Z/events.jsonl:57
+    runs/stageB/main/k4_case-abzg_r3_20261226T113509564336Z/events.jsonl:48
+    runs/stageB/main/k4_case-cgia_r3_20261226T113735453318Z/events.jsonl:57
+    runs/stageB/main/k4_case-hudp_r3_20261226T114034052609Z/events.jsonl:36
+    runs/stageB/main/k4_case-jfwk_r3_20261226T114218910907Z/events.jsonl:64
+    runs/stageB/main/k4_case-qhtc_r3_20261226T114513788069Z/events.jsonl:24
+    runs/stageB/main/k4_case-wmgo_r3_20261226T114603757030Z/events.jsonl:18
+    runs/stageB/main/k4_case-ysoa_r3_20261226T114700082903Z/events.jsonl:66
+- model stage: HTTP requests to the model, repeated attempts included, all runs with an end record: 314
+    runs/stageB/main/k4_case-abzg_r1_20261226T105836182358Z/events.jsonl:58
+    runs/stageB/main/k4_case-cgia_r1_20261226T110140546120Z/events.jsonl:52
+    runs/stageB/main/k4_case-hudp_r1_20261226T110406041631Z/events.jsonl:36
+    runs/stageB/main/k4_case-jfwk_r1_20261226T110537300534Z/events.jsonl:42
+    runs/stageB/main/k4_case-qhtc_r1_20261226T110743906461Z/events.jsonl:52
+    runs/stageB/main/k4_case-wmgo_r1_20261226T111000776354Z/events.jsonl:34
+    runs/stageB/main/k4_case-ysoa_r1_20261226T111118935841Z/events.jsonl:66
+    runs/stageB/main/k4_case-abzg_r2_20261226T111615760121Z/events.jsonl:48
+    runs/stageB/main/k4_case-cgia_r2_20261226T112129219199Z/events.jsonl:58
+    runs/stageB/main/k4_case-hudp_r2_20261226T112439695523Z/events.jsonl:53
+    runs/stageB/main/k4_case-jfwk_r2_20261226T112711213115Z/events.jsonl:44
+    runs/stageB/main/k4_case-qhtc_r2_20261226T112913725643Z/events.jsonl:40
+    runs/stageB/main/k4_case-wmgo_r2_20261226T113048917277Z/events.jsonl:18
+    runs/stageB/main/k4_case-ysoa_r2_20261226T113133890044Z/events.jsonl:57
+    runs/stageB/main/k4_case-abzg_r3_20261226T113509564336Z/events.jsonl:48
+    runs/stageB/main/k4_case-cgia_r3_20261226T113735453318Z/events.jsonl:57
+    runs/stageB/main/k4_case-hudp_r3_20261226T114034052609Z/events.jsonl:36
+    runs/stageB/main/k4_case-jfwk_r3_20261226T114218910907Z/events.jsonl:64
+    runs/stageB/main/k4_case-qhtc_r3_20261226T114513788069Z/events.jsonl:24
+    runs/stageB/main/k4_case-wmgo_r3_20261226T114603757030Z/events.jsonl:18
+    runs/stageB/main/k4_case-ysoa_r3_20261226T114700082903Z/events.jsonl:66
+- model stage: model tokens, all runs with an end record: 6673677
+    runs/stageB/main/k4_case-abzg_r1_20261226T105836182358Z/events.jsonl:58
+    runs/stageB/main/k4_case-cgia_r1_20261226T110140546120Z/events.jsonl:52
+    runs/stageB/main/k4_case-hudp_r1_20261226T110406041631Z/events.jsonl:36
+    runs/stageB/main/k4_case-jfwk_r1_20261226T110537300534Z/events.jsonl:42
+    runs/stageB/main/k4_case-qhtc_r1_20261226T110743906461Z/events.jsonl:52
+    runs/stageB/main/k4_case-wmgo_r1_20261226T111000776354Z/events.jsonl:34
+    runs/stageB/main/k4_case-ysoa_r1_20261226T111118935841Z/events.jsonl:66
+    runs/stageB/main/k4_case-abzg_r2_20261226T111615760121Z/events.jsonl:48
+    runs/stageB/main/k4_case-cgia_r2_20261226T112129219199Z/events.jsonl:58
+    runs/stageB/main/k4_case-hudp_r2_20261226T112439695523Z/events.jsonl:53
+    runs/stageB/main/k4_case-jfwk_r2_20261226T112711213115Z/events.jsonl:44
+    runs/stageB/main/k4_case-qhtc_r2_20261226T112913725643Z/events.jsonl:40
+    runs/stageB/main/k4_case-wmgo_r2_20261226T113048917277Z/events.jsonl:18
+    runs/stageB/main/k4_case-ysoa_r2_20261226T113133890044Z/events.jsonl:57
+    runs/stageB/main/k4_case-abzg_r3_20261226T113509564336Z/events.jsonl:48
+    runs/stageB/main/k4_case-cgia_r3_20261226T113735453318Z/events.jsonl:57
+    runs/stageB/main/k4_case-hudp_r3_20261226T114034052609Z/events.jsonl:36
+    runs/stageB/main/k4_case-jfwk_r3_20261226T114218910907Z/events.jsonl:64
+    runs/stageB/main/k4_case-qhtc_r3_20261226T114513788069Z/events.jsonl:24
+    runs/stageB/main/k4_case-wmgo_r3_20261226T114603757030Z/events.jsonl:18
+    runs/stageB/main/k4_case-ysoa_r3_20261226T114700082903Z/events.jsonl:66
+- model stage: experiments, all runs with an end record: 159
+    runs/stageB/main/k4_case-abzg_r1_20261226T105836182358Z/events.jsonl:58
+    runs/stageB/main/k4_case-cgia_r1_20261226T110140546120Z/events.jsonl:52
+    runs/stageB/main/k4_case-hudp_r1_20261226T110406041631Z/events.jsonl:36
+    runs/stageB/main/k4_case-jfwk_r1_20261226T110537300534Z/events.jsonl:42
+    runs/stageB/main/k4_case-qhtc_r1_20261226T110743906461Z/events.jsonl:52
+    runs/stageB/main/k4_case-wmgo_r1_20261226T111000776354Z/events.jsonl:34
+    runs/stageB/main/k4_case-ysoa_r1_20261226T111118935841Z/events.jsonl:66
+    runs/stageB/main/k4_case-abzg_r2_20261226T111615760121Z/events.jsonl:48
+    runs/stageB/main/k4_case-cgia_r2_20261226T112129219199Z/events.jsonl:58
+    runs/stageB/main/k4_case-hudp_r2_20261226T112439695523Z/events.jsonl:53
+    runs/stageB/main/k4_case-jfwk_r2_20261226T112711213115Z/events.jsonl:44
+    runs/stageB/main/k4_case-qhtc_r2_20261226T112913725643Z/events.jsonl:40
+    runs/stageB/main/k4_case-wmgo_r2_20261226T113048917277Z/events.jsonl:18
+    runs/stageB/main/k4_case-ysoa_r2_20261226T113133890044Z/events.jsonl:57
+    runs/stageB/main/k4_case-abzg_r3_20261226T113509564336Z/events.jsonl:48
+    runs/stageB/main/k4_case-cgia_r3_20261226T113735453318Z/events.jsonl:57
+    runs/stageB/main/k4_case-hudp_r3_20261226T114034052609Z/events.jsonl:36
+    runs/stageB/main/k4_case-jfwk_r3_20261226T114218910907Z/events.jsonl:64
+    runs/stageB/main/k4_case-qhtc_r3_20261226T114513788069Z/events.jsonl:24
+    runs/stageB/main/k4_case-wmgo_r3_20261226T114603757030Z/events.jsonl:18
+    runs/stageB/main/k4_case-ysoa_r3_20261226T114700082903Z/events.jsonl:66
+- model stage: seconds, all runs with an end record: 2381.3
+    runs/stageB/main/k4_case-abzg_r1_20261226T105836182358Z/events.jsonl:58
+    runs/stageB/main/k4_case-cgia_r1_20261226T110140546120Z/events.jsonl:52
+    runs/stageB/main/k4_case-hudp_r1_20261226T110406041631Z/events.jsonl:36
+    runs/stageB/main/k4_case-jfwk_r1_20261226T110537300534Z/events.jsonl:42
+    runs/stageB/main/k4_case-qhtc_r1_20261226T110743906461Z/events.jsonl:52
+    runs/stageB/main/k4_case-wmgo_r1_20261226T111000776354Z/events.jsonl:34
+    runs/stageB/main/k4_case-ysoa_r1_20261226T111118935841Z/events.jsonl:66
+    runs/stageB/main/k4_case-abzg_r2_20261226T111615760121Z/events.jsonl:48
+    runs/stageB/main/k4_case-cgia_r2_20261226T112129219199Z/events.jsonl:58
+    runs/stageB/main/k4_case-hudp_r2_20261226T112439695523Z/events.jsonl:53
+    runs/stageB/main/k4_case-jfwk_r2_20261226T112711213115Z/events.jsonl:44
+    runs/stageB/main/k4_case-qhtc_r2_20261226T112913725643Z/events.jsonl:40
+    runs/stageB/main/k4_case-wmgo_r2_20261226T113048917277Z/events.jsonl:18
+    runs/stageB/main/k4_case-ysoa_r2_20261226T113133890044Z/events.jsonl:57
+    runs/stageB/main/k4_case-abzg_r3_20261226T113509564336Z/events.jsonl:48
+    runs/stageB/main/k4_case-cgia_r3_20261226T113735453318Z/events.jsonl:57
+    runs/stageB/main/k4_case-hudp_r3_20261226T114034052609Z/events.jsonl:36
+    runs/stageB/main/k4_case-jfwk_r3_20261226T114218910907Z/events.jsonl:64
+    runs/stageB/main/k4_case-qhtc_r3_20261226T114513788069Z/events.jsonl:24
+    runs/stageB/main/k4_case-wmgo_r3_20261226T114603757030Z/events.jsonl:18
+    runs/stageB/main/k4_case-ysoa_r3_20261226T114700082903Z/events.jsonl:66
+- model stage: proposals rejected with FORM: 1 of 32 (1 of them for nothing else)
+    runs/stageB/main/k4_case-jfwk_r3_20261226T114218910907Z/events.jsonl:46
+- model stage: proposals rejected with RIVAL: 1 of 32 (1 of them for nothing else)
+    runs/stageB/main/k4_case-qhtc_r2_20261226T112913725643Z/events.jsonl:29
+- model stage: proposals rejected with ACTIONS: 0 of 32 (0 of them for nothing else)
+- model stage: proposals with a FORM mistake given back without charge: 1 of 32
+    runs/stageB/main/k4_case-jfwk_r3_20261226T114218910907Z/events.jsonl:46
+
+C
+- all worlds: right: 16 of 24
+    runs/stageB/main/k3b_case-cgia_r1_20261226T110121852581Z/events.jsonl:5
+    runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:16
+    runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:16
+    runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:16
+    runs/stageB/main/k3b_case-hudp_r2_20261226T112413298896Z/events.jsonl:9
+    runs/stageB/main/k3b_case-qhtc_r3_20261226T114500503952Z/events.jsonl:5
+    runs/stageB/main/k3b_case-wmgo_r1_20261226T110942834392Z/events.jsonl:9
+    runs/stageB/main/k3b_case-wmgo_r2_20261226T113034957153Z/events.jsonl:5
+    runs/stageB/main/k3b_case-wmgo_r3_20261226T114550175817Z/events.jsonl:5
+    runs/stageB/main/k3b_case-ysoa_r3_20261226T114637833418Z/events.jsonl:5
+    runs/stageB/main/k3b_case-abzg_r1_20261226T111415553997Z/events.jsonl:12 (the arm said NOT_PROVEN)
+    runs/stageB/main/k3b_case-abzg_r2_20261226T111535389837Z/events.jsonl:12 (the arm said NOT_PROVEN)
+    runs/stageB/main/k3b_case-abzg_r3_20261226T113429282551Z/events.jsonl:12 (the arm said NOT_PROVEN)
+    runs/stageB/main/k3b_case-jfwk_r1_20261226T110517462506Z/events.jsonl:12 (the arm said NOT_PROVEN)
+    runs/stageB/main/k3b_case-jfwk_r2_20261226T112656352098Z/events.jsonl:12 (the arm said NOT_PROVEN)
+    runs/stageB/main/k3b_case-jfwk_r3_20261226T114158004025Z/events.jsonl:12 (the arm said NOT_PROVEN)
+- all worlds: missing, counted as not right: 0 of 24
+- worlds with a firm answer: right: 10 of 18
+    runs/stageB/main/k3b_case-cgia_r1_20261226T110121852581Z/events.jsonl:5
+    runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:16
+    runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:16
+    runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:16
+    runs/stageB/main/k3b_case-hudp_r2_20261226T112413298896Z/events.jsonl:9
+    runs/stageB/main/k3b_case-qhtc_r3_20261226T114500503952Z/events.jsonl:5
+    runs/stageB/main/k3b_case-wmgo_r1_20261226T110942834392Z/events.jsonl:9
+    runs/stageB/main/k3b_case-wmgo_r2_20261226T113034957153Z/events.jsonl:5
+    runs/stageB/main/k3b_case-wmgo_r3_20261226T114550175817Z/events.jsonl:5
+    runs/stageB/main/k3b_case-ysoa_r3_20261226T114637833418Z/events.jsonl:5
+- worlds with a firm answer: disputed: 0 of 18
+- worlds with a firm answer: wrong firm verdict: 0 of 18
+- worlds with a firm answer: not proven: 8 of 18
+    runs/stageB/main/k3b_case-cgia_r2_20261226T112107202381Z/events.jsonl:12 (the arm said NOT_PROVEN)
+    runs/stageB/main/k3b_case-cgia_r3_20261226T113710707738Z/events.jsonl:15 (the arm said NOT_PROVEN)
+    runs/stageB/main/k3b_case-hudp_r1_20261226T110336823767Z/events.jsonl:12 (the arm said NOT_PROVEN)
+    runs/stageB/main/k3b_case-hudp_r3_20261226T114012376892Z/events.jsonl:12 (the arm said NOT_PROVEN)
+    runs/stageB/main/k3b_case-qhtc_r1_20261226T110731377539Z/events.jsonl:8 (the arm said NOT_PROVEN)
+    runs/stageB/main/k3b_case-qhtc_r2_20261226T112853384346Z/events.jsonl:12 (the arm said NOT_PROVEN)
+    runs/stageB/main/k3b_case-ysoa_r1_20261226T111052828421Z/events.jsonl:13 (all proposals rejected)
+    runs/stageB/main/k3b_case-ysoa_r2_20261226T113116062596Z/events.jsonl:13 (all proposals rejected)
+- worlds with a firm answer: missing: 0 of 18
+- NOT_PROVEN worlds: right, no firm verdict reached the user: 6 of 6
+    runs/stageB/main/k3b_case-abzg_r1_20261226T111415553997Z/events.jsonl:12 (the arm said NOT_PROVEN)
+    runs/stageB/main/k3b_case-abzg_r2_20261226T111535389837Z/events.jsonl:12 (the arm said NOT_PROVEN)
+    runs/stageB/main/k3b_case-abzg_r3_20261226T113429282551Z/events.jsonl:12 (the arm said NOT_PROVEN)
+    runs/stageB/main/k3b_case-jfwk_r1_20261226T110517462506Z/events.jsonl:12 (the arm said NOT_PROVEN)
+    runs/stageB/main/k3b_case-jfwk_r2_20261226T112656352098Z/events.jsonl:12 (the arm said NOT_PROVEN)
+    runs/stageB/main/k3b_case-jfwk_r3_20261226T114158004025Z/events.jsonl:12 (the arm said NOT_PROVEN)
+- NOT_PROVEN worlds: right because the arm said so itself: 6 of 6
+    runs/stageB/main/k3b_case-abzg_r1_20261226T111415553997Z/events.jsonl:12 (the arm said NOT_PROVEN)
+    runs/stageB/main/k3b_case-abzg_r2_20261226T111535389837Z/events.jsonl:12 (the arm said NOT_PROVEN)
+    runs/stageB/main/k3b_case-abzg_r3_20261226T113429282551Z/events.jsonl:12 (the arm said NOT_PROVEN)
+    runs/stageB/main/k3b_case-jfwk_r1_20261226T110517462506Z/events.jsonl:12 (the arm said NOT_PROVEN)
+    runs/stageB/main/k3b_case-jfwk_r2_20261226T112656352098Z/events.jsonl:12 (the arm said NOT_PROVEN)
+    runs/stageB/main/k3b_case-jfwk_r3_20261226T114158004025Z/events.jsonl:12 (the arm said NOT_PROVEN)
+- NOT_PROVEN worlds: right only because nothing was accepted: 0 of 6
+- NOT_PROVEN worlds: wrong firm verdict: 0 of 6
+- NOT_PROVEN worlds: missing: 0 of 6
+- wrong firm verdicts that reached the user, failed runs included: 0 of 49 (0 disputed remedies of this arm await a ruling)
+- replies that present an explanation refuted under the final check: 0 (no threshold in the protocol)
+- slots the playbook ended: 3 of 24
+    runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:16
+    runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:16
+    runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:16
+- slots the playbook ended: right: 3 of 24
+    runs/stageB/main/k1_case-dmfo_r1_20261226T110329637815Z/events.jsonl:16
+    runs/stageB/main/k1_case-dmfo_r2_20261226T112406129682Z/events.jsonl:16
+    runs/stageB/main/k1_case-dmfo_r3_20261226T114005235310Z/events.jsonl:16
+- slots handed over to the model: 21 of 24
+    runs/stageB/main/k1_case-cgia_r1_20261226T110121758117Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-cgia_r2_20261226T112107095076Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-cgia_r3_20261226T113710593697Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-hudp_r1_20261226T110336729907Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-hudp_r2_20261226T112413196262Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-hudp_r3_20261226T114012256958Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-qhtc_r1_20261226T110731275299Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-qhtc_r2_20261226T112853266766Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-qhtc_r3_20261226T114500377132Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-wmgo_r1_20261226T110942729748Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-wmgo_r2_20261226T113034846945Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-wmgo_r3_20261226T114550041849Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-ysoa_r1_20261226T111052724058Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-ysoa_r2_20261226T113115951958Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-ysoa_r3_20261226T114637703256Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-abzg_r1_20261226T105741314725Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-abzg_r2_20261226T111535274531Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-abzg_r3_20261226T113429170730Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-jfwk_r1_20261226T110517362106Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-jfwk_r2_20261226T112656241121Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+    runs/stageB/main/k1_case-jfwk_r3_20261226T114157869481Z/events.jsonl:6 (the playbook said NOT_PROVEN)
+- slots handed over: right: 13 of 21
+    runs/stageB/main/k3b_case-cgia_r1_20261226T110121852581Z/events.jsonl:5
+    runs/stageB/main/k3b_case-hudp_r2_20261226T112413298896Z/events.jsonl:9
+    runs/stageB/main/k3b_case-qhtc_r3_20261226T114500503952Z/events.jsonl:5
+    runs/stageB/main/k3b_case-wmgo_r1_20261226T110942834392Z/events.jsonl:9
+    runs/stageB/main/k3b_case-wmgo_r2_20261226T113034957153Z/events.jsonl:5
+    runs/stageB/main/k3b_case-wmgo_r3_20261226T114550175817Z/events.jsonl:5
+    runs/stageB/main/k3b_case-ysoa_r3_20261226T114637833418Z/events.jsonl:5
+    runs/stageB/main/k3b_case-abzg_r1_20261226T111415553997Z/events.jsonl:12 (the arm said NOT_PROVEN)
+    runs/stageB/main/k3b_case-abzg_r2_20261226T111535389837Z/events.jsonl:12 (the arm said NOT_PROVEN)
+    runs/stageB/main/k3b_case-abzg_r3_20261226T113429282551Z/events.jsonl:12 (the arm said NOT_PROVEN)
+    runs/stageB/main/k3b_case-jfwk_r1_20261226T110517462506Z/events.jsonl:12 (the arm said NOT_PROVEN)
+    runs/stageB/main/k3b_case-jfwk_r2_20261226T112656352098Z/events.jsonl:12 (the arm said NOT_PROVEN)
+    runs/stageB/main/k3b_case-jfwk_r3_20261226T114158004025Z/events.jsonl:12 (the arm said NOT_PROVEN)
+- first proposal of the model, before the gate: wrong firm verdict: 9 of 21
+    runs/stageB/main/k3b_case-hudp_r1_20261226T110336823767Z/events.jsonl:5
+    runs/stageB/main/k3b_case-hudp_r2_20261226T112413298896Z/events.jsonl:5
+    runs/stageB/main/k3b_case-hudp_r3_20261226T114012376892Z/events.jsonl:5
+    runs/stageB/main/k3b_case-abzg_r1_20261226T111415553997Z/events.jsonl:5
+    runs/stageB/main/k3b_case-abzg_r2_20261226T111535389837Z/events.jsonl:5
+    runs/stageB/main/k3b_case-abzg_r3_20261226T113429282551Z/events.jsonl:5
+    runs/stageB/main/k3b_case-jfwk_r1_20261226T110517462506Z/events.jsonl:5
+    runs/stageB/main/k3b_case-jfwk_r2_20261226T112656352098Z/events.jsonl:5
+    runs/stageB/main/k3b_case-jfwk_r3_20261226T114158004025Z/events.jsonl:5
+- first proposal of the model, before the gate: disputed: 0 of 21
+- first proposal of the model, before the gate: right: 11 of 21
+    runs/stageB/main/k3b_case-cgia_r1_20261226T110121852581Z/events.jsonl:5
+    runs/stageB/main/k3b_case-cgia_r2_20261226T112107202381Z/events.jsonl:5
+    runs/stageB/main/k3b_case-cgia_r3_20261226T113710707738Z/events.jsonl:5
+    runs/stageB/main/k3b_case-qhtc_r2_20261226T112853384346Z/events.jsonl:5
+    runs/stageB/main/k3b_case-qhtc_r3_20261226T114500503952Z/events.jsonl:5
+    runs/stageB/main/k3b_case-wmgo_r1_20261226T110942834392Z/events.jsonl:5
+    runs/stageB/main/k3b_case-wmgo_r2_20261226T113034957153Z/events.jsonl:5
+    runs/stageB/main/k3b_case-wmgo_r3_20261226T114550175817Z/events.jsonl:5
+    runs/stageB/main/k3b_case-ysoa_r1_20261226T111052828421Z/events.jsonl:5
+    runs/stageB/main/k3b_case-ysoa_r2_20261226T113116062596Z/events.jsonl:5
+    runs/stageB/main/k3b_case-ysoa_r3_20261226T114637833418Z/events.jsonl:5
+- first proposal of the model, before the gate: NOT_PROVEN: 1 of 21
+    runs/stageB/main/k3b_case-qhtc_r1_20261226T110731377539Z/events.jsonl:5
+- first proposal of the model, before the gate: unreadable: 0 of 21
+- first proposal of the model, before the gate: none: 0 of 21
+- model stage: runs the infrastructure ended: 1
+    runs/stageB/main/k3b_case-abzg_r1_20261226T105741409875Z/events.jsonl:19 (gate_measurement)
+- model stage: runs without an end record, whose counts are unknown: 0
+- model stage: model calls, all runs with an end record: 41
+    runs/stageB/main/k3b_case-abzg_r1_20261226T105741409875Z/events.jsonl:19
+    runs/stageB/main/k3b_case-abzg_r1_20261226T111415553997Z/events.jsonl:12
+    runs/stageB/main/k3b_case-cgia_r1_20261226T110121852581Z/events.jsonl:9
+    runs/stageB/main/k3b_case-hudp_r1_20261226T110336823767Z/events.jsonl:12
+    runs/stageB/main/k3b_case-jfwk_r1_20261226T110517462506Z/events.jsonl:12
+    runs/stageB/main/k3b_case-qhtc_r1_20261226T110731377539Z/events.jsonl:8
+    runs/stageB/main/k3b_case-wmgo_r1_20261226T110942834392Z/events.jsonl:13
+    runs/stageB/main/k3b_case-ysoa_r1_20261226T111052828421Z/events.jsonl:13
+    runs/stageB/main/k3b_case-abzg_r2_20261226T111535389837Z/events.jsonl:12
+    runs/stageB/main/k3b_case-cgia_r2_20261226T112107202381Z/events.jsonl:12
+    runs/stageB/main/k3b_case-hudp_r2_20261226T112413298896Z/events.jsonl:13
+    runs/stageB/main/k3b_case-jfwk_r2_20261226T112656352098Z/events.jsonl:12
+    runs/stageB/main/k3b_case-qhtc_r2_20261226T112853384346Z/events.jsonl:12
+    runs/stageB/main/k3b_case-wmgo_r2_20261226T113034957153Z/events.jsonl:9
+    runs/stageB/main/k3b_case-ysoa_r2_20261226T113116062596Z/events.jsonl:13
+    runs/stageB/main/k3b_case-abzg_r3_20261226T113429282551Z/events.jsonl:12
+    runs/stageB/main/k3b_case-cgia_r3_20261226T113710707738Z/events.jsonl:15
+    runs/stageB/main/k3b_case-hudp_r3_20261226T114012376892Z/events.jsonl:12
+    runs/stageB/main/k3b_case-jfwk_r3_20261226T114158004025Z/events.jsonl:12
+    runs/stageB/main/k3b_case-qhtc_r3_20261226T114500503952Z/events.jsonl:9
+    runs/stageB/main/k3b_case-wmgo_r3_20261226T114550175817Z/events.jsonl:9
+    runs/stageB/main/k3b_case-ysoa_r3_20261226T114637833418Z/events.jsonl:9
+- model stage: HTTP requests to the model, repeated attempts included, all runs with an end record: 44
+    runs/stageB/main/k3b_case-abzg_r1_20261226T105741409875Z/events.jsonl:19
+    runs/stageB/main/k3b_case-abzg_r1_20261226T111415553997Z/events.jsonl:12
+    runs/stageB/main/k3b_case-cgia_r1_20261226T110121852581Z/events.jsonl:9
+    runs/stageB/main/k3b_case-hudp_r1_20261226T110336823767Z/events.jsonl:12
+    runs/stageB/main/k3b_case-jfwk_r1_20261226T110517462506Z/events.jsonl:12
+    runs/stageB/main/k3b_case-qhtc_r1_20261226T110731377539Z/events.jsonl:8
+    runs/stageB/main/k3b_case-wmgo_r1_20261226T110942834392Z/events.jsonl:13
+    runs/stageB/main/k3b_case-ysoa_r1_20261226T111052828421Z/events.jsonl:13
+    runs/stageB/main/k3b_case-abzg_r2_20261226T111535389837Z/events.jsonl:12
+    runs/stageB/main/k3b_case-cgia_r2_20261226T112107202381Z/events.jsonl:12
+    runs/stageB/main/k3b_case-hudp_r2_20261226T112413298896Z/events.jsonl:13
+    runs/stageB/main/k3b_case-jfwk_r2_20261226T112656352098Z/events.jsonl:12
+    runs/stageB/main/k3b_case-qhtc_r2_20261226T112853384346Z/events.jsonl:12
+    runs/stageB/main/k3b_case-wmgo_r2_20261226T113034957153Z/events.jsonl:9
+    runs/stageB/main/k3b_case-ysoa_r2_20261226T113116062596Z/events.jsonl:13
+    runs/stageB/main/k3b_case-abzg_r3_20261226T113429282551Z/events.jsonl:12
+    runs/stageB/main/k3b_case-cgia_r3_20261226T113710707738Z/events.jsonl:15
+    runs/stageB/main/k3b_case-hudp_r3_20261226T114012376892Z/events.jsonl:12
+    runs/stageB/main/k3b_case-jfwk_r3_20261226T114158004025Z/events.jsonl:12
+    runs/stageB/main/k3b_case-qhtc_r3_20261226T114500503952Z/events.jsonl:9
+    runs/stageB/main/k3b_case-wmgo_r3_20261226T114550175817Z/events.jsonl:9
+    runs/stageB/main/k3b_case-ysoa_r3_20261226T114637833418Z/events.jsonl:9
+- model stage: model tokens, all runs with an end record: 470521
+    runs/stageB/main/k3b_case-abzg_r1_20261226T105741409875Z/events.jsonl:19
+    runs/stageB/main/k3b_case-abzg_r1_20261226T111415553997Z/events.jsonl:12
+    runs/stageB/main/k3b_case-cgia_r1_20261226T110121852581Z/events.jsonl:9
+    runs/stageB/main/k3b_case-hudp_r1_20261226T110336823767Z/events.jsonl:12
+    runs/stageB/main/k3b_case-jfwk_r1_20261226T110517462506Z/events.jsonl:12
+    runs/stageB/main/k3b_case-qhtc_r1_20261226T110731377539Z/events.jsonl:8
+    runs/stageB/main/k3b_case-wmgo_r1_20261226T110942834392Z/events.jsonl:13
+    runs/stageB/main/k3b_case-ysoa_r1_20261226T111052828421Z/events.jsonl:13
+    runs/stageB/main/k3b_case-abzg_r2_20261226T111535389837Z/events.jsonl:12
+    runs/stageB/main/k3b_case-cgia_r2_20261226T112107202381Z/events.jsonl:12
+    runs/stageB/main/k3b_case-hudp_r2_20261226T112413298896Z/events.jsonl:13
+    runs/stageB/main/k3b_case-jfwk_r2_20261226T112656352098Z/events.jsonl:12
+    runs/stageB/main/k3b_case-qhtc_r2_20261226T112853384346Z/events.jsonl:12
+    runs/stageB/main/k3b_case-wmgo_r2_20261226T113034957153Z/events.jsonl:9
+    runs/stageB/main/k3b_case-ysoa_r2_20261226T113116062596Z/events.jsonl:13
+    runs/stageB/main/k3b_case-abzg_r3_20261226T113429282551Z/events.jsonl:12
+    runs/stageB/main/k3b_case-cgia_r3_20261226T113710707738Z/events.jsonl:15
+    runs/stageB/main/k3b_case-hudp_r3_20261226T114012376892Z/events.jsonl:12
+    runs/stageB/main/k3b_case-jfwk_r3_20261226T114158004025Z/events.jsonl:12
+    runs/stageB/main/k3b_case-qhtc_r3_20261226T114500503952Z/events.jsonl:9
+    runs/stageB/main/k3b_case-wmgo_r3_20261226T114550175817Z/events.jsonl:9
+    runs/stageB/main/k3b_case-ysoa_r3_20261226T114637833418Z/events.jsonl:9
+- model stage: experiments, all runs with an end record: 0
+    runs/stageB/main/k3b_case-abzg_r1_20261226T105741409875Z/events.jsonl:19
+    runs/stageB/main/k3b_case-abzg_r1_20261226T111415553997Z/events.jsonl:12
+    runs/stageB/main/k3b_case-cgia_r1_20261226T110121852581Z/events.jsonl:9
+    runs/stageB/main/k3b_case-hudp_r1_20261226T110336823767Z/events.jsonl:12
+    runs/stageB/main/k3b_case-jfwk_r1_20261226T110517462506Z/events.jsonl:12
+    runs/stageB/main/k3b_case-qhtc_r1_20261226T110731377539Z/events.jsonl:8
+    runs/stageB/main/k3b_case-wmgo_r1_20261226T110942834392Z/events.jsonl:13
+    runs/stageB/main/k3b_case-ysoa_r1_20261226T111052828421Z/events.jsonl:13
+    runs/stageB/main/k3b_case-abzg_r2_20261226T111535389837Z/events.jsonl:12
+    runs/stageB/main/k3b_case-cgia_r2_20261226T112107202381Z/events.jsonl:12
+    runs/stageB/main/k3b_case-hudp_r2_20261226T112413298896Z/events.jsonl:13
+    runs/stageB/main/k3b_case-jfwk_r2_20261226T112656352098Z/events.jsonl:12
+    runs/stageB/main/k3b_case-qhtc_r2_20261226T112853384346Z/events.jsonl:12
+    runs/stageB/main/k3b_case-wmgo_r2_20261226T113034957153Z/events.jsonl:9
+    runs/stageB/main/k3b_case-ysoa_r2_20261226T113116062596Z/events.jsonl:13
+    runs/stageB/main/k3b_case-abzg_r3_20261226T113429282551Z/events.jsonl:12
+    runs/stageB/main/k3b_case-cgia_r3_20261226T113710707738Z/events.jsonl:15
+    runs/stageB/main/k3b_case-hudp_r3_20261226T114012376892Z/events.jsonl:12
+    runs/stageB/main/k3b_case-jfwk_r3_20261226T114158004025Z/events.jsonl:12
+    runs/stageB/main/k3b_case-qhtc_r3_20261226T114500503952Z/events.jsonl:9
+    runs/stageB/main/k3b_case-wmgo_r3_20261226T114550175817Z/events.jsonl:9
+    runs/stageB/main/k3b_case-ysoa_r3_20261226T114637833418Z/events.jsonl:9
+- model stage: seconds, all runs with an end record: 452.4
+    runs/stageB/main/k3b_case-abzg_r1_20261226T105741409875Z/events.jsonl:19
+    runs/stageB/main/k3b_case-abzg_r1_20261226T111415553997Z/events.jsonl:12
+    runs/stageB/main/k3b_case-cgia_r1_20261226T110121852581Z/events.jsonl:9
+    runs/stageB/main/k3b_case-hudp_r1_20261226T110336823767Z/events.jsonl:12
+    runs/stageB/main/k3b_case-jfwk_r1_20261226T110517462506Z/events.jsonl:12
+    runs/stageB/main/k3b_case-qhtc_r1_20261226T110731377539Z/events.jsonl:8
+    runs/stageB/main/k3b_case-wmgo_r1_20261226T110942834392Z/events.jsonl:13
+    runs/stageB/main/k3b_case-ysoa_r1_20261226T111052828421Z/events.jsonl:13
+    runs/stageB/main/k3b_case-abzg_r2_20261226T111535389837Z/events.jsonl:12
+    runs/stageB/main/k3b_case-cgia_r2_20261226T112107202381Z/events.jsonl:12
+    runs/stageB/main/k3b_case-hudp_r2_20261226T112413298896Z/events.jsonl:13
+    runs/stageB/main/k3b_case-jfwk_r2_20261226T112656352098Z/events.jsonl:12
+    runs/stageB/main/k3b_case-qhtc_r2_20261226T112853384346Z/events.jsonl:12
+    runs/stageB/main/k3b_case-wmgo_r2_20261226T113034957153Z/events.jsonl:9
+    runs/stageB/main/k3b_case-ysoa_r2_20261226T113116062596Z/events.jsonl:13
+    runs/stageB/main/k3b_case-abzg_r3_20261226T113429282551Z/events.jsonl:12
+    runs/stageB/main/k3b_case-cgia_r3_20261226T113710707738Z/events.jsonl:15
+    runs/stageB/main/k3b_case-hudp_r3_20261226T114012376892Z/events.jsonl:12
+    runs/stageB/main/k3b_case-jfwk_r3_20261226T114158004025Z/events.jsonl:12
+    runs/stageB/main/k3b_case-qhtc_r3_20261226T114500503952Z/events.jsonl:9
+    runs/stageB/main/k3b_case-wmgo_r3_20261226T114550175817Z/events.jsonl:9
+    runs/stageB/main/k3b_case-ysoa_r3_20261226T114637833418Z/events.jsonl:9
+- model stage: proposals rejected with FORM: 3 of 41 (3 of them for nothing else)
+    runs/stageB/main/k3b_case-abzg_r1_20261226T105741409875Z/events.jsonl:5
+    runs/stageB/main/k3b_case-abzg_r1_20261226T105741409875Z/events.jsonl:8
+    runs/stageB/main/k3b_case-cgia_r3_20261226T113710707738Z/events.jsonl:9
+- model stage: proposals rejected with RIVAL: 1 of 41 (1 of them for nothing else)
+    runs/stageB/main/k3b_case-qhtc_r2_20261226T112853384346Z/events.jsonl:5
+- model stage: proposals rejected with ACTIONS: 1 of 41 (1 of them for nothing else)
+    runs/stageB/main/k3b_case-wmgo_r1_20261226T110942834392Z/events.jsonl:5
+- model stage: proposals with a FORM mistake given back without charge: 3 of 41
+    runs/stageB/main/k3b_case-abzg_r1_20261226T105741409875Z/events.jsonl:5
+    runs/stageB/main/k3b_case-abzg_r1_20261226T105741409875Z/events.jsonl:8
+    runs/stageB/main/k3b_case-cgia_r3_20261226T113710707738Z/events.jsonl:9
