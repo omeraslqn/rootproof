@@ -7,7 +7,7 @@ Etiketler: ÇALIŞTIRILDI / OKUNDU / TAHMİN. Commit yapılmadı.
 PYTHONPATH=src .venv/bin/python -m ui     # http://127.0.0.1:8765, --port N ile başka kapı, Ctrl-C ile durur
 .venv/bin/python -m pytest tests/test_ui.py
 ```
-Yeni bağımlılık yok. Kod `src/ui/`: `server.py` (sunucu), `view.py` (kayıttan ekrana), `worker.py` (gerçek koşu, ayrı süreç), `static/`. Motor klasörlerine dokunulmadı.
+Yeni bağımlılık yok. Kod `src/ui/`: `server.py` (sunucu), `view.py` (kayıttan ekrana), `worker.py` (gerçek koşu, ayrı süreç), `static/`. Motorda yalnız `src/runner/reply.py` metni değişti (2. tur).
 
 ## Nasıl çalışıyor
 - Koşu, `runner run`'ın yönlendiricisi açık hâlidir. Tek fark: kapı aynı anda en çok 2 kopya çalıştırır. Aynı anda tek koşu.
@@ -30,14 +30,27 @@ Yeni bağımlılık yok. Kod `src/ui/`: `server.py` (sunucu), `view.py` (kayıtt
 
 Bu canlı koşular test sonucu değildir ve ölçülen sayılara katılmaz.
 
-Ekran görüntüleri `runs/ui/screens/`: `full_1920_*` 1920x1080 (ayrı Chrome, başsız); `live_*` uygulama içi tarayıcıda 1920x1080 görünümden, dosya 1280x720; `small_390_*` 390 genişlik.
+Ekran görüntüleri `runs/ui/screens/`: `round2_1920_*` güncel tasarım, 1920x1080 (ayrı Chrome, başsız): canlı playbook koşusu bitmiş, kayıtlı ajan koşusu, NOT PROVEN, kapının reddi. Diğer dosyalar 1. turdan kalma eski tasarımdır.
+
+## 2. tur: anlaşılırlık (26 Aralık)
+Model çağrısı yapılmadı. Hepsi ÇALIŞTIRILDI.
+- Vaka seçicide kısa başlık ve yanında kimlik. Başlıklar `server.py` içindeki `TITLES`; elle yazıldı, neden söylemez.
+- Her adım: ne yapıldı, ne oldu. Yollar, uzun nedenler, token ve ham kayıt "Details" altında. Değişiklik, araç kutusunun ölçtüğü farktan yazılır; adlar kayıttaki yanıtlardan gelir. Geri çevrilen istekler tek satırla görünür.
+- Koşarken "Now:" satırı ve son adım görünür kalır; okuyan kişi "Details" açarsa kaydırma durur. Bitince üstte yolun özeti, sağda hükmün başı görünür.
+- Rakip çare cümlesi ölçülen kopyalardan yazılır, örneğin "the problem went away, but ...".
+- Kapının ajana söylemediği retler (54 kayıtta 4 tane) nedenini tek satırda açıklar.
+- `src/runner/reply.py`: kural cümlesi kalktı. Yeni değer artık adıyla yazılır (süzgeç seçenekleri, sütun adları). Serbest metin yine yazılmaz; o durumda "it is in the reviewer's record" kalır. Hüküm, kapı ve sayım aynı. Eski kayıtlardaki yanıtlar eski metinle durur; yalnız yeni koşular yeni metni alır.
+
+| Ne | Kayıt |
+|---|---|
+| Canlı playbook koşusu, uygulama içi tarayıcıda | `runs/ui/live/ui-20261226T122450Z-case-hzmo/` |
+| Canlı playbook koşuları, görüntü için başsız Chrome'da izlendi | `runs/ui/live/ui-20261226T122531Z-case-hzmo/`, `runs/ui/live/ui-20261226T122628Z-case-hzmo/` |
+| `tests/test_ui.py` 22, `tests/test_reply.py` ile `tests/test_runner.py` 117 geçti; sızıntı testleri geçti | kayıt tutulmadı |
 
 ## Eksikler
 1. **Serbest metin şikâyet yok.** 13 hazır vaka var; kapı her vakada elle yazılmış ölçüm ister. Sayfa bunu söylüyor.
-2. **Yanıt metni** (`src/runner/reply.py`, dokunulmadı): "The rule you ran into stayed the same" kural içermeyen vakada da yazılıyor. En küçük öneri: "The application's own rules were still enforced."
-3. **Yanıtta yeni değer eksik kalabiliyor:** "the new value is in the record of the reviewer". Onaylayan değeri "Fix that was tested" tablosunda görüyor, müşteri görmüyor.
-4. **Kanca önerisi:** `worker.py`, `runner.__main__` içindeki `_settings` ve `_environment` adlarını kullanıyor. En küçük değişiklik: alt çizgileri kaldırmak ve `_settings`'e `gate_workers=3` parametresi eklemek.
-5. İz için bağlantı yok, yalnız kimlik ve geri okuma durumu var; pano adresinin biçimi doğrulanmadı.
-6. Onayda ad doğrulanmaz, "geri çevir" düğmesi yok.
-7. README'de "There is no user interface yet" cümlesi ve başlatma komutu güncellenmeli.
-8. Bağımsız denetim yapılmadı. Tam test takımı yeniden koşulmadı.
+2. Ajanlı canlı koşu yeni tasarımla denenmedi (kota); yalnız kayıtlı ajan koşularıyla görüldü.
+3. İz için bağlantı yok, yalnız kimlik ve geri okuma durumu var; pano adresinin biçimi doğrulanmadı.
+4. Onayda ad doğrulanmaz, "geri çevir" düğmesi yok.
+5. README'de "There is no user interface yet" cümlesi ve başlatma komutu güncellenmeli.
+6. 2. turun bağımsız denetimi yapılmadı. Tam test takımı yeniden koşulmadı.

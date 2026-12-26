@@ -14,6 +14,7 @@
   <p>Is it a software bug, a wrong setting, or both? Experiments on throwaway copies answer; a code gate decides.</p>
   <p id="quota" class="quota"></p>
 </header>
+<ol id="path" aria-label="The whole run in short" hidden></ol>
 <main>
   <section id="case-panel" aria-labelledby="case-title">
     <h2 id="case-title">1. The complaint</h2>
@@ -46,6 +47,7 @@
     <h2 id="steps-title">2. The investigation</h2>
     <div id="banner" class="banner" hidden></div>
     <p id="state" class="state" role="status">Nothing has run yet.</p>
+    <p id="now" class="now" hidden></p>
     <div id="scroller" tabindex="0" role="region" aria-label="Steps of the investigation">
       <ol id="steps"></ol>
     </div>

@@ -39,6 +39,22 @@ HEADERS = {
 MAX_BODY = 10_000
 HELD = POLICIES["k4"].llm_calls + RESERVE_MARGIN  # requests a run with the agent sets aside
 MODES = ("playbook", "full")
+# What the customer complains about, in a few words. Never a cause.
+TITLES = {
+    "case-qvte": "Empty column over its limit",
+    "case-hzmo": "Empty column over its limit",
+    "case-wkdu": "Tasks show as #25",
+    "case-rbyo": "Today's task not in filter",
+    "case-nfgi": "Today's task not in filter",
+    "case-abzg": "Finished task stays in Doing",
+    "case-cgia": "Shipped cards count as open",
+    "case-dmfo": "Due today but not listed",
+    "case-hudp": "Weekly task in wrong column",
+    "case-ysoa": "Weekly task in wrong column",
+    "case-jfwk": "Monthly task skips February",
+    "case-qhtc": "Urgent task not listed",
+    "case-wmgo": "Undated tasks are missing",
+}
 
 
 class Problem(Exception):
@@ -131,7 +147,7 @@ class App:
                 "left": max(0, DAILY_STOP - 1 - used - held), "enough": used + held + HELD < DAILY_STOP}
 
     def overview(self) -> dict[str, Any]:
-        cases = [{"id": k, "group": group, "complaint": w.complaint, "facts": list(w.customer_facts),
+        cases = [{"id": k, "group": group, "title": TITLES.get(k, w.complaint), "complaint": w.complaint, "facts": list(w.customer_facts),
                   "installed": w.installed_version,
                   "newer": [v for v in w.available_versions if v != w.installed_version]}
                  for group, worlds in self.sets.items() for k, w in worlds.items()]

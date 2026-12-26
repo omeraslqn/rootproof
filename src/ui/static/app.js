@@ -6,7 +6,7 @@ const REPLAY_MAX_WAIT = 900; // ms; recorded waits longer than this are shortene
 const REPLAY_MIN_WAIT = 150;
 const STAGES = {playbook: "Playbook: fixed experiments, no model", agent: "Agent: chooses its own experiments"};
 const TAGS = {
-  running: ["running", ""], present: ["problem present", "bad"], absent: ["problem gone", "good"],
+  running: ["running", ""], present: ["problem there", "bad"], absent: ["problem gone", "good"],
   unclear: ["no answer", "warn"], turned_back: ["not run", "warn"], accepted: ["accepted", "good"],
   refused: ["refused", "bad"], error: ["error", "warn"], cut_off: ["cut off", "warn"],
 };
@@ -18,6 +18,7 @@ let view = null;      // its latest data
 let shown = 0;        // how many steps a replay has revealed
 let timer = null;
 let replaying = false; // everything on the page comes from an earlier run
+let follow = true;    // keep the newest step in view, until the reader opens details
 let drawn = "";       // the verdict panel as last drawn, so typing is not lost
 
 function el(tag, options = {}, ...children) {
@@ -65,10 +66,10 @@ async function loadOverview() {
   full.disabled = !q.enough;
   if (!q.enough) document.querySelector("input[value=playbook]").checked = true;
   if (!$("case").options.length) {
-    for (const [group, label] of [["known", "Cases the playbook was written from"], ["heldout", "Cases first used in the December test"]]) {
+    for (const [group, label] of [["known", "Known cases: the playbook was written from these"], ["heldout", "New cases: first used in the December test"]]) {
       const box = el("optgroup", {label});
       for (const c of overview.cases.filter((c) => c.group === group))
-        box.append(el("option", {value: c.id, text: `${c.id.replace("case-", "")}: ${c.complaint}`}));
+        box.append(el("option", {value: c.id, text: `${c.title} \u00b7 ${c.id.replace("case-", "")}`}));
       $("case").append(box);
     }
   }
@@ -117,19 +118,15 @@ function note(text, bad = false) {
 function pairs(lines) {
   const list = el("dl", {class: "pairs"});
   for (const line of lines) {
-    const value = el("dd", {class: line.label === "Measured" ? "strong" : ""}, line.text);
+    const value = el("dd", {}, line.text);
     if (line.badge) value.append(" ", tag(IDEA[line.badge] || [line.badge, ""]));
-    if (line.words === "agent") value.append(" ", el("span", {class: "by", text: "(agent's words)"}));
+    if (line.words === "agent") value.append(" ", byAgent());
     list.append(el("dt", {text: line.label}), value);
   }
   return list;
 }
 
-function raw(entries) {
-  if (!entries.length) return null;
-  return el("details", {}, el("summary", {text: "Raw record"}),
-    ...entries.flatMap((r) => [el("div", {class: "by", text: r.label}), el("pre", {text: r.text})]));
-}
+function byAgent() { return el("span", {class: "by", text: "(agent's words)"}); }
 
 function checks(list) {
   return el("ul", {class: "checks"}, ...list.map((c) => el("li", {class: c.passed ? "yes" : "no"},
@@ -138,35 +135,26 @@ function checks(list) {
 }
 
 function step(item) {
-  const quiet = item.kind === "model" || item.kind === "read";
   const head = el("div", {class: "head"}, el("strong", {text: item.title}));
   if (TAGS[item.status] && item.kind !== "handover") {
     // On an untouched copy "gone" would be the wrong word.
-    const untouched = item.kind === "experiment" && item.status === "absent" && item.title === "Reproduce the problem";
-    head.append(tag(untouched ? ["problem not seen", "warn"] : TAGS[item.status]));
+    const unseen = item.status === "absent" && item.result === "The problem was not seen.";
+    head.append(tag(unseen ? ["not seen", "warn"] : TAGS[item.status]));
   }
-  if (item.at !== null) head.append(el("span", {class: "time", text: [item.meta, `at ${item.at.toFixed(1)} s`].filter(Boolean).join(" \u00b7 ")}));
-  const node = el("li", {class: quiet ? "quiet" : item.kind, id: `step-${item.id}`}, head);
-  if (item.copies && item.copies.length) {
-    const text = item.copies.map((c) => `${c.text} ${c.count}`).join(", ");
-    node.append(pairs([{label: "Copies", text: `${item.measured} measured: ${text}`}]));
-  }
-  if (item.lines.length) node.append(pairs(item.lines));
-  if (item.checks && item.checks.length) {
-    const refused = item.checks.filter((c) => !c.passed);
-    const passed = item.checks.filter((c) => c.passed);
-    if (refused.length) node.append(checks(refused));
-    const box = el("details", {}, el("summary", {text: `${passed.length} ${passed.length === 1 ? "check" : "checks"} passed`}), checks(passed));
-    box.open = item.status === "accepted";
-    if (passed.length) node.append(box);
-  }
-  if (item.raw.length) node.append(raw(item.raw));
+  const node = el("li", {class: item.kind, id: `step-${item.id}`}, head);
+  if (item.result) node.append(el("p", {class: "outcome"}, item.result, item.words === "agent" ? " " : null, item.words === "agent" ? byAgent() : null));
+  if (item.note) node.append(el("p", {class: "why", text: item.note}));
+  const inside = [];
+  if (item.at !== null) inside.push(el("p", {class: "by", text: `${item.at.toFixed(1)} s after the start`}));
+  if (item.lines.length) inside.push(pairs(item.lines));
+  if (item.checks && item.checks.length) inside.push(checks([...item.checks].sort((a, b) => a.passed - b.passed)));
+  for (const r of item.raw) inside.push(el("div", {class: "by", text: r.label}), el("pre", {text: r.text}));
+  if (item.kind !== "handover") node.append(el("details", {}, el("summary", {text: "Details"}), ...inside));
   return node;
 }
 
-function drawSteps(items) {
-  const list = $("steps"), box = $("scroller");
-  const atEnd = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
+function drawSteps(items, now) {
+  const list = $("steps");
   const wanted = [];
   let stage = null;
   for (const item of items) {
@@ -180,11 +168,22 @@ function drawSteps(items) {
     if (old && old.record === text) return;
     const node = item.kind ? step(item) : el("li", {class: "stage", id: item.id, text: item.stage});
     node.record = text;
+    const details = old && old.querySelector("details");
+    if (details && details.open && node.querySelector("details")) node.querySelector("details").open = true;
     if (old) old.replaceWith(node); else list.append(node);
     changed = true;
   });
   while (list.children.length > wanted.length) list.lastChild.remove();
-  if (changed && atEnd) box.scrollTop = box.scrollHeight;
+  $("now").hidden = !now;
+  if (now && $("now").textContent !== `Now: ${now}`) $("now").textContent = `Now: ${now}`;
+  if (changed && follow && list.lastChild) keepInView(list.lastChild);
+}
+
+function keepInView(node) {
+  const box = $("scroller");
+  // The newest step, from its top if it is taller than the box.
+  box.scrollTop += Math.min(node.getBoundingClientRect().bottom - box.getBoundingClientRect().bottom + 24,
+                            node.getBoundingClientRect().top - box.getBoundingClientRect().top - 8);
 }
 
 // --- right: the verdict ----------------------------------------------------------------
@@ -192,21 +191,22 @@ function drawSteps(items) {
 function evidence(e) {
   const share = (n, of, good) => el("td", {class: n === (good ? of : 0) ? "good" : "bad", text: `${n} of ${of}`});
   const table = el("table", {},
-    el("thead", {}, el("tr", {}, ...["Copies", "Problem present", "Customer's goal works", "Healthy examples work"].map((t) => el("th", {scope: "col", text: t})))),
+    el("thead", {}, el("tr", {}, ...["Copies", "Problem there", "Customer's goal reached", "Other things still work"].map((t) => el("th", {scope: "col", text: t})))),
     el("tbody", {}, ...e.columns.map((c) => el("tr", {}, el("th", {scope: "row", text: c.name}),
       share(c.problem, c.copies, false), share(c.goal, c.copies, true), share(c.healthy, c.copies, true)))));
   const fields = (rows) => el("div", {class: "scroll-x"}, el("table", {},
-    el("thead", {}, el("tr", {}, ...["Field", "Before", "After"].map((t) => el("th", {scope: "col", text: t})))),
-    el("tbody", {}, ...rows.map((c) => el("tr", {}, ...[c.field, c.old, c.new].map((t) => el("td", {class: "mono", text: t})))))));
+    el("thead", {}, el("tr", {}, ...["Setting", "Before", "After"].map((t) => el("th", {scope: "col", text: t})))),
+    el("tbody", {}, ...rows.map((c) => el("tr", {}, ...[c.what || c.field, c.old, c.new].map((t) => el("td", {class: c.what ? "" : "mono", text: t})))))));
   const parts = [
     el("h3", {text: "Before and after, measured by the gate"}), el("div", {class: "scroll-x"}, table),
     el("p", {class: "note", text: `${e.checks} checks passed. The gate used ${e.copies} fresh copies of its own, through the API, not in a browser.`}),
-    el("h3", {text: "Fix that was tested"}), el("ul", {class: "plain-list"}, ...e.fix.map((t) => el("li", {text: t}))),
+    el("h3", {text: "The fix that was tested"}), el("ul", {class: "plain-list"}, ...e.fix.map((t) => el("li", {text: t}))),
     e.changes.length ? fields(e.changes) : null,
     el("p", {class: "note", text: e.lasting}),
-    el("h3", {text: "Rival explanation"}),
+    el("h3", {text: "The other explanation we tested"}),
     el("p", {}, e.rival, el("span", {class: "by", text: ` Its fix: ${e.rival_fix.join("; ")}.`})), el("p", {text: e.rival_outcome})];
-  const record = el("details", {}, el("summary", {text: "Listings that changed, and the raw measurements"}));
+  const record = el("details", {}, el("summary", {text: "Details: raw measurements"}));
+  if (e.changes.length) record.append(el("p", {class: "mono", text: e.changes.map((c) => c.field).join(", ")}));
   if (e.listings.length) record.append(fields(e.listings));
   for (const [label, text] of [["Untouched copy 1", e.before], ["Fixed copy 1", e.after]])
     if (text) record.append(el("div", {class: "by", text: label}), el("pre", {text}));
@@ -217,7 +217,7 @@ function evidence(e) {
 function openQuestion(o) {
   const parts = [el("h3", {text: "What the next person can build on"})];
   parts.push(el("p", {text: `${o.experiments} ${o.experiments === 1 ? "experiment" : "experiments"} ran on copies. ` + (o.withdrew
-    ? "In the end the investigation itself reported that it had no proof." : "The gate accepted none of the proposals.")}));
+    ? "In the end the investigation itself reported that it had no proof." : "The gate accepted none of the claims.")}));
   if (o.ideas.length) {
     const box = el("details", {}, el("summary", {text: `Ideas that were considered: ${o.ideas.length}`}),
       el("ul", {class: "plain-list"}, ...o.ideas.map((i) => el("li", {}, tag(IDEA[i.status] || [i.status, ""]), ` ${i.verdict}: ${i.text}`))),
@@ -225,7 +225,7 @@ function openQuestion(o) {
     box.open = o.ideas.length <= 4;
     parts.push(box);
   }
-  if (o.refusals.length) parts.push(el("p", {text: "Requirements the proposals did not meet:"}),
+  if (o.refusals.length) parts.push(el("h3", {text: "Why the gate refused"}),
     el("ul", {class: "plain-list"}, ...o.refusals.map((t) => el("li", {text: t}))));
   return parts;
 }
@@ -286,7 +286,14 @@ function drawVerdict() {
   if (o.open) parts.push(...openQuestion(o.open));
   parts.push(el("h3", {text: "Reply to the customer, written by code"}), el("pre", {class: "reply", text: o.reply}), approval());
   parts.push(el("h3", {text: "Trace on Future AGI"}), trace(view.trace));
+  $("path").replaceChildren(...o.path.map((t) => el("li", {text: t})));
+  const arrived = $("path").hidden;
+  $("path").hidden = false;
   box.replaceChildren(...parts);
+  if (arrived) { // a new verdict is read from its start
+    $("verdict-panel").scrollTop = 0;
+    if (getComputedStyle($("verdict-panel")).overflowY !== "auto") $("verdict-panel").scrollIntoView({block: "start"});
+  }
   if (typed && $("approver")) { $("approver").value = typed; if (focused) $("approver").focus(); }
 }
 
@@ -299,9 +306,11 @@ function noVerdict(text) {
 
 async function open(id) {
   clearTimeout(timer);
-  current = id; view = null; shown = 0; replaying = false;
+  current = id; view = null; shown = 0; replaying = false; follow = true;
   $("steps").replaceChildren();
   $("banner").hidden = true;
+  $("now").hidden = true;
+  $("path").hidden = true;
   noVerdict("The gate has not decided anything yet. A verdict appears here only after it has.");
   history.replaceState(null, "", `#${encodeURIComponent(id)}`);
   await poll(id);
@@ -324,7 +333,7 @@ async function poll(id) {
   const chosen = overview.recordings.some((r) => r.id === id);
   if (first && chosen) { $("recording").value = id; showRecording(); }
   if (view.kind === "recording" || (first && view.state === "finished" && !view.busy)) return replay(id);
-  drawSteps(view.items);
+  drawSteps(view.items, view.state === "running" ? view.now || "Preparing the installation to copy from" : null);
   drawQuota(view.quota);
   $("state").textContent = view.state === "running"
     ? (view.items.length ? `Running now, live. ${view.items.length} steps so far.` : "Starting: preparing the installation to copy from.")
@@ -351,7 +360,7 @@ function replay(id) {
   function frame() {
     if (id !== current) return;
     const total = view.items.length;
-    drawSteps(view.items.slice(0, shown));
+    drawSteps(view.items.slice(0, shown), shown < total && shown ? view.items[shown - 1].title : null);
     if (shown >= total) {
       skip.hidden = true;
       $("state").textContent = `Recording shown in full: ${total} steps.${view.note ? ` ${view.note}` : ""}`;
@@ -366,6 +375,7 @@ function replay(id) {
   }
 }
 
+$("scroller").addEventListener("toggle", (event) => { if (event.target.open) follow = false; }, true);
 $("case").addEventListener("change", showCase);
 $("recording").addEventListener("change", showRecording);
 $("start-form").addEventListener("submit", async (event) => {

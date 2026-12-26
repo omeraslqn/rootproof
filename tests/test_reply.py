@@ -1,6 +1,7 @@
 """The customer's reply carries no text of the model, with the real gate."""
 
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
 from urllib.parse import quote
 
 import pytest
@@ -179,3 +180,43 @@ def test_an_ungated_reply_starts_with_nothing_was_tested():
     assert_clean(text)
     assert text.index("nothing was tested") < text.index("The cause is")
     assert "What we measured" not in text
+
+
+def changed(key, old, new, body):
+    state = {"/filters/1": {"id": 1, "title": "This year"},
+             "/projects": [{"id": 2, "title": "Shop"}], "/projects/2/views": [{"id": 8, "title": "Board"}],
+             "/projects/2/views/8/tasks": [{"id": 4, "title": "To-Do", "project_view_id": 8},
+                                           {"id": 6, "title": "Done", "project_view_id": 8}]}
+    path = "/filters/1" if key.startswith("filter") else "/projects/2/views/8"
+    fix = Hypothesis("h", LIE, SETTING, Remedy((Action.api("POST", path, body),)))
+    return support_reply(replace(CASE, state=state), Proposal(SETTING, (fix,), "h"), GateResult(
+        SETTING, (GateCheck(CheckCode.SYMPTOM_AFTER, True), GateCheck(CheckCode.RULE, True)),
+        remedy_changes={key: [old, new]}))
+
+
+def test_the_new_value_of_a_filter_is_named():
+    old = {"filter": "due_date < 2027-01-01", "filter_include_nulls": False, "s": ""}
+    new = {**old, "filter_include_nulls": True}
+    text = changed("filter[1].filters", old, new, {"filters": new})
+    assert ('1. Change the option "include tasks that have no value set" of the filter "This year" '
+            "from false to true.") in text
+    assert "record" not in text and "2. " not in text and "rule" not in text
+    new = {**old, "filter": "done = false && due_date < now+7d"}
+    text = changed("filter[1].filters", old, new, {"filters": new})
+    assert 'from "due_date < 2027-01-01" to "done = false && due_date < now+7d"' in text
+
+
+@tricks
+def test_a_filter_cannot_carry_a_message(trick):
+    old = {"filter": "done = false", "s": ""}
+    for lie in (trick, f"done = false && title like '{trick}'", f"done = false || {trick} = 1"):
+        text = changed("filter[1].filters", old, {"filter": lie, "s": lie}, {"filters": {}})
+        assert_clean(text)
+        assert "in the reviewer's record" in text
+
+
+def test_columns_are_named_and_not_numbered():
+    key = "project[2].view[8].done_bucket_id"
+    text = changed(key, 0, 6, {"done_bucket_id": 6})
+    assert 'Change the column for finished tasks of the view "Board" in "Shop" from no column to "Done".' in text
+    assert "from no column to a new column" in changed(key, 0, 77, {"done_bucket_id": 77})

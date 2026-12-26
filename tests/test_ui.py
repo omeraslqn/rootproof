@@ -3,6 +3,7 @@ finished test; the one live run uses real Vikunja copies and no model."""
 
 import http.client
 import json
+import re
 import shutil
 import threading
 import time
@@ -11,7 +12,8 @@ import pytest
 
 from runner.batch import ROOT
 from runner.quota import DAILY_STOP, QuotaLedger
-from ui.server import FILES, STATIC, App, Problem, make_server
+from runner.reply import Names
+from ui.server import FILES, STATIC, TITLES, App, Problem, make_server
 from ui.view import CHECKS, VERDICTS, action_text, build, detail_text
 
 BATCHES = {"b": ROOT / "runs" / "stageB" / "main", "a": ROOT / "runs" / "stage4" / "main"}
@@ -87,7 +89,8 @@ def test_the_models_draft_reply_is_never_returned(recorded):
 def test_steps_and_numbers_match_the_record(recorded):
     shown = recorded.run(named(recorded, "k4_case-wmgo_r1"))
     kinds = [i["kind"] for i in shown["items"]]
-    assert kinds.count("model") == 9 == shown["usage"]["model_calls"]
+    calls = [line for i in shown["items"] for line in i["lines"] if line["label"].startswith("Model call")]
+    assert len(calls) == 9 == shown["usage"]["model_calls"]
     assert kinds.count("experiment") == 7  # six ran, one was turned back
     assert kinds.count("handover") == 1
     refused, accepted = [i for i in shown["items"] if i["kind"] == "gate"]
@@ -97,7 +100,11 @@ def test_steps_and_numbers_match_the_record(recorded):
     assert evidence["columns"][0] == {"name": "Untouched", "copies": 3, "problem": 3, "goal": 0, "healthy": 3}
     assert evidence["columns"][-1] == {"name": "With the fix", "copies": 3, "problem": 0, "goal": 3, "healthy": 3}
     assert evidence["changes"] == [
-        {"field": "filter[1].filters.filter_include_nulls", "old": "false", "new": "true"}]
+        {"what": 'the option "include tasks that have no value set" of the saved filter \u201cThis year\u201d',
+         "field": "filter[1].filters.filter_include_nulls", "old": "off", "new": "on"}]
+    assert shown["outcome"]["path"] == [
+        "Complaint", "Playbook: no proof", "Agent: 6 experiments", "2 claims", "Gate: 1 refused, 1 accepted",
+        "Misconfiguration"]
     assert shown["trace"]["confirmed"] and shown["trace"]["target"] == "cloud"
 
 
@@ -117,7 +124,8 @@ def test_not_proven_says_what_was_tried(recorded):
 def test_an_idea_that_was_turned_back_does_not_replace_the_registered_one(recorded):
     shown = recorded.run(named(recorded, "k4_case-hudp_r1"))
     turned_back = [i for i in shown["items"] if i["status"] == "turned_back"]
-    assert turned_back and not [line for i in turned_back for line in i["lines"] if line["label"] == "Changed"]
+    assert turned_back and all(i["title"].startswith("Asked to") and i["result"].startswith("Not run: ")
+                               for i in turned_back)
     texts = {line["text"] for i in shown["items"] for line in i["lines"] if line["label"] == "Idea h1"}
     assert len(texts) == 1
 
@@ -138,19 +146,47 @@ def test_a_run_in_progress_shows_only_what_is_on_disk(recorded, tmp_path):
         seen = len(shown["items"])
         if json.loads(lines[cut - 1])["type"] == "proposal":
             assert shown["items"][-1]["status"] == "running" and not shown["items"][-1]["checks"]
-            assert shown["items"][-1]["measured"] == sum('"type": "gate_copy"' in g for g in gate[:9])
+            assert shown["items"][-1]["copies"] == sum('"type": "gate_copy"' in g for g in gate[:9])
 
 
 def test_words():
     move = {"kind": "API", "call": {"method": "POST", "path": "/projects/3/views/12/buckets/10/tasks",
                                     "body": {"task_id": 5}}}
-    assert action_text(move) == "Move task 5 to column 10"
-    assert action_text({"kind": "API", "call": {"method": "PUT", "path": "/labels", "body": None}}) == "Send PUT /labels"
+    names = Names({})
+    assert action_text(move, names) == "move a task to a column"
+    names.titles = {("task", 5): "Oil the gate", ("column", 10): "Done"}
+    assert action_text(move, names) == "move the task \u201cOil the gate\u201d to the column \u201cDone\u201d"
+    put = {"kind": "API", "call": {"method": "PUT", "path": "/labels", "body": None}}
+    assert action_text(put, names) == "send the request PUT /labels"
     one = "symptom=True goal=False rule=True healthy=True"
-    assert detail_text(f"{one} | {one}").startswith("problem present on 2 of 2 copies, goal reached on 0 of 2")
+    assert detail_text(f"{one} | {one}").startswith("problem seen on 2 of 2 copies, customer's goal reached on 0 of 2")
     assert detail_text(f"{one} | failed actions [0]") == f"{one} | failed actions [0]"
     from core.types import CheckCode, Verdict
     assert set(CHECKS) == {c.value for c in CheckCode} and set(VERDICTS) == {v.value for v in Verdict}
+
+
+def test_every_step_is_told_in_plain_lines(recorded):
+    """No paths, ids or codes outside the details, and silent refusals say why."""
+    silent = 0
+    for name in recorded.recordings:
+        shown = recorded.run(name)
+        for item in shown["items"]:
+            assert item["title"], name
+            if item["kind"] == "proposal":  # the claim is in the investigator's own words
+                continue
+            told = f"{item['title']} {item['result'] or ''}"
+            assert not re.search(r"\w\[\d|[a-z]_[a-z]|\b[A-Z]+_[A-Z]+\b|hypotheses", told), told
+            if item["kind"] in ("experiment", "gate"):
+                assert item["result"] or item["status"] == "error", told
+            if item["note"]:
+                silent += 1
+                assert item["status"] == "refused"
+    assert silent == 4  # refusals whose feedback leaves out a failed check, counted in the records
+
+
+def test_every_case_has_a_short_title(recorded):
+    assert set(TITLES) == set(recorded.worlds)
+    assert max(map(len, TITLES.values())) <= 30  # not cut off; the id beside it tells pairs apart
 
 
 # --- the server -------------------------------------------------------------------------
