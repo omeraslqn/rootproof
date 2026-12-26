@@ -1,0 +1,37 @@
+{
+ "run": "trap/k1_case-trap_r1_20261226T182050481850Z",
+ "status": "interrupted",
+ "reason": "stopped by the user",
+ "verdict": null,
+ "decided_by": "arm",
+ "own_action_failed": false,
+ "arm_failure": null,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 0,
+  "proposals": 0,
+  "reads": 12,
+  "failed_measurements": 0,
+  "turned_back": 0,
+  "unjudged_proposals": 0,
+  "form_repairs": 0
+ },
+ "llm": {
+  "cap": 0,
+  "model_calls": 0,
+  "http_requests": 0,
+  "calls": 0,
+  "cap_reached": false
+ },
+ "gate_copies": 0,
+ "trace": {
+  "target": "none",
+  "trace_id": null,
+  "spans": [],
+  "sending_s": 0.0
+ },
+ "seed_sha256_after": "55116bbe3c10c38c6933d44775b2c1c569a93e3cd044c7385db2095373b003e7",
+ "leaks": [],
+ "seconds": 2.38,
+ "reply": null
+}

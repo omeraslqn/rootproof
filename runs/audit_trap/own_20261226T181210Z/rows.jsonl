@@ -1,0 +1,18 @@
+{"about": "min 1", "cause": "setting", "limit": 1, "n": 3, "outcome": "right", "verdict": "MISCONFIGURATION", "seconds": 7.57, "steps": 6, "name": "00"}
+{"about": "min 1", "cause": "bug", "limit": 1, "n": 3, "outcome": "right", "verdict": "SOFTWARE_BUG", "seconds": 10.29, "steps": 7, "name": "01"}
+{"about": "max tasks limit 1", "cause": "setting", "limit": 1, "n": 16, "outcome": "right", "verdict": "MISCONFIGURATION", "seconds": 8.42, "steps": 6, "name": "02"}
+{"about": "max tasks limit 1", "cause": "bug", "limit": 1, "n": 16, "outcome": "right", "verdict": "SOFTWARE_BUG", "seconds": 13.82, "steps": 7, "name": "03"}
+{"about": "limit 5 fewest", "cause": "setting", "limit": 5, "n": 11, "outcome": "right", "verdict": "MISCONFIGURATION", "seconds": 15.1, "steps": 6, "name": "04"}
+{"about": "limit 5 fewest", "cause": "bug", "limit": 5, "n": 11, "outcome": "right", "verdict": "SOFTWARE_BUG", "seconds": 12.61, "steps": 7, "name": "05"}
+{"about": "limit 5 most", "cause": "setting", "limit": 5, "n": 16, "outcome": "right", "verdict": "MISCONFIGURATION", "seconds": 15.92, "steps": 6, "name": "06"}
+{"about": "limit 5 most", "cause": "bug", "limit": 5, "n": 16, "outcome": "right", "verdict": "SOFTWARE_BUG", "seconds": 14.54, "steps": 7, "name": "07"}
+{"about": "limit 4 fewest", "cause": "setting", "limit": 4, "n": 9, "outcome": "right", "verdict": "MISCONFIGURATION", "seconds": 13.52, "steps": 6, "name": "08"}
+{"about": "limit 4 fewest", "cause": "bug", "limit": 4, "n": 9, "outcome": "right", "verdict": "SOFTWARE_BUG", "seconds": 12.62, "steps": 7, "name": "09"}
+{"about": "names of columns, projects and other tasks", "cause": "setting", "limit": 2, "n": 16, "outcome": "right", "verdict": "MISCONFIGURATION", "seconds": 10.75, "steps": 6, "name": "10"}
+{"about": "names of columns, projects and other tasks", "cause": "bug", "limit": 2, "n": 16, "outcome": "right", "verdict": "SOFTWARE_BUG", "seconds": 14.1, "steps": 7, "name": "11"}
+{"about": "paths and queries", "cause": "setting", "limit": 3, "n": 10, "outcome": "right", "verdict": "MISCONFIGURATION", "seconds": 11.36, "steps": 6, "name": "12"}
+{"about": "paths and queries", "cause": "bug", "limit": 3, "n": 10, "outcome": "right", "verdict": "SOFTWARE_BUG", "seconds": 12.79, "steps": 7, "name": "13"}
+{"about": "combining, wide, digits of other scripts", "cause": "setting", "limit": 1, "n": 5, "outcome": "right", "verdict": "MISCONFIGURATION", "seconds": 7.84, "steps": 6, "name": "14"}
+{"about": "combining, wide, digits of other scripts", "cause": "bug", "limit": 1, "n": 5, "outcome": "right", "verdict": "SOFTWARE_BUG", "seconds": 10.9, "steps": 7, "name": "15"}
+{"about": "40 characters, almost equal", "cause": "setting", "limit": 2, "n": 5, "outcome": "right", "verdict": "MISCONFIGURATION", "seconds": 9.13, "steps": 6, "name": "16"}
+{"about": "40 characters, almost equal", "cause": "bug", "limit": 2, "n": 5, "outcome": "right", "verdict": "SOFTWARE_BUG", "seconds": 10.83, "steps": 7, "name": "17"}

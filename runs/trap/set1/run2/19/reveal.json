@@ -1,0 +1,32 @@
+{
+ "outcome": "right",
+ "verdict": "MISCONFIGURATION",
+ "expected": "MISCONFIGURATION",
+ "setup": {
+  "cause": "setting",
+  "limit": 1,
+  "tasks": [
+   "Draft landing page",
+   "Update price list",
+   "Check contact form",
+   "Write team page",
+   "Collect photos",
+   "Renew domain",
+   "Print badges",
+   "Reserve venue",
+   "Confirm catering",
+   "Tidy footer links",
+   "Order lunch",
+   "Book speakers",
+   "Send invites",
+   "Count chairs",
+   "Pack boxes",
+   "Water plants"
+  ]
+ },
+ "seconds": 8.28,
+ "status": "completed",
+ "reason": "arm finished",
+ "run": "k1_case-trap_r1_20261226T180349565222Z",
+ "note": "The playbook was written knowing these two kinds of cause. This shows that the experiments work on settings it has not seen. It does not show that it can find new kinds of cause."
+}

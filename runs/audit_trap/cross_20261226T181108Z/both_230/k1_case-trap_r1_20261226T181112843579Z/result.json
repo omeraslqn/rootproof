@@ -1,0 +1,37 @@
+{
+ "run": "both_230/k1_case-trap_r1_20261226T181112843579Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "TWO_CAUSES",
+ "decided_by": "arm",
+ "own_action_failed": false,
+ "arm_failure": null,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 6,
+  "proposals": 1,
+  "reads": 20,
+  "failed_measurements": 0,
+  "turned_back": 0,
+  "unjudged_proposals": 0,
+  "form_repairs": 0
+ },
+ "llm": {
+  "cap": 0,
+  "model_calls": 0,
+  "http_requests": 0,
+  "calls": 0,
+  "cap_reached": false
+ },
+ "gate_copies": 27,
+ "trace": {
+  "target": "none",
+  "trace_id": null,
+  "spans": [],
+  "sending_s": 0.0
+ },
+ "seed_sha256_after": "ffeb2c29e9b5cb5bc08de72e6ee9e8717f4383e6cfdc28c01d109f4403ef434f",
+ "leaks": [],
+ "seconds": 14.45,
+ "reply": "About your report: \"The Doing column is empty, but it says the limit is exceeded.\"\n\nThere are two separate causes, and both have to be corrected.\n\nWhat to do:\n1. Move the task \"Job a\" from the column \"Doing\" to the column \"Done\" in \"Top priorities\".\n2. Update to version 2.4.0.\n\nAlso tried, but not needed for the solution:\n1. Move the task \"Job b\" from the column \"Doing\" to the column \"Done\" in \"Top priorities\".\n\nWhat we measured, through the API on copies of your data, not in a browser:\n- The problem appeared on every untouched copy.\n- With the steps above it was gone on every copy.\n- What you were trying to do then worked.\n- Your content was unchanged, and no setting changed besides the ones named.\n- Unrelated examples kept working.\n- Restarting alone did not help.\n- Neither of the two corrections was enough alone.\n- The newer version alone did not remove the problem.\n\nWhether the solution lasts was not measured.\n"
+}

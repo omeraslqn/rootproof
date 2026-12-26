@@ -7,6 +7,9 @@
 vendor/
 tmp/
 
+# The page with the recordings, made by `python -m ui.export`
+build/
+
 # Live counter of model requests: belongs to one computer and one key
 state/
 *.db

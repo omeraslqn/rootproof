@@ -1,0 +1,151 @@
+{
+ "counts": {
+  "right": 12
+ },
+ "runs": [
+  {
+   "number": 1,
+   "about": "random",
+   "cause": "bug",
+   "limit": 1,
+   "tasks": 4,
+   "outcome": "right",
+   "verdict": "SOFTWARE_BUG",
+   "expected": "SOFTWARE_BUG",
+   "seconds": 10.54,
+   "reason": "arm finished"
+  },
+  {
+   "number": 2,
+   "about": "random",
+   "cause": "setting",
+   "limit": 1,
+   "tasks": 8,
+   "outcome": "right",
+   "verdict": "MISCONFIGURATION",
+   "expected": "MISCONFIGURATION",
+   "seconds": 7.91,
+   "reason": "arm finished"
+  },
+  {
+   "number": 3,
+   "about": "random",
+   "cause": "setting",
+   "limit": 3,
+   "tasks": 16,
+   "outcome": "right",
+   "verdict": "MISCONFIGURATION",
+   "expected": "MISCONFIGURATION",
+   "seconds": 12.18,
+   "reason": "arm finished"
+  },
+  {
+   "number": 4,
+   "about": "random",
+   "cause": "bug",
+   "limit": 4,
+   "tasks": 11,
+   "outcome": "right",
+   "verdict": "SOFTWARE_BUG",
+   "expected": "SOFTWARE_BUG",
+   "seconds": 12.62,
+   "reason": "arm finished"
+  },
+  {
+   "number": 5,
+   "about": "random",
+   "cause": "setting",
+   "limit": 2,
+   "tasks": 6,
+   "outcome": "right",
+   "verdict": "MISCONFIGURATION",
+   "expected": "MISCONFIGURATION",
+   "seconds": 9.12,
+   "reason": "arm finished"
+  },
+  {
+   "number": 6,
+   "about": "random",
+   "cause": "bug",
+   "limit": 1,
+   "tasks": 11,
+   "outcome": "right",
+   "verdict": "SOFTWARE_BUG",
+   "expected": "SOFTWARE_BUG",
+   "seconds": 12.36,
+   "reason": "arm finished"
+  },
+  {
+   "number": 7,
+   "about": "random",
+   "cause": "setting",
+   "limit": 4,
+   "tasks": 13,
+   "outcome": "right",
+   "verdict": "MISCONFIGURATION",
+   "expected": "MISCONFIGURATION",
+   "seconds": 13.4,
+   "reason": "arm finished"
+  },
+  {
+   "number": 8,
+   "about": "random",
+   "cause": "bug",
+   "limit": 5,
+   "tasks": 11,
+   "outcome": "right",
+   "verdict": "SOFTWARE_BUG",
+   "expected": "SOFTWARE_BUG",
+   "seconds": 12.59,
+   "reason": "arm finished"
+  },
+  {
+   "number": 9,
+   "about": "random",
+   "cause": "bug",
+   "limit": 5,
+   "tasks": 14,
+   "outcome": "right",
+   "verdict": "SOFTWARE_BUG",
+   "expected": "SOFTWARE_BUG",
+   "seconds": 13.62,
+   "reason": "arm finished"
+  },
+  {
+   "number": 10,
+   "about": "random",
+   "cause": "setting",
+   "limit": 3,
+   "tasks": 14,
+   "outcome": "right",
+   "verdict": "MISCONFIGURATION",
+   "expected": "MISCONFIGURATION",
+   "seconds": 11.69,
+   "reason": "arm finished"
+  },
+  {
+   "number": 11,
+   "about": "random",
+   "cause": "setting",
+   "limit": 3,
+   "tasks": 10,
+   "outcome": "right",
+   "verdict": "MISCONFIGURATION",
+   "expected": "MISCONFIGURATION",
+   "seconds": 11.31,
+   "reason": "arm finished"
+  },
+  {
+   "number": 12,
+   "about": "random",
+   "cause": "setting",
+   "limit": 1,
+   "tasks": 4,
+   "outcome": "right",
+   "verdict": "MISCONFIGURATION",
+   "expected": "MISCONFIGURATION",
+   "seconds": 7.53,
+   "reason": "arm finished"
+  }
+ ]
+}

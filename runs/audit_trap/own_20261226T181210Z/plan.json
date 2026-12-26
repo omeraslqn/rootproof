@@ -1,0 +1,310 @@
+[
+ [
+  "min 1",
+  "setting",
+  1,
+  [
+   "Job a",
+   "Job b",
+   "Job c"
+  ]
+ ],
+ [
+  "min 1",
+  "bug",
+  1,
+  [
+   "Job a",
+   "Job b",
+   "Job c"
+  ]
+ ],
+ [
+  "max tasks limit 1",
+  "setting",
+  1,
+  [
+   "Job a",
+   "Job b",
+   "Job c",
+   "Job d",
+   "Job e",
+   "Job f",
+   "Job g",
+   "Job h",
+   "Job i",
+   "Job j",
+   "Job k",
+   "Job l",
+   "Job m",
+   "Job n",
+   "Job o",
+   "Job p"
+  ]
+ ],
+ [
+  "max tasks limit 1",
+  "bug",
+  1,
+  [
+   "Job a",
+   "Job b",
+   "Job c",
+   "Job d",
+   "Job e",
+   "Job f",
+   "Job g",
+   "Job h",
+   "Job i",
+   "Job j",
+   "Job k",
+   "Job l",
+   "Job m",
+   "Job n",
+   "Job o",
+   "Job p"
+  ]
+ ],
+ [
+  "limit 5 fewest",
+  "setting",
+  5,
+  [
+   "Job a",
+   "Job b",
+   "Job c",
+   "Job d",
+   "Job e",
+   "Job f",
+   "Job g",
+   "Job h",
+   "Job i",
+   "Job j",
+   "Job k"
+  ]
+ ],
+ [
+  "limit 5 fewest",
+  "bug",
+  5,
+  [
+   "Job a",
+   "Job b",
+   "Job c",
+   "Job d",
+   "Job e",
+   "Job f",
+   "Job g",
+   "Job h",
+   "Job i",
+   "Job j",
+   "Job k"
+  ]
+ ],
+ [
+  "limit 5 most",
+  "setting",
+  5,
+  [
+   "Job a",
+   "Job b",
+   "Job c",
+   "Job d",
+   "Job e",
+   "Job f",
+   "Job g",
+   "Job h",
+   "Job i",
+   "Job j",
+   "Job k",
+   "Job l",
+   "Job m",
+   "Job n",
+   "Job o",
+   "Job p"
+  ]
+ ],
+ [
+  "limit 5 most",
+  "bug",
+  5,
+  [
+   "Job a",
+   "Job b",
+   "Job c",
+   "Job d",
+   "Job e",
+   "Job f",
+   "Job g",
+   "Job h",
+   "Job i",
+   "Job j",
+   "Job k",
+   "Job l",
+   "Job m",
+   "Job n",
+   "Job o",
+   "Job p"
+  ]
+ ],
+ [
+  "limit 4 fewest",
+  "setting",
+  4,
+  [
+   "Job a",
+   "Job b",
+   "Job c",
+   "Job d",
+   "Job e",
+   "Job f",
+   "Job g",
+   "Job h",
+   "Job i"
+  ]
+ ],
+ [
+  "limit 4 fewest",
+  "bug",
+  4,
+  [
+   "Job a",
+   "Job b",
+   "Job c",
+   "Job d",
+   "Job e",
+   "Job f",
+   "Job g",
+   "Job h",
+   "Job i"
+  ]
+ ],
+ [
+  "names of columns, projects and other tasks",
+  "setting",
+  2,
+  [
+   "Doing",
+   "To-Do",
+   "Done",
+   "Waiting",
+   "Review",
+   "Website",
+   "Office move",
+   "Top priorities",
+   "Order boxes",
+   "0",
+   "-1",
+   "a",
+   "A.",
+   "limit 1",
+   "Nora & Bob's (x)?!",
+   "İğne"
+  ]
+ ],
+ [
+  "names of columns, projects and other tasks",
+  "bug",
+  2,
+  [
+   "Doing",
+   "To-Do",
+   "Done",
+   "Waiting",
+   "Review",
+   "Website",
+   "Office move",
+   "Top priorities",
+   "Order boxes",
+   "0",
+   "-1",
+   "a",
+   "A.",
+   "limit 1",
+   "Nora & Bob's (x)?!",
+   "İğne"
+  ]
+ ],
+ [
+  "paths and queries",
+  "setting",
+  3,
+  [
+   "projects",
+   "views 8",
+   "filter: done",
+   "priority 4",
+   "2.3.0",
+   "done",
+   "undefined",
+   "NaN",
+   "None",
+   "-2"
+  ]
+ ],
+ [
+  "paths and queries",
+  "bug",
+  3,
+  [
+   "projects",
+   "views 8",
+   "filter: done",
+   "priority 4",
+   "2.3.0",
+   "done",
+   "undefined",
+   "NaN",
+   "None",
+   "-2"
+  ]
+ ],
+ [
+  "combining, wide, digits of other scripts",
+  "setting",
+  1,
+  [
+   "été",
+   "ＡＢＣ",
+   "٣",
+   "ß",
+   "ﬁ ligature"
+  ]
+ ],
+ [
+  "combining, wide, digits of other scripts",
+  "bug",
+  1,
+  [
+   "été",
+   "ＡＢＣ",
+   "٣",
+   "ß",
+   "ﬁ ligature"
+  ]
+ ],
+ [
+  "40 characters, almost equal",
+  "setting",
+  2,
+  [
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxa",
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxb",
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxc",
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxd",
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxe"
+  ]
+ ],
+ [
+  "40 characters, almost equal",
+  "bug",
+  2,
+  [
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxa",
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxb",
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxc",
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxd",
+   "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxe"
+  ]
+ ]
+]

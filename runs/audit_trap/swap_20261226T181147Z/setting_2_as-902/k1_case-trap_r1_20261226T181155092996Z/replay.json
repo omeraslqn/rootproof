@@ -1,0 +1,9 @@
+{
+ "case_id": "case-trap",
+ "installed_version": "2.3.0",
+ "clock": "2026-12-16T15:00:00Z",
+ "status": "completed",
+ "verdict": "NOT_PROVEN",
+ "proposal": null,
+ "expected": []
+}

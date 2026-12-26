@@ -1,10 +1,19 @@
 # RootProof
 
-A customer says "it is broken". Is it a software bug, a wrong setting, or both? This project runs controlled experiments on throwaway copies of the application, and a **code gate, not the model,** decides whether a verdict may reach the customer.
+Two installations of a task board send the same complaint: **"The Doing column is empty, but it says the limit is exceeded."** In one it is a software bug, and an update removes it. In the other, finished tasks still fill the column out of sight, and the update does not help. The sentence alone does not tell which. A wrong fix can look right: set the limit to 0 and the message is gone, but so is the limit.
 
-Verdicts: `SOFTWARE_BUG`, `MISCONFIGURATION`, `TWO_CAUSES`, `NOT_PROVEN`.
+RootProof does this part of issue triage: is it a bug or a setting, before the issue reaches a maintainer? It runs experiments on throwaway copies of the application. A **code gate, not the model,** decides whether a verdict may reach the customer: `SOFTWARE_BUG`, `MISCONFIGURATION`, `TWO_CAUSES` or `NOT_PROVEN`.
 
-**Status, 26 December 2026.** On eight held-out worlds, the product (playbook first, then an investigating agent) beat the playbook alone by the threshold fixed in advance, but only just: 18 against 9 right of 24, with 0 wrong firm verdicts reaching the user in 72 finished runs. **It was not shown to be better than a short arm that runs no experiments** (18 against 16; threshold missed), and it cost far more. An earlier trial on five other worlds missed its target. A local page shows the runs, live and recorded (see Setup).
+![The same complaint about two installations: a software bug on the left, a misconfiguration on the right](runs/ui/screens/round6_1920_opening.png)
+
+*Recorded runs on synthetic data. Both cases were solved by the playbook (fixed experiments, no model), which had been written with these two in view. Where the playbook has no proof, an agent takes over.*
+
+**Try it**
+- **In the browser, recordings only:** page address to follow, not published yet.
+- **On your computer, recordings only, no keys:** do step 1 of [Setup](#setup), then run `PYTHONPATH=src .venv/bin/python -m ui` and open http://127.0.0.1:8765.
+- **Live, no keys, Apple silicon Mac:** also do step 2 and open "Set the trap yourself". You hide one of the two causes, choose the limit and the task names, and the playbook investigates without being told your choice.
+
+What was measured, and what was not shown, is under [Results](#results) and [Limits](#limits).
 
 ## How it works
 
@@ -28,6 +37,10 @@ The test application is [Vikunja](https://github.com/go-vikunja/vikunja) 2.3.0 (
 | K4 | agent | up to 10 | 2 | up to 25 | yes |
 
 ## Results
+
+**In short, 26 December 2026.** On eight held-out worlds, the product (playbook first, then an investigating agent) beat the playbook alone by the threshold fixed in advance, but only just: 18 against 9 right of 24, with 0 wrong firm verdicts reaching the user in 72 finished runs. **It was not shown to be better than a short arm that runs no experiments** (18 against 16; threshold missed), and it cost far more. An earlier trial on five other worlds missed its target.
+
+**Why an agent at all?** The playbook stops at kinds of problem it does not know. On the worlds with a firm answer, the added model stage raised the right verdicts from 3 to 12 of 18. The short arm without experiments reached 10 of 18, far cheaper.
 
 ### Stage B: eight held-out worlds (26 December 2026)
 
@@ -97,7 +110,7 @@ How to read this:
 
 **Time.** The optional full test suite takes about 15 minutes in parallel parts, or about 25 minutes as one `pytest` command with one worker. You do not need it to try the product.
 
-**Quickest look: no keys, no Vikunja.** After step 1, run `PYTHONPATH=src .venv/bin/python -m ui`, open http://127.0.0.1:8765, pick a case and choose "Replay recording". If the port is taken, add `--port 8791`.
+**Quickest look: no keys, no Vikunja.** After step 1, run `PYTHONPATH=src .venv/bin/python -m ui`, open http://127.0.0.1:8765, and choose "Watch this run", or pick another case under "All cases". If the port is taken, add `--port 8791`.
 
 The steps were repeated on 26 December 2026 in a fresh clone with an empty home folder, on the Mac used for development, where `uv`, Python 3.12 and `clang` were already installed. Steps 3 and 4 were not part of that check.
 
@@ -152,9 +165,30 @@ PYTHONPATH=src .venv/bin/python -m runner quota --status
 
 The same `run` command continues a batch stopped by the quota and skips finished runs. Runs that ended in a crash or a model service failure are repeated, once, only with `--retry-failed`. A comparison of arms does not show verdicts in the console, so that nobody can steer it; they are in each run's `result.json`.
 
-In the page, "Playbook only" and the recordings need no keys; "Playbook, then the agent" needs a Gemini key and Future AGI keys.
+The page has three tabs: one complaint with two causes, all cases, and "Set the trap yourself". The recordings need no keys and no Vikunja. "Playbook only" and the trap need Vikunja, but no keys and no model. "Playbook, then the agent" also needs a Gemini key and Future AGI keys.
 
-The runner stops before 480 model requests a day; check this against your own free quota. The counter is `state/quota/`, on your computer only, and starts at 0. The author's counter up to 26 December 2026 is kept as evidence in `runs/stage3/quota/`. The full test suite needs the Vikunja binaries. It takes about 15 minutes in parallel parts (`runs/stageB/tests/full_run.sh`); as one `pytest` command, an earlier version took 26 minutes with one worker. On the code of stage B, 993 tests passed (`runs/stageB/tests/full_*_20261226T081707Z.txt`). On commit `da1718b`, 1,045 tests passed (`runs/stageB/tests/full_*_20261226T173817Z.txt`).
+**The trap.** The page address of the installation differs between the two causes, so it can give a hint; the verdict still comes from the experiments and the gate. The playbook was written knowing these two kinds of cause. The trap does not show that it finds new kinds, and its runs are not part of the results above. The same from the terminal:
+
+```bash
+PYTHONPATH=src .venv/bin/python -m trap
+```
+
+**A copy of the page without a server**, with the 54 recordings only and nothing to start:
+
+```bash
+PYTHONPATH=src .venv/bin/python -m ui.export                             # writes build/site/
+.venv/bin/python -m http.server 8792 --bind 127.0.0.1 -d build/site      # look at it: http://127.0.0.1:8792
+```
+
+It stops with an error and writes nothing if it finds home paths, your user name or your computer's name, e-mail addresses, account IDs, known key formats or values from `.env` in the output. An unknown key format can still pass, so look through the output before you publish it. The command publishes nothing.
+
+Only the tests of the page, the copy and the trap:
+
+```bash
+.venv/bin/python -m pytest tests/test_ui.py tests/test_ui_export.py tests/test_trap.py
+```
+
+The runner stops before 480 model requests a day; check this against your own free quota. The counter is `state/quota/`, on your computer only, and starts at 0. The author's counter up to 26 December 2026 is kept as evidence in `runs/stage3/quota/`. The full test suite needs the Vikunja binaries. It takes about 15 minutes in parallel parts (`runs/stageB/tests/full_run.sh`); as one `pytest` command, an earlier version took 26 minutes with one worker. On the code of stage B, 993 tests passed (`runs/stageB/tests/full_*_20261226T081707Z.txt`). With the interface, the static page and "Set the trap yourself" added, 1,140 tests passed (`runs/stageB/tests/full_*_20261226T183315Z.txt`).
 
 ## Limits
 
@@ -170,6 +204,10 @@ The runner stops before 480 model requests a day; check this against your own fr
 - Two pilots ran on test worlds before the freeze of stage 4, and code changed after each. A short unscored K4 probe also ran on a test world (`runs/probe_k4/`). See `docs/pilot.md`.
 
 Stage 4 report, plan and audits (in Turkish): `docs/KARAR_24_ARALIK.md`, `docs/PLAN.md`, `docs/denetim/`.
+
+## How the code was written
+
+With AI coding agents (Claude Code), checked by separate audit agents and tests. The audits are in `docs/denetim/` (in Turkish).
 
 ## License
 

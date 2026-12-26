@@ -1,0 +1,27 @@
+{
+ "outcome": "right",
+ "verdict": "SOFTWARE_BUG",
+ "expected": "SOFTWARE_BUG",
+ "setup": {
+  "cause": "bug",
+  "limit": 2,
+  "tasks": [
+   "Draft landing page",
+   "Update price list",
+   "Check contact form",
+   "Write team page",
+   "Collect photos",
+   "Renew domain",
+   "Print badges",
+   "Reserve venue",
+   "Confirm catering",
+   "Tidy footer links",
+   "Order lunch"
+  ]
+ },
+ "seconds": 13.23,
+ "status": "completed",
+ "reason": "arm finished",
+ "run": "k1_case-trap_r1_20261226T182947532335Z",
+ "note": "The playbook was written knowing these two kinds of cause. This shows that the experiments work on settings it has not seen. It does not show that it can find new kinds of cause."
+}

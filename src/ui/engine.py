@@ -5,6 +5,9 @@
 It is `runner run` for one case, with the router on, except that the gate runs at most two
 copies at a time. `.env` is read only if a model is needed. One SIGINT stops it: the run is
 recorded as interrupted. The outcome is written to engine.json.
+
+Mode "trap" runs `trap.run` instead. What the person hid comes as the first line of standard
+input; `trap` writes it down only after the investigation has ended.
 """
 
 from __future__ import annotations
@@ -24,6 +27,7 @@ from llm import tracing
 from llm.secrets import redact
 from runner.__main__ import _environment, _settings, all_worlds, awake, heldout_worlds
 from runner.batch import Refused, load_arm, run_batch
+from trap import read_setup, run as run_trap
 
 GATE_COPIES = 2  # at the same time
 ARMS = {"playbook": "k1", "full": "k4"}  # with the router on, k1 always goes before k4
@@ -68,17 +72,23 @@ def work(case: str, mode: str, out: Path) -> dict:
     return {"state": "done", "model_available": going}
 
 
+def work_on_trap(line: bytes, out: Path) -> dict:
+    run_trap(read_setup(json.loads(line)), out / "trap", lambda text: print(text, flush=True))
+    return {"state": "done", "model_available": True}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(prog="ui.engine")
     parser.add_argument("--case", required=True)
-    parser.add_argument("--mode", choices=list(ARMS), required=True)
+    parser.add_argument("--mode", choices=[*ARMS, "trap"], required=True)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     # A process started in the background may inherit "ignore".
     signal.signal(signal.SIGINT, signal.default_int_handler)
+    line = sys.stdin.buffer.readline() if args.mode == "trap" else b""  # before the watch below
     end_with_the_worker()
     try:
-        outcome = work(args.case, args.mode, args.out)
+        outcome = work_on_trap(line, args.out) if args.mode == "trap" else work(args.case, args.mode, args.out)
     except KeyboardInterrupt:
         outcome = {"state": "stopped", "message": "Interrupted."}
     except Refused as error:

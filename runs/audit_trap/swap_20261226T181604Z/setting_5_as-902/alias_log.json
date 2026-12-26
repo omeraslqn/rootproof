@@ -1,0 +1,86 @@
+[
+ [
+  "read_state",
+  "('/projects/-902/views/12/tasks?filter=done%20%3D%20false',)"
+ ],
+ [
+  "read_state",
+  "('/projects/1/views/1/tasks',)"
+ ],
+ [
+  "read_state",
+  "('/projects/1/views/2/tasks',)"
+ ],
+ [
+  "read_state",
+  "('/projects/1/views/3/tasks',)"
+ ],
+ [
+  "read_state",
+  "('/projects/1/views/4/tasks',)"
+ ],
+ [
+  "read_state",
+  "('/projects/2/views/5/tasks',)"
+ ],
+ [
+  "read_state",
+  "('/projects/2/views/6/tasks',)"
+ ],
+ [
+  "read_state",
+  "('/projects/2/views/7/tasks',)"
+ ],
+ [
+  "read_state",
+  "('/projects/2/views/8/tasks',)"
+ ],
+ [
+  "read_state",
+  "('/projects/-902/views/9/tasks',)"
+ ],
+ [
+  "read_state",
+  "('/projects/-902/views/10/tasks',)"
+ ],
+ [
+  "read_state",
+  "('/projects/-902/views/11/tasks',)"
+ ],
+ [
+  "read_state",
+  "('/projects/-902/views/12/tasks',)"
+ ],
+ [
+  "read_state",
+  "('/tasks?per_page=20&page=1',)"
+ ],
+ [
+  "read_state",
+  "('/tasks?per_page=20&page=2',)"
+ ],
+ [
+  "read_state",
+  "('/projects/-902/views/12',)"
+ ],
+ [
+  "check_symptom",
+  "(SymptomCheck(description='The column shows fewer tasks than its limit, yet refuses another one.', steps=(ApiCall(method='GET', path='/projects/-902/views/12/tasks?filter=done%20%3D%20false', body=None), ApiCall(method='POST', path='/projects/-902/views/12/buckets/9/tasks', body={'task_id': 15}), ApiCall(method='POST', path='/projects/-902/views/12/buckets/9/tasks', body={'task_id': 14}), ApiCall(method='POST', path='/projects/-902/views/12/buckets/9/tasks', body={'task_id': 13}), ApiCall(method='POST', path='/projects/-902/views/12/buckets/9/tasks', body={'task_id': 12}), ApiCall(method='POST"
+ ],
+ [
+  "try_version_or_restart",
+  "(Action(kind=<ActionKind.VERSION: 'VERSION'>, call=None, name=None, value='2.4.0'), (), (Hypothesis(id='h1', statement='Version 2.3.0 has a defect that a newer one fixes.', implies=<Verdict.SOFTWARE_BUG: 'SOFTWARE_BUG'>, remedy=Remedy(actions=(Action(kind=<ActionKind.VERSION: 'VERSION'>, call=None, name=None, value='2.4.0'),)), replaces=None), Hypothesis(id='h2', statement='Finished or no longer listed tasks still occupy the column unseen; they belong in another column.', implies=<Verdict.MISCONFIGURATION: 'MISCONFIGURATION'>, remedy=Remedy(actions=(Action(kind=<ActionKind.API: 'API'>, call=Ap"
+ ],
+ [
+  "try_version_or_restart",
+  "(Action(kind=<ActionKind.RESTART: 'RESTART'>, call=None, name=None, value=None), (), (Hypothesis(id='h1', statement='Version 2.3.0 has a defect that a newer one fixes.', implies=<Verdict.SOFTWARE_BUG: 'SOFTWARE_BUG'>, remedy=Remedy(actions=(Action(kind=<ActionKind.VERSION: 'VERSION'>, call=None, name=None, value='2.4.0'),)), replaces=None), Hypothesis(id='h2', statement='Finished or no longer listed tasks still occupy the column unseen; they belong in another column.', implies=<Verdict.MISCONFIGURATION: 'MISCONFIGURATION'>, remedy=Remedy(actions=(Action(kind=<ActionKind.API: 'API'>, call=ApiCa"
+ ],
+ [
+  "try_actions",
+  "((Action(kind=<ActionKind.API: 'API'>, call=ApiCall(method='POST', path='/projects/-902/views/12/buckets/10/tasks', body={'task_id': 5}), name=None, value=None), Action(kind=<ActionKind.API: 'API'>, call=ApiCall(method='POST', path='/projects/-902/views/12/buckets/10/tasks', body={'task_id': 6}), name=None, value=None), Action(kind=<ActionKind.API: 'API'>, call=ApiCall(method='POST', path='/projects/-902/views/12/buckets/10/tasks', body={'task_id': 7}), name=None, value=None), Action(kind=<ActionKind.API: 'API'>, call=ApiCall(method='POST', path='/projects/-902/views/12/buckets/10/tasks', body"
+ ],
+ [
+  "propose_verdict",
+  "(Proposal(verdict=<Verdict.MISCONFIGURATION: 'MISCONFIGURATION'>, hypotheses=(Hypothesis(id='h2', statement='Finished or no longer listed tasks still occupy the column unseen; they belong in another column.', implies=<Verdict.MISCONFIGURATION: 'MISCONFIGURATION'>, remedy=Remedy(actions=(Action(kind=<ActionKind.API: 'API'>, call=ApiCall(method='POST', path='/projects/-902/views/12/buckets/10/tasks', body={'task_id': 5}), name=None, value=None), Action(kind=<ActionKind.API: 'API'>, call=ApiCall(method='POST', path='/projects/-902/views/12/buckets/10/tasks', body={'task_id': 6}), name=None, value"
+ ]
+]

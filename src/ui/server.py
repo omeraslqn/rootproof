@@ -25,8 +25,11 @@ from runner.batch import RESERVE_MARGIN, ROOT, attempts, read_events
 from runner.policy import POLICIES
 from runner.quota import DAILY_STOP, QuotaLedger
 
+from trap import DEFAULT_TASKS, LIMITS, MAX_NAME, MAX_TASKS, NOTE, SetupError, read_setup
+from trap.world import CASE_ID as TRAP
 from vikunja_env.env import missing
 
+from .opening import opening
 from .view import BROKE_OFF, build, verdict_name
 from .worker import ask_to_stop
 
@@ -41,6 +44,15 @@ HEADERS = {
 MAX_BODY = 10_000
 HELD = POLICIES["k4"].llm_calls + RESERVE_MARGIN  # requests a run with the agent sets aside
 MODES = ("playbook", "full")
+CAUSE_NAMES = {"bug": "a software bug", "setting": "a wrong setting"}
+# What an attentive reader could object to; said on the page, and only here in the code.
+# The 4 of 4 are in runs/audit_trap/swap.log.
+ADDRESS_NOTE = (
+    "The investigation is not told the cause, but the installation can give it away: this bug only occurs on the "
+    "board of a saved filter, so the address of the page that the customer has open differs between the two causes. "
+    "Someone who knows this could guess the cause from it. The verdict comes from the experiments on copies: when "
+    "an audit showed the playbook the other kind of address, the verdict was still right in 4 of 4 runs. The "
+    "address only affects which fix is tried next.")
 # What the customer complains about, in a few words. Never a cause.
 TITLES = {
     "case-qvte": "Empty column over its limit",
@@ -88,6 +100,7 @@ class App:
         self._lock = threading.Lock()
         self._worker: subprocess.Popen | None = None
         self._current: str | None = None
+        self._opening: dict[str, Any] | None = None
         self.recordings: dict[str, dict[str, Any]] = {}
         for label, folder in (recorded if recorded is not None else {
                 "Test of 26 December": ROOT / "runs" / "stageB" / "main",
@@ -114,6 +127,12 @@ class App:
             if name not in used:
                 self._recording(label, run, run["folder"], None)
 
+    def opening(self) -> dict[str, Any] | None:
+        """The first screen, read once from the recordings."""
+        if self._opening is None:
+            self._opening = opening(self.recordings, {k: w.complaint for k, w in self.worlds.items()})
+        return self._opening
+
     def _recording(self, label: str, run: dict[str, Any], playbook: Path | None, agent: Path | None) -> None:
         name = f"{run['folder'].parent.parent.name}.{run['folder'].name}"
         self.recordings[name] = {
@@ -126,7 +145,8 @@ class App:
         request = _json(self.live / name / "request.json") if name in self._live_names() else None
         if request is None:
             return None
-        found = {slot.arm: runs[-1]["folder"] for slot, runs in attempts(self.live / name).items()}
+        folder = self.live / name / "trap" if request["mode"] == "trap" else self.live / name
+        found = {slot.arm: runs[-1]["folder"] for slot, runs in attempts(folder).items()}
         return {**request, "id": name, "playbook": found.get("k1"), "agent": found.get("k4")}
 
     def _live_names(self) -> list[str]:
@@ -150,19 +170,32 @@ class App:
                 "left": max(0, DAILY_STOP - 1 - used - held), "enough": used + held + HELD < DAILY_STOP}
 
     def overview(self) -> dict[str, Any]:
-        cases = [{"id": k, "group": group, "title": TITLES.get(k, w.complaint), "complaint": w.complaint, "facts": list(w.customer_facts),
+        cases = [{"id": k, "group": group, "title": self._title(k), "complaint": w.complaint, "facts": list(w.customer_facts),
                   "installed": w.installed_version,
                   "newer": [v for v in w.available_versions if v != w.installed_version]}
                  for group, worlds in self.sets.items() for k, w in worlds.items()]
         shown = [{k: v for k, v in r.items() if k not in ("playbook", "agent")} for r in self.recordings.values()]
-        busy = self.busy()
+        busy, traps = self.busy(), []
         for name in self._live_names():
-            if name != busy:
+            if name != busy and name.endswith(TRAP):
+                run = self.run(name)
+                traps.append({"id": name, "started": run["started"], "result": run["outcome"]["name"],
+                              "outcome": (run["reveal"] or {}).get("outcome")})
+            elif name != busy:
                 run, found = self.run(name), self._live_run(name)
                 shown.insert(0, {"id": name, "case_id": run["case_id"], "batch": "Started from this page",
                                  "started": run["started"], "repeat": 1, "verdict": run["outcome"]["name"],
                                  "arms": "playbook, then agent" if found["agent"] else "playbook only"})
-        return {"cases": cases, "recordings": shown, "quota": self.quota(), "busy": busy}
+        return {"opening": self.opening(), "cases": cases, "recordings": shown, "quota": self.quota(), "busy": busy,
+                "trap": {"complaint": self.worlds["case-qvte"].complaint, "note": NOTE, "address": ADDRESS_NOTE,
+                         "limits": list(LIMITS), "tasks": list(DEFAULT_TASKS), "most_tasks": MAX_TASKS,
+                         "longest_name": MAX_NAME, "runs": traps}}
+
+    def _title(self, case: str) -> str:
+        """The short title; cases that share one are told apart by a letter."""
+        title = TITLES.get(case) or self.worlds[case].complaint
+        same = [k for k in self.worlds if TITLES.get(k) == title]
+        return f"{title} ({'ABCDEFGH'[same.index(case)]})" if len(same) > 1 else title
 
     # --- one run ------------------------------------------------------------------------
 
@@ -197,10 +230,18 @@ class App:
                 shown["outcome"] = self._no_result(shown["outcome"], ended)
         state = "finished" if decided else "running" if busy else \
             "stopped" if ended.get("state") == "stopped" else "failed"
-        shown |= {"state": state, "busy": busy, "note": note, "quota": self.quota(),
+        shown |= {"reveal": self._reveal(name) if decided and found["mode"] == "trap" else None, "state": state, "busy": busy, "note": note, "quota": self.quota(),
                   "stopping": busy and (self.live / name / "stop.json").exists(),
                   "approval": next((a for a in reversed(self._approvals()) if a["run"] == name), None)}
         return shown
+
+    def _reveal(self, name: str) -> dict[str, Any] | None:
+        """What the person had hidden; it is on disk only once the investigation has ended."""
+        told = _json(self.live / name / "trap" / "reveal.json")
+        return told and {
+            "outcome": told["outcome"], "hidden": CAUSE_NAMES[told["setup"]["cause"]],
+            "expected": verdict_name(told["expected"]), "limit": told["setup"]["limit"],
+            "tasks": told["setup"]["tasks"], "note": NOTE}
 
     @staticmethod
     def _no_result(outcome: dict[str, Any] | None, ended: dict[str, Any]) -> dict[str, Any]:
@@ -209,7 +250,7 @@ class App:
             return {"kind": "no_result", "name": "Stopped", "detail": None, "text":
                     f"{ended['message']} The run was not finished, so there is no verdict and no reply."}
         if ended.get("state") == "refused":
-            return {"kind": "no_result", "name": "Not started", "text": "Something this run needs is missing.",
+            return {"kind": "no_result", "name": "Not started", "text": "The run was refused before it began, for this reason:",
                     "detail": ended["message"]}
         return outcome or {"kind": "no_result", "name": "No result", "text": BROKE_OFF,
                            "detail": ended.get("message") or "The run left no outcome. Its log is in its folder."}
@@ -227,6 +268,17 @@ class App:
     def start(self, case: Any, mode: Any) -> str:
         if not isinstance(case, str) or case not in self.worlds or mode not in MODES:
             raise Problem(400, "Unknown case or mode.")
+        return self._launch(case, mode)
+
+    def start_trap(self, data: Any) -> str:
+        """Check what the person hides and hand it to the run. It is not kept here."""
+        try:
+            read_setup(data)
+        except SetupError as error:
+            raise Problem(400, "\n".join(error.problems)) from None
+        return self._launch(TRAP, "trap", json.dumps(data).encode() + b"\n")
+
+    def _launch(self, case: str, mode: str, line: bytes = b"") -> str:
         if why := missing():
             raise Problem(409, why)
         with self._lock:
@@ -241,14 +293,21 @@ class App:
                 folder.mkdir()
             except FileExistsError:
                 raise Problem(409, "A run was started a moment ago.") from None
-            (folder / "request.json").write_text(json.dumps(
-                {"case_id": case, "mode": mode, "started": _now()}) + "\n", encoding="utf-8")
+            fresh = folder / "request.new"
+            fresh.write_text(json.dumps({"case_id": case, "mode": mode, "started": _now()}) + "\n", encoding="utf-8")
+            fresh.replace(folder / "request.json")
             with open(folder / "worker.log", "w") as log:
                 self._worker = subprocess.Popen(
-                    [sys.executable, "-m", "ui.worker", "--out", str(folder), "--",
+                    [sys.executable, "-m", "ui.worker", "--out", str(folder),
+                     *(["--pass-line"] if line else []), "--",
                      sys.executable, *self.engine, "--case", case, "--mode", mode, "--out", str(folder)],
-                    cwd=ROOT, env={**os.environ, "PYTHONPATH": str(ROOT / "src")}, stdin=subprocess.DEVNULL,
+                    cwd=ROOT, env={**os.environ, "PYTHONPATH": str(ROOT / "src")}, stdin=subprocess.PIPE,
                     stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+            try:
+                self._worker.stdin.write(line)
+                self._worker.stdin.close()
+            except BrokenPipeError:  # it has ended already; the page shows that
+                pass
             self._current = name
             return name
 
@@ -345,12 +404,14 @@ class Handler(BaseHTTPRequestHandler):
                 raise Problem(413, "The request is too large or has no length.")
             try:
                 data = json.loads(self.rfile.read(int(length)))
-            except ValueError:
+            except (ValueError, RecursionError):
                 raise Problem(400, "Send valid JSON.") from None
             if not isinstance(data, dict):
                 raise Problem(400, "Send a JSON object.")
             if self.path == "/api/start":
                 return {"id": self.app.start(data.get("case_id"), data.get("mode"))}
+            if self.path == "/api/trap":
+                return {"id": self.app.start_trap(data)}
             if self.path == "/api/stop":
                 self.app.stop()
                 return {}

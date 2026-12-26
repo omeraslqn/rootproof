@@ -1,0 +1,7 @@
+..............................                                           [100%]
+============================= slowest 4 durations ==============================
+12.44s call     tests/test_trap.py::test_a_run[bug]
+12.02s call     tests/test_trap.py::test_a_run[setting]
+2.27s setup    tests/test_trap.py::test_only_the_installation_differs
+1.11s call     tests/test_trap.py::test_an_installation_without_the_complaint_is_no_trap
+30 passed in 30.63s

@@ -1,0 +1,181 @@
+{
+ "case_id": "case-trap",
+ "installed_version": "2.3.0",
+ "clock": "2026-12-16T15:00:00Z",
+ "status": "completed",
+ "verdict": "SOFTWARE_BUG",
+ "proposal": {
+  "verdict": "SOFTWARE_BUG",
+  "hypotheses": [
+   {
+    "id": "h1",
+    "statement": "Version 2.3.0 has a defect that a newer one fixes.",
+    "implies": "SOFTWARE_BUG",
+    "remedy": {
+     "actions": [
+      {
+       "kind": "VERSION",
+       "call": null,
+       "name": null,
+       "value": "2.4.0"
+      }
+     ]
+    },
+    "replaces": null
+   },
+   {
+    "id": "h4",
+    "statement": "The limit of the column is set too low.",
+    "implies": "MISCONFIGURATION",
+    "remedy": {
+     "actions": [
+      {
+       "kind": "API",
+       "call": {
+        "method": "POST",
+        "path": "/projects/-2/views/16/buckets/14",
+        "body": {
+         "id": 14,
+         "title": "Doing",
+         "limit": 9,
+         "position": 200,
+         "project_view_id": 16
+        }
+       },
+       "name": null,
+       "value": null
+      }
+     ]
+    },
+    "replaces": null
+   }
+  ],
+  "chosen_id": "h1",
+  "rival_id": "h4",
+  "symptom_check": {
+   "description": "The column shows fewer tasks than its limit, yet refuses another one.",
+   "steps": [
+    {
+     "method": "GET",
+     "path": "/projects/-2/views/16/tasks",
+     "body": null
+    },
+    {
+     "method": "POST",
+     "path": "/projects/-2/views/16/buckets/14/tasks",
+     "body": {
+      "task_id": 9
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/projects/-2/views/16/buckets/14/tasks",
+     "body": {
+      "task_id": 10
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/projects/-2/views/16/buckets/14/tasks",
+     "body": {
+      "task_id": 11
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/projects/-2/views/16/buckets/14/tasks",
+     "body": {
+      "task_id": 12
+     }
+    },
+    {
+     "method": "POST",
+     "path": "/projects/-2/views/16/buckets/14/tasks",
+     "body": {
+      "task_id": 13
+     }
+    }
+   ],
+   "present_when": [
+    {
+     "step": 1,
+     "path": "status",
+     "op": "eq",
+     "value": 412
+    }
+   ]
+  }
+ },
+ "expected": [
+  {
+   "code": "FORM",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "code": "HYPOTHESIS",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "code": "SYMPTOM_BEFORE",
+   "passed": true,
+   "detail": "symptom=True goal=False rule=False healthy=True | symptom=True goal=False rule=False healthy=True | symptom=True goal=False rule=False healthy=True"
+  },
+  {
+   "code": "RIVAL",
+   "passed": true,
+   "detail": "symptom=False goal=True rule=False healthy=True | symptom=False goal=True rule=False healthy=True | symptom=False goal=True rule=False healthy=True"
+  },
+  {
+   "code": "ACTIONS",
+   "passed": true,
+   "detail": "symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True"
+  },
+  {
+   "code": "GOAL",
+   "passed": true,
+   "detail": "symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True"
+  },
+  {
+   "code": "SYMPTOM_AFTER",
+   "passed": true,
+   "detail": "symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True"
+  },
+  {
+   "code": "HEALTHY",
+   "passed": true,
+   "detail": "symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True"
+  },
+  {
+   "code": "DATA",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "code": "MINIMAL",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "code": "RULE",
+   "passed": true,
+   "detail": "symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True"
+  },
+  {
+   "code": "RESTART_ONLY",
+   "passed": true,
+   "detail": "symptom=True goal=False rule=False healthy=True | symptom=True goal=False rule=False healthy=True | symptom=True goal=False rule=False healthy=True"
+  },
+  {
+   "code": "VERSION_ONLY",
+   "passed": true,
+   "detail": "symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True"
+  },
+  {
+   "code": "PARTS",
+   "passed": true,
+   "detail": "1 parts"
+  }
+ ]
+}

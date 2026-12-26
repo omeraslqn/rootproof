@@ -301,6 +301,69 @@ def test_live_run_without_a_model(app):
         app.approve(name, "Ada", shown["outcome"]["reply_sha256"])
 
 
+# --- the trap that a person sets ---------------------------------------------------------------
+
+CHOICE = {"cause": "setting", "limit": 1, "tasks": ["Zebra crossing", "Order lunch", "Print badges"]}
+
+
+def test_a_trap_is_revealed_only_after_the_verdict(app, temp):
+    name = app.start_trap(CHOICE)
+    group, folder = group_of(app), app.live / name
+    commands = subprocess.run(["/bin/ps", "-axwwo", "pgid=,ppid=,command="], capture_output=True, text=True).stdout
+    mine = [c for c in commands.splitlines() if c.split()[0] == str(group) or name in c]
+    assert len(mine) >= 2 and not [c for c in mine if "Zebra" in c or "setting" in c or "cause" in c]
+    seen, limit = 0, time.monotonic() + 90
+    while (shown := app.run(name))["state"] == "running" and time.monotonic() < limit:
+        seen += 1
+        assert shown["reveal"] is None and shown["outcome"] is None
+        assert "wrong setting" not in json.dumps(shown) and shown["case_id"] == "case-trap"
+        for file in ("request.json", "worker.log"):
+            text = (folder / file).read_text()
+            assert "Zebra" not in text and "setting" not in text.lower() and "limit" not in text
+        time.sleep(0.1)
+    assert seen > 5 and shown["state"] == "finished"
+    app._worker.wait(30)
+    shown = app.run(name)
+    assert shown["reveal"] | {"note": ""} == {
+        "outcome": "right", "hidden": "a wrong setting", "expected": "Misconfiguration", "limit": 1,
+        "tasks": CHOICE["tasks"], "note": ""}
+    assert shown["outcome"]["verdict"] == "MISCONFIGURATION" and shown["usage"]["model_calls"] == 0
+    assert not left_of(group) and not list(temp.iterdir())
+    assert shown["outcome"]["evidence"]["changes"] == []  # the page then says that no setting is changed
+    note = app.overview()["trap"]["address"]
+    assert "address" in note and "4 of 4" in note and "blind" not in note
+    overview = app.overview()  # kept apart from the runs of the prepared cases
+    assert overview["recordings"] == [] and [r["outcome"] for r in overview["trap"]["runs"]] == ["right"]
+
+
+@pytest.mark.parametrize("change, said", [
+    ({"tasks": ["A", "B"]}, "needs at least 3 tasks"), ({"cause": "x"}, "cause must be"),
+    ({"limit": 9}, "from 1 to 5"), ({"tasks": ["A", "a", "<b>"]}, "same name"), ({"more": 1}, "exactly three")])
+def test_a_trap_that_cannot_be_built_is_not_started(web, recorded, change, said):
+    before = list(recorded.live.iterdir())
+    reply, text = web("POST", "/api/trap", CHOICE | change)
+    assert reply.status == 400 and said in json.loads(text)["error"]
+    assert list(recorded.live.iterdir()) == before
+    assert web("POST", "/api/trap", "[" * 9_000)[0].status == 400  # nested too deeply
+    assert web("POST", "/api/trap", CHOICE, Origin="http://example.org")[0].status == 403
+
+
+@pytest.mark.parametrize("outcome", ["not_proven", "wrong"])
+def test_a_trap_that_was_not_solved_is_shown_as_plainly(app, outcome):
+    source = ROOT / "runs" / "trap" / "set1" / "run1" / "11"  # really ended without proof
+    folder = app.live / "ui-20260101T000000Z-case-trap"
+    shutil.copytree(source, folder / "trap")
+    (folder / "request.json").write_text(json.dumps(
+        {"case_id": "case-trap", "mode": "trap", "started": "2026-01-01T00:00:00+00:00"}))
+    (folder / "worker.json").write_text('{"state": "done", "model_available": true}')
+    told = json.loads((source / "reveal.json").read_text())
+    (folder / "trap" / "reveal.json").write_text(json.dumps(told | {"outcome": outcome}))  # none was ever wrong
+    shown = app.run(folder.name)
+    assert shown["reveal"]["outcome"] == outcome and shown["reveal"]["hidden"] == "a software bug"
+    assert shown["outcome"]["verdict"] == "NOT_PROVEN"
+    assert app.overview()["trap"]["runs"][0]["outcome"] == outcome
+
+
 # --- runs that do not reach their end ------------------------------------------------------
 
 STOPS = int(os.environ.get("UI_STOPS", "4"))  # raise it for a longer trial
@@ -350,7 +413,7 @@ def temp(tmp_path, monkeypatch):
 
 @pytest.mark.parametrize("n", range(STOPS))
 def test_stopping_again_and_again_leaves_nothing(app, temp, n):
-    name = app.start("case-dmfo", "playbook")
+    name = app.start_trap(CHOICE) if n % 2 else app.start("case-dmfo", "playbook")
     group = group_of(app)
     time.sleep(0.4 + (n * 0.77) % 5.5)  # another moment each time, from the start to the gate
     app.stop()
@@ -365,11 +428,16 @@ def test_stopping_again_and_again_leaves_nothing(app, temp, n):
     assert not [i for i in shown["items"] if i["status"] == "running"]
     not_approvable(app, name)
     app.stop()  # nothing is going any more
-    assert next(r for r in app.overview()["recordings"] if r["id"] == name)["verdict"] == "Stopped"
+    if n % 2:
+        assert shown["reveal"] is None
+        assert app.overview()["trap"]["runs"][0]["result"] == "Stopped" and not app.overview()["recordings"]
+    else:
+        assert next(r for r in app.overview()["recordings"] if r["id"] == name)["verdict"] == "Stopped"
 
 
-def test_a_killed_worker_takes_its_copies_with_it(app, temp):
-    name = app.start("case-dmfo", "playbook")
+@pytest.mark.parametrize("trap", [False, True])
+def test_a_killed_worker_takes_its_copies_with_it(app, temp, trap):
+    name = app.start_trap(CHOICE) if trap else app.start("case-dmfo", "playbook")
     group = group_of(app)
     wait_for(lambda: len(left_of(group)) > 2)  # the engine, its keeper and a copy
     app._worker.kill()

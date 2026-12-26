@@ -1,0 +1,13 @@
+Sat Dec 26 17:54:09 UTC 2026
+d04fa48d7a4ef4d05b186e85ac4f6f80635c00836aa21b92899aca41101d665d  runs/trap/set1/plan.json
+changed before any run: '=' is not an allowed character
+Sat Dec 26 17:54:17 UTC 2026
+ee774257a51755e41c2abe4720234fcb8a034ee80c654470b17df86f23c9f511  runs/trap/set1/plan.json
+Sat Dec 26 17:59:47 UTC 2026
+run2 begins: same plan, installation with two more columns (run1: complaint not present in 4 runs)
+ee774257a51755e41c2abe4720234fcb8a034ee80c654470b17df86f23c9f511  runs/trap/set1/plan.json
+cc7b292aa8b83caa0e3de1caae38718f31f93373e79a7f4cda6d1f675d911f84  src/trap/__init__.py
+97e210b7585213277f7c88f0bb0261e0136291f857fe4ff50b2beaa9819d3ebf  src/trap/__main__.py
+4aa28c56d883e04f496b0a5ad414706a6d7229806d4e1374192ab0ae358ed494  src/trap/run.py
+f300d696642b4b729c279124671fd268b5361ee953f96b14d99b76dd2f95ea0d  src/trap/setup.py
+6dce08853ed6401ae21688255879d266b8fe6962a4b2f5cac6607f4491585ccc  src/trap/world.py

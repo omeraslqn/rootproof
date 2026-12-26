@@ -1,0 +1,232 @@
+[
+ {
+  "about": "random",
+  "setup": {
+   "cause": "bug",
+   "limit": 1,
+   "tasks": [
+    "print move",
+    "report ticket table draft",
+    "sort draft",
+    "table"
+   ]
+  }
+ },
+ {
+  "about": "random",
+  "setup": {
+   "cause": "setting",
+   "limit": 1,
+   "tasks": [
+    "count order",
+    "move report garden poster",
+    "poster report cable garden",
+    "ticket move garden",
+    "ticket photo",
+    "photo move",
+    "ticket table photo move",
+    "poster move"
+   ]
+  }
+ },
+ {
+  "about": "random",
+  "setup": {
+   "cause": "setting",
+   "limit": 3,
+   "tasks": [
+    "poster",
+    "draft count",
+    "paint move ticket",
+    "draft budget",
+    "print",
+    "sort ticket cable",
+    "table",
+    "clean budget table",
+    "table move count",
+    "draft",
+    "print cable",
+    "budget count poster cable",
+    "check ticket",
+    "clean",
+    "report",
+    "call"
+   ]
+  }
+ },
+ {
+  "about": "random",
+  "setup": {
+   "cause": "bug",
+   "limit": 4,
+   "tasks": [
+    "paint poster draft",
+    "count call poster cable",
+    "garden call",
+    "paint",
+    "count ticket print check",
+    "order",
+    "call count table",
+    "cable order paint",
+    "paint ticket report count",
+    "move check",
+    "draft"
+   ]
+  }
+ },
+ {
+  "about": "random",
+  "setup": {
+   "cause": "setting",
+   "limit": 2,
+   "tasks": [
+    "garden sort report check",
+    "print",
+    "cable photo",
+    "count check",
+    "order ticket",
+    "order"
+   ]
+  }
+ },
+ {
+  "about": "random",
+  "setup": {
+   "cause": "bug",
+   "limit": 1,
+   "tasks": [
+    "clean check table photo",
+    "draft",
+    "garden clean call order",
+    "cable",
+    "paint table report garden",
+    "count",
+    "order table sort",
+    "garden",
+    "table",
+    "table sort order",
+    "check photo sort ticket"
+   ]
+  }
+ },
+ {
+  "about": "random",
+  "setup": {
+   "cause": "setting",
+   "limit": 4,
+   "tasks": [
+    "budget sort report check",
+    "call photo print ticket",
+    "photo cable",
+    "poster",
+    "budget draft",
+    "photo paint",
+    "ticket draft",
+    "move ticket sort print",
+    "budget ticket photo",
+    "garden paint table",
+    "move garden",
+    "call check photo move",
+    "report count poster"
+   ]
+  }
+ },
+ {
+  "about": "random",
+  "setup": {
+   "cause": "bug",
+   "limit": 5,
+   "tasks": [
+    "draft clean",
+    "paint order cable count",
+    "ticket garden move cable",
+    "report photo",
+    "budget table poster ticket",
+    "clean report photo garden",
+    "order",
+    "poster",
+    "count",
+    "report",
+    "draft report photo table"
+   ]
+  }
+ },
+ {
+  "about": "random",
+  "setup": {
+   "cause": "bug",
+   "limit": 5,
+   "tasks": [
+    "report garden sort call",
+    "sort",
+    "order table print draft",
+    "print count garden",
+    "draft",
+    "ticket call",
+    "move report draft",
+    "sort poster photo",
+    "call",
+    "budget sort",
+    "garden draft photo",
+    "ticket call clean budget",
+    "garden clean sort count",
+    "print move"
+   ]
+  }
+ },
+ {
+  "about": "random",
+  "setup": {
+   "cause": "setting",
+   "limit": 3,
+   "tasks": [
+    "move budget garden",
+    "order check",
+    "sort call table paint",
+    "clean table move budget",
+    "draft poster",
+    "draft ticket poster",
+    "check count",
+    "garden budget call",
+    "move table call",
+    "budget move draft garden",
+    "garden paint photo",
+    "paint count",
+    "poster report",
+    "photo report ticket"
+   ]
+  }
+ },
+ {
+  "about": "random",
+  "setup": {
+   "cause": "setting",
+   "limit": 3,
+   "tasks": [
+    "budget poster call sort",
+    "call poster clean",
+    "count print",
+    "call cable",
+    "draft paint poster photo",
+    "count print report budget",
+    "check paint clean move",
+    "paint cable table",
+    "table print paint",
+    "poster"
+   ]
+  }
+ },
+ {
+  "about": "random",
+  "setup": {
+   "cause": "setting",
+   "limit": 1,
+   "tasks": [
+    "sort garden order paint",
+    "move order",
+    "table",
+    "paint check move print"
+   ]
+  }
+ }
+]

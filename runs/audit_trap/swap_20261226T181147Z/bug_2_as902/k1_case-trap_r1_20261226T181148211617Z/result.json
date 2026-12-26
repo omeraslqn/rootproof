@@ -1,0 +1,37 @@
+{
+ "run": "bug_2_as902/k1_case-trap_r1_20261226T181148211617Z",
+ "status": "completed",
+ "reason": "AttributeError: 'str' object has no attribute 'definite'",
+ "verdict": "NOT_PROVEN",
+ "decided_by": "arm",
+ "own_action_failed": false,
+ "arm_failure": "AttributeError: 'str' object has no attribute 'definite'",
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 0,
+  "proposals": 1,
+  "reads": 30,
+  "failed_measurements": 0,
+  "turned_back": 2,
+  "unjudged_proposals": 0,
+  "form_repairs": 0
+ },
+ "llm": {
+  "cap": 0,
+  "model_calls": 0,
+  "http_requests": 0,
+  "calls": 0,
+  "cap_reached": false
+ },
+ "gate_copies": 0,
+ "trace": {
+  "target": "none",
+  "trace_id": null,
+  "spans": [],
+  "sending_s": 0.0
+ },
+ "seed_sha256_after": "12dc6a416566ec6e366e56914b3062980d66f00618a9a1a402547163707dfd9b",
+ "leaks": [],
+ "seconds": 5.9,
+ "reply": "About your report: \"The Doing column is empty, but it says the limit is exceeded.\"\n\nWe looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not help. Nothing was changed in your installation. A person will look at it next.\n"
+}

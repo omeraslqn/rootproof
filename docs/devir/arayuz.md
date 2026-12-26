@@ -74,12 +74,67 @@ Gemini çağrısı yok. Aksi yazılmadıkça ÇALIŞTIRILDI.
 - **Ham kayıtlarda kalan** (dokunulmadı; `git grep`): kullanıcının ev yolu `runs/` altında, git'teki 192 dosyada: 65 .txt, 60 .py, 30 .jsonl, 24 .json, 7 .sh, 5 .log, 1 .sb. Kullanıcı adı 203 dosyada. Bu turun yeni test günlükleri sayıma girmedi; onlarda da yol olabilir. En çok: `audit_stage3` 47, `stageB` 33, `yeni_dunyalar` 32, `stage1` 25.
 - **Lisans:** README'ye bölüm eklendi: kodumuz MIT; Vikunja AGPL-3.0 (resmî zip'teki `LICENSE`), biz dağıtmıyoruz.
 
-### Kalınan yer (26 Aralık, 17.45; <private note removed> durduruldu)
-- **Sayaç taşıması TAMAM, geri alınmadı.** Canlı: `state/quota/gemini-3.5-flash-lite.jsonl`, 459 kullanıldı, 0 ayrılmış. Eski dosyayla bire bir aynı. `state/` silinmemeli, `git clean -x` çalıştırılmamalı. Gün 27 Aralık 11.00'de sıfırlanır.
-- **Son kodla tam takım BİTMEDİ.** `full_*_20261226T143504Z.txt`: c 571 geçti; a yarıda elle durduruldu; b hiç başlamadı.
-- Ondan önceki tam koşu (`full_summary_20261226T142007Z.txt`): c 571 geçti; b 147 geçti; a 325 geçti, **2 kaldı** (`test_without_vikunja_one_sentence_is_said`). Neden: modelsiz komut yalıtımda `.env` okuyordu. `runner/__main__.py` `_run` düzeltildi; bu testler yalnız yalıtım dışında geçti.
-- Kod tutarlı durumda, commit yok, çalışan süreç yok.
-- **Devam:** (1) `zsh runs/stageB/tests/full_run.sh`, yaklaşık 15 dk, model çağrısı yok. (2) Geçerse sonucu ve günlük adını buraya ve README "Run" bölümündeki test cümlesine yaz. (3) `.venv/bin/python -m pytest tests -k leak`: belgeler değişti, yeniden koşulmadı. (4) Bağımsız denetim.
+- **Tam takım (OKUNDU):** 4. turun koduyla 1045 geçti, 0 kaldı (`runs/stageB/tests/full_summary_20261226T173817Z.txt`; yönetici koştu). Önceki koşuda kalan 2 test böylece yalıtımda da geçti. `state/` silinmemeli, `git clean -x` çalıştırılmamalı.
+
+## 5. tur: açılış ekranı ve sunucusuz kopya (26 Aralık)
+Gemini çağrısı ve Vikunja koşusu başlatılmadı (testlerdekiler dışında). Aksi yazılmadıkça ÇALIŞTIRILDI.
+
+**Açılış ekranı** (`src/ui/opening.py`, `static/app.js` içinde `drawOpening`)
+- Aynı şikâyet, iki kurulum: solda yazılım hatası, sağda yanlış ayar. Her cümle ve sayı `runs/stage4/main/` kayıtlarından okunur; kayıt yoksa ekran çıkmaz, vaka sayfası açılır.
+- Ayıran satır: yalnız güncelleme solda 3/3 kopyada sorunu giderdi, sağda 0/3.
+- Çekici yanlış çare tablonun koşusundan değil, **modelin** kayıtlı koşusundan (soldaki vaka, 2. tekrar): sınır 2'den 0'a; ileti 3/3 kopyada gitti, kapı reddetti, sütun 6 görev aldı. Tablo koşusunda bu çare iddia edilmedi, o yüzden "kapı reddetti" yalnız bu kayıtla söylenebilir. Aynı ret yalnız güncellemenin de yettiğini söyler; ayrıntı o kayıtta.
+- "Solved by the playbook": iki tarafta 3/3; bu iki vaka tablonun yazıldığı vakalardandır ve ekran bunu söyler. Model aşaması tek başına 0/3 ve 1/3, ötekiler "Not proven". Sayılar ham `result.json` dosyalarıyla testte karşılaştırıldı. `docs/SONUC_ASAMA_B.md` bu iki vakayı tek tek vermez; kaynak Aşama 4 kayıtlarıdır (OKUNDU).
+- Pano çizimi kayıttaki sütun ve görev adlarıyla yapılır; altında "Drawing" yazar.
+- Vaka kodu ve kota sayacı vaka sayfasında "Details" altında. Aynı başlıklı vakalar (A), (B) diye ayrılır.
+- Adresler: `#` açılış, `#cases` vakalar, `#<koşu>` bir kayıt; tarayıcının geri düğmesi çalışır.
+- **Yeni sayfa eklemek ("Set the trap yourself"):** `index.html` içinde `#views` altına bağlantı, aynı adlı bir `<main id=... tabindex="-1" hidden>`, `app.js` içinde `route()` için bir satır. Yalnız canlı çalışacaksa `<!-- live only -->` içine alınmalı; `export.py` şimdilik tek böyle bölüm bekler, ikincisinde bilerek hata verir.
+- 30 saniyede anlaşıldığı gerçek bir kişiyle DENENMEDİ.
+
+**Sunucusuz kopya** (`src/ui/export.py`)
+```bash
+PYTHONPATH=src .venv/bin/python -m ui.export                          # build/site/, git yok sayar
+.venv/bin/python -m http.server 8792 --bind 127.0.0.1 -d build/site   # bakmak için
+```
+- Aynı `app.js` ve `style.css`, bire bir. `index.html` içinden başlatma bölümü çıkarılır, her sayfanın üstüne "Recording of a real run" şeridi konur. Onay formu yok. 54 kayıt, 2,0 MB, başarısızlar dahil.
+- Derleme şunlarda durur ve çıktı bırakmaz: ev yolu, kullanıcı ve bilgisayar adı, git adı ve e-postası, e-posta biçimi, hesap/proje kimliği biçimi (UUID ve `..._id` alanları), anahtar biçimi, `.env` değerleri (yorum satırındakiler de), başka site adresi. Bulunan değer yazılmaz, yalnız dosya ve tür yazılır. 6 karakterden kısa `.env` değerleri karşılaştırılmaz.
+- Future AGI **iz kimlikleri** (32 onaltılık) sayfada görünür ve engellenmez; hesap kimliği sayılmadı. İstenmezse söylenmeli.
+- Alt yolda (`/site/`) başsız Chrome'da 54 kaydın hepsi açıldı, hüküm listeyle aynı, konsol hatası yok, istekler yalnız 127.0.0.1'e gitti (kayıt tutulmadı). GitHub Pages'te DENENMEDİ, yayımlanmadı.
+
+**Testler:** `tests/test_ui.py` ile `tests/test_ui_export.py` 56 geçti (kayıt tutulmadı). `ui_export`, `full_run.sh` b bölümüne eklendi. Bu turun koduyla yalıtılmış tam takım KOŞULMADI. `tests/test_trap.py` hiçbir bölümde olmadığı için `full_run.sh` şu an baştan durur; o dosya bir bölüme eklenmeli.
+
+Görüntüler `runs/ui/screens/round5_*`: `1920_opening`, `1920_cases`, `390_opening` yerel sayfadan; `1920_copy_opening`, `1920_copy_refused_fix`, `390_copy_first_view`, `390_copy_recording` kopyadan.
+
+## 6. tur: denetim düzeltmeleri ve "Set the trap yourself" (26 Aralık)
+Gemini çağrısı, yayın ve commit yok. Aksi yazılmadıkça ÇALIŞTIRILDI. 5. tur notlarıyla çelişen yerde bu bölüm geçerlidir.
+
+**Düzeltmeler**
+- `export.py` anahtar biçimleri: Google (`AIza`, `AQ.`), OpenAI/Anthropic, GitHub, GitLab, AWS, Slack, Hugging Face, JWT, PEM, `Bearer`; ayrıca "key", "secret", "token", "password" adıyla yazılmış uzun değerler. Hepsi testte çalışma anında üretilen uydurma değerlerle denendi. Tanınmayan bir biçim yine geçebilir; yayından önce elle bir tarama gerekir.
+- Kullanıcı ve bilgisayar adı daha uzun sözcüğün içinde de yakalanır. 3-4 harfli ad yalnız başka harfe bitişik değilse sayılır ("mac" / "machine"). Yalnız soyadı veya aksansız yazım hâlâ yakalanmaz.
+- Denetim bellekte yapılır, sonra yazılır; hata olursa çıktı klasörü yoktur.
+- Kopyada iz **kimliği** yok (denetlenir), yalnız gönderilip gönderilmediği yazar. Canlı arayüz kimliği gösterir.
+- Reddedilen çare: ayrı koşu, model tek başına, "Not proven" bitti. 1440x900'de tamamı ilk ekranda.
+- Başlıkta "a code gate (fixed checks, not the model) decides"; kartlarda "solved by the playbook without a model".
+- Kurulum B: kabul edilen çare görevi taşır, hiçbir ayarı değiştirmez; ekran bunu söyler.
+- Bozuk adres (`#%E0%A4%A`) vaka sayfasını açar. `request.json` tek adımda yazılır.
+
+**Tuzak sekmesi** (`#trap`)
+- Seçim sunucudan `worker.py`'ye, oradan motora yalnız standart girdinin ilk satırıyla gider (`--pass-line`, `ui.engine --mode trap`). Süreç argümanı, `request.json`, `worker.log`, durum metni ve vaka adında yoktur (`test_a_trap_is_revealed_only_after_the_verdict`). Kurulumun içeriği (görev adları, adres) kayıtlarda görünür; bu kurulumun kendisidir.
+- "You chose ..." yalnız `reveal.json` yazılınca, hükümden sonra. Doğru, yanlış, kanıtlanmadı aynı büyüklükte. "Kanıtlanmadı" gerçek bir eski kayıtla (`runs/trap/set1/run1/11`), "yanlış" elle değiştirilmiş geçici bir kayıtla denendi; gerçek yanlış koşu yok.
+- Durdurma, tekrarlı durdurma ve `worker.py`'nin öldürülmesi tuzakla da sınandı; artık süreç ve klasör 0. Bitmeyen koşuda hüküm ve karşılaştırma yok. Sunucunun SIGKILL ile öldürülmesi tuzakla ayrıca DENENMEDİ; yol öteki koşularla aynı (OKUNDU).
+- Adres farkı metni tek yerde: `server.py` içinde `ADDRESS_NOTE`. "4 of 4" kaynağı `runs/audit_trap/swap.log` (OKUNDU). "Kör" denmez.
+- Koşular `runs/ui/live/*-case-trap/` altında; sayfada "Earlier traps" listesinde, vaka kayıtlarından ve Aşama B sayılarından ayrı. Tuzakta onay düğmesi yok.
+- Sunucusuz kopyada sekme yok.
+- `src/trap/__main__.py`: aşırı iç içe JSON artık düz hata cümlesi verir; aynı düzeltme sunucuda da var.
+
+**Testler:** `test_trap`, `test_ui`, `test_ui_export` birlikte 133 geçti, 0 kaldı (günlük tutulmadı). Sızıntı testleri 17 geçti. `trap` ve `ui_export` `full_run.sh` b bölümünde. Tam takım KOŞULMADI.
+
+**Görüntüler** `runs/ui/screens/round6_*`: `1920_opening`, `1440_opening`, `390_opening`, `1440_copy_opening`, `1440_copy_trace`, `1440_trap_form`, `1440_trap_errors`, `1440_trap_stopped`, `1920_trap_running`, `1920_trap_right`, `390_trap_running`, `390_trap_right`. Canlı tuzak koşuları `runs/ui/live/` altında duruyor.
+
+**Bir başarısız koşu:** `runs/ui/live/ui-20261226T182727Z-case-trap/` başlamadan reddedildi. Neden arayüz değil: `docs/teslim/BASVURU.md` içindeki bir cümle sızıntı taramasına takıldı. O dosya düzeltildikten sonra yeni koşu çalıştı. `docs/` içine şikâyet cümlesi yazılırsa sızıntı testleri yeniden koşulmalı.
+
+**README'de ne yazmalı** (README'yi başka ajan yazıyor):
+- `PYTHONPATH=src .venv/bin/python -m ui` → http://127.0.0.1:8765. Üç sekme: iki kayıtlı koşu (düğme "Watch this run", altta "Watch that recorded run"), bütün vakalar, "Set the trap yourself". Tuzak anahtar istemez ve model kullanmaz, ama Vikunja ister. Tablo bu iki neden türü bilinerek yazıldı; yeni neden bulduğunu göstermez.
+- `PYTHONPATH=src .venv/bin/python -m ui.export` → `build/site/`: sunucusuz kopya, yalnız 54 kayıt. Bakmak için `.venv/bin/python -m http.server 8792 --bind 127.0.0.1 -d build/site`. Ev yolu, kullanıcı/bilgisayar adı, e-posta, hesap kimliği, bilinen anahtar biçimi veya `.env` değeri bulursa durur ve bir şey yazmaz. Yayımlamaz. "Canlı demo" denmemeli.
 
 ## Eksikler
 1. **Serbest metin şikâyet yok.** 13 hazır vaka var; kapı her vakada elle yazılmış ölçüm ister. Sayfa bunu söylüyor.
@@ -87,4 +142,4 @@ Gemini çağrısı yok. Aksi yazılmadıkça ÇALIŞTIRILDI.
 3. İz için bağlantı yok, yalnız kimlik ve durum var; pano adresinin biçimi doğrulanmadı.
 4. Onayda ad doğrulanmaz, "geri çevir" düğmesi yok.
 5. `worker.py` ile motor aynı anda SIGKILL alırsa kopyaları kapatacak kimse kalmaz; denetçi denedi: 2 denemenin 2'sinde kopya açık kaldı (docs/denetim/arayuz.md), bilinen sınır.
-6. 4. turun bağımsız denetimi yapılmadı.
+6. 6. turun bağımsız denetimi yapılmadı.

@@ -114,3 +114,107 @@ Bulgu 6. Kayıtlar: `runs/audit_ui/tests/`. Bölümler: c 571 geçti; a 321 geç
 - Ajanlı koşu yeni düzenle gerçek modelle denenmedi (kota).
 
 Bittiğinde açık Vikunja, motor veya worker süreci yok.
+
+
+# Açılış ekranı ve sunucusuz kopya denetimi: commit edilmemiş ağaç, taban `1161ee7` (26 Aralık 2026, 20.50-21.15 TSİ)
+
+**Sonuç: KALDI.** Sayılar, 54 kayıt, kopyanın kapalılığı ve canlı arayüz doğru. Şu anki çıktıda özel bilgi bulunmadı. Ama yayın öncesi süzgeç, bu projenin kullandığı anahtar türünü ve kullanıcı adının bir biçimini geçiriyor; reddedilen çare cümlesi de başka bir koşudan geldiğini açıkça söylemiyor. Gemini ve Future AGI çağrısı yok, yayımlama yok, kod değişmedi, commit yok. Aksi yazılmadıkça ÇALIŞTIRILDI.
+
+## Düzeltilecekler (engelleyen)
+1. **Anahtar süzgeci (`src/ui/export.py`, `PRIVATE["a key"]`).** Yalnız `AIza...` ve `Bearer` biçimini tanıyor. `.env` içindeki Gemini anahtarı `AQ.` ile başlıyor. Uydurma bir `AQ.` anahtarını bir kayda ekledim: `export()` 54 kaydı **yazdı**. Tam değer `.env` içindeyken yakalanıyor (denendi, reddedildi, değer iletide yok); anahtar yenilenirse veya derleme `.env` olmayan bir kopyada yapılırsa yakalanmaz. `sk-`, `ghp_`, `AKIA`, JWT, `X-Api-Key:`, `"secret_key": "..."` ve PEM başlığı da geçiyor.
+2. **Kullanıcı adı süzgeci.** Ad `(?<!\w)...(?!\w)` ile aranıyor: kullanıcı adı + `_x` ile `export()` yine **yazdı**; `x` + ad + `1` ve bilgisayar adı + `_1` de geçiyor. README "stops with an error if it finds ... your or your computer's name" diyor; bu biçimde doğru değil.
+3. **Reddedilen çare cümlesi (`src/ui/static/app.js`, `drawOpening`).** "In A, a model proposed this as the answer." Bunun yukarıdaki koşudan **ayrı** bir koşu olduğu ve o koşunun "Not proven" bittiği bu yerde yazmıyor. Yukarıdaki iki koşunun modelsiz tablo koşusu olduğu da ancak sonraki paragrafta geçiyor. Okuyan, tek koşuda model yanlış önerdi, kapı durdurdu, sonra doğru çare bulundu sanabilir. Bir cümle yeter: ayrı koşu, model tek başına, sonuç Not proven.
+
+## 1. Açılış ekranının sayıları (kendi betiğim, ham `runs/stage4/main/`)
+| Ekranda | Ham kayıt | Sonuç |
+|---|---|---|
+| Tablo 3/3 ve 3/3 | `k1_case-qvte_r1..3` SOFTWARE_BUG; `k1_case-hzmo_r1..3` MISCONFIGURATION | uyuyor |
+| Model 0/3 ve 1/3, ötekiler Not proven | `k4_case-qvte_r1..3` NOT_PROVEN; hzmo r1, r2 NOT_PROVEN, r3 MISCONFIGURATION | uyuyor |
+| Yalnız güncelleme: A 3/3 giderdi, B 0/3 | `gate.jsonl`, `version` kopyaları | uyuyor |
+| Doing: A gerçekten boş, B'de 2 bitmiş görev, sınır 2 | `limit_rule.steps[0].held` 0 ve 2; `shown_before` 0 ve 0 | uyuyor |
+| Panolar: sütunlar, görev adları, "and 3/2 more" | `raw.jsonl`, el değmemiş kopyanın panosu | uyuyor |
+| Kabul edilen çare B: yalnız "Collect photos" | iddiada iki taşıma vardı; `without_some` 3/3 tek taşımanın yettiğini gösterdi | uyuyor |
+| Reddedilen çare: sınır 2'den 0'a, ileti 3/3 gitti, 6 görev | `k4_case-qvte_r2`, 2. kapı turu, `remedy` kopyaları | uyuyor |
+| 23 Aralık 2026 | 18.18-20.02 UTC | uyuyor |
+
+- Aynı ret ikinci bir nedene de dayanıyor: `VERSION_ONLY` (güncelleme tek başına da yetiyor). Ekran yalnız `RULE` nedenini söylüyor. Söylenen doğru, eksik kalan kayıtta görünüyor; engellemez.
+- `SONUC_ASAMA_B.md` bölüm 3 dışına çıkan iddia yok: yüzde, genelleme, "kök neden", "kapı yanlış geçirmez" yok. Tablonun bu iki vakaya bakılarak yazıldığı ekranda yazıyor.
+
+## 2. Kopya
+- Ham: 30 (Aşama 4) + 48 (Aşama B) klasör. 24 Aşama B tablo koşusu ajan koşusuyla tek kayıtta birleşiyor: 54, dışarıda kalan 0. Hüküm 54/54 `result.json` ile aynı; 21'i Not proven. `runs/audit_ui/check.py` yeniden: gerçek fark 0 (3 satır, önceki turlardaki betik farkı). İkinci turda canlı arayüzden alınan dökümle 54'ü de aynı.
+- `/deep/site/` alt yolunda tarayıcıda 54 kaydın hepsi açıldı: hüküm listeyle aynı, şerit ve "Recording of a real run" her birinde var, giriş alanı 0, başlat/durdur/onay düğmesi 0, istek yalnız 127.0.0.1:8792. GitHub Pages'te DENENMEDİ.
+- 390 pikselde şerit yapışkan değil, kaydırınca görünmüyor; hüküm kutusunda "recording" etiketi kalıyor.
+
+## 3. Gizlilik
+- Çıktının tümü kendi desenlerimle tarandı: `.env` değerleri (düz, URL, base64, ilk 12 ve son 10 karakter) 0; ev yolu, kullanıcı/bilgisayar/gerçek ad 0; e-posta 0; UUID 0; adres ve IP 0; Türkçe metin 0; `docs/`, `.py` 0. Kişi adları sentetik (mira, nora, tester).
+- 32 onaltılık değerler Future AGI iz kimlikleri (21 kayıt bulut, 15 yerel), 64'lükler yanıt özeti. Değerler rastgele kimlik; sayfada anahtar, proje veya hesap kimliği yok. **Hesapsız erişim vermediği DOĞRULANMADI** (dışarıya istek atılmadı); öyle olması TAHMİN.
+- Ekim denemeleri (`problems()`, gerçek ad ve `.env` listesiyle). Yakalanan: ev yolu, `/var/folders`, ad, tam ad, bilgisayar adı, e-posta, UUID, `projects/<sayı>`, `..._id`, `.env` değeri (düz ve URL). Geçen, yukarıdakilere ek: `~/`, `/tmp/`, `%2FUsers%2F`, yalnız ad veya soyad, aksansız tam ad, `%40`'lı e-posta, tiresiz UUID, `gen-lang-client-...`, `.env` değerinin yarısı veya base64'ü, JSON içindeki dış adres, IP, Türkçe metin. Bunların hiçbiri şu anki çıktıda yok; engellemez, ama yayından önce elle bir tarama daha gerekir.
+
+## 4. Canlı arayüz (geçici klasör, tarayıcı)
+- Klavyeyle tablo koşusu (`hzmo`): başladı, 7 adım, Misconfiguration, 20 kapı kopyası, 9,5 sn. Onay kaydedildi, "Nothing was sent". İkinci koşu durduruldu: "Stopped by a person", hüküm ve yanıt yok. Kayıt oynatma ve geri düğmesi çalışıyor. Ajan seçeneği "20 left today" ile kapalı.
+- Kontrast en düşük 5,45 (açılış) ve 5,75 (vakalar). 390 ve 1920 pikselde yatay taşma yok; odak çizgisi görünüyor.
+- `tests/test_ui.py` ve `tests/test_ui_export.py`: 56 geçti. Tam takım koşulmadı.
+- Küçük: bozuk adres (`#%E0%A4%A`) kopyada konsolda yakalanmamış hata veriyor, sayfa boş vaka görünümünde kalıyor.
+
+## 5. Jüri gözüyle 30 saniye (TAHMİN, gerçek kişiyle denenmedi)
+- Anlaşılan: aynı şikâyetin iki ayrı nedeni olabiliyor; kopyalarda güncelleme denenerek ayrılıyor. Yan yana panolar işe yarıyor.
+- Karıştıran: bunu neyin yaptığı (kart içinde "tablo, model yok" yazmıyor); "gate" sözcüğü açıklanmıyor; en güçlü an olan reddedilen çare 1440x900'de ekranın altında kalıyor; ilk ekranda ajan yalnız başarısız görünüyor, yeni vakalardaki sonuç yok.
+
+Bittiğinde benim açtığım sunucu, koşu veya Vikunja kalmadı. `src/trap/`, `tests/test_trap.py`, `runs/trap/` incelenmedi. `build/site` yeniden derlendi.
+
+
+# Yeniden denetim ve "Set the trap yourself": commit edilmemiş ağaç, taban `1161ee7` (26 Aralık 2026, 21.30-21.50 TSİ)
+
+**Sonuç: GEÇTİ.** Önceki üç KALDI maddesi kapandı, tuzak ekranı anlattığını yapıyor. Koşularım geçici klasörde; Gemini çağrısı, yayın, kod değişikliği ve commit yok. Aksi yazılmadıkça ÇALIŞTIRILDI.
+
+## 1. Önceki üç madde
+| Madde | Deneme | Sonuç |
+|---|---|---|
+| Anahtar süzgeci | `.env` olmadan `export()`: uydurma `AQ.` anahtarı | reddedildi; değer iletide yok; çıktı klasörü ve eski kopya yok |
+| | `problems()`: `AIza`, `sk-`, `ghp_`, `AKIA`, JWT, PEM, `X-Api-Key`, `secret_key`, yarım veya satıra bölünmüş gerçek anahtar | hepsi yakalandı |
+| Ad süzgeci | `<ad>_x`, `x<ad>1`, bilgisayar adı + `_1` | yakalandı |
+| Reddedilen çare | ekran metni | "In a separate run for A, a model worked alone, without the playbook ... That run ended as Not proven." |
+
+- **Kopyada iz kimliği yok:** 54 kaydın hepsinde boş; ham kayıtlardaki 88 iz kimliğinin 0'ı çıktıda; ekilen gerçek bir iz kimliği derlemeyi durdurdu. Önceki "hesapsız erişim" sorusu böylece kopya için konusuz.
+- **Çıktı yeniden tarandı:** `.env` değeri, ev yolu, ad, e-posta, UUID, adres, IP, Türkçe metin 0. Tuzak koşusu veya sekmesi kopyada yok.
+- Hâlâ geçen biçimler: `~/`, `/tmp/`, `\/` ile yazılmış yol, yalnız ad veya soyad, aksansız tam ad, tiresiz UUID, base64, JSON içindeki dış adres, telefon. Çıktıda hiçbiri yok. README "look through the output before you publish it" diyor; yeterli.
+- **"gate" başlıkta açıklanıyor:** "a code gate (fixed checks, not the model) decides".
+- **1440x900:** reddedilen çarenin metni canlı sayfada ve kopyada ilk ekranda. Altındaki "Both solved by the playbook" paragrafı kaydırma ister.
+- Kopyada 54 kayıt açıldı, hüküm listeyle aynı, istek yalnız 127.0.0.1, bozuk adres konsol hatası vermiyor.
+
+## 2. Tuzak: iki neden, sayfadan canlı
+| Seçim | Sonuç |
+|---|---|
+| hata, sınır 4, 9 ad (Süt al, Ödev 3, null, true ...) | Software bug, Right, 13,4 sn |
+| yanlış ayar, sınır 3, 7 ad (Reifen & Öl, Kunde (alt), undefined ...) | Misconfiguration, Right, 18 sn |
+
+- Koşu boyunca 0,15 sn aralıkla (68 ve 71 örnek) süreç argümanları ve ortamı, `request.json`, `worker.log`, koşu klasöründeki bütün dosyalar, `/api/run` ve `/api/overview` tarandı. Hükümden önce seçim yok. Tek eşleşme "There is exactly one cause" denetim cümlesi: iki nedende de aynı, betiğimin deseni geniş.
+- `reveal.json` ve karşılaştırma ilk kez hükümle aynı örnekte göründü. Vaka adı ikisinde de `case-trap`.
+- Sınama sınırı: iki örnek arasındaki 0,15 sn'den kısa bir görünme yakalanmaz. Kurulumun içeriği (adres, görev adları) adımlarda görünür; ekran bunu söylüyor.
+
+**Kötü sonuçlar.** "Wrong" elle değiştirilmiş kayıtla, "Not proven" gerçek eski kayıtla (`runs/trap/set1/run1/11`), "Not started" yapanın reddedilen koşusuyla, "Stopped" kendi koşumla geçici klasörde gösterildi. Wrong ve Not proven, Right ile aynı yerde ve aynı 24 piksel başlıkta; "The gate accepted a false claim" yazıyor. Dördü de "Earlier traps" listesinde. Gerçek bir yanlış koşu yok, o yüzden canlı görülmedi.
+
+## 3. Hatalı girdi, durdurma, öldürme
+- Sayfadan 9, API'den 12 bozuk girdi: hepsi düz cümleyle 400, yabancı kaynak 403, koşu klasörü oluşmadı. HTML'li ad reddediliyor, hata metni düz yazı olarak görünüyor.
+- 6 eşzamanlı başlatma: 1 koşu, 5 ret. Sayfada çift tıklama ve gönderme: 1 koşu.
+- 8 kez durdurma: 0,8 sn'de süreç 0, hüküm ve karşılaştırma yok. Koşu sırasında yenileme: aynı koşu, durdurma düğmesi yerinde, form varsayılana döndü (seçim görünmüyor).
+- **Sunucuya SIGKILL, tuzak koşusunun 1,5., 5. ve 8. saniyesinde:** koşu `worker.py` altında sürüyor; yeni sunucu onu buluyor, ikinci başlatmayı reddediyor. İkisi kendiliğinden doğru hükümle bitti, biri yeni sunucudan durduruldu. Sonunda artık süreç 0; bana ait geçici klasör kalmadı.
+- SIGTERM: kopya kalmadı, "the server of the page was closed".
+- `worker.py` ile motorun birlikte öldürülmesi yeniden denenmedi; bilinen sınır sürüyor.
+
+## 4. Metin (`docs/denetim/tuzak.md` ile, OKUNDU)
+- Adres farkı ve neden yalnız kayıtlı süzgeçte oluştuğu yazıyor; "4 of 4" `runs/audit_trap/swap.log` ile uyuşuyor. "Kör" veya "ayarı düzeltti" yok; yanlış ayarda "It changes no setting" yazıyor. Modelsiz playbook, yeni tür neden bulduğunu göstermez, sonuçlara katılmaz: hepsi ekranda. Tuzaklar vaka kayıtlarına karışmıyor.
+
+## 5. Klavye, kontrast, 390 piksel
+Tuzak formu yalnız klavyeyle dolaşılıyor, odak çizgisi görünüyor. En düşük kontrast 5,45. 390 pikselde yatay taşma yok (açılış, form, wrong, not proven, stopped).
+
+## 6. README
+`-m ui`, `--port 8791`, `-m ui.export`, `http.server 8792`, `-m trap` (borudan JSON ile) ve üç test dosyası yazıldığı gibi çalıştı; testler 133 geçti. Düğme ve sekme adları ekranla aynı. `-m trap`'in uçbirimde soru soran hâli DENENMEDİ. Kurulum adımları yeniden koşulmadı.
+
+## Engellemeyen notlar
+1. "It is saved and compared only after the verdict" durdurulan koşuda tam doğru değil: seçim durdurmadan sonra da `reveal.json` dosyasına yazılıyor, sayfa göstermiyor.
+2. `reveal.json` tek adımda yazılmıyor (OKUNDU, `src/trap/run.py`). Sayfa tam o anda okursa bir istek hata verebilir; sayfa 2 sn sonra yeniden dener. Görülmedi.
+3. Reddedilen başlatma ham tarama iletisini gösteriyor; dürüst ama jüriye anlaşılmaz. `runs/ui/live/ui-20261226T182727Z-case-trap/` gönderilirse jüri listesinde "Not started" olarak görünür.
+4. 1440x900'de başlatma düğmesi ve adres notu kaydırma ister.
+
+**Doğrulanmayan:** tam takım denetim biterken sürüyordu (c bölümü 571 geçti, a ve b bitmedi); GitHub Pages; gerçek kişiyle anlaşılırlık. Açtığım sunucu, koşu ve kopya kalmadı.

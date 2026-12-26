@@ -1,0 +1,23 @@
+0 b'' exit 2 folder False | The input is not one line of JSON. 
+1 b'not json' exit 2 folder False | The input is not one line of JSON. 
+2 b'[]' exit 2 folder False | Give exactly three things: cause, limit and tasks. 
+3 b'null' exit 2 folder False | Give exactly three things: cause, limit and tasks. 
+4 b'{"cause":"bug"}' exit 2 folder False | Give exactly three things: cause, limit and tasks. 
+5 b'{"cause":"BUG","limit":2,"tasks":["a","b","c","d","e"]}' exit 2 folder False | The cause must be one of: bug, setting. 
+6 b'{"cause":"bug","limit":-1,"tasks":["a","b","c"]}' exit 2 folder False | The limit must be a whole number from 1 to 5. 
+7 b'{"cause":"bug","limit":1e0,"tasks":["a","b","c"]}' exit 2 folder False | The limit must be a whole number from 1 to 5. 
+8 b'{"cause":"bug","limit":NaN,"tasks":["a","b","c"]}' exit 2 folder False | The limit must be a whole number from 1 to 5. 
+9 b'{"cause":"bug","limit":1,"tasks":["a","b","c;rm -rf"]}' exit 2 folder False | Task 3: not allowed: ; (use letters, digits, spaces and -.,'()&?!:). 
+10 b'{"cause":"bug","limit":1,"tasks":["a","b","../../x"]}' exit 2 folder False | Task 3: not allowed: / (use letters, digits, spaces and -.,'()&?!:). 
+11 b'{"cause":"bug","limit":1,"tasks":["a","b","\\u0000"]}' exit 2 folder False | Task 3: not allowed: U+0000 (use letters, digits, spaces and -.,'()&?!:). 
+12 b'{"cause":"bug","limit":1,"tasks":["a","b","\\ud800"]}' exit 2 folder False | Task 3: not allowed: U+D800 (use letters, digits, spaces and -.,'()&?!:). 
+13 b'{"cause":"bug","limit":1,"tasks":["a","b","c\\u200bd"]}' exit 2 folder False | Task 3: not allowed: U+200B (use letters, digits, spaces and -.,'()&?!:). 
+14 b'{"cause":"bug","limit":1,"tasks":["a","ss","\\u00df"]}' exit 2 folder False | Two tasks have the same name. 
+15 b'{"cause":"bug","limit":1,"tasks":["a","b","MISCONFIGURATION"]}' exit 2 folder False | Task 3: please choose other words; this could give a hint (verdict word: MISCONFIGURATION). 
+16 b'{"cause":"bug","limit":1,"tasks":["a","b",null]}' exit 2 folder False | The tasks must be a list of names. 
+17 b'{"cause":{"a":1},"limit":[1],"tasks":{}}' exit 2 folder False | The limit must be a whole number from 1 to 5. / The tasks must be a list of names. 
+18 b'{"cause":"bug","cause":"setting","limit":9,"tasks":["a","b","c"]}' exit 2 folder False | The limit must be a whole number from 1 to 5. 
+19 b'{"cause":"bug","limit":1,"tasks":["a","b","xxxxxxxxxxxxxxxxxxxxxxxxxxx' exit 2 folder False | Task 3: a name needs 1 to 40 characters, not 5000. 
+20 b'\xff\xfe{}' exit 2 folder False | The input is not one line of JSON. 
+21 b'[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[' exit 1 folder False |                ^^^^^^^^^^^^^^^^^^^^^^ / RecursionError: maximum recursion depth exceeded while decoding a JSON array from a unicode string TRACEBACK
+22 b'{"cause":"bug","limit":99999999999999999999999999999999999999999999999' exit 2 folder False | The input is not one line of JSON. 

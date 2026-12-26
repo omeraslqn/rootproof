@@ -7,6 +7,9 @@ in the run's folder, so asking twice changes nothing, and a new server can ask a
 engine then gets exactly one SIGINT and some time to record its end. However it ends, the
 whole group is killed and waited for before the outcome is written to worker.json. If this
 process is killed itself, the engine notices it and ends the group (see `engine.py`).
+
+With --pass-line, the first line of standard input is handed on to the engine. It is input
+of a person that must not be in an argument list, a file or a log.
 """
 
 from __future__ import annotations
@@ -49,11 +52,17 @@ def end_group(group: int) -> None:
         time.sleep(0.02)
 
 
-def supervise(command: list[str], out: Path) -> dict:
+def supervise(command: list[str], out: Path, line: bytes = b"") -> dict:
     private = tempfile.mkdtemp(prefix="app-")  # all data of the copies
     engine = subprocess.Popen(command, stdin=subprocess.PIPE, process_group=0,
                               env={**os.environ, "TMPDIR": private})
     try:
+        if line:
+            try:
+                engine.stdin.write(line)
+                engine.stdin.flush()  # but not closed: see `end_with_the_worker`
+            except BrokenPipeError:  # it has ended already; told below
+                pass
         force_at = None
         while engine.poll() is None and (force_at is None or time.monotonic() < force_at):
             if force_at is None and (out / "stop.json").exists():
@@ -82,15 +91,17 @@ def supervise(command: list[str], out: Path) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(prog="ui.worker")
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--pass-line", action="store_true")
     parser.add_argument("command", nargs="+")
     args = parser.parse_args()
+    line = sys.stdin.buffer.readline() if args.pass_line else b""
     for number in (signal.SIGINT, signal.SIGTERM):
         signal.signal(number, lambda *_: ask_to_stop(args.out, "signal"))
     with open(args.out.parent.parent / "worker.lock", "a") as lock:
         for _ in range(20):
             try:
                 fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                outcome = supervise(args.command, args.out)
+                outcome = supervise(args.command, args.out, line)
                 break
             except BlockingIOError:
                 time.sleep(0.1)

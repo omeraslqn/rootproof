@@ -5,23 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RootProof</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="/style.css">
-<script src="/app.js" defer></script>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
 </head>
 <body>
 <header>
   <h1>RootProof</h1>
-  <p>Is it a software bug, a wrong setting, or both? Experiments on throwaway copies answer; a code gate decides.</p>
-  <p id="quota" class="quota"></p>
+  <p>Software bug, wrong setting, or both? Experiments on throwaway copies show it; a code gate (fixed checks, not the model) decides.</p>
+  <nav id="views" aria-label="Pages">
+    <a href="#" data-view="opening">One complaint, two causes</a>
+    <a href="#cases" data-view="cases">All cases</a>
+    <!-- live only -->
+    <a href="#trap" data-view="trap">Set the trap yourself</a>
+    <!-- end live only -->
+  </nav>
 </header>
-<ol id="path" aria-label="The whole run in short" hidden></ol>
-<main>
+<main id="opening" tabindex="-1" hidden></main>
+<!-- "All cases" and "Set the trap yourself" share this: only the panel on the left differs. -->
+<main id="cases" tabindex="-1" hidden>
+  <ol id="path" aria-label="The whole run in short" hidden></ol>
   <section id="case-panel" aria-labelledby="case-title">
     <h2 id="case-title">1. The complaint</h2>
     <label for="case">Case</label>
     <select id="case"></select>
     <blockquote id="complaint"></blockquote>
     <div id="facts"></div>
+    <details><summary>Details</summary><p id="code" class="note"></p><p id="quota" class="note"></p></details>
+    <!-- live only -->
     <form id="start-form">
       <fieldset>
         <legend>Investigate on this computer</legend>
@@ -31,11 +41,11 @@
           <span>Playbook only<small>Fixed experiments, no model</small></span></label>
       </fieldset>
       <button id="start" class="primary">Investigate</button>
-      <button id="stop" type="button" hidden>Stop this run</button>
-      <p id="start-note" class="note" role="status"></p>
     </form>
+    <!-- end live only -->
+    <p id="start-note" class="note" role="status"></p>
     <form id="replay-form">
-      <label for="recording">Or replay a recorded run of this case</label>
+      <label for="recording">Replay a recorded run of this case</label>
       <select id="recording"></select>
       <p id="recording-note" class="note"></p>
       <button id="replay">Replay recording</button>
@@ -43,10 +53,41 @@
     <p class="note">Cases are prepared: each one has its own hand-written measurement, so a free-text complaint cannot be run yet. All data is synthetic.</p>
   </section>
 
+  <!-- live only -->
+  <section id="trap-panel" aria-labelledby="trap-title" hidden>
+    <h2 id="trap-title">1. Set the trap</h2>
+    <p>You hide the cause, the playbook looks for it. No model takes part. The customer always says the same:</p>
+    <blockquote id="trap-complaint"></blockquote>
+    <form id="trap-form" novalidate>
+      <fieldset>
+        <legend>What is really wrong?</legend>
+        <label class="choice"><input type="radio" name="cause" value="bug" checked>
+          <span>A software bug<small>The installed version counts the tasks wrongly</small></span></label>
+        <label class="choice"><input type="radio" name="cause" value="setting">
+          <span>A wrong setting<small>Finished tasks stay in the column, out of sight</small></span></label>
+      </fieldset>
+      <label for="trap-limit">Task limit of the column</label>
+      <select id="trap-limit" aria-describedby="trap-help"></select>
+      <label for="trap-tasks">Task names, one per line</label>
+      <textarea id="trap-tasks" rows="7" spellcheck="false" aria-describedby="trap-help"></textarea>
+      <p id="trap-help" class="note"></p>
+      <button id="trap-start" class="primary">Set the trap and investigate</button>
+      <p id="trap-problem" class="note problem" role="alert"></p>
+    </form>
+    <p class="note"><span id="trap-note"></span></p>
+    <p id="trap-address" class="note"></p>
+    <p class="note">Your choice is not given to the investigation. It is saved and compared only after the verdict. Every run is saved, and none is added to the test results.</p>
+    <details id="trap-runs"><summary></summary><ul class="plain-list"></ul></details>
+  </section>
+  <!-- end live only -->
+
   <section id="steps-panel" aria-labelledby="steps-title">
     <h2 id="steps-title">2. The investigation</h2>
     <div id="banner" class="banner" hidden></div>
     <p id="state" class="state" role="status">Nothing has run yet.</p>
+    <!-- live only -->
+    <button id="stop" type="button" hidden>Stop this run</button>
+    <!-- end live only -->
     <p id="now" class="now" hidden></p>
     <div id="scroller" tabindex="0" role="region" aria-label="Steps of the investigation">
       <ol id="steps"></ol>
