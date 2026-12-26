@@ -36,7 +36,7 @@
       "result": {
         "trace": {
           "id": "6aac3966-beb2-4485-9109-679f52cf2a4f",
-          "project": "<masked-project-id>",
+          "project": "[project]",
           "project_version": null,
           "name": "smoke-run",
           "metadata": {},
@@ -51,7 +51,7 @@
           {
             "observation_span": {
               "id": "efd6627f59614472",
-              "project": "<masked-project-id>",
+              "project": "[project]",
               "project_version": null,
               "trace": "6aac3966-beb2-4485-9109-679f52cf2a4f",
               "parent_span_id": null,
@@ -94,7 +94,7 @@
               {
                 "observation_span": {
                   "id": "11583341b1364d7f",
-                  "project": "<masked-project-id>",
+                  "project": "[project]",
                   "project_version": null,
                   "trace": "6aac3966-beb2-4485-9109-679f52cf2a4f",
                   "parent_span_id": "efd6627f59614472",
@@ -173,7 +173,7 @@
               {
                 "observation_span": {
                   "id": "276411ee440f4237",
-                  "project": "<masked-project-id>",
+                  "project": "[project]",
                   "project_version": null,
                   "trace": "6aac3966-beb2-4485-9109-679f52cf2a4f",
                   "parent_span_id": "efd6627f59614472",
@@ -231,7 +231,7 @@
               {
                 "observation_span": {
                   "id": "511c521c5ae54872",
-                  "project": "<masked-project-id>",
+                  "project": "[project]",
                   "project_version": null,
                   "trace": "6aac3966-beb2-4485-9109-679f52cf2a4f",
                   "parent_span_id": "efd6627f59614472",

@@ -18,6 +18,9 @@ Made by `scripts/push_scores.py`. Annotation Scores with source `api`: our code 
   platform account (annotator, organization, project, queue, queue item) were replaced with neutral
   text such as `[annotator]`, by `mask_ids.py`, which checked that nothing else changed. The script now
   does this on saving. The commit bf2772c still holds the original values.
+  It is not the only one with an account identifier: another cloud project id stood in
+  `runs/stage0/smoke_trace_20261224T140154Z.json` in 37 commits before it was masked there too
+  (`runs/stage0/mask_ids.py`).
 - Version 1 of the measures. Its text for `evidence_complete` says "model calls" while the code counts
   HTTP requests; the same text stands in the label on the platform. The measure that matters is the
   request, because a missing failed attempt would be missing evidence too; version 2 says so.

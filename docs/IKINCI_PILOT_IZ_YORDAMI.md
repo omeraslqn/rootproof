@@ -30,6 +30,9 @@ Hiçbiri "izle bulundu" sayılamaz; aynı nedenin başka bir dünyada görülmes
 - B1. Yankı: denetim, eylemin kendi yazdığı alanı okur; "yok" yanıtı doğru açıklamayı çürütür (k4 case-qvte). Düzeltildi; düzeltmenin gerçek modelle etkisi bilinmiyor.
 - B2. Şikâyeti değil, normal bir durumu tarif eden zayıf denetim (k4 case-qvte; k4 case-hzmo'da yalnız sınır = 2 ve sayı = 2). Uyarıya rağmen denetimin değiştirilmemesi de buna girer.
 - B3. Belirtiyle ilgisiz bir etki zayıf denetimi kanıtlı saydırabilir. Başka adla okunan sunucu ayarında yankı tanınmaz. Kanıtlı ama yanlış denetimin çürüttüğü açıklamayı yankı açamaz.
+- B3a. Yankı kuralı, alanı **göndermeyip** sunucuya sıfırlatan eylemi yankı saymaz (başka türde yazılmış değer, silme ve ekleme de böyle); doğru açıklama yine REFUTED olabilir.
+- B3b. Zayıf denetim veya yankı yanlış açıklamaya SUPPORTED verebilir. SUPPORTED, denetimin belirtiyi izlediğini göstermez; pilotta kapı reddetti.
+- B3c. Nadir kalıcı kilit: kanıtlı ama yanlış denetim çareyi çürüttüyse ve şikâyet yazılan alanın kendisiyse, o alanı okuyan denetim çareyi yeniden açamaz.
 - B4. Yanlış tahmin yazılırsa doğru açıklama o denetimle çürür.
 - B5. Dokunulmamış kopyada zaten "yok" diyen sorgu değişkeninin sonuçları, kardeşi "var" dediyse sayılır.
 - B6. Vaka yalnız sayfanın GET çağrılarını gösterir; reddedilen yazma işlemi denenmeden belirti görülmeyebilir.
