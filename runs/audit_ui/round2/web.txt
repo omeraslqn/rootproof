@@ -1,0 +1,16 @@
+GET failed: TypeError: 'NoneType' object is not subscriptable
+GET failed: JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+bound ('127.0.0.1', 53529)
+start [403, 403, 403, 403, 403, 403, 403] 415
+stop [403, 403, 403, 403, 403, 403, 403] 415
+approve [403, 403, 403, 403, 403, 403, 403] 415
+stop.json after foreign stops: False
+GET [404, 404, 404, 404, 404, 404] foreign host 403
+bad start (400, '{"error": "Unknown case or mode."}')
+bad start (400, '{"error": "Unknown case or mode."}')
+bad start (400, '{"error": "Unknown case or mode."}')
+bad start (400, '{"error": "Unknown case or mode."}')
+double start (409, '{"error": "Another run is still going. Only one runs at a time."}')
+overview while a run starts just now: (500, '{"error": "Something went wrong on the server. See its terminal."}')
+stopped 200
+empty request.json: (500, '{"error": "Something went wrong on the server. See its terminal."}')

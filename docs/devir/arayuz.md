@@ -67,5 +67,5 @@ Durdurma tarayıcıda da denendi: `runs/ui/live/ui-20261226T131138Z-case-dmfo/`.
 2. Ajanlı canlı koşu yeni tasarımla gerçek modelle denenmedi (kota).
 3. İz için bağlantı yok, yalnız kimlik ve durum var; pano adresinin biçimi doğrulanmadı.
 4. Yabancı süreçlere dokunulmadığı bir deneme kopyasıyla görüldü (kayıt tutulmadı). Onayda ad doğrulanmaz, "geri çevir" düğmesi yok.
-5. `worker.py` ile motor aynı anda SIGKILL alırsa kopyaları kapatacak kimse kalmaz; denenmedi.
+5. `worker.py` ile motor aynı anda SIGKILL alırsa kopyaları kapatacak kimse kalmaz; denetçi denedi: 2 denemenin 2'sinde kopya açık kaldı (docs/denetim/arayuz.md), bilinen sınır.
 6. 3. turun bağımsız denetimi yapılmadı.

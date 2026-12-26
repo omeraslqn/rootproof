@@ -72,3 +72,45 @@ Bulgu 6. Kayıtlar: `runs/audit_ui/tests/`. Bölümler: c 571 geçti; a 321 geç
 - Depoda: `runs/audit_ui/` ve bu dosya. Commit yok.
 - Geçici klasörde (`/private/tmp/claude-501/s/649716099013/scratchpad/denet_ui/`): `home` ve `home2` altındaki koşular, `home/approvals.jsonl` içinde 2 deneme onayı. `runs/ui/live` ve `runs/ui/approvals.jsonl` değişmedi.
 - 2551 ve 2574'e dokunulmadı; başka kopya kalmadı.
+
+---
+
+# Yeniden denetim: commit `7fe4cca` (26 Aralık 2026, 16.30-16.50 TSİ)
+
+**Sonuç: GEÇTİ.** Altı engelleyen bulgu kapandı, eski davranış bozulmadı. Kendi betiklerimle, yapanın testlerinden ayrı denendi: `runs/audit_ui/round2/`. Gemini ve Future AGI çağrısı yok, kod değişmedi, commit yok. Aksi yazılmadıkça ÇALIŞTIRILDI.
+
+## 1. Altı bulgu
+| Bulgu | Deneme | Sonuç |
+|---|---|---|
+| 1 Durdurulan koşu | API ve tarayıcı | "Stopped by a person. The run was not finished...". Teknik arıza denmiyor |
+| 2 Ajandan önce durma | Playbook sonucu yazılır yazılmaz durdurma, 3 kez; ikisinde ajan klasörü hiç açılmadı | hüküm ve yanıt yok, onay 409 |
+| 3 Tekrarlı durdurma | 36 koşu, 0-9,4 sn arası, 1-3 iş parçacığı, her biri 1-25 istek (`stops.txt`) | 32'si durdu, 4'ü durdurmadan önce bitmişti; artık süreç ve klasör 0 |
+| 4 Yanıt sürerken durdurma | 1., 2., 3. ve 4. model çağrısında, ayrıca hizmet kapalıyken | "The model call was interrupted", artık yok |
+| 5 İz sunucusu | kapalı, kabul eden, yarısını kabul eden | 9 parçadan 0, 9 ve 4 kabul; metin üçünü ayırıyor (metin OKUNDU, `app.js`) |
+| 6 Tam takım | yapanın günlüğü okundu; `test_ui.py` ve `test_reply.py` yalıtılmış yeniden koşuldu | günlük 571+321+144 = 1036 geçti, kalan yok; benim koşum 62 geçti |
+
+- `stops.txt` ilk 17 satırda "LEFT" yazar. Hepsi aynı süreç (14746): benim kabuğum. Süzgecim komut satırındaki metne takıldı; Vikunja değil.
+- HTTP 429, 1. ve 3. çağrıda: "The free model requests ran out in the middle of the run", hüküm ve onay yok. HTTP 400: ayrı cümle, anahtar "[REDACTED]".
+- Yapanın tam test günlüğü commit'ten önce, değişmiş ağaçta alındı. O ağacın bu commit'le aynı olduğu günlükten doğrulanamıyor; etkilenen iki dosyayı bu yüzden commit'te yeniden koştum.
+
+## 2. Yeni bozulma
+- 54 kaydın hepsi yeniden sayıldı: ham kayıtla gerçek fark 0 (`check.txt`; 3 satır, birinci turdaki betik farkının aynısı). Birinci turla karşılaştırınca kayıtlarda değişen tek metin, kaldırılan "The customer did nothing wrong".
+- Güvenlik (`web.txt`): 127.0.0.1; start, stop ve approve için 7'şer yabancı Host/Origin 403, düz metin 415. Yabancı durdurma isteği `stop.json` oluşturmadı. 6 yol denemesi 404. Vaka adıyla komut veya seçenek eklenemedi (400).
+- README'nin değişen satırı doğru: sayılar aynı, başlatma komutu çalışıyor.
+
+## 3. `engine.py`
+- `src/ui` dışında `dondurma-2`'den tek fark `runner/reply.py`. O dosyanın eski hâliyle hesaplanan motor özeti, Aşama B'nin donmuş özetiyle aynı (`d0741a2f...`).
+- Aynı `run_batch`, politika, kapı ve kota günlüğü kullanılıyor. Tek fark: kapı aynı anda 3 yerine 2 kopya çalıştırır.
+- Karşılaştırma (`same_engine.txt`): arayüzden biten koşular; hüküm, sayaçlar, istek sınırı, kopya sayısı, kapı denetimleri ve deneme türleri bakımından Aşama B kaydıyla karşılaştırıldı (playbook `dmfo`; ajan `wmgo_r3`, aynı model yanıtlarıyla).
+- Kota: her ajanlı koşu 30 istek ayırıyor ve sayaç ortak sınıftan geliyor. Denemelerim geçici günlük kullandı; gerçek günlük değişmedi.
+
+## 4. Bildirilen sınır
+`worker.py` ve motor aynı anda SIGKILL alırsa kopya **gerçekten kalıyor**: 2 denemenin 2'sinde (2 ve 1 kopya, `kills.txt`). Kendi artıklarımı kapattım. Yalnız biri öldürülünce kopya kalmıyor. Sayfadan bu duruma gelinemez, kopyalar yalnız 127.0.0.1'de ve sentetik veriyle. **Yazılı kaldığı sürece kabul edilebilir.** `docs/devir/arayuz.md` "denenmedi" diyor; artık "denendi, kalıyor" yazılmalı.
+
+## Engellemeyen notlar
+- `worker.py` SIGKILL alınca geçici `app-*` klasörü kalıyor (süreç kalmıyor).
+- Yarım yazılmış boş bir `request.json` bütün sayfayı 500 yapıyor (`src/ui/server.py`, `overview`). Elle kuruldu; klasör silinince düzeliyor. Tam o anda başlayan bir koşu da tek istekte 500 verebilir, sonraki istek düzelir.
+- 390 genişlikte başlatınca sayfa adımlara ancak kısmen kayıyor, çünkü altta henüz içerik yok.
+- Ajanlı koşu yeni düzenle gerçek modelle denenmedi (kota).
+
+Bittiğinde açık Vikunja, motor veya worker süreci yok.

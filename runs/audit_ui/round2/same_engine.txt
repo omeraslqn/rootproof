@@ -1,0 +1,2 @@
+playbook dmfo | UI runs 4 | differing fields [[], [], [], []] | cap 0 copies 20
+agent wmgo r3, same model answers | UI runs 3 | differing fields [[], [], []] | cap 25 copies 17

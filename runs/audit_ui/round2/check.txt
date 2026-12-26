@@ -1,0 +1,5 @@
+{'verdict': 54, 'reply': 54, 'seconds': 54, 'model_calls': 54, 'tokens': 54, 'experiment steps': 54, 'experiment status': 418, 'experiments': 54, 'gate copies': 54, 'gate rounds': 54, 'order': 108, 'trace': 36, 'n checks': 33, 'column Untouched': 33, 'column Rival fix': 20, 'column Updated only': 33, 'column Restarted only': 33, 'no trace': 18, 'column With the fix': 17}
+MISMATCH {'column Rival fix': 2, 'column With the fix': 1}
+('stageB.k4_case-qhtc_r2_20261226T112913725643Z', 'column Rival fix', (3, 3, 0, 3), (6, 6, 0, 6))
+('stage4.k4_case-rbyo_r1_20261223T190500136370Z', 'column Rival fix', (3, 3, 0, 3), (6, 6, 0, 6))
+('stage4.k4_case-wkdu_r3_20261223T200416804531Z', 'column With the fix', (3, 0, 3, 3), (6, 3, 3, 6))

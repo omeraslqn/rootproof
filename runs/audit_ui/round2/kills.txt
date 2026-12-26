@@ -1,0 +1,10 @@
+== TERM worker gate at once 0 [] after 2 s [] 409 ('stopped', 'Stopped', 'Stopped from outside the page. The run was not finished, so there is no verdict and no reply.', None)
+== INT worker at once 0 [] after 2 s [] 409 ('stopped', 'Stopped', 'Stopped from outside the page. The run was not finished, so there is no verdict and no reply.', None)
+== KILL worker gate at once 0 ['/var/folders/xx/user/T/app-hr7nace4'] after 2 s [] 409 ('failed', 'No result', 'The run broke off for a technical reason. This says nothing about the complaint.', 'The run left no outcome. Its log is in its folder.')
+== KILL worker at once 0 ['/var/folders/xx/user/T/app-_wx7gzey'] after 2 s [] 409 ('failed', 'No result', 'The run broke off for a technical reason. This says nothing about the complaint.', 'The run left no outcome. Its log is in its folder.')
+== KILL engine at once 0 [] after 2 s [] 409 ('failed', 'No result', 'The run broke off for a technical reason. This says nothing about the complaint.', 'The engine ended without an outcome (exit -9).')
+== KILL both at once 2 ['/var/folders/xx/user/T/app-e03ys1p6'] after 2 s [('16539', '1', '/Users/user/devpost/vendor/vikunja-2.3.0/vikunja-v2.3.0-darwin-10.15-arm64 web'), ('16540', '1', '/Users/user/devpost/vendor/vikunja-2.4.0/vikunja-v2.4.0-darwin-10.15-arm64 web')] 409 ('failed', 'No result', 'The run broke off for a technical reason. This says nothing about the complaint.', 'The run left no outcome. Its log is in its folder.')
+   auditor ends own leftover 16539
+   auditor ends own leftover 16540
+== KILL both at once 1 ['/var/folders/xx/user/T/app-s2t6ip66'] after 2 s [('16564', '1', '/Users/user/devpost/vendor/vikunja-2.3.0/vikunja-v2.3.0-darwin-10.15-arm64 web')] 409 ('failed', 'No result', 'The run broke off for a technical reason. This says nothing about the complaint.', 'The run left no outcome. Its log is in its folder.')
+   auditor ends own leftover 16564
