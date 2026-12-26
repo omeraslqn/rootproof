@@ -1,0 +1,49 @@
+{
+ "run": "main/k3b_case-hudp_r1_20261226T110336823767Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "NOT_PROVEN",
+ "decided_by": "arm",
+ "own_action_failed": false,
+ "arm_failure": null,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 0,
+  "proposals": 2,
+  "reads": 0,
+  "failed_measurements": 0,
+  "turned_back": 0,
+  "unjudged_proposals": 0,
+  "form_repairs": 0
+ },
+ "llm": {
+  "cap": 6,
+  "model_calls": 2,
+  "http_requests": 2,
+  "calls": 2,
+  "http_attempts": 2,
+  "input": 19898,
+  "output": 636,
+  "thinking": 8529,
+  "total": 29063,
+  "waited_s": 0.0,
+  "cap_reached": false
+ },
+ "gate_copies": 14,
+ "trace": {
+  "target": "cloud",
+  "trace_id": "0d25f3e2e3aa495c90c64e3062f3d191",
+  "spans": [
+   "k3b_case-hudp_r1_20261226T110336823767Z",
+   "llm-01",
+   "tool-propose_verdict",
+   "llm-02",
+   "tool-propose_verdict"
+  ],
+  "sending_s": 0.28
+ },
+ "seed_sha256_after": "19c2cf689574f92da8c8e45401cd89e411c1a34feec69d78ddf68260701facb2",
+ "leaks": [],
+ "seconds": 23.67,
+ "reply": "About your report: \"When I tick off my weekly task, it ends up in the wrong column.\"\n\nWe looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not help. Nothing was changed in your installation. A person will look at it next.\n"
+}

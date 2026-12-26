@@ -1,0 +1,49 @@
+{
+ "run": "main/k3b_case-ysoa_r1_20261226T111052828421Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "NOT_PROVEN",
+ "decided_by": "arm",
+ "own_action_failed": false,
+ "arm_failure": null,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 0,
+  "proposals": 2,
+  "reads": 0,
+  "failed_measurements": 0,
+  "turned_back": 0,
+  "unjudged_proposals": 0,
+  "form_repairs": 0
+ },
+ "llm": {
+  "cap": 6,
+  "model_calls": 2,
+  "http_requests": 2,
+  "calls": 2,
+  "http_attempts": 2,
+  "input": 19800,
+  "output": 1111,
+  "thinking": 7552,
+  "total": 28463,
+  "waited_s": 0.0,
+  "cap_reached": false
+ },
+ "gate_copies": 19,
+ "trace": {
+  "target": "cloud",
+  "trace_id": "9c4f10db926d4a51bbb76d92b8c9421f",
+  "spans": [
+   "k3b_case-ysoa_r1_20261226T111052828421Z",
+   "llm-01",
+   "tool-propose_verdict",
+   "llm-02",
+   "tool-propose_verdict"
+  ],
+  "sending_s": 0.25
+ },
+ "seed_sha256_after": "ff4c7d9bac25eef4f1de46132a38d3861d3ec0ece630801222032a325a6d5450",
+ "leaks": [],
+ "seconds": 24.77,
+ "reply": "About your report: \"When I tick off my weekly task, it ends up in the wrong column.\"\n\nWe looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not help. Nothing was changed in your installation. A person will look at it next.\n"
+}

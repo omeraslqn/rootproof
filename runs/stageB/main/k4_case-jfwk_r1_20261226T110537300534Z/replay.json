@@ -1,0 +1,32 @@
+{
+ "case_id": "case-jfwk",
+ "installed_version": "2.3.0",
+ "clock": "2027-01-31T15:00:00Z",
+ "status": "completed",
+ "verdict": "NOT_PROVEN",
+ "proposal": {
+  "verdict": "NOT_PROVEN",
+  "hypotheses": [
+   {
+    "id": "h_np",
+    "statement": "The evidence does not establish software bug or misconfiguration.",
+    "implies": "NOT_PROVEN",
+    "remedy": {
+     "actions": [
+      {
+       "kind": "VERSION",
+       "call": null,
+       "name": null,
+       "value": "2.3.0"
+      }
+     ]
+    },
+    "replaces": null
+   }
+  ],
+  "chosen_id": "h_np",
+  "rival_id": null,
+  "symptom_check": null
+ },
+ "expected": []
+}

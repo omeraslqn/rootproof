@@ -1,0 +1,55 @@
+slot 1 of 24: finished
+slot 2 of 24: infrastructure error
+slot 3 of 24: finished
+slot 4 of 24: finished
+slot 5 of 24: finished
+slot 6 of 24: finished
+slot 7 of 24: finished
+slot 8 of 24: finished
+slot 9 of 24: finished
+slot 10 of 24: finished
+slot 11 of 24: finished
+slot 12 of 24: finished
+slot 13 of 24: finished
+slot 14 of 24: finished
+slot 15 of 24: finished
+slot 16 of 24: finished
+slot 17 of 24: finished
+slot 18 of 24: finished
+slot 19 of 24: finished
+slot 20 of 24: finished
+slot 21 of 24: finished
+slot 22 of 24: finished
+slot 23 of 24: finished
+slot 24 of 24: finished
+1 runs without a result
+  slot 2 of 24: infrastructure error; repeat it with --retry-failed
+0 traces not confirmed; look again with `runner traces`
+HTTP requests to the model today: 216
+slot 1 of 24: skipped, finished
+slot 2 of 24: finished
+slot 3 of 24: skipped, finished
+slot 4 of 24: skipped, finished
+slot 5 of 24: skipped, finished
+slot 6 of 24: skipped, finished
+slot 7 of 24: skipped, finished
+slot 8 of 24: skipped, finished
+slot 9 of 24: skipped, finished
+slot 10 of 24: skipped, finished
+slot 11 of 24: skipped, finished
+slot 12 of 24: skipped, finished
+slot 13 of 24: skipped, finished
+slot 14 of 24: skipped, finished
+slot 15 of 24: skipped, finished
+slot 16 of 24: skipped, finished
+slot 17 of 24: skipped, finished
+slot 18 of 24: skipped, finished
+slot 19 of 24: skipped, finished
+slot 20 of 24: skipped, finished
+slot 21 of 24: skipped, finished
+slot 22 of 24: skipped, finished
+slot 23 of 24: skipped, finished
+slot 24 of 24: skipped, finished
+0 runs without a result
+0 traces not confirmed; look again with `runner traces`
+HTTP requests to the model today: 220

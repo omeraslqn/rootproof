@@ -1,0 +1,190 @@
+{
+ "case_id": "case-hudp",
+ "installed_version": "2.3.0",
+ "clock": "2026-12-16T15:00:00Z",
+ "status": "completed",
+ "verdict": "SOFTWARE_BUG",
+ "proposal": {
+  "verdict": "SOFTWARE_BUG",
+  "hypotheses": [
+   {
+    "id": "h1",
+    "statement": "Version 2.3.0 has a bug where completed recurring tasks move to the done bucket instead of staying in their column",
+    "implies": "SOFTWARE_BUG",
+    "remedy": {
+     "actions": [
+      {
+       "kind": "VERSION",
+       "call": null,
+       "name": null,
+       "value": "2.4.0"
+      }
+     ]
+    },
+    "replaces": null
+   },
+   {
+    "id": "h2",
+    "statement": "View 8 has done_bucket_id set incorrectly causing tasks to move to Done",
+    "implies": "MISCONFIGURATION",
+    "remedy": {
+     "actions": [
+      {
+       "kind": "API",
+       "call": {
+        "method": "POST",
+        "path": "/projects/2/views/8",
+        "body": {
+         "bucket_configuration": null,
+         "filter": null,
+         "done_bucket_id": 0,
+         "id": 8,
+         "title": "Kanban",
+         "position": 400,
+         "default_bucket_id": 0,
+         "bucket_configuration_mode": "manual"
+        }
+       },
+       "name": null,
+       "value": null
+      }
+     ]
+    },
+    "replaces": null
+   }
+  ],
+  "chosen_id": "h1",
+  "rival_id": "h2",
+  "symptom_check": {
+   "description": "Weekly task Water the plants ends up in To-Do column when marked done",
+   "steps": [
+    {
+     "method": "POST",
+     "path": "/tasks/1",
+     "body": {
+      "attachments": null,
+      "identifier": "#1",
+      "repeat_after": 604800,
+      "start_date": "0001-01-01T00:00:00Z",
+      "created": "2026-12-16T14:00:00Z",
+      "hex_color": "",
+      "labels": null,
+      "created_by": {
+       "created": "2026-12-16T14:00:00Z",
+       "username": "nora",
+       "id": 1,
+       "name": "",
+       "updated": "2026-12-16T14:00:00Z"
+      },
+      "done": true,
+      "done_at": "2026-12-16T15:00:00Z",
+      "assignees": null,
+      "position": 65536,
+      "due_date": "2026-12-16T12:00:00Z",
+      "id": 1,
+      "bucket_id": 7,
+      "percent_done": 0,
+      "cover_image_attachment_id": 0,
+      "repeat_mode": 0,
+      "title": "Water the plants",
+      "end_date": "0001-01-01T00:00:00Z",
+      "is_favorite": false,
+      "reactions": null,
+      "updated": "2026-12-16T14:00:00Z",
+      "related_tasks": {},
+      "project_id": 2,
+      "index": 1,
+      "reminders": null,
+      "priority": 0,
+      "description": ""
+     }
+    },
+    {
+     "method": "GET",
+     "path": "/projects/2/views/8/tasks",
+     "body": null
+    }
+   ],
+   "present_when": [
+    {
+     "step": 1,
+     "path": "body.0.tasks.*.title",
+     "op": "contains",
+     "value": "Water the plants"
+    }
+   ]
+  }
+ },
+ "expected": [
+  {
+   "code": "FORM",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "code": "HYPOTHESIS",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "code": "SYMPTOM_BEFORE",
+   "passed": true,
+   "detail": "symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True"
+  },
+  {
+   "code": "RIVAL",
+   "passed": true,
+   "detail": "symptom=False goal=False rule=True healthy=False | symptom=False goal=False rule=True healthy=False | symptom=False goal=False rule=True healthy=False"
+  },
+  {
+   "code": "ACTIONS",
+   "passed": true,
+   "detail": "symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True"
+  },
+  {
+   "code": "GOAL",
+   "passed": true,
+   "detail": "symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True"
+  },
+  {
+   "code": "SYMPTOM_AFTER",
+   "passed": true,
+   "detail": "symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True"
+  },
+  {
+   "code": "HEALTHY",
+   "passed": true,
+   "detail": "symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True"
+  },
+  {
+   "code": "DATA",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "code": "MINIMAL",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "code": "RULE",
+   "passed": true,
+   "detail": "symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True"
+  },
+  {
+   "code": "RESTART_ONLY",
+   "passed": true,
+   "detail": "symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True | symptom=True goal=False rule=True healthy=True"
+  },
+  {
+   "code": "VERSION_ONLY",
+   "passed": true,
+   "detail": "symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True"
+  },
+  {
+   "code": "PARTS",
+   "passed": true,
+   "detail": "1 parts"
+  }
+ ]
+}

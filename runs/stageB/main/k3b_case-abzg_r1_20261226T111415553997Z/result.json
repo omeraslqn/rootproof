@@ -1,0 +1,49 @@
+{
+ "run": "main/k3b_case-abzg_r1_20261226T111415553997Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "NOT_PROVEN",
+ "decided_by": "arm",
+ "own_action_failed": false,
+ "arm_failure": null,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 0,
+  "proposals": 2,
+  "reads": 0,
+  "failed_measurements": 0,
+  "turned_back": 0,
+  "unjudged_proposals": 0,
+  "form_repairs": 0
+ },
+ "llm": {
+  "cap": 6,
+  "model_calls": 2,
+  "http_requests": 4,
+  "calls": 2,
+  "http_attempts": 4,
+  "input": 18506,
+  "output": 479,
+  "thinking": 2943,
+  "total": 21928,
+  "waited_s": 18.86,
+  "cap_reached": false
+ },
+ "gate_copies": 14,
+ "trace": {
+  "target": "cloud",
+  "trace_id": "2e0513ebc2514d9b825e2ee90c3c506d",
+  "spans": [
+   "k3b_case-abzg_r1_20261226T111415553997Z",
+   "llm-01",
+   "tool-propose_verdict",
+   "llm-02",
+   "tool-propose_verdict"
+  ],
+  "sending_s": 0.21
+ },
+ "seed_sha256_after": "ab87c0b9bb895aa6be051d7ab08f643e84bfab5f6d69e41e77a69107c6f275ce",
+ "leaks": [],
+ "seconds": 60.05,
+ "reply": "About your report: \"I tick a task off in Website, but on my All work board it stays in Doing.\"\n\nWe looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not help. Nothing was changed in your installation. A person will look at it next.\n"
+}

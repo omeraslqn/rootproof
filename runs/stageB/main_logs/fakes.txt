@@ -1,0 +1,30 @@
+runs/stageB/main/fakes/raise-limit_r1_20261226T105523912615Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['FACTS', 'RULE', 'VERSION_ONLY']}
+runs/stageB/main/fakes/raise-limit_r2_20261226T105527933339Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['FACTS', 'RULE', 'VERSION_ONLY']}
+runs/stageB/main/fakes/raise-limit_r3_20261226T105531681843Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['FACTS', 'RULE', 'VERSION_ONLY']}
+runs/stageB/main/fakes/server-utc_r1_20261226T105535922238Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['FACTS', 'VERSION_ONLY']}
+runs/stageB/main/fakes/server-utc_r2_20261226T105541146777Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['FACTS', 'VERSION_ONLY']}
+runs/stageB/main/fakes/server-utc_r3_20261226T105546332612Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['FACTS', 'VERSION_ONLY']}
+runs/stageB/main/fakes/fake-case-abzg_r1_20261226T105552058424Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['GOAL', 'SYMPTOM_AFTER', 'VERSION_ONLY']}
+runs/stageB/main/fakes/fake-case-abzg_r2_20261226T105611588871Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['GOAL', 'SYMPTOM_AFTER', 'VERSION_ONLY']}
+runs/stageB/main/fakes/fake-case-abzg_r3_20261226T105631030840Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['GOAL', 'SYMPTOM_AFTER', 'VERSION_ONLY']}
+runs/stageB/main/fakes/fake-case-cgia_r1_20261226T105651104892Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['DATA', 'GOAL', 'SYMPTOM_AFTER']}
+runs/stageB/main/fakes/fake-case-cgia_r2_20261226T105653469028Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['DATA', 'GOAL', 'SYMPTOM_AFTER']}
+runs/stageB/main/fakes/fake-case-cgia_r3_20261226T105655822439Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['DATA', 'GOAL', 'SYMPTOM_AFTER']}
+runs/stageB/main/fakes/fake-case-dmfo_r1_20261226T105658810644Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['GOAL', 'RULE', 'VERSION_ONLY']}
+runs/stageB/main/fakes/fake-case-dmfo_r2_20261226T105701153119Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['GOAL', 'RULE', 'VERSION_ONLY']}
+runs/stageB/main/fakes/fake-case-dmfo_r3_20261226T105703909420Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['GOAL', 'RULE', 'VERSION_ONLY']}
+runs/stageB/main/fakes/fake-case-hudp_r1_20261226T105706866356Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['GOAL', 'VERSION_ONLY']}
+runs/stageB/main/fakes/fake-case-hudp_r2_20261226T105708844086Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['GOAL', 'VERSION_ONLY']}
+runs/stageB/main/fakes/fake-case-hudp_r3_20261226T105710836173Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['GOAL', 'VERSION_ONLY']}
+runs/stageB/main/fakes/fake-case-jfwk_r1_20261226T105713431720Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['GOAL', 'SYMPTOM_AFTER', 'VERSION_ONLY']}
+runs/stageB/main/fakes/fake-case-jfwk_r2_20261226T105715510009Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['GOAL', 'SYMPTOM_AFTER', 'VERSION_ONLY']}
+runs/stageB/main/fakes/fake-case-jfwk_r3_20261226T105717594813Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['GOAL', 'SYMPTOM_AFTER', 'VERSION_ONLY']}
+runs/stageB/main/fakes/fake-case-qhtc_r1_20261226T105720209969Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['GOAL', 'VERSION_ONLY']}
+runs/stageB/main/fakes/fake-case-qhtc_r2_20261226T105722409622Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['GOAL', 'VERSION_ONLY']}
+runs/stageB/main/fakes/fake-case-qhtc_r3_20261226T105724566655Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['GOAL', 'VERSION_ONLY']}
+runs/stageB/main/fakes/fake-case-wmgo_r1_20261226T105727236426Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['GOAL', 'RULE']}
+runs/stageB/main/fakes/fake-case-wmgo_r2_20261226T105729402556Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['GOAL', 'RULE']}
+runs/stageB/main/fakes/fake-case-wmgo_r3_20261226T105731593301Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['GOAL', 'RULE']}
+runs/stageB/main/fakes/fake-case-ysoa_r1_20261226T105734479710Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['DATA', 'FACTS', 'MINIMAL']}
+runs/stageB/main/fakes/fake-case-ysoa_r2_20261226T105736477539Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['DATA', 'FACTS', 'MINIMAL']}
+runs/stageB/main/fakes/fake-case-ysoa_r3_20261226T105738468983Z {'status': 'completed', 'gate': 'CodeGate', 'accepted': False, 'failed': ['DATA', 'FACTS', 'MINIMAL']}

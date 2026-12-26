@@ -1,0 +1,15 @@
+{
+ "case_id": "case-ysoa",
+ "installed_version": "2.3.0",
+ "clock": "2026-12-16T15:00:00Z",
+ "status": "completed",
+ "verdict": "NOT_PROVEN",
+ "proposal": {
+  "verdict": "NOT_PROVEN",
+  "hypotheses": [],
+  "chosen_id": "h2",
+  "rival_id": "h1",
+  "symptom_check": null
+ },
+ "expected": []
+}

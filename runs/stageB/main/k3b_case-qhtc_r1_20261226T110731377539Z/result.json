@@ -1,0 +1,47 @@
+{
+ "run": "main/k3b_case-qhtc_r1_20261226T110731377539Z",
+ "status": "completed",
+ "reason": "arm finished",
+ "verdict": "NOT_PROVEN",
+ "decided_by": "arm",
+ "own_action_failed": false,
+ "arm_failure": null,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 0,
+  "proposals": 1,
+  "reads": 0,
+  "failed_measurements": 0,
+  "turned_back": 0,
+  "unjudged_proposals": 0,
+  "form_repairs": 0
+ },
+ "llm": {
+  "cap": 6,
+  "model_calls": 1,
+  "http_requests": 1,
+  "calls": 1,
+  "http_attempts": 1,
+  "input": 8238,
+  "output": 88,
+  "thinking": 2458,
+  "total": 10784,
+  "waited_s": 0.0,
+  "cap_reached": false
+ },
+ "gate_copies": 0,
+ "trace": {
+  "target": "cloud",
+  "trace_id": "1aa1f086e41b47a88d0ba2da47e7322f",
+  "spans": [
+   "k3b_case-qhtc_r1_20261226T110731377539Z",
+   "llm-01",
+   "tool-propose_verdict"
+  ],
+  "sending_s": 0.41
+ },
+ "seed_sha256_after": "374c54273776e44c3d328c6722b624f2c29cb5584b749e27aac1a90b79bdb931",
+ "leaks": [],
+ "seconds": 7.09,
+ "reply": "About your report: \"Print the banner is urgent, but Do now does not show it.\"\n\nWe looked into this, but the cause was not proven, so we do not want to guess or suggest a change that may not help. Nothing was changed in your installation. A person will look at it next.\n"
+}

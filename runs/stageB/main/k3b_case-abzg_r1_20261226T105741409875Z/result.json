@@ -1,0 +1,53 @@
+{
+ "run": "main/k3b_case-abzg_r1_20261226T105741409875Z",
+ "status": "gate_measurement",
+ "reason": "proposals the gate could not measure: 2",
+ "verdict": null,
+ "decided_by": "arm",
+ "own_action_failed": false,
+ "arm_failure": null,
+ "quota_stopped": false,
+ "counts": {
+  "experiments": 0,
+  "proposals": 0,
+  "reads": 0,
+  "failed_measurements": 0,
+  "turned_back": 0,
+  "unjudged_proposals": 2,
+  "form_repairs": 2
+ },
+ "llm": {
+  "cap": 6,
+  "model_calls": 4,
+  "http_requests": 5,
+  "calls": 4,
+  "http_attempts": 5,
+  "input": 40427,
+  "output": 1328,
+  "thinking": 2447,
+  "total": 44202,
+  "waited_s": 6.38,
+  "cap_reached": false
+ },
+ "gate_copies": 34,
+ "trace": {
+  "target": "cloud",
+  "trace_id": "a4a51740074940c1bdfbe5036cfc6501",
+  "spans": [
+   "k3b_case-abzg_r1_20261226T105741409875Z",
+   "llm-01",
+   "tool-propose_verdict",
+   "llm-02",
+   "tool-propose_verdict",
+   "llm-03",
+   "tool-propose_verdict",
+   "llm-04",
+   "tool-propose_verdict"
+  ],
+  "sending_s": 0.18
+ },
+ "seed_sha256_after": "2ab5d3ad15364c621c9005eb8bf3b44dfb8c557e116c3bf990d7576df901192e",
+ "leaks": [],
+ "seconds": 49.11,
+ "reply": null
+}

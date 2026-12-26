@@ -1,0 +1,15 @@
+{
+ "case_id": "case-cgia",
+ "installed_version": "2.3.0",
+ "clock": "2026-12-16T15:00:00Z",
+ "status": "completed",
+ "verdict": "NOT_PROVEN",
+ "proposal": {
+  "verdict": "NOT_PROVEN",
+  "hypotheses": [],
+  "chosen_id": "h_config_6",
+  "rival_id": "h_bug_2",
+  "symptom_check": null
+ },
+ "expected": []
+}
