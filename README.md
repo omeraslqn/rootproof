@@ -9,7 +9,7 @@ RootProof does this part of issue triage: is it a bug or a setting, before the i
 *Recorded runs on synthetic data. Both cases were solved by the playbook (fixed experiments, no model), which had been written with these two in view. Where the playbook has no proof, an agent takes over.*
 
 **Try it**
-- **In the browser, recordings only:** page address to follow, not published yet.
+- **In the browser, recordings only:** https://omeraslqn.github.io/rootproof/
 - **On your computer, recordings only, no keys:** do step 1 of [Setup](#setup), then run `PYTHONPATH=src .venv/bin/python -m ui` and open http://127.0.0.1:8765.
 - **Live, no keys, Apple silicon Mac:** also do step 2 and open "Set the trap yourself". You hide one of the two causes, choose the limit and the task names, and the playbook investigates without being told your choice.
 
