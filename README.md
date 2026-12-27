@@ -21,9 +21,9 @@ The test application is [Vikunja](https://github.com/go-vikunja/vikunja) 2.3.0 (
 
 **Gate** (`src/gate/`). It repeats a proposal on fresh copies and accepts it only if, among other checks:
 - the symptom is there before the remedy (3 of 3 copies) and gone after it, and the customer's goal works;
-- the rule complained about is still enforced, user data is kept and healthy examples still work;
+- the rule complained about is still enforced, there are no unintended changes to the monitored customer data, and the selected healthy examples still work;
 - the rival remedy was tried, and the restart-only and new-version-only results fit the verdict;
-- for two causes, neither remedy is enough alone and both together are.
+- for two causes, neither correction is enough alone and both together are. This shows that both were needed among the fixes that were tried; it does not prove two independent root causes.
 
 **Five tools** (`src/toolbox/`): `read_state`, `check_symptom`, `try_actions`, `try_version_or_restart`, `propose_verdict`.
 
@@ -71,6 +71,8 @@ How to read this:
 - `TWO_CAUSES` was not tested here.
 - The tools were improved after the first two of three pilots on old worlds, which helped only U. U's proposals are also filled in from its own records, while C writes everything out each time.
 - One run of C was repeated after a failed gate measurement that its own rival remedy had caused. It did not change the result.
+- In 8 of the 54 recorded runs shown on the page (11 experiment cards), the agent's own check contradicts the gate's measurement. The page marks this on each card.
+- **Two gaps found after the test.** An outside audit showed that a text that looks like a time could change unnoticed, and that a field holding the exact text `<absent>` could be mistaken for a missing one. Both are fixed and covered by tests. The stage B results above belong to the tested version, tag `dondurma-2`.
 - The gate is not proven safe in general. A real gap was found and closed the day before this run (`docs/denetim/kapi_genel_bosluk.md`).
 
 Raw records: `runs/stageB/main/`. Independent recount: `runs/audit_stageB/count.txt`. Report and audit (in Turkish): `docs/SONUC_ASAMA_B.md`, `docs/denetim/asamaB_sonuc.md`.
@@ -79,7 +81,7 @@ Raw records: `runs/stageB/main/`. Independent recount: `runs/audit_stageB/count.
 
 **The agent (K4) missed its target: 6 of 15 right, 12 needed.** This result stands on its own and is not combined with stage B.
 
-Five worlds x 3 repeats per arm. These are not 15 independent samples, so no statistical claim is made. Model: `gemini-3.5-flash-lite`, medium reasoning effort. Code and prompts were frozen at commit `df6657c` (tag `dondurma-1`).
+Five worlds x 3 repeats per arm. These are not 15 independent samples, so no statistical claim is made. Model: `gemini-3.5-flash-lite`, medium reasoning effort. Code and prompts were frozen at commit `df6657c`. (Commit hashes here and in the notes are those before the history was prepared for publication; `docs/COMMITS.md` in the published repository gives the new ones and names what was left out.)
 
 | | K1 | K2 | K3 | K4 |
 |---|---|---|---|---|
@@ -199,11 +201,12 @@ The runner stops before 480 model requests a day; check this against your own fr
 - Each world has a hand-written measurement (`probe`) that the gate relies on. A new kind of complaint needs a new one.
 - The gate can also reject a correct remedy. In stage B, U lost four and C five runs in which they had proposed the right verdict and remedy; U's four failed on its own hypothesis record, not on a measurement.
 - In the pilots and in stage B, some of the model's draft replies said that a change had been made when nobody had made it. These drafts are recorded but not sent; the reply to the customer is written by code.
-- The gate does not compare subscriptions, shares, avatars, reactions, teams or attachment contents.
+- The gate does not compare subscriptions, shares, avatars, reactions, teams or attachment contents. The order of cards is not compared either, and an installation whose lists run past the first page is refused, not checked.
+- If a setting holds the exact text `<absent>`, the wording of the reply can wrongly say that something was created or removed. The verdict is not affected.
 - All arms get the same short API notes, which narrow the topic. One prompt rule, about the time of day, came from a test world.
 - Two pilots ran on test worlds before the freeze of stage 4, and code changed after each. A short unscored K4 probe also ran on a test world (`runs/probe_k4/`). See `docs/pilot.md`.
 
-Stage 4 report, plan and audits (in Turkish): `docs/KARAR_24_ARALIK.md`, `docs/PLAN.md`, `docs/denetim/`.
+Stage 4 report and audits (in Turkish): `docs/KARAR_24_ARALIK.md`, `docs/denetim/`.
 
 ## How the code was written
 

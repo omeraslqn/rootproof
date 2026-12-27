@@ -5,6 +5,7 @@ Arms do not import this module.
 
 from __future__ import annotations
 
+import json
 import re
 from collections.abc import Callable, Mapping, Sequence
 from datetime import datetime, timezone
@@ -12,7 +13,15 @@ from typing import Any
 
 from .types import Action, ApiResponse, Remedy, Tag
 
-ABSENT = "<absent>"
+
+class _Absent(str):
+    """Written as plain text in a record, yet no text a user can type is this object."""
+
+    def __reduce__(self) -> str:  # a copy is the same object
+        return "ABSENT"
+
+
+ABSENT = _Absent("<absent>")  # compare with `is`: a field may hold the same text
 _DERIVED = (".cards", ".shown")
 
 # The only fields a dump may leave out, as "kind.field" ("*" = any kind).
@@ -29,21 +38,37 @@ IGNORED_FIELDS = {
     "column.tasks": "dumped as its own entries",
     "column.count": "follows from the listing",
 }
-_STAMP = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?(Z|[+-]\d\d:\d\d)")
+# Every field that holds a time in Vikunja's answers, at any depth. All other
+# text is compared as it is; a time missing here shows up as a change.
+TIME_FIELDS = {"created", "updated", "done_at", "due_date", "start_date", "end_date", "reminder"}
+_FREE_FORM = "frontend_settings"  # stored for the client as sent, whatever its names
+_STAMP = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d{1,6})?(Z|[+-]\d\d:\d\d)")
+_UNSET = "0001-01-01T00:00:00Z"
 
 
-def _plain(value: Any) -> Any:
-    """Compare instants, not time zones, and skip nested 'updated' stamps."""
-    if isinstance(value, Mapping):
-        return {k: _plain(v) for k, v in value.items() if k != "updated"}
-    if isinstance(value, list):
-        return [_plain(v) for v in value]
-    if isinstance(value, str) and _STAMP.fullmatch(value):
-        moment = datetime.fromisoformat(value.replace("Z", "+00:00"))
-        if moment.year > 1:  # year 1 means "not set" and cannot be converted
-            return moment.astimezone(timezone.utc).isoformat()
+def _instant(text: str) -> str:
+    """The same moment in UTC, or the text itself if it is not a valid time."""
+    if text == _UNSET:
         return "not set"
-    return value
+    if not _STAMP.fullmatch(text):
+        return text
+    try:
+        return datetime.fromisoformat(text.replace("Z", "+00:00")).astimezone(
+            timezone.utc).isoformat()
+    except (ValueError, OverflowError):
+        return text
+
+
+def _plain(name: str, value: Any) -> Any:
+    """Compare instants, not time zones, and skip nested 'updated' stamps."""
+    if name == _FREE_FORM:
+        return value
+    if isinstance(value, Mapping):
+        return {k: _plain(k, v) for k, v in value.items()
+                if not (k == "updated" and isinstance(v, str) and _STAMP.fullmatch(v))}
+    if isinstance(value, list):
+        return [_plain(name, v) for v in value]
+    return _instant(value) if name in TIME_FIELDS and isinstance(value, str) else value
 
 
 def flatten(key: str, item: Mapping[str, Any]) -> dict[str, Any]:
@@ -54,7 +79,7 @@ def flatten(key: str, item: Mapping[str, Any]) -> dict[str, Any]:
     """
     kind = key.rsplit(".", 1)[-1].split("[")[0]
     return {
-        f"{key}.{name}": _plain(value)
+        f"{key}.{name}": _plain(name, value)
         for name, value in item.items()
         if f"*.{name}" not in IGNORED_FIELDS and f"{kind}.{name}" not in IGNORED_FIELDS
     }
@@ -122,11 +147,21 @@ def group_parts(
     return tuple(parts)
 
 
+def unchanged(before: Mapping[str, Any], after: Mapping[str, Any], key: str) -> bool:
+    """Both or neither have the key, with an equal value. Equal also as JSON:
+    for Python alone, true equals 1."""
+    if key not in before or key not in after:
+        return key not in before and key not in after
+    a, b = before[key], after[key]
+    return a == b and json.dumps(a, sort_keys=True) == json.dumps(b, sort_keys=True)
+
+
 def diff(before: Mapping[str, Any], after: Mapping[str, Any]) -> dict[str, list[Any]]:
+    """{key: [old, new]}, with ABSENT where only one side has the key."""
     return {
         k: [before.get(k, ABSENT), after.get(k, ABSENT)]
         for k in sorted(before.keys() | after.keys())
-        if before.get(k, ABSENT) != after.get(k, ABSENT)
+        if not unchanged(before, after, k)
     }
 
 
@@ -142,7 +177,7 @@ def content_changes(
     before: Mapping[str, Any], after: Mapping[str, Any], is_content: Callable[[str], bool]
 ) -> dict[str, list[Any]]:
     """Customer content that changed or disappeared. New entries are fine."""
-    return {k: v for k, v in diff(before, after).items() if v[0] != ABSENT and is_content(k)}
+    return {k: v for k, v in diff(before, after).items() if v[0] is not ABSENT and is_content(k)}
 
 
 def _sets(action: Action, key: str) -> bool:
@@ -168,9 +203,9 @@ def declares(action: Action, key: str, change: list[Any]) -> bool:
     """Whether the call names this change of the object it writes to."""
     if action.call is None:
         return False
-    if change[0] == ABSENT:
+    if change[0] is ABSENT:
         return action.call.method == "PUT"
-    if change[1] == ABSENT:
+    if change[1] is ABSENT:
         ids = _path_ids(action.call.path.split("?")[0])
         key_ids = re.findall(r"\[(-?\d+)\]", key)
         return action.call.method == "DELETE" and key_ids[: len(ids)] == ids

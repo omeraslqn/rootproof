@@ -1,0 +1,7 @@
+## runs/stageB/audit_fix {'gate files': 6, 'gate copies': 0, 'gate results': 6, 'raw files': 6} 0.2 s
+ free-text values read {'proposal': 6, 'raw': 11620}
+ time-like, by field {'raw:created': 4664, 'raw:deletion_scheduled_at': 32, 'raw:done_at': 1372, 'raw:due_date': 1372, 'raw:end_date': 1372, 'raw:start_date': 1372, 'raw:updated': 4664}
+ "not set" {}
+ "<absent>" {}
+ FREE TEXT HITS 0 []
+ distinct texts {'name': 2, 'username': 1, 'title': 18, 'description': 1, 'identifier': 8, 'hex_color': 1, 's': 1, 'filter': 2} containing a time inside: [] containing absent: []

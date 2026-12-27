@@ -1,0 +1,9 @@
+8 worlds
+same  case-cgia recorded True [] now True [] 17 copies k3b_case-cgia_r1_20261226T110121852581Z
+same  case-cgia recorded False ['DATA', 'FACTS'] now False ['DATA', 'FACTS'] 18 copies k3b_case-cgia_r2_20261226T112107202381Z
+same  case-hudp recorded True [] now True [] 14 copies k3b_case-hudp_r2_20261226T112413298896Z
+same  case-hudp recorded False ['DATA', 'GOAL', 'HEALTHY', 'RULE', 'SYMPTOM_AFTER', 'VERSION_ONLY'] now False ['DATA', 'GOAL', 'HEALTHY', 'RULE', 'SYMPTOM_AFTER', 'VERSION_ONLY'] 14 copies k3b_case-hudp_r1_20261226T110336823767Z
+same  case-qhtc recorded True [] now True [] 14 copies k3b_case-qhtc_r3_20261226T114500503952Z
+same  case-qhtc recorded False ['RIVAL'] now False ['RIVAL'] 14 copies k3b_case-qhtc_r2_20261226T112853384346Z
+same  case-ysoa recorded True [] now True [] 17 copies k3b_case-ysoa_r3_20261226T114637833418Z
+same  case-ysoa recorded False ['DATA', 'GOAL', 'HEALTHY'] now False ['DATA', 'GOAL', 'HEALTHY'] 14 copies k3b_case-ysoa_r1_20261226T111052828421Z

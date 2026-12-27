@@ -1,0 +1,7 @@
+## runs/trap {'gate files': 57, 'dumps': 210, 'gate copies': 1046, 'gate results': 52, 'raw files': 57} 1.3 s
+ free-text values read {'proposal': 75, 'gate_dump': 31986, 'gate_copy': 13125, 'raw': 105546}
+ time-like, by field {'gate_copy:created': 5476, 'gate_copy:done_at': 1781, 'gate_copy:due_date': 1781, 'gate_copy:end_date': 1781, 'gate_copy:start_date': 1781, 'gate_copy:updated': 5476, 'gate_dump:created': 15792, 'gate_dump:done_at': 692, 'raw:created': 42463, 'raw:deletion_scheduled_at': 150, 'raw:done_at': 12928, 'raw:due_date': 12928, 'raw:end_date': 12928, 'raw:start_date': 12928, 'raw:updated': 42463}
+ "not set" {'gate_dump:done_at': 2384, 'gate_dump:due_date': 3076, 'gate_dump:start_date': 3076, 'gate_dump:end_date': 3076}
+ "<absent>" {}
+ FREE TEXT HITS 0 []
+ distinct texts {'description': 2, 'name': 1, 'title': 198, 'identifier': 17, 'hex_color': 1, 'username': 1, 's': 1, 'filter': 2, 'comment': 1} containing a time inside: [] containing absent: []

@@ -22,7 +22,7 @@ from toolbox.tools import ArmToolbox
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from verify_gate import (  # noqa: E402
-    BUG, MAKERS, MAX_COPIES, NEWER, SETTING, TZ, WORLDS, Trial, build, run_world)
+    BUG, MAKERS, MAX_COPIES, NEWER, SETTING, TWO, TZ, WORLDS, Trial, build, run_world)
 
 
 @pytest.mark.parametrize("key", list(WORLDS))
@@ -158,6 +158,42 @@ def test_no_fact_reaches_an_arm(tmp_path):
                 assert "CANARY" not in file.read_text()
             assert "CANARY" not in seen[-1] and "FACTS" not in seen[-1]
     assert len(set(seen)) == 1
+
+
+def _place(lab):
+    """The rival of the numbering world: the correct trial's own one."""
+    return next(t for t in MAKERS["W3"](lab) if t.name == "correct: identifier + 2.4.0").rival
+
+
+@pytest.mark.parametrize("field,old,new", [
+    ("title", "2026-12-27T12:00:00+03:00", "2026-12-27T09:00:00Z"),
+    ("description", "<absent>", "x")])
+def test_customer_text_that_looks_like_a_marker_is_protected(field, old, new):
+    """The step that the numbering needs also rewrites a text of the project."""
+    world = WORLDS["W3"]
+
+    def seed(app):
+        refs = world.seed(app)
+        path = "/projects/%d" % refs["project"]
+        project = app.request("GET", path).body
+        assert app.request("POST", path, {**project, field: old}).status == 200
+        return refs
+
+    with SeededLab(replace(world, seed=seed)) as lab:
+        case = build_case(lab)
+        path = "/projects/%d" % lab.refs["project"]
+        with lab.fresh_copy() as copy:
+            project = copy.request("GET", path).body
+        assert project[field] == old
+        for text, code in ((old, None), (new, CheckCode.DATA)):
+            name = Action.api("POST", path, {**project, "identifier": "WRF", field: text})
+            proposal, _ = build(Trial("x", TWO, (name, NEWER), _place(lab), rival_implies=SETTING),
+                                lab)
+            result = CodeGate(lab, workers=MAX_COPIES).evaluate(case, proposal, None)
+            assert result.accepted == (code is None), result.checks
+            if code:
+                assert result.changed_fields == ("project." + field,)
+                assert code in result.feedback(1).failed
 
 
 def test_facts_of_the_old_worlds():

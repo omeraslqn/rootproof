@@ -1,0 +1,7 @@
+## runs/stageB/pilot2 {'gate files': 10, 'dumps': 20, 'gate copies': 154, 'gate results': 16, 'raw files': 10} 0.3 s
+ free-text values read {'proposal': 52, 'gate_dump': 3020, 'gate_copy': 1589, 'gate': 30, 'raw': 8813, 'gate_result': 4}
+ time-like, by field {'gate:created': 4, 'gate:done_at': 4, 'gate:due_date': 4, 'gate_copy:created': 542, 'gate_copy:done_at': 230, 'gate_copy:due_date': 230, 'gate_copy:end_date': 219, 'gate_copy:start_date': 219, 'gate_copy:updated': 531, 'gate_dump:created': 1464, 'gate_dump:done_at': 7, 'gate_dump:due_date': 48, 'proposal:created': 3, 'proposal:done_at': 3, 'proposal:due_date': 3, 'raw:created': 3236, 'raw:deletion_scheduled_at': 10, 'raw:done_at': 1253, 'raw:due_date': 1253, 'raw:end_date': 1253, 'raw:start_date': 1253, 'raw:updated': 3236}
+ "not set" {'gate_dump:done_at': 305, 'gate_dump:start_date': 312, 'gate_dump:end_date': 312, 'gate_dump:due_date': 264}
+ "<absent>" {}
+ FREE TEXT HITS 0 []
+ distinct texts {'name': 2, 'description': 12, 'title': 69, 'identifier': 59, 'hex_color': 1, 'username': 2, 's': 1, 'filter': 4, 'comment': 1} containing a time inside: [] containing absent: []

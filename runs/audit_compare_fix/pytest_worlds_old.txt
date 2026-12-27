@@ -1,0 +1,12 @@
+                proposal, _ = build(Trial("x", TWO, (name, NEWER), _place(lab), rival_implies=SETTING),
+                                    lab)
+                result = CodeGate(lab, workers=MAX_COPIES).evaluate(case, proposal, None)
+>               assert result.accepted == (code is None), result.checks
+E               AssertionError: (GateCheck(code=<CheckCode.FORM: 'FORM'>, passed=True, detail=''), GateCheck(code=<CheckCode.SYMPTOM_BEFORE: 'SYMPTOM_... healthy=True | symptom=False goal=True rule=True healthy=True | symptom=False goal=True rule=True healthy=True'), ...)
+E               assert True == (<CheckCode.DATA: 'DATA'> is None)
+E                +  where True = GateResult(proposed=<Verdict.TWO_CAUSES: 'TWO_CAUSES'>, checks=(GateCheck(code=<CheckCode.FORM: 'FORM'>, passed=True, ...2, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]]}, changed_fields=(), unneeded_fields=()).accepted
+
+tests/test_gate_worlds.py:193: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_gate_worlds.py::test_customer_text_that_looks_like_a_marker_is_protected[title-2026-12-27T12:00:00+03:00-2026-12-27T09:00:00Z]
+1 failed, 1 passed, 17 deselected in 102.38s (0:01:42)

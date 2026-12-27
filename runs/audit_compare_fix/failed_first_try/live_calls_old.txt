@@ -1,0 +1,40 @@
+WRONG seen CRASH  task title, other time text ValueError: day is out of range for month
+WRONG seen CRASH  task description, other time text ValueError: day is out of range for month
+WRONG seen CRASH  title year 1 -> not set ValueError: day is out of range for month
+WRONG seen CRASH  title year 1 -> other year 1 ValueError: day is out of range for month
+WRONG seen CRASH  description not set -> year 1 ValueError: day is out of range for month
+WRONG seen CRASH  title impossible date -> other ValueError: day is out of range for month
+WRONG seen CRASH  title <absent> -> text ValueError: day is out of range for month
+WRONG seen CRASH  title text -> <absent> ValueError: day is out of range for month
+WRONG seen CRASH  description <absent> emptied ValueError: day is out of range for month
+WRONG seen CRASH  task called <absent> deleted ValueError: day is out of range for month
+WRONG seen CRASH  project title, other time text ValueError: day is out of range for month
+WRONG seen CRASH  project description <absent> emptied ValueError: day is out of range for month
+WRONG seen CRASH  column title, other time text ValueError: day is out of range for month
+WRONG seen CRASH  column deleted ValueError: day is out of range for month
+WRONG seen CRASH  view title ValueError: day is out of range for month
+WRONG seen CRASH  label title, other time text ValueError: day is out of range for month
+WRONG seen CRASH  comment, other time text ValueError: day is out of range for month
+WRONG seen CRASH  comment deleted ValueError: day is out of range for month
+WRONG seen CRASH  due date moved an hour ValueError: day is out of range for month
+WRONG seen CRASH  due date cleared ValueError: day is out of range for month
+WRONG seen CRASH  due date set to year 1 with zone ValueError: day is out of range for month
+WRONG seen CRASH  far date moved ValueError: day is out of range for month
+WRONG seen CRASH  start moved ValueError: day is out of range for month
+WRONG seen CRASH  end cleared ValueError: day is out of range for month
+WRONG seen CRASH  reminder moved ValueError: day is out of range for month
+WRONG seen CRASH  reminder removed ValueError: day is out of range for month
+WRONG seen CRASH  percent 0.5 -> 1 ValueError: day is out of range for month
+WRONG seen CRASH  done undone ValueError: day is out of range for month
+WRONG seen CRASH  frontend updated, other time text ValueError: day is out of range for month
+WRONG seen CRASH  frontend nested time name ValueError: day is out of range for month
+WRONG seen CRASH  frontend 1 -> true ValueError: day is out of range for month
+WRONG seen CRASH  frontend cleared ValueError: day is out of range for month
+WRONG seen CRASH  subscription removed (known limit) ValueError: day is out of range for month
+WRONG clean CRASH  nothing ValueError: day is out of range for month
+WRONG clean CRASH  due date, same moment other zone ValueError: day is out of range for month
+WRONG clean CRASH  task written back as read ValueError: day is out of range for month
+WRONG clean CRASH  far task written back ValueError: day is out of range for month
+WRONG clean CRASH  profile written back ValueError: day is out of range for month
+WRONG clean CRASH  frontend key order ValueError: day is out of range for month
+WRONG clean CRASH  project written back ValueError: day is out of range for month

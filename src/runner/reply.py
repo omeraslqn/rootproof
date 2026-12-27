@@ -31,7 +31,8 @@ _CAUSE = {
         "The cause is a setting or the way something is set up, not a fault that a newer "
         "version removes.",
     Verdict.TWO_CAUSES:
-        "There are two separate causes, and both have to be corrected.",
+        "Two separate corrections were both needed, among the solutions we tried. This does not "
+        "prove that there are two unrelated causes.",
 }
 _NOT_PROVEN = (
     "We looked into this, but the cause was not proven, so we do not want to guess or suggest a "
@@ -47,7 +48,8 @@ _MEASURED = {
     CheckCode.SYMPTOM_BEFORE: "The problem appeared on every untouched copy.",
     CheckCode.SYMPTOM_AFTER: "With the steps above it was gone on every copy.",
     CheckCode.GOAL: "What you were trying to do then worked.",
-    CheckCode.DATA: "Your content was unchanged, and no setting changed besides the ones named.",
+    CheckCode.DATA: "The data we checked showed no unintended change, and no setting changed besides the "
+                    "ones named.",
     CheckCode.HEALTHY: "Unrelated examples kept working.",
     CheckCode.RESTART_ONLY: "Restarting alone did not help.",
     CheckCode.EACH_PART_ALONE: "Neither of the two corrections was enough alone.",
@@ -334,6 +336,8 @@ def support_reply(case: Case, accepted: Proposal | None, result: GateResult | No
         return f"{head}{_NOT_PROVEN}\n"
     cause = _CAUSE[accepted.verdict].format(installed=case.installed_version)
     if result is None:
+        if accepted.verdict is Verdict.TWO_CAUSES:  # "were needed" would claim a test
+            cause = "Two separate corrections may both be needed."
         return head + _UNTESTED.format(cause=cause) + "\n"
 
     names, changes = Names(case.state), result.remedy_changes or {}

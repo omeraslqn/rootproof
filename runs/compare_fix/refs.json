@@ -1,0 +1,218 @@
+{
+ "case-qvte": {
+  "project": -2,
+  "view": 20,
+  "board": "/projects/-2/views/20",
+  "query": "",
+  "column": 15,
+  "other_column": 16,
+  "limit": 2,
+  "cards": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "healthy": {
+   "board": "/projects/2/views/8",
+   "limited": 5,
+   "unlimited": 7,
+   "cards": [
+    2,
+    3,
+    4
+   ]
+  },
+  "rule": {
+   "limit": 2,
+   "view_filter": "",
+   "saved_filter": "priority >= 3"
+  }
+ },
+ "case-hzmo": {
+  "project": 3,
+  "view": 12,
+  "board": "/projects/3/views/12",
+  "query": "?filter=done%20%3D%20false",
+  "column": 9,
+  "other_column": 10,
+  "limit": 2,
+  "cards": [
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "healthy": {
+   "board": "/projects/2/views/8",
+   "limited": 5,
+   "unlimited": 7,
+   "cards": [
+    2,
+    3,
+    4
+   ]
+  },
+  "rule": {
+   "limit": 2,
+   "view_filter": "",
+   "saved_filter": ""
+  }
+ },
+ "case-wkdu": {
+  "project": 2,
+  "table": 7,
+  "other_project": 3,
+  "other_table": 11,
+  "prefix": "WRF"
+ },
+ "case-rbyo": {
+  "today": "2026-12-16",
+  "project": 2,
+  "filter": 1,
+  "filter_project": -2,
+  "list": 9,
+  "page_timezone": "America/New_York"
+ },
+ "case-nfgi": {
+  "today": "2026-12-16",
+  "project": 2,
+  "filter": 1,
+  "filter_project": -2,
+  "list": 9,
+  "page_timezone": "UTC"
+ },
+ "case-abzg": {
+  "project": 2,
+  "own": "/projects/2/views/8",
+  "ocols": {
+   "To-Do": 4,
+   "Doing": 5,
+   "Done": 6
+  },
+  "ids": [
+   1,
+   2
+  ],
+  "filter": 1,
+  "owner": -2,
+  "view": 12,
+  "board": "/projects/-2/views/12",
+  "cols": {
+   "To-Do": 7,
+   "Doing": 8,
+   "Done": 9
+  }
+ },
+ "case-cgia": {
+  "project": 2,
+  "view": 8,
+  "board": "/projects/2/views/8",
+  "cols": {
+   "To-Do": 4,
+   "Doing": 5,
+   "Done": 6,
+   "Shipped": 7
+  },
+  "cards": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "oboard": "/projects/3/views/12",
+  "ocols": {
+   "To-Do": 8,
+   "Doing": 9,
+   "Done": 10
+  },
+  "ocard": 5
+ },
+ "case-dmfo": {
+  "project": 2,
+  "parent": 1,
+  "child": 2,
+  "filter": 1,
+  "owner": -2,
+  "view": 9
+ },
+ "case-hudp": {
+  "project": 2,
+  "view": 8,
+  "board": "/projects/2/views/8",
+  "weekly": 1,
+  "once": 2,
+  "home": 7,
+  "inbox": 4,
+  "done": 6,
+  "cols": {
+   "To-Do": 4,
+   "Doing": 5,
+   "Done": 6,
+   "Routine": 7,
+   "Waiting": 8
+  }
+ },
+ "case-jfwk": {
+  "project": 2,
+  "due": "2027-01-31T09:00:00-05:00",
+  "monthly": 1,
+  "daily": 2
+ },
+ "case-lmek": {
+  "project": 2,
+  "view": 8,
+  "board": "/projects/2/views/8",
+  "weekly": 1,
+  "once": 2,
+  "home": 7,
+  "inbox": 4,
+  "done": 6,
+  "cols": {
+   "To-Do": 4,
+   "Doing": 5,
+   "Done": 6,
+   "Routine": 7,
+   "Waiting": 8
+  }
+ },
+ "case-qhtc": {
+  "project": 2,
+  "parent": 1,
+  "child": 2,
+  "filter": 1,
+  "owner": -2,
+  "view": 9
+ },
+ "case-tzwb": {
+  "project": 2,
+  "weekly": 1,
+  "once": 2
+ },
+ "case-wmgo": {
+  "project": 2,
+  "filter": 1,
+  "owner": -2,
+  "view": 9
+ },
+ "case-ysoa": {
+  "project": 2,
+  "view": 8,
+  "board": "/projects/2/views/8",
+  "weekly": 1,
+  "once": 2,
+  "home": 4,
+  "inbox": 4,
+  "done": 6,
+  "cols": {
+   "To-Do": 4,
+   "Doing": 5,
+   "Done": 6,
+   "Routine": 7,
+   "Waiting": 8
+  }
+ }
+}

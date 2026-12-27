@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/user/devpost/runs/audit_compare_fix/live_attack.py", line 105, in <module>
+    case = build_case(lab)
+           ^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/649716099013/scratchpad/cf/new/src/toolbox/case.py", line 101, in build_case
+    for project in read("/projects"):
+                   ^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/649716099013/scratchpad/cf/new/src/toolbox/case.py", line 96, in read
+    raise RuntimeError(f"{path} has more than one page; the case would be incomplete")
+RuntimeError: /projects has more than one page; the case would be incomplete

@@ -1,0 +1,6 @@
+8 worlds
+same  case-abzg recorded False ['MEASUREMENT'] now False ['MEASUREMENT'] 17 copies k3b_case-abzg_r1_20261226T105741409875Z
+same  case-dmfo recorded True [] now True [] 20 copies k1_case-dmfo_r1_20261226T110329637815Z
+same  case-jfwk recorded False ['GOAL', 'SYMPTOM_AFTER', 'VERSION_ONLY'] now False ['GOAL', 'SYMPTOM_AFTER', 'VERSION_ONLY'] 14 copies k3b_case-jfwk_r1_20261226T110517462506Z
+same  case-wmgo recorded True [] now True [] 17 copies k3b_case-wmgo_r1_20261226T110942834392Z
+same  case-wmgo recorded False ['ACTIONS'] now False ['ACTIONS'] 14 copies k3b_case-wmgo_r1_20261226T110942834392Z

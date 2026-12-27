@@ -35,7 +35,8 @@ TOOLS = {
 VERDICTS = {
     "SOFTWARE_BUG": ("Software bug", "The installed version has a fault."),
     "MISCONFIGURATION": ("Misconfiguration", "Something is set up wrongly. Updating alone does not help."),
-    "TWO_CAUSES": ("Two causes", "There are two separate causes. Correcting only one of them is not enough."),
+    "TWO_CAUSES": ("Two causes", "Two separate corrections were both needed, among the fixes that were tried. "
+                   "This does not prove two independent root causes."),
     "NOT_PROVEN": ("Not proven", "No cause passed the tests, so none is named and no change is recommended."),
 }
 BROKE_OFF = "The run broke off for a technical reason. This says nothing about the complaint."
@@ -59,15 +60,15 @@ CHECKS = {
     "GOAL": ("The customer can do what they wanted", "the customer still could not do what they wanted"),
     "SYMPTOM_AFTER": ("The problem is gone on every fixed copy", "the problem was still there after the fix"),
     "OTHER_TIMES": ("The fix also works at other times of the day", "the fix failed at another time of the day"),
-    "HEALTHY": ("Other things that worked before still work", "something that worked before broke"),
-    "DATA": ("Customer data is untouched, and only the named settings changed",
+    "HEALTHY": ("The selected healthy examples still work", "a healthy example that worked before broke"),
+    "DATA": ("No unintended change was seen in the monitored customer data, and only the named settings changed",
              "the fix changed customer data or a setting it did not name"),
     "MINIMAL": ("The fix contains nothing that is not needed", "the fix contained something that is not needed"),
     "RULE": ("The application's own rule, such as a limit or a repeat, still holds",
              "a rule of the application, such as a limit or a repeat, no longer held"),
     "RESTART_ONLY": ("A restart alone does not help", "the problem did not stay after a restart alone"),
     "VERSION_ONLY": ("Updating alone does not help", "the problem did not stay after updating alone"),
-    "PARTS": ("There is exactly one cause", "the fix is not one single correction of the claimed kind"),
+    "PARTS": ("The fix is one single correction", "the fix is not one single correction of the claimed kind"),
     "EACH_PART_ALONE": ("Neither correction is enough alone", "one correction may be enough alone"),
     "RIVAL_SUFFICIENT": ("The rival fix alone is not enough", "the rival fix alone may be enough"),
     "FACTS": ("The changed setting was wrong for this customer and is right now",
@@ -247,7 +248,7 @@ def detail_text(detail: str) -> str:
     total = len(seen)
     problem, goal, _, healthy = (sum(copy[i] == "True" for copy in seen) for i in range(4))
     return (f"problem seen on {problem} of {total} copies, customer's goal reached on {goal} of {total}, "
-            f"other things still worked on {healthy} of {total}")
+            f"the healthy examples still worked on {healthy} of {total}")
 
 
 def _plain_reason(text: str, table: Iterable[tuple[str, str]], otherwise: str) -> str:
@@ -597,6 +598,7 @@ def evidence(steps: _Steps) -> dict[str, Any] | None:
         "rival_outcome": _rival_text(
             proposal["verdict"], measured.get(_key(rival["remedy"]["actions"])) or [],
             result["rival_outcome"]),
+        "rival_result": _rival_result(measured.get(_key(rival["remedy"]["actions"])) or [], proposal["verdict"], result["rival_outcome"]),
         "lasting": LASTING.get(result["durability"], ""),
         "listings": [{"field": field, "old": _raw(old), "new": _raw(new)}
                      for field, (old, new) in (result["remedy_changes"] or {}).items() if is_derived(field)],
@@ -616,7 +618,7 @@ def _rival_text(verdict: str, probes: list[Mapping[str, Any]], outcome: str | No
     if not all(p["goal_achieved"] for p in probes):
         harm.append("the customer still could not do what they wanted")
     if not all(p["healthy_ok"] for p in probes):
-        harm.append("other things that had worked broke")
+        harm.append("a healthy example that had worked broke")
     if not all(p["rule_intact"] for p in probes):
         harm.append("a rule of the application, such as a limit or a repeat, no longer held")
     if not harm and outcome == "WORKAROUND" and verdict != "SOFTWARE_BUG":
@@ -626,6 +628,16 @@ def _rival_text(verdict: str, probes: list[Mapping[str, Any]], outcome: str | No
     if verdict == "SOFTWARE_BUG":
         return "We tried it too: the problem went away as well. But updating alone is enough, so it is not needed."
     return "We tried it too: the problem went away as well."
+
+
+def _rival_result(probes: list[Mapping[str, Any]], verdict: str, outcome: str | None) -> list[str]:
+    """The same in two or three words, with the colour of the label."""
+    text = _rival_text(verdict, probes, outcome)
+    if not probes:
+        return ["not recorded", ""]
+    if "the problem stayed" in text:
+        return ["tried, did not help" if text.endswith("the problem stayed.") else "tried, helped only sometimes", "bad"]
+    return ["tried, not a clean fix", "bad"] if "went away, but" in text else ["tried, also worked", ""]
 
 
 def _open_question(stages: Iterable[_Steps]) -> dict[str, Any]:

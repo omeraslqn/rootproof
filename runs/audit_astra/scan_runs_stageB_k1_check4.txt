@@ -1,0 +1,7 @@
+## runs/stageB/k1_check4 {'gate files': 5, 'dumps': 17, 'gate copies': 112, 'gate results': 5, 'raw files': 5} 0.4 s
+ free-text values read {'proposal': 37, 'gate_dump': 2395, 'gate_copy': 1043, 'gate': 26, 'gate_result': 2, 'raw': 12442}
+ time-like, by field {'gate:created': 12, 'gate:updated': 12, 'gate_copy:created': 418, 'gate_copy:done_at': 103, 'gate_copy:due_date': 103, 'gate_copy:end_date': 103, 'gate_copy:start_date': 103, 'gate_copy:updated': 418, 'gate_dump:created': 1166, 'gate_dump:done_at': 10, 'gate_dump:due_date': 42, 'proposal:created': 14, 'proposal:updated': 14, 'raw:created': 4626, 'raw:deletion_scheduled_at': 18, 'raw:done_at': 1739, 'raw:due_date': 1739, 'raw:end_date': 1739, 'raw:start_date': 1739, 'raw:updated': 4626}
+ "not set" {'gate_dump:done_at': 231, 'gate_dump:due_date': 199, 'gate_dump:start_date': 241, 'gate_dump:end_date': 241}
+ "<absent>" {}
+ FREE TEXT HITS 0 []
+ distinct texts {'title': 69, 'description': 4, 'identifier': 59, 'hex_color': 1, 'name': 1, 'username': 2, 's': 1, 'filter': 4, 'comment': 1} containing a time inside: [('filter', 'due_date >= 2026-12-16T05:00:00Z && due_date < 2026-12-17T05:00:00Z')] containing absent: []

@@ -1,3 +1,5 @@
+import copy
+import json
 from pathlib import Path
 
 import pytest
@@ -9,8 +11,8 @@ from core import (
     read_record, symptom_present, to_json, visible_response,
 )
 from core.compare import (
-    content_changes, field_name, flatten, group_parts, needed_actions, succeeded, undeclared_changes,
-    with_field,
+    ABSENT, content_changes, diff, field_name, flatten, group_parts, needed_actions, succeeded,
+    undeclared_changes, with_field,
 )
 from core.leaks import find_leaks
 from core.world import World
@@ -357,11 +359,61 @@ def test_field_names_carry_no_ids(key, name):
 def test_flatten_keeps_unknown_fields():
     flat = flatten("a[1].task[2]", {
         "title": "t", "brand_new": 0, "updated": "x", "position": 3,
-        "made": "2026-01-01T02:00:00+02:00", "by": {"name": "n", "updated": "x"}})
+        "created": "2026-01-01T02:00:00+02:00", "made": "2026-01-01T02:00:00+02:00",
+        "by": {"name": "n", "updated": "2026-01-01T02:00:00Z"}})
     assert flat == {"a[1].task[2].title": "t", "a[1].task[2].brand_new": 0,
-                    "a[1].task[2].made": "2026-01-01T00:00:00+00:00",
+                    "a[1].task[2].created": "2026-01-01T00:00:00+00:00",
+                    "a[1].task[2].made": "2026-01-01T02:00:00+02:00",  # not a known time field
                     "a[1].task[2].by": {"name": "n"}}
     assert flatten("column[1]", {"position": 3}) == {"column[1].position": 3}
+
+
+@pytest.mark.parametrize("old,new", [
+    ("2026-12-27T12:00:00+03:00", "2026-12-27T09:00:00Z"),  # one moment, two texts
+    ("0001-01-01T00:00:00Z", "not set"),
+    ("2026-02-31T12:00:00Z", "2026-03-03T12:00:00Z"),  # there is no 31 February
+])
+def test_text_that_looks_like_a_time_is_text(old, new):
+    for name in ("title", "description", "something_new"):
+        assert diff(flatten("task[1]", {name: old}), flatten("task[1]", {name: new})) == {
+            f"task[1].{name}": [old, new]}
+    comments = [flatten("task[1]", {"comments": [{"comment": text}]}) for text in (old, new)]
+    assert diff(*comments)
+
+
+def test_known_times_are_compared_as_moments_and_never_raise():
+    def due(text):
+        return flatten("task[1]", {"due_date": text, "reminders": [{"reminder": text}]})
+
+    assert not diff(due("2026-12-27T12:00:00+03:00"), due("2026-12-27T09:00:00Z"))
+    assert diff(due("2026-12-27T12:00:00Z"), due("2026-12-27T09:00:00Z"))
+    for odd in ("2026-02-31T12:00:00Z", "0001-01-01T00:00:00+05:00", "9999-12-31T23:00:00-05:00"):
+        assert due(odd)["task[1].due_date"] == odd
+
+
+def test_free_form_settings_are_compared_as_sent():
+    def stored(value):
+        return flatten("user.settings", {"frontend_settings": value})
+
+    for old, new in (({"updated": "2026-01-01T00:00:00Z"}, {}), ({"a": 1}, {"a": True}),
+                     ({"created": "2026-12-27T12:00:00+03:00"}, {"created": "2026-12-27T09:00:00Z"})):
+        assert diff(stored(old), stored(new))
+    # Only a time stamp is left out, not anything that is merely called "updated".
+    assert flatten("task[1]", {"reactions": {"updated": [1]}}) == {
+        "task[1].reactions": {"updated": [1]}}
+
+
+def test_text_that_equals_the_marker_is_not_a_missing_field():
+    text = "<absent>"
+    assert diff({"t[1].title": text}, {}) == {"t[1].title": [text, ABSENT]}
+    assert diff({}, {"t[1].title": text}) and not diff({"t[1].title": text}, {"t[1].title": text})
+    for after in ({}, {"t[1].title": "x"}):
+        assert content_changes({"t[1].title": text}, after, lambda key: True)
+    # Neither a creation nor a removal: only naming the field declares it.
+    change = {"t[1].size": text}, {"t[1].size": "x"}
+    assert undeclared_changes(*change, [Action.api("PUT", "/t", {})])
+    assert undeclared_changes(*reversed(change), [Action.api("DELETE", "/t/1")])
+    assert json.loads(json.dumps(to_json(ABSENT))) == text and copy.deepcopy(ABSENT) is ABSENT
 
 
 @pytest.mark.parametrize("text", [

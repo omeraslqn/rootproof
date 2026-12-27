@@ -1,0 +1,16 @@
+America/New_York raw due 2026-12-20T06:30:00Z -> 2026-12-20T01:30:00-05:00 done_at 0001-01-01T00:00:00Z far 9999-12-31T07:00:00-05:00 | differences: {}
+Asia/Karachi raw due 2026-12-20T06:30:00Z -> 2026-12-20T11:30:00+05:00 done_at 0001-01-01T00:00:00Z far 9999-12-31T17:00:00+05:00 | differences: {}
+Asia/Kolkata raw due 2026-12-20T06:30:00Z -> 2026-12-20T12:00:00+05:30 done_at 0001-01-01T00:00:00Z far 9999-12-31T17:30:00+05:30 | differences: {}
+Traceback (most recent call last):
+  File "/Users/user/devpost/runs/audit_compare_fix/live_attack.py", line 100, in <module>
+    c.apply(NEWER if z == "2.4.0" else Action.server_setting(TZ, z)); a = world.dump(c); raw2 = c.request("GET", f"/tasks/{X['full']}").body
+                                                                          ^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/649716099013/scratchpad/cf/new/src/worlds/user_data.py", line 54, in dump
+    for task in _pages(app, "/projects/%d/tasks" % pid):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/649716099013/scratchpad/cf/new/src/worlds/user_data.py", line 22, in _pages
+    found = _get(app, "%s?per_page=50&page=%d" % (path, page)) or []
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/claude-501/s/649716099013/scratchpad/cf/new/src/worlds/user_data.py", line 15, in _get
+    raise RuntimeError("HTTP %s: %s" % (reply.status, reply.body))
+RuntimeError: HTTP 500: {'message': 'Internal Server Error'}

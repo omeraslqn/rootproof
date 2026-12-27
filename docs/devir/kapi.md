@@ -52,3 +52,52 @@ Kurallar `docs/TASARIM.md` bölüm 5'te, kod `src/gate/gate.py` ve `src/core/com
 Kalan: ayrı denetçi; yeni dünyaların `facts` bildirimi.
 
 Not: matriste `FACTS` başka bir retle birlikte kalırsa `only` karşılaştırması onu saymaz (`scripts/verify_gate.py`, `judge`). Kabul beklenen denemelerde sayılır.
+
+## 27 Aralık: karşılaştırmada iki açık kapatıldı (`src/core/compare.py`, `src/gate/gate.py`)
+Dış denetim buldu; kullanıcı onayladı. Sınanmış sürüm `dondurma-2` olarak kalır. Eşik, hüküm kuralı ve denetim kodu değişmedi. Ham kayıt `runs/compare_fix/`. Commit yok, ayrı denetçi bakmadı.
+
+**Düzeltme**
+1. **Zamana benzeyen metin.** Yalnız adı bilinen alanlar zaman sayılır (`TIME_FIELDS`: created, updated, done_at, due_date, start_date, end_date, reminder). Öteki her metin harfi harfine karşılaştırılır. Geçersiz zaman hata vermez, metin olarak kalır. Listede olmayan zaman alanı "değişti" görünür (katı taraf).
+2. **`<absent>` metni.** `ABSENT` artık tek bir nesnedir ve `is` ile sınanır; var/yok kararını anahtarın varlığı verir. Kayıtta aynı metin yazılır, eski kayıtlar ve arayüz uyumludur.
+3. **Aynı türden, yanında kapatılanlar.** İç içe `updated` yalnız gerçekten zamansa atlanır. `frontend_settings` müşterinin serbest verisidir, olduğu gibi karşılaştırılır. `true` ile `1` artık farklıdır.
+
+**Kanıt (ÇALIŞTIRILDI)**
+- Yeni testler gerçek `CodeGate` + sahte laboratuvarla. Aynı testler eski kodda: 5 kaldı, 113 geçti (`old_code_test_gate.txt`).
+- Gerçek Vikunja: zamana benzeyen proje adının değişmesi eski kodda **kabul** ediliyordu, yenide `DATA` ile ret (`old_code_test_gate_worlds.txt`). Açıklaması `<absent>` olan proje eski kodda da ret alıyordu (başka kural yakalıyordu); bu test açığın kanıtı değil, bekçisidir. `<absent>` açığı yalnız sahte laboratuvarda gösterildi.
+- **Matris**, 3 tur, `runs/stage2/matrix/20261227T100202Z/`: 128 karar (84 farklı); 34/34 kabul, 94/94 ret, beklenmeyen 0.
+- **Kapı ve dünya testleri:** 400 geçti, 1 kaldı; kalan `test_index_date_worlds.py::test_world[date_b]`, Vikunja görev eklerken HTTP 500 döndürdü, testte yineleme yok. Dosya yeniden koşuldu: 11 geçti in 22.46s (`pytest_index_date_rerun.txt`) (`pytest_output.txt`). Bütün test takımı koşulmadı.
+- **Zaman alanları:** 534 ham dosyada yanıtlardaki zamanlar; gerçek kopyada ayrıca `reminder` ve `deletion_scheduled_at` (`time_fields.txt`). Sonuncusu yalnız `/user` kökündedir, dökümlere girmez; listeye konmadı. Sunucu saati değişince dökümde yanlış fark çıkmadı (yalnız üç `.shown` listesi, beklenen).
+
+**Kayıtlı kararlar, eski ve yeni kodla** (`replay.py`, `compare.txt`; kayıtların üzerine yazılmadı)
+
+| Kayıt | Karar | Yeniden hesaplanan | Eski/yeni farkı |
+|---|---|---|---|
+| Aşama 4 | 62 | 62 | 0 |
+| Aşama B | 225 (`main` 81) | 198 (`main` 81) | 0 |
+| Tuzak | 52 + 23 (denetim) | 75 | 0 |
+| Canlı arayüz | 22 | 22 | 0 |
+| Aşama 2 (ek) | 1060 | 797 | 0 |
+
+- 4668 ayrı kopyanın döküm karşılaştırması da aynı. Hepsinde kabul/ret kayıttakiyle aynı; istisna Aşama 2'de `FACTS` eklenmeden önce veya eklenirken yazılmış 2 karar, orada eski ve yeni kod birbiriyle aynı.
+- Ham yanıtlar eski/yeni `flatten` ile: `flatten_raw.txt`; tek fark `deletion_scheduled_at`.
+
+**Kayıtlar neyi göstermez**
+- Aşama B'de hesaplanamayan 27 karar denetim klasörlerindendir, hepsi rettir; kayıtta dünya belli değil. Aşama 2'de 263 karar (83'ü kabul) hesaplanamadı: eski kapı bugünkü denemelerin hepsini yapmamış. Bunların dökümleri yine de karşılaştırıldı.
+- Kapı dökümleri eski kodla sadeleştirilip yazılmıştır: o sırada zamana benzeyen bir metin değiştiyse iz kalmamıştır. Kapı kopyalarının ham yanıtı saklanmıyor.
+- Dünya bilgisi (gerçekler, içerik kuralı) bugünkü koddan alındı; ölçülemeyen denemeler "ölçülemedi" diye yeniden verildi.
+
+**Benzer kalıplar: rapor, değiştirilmedi (OKUNDU)**
+- `IGNORED_FIELDS`: `updated`, `max_permission`, `task.identifier`, `project.views`, `project.position`, `column.tasks`, `column.count` gerekçesi yerinde. `*.subscription` gerçek müşteri verisidir, karşılaştırılmaz (bilinen sınır). `task.position`: `limit_worlds` sütun kartlarını sıralı yazar ve liste görünümlerini hiç yazmaz; o dünyada kart sırasının değişmesi görülmez.
+- Proje listesi, görünümler ve görünümdeki görevler tek sayfa okunur; ilk sayfadan sonrası görülmez. Sentetik dünyalar küçük. Arşivli projeler, ekipler, paylaşımlar, dosya içeriği okunmaz.
+- `src/runner/reply.py`, `src/ui/view.py`: `ABSENT` ile `==` karşılaştırıyor. Müşteri metni tam `<absent>` ise yalnız anlatım yanlış olur ("yeni" veya "silindi"), hüküm değişmez.
+- `src/arms/k1.py`: 1214. satır `<absent>` metnini gövdeden atar; `instant()` 9999 yılı sınırındaki saatte `OverflowError` verebilir. Kol kodu, dokunulmadı.
+- Kapı, yeni açılan nesnelerde `.created` farkını atlar: sunucu alanı, gerekçesi yerinde.
+
+**README için iki cümle (İngilizce)**
+> After the test, an outside audit found two gaps in how the gate compares customer data: a text that looks like a time could change unnoticed, and a field holding the exact text `<absent>` could be mistaken for a missing one. Both are fixed and covered by tests, and all results reported here belong to the tested version, tag `dondurma-2`.
+
+## Denetim sonrası ekler (27 Aralık 2026, yönetici)
+
+- `main` içindeki 81 karar = 51 gerçek koşu kararı + 30 sahte teklif (OKUNDU: `runs/audit_compare_fix/checklists.txt`).
+- ÇALIŞTIRILDI: eski ve yeni kod her kararda aynı. Kayıtla bugünkü hesap arasında ise kalan denetimlerin listesi Aşama B'de 198'in 9'unda, Aşama 4'te 62'nin 8'inde farklı. On yedisi de kayıtta zaten ret; tek fark bugün ek olarak `FACTS` denetiminin de kalması. Koşular 23-24 Aralık'tan, `FACTS` 25 Aralık'ta eklendi (`23fe350`, `1aaea27`). Aşama B'deki 9'un hepsi `scorer_fakes_check` içinde, ana testte 0.
+- Bilinen sınırlar README'de: kart sırası, ilk sayfayı aşan listeler, `<absent>` değerli ayarın anlatımı.

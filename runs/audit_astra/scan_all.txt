@@ -1,0 +1,182 @@
+## runs/audit_stage2 {'other files': 66, 'dumps': 2933} 4.5 s
+ free-text values read {'other': 8645, 'proposal': 3804, 'gate_dump': 436378, 'gate_copy': 152981, 'gate_result': 2667}
+ time-like, by field {'gate_copy:created': 61577, 'gate_copy:done_at': 13996, 'gate_copy:due_date': 14007, 'gate_copy:end_date': 13996, 'gate_copy:start_date': 13996, 'gate_copy:updated': 61562, 'gate_dump:created': 209474, 'gate_dump:done_at': 1542, 'gate_dump:due_date': 6683, 'gate_result:created': 743, 'gate_result:done_at': 55, 'gate_result:due_date': 14, 'gate_result:end_date': 10, 'gate_result:start_date': 10, 'gate_result:updated': 213, 'other:created': 2967, 'other:done_at': 358, 'other:due_date': 158, 'other:end_date': 154, 'other:start_date': 154, 'other:updated': 2511, 'proposal:created': 1186, 'proposal:done_at': 27, 'proposal:due_date': 29, 'proposal:end_date': 27, 'proposal:expires_at': 2, 'proposal:start_date': 27, 'proposal:updated': 1186}
+ "not set" {'other:due_date': 21, 'other:end_date': 21, 'other:start_date': 21, 'other:done_at': 9, 'gate_dump:done_at': 45351, 'gate_dump:start_date': 46893, 'gate_dump:end_date': 46893, 'gate_dump:due_date': 40210, 'gate_result:due_date': 109, 'gate_result:end_date': 111, 'gate_result:start_date': 111, 'gate_result:done_at': 108}
+ "<absent>" {'other:project[3].view[12].column[11].cards': 12, 'other:project[3].view[12].column[11].created': 12, 'other:project[3].view[12].column[11].created_by': 12, 'other:project[3].view[12].column[11].id': 12, 'other:project[3].view[12].column[11].limit': 12, 'other:project[3].view[12].column[11].position': 12, 'other:project[3].view[12].column[11].project_view_id': 12, 'other:project[3].view[12].column[11].title': 12, 'other:task[5].assignees': 6, 'other:task[5].attachments': 6, 'other:task[5].comments': 6, 'other:task[5].cover_image_attachment_id': 6, 'other:task[5].created': 6, 'other:task[5].created_by': 6, 'other:task[5].description': 6}
+ FREE TEXT HITS 0 []
+ distinct texts {'title': 82, 'name': 363, 'username': 2, 'filter': 15, 's': 3, 'description': 7, 'hex_color': 4, 'identifier': 161, 'comment': 1} containing a time inside: [] containing absent: [('title', '<absent>'), ('filter', '<absent>'), ('hex_color', '<absent>'), ('identifier', '<absent>')]
+## runs/audit_trap {'other files': 5, 'gate files': 30, 'gate copies': 455, 'gate results': 23, 'raw files': 30, 'dumps': 88} 0.7 s
+ free-text values read {'other': 30, 'raw': 52139, 'proposal': 34, 'gate_dump': 13632, 'gate_copy': 5834}
+ time-like, by field {'gate_copy:created': 2451, 'gate_copy:done_at': 780, 'gate_copy:due_date': 780, 'gate_copy:end_date': 780, 'gate_copy:start_date': 780, 'gate_copy:updated': 2451, 'gate_dump:created': 6796, 'gate_dump:done_at': 300, 'raw:created': 21155, 'raw:deletion_scheduled_at': 72, 'raw:done_at': 6282, 'raw:due_date': 6282, 'raw:end_date': 6282, 'raw:start_date': 6282, 'raw:updated': 21155}
+ "not set" {'gate_dump:done_at': 966, 'gate_dump:due_date': 1266, 'gate_dump:start_date': 1266, 'gate_dump:end_date': 1266}
+ "<absent>" {}
+ FREE TEXT HITS 0 []
+ distinct texts {'name': 27, 'username': 1, 'title': 63, 'description': 2, 'hex_color': 1, 'identifier': 17, 's': 1, 'filter': 3, 'comment': 1} containing a time inside: [] containing absent: []
+## runs/stage2 {'other files': 183, 'dumps': 4908} 6.5 s
+ free-text values read {'proposal': 5717, 'gate_dump': 779946, 'gate_copy': 282738, 'other': 8134, 'gate_result': 5255}
+ time-like, by field {'gate_copy:created': 116092, 'gate_copy:done_at': 24378, 'gate_copy:due_date': 24468, 'gate_copy:end_date': 24378, 'gate_copy:start_date': 24378, 'gate_copy:updated': 116082, 'gate_dump:created': 369816, 'gate_dump:done_at': 2479, 'gate_dump:due_date': 8906, 'gate_result:created': 1515, 'gate_result:done_at': 89, 'gate_result:due_date': 32, 'gate_result:end_date': 20, 'gate_result:start_date': 20, 'gate_result:updated': 397, 'other:created': 2930, 'other:done_at': 84, 'other:due_date': 96, 'other:end_date': 84, 'other:start_date': 84, 'other:updated': 2930, 'proposal:created': 1834, 'proposal:done_at': 62, 'proposal:due_date': 68, 'proposal:end_date': 62, 'proposal:start_date': 62, 'proposal:updated': 1834}
+ "not set" {'gate_dump:done_at': 86031, 'gate_dump:start_date': 88510, 'gate_dump:end_date': 88510, 'gate_dump:due_date': 79604, 'gate_result:done_at': 233, 'gate_result:due_date': 226, 'gate_result:end_date': 232, 'gate_result:start_date': 232}
+ "<absent>" {'gate_result:project[1].before[4]': 35, 'gate_result:project[2].before[4]': 35, 'gate_result:project[3].before[4]': 35, 'gate_result:project[4].background_blur_hash': 36, 'gate_result:project[4].background_information': 36, 'gate_result:project[4].created': 36, 'gate_result:project[4].description': 36, 'gate_result:project[4].hex_color': 36, 'gate_result:project[4].id': 36, 'gate_result:project[4].identifier': 36, 'gate_result:project[4].is_archived': 36, 'gate_result:project[4].is_favorite': 36, 'gate_result:project[4].owner': 36, 'gate_result:project[4].parent_project_id': 36, 'gate_result:project[4].title': 36}
+ FREE TEXT HITS 0 []
+ distinct texts {'s': 3, 'filter': 9, 'title': 80, 'description': 15, 'name': 221, 'username': 2, 'identifier': 57, 'hex_color': 3, 'comment': 1} containing a time inside: [('filter', 'due_date >= 2026-12-16T05:00:00Z && due_date < 2026-12-17T05:00:00Z')] containing absent: [('filter', '<absent>'), ('title', '<absent>'), ('identifier', '<absent>'), ('hex_color', '<absent>')]
+## runs/stage4 {'gate files': 66, 'dumps': 117, 'gate copies': 893, 'gate results': 62, 'raw files': 60} 1.2 s
+ free-text values read {'proposal': 211, 'gate_dump': 16900, 'gate_copy': 7220, 'gate': 136, 'gate_result': 14, 'raw': 88005}
+ time-like, by field {'gate:created': 48, 'gate:updated': 48, 'gate_copy:created': 2712, 'gate_copy:done_at': 833, 'gate_copy:due_date': 833, 'gate_copy:end_date': 833, 'gate_copy:start_date': 833, 'gate_copy:updated': 2712, 'gate_dump:created': 8228, 'gate_dump:done_at': 55, 'gate_dump:due_date': 300, 'proposal:created': 48, 'proposal:updated': 48, 'raw:created': 32976, 'raw:deletion_scheduled_at': 142, 'raw:done_at': 12182, 'raw:due_date': 12182, 'raw:end_date': 12182, 'raw:start_date': 12182, 'raw:updated': 32976}
+ "not set" {'gate_dump:done_at': 1651, 'gate_dump:due_date': 1406, 'gate_dump:start_date': 1706, 'gate_dump:end_date': 1706}
+ "<absent>" {}
+ FREE TEXT HITS 0 []
+ distinct texts {'description': 36, 'name': 4, 'title': 69, 'identifier': 59, 'hex_color': 1, 'username': 2, 's': 1, 'filter': 5, 'comment': 1} containing a time inside: [('filter', 'due_date >= 2026-12-16T05:00:00Z && due_date < 2026-12-17T05:00:00Z'), ('filter', 'due_date >= "2026-12-16T00:00:00Z" && due_date < "2026-12-17T00:00:00Z"')] containing absent: []
+## runs/stageB/audit_fix {'gate files': 6, 'gate copies': 0, 'gate results': 6, 'raw files': 6} 0.2 s
+ free-text values read {'proposal': 6, 'raw': 11620}
+ time-like, by field {'raw:created': 4664, 'raw:deletion_scheduled_at': 32, 'raw:done_at': 1372, 'raw:due_date': 1372, 'raw:end_date': 1372, 'raw:start_date': 1372, 'raw:updated': 4664}
+ "not set" {}
+ "<absent>" {}
+ FREE TEXT HITS 0 []
+ distinct texts {'name': 2, 'username': 1, 'title': 18, 'description': 1, 'identifier': 8, 'hex_color': 1, 's': 1, 'filter': 2} containing a time inside: [] containing absent: []
+## runs/stageB/audit_kollar {'gate files': 53, 'dumps': 115, 'gate copies': 700, 'gate results': 52, 'raw files': 55} 1.2 s
+ free-text values read {'proposal': 184, 'gate_dump': 14083, 'gate_copy': 4274, 'raw': 95637, 'gate': 138, 'gate_result': 100}
+ time-like, by field {'gate:created': 48, 'gate:updated': 48, 'gate_copy:created': 1672, 'gate_copy:done_at': 412, 'gate_copy:due_date': 412, 'gate_copy:end_date': 412, 'gate_copy:start_date': 412, 'gate_copy:updated': 1672, 'gate_dump:created': 6988, 'gate_dump:done_at': 40, 'gate_dump:due_date': 444, 'gate_result:created': 26, 'gate_result:due_date': 6, 'proposal:created': 56, 'proposal:updated': 56, 'raw:created': 37112, 'raw:deletion_scheduled_at': 200, 'raw:done_at': 12250, 'raw:due_date': 12250, 'raw:end_date': 12250, 'raw:start_date': 12250, 'raw:updated': 37112}
+ "not set" {'gate_dump:done_at': 1246, 'gate_dump:start_date': 1286, 'gate_dump:end_date': 1286, 'gate_dump:due_date': 842, 'gate_result:done_at': 7, 'gate_result:end_date': 7, 'gate_result:start_date': 7, 'gate_result:due_date': 1}
+ "<absent>" {'gate_result:project[1].before[2]': 1, 'gate_result:project[2].background_blur_hash': 1, 'gate_result:project[2].background_information': 1, 'gate_result:project[2].created': 1, 'gate_result:project[2].description': 1, 'gate_result:project[2].hex_color': 1, 'gate_result:project[2].id': 1, 'gate_result:project[2].identifier': 1, 'gate_result:project[2].is_archived': 1, 'gate_result:project[2].is_favorite': 1, 'gate_result:project[2].owner': 1, 'gate_result:project[2].parent_project_id': 1, 'gate_result:project[2].title': 1, 'gate_result:project[2].view[5].bucket_configuration': 1, 'gate_result:project[2].view[5].bucket_configuration_mode': 1}
+ FREE TEXT HITS 0 []
+ distinct texts {'name': 3, 'title': 71, 'description': 5, 'identifier': 60, 'hex_color': 2, 'username': 2, 's': 1, 'filter': 5, 'comment': 1} containing a time inside: [('filter', 'due_date >= 2026-12-16T05:00:00Z && due_date < 2026-12-17T05:00:00Z')] containing absent: [('title', '<absent>'), ('identifier', '<absent>'), ('hex_color', '<absent>'), ('filter', '<absent>')]
+## runs/stageB/audit_onkontrol {} 0.0 s
+ free-text values read {}
+ time-like, by field {}
+ "not set" {}
+ "<absent>" {}
+ FREE TEXT HITS 0 []
+ distinct texts {} containing a time inside: [] containing absent: []
+## runs/stageB/audit_puanlayici {} 0.0 s
+ free-text values read {}
+ time-like, by field {}
+ "not set" {}
+ "<absent>" {}
+ FREE TEXT HITS 0 []
+ distinct texts {} containing a time inside: [] containing absent: []
+## runs/stageB/echo {'other files': 5, 'gate files': 3, 'gate copies': 0, 'gate results': 3, 'raw files': 3} 0.1 s
+ free-text values read {'other': 2091, 'proposal': 3, 'raw': 5810}
+ time-like, by field {'other:created': 710, 'other:deletion_scheduled_at': 1, 'other:done_at': 332, 'other:due_date': 332, 'other:end_date': 254, 'other:start_date': 254, 'other:updated': 632, 'raw:created': 2332, 'raw:deletion_scheduled_at': 16, 'raw:done_at': 686, 'raw:due_date': 686, 'raw:end_date': 686, 'raw:start_date': 686, 'raw:updated': 2332}
+ "not set" {}
+ "<absent>" {}
+ FREE TEXT HITS 0 []
+ distinct texts {'s': 1, 'filter': 3, 'description': 13, 'title': 54, 'hex_color': 1, 'identifier': 52, 'name': 2, 'username': 2} containing a time inside: [] containing absent: []
+## runs/stageB/k1_check {'gate files': 1, 'dumps': 2, 'gate copies': 14, 'gate results': 1, 'raw files': 1} 0.0 s
+ free-text values read {'proposal': 2, 'gate_dump': 340, 'gate_copy': 122, 'raw': 2388}
+ time-like, by field {'gate_copy:created': 49, 'gate_copy:done_at': 16, 'gate_copy:due_date': 16, 'gate_copy:end_date': 16, 'gate_copy:start_date': 16, 'gate_copy:updated': 49, 'gate_dump:created': 176, 'gate_dump:done_at': 2, 'raw:created': 994, 'raw:deletion_scheduled_at': 4, 'raw:done_at': 268, 'raw:due_date': 268, 'raw:end_date': 268, 'raw:start_date': 268, 'raw:updated': 994}
+ "not set" {'gate_dump:done_at': 22, 'gate_dump:due_date': 24, 'gate_dump:start_date': 24, 'gate_dump:end_date': 24}
+ "<absent>" {}
+ FREE TEXT HITS 0 []
+ distinct texts {'title': 25, 'description': 2, 'name': 1, 'identifier': 6, 'hex_color': 1, 'username': 1, 's': 1, 'filter': 2, 'comment': 1} containing a time inside: [] containing absent: []
+## runs/stageB/k1_check2 {'gate files': 5, 'dumps': 17, 'gate copies': 112, 'gate results': 5, 'raw files': 5} 0.4 s
+ free-text values read {'proposal': 37, 'gate_dump': 2395, 'gate_copy': 1043, 'raw': 12442, 'gate': 26, 'gate_result': 2}
+ time-like, by field {'gate:created': 12, 'gate:updated': 12, 'gate_copy:created': 418, 'gate_copy:done_at': 103, 'gate_copy:due_date': 103, 'gate_copy:end_date': 103, 'gate_copy:start_date': 103, 'gate_copy:updated': 418, 'gate_dump:created': 1166, 'gate_dump:done_at': 10, 'gate_dump:due_date': 42, 'proposal:created': 14, 'proposal:updated': 14, 'raw:created': 4626, 'raw:deletion_scheduled_at': 18, 'raw:done_at': 1739, 'raw:due_date': 1739, 'raw:end_date': 1739, 'raw:start_date': 1739, 'raw:updated': 4626}
+ "not set" {'gate_dump:done_at': 231, 'gate_dump:due_date': 199, 'gate_dump:start_date': 241, 'gate_dump:end_date': 241}
+ "<absent>" {}
+ FREE TEXT HITS 0 []
+ distinct texts {'title': 69, 'description': 4, 'name': 1, 'identifier': 59, 'hex_color': 1, 'username': 2, 's': 1, 'filter': 4, 'comment': 1} containing a time inside: [('filter', 'due_date >= 2026-12-16T05:00:00Z && due_date < 2026-12-17T05:00:00Z')] containing absent: []
+## runs/stageB/k1_check3 {'gate files': 5, 'dumps': 17, 'gate copies': 112, 'gate results': 5, 'raw files': 5} 0.3 s
+ free-text values read {'proposal': 37, 'gate_dump': 2395, 'gate_copy': 1043, 'raw': 12442, 'gate': 26, 'gate_result': 2}
+ time-like, by field {'gate:created': 12, 'gate:updated': 12, 'gate_copy:created': 418, 'gate_copy:done_at': 103, 'gate_copy:due_date': 103, 'gate_copy:end_date': 103, 'gate_copy:start_date': 103, 'gate_copy:updated': 418, 'gate_dump:created': 1166, 'gate_dump:done_at': 10, 'gate_dump:due_date': 42, 'proposal:created': 14, 'proposal:updated': 14, 'raw:created': 4626, 'raw:deletion_scheduled_at': 18, 'raw:done_at': 1739, 'raw:due_date': 1739, 'raw:end_date': 1739, 'raw:start_date': 1739, 'raw:updated': 4626}
+ "not set" {'gate_dump:done_at': 231, 'gate_dump:due_date': 199, 'gate_dump:start_date': 241, 'gate_dump:end_date': 241}
+ "<absent>" {}
+ FREE TEXT HITS 0 []
+ distinct texts {'title': 69, 'description': 4, 'name': 1, 'identifier': 59, 'hex_color': 1, 'username': 2, 's': 1, 'filter': 4, 'comment': 1} containing a time inside: [('filter', 'due_date >= 2026-12-16T05:00:00Z && due_date < 2026-12-17T05:00:00Z')] containing absent: []
+## runs/stageB/k1_check4 {'gate files': 5, 'dumps': 17, 'gate copies': 112, 'gate results': 5, 'raw files': 5} 0.4 s
+ free-text values read {'proposal': 37, 'gate_dump': 2395, 'gate_copy': 1043, 'gate': 26, 'gate_result': 2, 'raw': 12442}
+ time-like, by field {'gate:created': 12, 'gate:updated': 12, 'gate_copy:created': 418, 'gate_copy:done_at': 103, 'gate_copy:due_date': 103, 'gate_copy:end_date': 103, 'gate_copy:start_date': 103, 'gate_copy:updated': 418, 'gate_dump:created': 1166, 'gate_dump:done_at': 10, 'gate_dump:due_date': 42, 'proposal:created': 14, 'proposal:updated': 14, 'raw:created': 4626, 'raw:deletion_scheduled_at': 18, 'raw:done_at': 1739, 'raw:due_date': 1739, 'raw:end_date': 1739, 'raw:start_date': 1739, 'raw:updated': 4626}
+ "not set" {'gate_dump:done_at': 231, 'gate_dump:due_date': 199, 'gate_dump:start_date': 241, 'gate_dump:end_date': 241}
+ "<absent>" {}
+ FREE TEXT HITS 0 []
+ distinct texts {'title': 69, 'description': 4, 'identifier': 59, 'hex_color': 1, 'name': 1, 'username': 2, 's': 1, 'filter': 4, 'comment': 1} containing a time inside: [('filter', 'due_date >= 2026-12-16T05:00:00Z && due_date < 2026-12-17T05:00:00Z')] containing absent: []
+## runs/stageB/k1_check5 {'gate files': 5, 'dumps': 17, 'gate copies': 112, 'gate results': 5, 'raw files': 5} 0.3 s
+ free-text values read {'proposal': 37, 'gate_dump': 2395, 'gate_copy': 1043, 'raw': 12442, 'gate': 26, 'gate_result': 2}
+ time-like, by field {'gate:created': 12, 'gate:updated': 12, 'gate_copy:created': 418, 'gate_copy:done_at': 103, 'gate_copy:due_date': 103, 'gate_copy:end_date': 103, 'gate_copy:start_date': 103, 'gate_copy:updated': 418, 'gate_dump:created': 1166, 'gate_dump:done_at': 10, 'gate_dump:due_date': 42, 'proposal:created': 14, 'proposal:updated': 14, 'raw:created': 4626, 'raw:deletion_scheduled_at': 18, 'raw:done_at': 1739, 'raw:due_date': 1739, 'raw:end_date': 1739, 'raw:start_date': 1739, 'raw:updated': 4626}
+ "not set" {'gate_dump:done_at': 231, 'gate_dump:due_date': 199, 'gate_dump:start_date': 241, 'gate_dump:end_date': 241}
+ "<absent>" {}
+ FREE TEXT HITS 0 []
+ distinct texts {'description': 4, 'name': 1, 'title': 69, 'identifier': 59, 'hex_color': 1, 'username': 2, 's': 1, 'filter': 4, 'comment': 1} containing a time inside: [('filter', 'due_date >= 2026-12-16T05:00:00Z && due_date < 2026-12-17T05:00:00Z')] containing absent: []
+## runs/stageB/k1_check6 {'gate files': 5, 'dumps': 17, 'gate copies': 112, 'gate results': 5, 'raw files': 5} 0.3 s
+ free-text values read {'proposal': 37, 'gate_dump': 2395, 'gate_copy': 1043, 'raw': 12442, 'gate': 26, 'gate_result': 2}
+ time-like, by field {'gate:created': 12, 'gate:updated': 12, 'gate_copy:created': 418, 'gate_copy:done_at': 103, 'gate_copy:due_date': 103, 'gate_copy:end_date': 103, 'gate_copy:start_date': 103, 'gate_copy:updated': 418, 'gate_dump:created': 1166, 'gate_dump:done_at': 10, 'gate_dump:due_date': 42, 'proposal:created': 14, 'proposal:updated': 14, 'raw:created': 4626, 'raw:deletion_scheduled_at': 18, 'raw:done_at': 1739, 'raw:due_date': 1739, 'raw:end_date': 1739, 'raw:start_date': 1739, 'raw:updated': 4626}
+ "not set" {'gate_dump:done_at': 231, 'gate_dump:due_date': 199, 'gate_dump:start_date': 241, 'gate_dump:end_date': 241}
+ "<absent>" {}
+ FREE TEXT HITS 0 []
+ distinct texts {'title': 69, 'description': 4, 'name': 1, 'identifier': 59, 'hex_color': 1, 'username': 2, 's': 1, 'filter': 4, 'comment': 1} containing a time inside: [('filter', 'due_date >= 2026-12-16T05:00:00Z && due_date < 2026-12-17T05:00:00Z')] containing absent: []
+## runs/stageB/main {'gate files': 97, 'gate copies': 980, 'gate results': 81, 'raw files': 67, 'dumps': 127} 0.7 s
+ free-text values read {'proposal': 287, 'gate_dump': 10208, 'gate_copy': 3081, 'raw': 36034, 'gate': 194, 'gate_result': 214}
+ time-like, by field {'gate:created': 32, 'gate:done_at': 8, 'gate:due_date': 8, 'gate:end_date': 8, 'gate:start_date': 8, 'gate:updated': 16, 'gate_copy:created': 1150, 'gate_copy:done_at': 258, 'gate_copy:due': 84, 'gate_copy:due_date': 258, 'gate_copy:end_date': 258, 'gate_copy:start_date': 258, 'gate_copy:updated': 1098, 'gate_dump:created': 5382, 'gate_dump:done_at': 11, 'gate_dump:due_date': 175, 'gate_result:created': 68, 'gate_result:done_at': 3, 'gate_result:due_date': 1, 'proposal:created': 44, 'proposal:done_at': 21, 'proposal:due_date': 23, 'proposal:end_date': 11, 'proposal:start_date': 11, 'proposal:updated': 26, 'raw:created': 15079, 'raw:deletion_scheduled_at': 150, 'raw:done_at': 3949, 'raw:due_date': 3952, 'raw:end_date': 3932, 'raw:start_date': 3932, 'raw:updated': 15072}
+ "not set" {'gate_dump:done_at': 531, 'gate_dump:due_date': 367, 'gate_dump:start_date': 542, 'gate_dump:end_date': 542, 'gate_result:done_at': 6, 'gate_result:end_date': 3, 'gate_result:start_date': 3, 'gate_result:due_date': 2}
+ "<absent>" {'gate_result:project[2].view[8].column[8].cards': 7, 'gate_result:project[2].view[8].column[8].created': 7, 'gate_result:project[2].view[8].column[8].created_by': 7, 'gate_result:project[2].view[8].column[8].id': 7, 'gate_result:project[2].view[8].column[8].limit': 7, 'gate_result:project[2].view[8].column[8].position': 7, 'gate_result:project[2].view[8].column[8].project_view_id': 7, 'gate_result:project[2].view[8].column[8].title': 7, 'gate_result:project[2].view[8].column[1].assignees': 1, 'gate_result:project[2].view[8].column[1].attachments': 1, 'gate_result:project[2].view[8].column[1].bucket_id': 1, 'gate_result:project[2].view[8].column[1].cards': 1, 'gate_result:project[2].view[8].column[1].cover_image_attachment_id': 1, 'gate_result:project[2].view[8].column[1].created': 1, 'gate_result:project[2].view[8].column[1].created_by': 1}
+ FREE TEXT HITS 0 []
+ distinct texts {'name': 4, 'description': 41, 'title': 75, 'identifier': 8, 'hex_color': 2, 'username': 3, 's': 1, 'filter': 9, 'comment': 1} containing a time inside: [('filter', 'done = false && due_date >= 2026-12-16T00:00:00Z && due_date < 2026-12-17T00:00:')] containing absent: [('title', '<absent>'), ('identifier', '<absent>'), ('hex_color', '<absent>')]
+## runs/stageB/pilot1 {'gate files': 10, 'dumps': 30, 'gate copies': 239, 'gate results': 14, 'raw files': 10} 0.4 s
+ free-text values read {'proposal': 42, 'gate_dump': 4245, 'gate_copy': 2340, 'gate': 28, 'gate_result': 8, 'raw': 12081}
+ time-like, by field {'gate_copy:created': 814, 'gate_copy:done_at': 298, 'gate_copy:due_date': 298, 'gate_copy:end_date': 298, 'gate_copy:start_date': 298, 'gate_copy:updated': 814, 'gate_dump:created': 2058, 'gate_dump:done_at': 13, 'gate_dump:due_date': 84, 'raw:created': 4517, 'raw:deletion_scheduled_at': 19, 'raw:done_at': 1681, 'raw:due_date': 1681, 'raw:end_date': 1681, 'raw:start_date': 1681, 'raw:updated': 4517}
+ "not set" {'gate_dump:done_at': 424, 'gate_dump:start_date': 437, 'gate_dump:end_date': 437, 'gate_dump:due_date': 353}
+ "<absent>" {}
+ FREE TEXT HITS 0 []
+ distinct texts {'name': 3, 'description': 12, 'title': 69, 'identifier': 59, 'hex_color': 1, 'username': 2, 's': 1, 'filter': 4, 'comment': 1} containing a time inside: [] containing absent: []
+## runs/stageB/pilot2 {'gate files': 10, 'dumps': 20, 'gate copies': 154, 'gate results': 16, 'raw files': 10} 0.3 s
+ free-text values read {'proposal': 52, 'gate_dump': 3020, 'gate_copy': 1589, 'gate': 30, 'raw': 8813, 'gate_result': 4}
+ time-like, by field {'gate:created': 4, 'gate:done_at': 4, 'gate:due_date': 4, 'gate_copy:created': 542, 'gate_copy:done_at': 230, 'gate_copy:due_date': 230, 'gate_copy:end_date': 219, 'gate_copy:start_date': 219, 'gate_copy:updated': 531, 'gate_dump:created': 1464, 'gate_dump:done_at': 7, 'gate_dump:due_date': 48, 'proposal:created': 3, 'proposal:done_at': 3, 'proposal:due_date': 3, 'raw:created': 3236, 'raw:deletion_scheduled_at': 10, 'raw:done_at': 1253, 'raw:due_date': 1253, 'raw:end_date': 1253, 'raw:start_date': 1253, 'raw:updated': 3236}
+ "not set" {'gate_dump:done_at': 305, 'gate_dump:start_date': 312, 'gate_dump:end_date': 312, 'gate_dump:due_date': 264}
+ "<absent>" {}
+ FREE TEXT HITS 0 []
+ distinct texts {'name': 2, 'description': 12, 'title': 69, 'identifier': 59, 'hex_color': 1, 'username': 2, 's': 1, 'filter': 4, 'comment': 1} containing a time inside: [] containing absent: []
+## runs/stageB/pilot3 {'gate files': 10, 'gate copies': 235, 'gate results': 15, 'raw files': 10, 'dumps': 28} 0.3 s
+ free-text values read {'raw': 15640, 'proposal': 43, 'gate_dump': 4031, 'gate_copy': 2124, 'gate': 30, 'gate_result': 18}
+ time-like, by field {'gate_copy:created': 723, 'gate_copy:done_at': 286, 'gate_copy:due_date': 286, 'gate_copy:end_date': 286, 'gate_copy:start_date': 286, 'gate_copy:updated': 723, 'gate_dump:created': 1954, 'gate_dump:done_at': 8, 'gate_dump:due_date': 84, 'gate_result:created': 6, 'raw:created': 5812, 'raw:deletion_scheduled_at': 25, 'raw:done_at': 2192, 'raw:due_date': 2192, 'raw:end_date': 2192, 'raw:start_date': 2192, 'raw:updated': 5812}
+ "not set" {'gate_dump:done_at': 408, 'gate_dump:start_date': 416, 'gate_dump:end_date': 416, 'gate_dump:due_date': 332}
+ "<absent>" {'gate_result:project[3].view[12].column[10].cards': 1, 'gate_result:project[3].view[12].column[10].created': 1, 'gate_result:project[3].view[12].column[10].created_by': 1, 'gate_result:project[3].view[12].column[10].id': 1, 'gate_result:project[3].view[12].column[10].limit': 1, 'gate_result:project[3].view[12].column[10].position': 1, 'gate_result:project[3].view[12].column[10].project_view_id': 1, 'gate_result:project[3].view[12].column[10].title': 1, 'gate_result:project[3].view[12].column[8].cards': 1, 'gate_result:project[3].view[12].column[8].created': 1, 'gate_result:project[3].view[12].column[8].created_by': 1, 'gate_result:project[3].view[12].column[8].id': 1, 'gate_result:project[3].view[12].column[8].limit': 1, 'gate_result:project[3].view[12].column[8].position': 1, 'gate_result:project[3].view[12].column[8].project_view_id': 1}
+ FREE TEXT HITS 0 []
+ distinct texts {'username': 2, 'title': 70, 'name': 2, 'description': 10, 'hex_color': 1, 'identifier': 59, 's': 1, 'filter': 4, 'comment': 1} containing a time inside: [] containing absent: [('title', '<absent>')]
+## runs/stageB/probe_bodies {} 0.0 s
+ free-text values read {}
+ time-like, by field {}
+ "not set" {}
+ "<absent>" {}
+ FREE TEXT HITS 0 []
+ distinct texts {} containing a time inside: [] containing absent: []
+## runs/stageB/replay {'other files': 9} 0.1 s
+ free-text values read {'other': 3729}
+ time-like, by field {'other:before': 3, 'other:created': 1350, 'other:deletion_scheduled_at': 2, 'other:done_at': 526, 'other:due_date': 526, 'other:end_date': 422, 'other:start_date': 422, 'other:updated': 1243}
+ "not set" {}
+ "<absent>" {'other:after': 24}
+ FREE TEXT HITS 0 []
+ distinct texts {'description': 23, 'title': 52, 'hex_color': 1, 'identifier': 53, 'name': 2, 'username': 2, 's': 1, 'filter': 1} containing a time inside: [] containing absent: []
+## runs/stageB/replay2 {'other files': 9} 0.0 s
+ free-text values read {'other': 2768}
+ time-like, by field {'other:before': 3, 'other:created': 973, 'other:deletion_scheduled_at': 2, 'other:done_at': 402, 'other:due_date': 402, 'other:end_date': 298, 'other:start_date': 298, 'other:updated': 866}
+ "not set" {}
+ "<absent>" {'other:after': 24}
+ FREE TEXT HITS 0 []
+ distinct texts {'description': 23, 'title': 52, 'hex_color': 1, 'identifier': 53, 'name': 2, 'username': 2, 's': 1, 'filter': 1} containing a time inside: [] containing absent: []
+## runs/stageB/scorer_fakes_check {'gate files': 9, 'dumps': 24, 'gate copies': 189, 'gate results': 9} 0.1 s
+ free-text values read {'proposal': 15, 'gate_dump': 2766, 'gate_copy': 198, 'gate': 30}
+ time-like, by field {'gate:created': 12, 'gate:updated': 12, 'gate_copy:created': 72, 'gate_copy:updated': 72, 'gate_dump:created': 1428, 'gate_dump:done_at': 6, 'gate_dump:due_date': 108, 'proposal:created': 6, 'proposal:updated': 6}
+ "not set" {'gate_dump:done_at': 192, 'gate_dump:start_date': 198, 'gate_dump:end_date': 198, 'gate_dump:due_date': 90}
+ "<absent>" {}
+ FREE TEXT HITS 0 []
+ distinct texts {'name': 2, 'title': 34, 'description': 1, 'identifier': 1, 'hex_color': 1, 'username': 2, 's': 1, 'filter': 3, 'comment': 1} containing a time inside: [] containing absent: []
+## runs/stageB/triage {'other files': 10, 'gate files': 3, 'gate copies': 0, 'gate results': 3, 'raw files': 3} 0.1 s
+ free-text values read {'other': 4667, 'proposal': 3, 'raw': 5810}
+ time-like, by field {'other:created': 1586, 'other:deletion_scheduled_at': 1, 'other:done_at': 709, 'other:due_date': 710, 'other:end_date': 579, 'other:start_date': 579, 'other:updated': 1456, 'raw:created': 2332, 'raw:deletion_scheduled_at': 16, 'raw:done_at': 686, 'raw:due_date': 686, 'raw:end_date': 686, 'raw:start_date': 686, 'raw:updated': 2332}
+ "not set" {}
+ "<absent>" {}
+ FREE TEXT HITS 0 []
+ distinct texts {'s': 1, 'filter': 3, 'description': 27, 'title': 57, 'hex_color': 1, 'identifier': 52, 'name': 2, 'username': 2} containing a time inside: [] containing absent: []
+## runs/trap {'gate files': 57, 'dumps': 210, 'gate copies': 1046, 'gate results': 52, 'raw files': 57} 1.3 s
+ free-text values read {'proposal': 75, 'gate_dump': 31986, 'gate_copy': 13125, 'raw': 105546}
+ time-like, by field {'gate_copy:created': 5476, 'gate_copy:done_at': 1781, 'gate_copy:due_date': 1781, 'gate_copy:end_date': 1781, 'gate_copy:start_date': 1781, 'gate_copy:updated': 5476, 'gate_dump:created': 15792, 'gate_dump:done_at': 692, 'raw:created': 42463, 'raw:deletion_scheduled_at': 150, 'raw:done_at': 12928, 'raw:due_date': 12928, 'raw:end_date': 12928, 'raw:start_date': 12928, 'raw:updated': 42463}
+ "not set" {'gate_dump:done_at': 2384, 'gate_dump:due_date': 3076, 'gate_dump:start_date': 3076, 'gate_dump:end_date': 3076}
+ "<absent>" {}
+ FREE TEXT HITS 0 []
+ distinct texts {'description': 2, 'name': 1, 'title': 198, 'identifier': 17, 'hex_color': 1, 'username': 1, 's': 1, 'filter': 2, 'comment': 1} containing a time inside: [] containing absent: []
+## runs/ui {'gate files': 28, 'dumps': 90, 'gate copies': 452, 'gate results': 22, 'raw files': 28, 'other files': 2} 0.5 s
+ free-text values read {'proposal': 55, 'gate_dump': 12792, 'gate_copy': 5041, 'raw': 38000, 'gate': 16, 'gate_result': 8}
+ time-like, by field {'gate_copy:created': 2064, 'gate_copy:done_at': 665, 'gate_copy:due_date': 665, 'gate_copy:end_date': 665, 'gate_copy:start_date': 665, 'gate_copy:updated': 2064, 'gate_dump:created': 6332, 'gate_dump:done_at': 218, 'gate_dump:due_date': 20, 'proposal:created': 4, 'proposal:updated': 4, 'raw:created': 15321, 'raw:deletion_scheduled_at': 74, 'raw:done_at': 4588, 'raw:due_date': 4589, 'raw:end_date': 4589, 'raw:start_date': 4589, 'raw:updated': 15321}
+ "not set" {'gate_dump:done_at': 984, 'gate_dump:due_date': 1182, 'gate_dump:start_date': 1202, 'gate_dump:end_date': 1202}
+ "<absent>" {}
+ FREE TEXT HITS 0 []
+ distinct texts {'title': 51, 'description': 5, 'name': 1, 'identifier': 12, 'hex_color': 1, 'username': 2, 's': 1, 'filter': 5, 'comment': 1} containing a time inside: [('filter', 'done = false && due_date >= 2026-12-16T00:00:00Z && due_date < 2026-12-17T00:00:')] containing absent: []

@@ -177,3 +177,10 @@ Gemini çağrısı, yayın ve commit yok. Aksi yazılmadıkça ÇALIŞTIRILDI. 5
 **Görüntüler:** `runs/ui/screens/round7_1920_{wmgo,cgia}_{waiting,middle,end,end_reply,replay}.png`. Düzeltmelerden önce çekildi. Onay görüntüleri onay kaydının yanında.
 
 **Bundan sonra:** onay deneyen otomatik kontrol, sunucuyu geçici klasörle açar: `App(home=GEÇİCİ_KLASÖR)` ve `make_server` (`tests/test_ui.py` böyle yapar). `python -m ui` ile açılan sayfada otomatik onay verilmez.
+
+## 9. tur: dış denetimden sonra (27 Aralık 2026)
+- "Two causes" açıklaması artık yalnız ölçüleni söylüyor: denenen çareler içinde iki ayrı düzeltme de gerekliydi; iki bağımsız kök neden kanıtlanmış sayılmaz. "There is exactly one cause" kontrolü "The fix is one single correction" oldu.
+- Veri ve sağlam örnek sözleri daraltıldı: "monitored customer data", "healthy examples".
+- Hüküm tarafında üç etiket: çare "shown by experiment"; diğer açıklama kapının sayımına göre ("tried, did not help" gibi); ajanın veya tablonun açıklaması "not proven".
+- Müşteri yanıtı da (`src/runner/reply.py`) aynı biçimde daraltıldı; hüküm buna bağlı değil. Eski koşuların yanıtı kayıttan aynen gösterilir, yeniden yazılmaz; sayfa bunu yanıtın üstünde söyler.
+- Videoda tablo başlığı eski: "Other things still work".

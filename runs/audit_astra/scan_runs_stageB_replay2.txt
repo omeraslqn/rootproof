@@ -1,0 +1,7 @@
+## runs/stageB/replay2 {'other files': 9} 0.0 s
+ free-text values read {'other': 2768}
+ time-like, by field {'other:before': 3, 'other:created': 973, 'other:deletion_scheduled_at': 2, 'other:done_at': 402, 'other:due_date': 402, 'other:end_date': 298, 'other:start_date': 298, 'other:updated': 866}
+ "not set" {}
+ "<absent>" {'other:after': 24}
+ FREE TEXT HITS 0 []
+ distinct texts {'description': 23, 'title': 52, 'hex_color': 1, 'identifier': 53, 'name': 2, 'username': 2, 's': 1, 'filter': 1} containing a time inside: [] containing absent: []

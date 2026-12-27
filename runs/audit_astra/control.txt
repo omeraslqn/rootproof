@@ -1,0 +1,7 @@
+## /private/tmp/claude-501/s/649716099013/scratchpad/ctl {'gate files': 1, 'dumps': 1, 'gate copies': 0, 'gate results': 0} 0.0 s
+ free-text values read {'gate_dump': 3}
+ time-like, by field {'gate_dump:title': 1}
+ "not set" {'gate_dump:filter': 1}
+ "<absent>" {'gate_dump:description': 1}
+ FREE TEXT HITS 3 [('/private/tmp/claude-501/s/649716099013/scratchpad/ctl/x/gate.jsonl', 'gate_dump', 'task[1].title', '2026-01-01T00:00:00+00:00'), ('/private/tmp/claude-501/s/649716099013/scratchpad/ctl/x/gate.jsonl', 'gate_dump', 'project[2].description', '<absent>'), ('/private/tmp/claude-501/s/649716099013/scratchpad/ctl/x/gate.jsonl', 'gate_dump', 'filter', 'not set')]
+ distinct texts {'title': 1, 'description': 1, 'filter': 1} containing a time inside: [] containing absent: []

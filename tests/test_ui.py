@@ -624,3 +624,40 @@ def test_the_recording_picker_follows_the_page_then_the_reader():
         'pickRecording(r, "old", "new"), pickRecording(r, null, "old"), pickRecording(r, "other", "old"), pickRecording(r, null, "gone")]))'
     done = subprocess.run(["node", "-e", f"{source}\n{cases}"], capture_output=True, text=True, check=True)
     assert json.loads(done.stdout) == ["old", "old", "old", None]
+
+
+def test_the_page_says_no_more_than_the_gate_measured():
+    meaning = VERDICTS["TWO_CAUSES"][1]
+    assert "both needed" in meaning and "does not prove two independent root causes" in meaning
+    assert "monitored" in CHECKS["DATA"][0] and "healthy examples" in CHECKS["HEALTHY"][0]
+
+
+def test_every_accepted_verdict_labels_what_the_rival_fix_did():
+    """The label beside the rival idea must fit the counts in the table of the gate."""
+    found = set()
+    for path in sorted((ROOT / "runs/stageB/main").glob("k[14]_*")) + sorted((ROOT / "runs/stage4/main").glob("k[14]_*")):
+        shown = build(path, None) if path.name.startswith("k1") else build(None, path)
+        if not (shown["outcome"] or {}).get("evidence"):
+            continue
+        evidence = shown["outcome"]["evidence"]
+        rival = next(c for c in evidence["columns"] if "rival fix" in c["name"].lower())
+        label = evidence["rival_result"][0]
+        found.add(label)
+        assert (label == "tried, did not help") == (rival["problem"] == rival["copies"]), path
+        assert label != "tried, also worked" or rival["goal"] == rival["healthy"] == rival["copies"], path
+    assert "tried, did not help" in found and len(found) > 1, found
+
+
+def test_an_old_reply_is_shown_as_recorded_and_not_written_anew(recorded):
+    """Approval is bound to this text, so it must be the text in the record, letter by letter."""
+    texts = {}  # case and repeat -> replies; the playbook may have decided before the agent
+    for path in (p for folder in BATCHES.values() for p in folder.glob("k*/events.jsonl")):
+        found = texts.setdefault(path.parent.name.split("_", 1)[1].rsplit("_", 1)[0], set())
+        found.update(json.loads(line)["data"]["text"] for line in path.read_text().splitlines() if '"type": "reply"' in line)
+    seen = 0
+    for entry in recorded.overview()["recordings"]:
+        if reply := recorded.run(entry["id"])["outcome"].get("reply"):
+            assert reply in texts[entry["id"].split("_", 1)[1].rsplit("_", 1)[0]], entry["id"]
+            seen += 1
+    assert seen > 20
+    assert "Shown as it was recorded" in (STATIC / "app.js").read_text()

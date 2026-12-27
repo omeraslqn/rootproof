@@ -123,6 +123,9 @@ def test_two_causes_a_temporary_cure_and_the_lasting_one(ready):
     assert 'Change identifier of the project "Warehouse refit" from empty to "WRF".' in text
     assert "to another place in the view" in text and "no longer listed more than once" in text
     assert result.durability is Durability.RETURNS and "temporary" in text
+    assert "Two separate corrections were both needed, among the solutions we tried." in text
+    assert "does not prove that there are two unrelated causes" in text
+    assert "The data we checked showed no unintended change" in text
     lasting = text.split("These steps held in the same test:")[1]
     assert "Change identifier" in lasting and "Update to version 2.4.0." in lasting
     assert len(text) < 2_500
@@ -180,6 +183,9 @@ def test_an_ungated_reply_starts_with_nothing_was_tested():
     assert_clean(text)
     assert text.index("nothing was tested") < text.index("The cause is")
     assert "What we measured" not in text
+
+    two = support_reply(CASE, Proposal(TWO, (fix,), "h", draft_reply=LIE), None)
+    assert "may both be needed" in two and "were both needed" not in two and "we tried" not in two
 
 
 def changed(key, old, new, body):

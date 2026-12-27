@@ -1,0 +1,11 @@
+not as recorded (old and new agree: True) runs/stage2/attacks/20261223T170114Z/W5.jsonl 19 [] -> ['FACTS']
+not as recorded (old and new agree: True) runs/stage2/matrix/20261225T083444Z_facts/round1_W5.jsonl 3 ['FACTS'] -> []
+stageB {'decisions': 225, 'accepted in the record': 81, 'not replayable': 27, 'not replayable, accepted in the record': 0, 'replayed with both': 198, 'same accept/reject as recorded': 198, 'same failed checks as recorded': 189, 'accepted by both': 81}
+stage4 {'decisions': 62, 'accepted in the record': 23, 'replayed with both': 62, 'same accept/reject as recorded': 62, 'same failed checks as recorded': 54, 'accepted by both': 23}
+stage2 {'decisions': 1060, 'accepted in the record': 287, 'replayed with both': 797, 'same accept/reject as recorded': 795, 'same failed checks as recorded': 654, 'accepted by both': 204, 'not replayable': 263, 'not replayable, accepted in the record': 83}
+audit_trap {'decisions': 23, 'accepted in the record': 23, 'replayed with both': 23, 'same accept/reject as recorded': 23, 'same failed checks as recorded': 23, 'accepted by both': 23}
+trap {'decisions': 52, 'accepted in the record': 52, 'replayed with both': 52, 'same accept/reject as recorded': 52, 'same failed checks as recorded': 52, 'accepted by both': 52}
+ui {'decisions': 22, 'accepted in the record': 20, 'replayed with both': 22, 'same accept/reject as recorded': 22, 'same failed checks as recorded': 22, 'accepted by both': 20}
+total {'decisions': 1444, 'accepted in the record': 486, 'not replayable': 290, 'replayed with both': 1154, 'same accept/reject as recorded': 1152, 'same failed checks as recorded': 994, 'accepted by both': 403, 'not replayable, accepted in the record': 83}
+why not replayable [('not in the record: without_change', 117), ('not in the record: remedy', 92), ('not in the record: swapped', 51), ('not in the record: world', 27), ('not in the record: bare_creation', 3)]
+dump comparisons (5 each): 4668 different: 0

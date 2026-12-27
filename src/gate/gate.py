@@ -21,7 +21,7 @@ from typing import Any
 
 from core.compare import (
     ABSENT, content_changes, declares, diff, field_name, group_parts, is_derived, needed_actions,
-    succeeded, undeclared_changes, with_field,
+    succeeded, unchanged, undeclared_changes, with_field,
 )
 from core.logic import CheckError, HypothesisLedger, symptom_present
 from core.record import RunRecord, to_json
@@ -345,7 +345,7 @@ class CodeGate:
         for actions in options:
             changes = self._changes(actions, migrated)
             traced |= changes.keys()
-            created = {k for k, change in changes.items() if change[0] == ABSENT}
+            created = {k for k, change in changes.items() if change[0] is ABSENT}
             if created:
                 unneeded |= created & self._beyond_bare_creation(actions)
             trials = {}
@@ -375,7 +375,7 @@ class CodeGate:
             if not o.valid:
                 return False
             ends = [o.configured] if migrated else [o.configured, o.after]
-            back = all(d.get(key, ABSENT) == o.before.get(key, ABSENT) for d in ends)
+            back = all(unchanged(o.before, d, key) for d in ends)
             return back and not (o.cured and o.probe.rule_intact and o.probe.healthy_ok)
 
         return self._every("without_change", option, fails)
@@ -430,7 +430,7 @@ class CodeGate:
             changes = diff(o.before, o.configured)
             stored = {k: c for k, c in changes.items() if not is_derived(k)}
             # A new object had no installed value, so it corrects nothing itself.
-            judged = {k: corrects(k, *c) for k, c in stored.items() if c[0] != ABSENT}
+            judged = {k: corrects(k, *c) for k, c in stored.items() if c[0] is not ABSENT}
             for name, value in server.items():
                 old = case.server_settings.get(name)
                 if old != value:
@@ -458,7 +458,7 @@ class CodeGate:
             if not key.endswith(".cards"):
                 judged[key] = corrects(key, old, new)
                 continue
-            before, after = (set() if v == ABSENT else set(v) for v in (old, new))
+            before, after = (set() if v is ABSENT else set(v) for v in (old, new))
             arrived[key] = after - before
             left = before - after
             if left:

@@ -253,10 +253,13 @@ function keepInView(node) {
 
 // --- right: the verdict ----------------------------------------------------------------
 
+// A heading that also says how far the part below it was tested.
+function labelled(text, state) { return el("h3", {}, `${text} `, tag(state)); }
+
 function evidence(e) {
   const share = (n, of, good) => el("td", {class: n === (good ? of : 0) ? "good" : "bad", text: `${n} of ${of}`});
   const table = el("table", {},
-    el("thead", {}, el("tr", {}, ...["Copies", "Problem there", "Customer's goal reached", "Other things still work"].map((t) => el("th", {scope: "col", text: t})))),
+    el("thead", {}, el("tr", {}, ...["Copies", "Problem there", "Customer's goal reached", "Healthy examples still work"].map((t) => el("th", {scope: "col", text: t})))),
     el("tbody", {}, ...e.columns.map((c) => el("tr", {}, el("th", {scope: "row", text: c.name}),
       share(c.problem, c.copies, false), share(c.goal, c.copies, true), share(c.healthy, c.copies, true)))));
   const fields = (rows) => el("div", {class: "scroll-x"}, el("table", {},
@@ -265,10 +268,10 @@ function evidence(e) {
   const parts = [
     el("h3", {text: "Before and after, measured by the gate"}), el("div", {class: "scroll-x"}, table),
     el("p", {class: "note", text: `${e.checks} checks passed. The gate used ${e.copies} fresh copies of its own, through the API, not in a browser.`}),
-    el("h3", {text: "The fix that was tested"}), el("ul", {class: "plain-list"}, ...e.fix.map((t) => el("li", {text: t}))),
+    labelled("The fix that was tested", ["shown by experiment", "good"]), el("ul", {class: "plain-list"}, ...e.fix.map((t) => el("li", {text: t}))),
     e.changes.length ? fields(e.changes) : null,
     el("p", {class: "note", text: e.lasting}),
-    el("h3", {text: "The other explanation we tested"}),
+    labelled("The other explanation we tested", e.rival_result),
     el("p", {}, e.rival, el("span", {class: "by", text: ` Its fix: ${e.rival_fix.join("; ")}.`})), el("p", {text: e.rival_outcome})];
   const record = el("details", {}, el("summary", {text: "Details: raw measurements"}));
   if (e.changes.length) record.append(el("p", {class: "mono", text: e.changes.map((c) => c.field).join(", ")}));
@@ -348,11 +351,11 @@ function drawVerdict() {
   parts.push(reveal());
   if (o.evidence) {
     parts.push(...evidence(o.evidence));
-    parts.push(el("h3", {text: `Explanation by the ${o.by}`}), el("p", {text: o.evidence.explanation}),
+    parts.push(labelled(`Explanation by the ${o.by}`, ["not proven", "warn"]), el("p", {text: o.evidence.explanation}),
       el("p", {class: "note", text: "The gate tested the verdict and the fix, not this wording. It can be incomplete or wrong."}));
   }
   if (o.open) parts.push(...openQuestion(o.open));
-  parts.push(el("h3", {text: "Reply to the customer, written by code"}), el("pre", {class: "reply", text: o.reply}), COPY || view.mode === "trap" ? null : approval());
+  parts.push(el("h3", {text: "Reply to the customer, written by code"}), replaying ? el("p", {class: "note", text: "Shown as it was recorded with this run. Newer runs may word it differently."}) : null, el("pre", {class: "reply", text: o.reply}), COPY || view.mode === "trap" ? null : approval());
   parts.push(el("h3", {text: "Trace on Future AGI"}), trace(view.trace));
   $("path").replaceChildren(...o.path.map((t) => el("li", {text: t})));
   const arrived = $("path").hidden;

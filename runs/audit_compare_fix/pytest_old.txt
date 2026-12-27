@@ -1,0 +1,22 @@
+    
+        more = Action.api("POST", "/a/1", {"a": 1, "c": 5})
+        result = CodeGate(Lab(needs_a, "t")).evaluate(CASE, propose(SETTING, [more]), None)
+>       assert "MINIMAL" in failed(result) and result.unneeded_fields == ("thing.c",)
+E       AssertionError: assert ('MINIMAL' in {'DATA'})
+E        +  where {'DATA'} = failed(GateResult(proposed=<Verdict.MISCONFIGURATION: 'MISCONFIGURATION'>, checks=(GateCheck(code=<CheckCode.FORM: 'FORM'>, p... remedy_changes={'thing[1].a': [0, 1], 'thing[1].c': ['<absent>', 5]}, changed_fields=('thing.c',), unneeded_fields=()))
+
+tests/test_gate.py:237: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_core.py::test_flatten_keeps_unknown_fields - AssertionError...
+FAILED tests/test_core.py::test_text_that_looks_like_a_time_is_text[2026-12-27T12:00:00+03:00-2026-12-27T09:00:00Z]
+FAILED tests/test_core.py::test_text_that_looks_like_a_time_is_text[0001-01-01T00:00:00Z-not set]
+FAILED tests/test_core.py::test_text_that_looks_like_a_time_is_text[2026-02-31T12:00:00Z-2026-03-03T12:00:00Z]
+FAILED tests/test_core.py::test_known_times_are_compared_as_moments_and_never_raise
+FAILED tests/test_core.py::test_free_form_settings_are_compared_as_sent - Ass...
+FAILED tests/test_core.py::test_text_that_equals_the_marker_is_not_a_missing_field
+FAILED tests/test_gate.py::test_changed_customer_text_is_seen_whatever_it_looks_like[2026-12-27T12:00:00+03:00-2026-12-27T09:00:00Z]
+FAILED tests/test_gate.py::test_changed_customer_text_is_seen_whatever_it_looks_like[0001-01-01T00:00:00Z-not set]
+FAILED tests/test_gate.py::test_changed_customer_text_is_seen_whatever_it_looks_like[2026-02-31T12:00:00Z-2026-02-31T13:00:00Z]
+FAILED tests/test_gate.py::test_changed_customer_text_is_seen_whatever_it_looks_like[<absent>-None]
+FAILED tests/test_gate.py::test_a_setting_that_holds_the_marker_text_is_not_a_missing_setting
+12 failed, 173 passed in 1.53s

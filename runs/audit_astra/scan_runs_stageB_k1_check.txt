@@ -1,0 +1,7 @@
+## runs/stageB/k1_check {'gate files': 1, 'dumps': 2, 'gate copies': 14, 'gate results': 1, 'raw files': 1} 0.0 s
+ free-text values read {'proposal': 2, 'gate_dump': 340, 'gate_copy': 122, 'raw': 2388}
+ time-like, by field {'gate_copy:created': 49, 'gate_copy:done_at': 16, 'gate_copy:due_date': 16, 'gate_copy:end_date': 16, 'gate_copy:start_date': 16, 'gate_copy:updated': 49, 'gate_dump:created': 176, 'gate_dump:done_at': 2, 'raw:created': 994, 'raw:deletion_scheduled_at': 4, 'raw:done_at': 268, 'raw:due_date': 268, 'raw:end_date': 268, 'raw:start_date': 268, 'raw:updated': 994}
+ "not set" {'gate_dump:done_at': 22, 'gate_dump:due_date': 24, 'gate_dump:start_date': 24, 'gate_dump:end_date': 24}
+ "<absent>" {}
+ FREE TEXT HITS 0 []
+ distinct texts {'title': 25, 'description': 2, 'name': 1, 'identifier': 6, 'hex_color': 1, 'username': 1, 's': 1, 'filter': 2, 'comment': 1} containing a time inside: [] containing absent: []

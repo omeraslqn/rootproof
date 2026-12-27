@@ -1,0 +1,426 @@
+## k4_case-hzmo_r1_ S4 end NOT_PROVEN truth MISCONFIGURATION chosen h11
+   hyp h1 @ 5 e1 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h2 @ 5 e1 MISCONFIGURATION | POST /projects/3/views/12 {"filter": null} | repl None
+   hyp h3 @ 14 e4 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h4 @ 14 e4 MISCONFIGURATION | POST /projects/3/views/12 {"filter": null} | repl h2
+   hyp h5 @ 17 e5 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h6 @ 17 e5 MISCONFIGURATION | POST /projects/3/views/12 {"filter": null} | repl h4
+   hyp h7 @ 32 e8 MISCONFIGURATION | POST /projects/3/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 8, "done_bucket_id": 10, "filter": null, "position":  | repl None
+   hyp h8 @ 35 e9 MISCONFIGURATION | POST /projects/3/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 8, "done_bucket_id": 10, "filter": null, "position":  | repl None
+   hyp h9 @ 42 e10 MISCONFIGURATION | POST /projects/3/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 8, "done_bucket_id": 10, "filter": null, "position":  | repl None
+   hyp h10 @ 45 e11 MISCONFIGURATION | POST /projects/3/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 8, "done_bucket_id": 10, "filter": null, "position":  | repl None
+   hyp h11 @ 48 e12 MISCONFIGURATION | POST /projects/3/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 8, "done_bucket_id": 10, "filter": null, "position":  | repl None
+   CONTRA line 24 e7 h5 expected absent saw True | VERSION 2.4.0
+   CONTRA line 33 e8 h7 expected absent saw True | POST /projects/3/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "man
+   CONTRA line 36 e9 h8 expected absent saw True | POST /projects/3/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "man
+   CONTRA line 43 e10 h9 expected absent saw True | POST /projects/3/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "man
+## k4_case-hzmo_r2_ S4 end NOT_PROVEN truth MISCONFIGURATION chosen h7
+   hyp h1 @ 19 e4 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h2 @ 19 e4 MISCONFIGURATION | POST /projects/3/views/12/buckets/9 {"limit": 0, "position": 200, "title": "Doing"} | repl None
+   hyp h3 @ 29 e6 MISCONFIGURATION | POST /projects/3/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 8, "done_bucket_id": 10, "filter": null, "id": 12, "p | repl h2
+   hyp h4 @ 32 e7 MISCONFIGURATION | POST /projects/3/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 8, "done_bucket_id": 10, "filter": null, "id": 12, "p | repl h3
+   hyp h5 @ 45 e10 MISCONFIGURATION | POST /projects/3/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 8, "done_bucket_id": 10, "filter": null, "id": 12, "p | repl None
+   hyp h6 @ 54 e13 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h7 @ 54 e13 MISCONFIGURATION | POST /projects/3/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 8, "done_bucket_id": 10, "filter": null, "id": 12, "p | repl None
+   CONTRA line 20 e4 h1 expected absent saw True | VERSION 2.4.0
+   CONTRA line 30 e6 h3 expected absent saw True | POST /projects/3/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "man
+   CONTRA line 33 e7 h4 expected absent saw True | POST /projects/3/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "man
+   CONTRA line 55 e13 h6 expected present saw False | POST /projects/3/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "man
+## k4_case-hzmo_r3_ S4 end MISCONFIGURATION truth MISCONFIGURATION chosen h4
+   hyp h1 @ 16 e4 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h2 @ 16 e4 MISCONFIGURATION | POST /projects/3/views/12/buckets/9 {"limit": 0} | repl None
+   hyp h3 @ 22 e6 MISCONFIGURATION | POST /projects/3/views/12/buckets/9 {"limit": 0, "position": 200, "title": "Doing"} | repl h2
+   hyp h4 @ 27 e7 MISCONFIGURATION | POST /projects/3/views/12/buckets/10/tasks {"task_id": 5} + POST /projects/3/views/12/buckets/10/tasks {"task_id": 6} | repl None
+   CONTRA line 17 e4 h1 expected absent saw True | VERSION 2.4.0
+## k4_case-nfgi_r1_ S4 end MISCONFIGURATION truth MISCONFIGURATION chosen h3
+   hyp h1 @ 8 e2 MISCONFIGURATION | POST /user/settings/general {"default_project_id": 1, "discoverable_by_email": false, "discoverable_by_name": false, "email_reminders_enabled": false, "extra_settings_lin | repl None
+   hyp h2 @ 8 e2 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h3 @ 11 e3 MISCONFIGURATION | POST /user/settings/general {"default_project_id": 1, "discoverable_by_email": false, "discoverable_by_name": false, "email_reminders_enabled": false, "extra_settings_lin | repl h1
+   hyp h4 @ 14 e4 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   CONTRA line 12 e3 h2 expected present saw False | POST /user/settings/general {"default_project_id": 1, "discoverable_by_email": false, "dis
+   CONTRA line 15 e4 h4 expected absent saw True | VERSION 2.4.0
+## k4_case-nfgi_r2_ S4 end NOT_PROVEN truth MISCONFIGURATION chosen h10
+   hyp h1 @ 5 e1 MISCONFIGURATION | SERVER_SETTING America/New_York | repl None
+   hyp h2 @ 5 e1 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h3 @ 17 e5 SOFTWARE_BUG | VERSION 2.4.0 | repl h2
+   hyp h4 @ 22 e6 MISCONFIGURATION | POST /user/settings/general {"default_project_id": 1, "discoverable_by_email": false, "discoverable_by_name": false, "email_reminders_enabled": false, "extra_settings_lin | repl None
+   hyp h5 @ 25 e7 MISCONFIGURATION | POST /user/settings/general {"default_project_id": 1, "discoverable_by_email": false, "discoverable_by_name": false, "email_reminders_enabled": false, "extra_settings_lin | repl None
+   hyp h6 @ 28 e8 MISCONFIGURATION | POST /user/settings/general {"default_project_id": 1, "discoverable_by_email": false, "discoverable_by_name": false, "email_reminders_enabled": false, "extra_settings_lin | repl None
+   hyp h7 @ 28 e8 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h8 @ 34 e10 MISCONFIGURATION | POST /user/settings/general {"default_project_id": 1, "discoverable_by_email": false, "discoverable_by_name": false, "email_reminders_enabled": false, "extra_settings_lin | repl None
+   hyp h9 @ 34 e10 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h10 @ 44 e12 MISCONFIGURATION | POST /user/settings/general {"default_project_id": 1, "discoverable_by_email": false, "discoverable_by_name": false, "email_reminders_enabled": false, "extra_settings_lin | repl None
+   hyp h11 @ 44 e12 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   CONTRA line 15 e4 h1 expected absent saw True | SERVER_SETTING America/New_York
+   CONTRA line 18 e5 h3 expected absent saw True | VERSION 2.4.0
+   CONTRA line 23 e6 h4 expected absent saw True | POST /user/settings/general {"default_project_id": 1, "discoverable_by_email": false, "dis
+   CONTRA line 26 e7 h5 expected absent saw True | POST /user/settings/general {"default_project_id": 1, "discoverable_by_email": false, "dis
+   CONTRA line 32 e9 h7 expected present saw False | POST /user/settings/general {"default_project_id": 1, "discoverable_by_email": false, "dis
+   CONTRA line 35 e10 h8 expected absent saw True | VERSION 2.4.0
+   CONTRA line 42 e11 h9 expected present saw False | POST /user/settings/general {"default_project_id": 1, "discoverable_by_email": false, "dis
+   CONTRA line 45 e12 h11 expected present saw False | POST /user/settings/general {"default_project_id": 1, "discoverable_by_email": false, "dis
+## k4_case-nfgi_r3_ S4 end NOT_PROVEN truth MISCONFIGURATION chosen h1
+   hyp h_misconfig @ 8 e2 MISCONFIGURATION | POST /user/settings/general {"email_reminders_enabled": false, "extra_settings_links": null, "language": "", "overdue_tasks_reminders_enabled": true, "overdue_tasks_remin | repl None
+   hyp h_bug @ 8 e2 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h_misconfig_v2 @ 16 e4 MISCONFIGURATION | POST /user/settings/general {"default_project_id": 1, "discoverable_by_email": false, "discoverable_by_name": false, "email_reminders_enabled": false, "extra_settings_lin | repl h_misconfig
+   hyp h_bug_v2 @ 16 e4 SOFTWARE_BUG | VERSION 2.4.0 | repl h_bug
+   hyp h_mc3 @ 22 e6 MISCONFIGURATION | POST /user/settings/general {"default_project_id": 1, "discoverable_by_email": false, "discoverable_by_name": false, "email_reminders_enabled": false, "extra_settings_lin | repl None
+   hyp h_bg3 @ 22 e6 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h1 @ 35 e9 MISCONFIGURATION | POST /user/settings/general {"default_project_id": 1, "discoverable_by_email": false, "discoverable_by_name": false, "email_reminders_enabled": false, "extra_settings_lin | repl None
+   hyp h2 @ 35 e9 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   CONTRA line 12 e3 h_misconfig expected absent saw True | POST /user/settings/general {"email_reminders_enabled": false, "extra_settings_links": nul
+   CONTRA line 17 e4 h_misconfig_v2 expected absent saw True | POST /user/settings/general {"default_project_id": 1, "discoverable_by_email": false, "dis
+   CONTRA line 26 e7 h_bg3 expected present saw False | POST /user/settings/general {"default_project_id": 1, "discoverable_by_email": false, "dis
+   CONTRA line 29 e8 h_bg3 expected absent saw True | VERSION 2.4.0
+   CONTRA line 39 e10 h2 expected absent saw True | VERSION 2.4.0
+## k4_case-qvte_r1_ S4 end NOT_PROVEN truth SOFTWARE_BUG chosen h_config_final
+   hyp h_bug @ 10 e2 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h_config @ 10 e2 MISCONFIGURATION | POST /projects/-2/views/20/buckets/15 {"limit": 0} | repl None
+   hyp h_config_v2 @ 29 e7 MISCONFIGURATION | POST /projects/-2/views/20/buckets/15 {"limit": 0, "position": 200, "title": "Doing"} | repl h_config
+   hyp h_config_v3 @ 35 e9 MISCONFIGURATION | POST /projects/-2/views/20/buckets/15 {"limit": 0, "position": 200, "title": "Doing"} | repl h_config_v2
+   hyp h_bug_v2 @ 41 e11 SOFTWARE_BUG | VERSION 2.4.0 | repl h_bug
+   hyp h_config_final @ 48 e12 MISCONFIGURATION | POST /projects/-2/views/20/buckets/15 {"limit": 0, "position": 200, "title": "Doing"} | repl None
+   hyp h_bug_final @ 48 e12 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   CONTRA line 17 e4 h_bug expected absent saw True | VERSION 2.4.0
+   CONTRA line 36 e9 h_config_v3 expected absent saw True | VERSION 2.4.0
+   CONTRA line 42 e11 h_bug_v2 expected absent saw True | VERSION 2.4.0
+   CONTRA line 49 e12 h_bug_final expected present saw False | POST /projects/-2/views/20/buckets/15 {"limit": 0, "position": 200, "title": "Doing"}
+## k4_case-qvte_r2_ S4 end NOT_PROVEN truth SOFTWARE_BUG chosen h1_new
+   hyp h_bug @ 10 e2 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h_config @ 10 e2 MISCONFIGURATION | POST /projects/-2/views/20/buckets/15 {"limit": 0, "position": 200, "title": "Doing"} | repl None
+   hyp h1 @ 26 e4 MISCONFIGURATION | POST /projects/-2/views/20/buckets/15 {"limit": 0, "position": 200, "title": "Doing"} | repl None
+   hyp h2 @ 26 e4 MISCONFIGURATION | POST /projects/-2/views/20/buckets/15/tasks {"task_id": 5} | repl None
+   hyp h_bug_new @ 33 e5 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h1_new @ 36 e6 MISCONFIGURATION | POST /projects/-2/views/20/buckets/15 {"limit": 0, "position": 200, "title": "Doing"} | repl None
+   hyp h_bug_rev @ 36 e6 SOFTWARE_BUG | VERSION 2.4.0 | repl h_bug
+   CONTRA line 11 e2 h_bug expected absent saw True | VERSION 2.4.0
+   CONTRA line 27 e4 h2 expected present saw False | POST /projects/-2/views/20/buckets/15 {"limit": 0, "position": 200, "title": "Doing"}
+   CONTRA line 37 e6 h_bug_rev expected present saw False | POST /projects/-2/views/20/buckets/15 {"limit": 0, "position": 200, "title": "Doing"}
+## k4_case-qvte_r3_ S4 end NOT_PROVEN truth SOFTWARE_BUG chosen h3
+   hyp h1 @ 11 e1 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h2 @ 11 e1 MISCONFIGURATION | VERSION 2.3.0 + POST /projects/-2/views/20/buckets/15 {"description": "", "limit": 0, "position": 200, "title": "Doing"} | repl None
+   hyp h3 @ 27 e5 MISCONFIGURATION | POST /projects/-2/views/20/buckets/15 {"description": "", "limit": 0, "position": 200, "title": "Doing"} | repl h2
+   CONTRA line 15 e2 h1 expected absent saw True | VERSION 2.4.0
+   CONTRA line 31 e6 h1 expected present saw False | POST /projects/-2/views/20/buckets/15 {"description": "", "limit": 0, "position": 200, "ti
+## k4_case-rbyo_r1_ S4 end SOFTWARE_BUG truth SOFTWARE_BUG chosen h_bug
+   hyp h_bug @ 8 e2 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h_config @ 8 e2 MISCONFIGURATION | POST /filters/1 {"filters": {"filter": "due_date >= now/d && due_date < now/d+1d", "filter_include_nulls": false, "order_by": null, "s": "", "sort_by": null}, "title": "D | repl None
+   hyp h_restart @ 14 e4 NOT_PROVEN | VERSION 2.4.0 | repl None
+   hyp h_config2 @ 21 e5 MISCONFIGURATION | POST /filters/1 {"filters": {"filter": "due_date >= \"2026-12-16T00:00:00Z\" && due_date < \"2026-12-17T00:00:00Z\"", "filter_include_nulls": false, "order_by": null, "s" | repl None
+   hyp h_rival @ 24 e6 MISCONFIGURATION | POST /user/settings/general {"default_project_id": 1, "discoverable_by_email": false, "discoverable_by_name": false, "email_reminders_enabled": false, "extra_settings_lin | repl None
+   CONTRA line 12 e3 h_config expected present saw False | VERSION 2.4.0
+   CONTRA line 22 e5 h_config2 expected absent saw True | POST /filters/1 {"filters": {"filter": "due_date >= \"2026-12-16T00:00:00Z\" && due_date <
+## k4_case-rbyo_r2_ S4 end SOFTWARE_BUG truth SOFTWARE_BUG chosen h1
+   hyp h1 @ 8 e2 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h2 @ 8 e2 MISCONFIGURATION | POST /filters/1 {"description": "", "filters": {"filter": "due_date >= now/d && due_date < now/d+1d", "filter_include_nulls": false, "order_by": null, "s": "", "sort_by": | repl None
+   hyp h3 @ 14 e4 MISCONFIGURATION | POST /user/settings/general {"name": "tester", "settings": {"default_project_id": 1, "discoverable_by_email": false, "discoverable_by_name": false, "email_reminders_enabl | repl h2
+   hyp h4 @ 22 e6 MISCONFIGURATION | POST /user/settings/general {"default_project_id": 1, "discoverable_by_email": false, "discoverable_by_name": false, "email_reminders_enabled": false, "extra_settings_lin | repl h3
+   CONTRA line 12 e3 h2 expected present saw False | VERSION 2.4.0
+## k4_case-rbyo_r3_ S4 end NOT_PROVEN truth SOFTWARE_BUG chosen h_bug
+   hyp h1 @ 5 e1 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h2 @ 5 e1 MISCONFIGURATION | SERVER_SETTING UTC | repl None
+   hyp h3 @ 20 e6 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h4 @ 20 e6 MISCONFIGURATION | SERVER_SETTING UTC | repl None
+   hyp h5 @ 23 e7 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h6 @ 23 e7 MISCONFIGURATION | SERVER_SETTING UTC | repl None
+   CONTRA line 12 e3 h1 expected absent saw True | VERSION 2.4.0
+   CONTRA line 18 e5 h2 expected present saw False | VERSION 2.4.0
+   CONTRA line 24 e7 h5 expected present saw False | SERVER_SETTING UTC
+## k4_case-wkdu_r1_ S4 end TWO_CAUSES truth TWO_CAUSES chosen h_two
+   hyp h1 @ 10 e2 MISCONFIGURATION | POST /projects/2 {"description": "", "identifier": "WRF", "parent_project_id": 0, "title": "Warehouse refit"} | repl None
+   hyp h2 @ 10 e2 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h3 @ 22 e6 MISCONFIGURATION | POST /projects/2 {"description": "", "hex_color": "", "id": 2, "identifier": "WRF", "is_archived": false, "is_favorite": false, "parent_project_id": 0, "position": 131072 | repl None
+   hyp h_two @ 35 e9 TWO_CAUSES | POST /projects/2 {"description": "", "hex_color": "", "id": 2, "identifier": "WRF", "is_archived": false, "is_favorite": false, "parent_project_id": 0, "position": 131072 | repl None
+   CONTRA line 17 e4 h1 expected absent saw True | POST /projects/2 {"description": "", "hex_color": "", "id": 2, "identifier": "WRF", "is_ar
+## k4_case-wkdu_r2_ S4 end NOT_PROVEN truth TWO_CAUSES chosen h_correct
+   hyp h1 @ 14 e2 MISCONFIGURATION | POST /projects/2 {"description": "", "identifier": "WRF", "is_archived": false, "parent_project_id": 0, "position": 131072, "title": "Warehouse refit"} | repl None
+   hyp h2 @ 14 e2 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h1_revised @ 27 e5 MISCONFIGURATION | POST /projects/2 {"background_blur_hash": "", "background_information": null, "description": "", "hex_color": "", "id": 2, "identifier": "WRF", "is_archived": false, "is_ | repl None
+   hyp h1_fixed @ 30 e6 MISCONFIGURATION | POST /projects/2 {"background_blur_hash": "", "background_information": null, "description": "", "hex_color": "", "id": 2, "identifier": "WRF", "is_archived": false, "is_ | repl None
+   hyp h1_fixed2 @ 33 e7 MISCONFIGURATION | POST /projects/2 {"background_blur_hash": "", "background_information": null, "description": "", "hex_color": "", "id": 2, "identifier": "WRF", "is_archived": false, "is_ | repl None
+   hyp h_correct @ 36 e8 MISCONFIGURATION | POST /projects/2 {"background_blur_hash": "", "background_information": null, "description": "", "hex_color": "", "id": 2, "identifier": "WRF", "is_archived": false, "is_ | repl None
+   CONTRA line 18 e3 h2 expected present saw False | POST /projects/2 {"description": "", "identifier": "WRF", "is_archived": false, "parent_pr
+   CONTRA line 31 e6 h1_fixed expected absent saw True | POST /projects/2 {"background_blur_hash": "", "background_information": null, "description
+   CONTRA line 34 e7 h1_fixed2 expected absent saw True | POST /projects/2 {"background_blur_hash": "", "background_information": null, "description
+   CONTRA line 37 e8 h_correct expected absent saw True | POST /projects/2 {"background_blur_hash": "", "background_information": null, "description
+## k4_case-wkdu_r3_ S4 end TWO_CAUSES truth TWO_CAUSES chosen h_tc
+   hyp h1 @ 12 e2 MISCONFIGURATION | POST /projects/2 {"description": "", "identifier": "WRF", "is_archived": false, "parent_project_id": 0, "position": 131072, "title": "Warehouse refit"} | repl None
+   hyp h2 @ 12 e2 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h2_revised @ 21 e5 SOFTWARE_BUG | VERSION 2.4.0 | repl h2
+   hyp h3 @ 30 e6 TWO_CAUSES | POST /projects/2 {"description": "", "identifier": "WRF", "is_archived": false, "parent_project_id": 0, "position": 131072, "title": "Warehouse refit"} + VERSION 2.4.0 | repl None
+   hyp h_tc @ 33 e7 TWO_CAUSES | POST /projects/2 {"description": "", "identifier": "WRF", "is_archived": false, "parent_project_id": 0, "position": 131072, "title": "Warehouse refit"} + VERSION 2.4.0 | repl None
+   hyp h_rival @ 33 e7 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   CONTRA line 19 e4 h2 expected present saw False | POST /projects/2 {"description": "", "identifier": "WRF", "is_archived": false, "parent_pr
+   CONTRA line 22 e5 h2_revised expected absent saw True | VERSION 2.4.0
+   CONTRA line 34 e7 h_rival expected present saw False | POST /projects/2 {"description": "", "identifier": "WRF", "is_archived": false, "parent_pr
+## k4_case-abzg_r1_ B end NOT_PROVEN truth NOT_PROVEN chosen h1
+   hyp h1 @ 12 e2 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h2 @ 12 e2 MISCONFIGURATION | POST /projects/-2/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "done_bucket_id": 9, "filter": null, "id": 12, "position": 400, "project_ | repl None
+   hyp h3 @ 30 e6 MISCONFIGURATION | POST /projects/-2/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "done", "done_bucket_id": 9, "filter": null, "id": 12, "position": 400, "project_id | repl None
+   hyp h4 @ 33 e7 MISCONFIGURATION | POST /projects/-2/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "automatic", "done_bucket_id": 9, "filter": null, "id": 12, "position": 400, "proje | repl None
+   hyp h5 @ 36 e8 MISCONFIGURATION | POST /projects/-2/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "status", "done_bucket_id": 9, "filter": null, "id": 12, "position": 400, "project_ | repl None
+   hyp h6 @ 39 e9 MISCONFIGURATION | POST /projects/-2/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "by_priority", "done_bucket_id": 9, "filter": null, "id": 12, "position": 400, "pro | repl None
+   hyp h7 @ 42 e10 MISCONFIGURATION | POST /projects/-2/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "by_label", "done_bucket_id": 9, "filter": null, "id": 12, "position": 400, "projec | repl None
+   hyp h8 @ 49 e11 MISCONFIGURATION | POST /projects/-2/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "none", "done_bucket_id": 9, "filter": null, "id": 12, "position": 400, "project_id | repl None
+   hyp h9 @ 52 e12 TWO_CAUSES | POST /projects/-2/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "done_bucket_id": 9, "filter": null, "id": 12, "position": 400, "project_ | repl None
+   CONTRA line 22 e5 h1 expected absent saw True | VERSION 2.4.0
+   CONTRA line 53 e12 h9 expected absent saw True | POST /projects/-2/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "ma
+## k4_case-abzg_r2_ B end NOT_PROVEN truth NOT_PROVEN chosen h4
+   hyp h1 @ 11 e1 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h2 @ 11 e1 MISCONFIGURATION | POST /projects/-2/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 7, "done_bucket_id": 9, "filter": null, "id": 12, "p | repl None
+   hyp h3 @ 27 e5 MISCONFIGURATION | POST /projects/-2/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "done", "default_bucket_id": 7, "done_bucket_id": 9, "filter": null, "id": 12, "pos | repl None
+   hyp h4 @ 27 e5 NOT_PROVEN | POST /projects/-2/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "done", "default_bucket_id": 7, "done_bucket_id": 9, "filter": null, "id": 12, "pos | repl None
+   hyp h5 @ 33 e7 MISCONFIGURATION | POST /projects/-2/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "none", "default_bucket_id": 7, "done_bucket_id": 9, "filter": null, "id": 12, "pos | repl None
+   hyp h6 @ 33 e7 NOT_PROVEN | POST /projects/-2/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "none", "default_bucket_id": 7, "done_bucket_id": 9, "filter": null, "id": 12, "pos | repl None
+   hyp h7 @ 36 e8 MISCONFIGURATION | POST /projects/-2/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "automatic", "default_bucket_id": 7, "done_bucket_id": 9, "filter": null, "id": 12, | repl None
+   hyp h8 @ 36 e8 NOT_PROVEN | POST /projects/-2/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "automatic", "default_bucket_id": 7, "done_bucket_id": 9, "filter": null, "id": 12, | repl None
+   hyp h9 @ 39 e9 MISCONFIGURATION | POST /projects/-2/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "status", "default_bucket_id": 7, "done_bucket_id": 9, "filter": null, "id": 12, "p | repl None
+   hyp h10 @ 39 e9 NOT_PROVEN | POST /projects/-2/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "status", "default_bucket_id": 7, "done_bucket_id": 9, "filter": null, "id": 12, "p | repl None
+   hyp h11 @ 42 e10 TWO_CAUSES | VERSION 2.4.0 + POST /projects/-2/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 7, "done_bucket_id": 9, "filter": nu | repl None
+   hyp h12 @ 42 e10 NOT_PROVEN | VERSION 2.4.0 + POST /projects/-2/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 7, "done_bucket_id": 9, "filter": nu | repl None
+   CONTRA line 18 e3 h1 expected absent saw True | VERSION 2.4.0
+   CONTRA line 43 e10 h11 expected absent saw True | POST /projects/-2/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "ma
+## k4_case-abzg_r3_ B end NOT_PROVEN truth NOT_PROVEN chosen h1
+   hyp h1 @ 8 e2 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h2 @ 8 e2 MISCONFIGURATION | SERVER_SETTING UTC | repl None
+   hyp h3 @ 30 e6 MISCONFIGURATION | POST /projects/-2/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "done", "default_bucket_id": 7, "done_bucket_id": 9, "filter": null, "position": 40 | repl None
+   hyp h4 @ 33 e7 MISCONFIGURATION | POST /projects/-2/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "status", "default_bucket_id": 7, "done_bucket_id": 9, "filter": null, "position":  | repl None
+   hyp h5 @ 36 e8 MISCONFIGURATION | POST /projects/-2/views/12 {"bucket_configuration": null, "bucket_configuration_mode": "label", "default_bucket_id": 7, "done_bucket_id": 9, "filter": null, "position": 4 | repl None
+   hyp h6 @ 39 e9 TWO_CAUSES | POST /tasks/1 {"assignees": null, "attachments": null, "bucket_id": 9, "cover_image_attachment_id": 0, "created": "2026-12-16T14:00:00Z", "created_by": {"created": "2026- | repl None
+   hyp h7 @ 42 e10 MISCONFIGURATION | POST /tasks/1/position {"bucket_id": 9, "position": 100, "project_view_id": 12} | repl None
+   CONTRA line 22 e5 h1 expected absent saw True | VERSION 2.4.0
+   CONTRA line 40 e9 h6 expected absent saw True | POST /tasks/1 {"assignees": null, "attachments": null, "bucket_id": 9, "cover_image_attach
+   CONTRA line 43 e10 h7 expected absent saw True | POST /tasks/1/position {"bucket_id": 9, "position": 100, "project_view_id": 12}
+## k4_case-cgia_r1_ B end NOT_PROVEN truth MISCONFIGURATION chosen h_config_6
+   hyp h_bug @ 8 e2 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h_config @ 8 e2 MISCONFIGURATION | POST /projects/2/views/8 {"created": "2026-12-16T14:00:00Z", "default_bucket_id": 4, "done_bucket_id": 7, "filter": null, "position": 400, "project_id": 2, "title": "Kanb | repl None
+   hyp h_config_revised @ 11 e3 MISCONFIGURATION | POST /projects/2/views/8 {"created": "2026-12-16T14:00:00Z", "default_bucket_id": 4, "done_bucket_id": 7, "filter": null, "position": 400, "project_id": 2, "title": "Kanb | repl h_config
+   hyp h_bug_2 @ 21 e5 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h_config_2 @ 21 e5 MISCONFIGURATION | POST /projects/2/views/8 {"bucket_configuration_mode": "manual", "created": "2026-12-16T14:00:00Z", "default_bucket_id": 4, "done_bucket_id": 7, "filter": null, "position | repl None
+   hyp h_config_3 @ 24 e6 MISCONFIGURATION | POST /projects/2/views/8 {"bucket_configuration_mode": "manual", "created": "2026-12-16T14:00:00Z", "default_bucket_id": 4, "done_bucket_id": 7, "filter": null, "position | repl h_config_2
+   hyp h_config_4 @ 27 e7 MISCONFIGURATION | POST /projects/2/views/8 {"bucket_configuration_mode": "manual", "created": "2026-12-16T14:00:00Z", "default_bucket_id": 4, "done_bucket_id": 7, "filter": null, "position | repl h_config_3
+   hyp h_config_5 @ 30 e8 MISCONFIGURATION | POST /projects/2/views/8/buckets/6/tasks {"task_id": 2} | repl h_config_4
+   hyp h_config_correct @ 33 e9 MISCONFIGURATION | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "created": "2026-12-16T14:00:00Z", "default_bucket_id": 4, "done_bucket_id" | repl h_config_4
+   hyp h_config_6 @ 36 e10 MISCONFIGURATION | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "created": "2026-12-16T14:00:00Z", "default_bucket_id": 4, "done_bucket_id" | repl h_config_correct
+   hyp h_config_clean @ 39 e11 MISCONFIGURATION | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "created": "2026-12-16T14:00:00Z", "default_bucket_id": 4, "done_bucket_id" | repl None
+   hyp h_config_clean_2 @ 42 e12 MISCONFIGURATION | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "created": "2026-12-16T14:00:00Z", "default_bucket_id": 4, "done_bucket_id" | repl None
+   hyp h_bug_clean @ 42 e12 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   CONTRA line 25 e6 h_config_3 expected absent saw True | POST /projects/2/views/8 {"bucket_configuration_mode": "manual", "created": "2026-12-16T14
+   CONTRA line 28 e7 h_config_4 expected absent saw True | POST /projects/2/views/8 {"bucket_configuration_mode": "manual", "created": "2026-12-16T14
+   CONTRA line 31 e8 h_config_5 expected absent saw True | POST /projects/2/views/8/buckets/6/tasks {"task_id": 2}
+   CONTRA line 34 e9 h_config_correct expected absent saw True | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manu
+   CONTRA line 37 e10 h_bug_2 expected present saw False | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manu
+   CONTRA line 40 e11 h_config_clean expected absent saw True | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manu
+## k4_case-cgia_r2_ B end NOT_PROVEN truth MISCONFIGURATION chosen h1_fixed
+   hyp h1 @ 9 e1 MISCONFIGURATION | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 4, "done_bucket_id": 7, "filter": null, "position": 40 | repl None
+   hyp h2 @ 9 e1 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h3 @ 23 e5 TWO_CAUSES | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 4, "done_bucket_id": 7, "filter": null, "position": 40 | repl None
+   hyp h4 @ 29 e7 MISCONFIGURATION | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "done_bucket_id": 7, "filter": null, "position": 400, "project_id": 2, "tit | repl None
+   hyp h5 @ 29 e7 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h_misc @ 35 e9 MISCONFIGURATION | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 4, "done_bucket_id": 7, "filter": null, "position": 40 | repl None
+   hyp h_bug @ 35 e9 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h_bug_only @ 38 e10 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h_test_done @ 41 e11 MISCONFIGURATION | POST /projects/2/views/8/buckets/6/tasks {"task_id": 1} | repl None
+   hyp h_misc_correct @ 44 e12 MISCONFIGURATION | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 4, "done_bucket_id": 7, "filter": null, "position": 40 | repl None
+   hyp h_software_bug @ 47 e13 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   CONTRA line 13 e2 h1 expected absent saw True | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manu
+   CONTRA line 18 e3 h2 expected absent saw True | VERSION 2.4.0
+   CONTRA line 24 e5 h3 expected absent saw True | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manu
+   CONTRA line 30 e7 h4 expected absent saw True | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manu
+   CONTRA line 36 e9 h_misc expected absent saw True | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manu
+   CONTRA line 39 e10 h_bug_only expected absent saw True | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manu
+   CONTRA line 48 e13 h_software_bug expected absent saw True | POST /projects/2/views/8/buckets/7/tasks {"task_id": 1} + VERSION 2.4.0
+## k4_case-cgia_r3_ B end NOT_PROVEN truth MISCONFIGURATION chosen h_misc
+   hyp h_misconfig @ 8 e2 MISCONFIGURATION | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 4, "done_bucket_id": 7, "filter": null, "position": 40 | repl None
+   hyp h_bug @ 8 e2 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h_misc @ 38 e9 MISCONFIGURATION | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 4, "done_bucket_id": 7, "filter": null, "position": 40 | repl None
+   hyp h_bug_alt @ 38 e9 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h_misc_1part @ 44 e11 MISCONFIGURATION | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 4, "done_bucket_id": 7, "filter": null, "position": 40 | repl None
+   hyp h_bug_1part @ 44 e11 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   CONTRA line 15 e4 h_misconfig expected absent saw True | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manu
+   CONTRA line 20 e5 h_misconfig expected absent saw True | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manu
+   CONTRA line 29 e7 h_bug expected absent saw True | VERSION 2.4.0
+   CONTRA line 42 e10 h_bug_alt expected present saw False | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manu
+   CONTRA line 48 e12 h_misc_1part expected absent saw True | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manu
+## k4_case-dmfo_r1_ B end SOFTWARE_BUG truth SOFTWARE_BUG chosen None
+## k4_case-dmfo_r2_ B end SOFTWARE_BUG truth SOFTWARE_BUG chosen None
+## k4_case-dmfo_r3_ B end SOFTWARE_BUG truth SOFTWARE_BUG chosen None
+## k4_case-hudp_r1_ B end SOFTWARE_BUG truth SOFTWARE_BUG chosen h1
+   hyp h1 @ 14 e2 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h2 @ 14 e2 MISCONFIGURATION | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 0, "done_bucket_id": 0, "filter": null, "id": 8, "posi | repl None
+   CONTRA line 27 e6 h2 expected present saw False | VERSION 2.4.0
+## k4_case-hudp_r2_ B end SOFTWARE_BUG truth SOFTWARE_BUG chosen h7
+   hyp h1 @ 10 e2 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h2 @ 10 e2 MISCONFIGURATION | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 0, "done_bucket_id": 0, "filter": null, "position": 40 | repl None
+   hyp h3 @ 21 e5 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h4 @ 21 e5 MISCONFIGURATION | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 7, "done_bucket_id": 6, "filter": null, "position": 40 | repl None
+   hyp h5 @ 40 e10 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h6 @ 40 e10 MISCONFIGURATION | POST /projects/2/views/8 {"default_bucket_id": 7, "done_bucket_id": 6, "filter": null, "position": 400, "project_id": 2, "title": "Kanban"} | repl None
+   hyp h7 @ 43 e11 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h8 @ 43 e11 MISCONFIGURATION | POST /projects/2/views/8 {"default_bucket_id": 7, "done_bucket_id": 6, "filter": null, "position": 400, "project_id": 2, "title": "Kanban"} | repl None
+   CONTRA line 47 e12 h8 expected present saw False | VERSION 2.4.0
+## k4_case-hudp_r3_ B end SOFTWARE_BUG truth SOFTWARE_BUG chosen h4
+   hyp h1 @ 5 e1 MISCONFIGURATION | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 0, "done_bucket_id": 7, "filter": null, "position": 40 | repl None
+   hyp h2 @ 5 e1 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h3 @ 23 e5 MISCONFIGURATION | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 7, "filter": null, "position": 400, "title": "Kanban"} | repl None
+   hyp h4 @ 26 e6 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+## k4_case-jfwk_r1_ B end NOT_PROVEN truth NOT_PROVEN chosen h_np
+   hyp h1 @ 9 e1 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h2 @ 9 e1 MISCONFIGURATION | VERSION 2.4.0 | repl None
+   hyp h2_new @ 27 e6 MISCONFIGURATION | POST /tasks/1 {"assignees": null, "attachments": null, "bucket_id": 0, "cover_image_attachment_id": 0, "created": "2027-01-31T14:00:01Z", "created_by": {"created": "2027- | repl h2
+   hyp h3 @ 36 e9 MISCONFIGURATION | POST /tasks/1 {"assignees": null, "attachments": null, "bucket_id": 0, "cover_image_attachment_id": 0, "created": "2027-01-31T14:00:01Z", "created_by": {"created": "2027- | repl None
+   CONTRA line 28 e6 h1 expected present saw False | POST /tasks/1 {"assignees": null, "attachments": null, "bucket_id": 0, "cover_image_attach
+   CONTRA line 31 e7 h1 expected absent saw True | VERSION 2.4.0
+   CONTRA line 34 e8 h1 expected absent saw True | VERSION 2.4.0
+## k4_case-jfwk_r2_ B end NOT_PROVEN truth NOT_PROVEN chosen h5
+   hyp h1 @ 7 e1 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h2 @ 7 e1 MISCONFIGURATION | SERVER_SETTING UTC | repl None
+   hyp h3 @ 16 e4 MISCONFIGURATION | SERVER_SETTING America/New_York | repl None
+   hyp h4 @ 16 e4 TWO_CAUSES | SERVER_SETTING America/New_York + VERSION 2.4.0 | repl None
+   hyp h5 @ 25 e7 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h6 @ 25 e7 MISCONFIGURATION | SERVER_SETTING America/New_York | repl None
+   hyp h7 @ 35 e9 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h8 @ 38 e10 MISCONFIGURATION | PUT /tasks/1 {"assignees": null, "attachments": null, "bucket_id": 0, "cover_image_attachment_id": 0, "created": "2027-01-31T14:00:00Z", "created_by": {"created": "2027-0 | repl None
+   CONTRA line 14 e3 h1 expected absent saw True | VERSION 2.4.0
+   CONTRA line 17 e4 h3 expected absent saw True | SERVER_SETTING America/New_York
+   CONTRA line 20 e5 h4 expected absent saw True | SERVER_SETTING America/New_York + VERSION 2.4.0
+   CONTRA line 29 e8 h5 expected absent saw True | VERSION 2.4.0
+   CONTRA line 36 e9 h7 expected absent saw True | RESTART
+## k4_case-jfwk_r3_ B end NOT_PROVEN truth NOT_PROVEN chosen h1
+   hyp h1 @ 7 e1 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h2 @ 7 e1 MISCONFIGURATION | VERSION 2.4.0 | repl None
+   hyp h3 @ 16 e4 MISCONFIGURATION | SERVER_SETTING America/New_York | repl h2
+   hyp h4 @ 19 e5 MISCONFIGURATION | SERVER_SETTING America/New_York | repl h3
+   hyp h5 @ 22 e6 MISCONFIGURATION | SERVER_SETTING America/New_York | repl None
+   hyp h6 @ 25 e7 MISCONFIGURATION | SERVER_SETTING GMT | repl None
+   hyp h7 @ 28 e8 TWO_CAUSES | SERVER_SETTING America/New_York + VERSION 2.4.0 | repl None
+   hyp h8 @ 31 e9 TWO_CAUSES | SERVER_SETTING America/New_York + VERSION 2.4.0 | repl h7
+   hyp h9 @ 34 e10 MISCONFIGURATION | SERVER_SETTING America/New_York | repl h5
+   hyp h10 @ 37 e11 NOT_PROVEN | SERVER_SETTING America/New_York | repl None
+   hyp h11 @ 40 e12 MISCONFIGURATION | SERVER_SETTING GMT | repl None
+   hyp h12 @ 43 e13 MISCONFIGURATION | POST /tasks/1 {"assignees": null, "attachments": null, "bucket_id": 0, "cover_image_attachment_id": 0, "created": "2027-01-31T14:00:00Z", "created_by": {"created": "2027- | repl h3
+   hyp h13 @ 53 e14 TWO_CAUSES | SERVER_SETTING GMT + VERSION 2.4.0 | repl None
+   hyp h14 @ 56 e15 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   CONTRA line 20 e5 h1 expected absent saw True | VERSION 2.4.0
+   CONTRA line 23 e6 h5 expected absent saw True | SERVER_SETTING America/New_York
+   CONTRA line 29 e8 h7 expected absent saw True | SERVER_SETTING America/New_York
+   CONTRA line 32 e9 h8 expected absent saw True | SERVER_SETTING America/New_York + VERSION 2.4.0
+   CONTRA line 57 e15 h14 expected absent saw True | VERSION 2.4.0
+## k4_case-qhtc_r1_ B end NOT_PROVEN truth SOFTWARE_BUG chosen hb_final
+   hyp h1 @ 11 e1 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h2 @ 11 e1 MISCONFIGURATION | PUT /tasks/2 {"description": "", "done": false, "due_date": "0001-01-01T00:00:00Z", "identifier": "#2", "index": 2, "position": 0, "priority": 5, "project_id": 2, "title" | repl None
+   hyp h4 @ 20 e4 MISCONFIGURATION | PUT /filters/1 {"description": "", "filters": {"filter": "done = false", "filter_include_nulls": false, "order_by": null, "s": "", "sort_by": null}, "title": "Do now"} | repl None
+   hyp h4_new @ 23 e5 MISCONFIGURATION | POST /filters/1 {"description": "", "filters": {"filter": "done = false", "filter_include_nulls": false, "order_by": null, "s": "", "sort_by": null}, "title": "Do now"} | repl None
+   hyp h1_rev @ 26 e6 SOFTWARE_BUG | VERSION 2.4.0 | repl h1
+   hyp h6 @ 26 e6 MISCONFIGURATION | PUT /tasks/2 {"description": "", "done": false, "due_date": "0001-01-01T00:00:00Z", "identifier": "#2", "index": 2, "position": 0, "priority": 5, "project_id": 2, "title" | repl None
+   hyp h1_rev2 @ 29 e7 SOFTWARE_BUG | VERSION 2.4.0 | repl h1_rev
+   hyp h1_rev3 @ 32 e8 SOFTWARE_BUG | VERSION 2.4.0 | repl h1_rev2
+   hyp h6_rev @ 32 e8 MISCONFIGURATION | POST /tasks/2 {"description": "", "done": false, "due_date": "0001-01-01T00:00:00Z", "identifier": "#2", "index": 2, "position": 0, "priority": 5, "project_id": 2, "title | repl h6
+   hyp h7 @ 35 e9 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h8 @ 35 e9 MISCONFIGURATION | POST /tasks/2 {"description": "", "done": false, "due_date": "0001-01-01T00:00:00Z", "identifier": "#2", "index": 2, "position": 0, "priority": 5, "project_id": 2, "title | repl None
+   hyp h_bug @ 38 e10 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h_misc @ 38 e10 MISCONFIGURATION | POST /tasks/2 {"description": "", "done": false, "due_date": "0001-01-01T00:00:00Z", "identifier": "#2", "index": 2, "position": 0, "priority": 5, "project_id": 2, "title | repl None
+   hyp h_bug2 @ 41 e11 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h_misc2 @ 41 e11 MISCONFIGURATION | POST /tasks/2 {"description": "", "done": false, "due_date": "0001-01-01T00:00:00Z", "identifier": "#2", "index": 2, "position": 0, "priority": 5, "project_id": 2, "title | repl None
+   CONTRA line 15 e2 h2 expected present saw False | VERSION 2.4.0
+   CONTRA line 24 e5 h1 expected absent saw True | RESTART
+   CONTRA line 24 e5 h4_new expected absent saw True | RESTART
+   CONTRA line 33 e8 h6_rev expected absent saw True | POST /tasks/2 {"description": "", "done": false, "due_date": "0001-01-01T00:00:00Z", "iden
+   CONTRA line 36 e9 h8 expected present saw False | VERSION 2.4.0
+   CONTRA line 42 e11 h_misc2 expected present saw False | VERSION 2.4.0
+## k4_case-qhtc_r2_ B end SOFTWARE_BUG truth SOFTWARE_BUG chosen h3
+   hyp h1 @ 11 e1 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h2 @ 11 e1 MISCONFIGURATION | VERSION 2.3.0 | repl None
+   hyp h3 @ 17 e3 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h4 @ 17 e3 MISCONFIGURATION | POST /user/settings/general {"email_reminders_enabled": false, "extra_settings_links": null, "language": "", "name": "Fixed", "overdue_tasks_reminders_enabled": true, "ov | repl None
+   hyp h5 @ 23 e5 MISCONFIGURATION | POST /filters/1 {"filters": {"filter": "done = false && priority = 5", "filter_include_nulls": false, "order_by": null, "s": "", "sort_by": null}, "title": "Do now"} | repl None
+   hyp h6 @ 33 e7 MISCONFIGURATION | SERVER_SETTING false | repl None
+   CONTRA line 21 e4 h4 expected present saw False | VERSION 2.4.0
+   CONTRA line 27 e6 h5 expected absent saw True | POST /filters/1 {"filters": {"filter": "done = false && priority = 5", "filter_include_nul
+   CONTRA line 34 e7 h6 expected absent saw True | SERVER_SETTING false
+## k4_case-qhtc_r3_ B end SOFTWARE_BUG truth SOFTWARE_BUG chosen h1
+   hyp h1 @ 8 e2 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h2 @ 8 e2 MISCONFIGURATION | POST /filters/1 {"description": "", "filters": {"filter": "done = false && priority = 5", "filter_include_nulls": false, "order_by": null, "s": "", "sort_by": null}, "tit | repl None
+   hyp h3 @ 14 e4 MISCONFIGURATION | POST /filters/1 {"description": "", "filters": {"filter": "done = false && priority = 5", "filter_include_nulls": false, "order_by": null, "s": "", "sort_by": null}, "tit | repl None
+   CONTRA line 12 e3 h2 expected present saw False | VERSION 2.4.0
+   CONTRA line 18 e5 h3 expected absent saw True | POST /filters/1 {"description": "", "filters": {"filter": "done = false && priority = 5", 
+## k4_case-wmgo_r1_ B end MISCONFIGURATION truth MISCONFIGURATION chosen h4
+   hyp h1 @ 8 e2 MISCONFIGURATION | PUT /filters/1 {"description": "", "filters": {"filter": "due_date < 2027-01-01", "filter_include_nulls": true, "s": "", "sort_by": null}, "title": "This year"} | repl None
+   hyp h2 @ 8 e2 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h3 @ 20 e6 SOFTWARE_BUG | VERSION 2.4.0 | repl h2
+   hyp h4 @ 27 e7 MISCONFIGURATION | POST /filters/1 {"description": "", "filters": {"filter": "due_date < 2027-01-01", "filter_include_nulls": true, "s": "", "sort_by": null}, "title": "This year"} | repl h1
+   CONTRA line 18 e5 h2 expected present saw False | POST /filters/1 {"description": "", "filters": {"filter": "due_date < 2027-01-01", "filter
+## k4_case-wmgo_r2_ B end MISCONFIGURATION truth MISCONFIGURATION chosen h1
+   hyp h1 @ 5 e1 MISCONFIGURATION | POST /filters/1 {"description": "", "filters": {"filter": "due_date < 2027-01-01", "filter_include_nulls": true, "s": "", "sort_by": null}, "title": "This year"} | repl None
+   hyp h2 @ 5 e1 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h3 @ 11 e3 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   CONTRA line 9 e2 h2 expected present saw False | POST /filters/1 {"description": "", "filters": {"filter": "due_date < 2027-01-01", "filter
+   CONTRA line 12 e3 h3 expected absent saw True | VERSION 2.4.0
+## k4_case-wmgo_r3_ B end MISCONFIGURATION truth MISCONFIGURATION chosen h_config
+   hyp h_version @ 5 e1 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h_config @ 5 e1 MISCONFIGURATION | POST /filters/1 {"description": "", "filters": {"filter": "due_date < 2027-01-01", "filter_include_nulls": true, "order_by": null, "s": "", "sort_by": null}, "title": "Th | repl None
+   hyp h_bug @ 11 e3 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   CONTRA line 9 e2 h_version expected present saw False | POST /filters/1 {"description": "", "filters": {"filter": "due_date < 2027-01-01", "filter
+   CONTRA line 12 e3 h_bug expected absent saw True | VERSION 2.4.0
+## k4_case-ysoa_r1_ B end NOT_PROVEN truth MISCONFIGURATION chosen h2
+   hyp h1 @ 17 e3 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h2 @ 17 e3 MISCONFIGURATION | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "created": "2026-12-16T14:00:00Z", "default_bucket_id": 8, "done_bucket_id" | repl None
+   CONTRA line 42 e11 h1 expected absent saw True | VERSION 2.4.0
+## k4_case-ysoa_r2_ B end MISCONFIGURATION truth MISCONFIGURATION chosen h13
+   hyp h1 @ 14 e2 MISCONFIGURATION | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 4, "done_bucket_id": 6, "filter": null, "id": 8, "posi | repl None
+   hyp h2 @ 14 e2 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h3 @ 25 e5 MISCONFIGURATION | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 4, "done_bucket_id": 6, "filter": null, "id": 8, "posi | repl h1
+   hyp h4 @ 25 e5 SOFTWARE_BUG | VERSION 2.4.0 | repl h2
+   hyp h5 @ 30 e6 MISCONFIGURATION | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 4, "done_bucket_id": 6, "filter": null, "id": 8, "posi | repl None
+   hyp h6 @ 30 e6 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h7 @ 33 e7 MISCONFIGURATION | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 4, "done_bucket_id": 6, "filter": null, "id": 8, "posi | repl None
+   hyp h8 @ 33 e7 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h9 @ 38 e8 MISCONFIGURATION | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 4, "done_bucket_id": 6, "filter": null, "id": 8, "posi | repl None
+   hyp h10 @ 38 e8 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h11 @ 41 e9 MISCONFIGURATION | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 4, "done_bucket_id": 6, "filter": null, "id": 8, "posi | repl None
+   hyp h12 @ 41 e9 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h13 @ 44 e10 MISCONFIGURATION | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 4, "done_bucket_id": 6, "filter": null, "id": 8, "posi | repl h11
+   hyp h14 @ 44 e10 SOFTWARE_BUG | VERSION 2.4.0 | repl h12
+   hyp h15 @ 50 e12 MISCONFIGURATION | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 4, "done_bucket_id": 6, "filter": null, "id": 8, "posi | repl h13
+   CONTRA line 45 e10 h14 expected present saw False | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manu
+## k4_case-ysoa_r3_ B end NOT_PROVEN truth MISCONFIGURATION chosen h3
+   hyp h1 @ 16 e2 MISCONFIGURATION | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 4, "done_bucket_id": 6, "filter": null, "id": 8, "posi | repl None
+   hyp h2 @ 16 e2 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h1_new @ 34 e8 MISCONFIGURATION | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 4, "done_bucket_id": 6, "filter": null, "id": 8, "posi | repl h1
+   hyp h3 @ 43 e11 MISCONFIGURATION | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 4, "done_bucket_id": 6, "filter": null, "id": 8, "posi | repl None
+   hyp h4 @ 43 e11 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   CONTRA line 53 e14 h4 expected absent saw True | VERSION 2.4.0
+## k4_case-wmgo_r1_ UI end MISCONFIGURATION truth MISCONFIGURATION chosen h_misconfig_new
+   hyp h_misconfig @ 8 e2 MISCONFIGURATION | POST /filters/1 {"description": "", "filters": {"filter": "due_date < 2027-01-01", "filter_include_nulls": true, "s": "", "sort_by": null}, "title": "This year"} | repl None
+   hyp h_bug @ 8 e2 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h_bug2 @ 14 e4 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h_misconfig_new @ 24 e6 MISCONFIGURATION | POST /filters/1 {"description": "", "filters": {"filter": "due_date < 2027-01-01", "filter_include_nulls": true, "order_by": null, "s": "", "sort_by": null}, "title": "Th | repl None
+   hyp h_bug_new @ 24 e6 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   CONTRA line 12 e3 h_bug expected present saw False | POST /filters/1 {"description": "", "filters": {"filter": "due_date < 2027-01-01", "filter
+   CONTRA line 15 e4 h_bug2 expected absent saw True | VERSION 2.4.0
+   CONTRA line 28 e7 h_bug_new expected present saw False | POST /filters/1 {"description": "", "filters": {"filter": "due_date < 2027-01-01", "filter
+   CONTRA line 31 e8 h_bug_new expected absent saw True | VERSION 2.4.0
+## k4_case-wmgo_r1_ UI end MISCONFIGURATION truth MISCONFIGURATION chosen h3
+   hyp h1 @ 8 e2 MISCONFIGURATION | PUT /filters/1 {"description": "", "filters": {"filter": "due_date < 2027-01-01", "filter_include_nulls": true, "s": "", "sort_by": null}, "title": "This year"} | repl None
+   hyp h2 @ 8 e2 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h3 @ 27 e7 MISCONFIGURATION | POST /filters/1 {"description": "", "filters": {"filter": "due_date < 2027-01-01", "filter_include_nulls": true, "order_by": null, "s": "", "sort_by": null}, "title": "Th | repl h1
+   hyp h4 @ 27 e7 SOFTWARE_BUG | VERSION 2.4.0 | repl h2
+   CONTRA line 21 e6 h2 expected present saw False | POST /filters/1 {"description": "", "filters": {"filter": "due_date < 2027-01-01", "filter
+   CONTRA line 31 e8 h4 expected present saw False | POST /filters/1 {"description": "", "filters": {"filter": "due_date < 2027-01-01", "filter
+## k4_case-cgia_r1_ UI end NOT_PROVEN truth MISCONFIGURATION chosen h8
+   hyp h1 @ 12 e2 MISCONFIGURATION | PUT /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 4, "done_bucket_id": 7, "filter": null, "id": 8, "posit | repl None
+   hyp h2 @ 12 e2 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h3 @ 29 e7 MISCONFIGURATION | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 4, "done_bucket_id": 7, "filter": null, "id": 8, "posi | repl None
+   hyp h4 @ 29 e7 SOFTWARE_BUG | VERSION 2.4.0 | repl None
+   hyp h5 @ 38 e10 MISCONFIGURATION | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 4, "done_bucket_id": 7, "filter": null, "id": 8, "posi | repl None
+   hyp h7 @ 41 e11 TWO_CAUSES | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 4, "done_bucket_id": 7, "filter": null, "id": 8, "posi | repl None
+   hyp h8 @ 44 e12 MISCONFIGURATION | POST /tasks/1 {"bucket_id": 7, "description": "", "done": true, "due_date": "0001-01-01T00:00:00Z", "end_date": "0001-01-01T00:00:00Z", "hex_color": "", "id": 1, "identif | repl None
+   hyp h9 @ 47 e13 MISCONFIGURATION | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 4, "done_bucket_id": 7, "filter": null, "id": 8, "posi | repl None
+   hyp h10 @ 53 e15 TWO_CAUSES | VERSION 2.4.0 + POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manual", "default_bucket_id": 4, "done_bucket_id": 7, "filter": null | repl None
+   CONTRA line 19 e4 h1 expected absent saw True | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manu
+   CONTRA line 22 e5 h1 expected absent saw True | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manu
+   CONTRA line 30 e7 h4 expected absent saw True | VERSION 2.4.0
+   CONTRA line 39 e10 h5 expected absent saw True | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manu
+   CONTRA line 42 e11 h7 expected absent saw True | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manu
+   CONTRA line 48 e13 h9 expected absent saw True | POST /projects/2/views/8 {"bucket_configuration": null, "bucket_configuration_mode": "manu
+   CONTRA line 54 e15 h10 expected absent saw True | VERSION 2.4.0

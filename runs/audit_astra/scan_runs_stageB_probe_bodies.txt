@@ -1,0 +1,7 @@
+## runs/stageB/probe_bodies {} 0.0 s
+ free-text values read {}
+ time-like, by field {}
+ "not set" {}
+ "<absent>" {}
+ FREE TEXT HITS 0 []
+ distinct texts {} containing a time inside: [] containing absent: []

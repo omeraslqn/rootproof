@@ -1,0 +1,7 @@
+## runs/stageB/scorer_fakes_check {'gate files': 9, 'dumps': 24, 'gate copies': 189, 'gate results': 9} 0.1 s
+ free-text values read {'proposal': 15, 'gate_dump': 2766, 'gate_copy': 198, 'gate': 30}
+ time-like, by field {'gate:created': 12, 'gate:updated': 12, 'gate_copy:created': 72, 'gate_copy:updated': 72, 'gate_dump:created': 1428, 'gate_dump:done_at': 6, 'gate_dump:due_date': 108, 'proposal:created': 6, 'proposal:updated': 6}
+ "not set" {'gate_dump:done_at': 192, 'gate_dump:start_date': 198, 'gate_dump:end_date': 198, 'gate_dump:due_date': 90}
+ "<absent>" {}
+ FREE TEXT HITS 0 []
+ distinct texts {'name': 2, 'title': 34, 'description': 1, 'identifier': 1, 'hex_color': 1, 'username': 2, 's': 1, 'filter': 3, 'comment': 1} containing a time inside: [] containing absent: []

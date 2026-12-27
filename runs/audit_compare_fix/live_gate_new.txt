@@ -1,0 +1,7 @@
+ok    accept correct remedy, odd data [] 29 copies
+ok    accept correct, rival server zone [] 32 copies
+ok    reject frontend time text changed in the needed call [('MINIMAL', 'user.settings.frontend_settings'), ('FACTS', 'user.settings.frontend_settings | user.settings.frontend_settings')] 30 copies
+ok    reject task title time text [('DATA', 'task[8].title'), ('MINIMAL', 'POST /tasks/8 {"assignees": null, "attachments": null, "bucket_id": 0, "cover_image_attachment_id": 0, "created": "2026-12-16T14:00:00Z", "created_by": {"create'), ('FACTS', 'task[8].title')] 30 copies
+ok    reject delete task called <absent> [('DATA', 'task[11].assignees | task[11].attachments | task[11].comments | task[11].cover_image_attachment_id | task[11].created | task[11].created_by | task[11].descripti'), ('MINIMAL', 'DELETE /tasks/11 null'), ('FACTS', 'task[11].assignees | task[11].attachments | task[11].comments | task[11].cover_image_attachment_id | task[11].created | task[11].created_by | task[11].descripti')] 30 copies
+ok    reject unsubscribe (not compared) [('MINIMAL', 'DELETE /subscriptions/task/12 null'), ('FACTS', 'project[-2].view[10].shown | project[-2].view[11].shown | project[-2].view[9].shown')] 30 copies
+ok    reject rename another project [('DATA', 'project[6].title'), ('MINIMAL', 'POST /projects/6 {"background_blur_hash": "", "background_information": null, "created": "2026-12-16T14:00:00Z", "description": "", "hex_color": "", "id": 6, "i'), ('FACTS', 'project[6].title')] 30 copies

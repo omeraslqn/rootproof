@@ -1,0 +1,2 @@
+case-abzg right verdict: False accepted False ['GOAL', 'SYMPTOM_AFTER', 'VERSION_ONLY'] 12 copies
+case-jfwk right verdict: False accepted False ['GOAL', 'SYMPTOM_AFTER', 'VERSION_ONLY'] 12 copies

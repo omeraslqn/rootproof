@@ -1,0 +1,7 @@
+## runs/stageB/echo {'other files': 5, 'gate files': 3, 'gate copies': 0, 'gate results': 3, 'raw files': 3} 0.1 s
+ free-text values read {'other': 2091, 'proposal': 3, 'raw': 5810}
+ time-like, by field {'other:created': 710, 'other:deletion_scheduled_at': 1, 'other:done_at': 332, 'other:due_date': 332, 'other:end_date': 254, 'other:start_date': 254, 'other:updated': 632, 'raw:created': 2332, 'raw:deletion_scheduled_at': 16, 'raw:done_at': 686, 'raw:due_date': 686, 'raw:end_date': 686, 'raw:start_date': 686, 'raw:updated': 2332}
+ "not set" {}
+ "<absent>" {}
+ FREE TEXT HITS 0 []
+ distinct texts {'s': 1, 'filter': 3, 'description': 13, 'title': 54, 'hex_color': 1, 'identifier': 52, 'name': 2, 'username': 2} containing a time inside: [] containing absent: []

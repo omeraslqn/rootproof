@@ -14,6 +14,7 @@ from core import (
     ProbeResult, Proposal, Remedy, RivalOutcome, RunRecord, Verdict, read_record,
     to_json,
 )
+from core.compare import flatten
 from core.types import FEEDBACK_TEXT
 from core.world import World
 from gate import REPEATS, CodeGate
@@ -182,6 +183,58 @@ def test_a_changed_field_must_be_needed_even_if_the_body_names_it():
     assert result.feedback(1).messages[0].endswith("Not needed: thing.b")
     both = CodeGate(FakeLab(needs_both)).evaluate(CASE, propose(SETTING, [more]), None)
     assert both.accepted
+
+
+class RecordLab(FakeLab):
+    """Builds its dump as the worlds do. A field that is None does not exist."""
+
+    def __init__(self, present, title, **options):
+        super().__init__(present, **options)
+        self.title = title
+
+    @contextmanager
+    def fresh_copy(self):
+        with super().fresh_copy() as copy:
+            copy.state["title"] = self.title
+            yield copy
+
+    def dump(self, copy):
+        inside(copy).dumped = True
+        body = copy.request("GET", "/dump").body
+        return flatten("thing[1]", {k: v for k, v in body.items() if v is not None})
+
+
+@pytest.mark.parametrize("old,new", [
+    ("2026-12-27T12:00:00+03:00", "2026-12-27T09:00:00Z"),  # one moment, two texts
+    ("0001-01-01T00:00:00Z", "not set"),
+    ("2026-02-31T12:00:00Z", "2026-02-31T13:00:00Z"),  # no such day: must not raise either
+    ("<absent>", None), ("<absent>", "x"), ("x", "<absent>"),
+])
+def test_changed_customer_text_is_seen_whatever_it_looks_like(old, new):
+    lab = RecordLab(needs_a, old, side_effect={"title": new})
+    result = CodeGate(lab).evaluate(CASE, propose(SETTING, [put("a")]), None)
+    assert "DATA" in failed(result) and result.changed_fields == ("thing.title",)
+    # The same step that sends the new title itself is no better.
+    renames = Action.api("POST", "/a/1", {"a": 1, "title": new})
+    result = CodeGate(RecordLab(needs_a, old)).evaluate(CASE, propose(SETTING, [renames]), None)
+    assert "DATA" in failed(result) and result.changed_fields == ("thing.title",)
+    # Left alone, such a text does no harm.
+    same = CodeGate(RecordLab(needs_a, old)).evaluate(CASE, propose(SETTING, [put("a")]), None)
+    assert same.accepted
+
+
+def test_a_setting_that_holds_the_marker_text_is_not_a_missing_setting():
+    """`c` reads "<absent>" at first and has to be put back to exactly that."""
+    class Lab(RecordLab):
+        @contextmanager
+        def fresh_copy(self):
+            with super().fresh_copy() as copy:
+                copy.state["c"] = "<absent>"
+                yield copy
+
+    more = Action.api("POST", "/a/1", {"a": 1, "c": 5})
+    result = CodeGate(Lab(needs_a, "t")).evaluate(CASE, propose(SETTING, [more]), None)
+    assert "MINIMAL" in failed(result) and result.unneeded_fields == ("thing.c",)
 
 
 class SloppyCopy(FakeCopy):
