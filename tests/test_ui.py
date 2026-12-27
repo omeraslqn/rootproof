@@ -17,7 +17,7 @@ from runner.batch import ROOT
 from runner.quota import DAILY_STOP, QuotaLedger
 from runner.reply import Names
 from ui.server import FILES, STATIC, TITLES, App, Problem, make_server
-from ui.view import CHECKS, VERDICTS, action_text, build, detail_text
+from ui.view import CHECKS, VERDICTS, _over, action_text, build, detail_text
 
 BATCHES = {"b": ROOT / "runs" / "stageB" / "main", "a": ROOT / "runs" / "stage4" / "main"}
 
@@ -332,7 +332,9 @@ def test_a_trap_is_revealed_only_after_the_verdict(app, temp):
     assert shown["outcome"]["verdict"] == "MISCONFIGURATION" and shown["usage"]["model_calls"] == 0
     assert not left_of(group) and not list(temp.iterdir())
     assert shown["outcome"]["evidence"]["changes"] == []  # the page then says that no setting is changed
-    note = app.overview()["trap"]["address"]
+    trap = app.overview()["trap"]
+    assert "hint at the cause" in trap["address"]  # said openly; only the explanation is folded
+    note = trap["address_more"]
     assert "address" in note and "4 of 4" in note and "blind" not in note
     overview = app.overview()  # kept apart from the runs of the prepared cases
     assert overview["recordings"] == [] and [r["outcome"] for r in overview["trap"]["runs"]] == ["right"]
@@ -567,3 +569,58 @@ def test_a_faulty_check_of_the_agent_is_marked_from_the_gate_record(tmp_path):
         "This is the agent's own check. The gate measured the same on 3 fresh copies: "
         "the problem was gone on all 3.")}
     assert notes("k4_case-wmgo_r2") == {}  # there the agent and the gate agree
+
+
+def _agent_records():
+    for path in sorted((ROOT / "runs").glob("**/k[234]*/events.jsonl")):
+        events = [json.loads(line) for line in path.read_text().splitlines()]
+        if events and events[-1]["type"] == "end":
+            yield path, events
+
+
+def test_the_page_waits_for_the_model_only_while_there_is_something_to_ask():
+    """At every point of every recording: after the last decision the page must not say that it
+    waits for the model, and before the last model call it must not say that all is over."""
+    endings = set()
+    for path, events in _agent_records():
+        kinds = [e["type"] for e in events]
+        last_call = max((n for n, kind in enumerate(kinds) if kind == "llm"), default=-1)
+        for n in range(len(events) - 1):
+            if n < last_call:
+                assert not _over(events[:n + 1]), (path, n)
+        before_end = events[:-1]
+        assert _over(before_end), path
+        endings.add(kinds[-2])
+        # The feedback itself, before the reply is written: the moment that was wrong.
+        if kinds[-2] == "reply" and kinds[-3] == "gate_feedback":
+            assert _over(events[:-2]), path
+            left = events[-3]["data"]["feedback"]
+            endings.add(("refused", "accepted")[left["accepted"]])
+    assert endings >= {"reply", "abort", "llm", "start", "refused", "accepted"}
+
+
+def test_a_final_refusal_is_not_said_to_wait_for_the_model(tmp_path):
+    for path, events in _agent_records():
+        if [e["type"] for e in events[-3:]] == ["gate_feedback", "reply", "end"] and not events[-3]["data"]["feedback"]["accepted"]:
+            break
+    folder = tmp_path / "run"
+    shutil.copytree(path.parent, folder)
+    lines = (folder / "events.jsonl").read_text().splitlines(keepends=True)
+    (folder / "events.jsonl").write_text("".join(lines[:-2]))
+    assert build(None, folder)["now"] == "The investigation is over"
+    (folder / "events.jsonl").write_text("".join(lines[:4]))
+    assert build(None, folder)["now"] != "The investigation is over"
+    playbook = tmp_path / "playbook"
+    shutil.copytree(next((ROOT / "runs/stageB/main").glob("k1_case-qvte*"), None) or next((ROOT / "runs/stage4/main").glob("k1_case-qvte*")), playbook)
+    lines = (playbook / "events.jsonl").read_text().splitlines(keepends=True)
+    (playbook / "events.jsonl").write_text("".join(lines[:-1]))
+    assert build(playbook, None)["now"] == "The playbook has finished"
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs Node to run the page's own function")
+def test_the_recording_picker_follows_the_page_then_the_reader():
+    source = re.search(r"^function pickRecording.*$", (STATIC / "app.js").read_text(), re.M)[0]
+    cases = 'const r = [{id: "new"}, {id: "old"}]; console.log(JSON.stringify([' \
+        'pickRecording(r, "old", "new"), pickRecording(r, null, "old"), pickRecording(r, "other", "old"), pickRecording(r, null, "gone")]))'
+    done = subprocess.run(["node", "-e", f"{source}\n{cases}"], capture_output=True, text=True, check=True)
+    assert json.loads(done.stdout) == ["old", "old", "old", None]

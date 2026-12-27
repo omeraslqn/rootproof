@@ -48,6 +48,8 @@ CAUSE_NAMES = {"bug": "a software bug", "setting": "a wrong setting"}
 # What an attentive reader could object to; said on the page, and only here in the code.
 # The 4 of 4 are in runs/audit_trap/swap.log.
 ADDRESS_NOTE = (
+    "The address of the customer's page can hint at the cause. The verdict still comes from the experiments.")
+ADDRESS_MORE = (
     "The investigation is not told the cause, but the installation can give it away: this bug only occurs on the "
     "board of a saved filter, so the address of the page that the customer has open differs between the two causes. "
     "Someone who knows this could guess the cause from it. The verdict comes from the experiments on copies: when "
@@ -198,7 +200,7 @@ class App:
                                  "arms": "playbook, then agent" if found["agent"] else "playbook only"})
         return {"opening": self.opening(), "cases": cases, "recordings": shown, "quota": self.quota(), "busy": busy,
                 "trap": {"complaint": self.worlds["case-qvte"].complaint, "note": NOTE, "address": ADDRESS_NOTE,
-                         "limits": list(LIMITS), "tasks": list(DEFAULT_TASKS), "most_tasks": MAX_TASKS,
+                         "address_more": ADDRESS_MORE, "limits": list(LIMITS), "tasks": list(DEFAULT_TASKS), "most_tasks": MAX_TASKS,
                          "longest_name": MAX_NAME, "runs": traps}}
 
     def _title(self, case: str) -> str:

@@ -75,6 +75,7 @@ textarea { display: block; resize: vertical; line-height: 1.4; }
 #trap-form select { margin-bottom: 12px; }
 #trap-panel fieldset { margin-bottom: 12px; }
 #trap-panel > p { margin-bottom: 10px; }
+#trap-panel .more { margin: -4px 0 12px; }
 #trap-problem { white-space: pre-line; margin-top: 8px; font-size: 16px; }
 #stop { width: auto; margin: 0 0 10px; align-self: flex-start; }
 .reveal { margin-top: 14px; border: 2px solid var(--good); background: var(--card); border-radius: 6px; padding: 14px 18px; }

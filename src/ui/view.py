@@ -712,10 +712,25 @@ def build(playbook: Path | None, agent: Path | None) -> dict[str, Any]:
     return out
 
 
+def _over(events: list[dict[str, Any]]) -> bool:
+    """Whether the last event leaves nothing to ask the model for."""
+    kind, data = (events[-1]["type"], events[-1]["data"]) if events else ("", {})
+    return bool({
+        "start": lambda: (data.get("route") or {}).get("playbook_decided"),
+        "llm": lambda: data.get("error"),
+        "refused": lambda: data["tool"] == "llm",
+        "proposal": lambda: (data.get("proposal") or {}).get("verdict") == "NOT_PROVEN",
+        "gate": lambda: data["accepted"],
+        "gate_feedback": lambda: data["feedback"]["accepted"] or not data["feedback"]["proposals_left"],
+        "abort": lambda: True, "reply": lambda: True}.get(kind, lambda: False)())
+
+
 def _now(steps: _Steps) -> str:
     last = steps.items[-1] if steps.items else None
     if last and last["status"] == "running":
         return last["title"]
+    if _over(steps.events):
+        return "The investigation is over" if steps.who == "agent" else "The playbook has finished"
     if steps.who != "agent":
         return "The playbook is working"
     since = _seconds(steps.events[-1]["ts"], datetime.now(timezone.utc).isoformat()) if steps.events else 0

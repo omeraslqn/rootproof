@@ -218,3 +218,56 @@ Tuzak formu yalnız klavyeyle dolaşılıyor, odak çizgisi görünüyor. En dü
 4. 1440x900'de başlatma düğmesi ve adres notu kaydırma ister.
 
 **Doğrulanmayan:** tam takım denetim biterken sürüyordu (c bölümü 571 geçti, a ve b bitmedi); GitHub Pages; gerçek kişiyle anlaşılırlık. Açtığım sunucu, koşu ve kopya kalmadı.
+
+
+# Gerçek modelle iki canlı koşu, 7.-8. tur ve üçüncü video taslağı: commit edilmemiş, taban `fd63163` (27 Aralık 2026, 12.16-12.30 TSİ)
+
+**Sonuç: KALDI**, iki küçük madde yüzünden. Koşular, sayılar ve video doğru. Gemini çağrısı, Vikunja, kod değişikliği, commit yok. Aksi yazılmadıkça ÇALIŞTIRILDI.
+
+## Düzeltilecekler
+1. **`runs/ui/approvals.jsonl`: iki otomatik onay gönderilmemeli.** Sayfa "Approved by Automated check, no person, ..." yazıyor; ad açık, dikkatli okur insan sanmaz. Ama başvuru metni "A person approves the reply" diyor ve sayfa tersini gösteriyor. Ayrıca bu iki koşuda ziyaretçi onayı kendisi deneyemiyor (düğme yok, "already approved"). Yapılacak: dosyayı commit'e ve yayın kopyasına koyma (geçmişte hiç yok), kayıt gerekirse test klasörüne taşı; `round7_1920_*_approved.png` görüntülerini ürün görüntüsü olarak kullanma.
+2. **Karardan sonraki yazı yalnız yarı düzeldi (`src/ui/view.py`, `_now`).** Kapı son iddiayı reddedip öneri hakkı bitince sayfa hâlâ "Waiting for the model's answer" diyor; oysa araştırma bitmiştir. Eski ve yeni bütün ajan kayıtlarında son karara kadar kesip baktım: arkasından model çağrısı gelmeyen 38 sonun 26'sı doğru, **12'si yanlış** (hepsi "refused, 0 left"). Hem başarısız koşuda görünen durum bu. Test yalnız kabulü ve "Not proven" önerisini deniyor; bu üçüncü sonu da denemeli.
+
+## 1. İki koşu, ham kayıtla
+| | `...085827Z-case-wmgo` | `...090011Z-case-cgia` |
+|---|---|---|
+| Hüküm | MISCONFIGURATION | NOT_PROVEN |
+| Kapı | 1. iddia ret (`HYPOTHESIS`), 2. kabul; 17 kopya | kapı koşusu yok; ajan kendisi kanıt yok dedi |
+| Deney / model çağrısı / istek | 6 / 10 / 10 | 10 / 19 / 22 |
+| HTTP | 10 kez 200 | 19 kez 200, 3 kez 503 |
+| Süre (tablo + ajan) | 51,1 sn | 176,6 sn |
+| İz | 21 aralık, geri okundu | 39 aralık, geri okundu |
+
+- Kota günlüğü, 27 Aralık: 32 deneme (10 + 22), 29 kez 200, 3 kez 503; ayrılanlar bırakılmış. Sayfa 32 / 447 diyor.
+- **Seçim önceden yazılmış:** iki vakayı ve nedenlerini içeren metin 08:57:29 UTC'de `docs/devir/arayuz.md` dosyasına yazıldı (yapanın oturum kaydı), ilk koşu 08:58:27'de başladı. Dosya saati bunu göstermez (sonra değişti), commit yok; 58 saniye ve tek kaynak. O gün başka modelli koşu kota günlüğünde yok, yani gizlenen deneme bulunmadı.
+- Model istemi ve ayarları Aşama B ile aynı; motor özeti farklı (bilinen `runner/reply.py` ve komut satırı değişiklikleri).
+- **Ret açık:** "The gate refuses the claim, refused. Because the investigator had not tested exactly this fix." Yol özetinde "1 refused, 1 accepted".
+- **Başarısız koşu aynı açıklıkta:** aynı boyda "Not proven", 10 deney, kapı kopyası 0, üç 503 ayrı adım. Seçicide "Not proven" yazıyor.
+- **Aşama B'ye eklenmedi:** `runs/stageB`, `runs/stage4` değişmedi. Listede "Started from this page"; ana test 54 kayıt olarak duruyor.
+
+## 2. Gizlilik (yalnız tür ve sayı)
+| Tür | wmgo | cgia | tuzak (09:12) | onaylar |
+|---|---|---|---|---|
+| Anahtar, `.env` değeri | 0 | 0 | 0 | 0 |
+| E-posta | 0 | 0 | 0 | 0 |
+| Future AGI proje sürüm kimliği | 21 kez, 1 ayrı | 39 kez, aynı 1 | 0 | 0 |
+| Hesap, kuruluş, çalışma alanı, kullanıcı kimliği | 0 | 0 | 0 | 0 |
+| İz kimliği | 1 | 1 | 0 | 0 |
+| Ev yolu ve kullanıcı adı | 0 | 0 | 1 (`worker.log`) | 0 |
+
+`project_id` alanları Vikunja'nın sentetik numaralarıdır. Yayın süzgecinde UUID kuralı var (OKUNDU); bu dosyalarda çalıştırmadım, o iş başka ajanda.
+
+## 3. Kod
+- **Kayıt seçici** (tarayıcıda): sayfadaki koşuyu seçili gösteriyor; elle başka kayıt seçilince seçim kalıyor, oynatınca doğru kayıt açılıyor, vaka değiştirip dönünce korunuyor. Otomatik test istenirse iyi olur, **zorunlu değil**: yanlışlık hükmü etkilemez, projede tarayıcı testi altyapısı yok. Teslimden önceki elle denemeye bir satır yeter.
+- **Adres notu:** iki cümle 17 piksel, normal renkte, açık; tam açıklama ve "4 of 4" "What this means" altında. Uyarı saklanmıyor. Uygun.
+- İlgili 11 test geçti. Tam `test_ui.py` ve tam takım koşulmadı (başka ajan çalışıyordu).
+
+## 4. Video, üçüncü taslak
+- **Uzunluk:** dosyanın kendisi 2:48,05; 1920x1080, 30 kare/sn, H.264 ve AAC.
+- **Canlı koşu** `ui-20261227T091204Z-case-trap` ile aynı: yanlış ayar, sınır 3, 11 görev, ilk ad "Print flyers", 4 deney, 26 kapı kopyası, 0 model çağrısı, 12,9 sn, Right. 1,9 sn kesinti ekranda yazıyor.
+- "Not available now" 844 örnekte 0. Adres notu yakınlaştırılmış, okunuyor.
+- **Etiketler:** 24 kareye ve 96,5-100 sn arasına saniyede 10 kareyle bakıldı; geçişlerde yanlış etiket yok. Tuzaktan vaka sayfasına geçince etiket aynı karede kalkıyor, kayıt açılınca geliyor. Aradaki yaklaşık 2,2 sn'de etiket yok, ekranda koşu da yok; ses "This is a recording" diyor.
+- **Denetimdeki gevşetme zararsız.** 844 örnekten yalnız 3'ü atlanıyor (37,90; 99,17; 101,19 sn), hepsi içinde koşu görünmeyen vaka sayfası ve etiket değişimine 0,15 sn'den yakın. Etiketler kaydırılınca hâlâ yakalıyor: 0,3 sn'de 6-7, 0,5 sn'de 14-15, 1 sn'de 34-35 uyumsuzluk. Yorumdaki "page is empty" tam doğru değil: sayfa dolu, koşu yok.
+- Değişmeyen eksikler: Future AGI sahnesi ve kapanış adresleri yer tutucu. **Sesi dinleyemedim.**
+
+Açtığım sunucu kapandı, artık yok.

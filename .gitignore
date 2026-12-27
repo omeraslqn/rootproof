@@ -22,3 +22,6 @@ __pycache__/
 .DS_Store
 
 # runs/ is intentionally NOT ignored: it holds the raw evidence.
+
+# Approvals given on this computer. A fresh clone starts without any.
+runs/ui/approvals.jsonl

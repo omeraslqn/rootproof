@@ -92,6 +92,9 @@ function drawQuota(q) {
   $("quota").textContent = `Free model requests today: ${q.used} used, ${q.held ? `${q.held} set aside, ` : ""}${q.left} left before our own stop at ${q.stop}`;
 }
 
+// The run on the page comes first, then what was chosen before; otherwise the list decides.
+function pickRecording(runs, onPage, before) { return [onPage, before].find((id) => runs.some((r) => r.id === id)) || null; }
+
 function showCase() {
   const c = overview.cases.find((c) => c.id === $("case").value);
   $("complaint").textContent = `\u201c${c.complaint}\u201d`;
@@ -99,11 +102,11 @@ function showCase() {
     ...c.facts.map((f) => el("p", {text: `Also known from the customer: ${f}`})),
     el("p", {text: `Installed: Vikunja ${c.installed}. Newer: ${c.newer.join(", ")}.`}));
   $("code").textContent = `Case code: ${c.id.replace("case-", "")}. ${c.group === "known" ? "Known case: the playbook was written from these." : "New case: first used in the December test."}`;
-  const kept = $("recording").value;
   const runs = overview.recordings.filter((r) => r.case_id === c.id);
+  const picked = pickRecording(runs, current, $("recording").value);
   $("recording").replaceChildren(...runs.map((r) =>
     el("option", {value: r.id, text: `${r.verdict}, ${when(r.started)}`})));
-  if (runs.some((r) => r.id === kept)) $("recording").value = kept;
+  if (picked) $("recording").value = picked;
   showRecording();
   $("replay").disabled = !runs.length;
 }
@@ -140,6 +143,7 @@ function drawTrap(t) {
   $("trap-complaint").textContent = `\u201c${t.complaint}\u201d`;
   $("trap-note").textContent = t.note;
   $("trap-address").textContent = t.address;
+  $("trap-address-more").textContent = t.address_more;
   if (!$("trap-limit").options.length) {
     for (const n of t.limits) $("trap-limit").append(el("option", {value: String(n), text: String(n)}));
     $("trap-limit").value = "2";

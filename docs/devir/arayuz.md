@@ -11,7 +11,7 @@ Yeni bağımlılık yok. Kod `src/ui/`: `server.py` (sunucu), `view.py` (kayıtt
 
 ## Nasıl çalışıyor
 - Koşu, `runner run`'ın yönlendiricisi açık hâlidir. Tek fark: kapı aynı anda en çok 2 kopya çalıştırır. Aynı anda tek koşu.
-- Koşular `runs/ui/live/` altında, onaylar `runs/ui/approvals.jsonl` içinde. Kota ortak günlükten sayılır.
+- Koşular `runs/ui/live/` altında, onaylar `runs/ui/approvals.jsonl` içinde (git dışında; yeni kopya onaysız başlar). Kota ortak günlükten sayılır.
 - Her adım `events.jsonl`, `gate.jsonl` ve `trace_checks.jsonl` dosyalarından okunur. Modelin yanıt taslağı tarayıcıya hiç gönderilmez.
 - 54 eski koşu tekrar oynatılabilir: Aşama B'nin 24, Aşama 4'ün 30 koşusu; seçme yapılmadı, kötü sonuçlar da listede. Hep "Recording" yazar.
 - Ajanlı koşu 30 istek ayırır. Kota yetmezse seçenek kapanır ve nedeni yazar.
@@ -138,7 +138,7 @@ Gemini çağrısı, yayın ve commit yok. Aksi yazılmadıkça ÇALIŞTIRILDI. 5
 
 ## Eksikler
 1. **Serbest metin şikâyet yok.** 13 hazır vaka var; kapı her vakada elle yazılmış ölçüm ister. Sayfa bunu söylüyor.
-2. Ajanlı canlı koşu yeni tasarımla gerçek modelle denenmedi (kota).
+2. Ajanlı canlı koşu yeni tasarımla iki kez denendi (8. tur). Yarıda kalan veya kotası dolan gerçek koşu yeni tasarımda görülmedi.
 3. İz için bağlantı yok, yalnız kimlik ve durum var; pano adresinin biçimi doğrulanmadı.
 4. Onayda ad doğrulanmaz, "geri çevir" düğmesi yok.
 5. `worker.py` ile motor aynı anda SIGKILL alırsa kopyaları kapatacak kimse kalmaz; denetçi denedi: 2 denemenin 2'sinde kopya açık kaldı (docs/denetim/arayuz.md), bilinen sınır.
@@ -148,3 +148,32 @@ Gemini çağrısı, yayın ve commit yok. Aksi yazılmadıkça ÇALIŞTIRILDI. 5
 - Tuzak sayfasındaki metin davranışa uyduruldu: seçim, koşu bitince (durdurulsa da) yazılır; yalnız hüküm varsa gösterilir ve karşılaştırılır.
 - Reddedilen başlangıç tek düz cümle gösterir; ham ileti "Details" altındadır. Test: `test_a_refusal_is_one_plain_sentence`, `test_a_run_that_lacks_a_key_is_not_called_broken`.
 - Araştıranın kendi denetimi kapının ölçümüyle tamamen çelişiyorsa deney kartında not çıkar: "This is the agent's own check. The gate later measured the same on 3 fresh copies: ...". Kayıttan hesaplanır. Test: `test_a_faulty_check_of_the_agent_is_marked_from_the_gate_record`.
+
+## 8. tur: gerçek modelle iki canlı koşu (27 Aralık 2026)
+**Koşmadan önce yazıldı.** Kip: "Playbook, then the agent". Sayfadan, ziyaretçi gibi başlatılır. En çok iki koşu; sonuç ne olursa olsun ikisi de yazılır, saklanır, Aşama B sayılarına katılmaz.
+1. **`case-wmgo`**: videonun 5. sahnesindeki vaka. Ana testte ajan 3/3 bildi. Aynı sahne canlı da çalışıyor mu diye bakılır.
+2. **`case-cgia`**: ana testte ajanın en kötü vakası, 0/3 (`runs/audit_stageB/count.txt`). Yalnız kolay vaka göstermemek için seçildi.
+
+**Sonuç (ÇALIŞTIRILDI, 27 Aralık; ikisi de ilk ve tek deneme, durdurulmadı).**
+
+| | 1. koşu, `case-wmgo` | 2. koşu, `case-cgia` |
+|---|---|---|
+| Kayıt, `runs/ui/live/` | `ui-20261227T085827Z-case-wmgo` | `ui-20261227T090011Z-case-cgia` |
+| Hüküm | Misconfiguration; kapı 1 iddiayı reddetti, 1'ini kabul etti | **Not proven**; ajan iddia sunmadı |
+| Deney / kapı kopyası | 6 / 17 | 10 / 0 |
+| Model çağrısı / istek | 10 / 10 | 19 / 22 (3 istek HTTP 503) |
+| Süre | 51,1 sn | 176,6 sn |
+| İz | 21 aralığın hepsi geri okundu | 39 aralığın hepsi geri okundu |
+
+2. koşu ana testteki zayıflığı yineledi: ajan bu vakayı yine çözemedi, yanlış neden de söylemedi. Toplam 32 istek; sayfa 32 kullanıldı, 447 kaldı diyor (`llm.jsonl` satırları: 10 + 22).
+
+**Koşu sırasında bakılanlar:** adımlar tek tek geldi; "Now: Waiting for the model's answer" görünür, 20 saniyeden sonra süreyi de yazar; 503 hatası düz dille adım olarak çıktı, ham hata yalnız Details altında; yanıt ve onay çalıştı (ad: "Automated check, no person"; insan onayı değildir, bu yüzden `runs/audit_ui/automatic_approval_check_20261227/` altına değiştirilmeden taşındı). Kayıttan oynatınca adımlar canlıdakiyle birebir aynı. Sayfa metninde ad, anahtar, hesap kimliği yok. Dosyalarda anahtar ve kişisel ad yok; **`spans.jsonl` içinde Future AGI proje sürüm kimliği (`project_version_id`) var**. Aynı alan Aşama B kayıtlarında da var, yayın filtresi bunu yakalıyor. Bu dosyalar süzülmeden yayımlanmamalı.
+
+**Düzeltilen küçük kusurlar:**
+1. Karar verildikten sonra koşu kapanana kadar "Waiting for the model's answer" yazıyordu; şimdi "The investigation is over". Denetimden sonra düzeltildi: son hakkı da reddedilen, yarıda kalan ve model hatasıyla biten koşular da kapsanıyor (`view.py`, `_over`; bütün ajan kayıtlarının her adımında testli). Tabloda da aynısı: "The playbook has finished".
+2. Biten koşudan sonra kayıt seçicisi başka bir koşuyu gösteriyordu; şimdi sayfadaki koşuyu gösterir (`app.js`, `pickRecording`; testli, Node yoksa atlanır).
+3. Tuzak sayfasındaki uzun gri adres notu: iki cümlesi normal boyda, açıklaması "What this means" altında (testli).
+
+**Görüntüler:** `runs/ui/screens/round7_1920_{wmgo,cgia}_{waiting,middle,end,end_reply,replay}.png`. Düzeltmelerden önce çekildi. Onay görüntüleri onay kaydının yanında.
+
+**Bundan sonra:** onay deneyen otomatik kontrol, sunucuyu geçici klasörle açar: `App(home=GEÇİCİ_KLASÖR)` ve `make_server` (`tests/test_ui.py` böyle yapar). `python -m ui` ile açılan sayfada otomatik onay verilmez.
