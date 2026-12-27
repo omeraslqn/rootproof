@@ -71,8 +71,8 @@ How to read this:
 - `TWO_CAUSES` was not tested here.
 - The tools were improved after the first two of three pilots on old worlds, which helped only U. U's proposals are also filled in from its own records, while C writes everything out each time.
 - One run of C was repeated after a failed gate measurement that its own rival remedy had caused. It did not change the result.
-- In 8 of the 54 recorded runs shown on the page (11 experiment cards), the agent's own check contradicts the gate's measurement. The page marks this on each card.
-- **Two gaps found after the test.** An outside audit showed that a text that looks like a time could change unnoticed, and that a field holding the exact text `<absent>` could be mistaken for a missing one. Both are fixed and covered by tests. The stage B results above belong to the tested version, tag `dondurma-2`.
+- In 8 of the 54 recorded runs shown on the page (5 of stage 4, 3 of stage B; 11 experiment cards), the agent's own check contradicts the gate's measurement. The page marks this on each card.
+- **Two gaps found after the test.** A separate audit by another AI model (Astra, run by the author) showed that a text that looks like a time could change unnoticed, and that a field holding the exact text `<absent>` could be mistaken for a missing one. Both are fixed and covered by tests. The stage B results above belong to the tested version, tag `dondurma-2`.
 - The gate is not proven safe in general. A real gap was found and closed the day before this run (`docs/denetim/kapi_genel_bosluk.md`).
 
 Raw records: `runs/stageB/main/`. Independent recount: `runs/audit_stageB/count.txt`. Report and audit (in Turkish): `docs/SONUC_ASAMA_B.md`, `docs/denetim/asamaB_sonuc.md`.
