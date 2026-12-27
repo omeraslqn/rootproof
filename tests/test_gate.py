@@ -251,7 +251,7 @@ class SloppyCopy(FakeCopy):
             if "name" not in body:
                 return ApiResponse(400)
             self.state.update({"new.name": body["name"], "new.limit": body.get("limit", 0)})
-            return ApiResponse(200)
+            return ApiResponse(201, {"id": 2})
         self.state.update({"b": 0, **{k: v for k, v in body.items() if k in self.state}})
         self.state.update(self.lab.side_effect)
         return ApiResponse(200)
@@ -266,7 +266,7 @@ class SloppyLab(FakeLab):
             yield copy
 
     def dump(self, copy):
-        return {k.replace("thing[1].new.", "thing[2]."): v for k, v in super().dump(copy).items()}
+        return {k.replace("thing[1].new.", "project[2]."): v for k, v in super().dump(copy).items()}
 
 
 def test_every_measured_change_is_traced_and_shown_to_be_needed():
@@ -290,14 +290,49 @@ def test_every_measured_change_is_traced_and_shown_to_be_needed():
 
 def test_a_new_object_must_be_as_bare_as_possible():
     def decide(body):
-        create = Action.api("PUT", "/things", body)
+        create = Action.api("PUT", "/projects", body)
         return CodeGate(SloppyLab(lambda s, v: "new.name" not in s)).evaluate(
             CASE, propose(SETTING, [create]), None)
 
     # On its own a new object corrects nothing that was wrong.
     assert failed(decide({"name": "x"})) == failed(decide({"name": "x", "limit": 0})) == {"FACTS"}
     result = decide({"name": "x", "LIMIT": 7})
-    assert failed(result) == {"MINIMAL", "FACTS"} and result.unneeded_fields == ("thing.limit",)
+    assert failed(result) == {"MINIMAL", "FACTS"} and result.unneeded_fields == ("project.limit",)
+
+
+class IntruderLab(FakeLab):
+    """The remedy corrects `a`; at the same time somebody's entry turns up."""
+
+    def __init__(self, entry, answer=None):
+        super().__init__(needs_a)
+        self.entry, self.answer = entry, answer
+
+    @contextmanager
+    def fresh_copy(self):
+        with super().fresh_copy() as copy:
+            apply = copy.apply
+            copy.apply = lambda action: apply(action) and ApiResponse(201, self.answer)
+            yield copy
+
+    def dump(self, copy):
+        found = super().dump(copy)
+        return found | (self.entry if found["thing[1].a"] else {})
+
+
+@pytest.mark.parametrize("method", ["POST", "PUT"])
+@pytest.mark.parametrize("answer", [None, {}, {"id": 5}])
+def test_a_new_entry_must_belong_to_what_a_put_created(method, answer):
+    def decide(path, entry):
+        step = Action.api(method, path, {"a": 1})
+        return CodeGate(IntruderLab(entry, answer)).evaluate(
+            CASE, propose(SETTING, [step]), None)
+
+    for path in ("/a/1", "/projects/2/tasks", "/projects/3/views/4/buckets"):
+        result = decide(path, {"task[999].title": "x", "task[999].project_id": 2})
+        assert "DATA" in failed(result) and "task.title" in result.changed_fields
+    # Its own creation is no damage.
+    own = decide("/projects/2/tasks", {"task[5].title": "x", "task[5].project_id": 2})
+    assert ("task.title" not in own.changed_fields) == (method == "PUT" and answer == {"id": 5})
 
 
 @pytest.mark.parametrize("present", [

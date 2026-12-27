@@ -1,0 +1,6 @@
+right create + move | ACCEPTED [] () [] 29 copies
+right two new columns, one card each | refused ['MINIMAL'] () [] 31 copies
+right create, move one | ACCEPTED [] () [] 20 copies
+right create with position | refused ['MINIMAL'] () [] 35 copies
+right trailing slash in the path | refused ['ACTIONS'] () ['failed actions [0, 1, 2] | failed actions [0, 1, 2] | failed actions [0, 1, 2]'] 14 copies
+right create twice as named, limit 0 | ACCEPTED [] () [] 41 copies

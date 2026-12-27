@@ -1,0 +1,5 @@
+bug 2 11 -> right SOFTWARE_BUG
+setting 2 11 -> right MISCONFIGURATION
+bug 4 12 -> right SOFTWARE_BUG
+setting 1 5 -> right MISCONFIGURATION
+setting 5 16 -> right MISCONFIGURATION

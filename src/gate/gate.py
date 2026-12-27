@@ -55,6 +55,7 @@ class _Observation:
     after: Dump | None = None  # after a version change or restart too
     probe: ProbeResult | None = None
     refused: str = ""
+    responses: tuple[ApiResponse | None, ...] = ()  # one per action
 
     @property
     def valid(self) -> bool:
@@ -313,7 +314,7 @@ class CodeGate:
         return {
             *content_changes(o.before, o.configured, is_content),
             *content_changes(o.before, o.after, is_content),
-            *undeclared_changes(o.before, o.configured, actions),
+            *undeclared_changes(o.before, o.configured, actions, o.responses),
         }
 
     def _clean_cure(self, o: _Observation, actions: Actions) -> bool:
@@ -568,9 +569,10 @@ class CodeGate:
             after = world.dump(copy)
             configured = after if configured is None else configured
             note["configured"], note["after"] = self._keep(configured), self._keep(after)
-            seen.update(before=before, configured=configured, after=after)
+            seen.update(before=before, configured=configured, after=after,
+                        responses=tuple(responses))
             note["probe"] = probe = world.probe(copy, self._lab.refs)
-            return _Observation(frozenset(), before, configured, after, probe)
+            return _Observation(frozenset(), probe=probe, **seen)
 
         def refused(answer: str) -> _Observation | None:
             """Only actions can make the application refuse; an untouched or
@@ -579,7 +581,7 @@ class CodeGate:
                 return _Observation(frozenset(), refused=answer, **seen)
             return None
 
-        seen: dict[str, Dump] = {}
+        seen: dict[str, Any] = {}
         return self._on_fresh_copy(name, repeat, actions, measure, clock, refused)
 
     def _returns(self, actions: Actions) -> bool:

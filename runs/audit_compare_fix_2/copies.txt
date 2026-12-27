@@ -1,0 +1,4 @@
+3 ('SOFTWARE_BUG', 'version alone', 9, 'remedy', 9, 'untouched', 3, 'unmeasured', 0)
+56 ('MISCONFIGURATION', 'version alone', 3, 'remedy', 3, 'untouched', 3, 'unmeasured', 0)
+34 ('SOFTWARE_BUG', 'version alone', 3, 'remedy', 3, 'untouched', 3, 'unmeasured', 0)
+contradictions [] 0

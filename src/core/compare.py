@@ -10,6 +10,7 @@ import re
 from collections.abc import Callable, Mapping, Sequence
 from datetime import datetime, timezone
 from typing import Any
+from urllib.parse import unquote
 
 from .types import Action, ApiResponse, Remedy, Tag
 
@@ -199,8 +200,38 @@ def _same_name(a: str, b: str) -> bool:
     return a.casefold() == b.casefold()
 
 
+# What `PUT .../<name>` creates, as kinds of a dump key.
+_CREATES = {"projects": "project", "tasks": "task", "views": "view", "buckets": "column",
+            "labels": "label", "filters": "filter"}
+
+
+def _creates(
+    action: Action, response: ApiResponse | None, key: str, after: Mapping[str, Any]
+) -> bool:
+    """Whether the new entry `key` belongs to the object that this call says it
+    created: the object itself, or what the server puts into it."""
+    if action.call is None or action.call.method != "PUT" or response is None:
+        return False
+    if not isinstance(response.body, Mapping):
+        return False
+    kind = _CREATES.get(unquote(action.call.path.split("?")[0]).rstrip("/").rsplit("/", 1)[-1])
+    made = {(kind, response.body.get("id"))}
+    for copied in ("project", "task"):  # .../duplicate
+        if isinstance(entry := response.body.get("duplicated_" + copied), Mapping):
+            made.add((copied, entry.get("id")))
+    # A saved filter is shown as a project with a negative number.
+    made = {(k, n) for k, n in made if isinstance(n, int)}
+    made |= {("project", -n - 1) for k, n in made if k == "filter"}
+    # The order of two projects, "project[1].before[2]", belongs to both.
+    owners = {("project" if k == "before" else k, int(n))
+              for k, n in re.findall(r"(\w+)\[(-?\d+)\]", key)}
+    owners |= {("project", after.get(f"task[{n}].project_id")) for k, n in owners if k == "task"}
+    return bool(owners & made)
+
+
 def declares(action: Action, key: str, change: list[Any]) -> bool:
-    """Whether the call names this change of the object it writes to."""
+    """Whether the call names this change of the object it writes to. For a new
+    entry any PUT will do: only the answer tells what it created (`_creates`)."""
     if action.call is None:
         return False
     if change[0] is ABSENT:
@@ -231,15 +262,20 @@ def is_derived(key: str) -> bool:
 
 
 def undeclared_changes(
-    before: Mapping[str, Any], after: Mapping[str, Any], actions: Sequence[Action]
+    before: Mapping[str, Any], after: Mapping[str, Any], actions: Sequence[Action],
+    responses: Sequence[ApiResponse | None] | None = None,
 ) -> dict[str, list[Any]]:
-    """Changes that no action names, such as a setting reset by omission.
+    """Changes that no action names, such as a setting reset by omission. With
+    the answers to the actions, a new entry must also belong to what one created.
 
     Compare dumps taken around the config actions only, before any version
     change, so that a migration is not blamed on the remedy.
     """
-    return {
-        k: change
-        for k, change in diff(before, after).items()
-        if not is_derived(k) and not any(declares(a, k, change) for a in actions)
-    }
+    def named(key: str, change: list[Any]) -> bool:
+        if change[0] is ABSENT and responses is not None:
+            return any(_creates(a, r, key, after)
+                       for a, r in zip(actions, responses, strict=True))
+        return any(declares(a, key, change) for a in actions)
+
+    return {k: change for k, change in diff(before, after).items()
+            if not is_derived(k) and not named(k, change)}

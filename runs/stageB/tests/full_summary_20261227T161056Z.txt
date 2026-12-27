@@ -1,0 +1,4 @@
+c exit 0: ============== 632 passed, 17 subtests passed in 68.79s (0:01:08) ==============
+a exit 0: ======================= 334 passed in 789.70s (0:13:09) ========================
+b exit 0: ============== 251 passed, 2 subtests passed in 235.48s (0:03:55) ==============
+peak copies of this run: 5; of other processes: 0

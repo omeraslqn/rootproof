@@ -1,0 +1,12 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________ test_an_old_project_that_turns_up_beside_a_put_is_seen ____________
+tests/test_gate_worlds.py:246: in test_an_old_project_that_turns_up_beside_a_put_is_seen
+    assert code in result.feedback(1).failed
+E   AssertionError: assert <CheckCode.DATA: 'DATA'> in (<CheckCode.MINIMAL: 'MINIMAL'>,)
+E    +  where (<CheckCode.MINIMAL: 'MINIMAL'>,) = GateFeedback(accepted=False, failed=(<CheckCode.MINIMAL: 'MINIMAL'>,), messages=('The remedy contains a change that is not needed.',), proposals_left=1).failed
+E    +    where GateFeedback(accepted=False, failed=(<CheckCode.MINIMAL: 'MINIMAL'>,), messages=('The remedy contains a change that is not needed.',), proposals_left=1) = feedback(1)
+E    +      where feedback = GateResult(proposed=<Verdict.MISCONFIGURATION: 'MISCONFIGURATION'>, checks=(GateCheck(code=<CheckCode.FORM: 'FORM'>, p...'<absent>', 'Kanban'], 'project[4].view[16].view_kind': ['<absent>', 'kanban']}, changed_fields=(), unneeded_fields=()).feedback
+=========================== short test summary info ============================
+FAILED tests/test_gate_worlds.py::test_an_old_project_that_turns_up_beside_a_put_is_seen
+1 failed, 20 deselected in 17.92s

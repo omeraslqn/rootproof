@@ -280,6 +280,34 @@ def test_undeclared_changes():
     assert undeclared_changes(before, new, [Action.api("PUT", "/shelves", {})]) == {}
 
 
+@pytest.mark.parametrize("path,answer,own,foreign", [
+    ("/projects/2/tasks", {"id": 7}, ["task[7].title"], ["task[8].title", "label[7].title"]),
+    ("/projects/2/views/3/buckets?x=1", {"id": 7}, ["project[2].view[3].column[7].title"],
+     ["project[2].view[3].column[8].title", "project[2].view[7].title", "task[7].title"]),
+    ("/projects/2/views/", {"id": 7}, ["project[2].view[7].title", "project[2].view[7].column[1].x"],
+     ["project[2].view[8].title", "project[7].title"]),
+    ("/projects", {"id": 7}, ["project[7].title", "project[7].view[1].column[2].title",
+                              "project[1].before[7]", "project[7].before[9]"],
+     ["project[8].title", "project[1].before[8]", "task[7].title"]),
+    ("/projects/2/duplicate", {"duplicated_project": {"id": 7}},
+     ["project[7].title", "task[5].title"], ["project[2].size", "task[6].title"]),
+    ("/tasks/2/duplicate", {"duplicated_task": {"id": 7}}, ["task[7].title"], ["task[2].size"]),
+    ("/filters", {"id": 7}, ["filter[7].title", "project[-8].view[1].title"],
+     ["filter[8].title", "project[7].title", "project[-7].view[1].title"]),
+    ("/labels", {"id": 7}, ["label[7].title"], ["label[8].title"]),
+    ("/teams", {"id": 7}, [], ["task[7].title", "project[7].title"]),
+])
+def test_what_a_put_created_is_told_by_its_answer(path, answer, own, foreign):
+    after = {k: "x" for k in own + foreign} | {"task[5].project_id": 7, "task[6].project_id": 8}
+    before = {k: v for k, v in after.items() if k.endswith("project_id")}
+    put, other = Action.api("PUT", path, {}), Action.api("POST", path, {})
+    reply = ApiResponse(201, answer)
+    assert undeclared_changes(before, after, [put], [reply]).keys() == set(foreign)
+    for actions, replies in (([other], [reply]), ([put], [ApiResponse(201, None)]),
+                             ([put], [None])):
+        assert undeclared_changes(before, after, actions, replies).keys() == set(own + foreign)
+
+
 def test_with_field_writes_to_every_call_on_that_object_whatever_the_case():
     resize = Action.api("POST", "/shelves/5", {"title": "a", "SIZE": 4, "in": {"x": 1}})
     other = Action.api("POST", "/shelves/6", {"size": 4})

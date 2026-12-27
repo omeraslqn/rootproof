@@ -184,3 +184,4 @@ Gemini çağrısı, yayın ve commit yok. Aksi yazılmadıkça ÇALIŞTIRILDI. 5
 - Hüküm tarafında üç etiket: çare "shown by experiment"; diğer açıklama kapının sayımına göre ("tried, did not help" gibi); ajanın veya tablonun açıklaması "not proven".
 - Müşteri yanıtı da (`src/runner/reply.py`) aynı biçimde daraltıldı; hüküm buna bağlı değil. Eski koşuların yanıtı kayıttan aynen gösterilir, yeniden yazılmaz; sayfa bunu yanıtın üstünde söyler.
 - Videoda tablo başlığı eski: "Other things still work".
+- **Neden cümleleri (dış denetim, 2. tur):** yazılım hatası ve yanlış ayar artık kesin neden gibi değil, ölçümle söyleniyor ("... so we treat this as ..."). Gerekçe yalnız kapı o kontrolleri yapıp geçtiyse yazılır; o zaman ölçüm listesinde yinelenmez (`src/runner/reply.py`, `_CAUSE_WHY`; `src/ui/view.py`, `VERDICTS`).

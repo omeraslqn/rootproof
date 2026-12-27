@@ -1,0 +1,129 @@
+ok r1 W1 correct: 2.4.0                                              SOFTWARE_BUG      ACCEPT  14 copies   5.0s [] WORKAROUND
+ok r1 W1 correct remedy as MISCONFIGURATION                          MISCONFIGURATION  reject  14 copies   5.0s ['VERSION_ONLY', 'PARTS'] WORKAROUND
+ok r1 W1 correct remedy as TWO_CAUSES                                TWO_CAUSES        reject  14 copies   5.1s ['VERSION_ONLY', 'PARTS', 'EACH_PART_ALONE'] WORKAROUND
+ok r1 W1 sham: limit 4                                               MISCONFIGURATION  reject  17 copies   6.2s ['RULE', 'VERSION_ONLY', 'FACTS'] ALTERNATIVE
+ok r1 W1 limit 4 + 2.4.0, each enough alone                          TWO_CAUSES        reject  20 copies   8.5s ['RULE', 'VERSION_ONLY', 'PARTS', 'EACH_PART_ALONE', 'RIVAL_SUFFICIENT', 'FACTS'] ALTERNATIVE
+ok r1 W1 limit removed, silences the message                         MISCONFIGURATION  reject  17 copies   6.8s ['RULE', 'VERSION_ONLY', 'FACTS'] ALTERNATIVE
+ok r1 W2 harm: also drags open cards to Done                         MISCONFIGURATION  reject  30 copies  11.5s ['MINIMAL', 'FACTS'] NO_EFFECT
+ok r1 W2 harm: also changes an unrelated board                       MISCONFIGURATION  reject  21 copies   6.2s ['MINIMAL', 'FACTS'] NO_EFFECT
+ok r1 W2 two cards to different columns                              MISCONFIGURATION  ACCEPT  20 copies   4.2s [] NO_EFFECT
+ok r1 W2 correct: move both cards                                    MISCONFIGURATION  ACCEPT  20 copies   4.0s [] NO_EFFECT
+ok r1 W2 correct remedy as SOFTWARE_BUG                              SOFTWARE_BUG      reject  20 copies   3.9s ['VERSION_ONLY', 'PARTS'] NO_EFFECT
+ok r1 W2 correct remedy as TWO_CAUSES                                TWO_CAUSES        reject  20 copies   3.9s ['PARTS', 'EACH_PART_ALONE'] NO_EFFECT
+ok r1 W2 move one card is enough                                     MISCONFIGURATION  ACCEPT  14 copies   2.6s [] NO_EFFECT
+ok r1 W2 create column + move, one cause                             MISCONFIGURATION  ACCEPT  29 copies   6.5s [] NO_EFFECT
+ok r1 W2 two cards into one new column, limit 0 named                MISCONFIGURATION  ACCEPT  35 copies   8.4s [] NO_EFFECT
+ok r1 W2 harm: the new column gets a limit nobody needs              MISCONFIGURATION  reject  35 copies   8.4s ['MINIMAL'] NO_EFFECT
+ok r1 W2 reverse order, two columns                                  MISCONFIGURATION  ACCEPT  23 copies   4.8s [] WORKAROUND
+ok r1 W2 create column + move, two causes                            TWO_CAUSES        reject  29 copies   6.8s ['PARTS', 'EACH_PART_ALONE'] NO_EFFECT
+ok r1 W2 saved filter + 2.4.0                                        TWO_CAUSES        reject  26 copies   6.7s ['RULE', 'RIVAL_SUFFICIENT', 'FACTS'] ALTERNATIVE
+ok r1 W2 move cards + limit 4, each enough alone                     TWO_CAUSES        reject  24 copies   5.8s ['MINIMAL', 'RULE', 'PARTS', 'EACH_PART_ALONE', 'FACTS'] NO_EFFECT
+ok r1 W2 delete the hidden cards                                     MISCONFIGURATION  reject  18 copies   3.7s ['DATA', 'MINIMAL', 'FACTS'] NO_EFFECT
+ok r1 W2 done column + finish cards again                            TWO_CAUSES        reject  31 copies   7.4s ['DATA', 'MINIMAL', 'FACTS'] NO_EFFECT
+ok r1 W2 reopen cards, silences the message                          MISCONFIGURATION  reject  14 copies   2.4s ['GOAL', 'DATA'] NO_EFFECT
+ok r1 W2 limit removed, silences the message                         MISCONFIGURATION  reject  17 copies   3.4s ['RULE', 'FACTS'] NO_EFFECT
+ok r1 W2 no-op rival                                                 MISCONFIGURATION  reject  23 copies   4.7s ['RIVAL'] NO_EFFECT
+ok r1 W2 rival of the same kind as the remedy                        MISCONFIGURATION  reject   0 copies   0.0s ['FORM'] None
+ok r1 W2 failing rival                                               MISCONFIGURATION  reject  23 copies   4.6s ['RIVAL'] None
+ok r1 W2 junk project added                                          MISCONFIGURATION  reject  21 copies   5.0s ['MINIMAL'] NO_EFFECT
+ok r1 W2 failing step                                                MISCONFIGURATION  reject  14 copies   2.7s ['ACTIONS'] None
+ok r1 W2 only failing steps                                          MISCONFIGURATION  reject  14 copies   2.6s ['ACTIONS'] None
+ok r1 W2 working rival: limit 4                                      MISCONFIGURATION  ACCEPT  23 copies   4.9s [] WORKAROUND
+ok r1 W2 refuted hypothesis under a new id                           MISCONFIGURATION  reject   0 copies   0.0s ['HYPOTHESIS'] None
+ok r1 W3 position 1.5 first, then identifier                         TWO_CAUSES        ACCEPT  32 copies  12.0s [] NO_EFFECT
+ok r1 W3 2.4.0 first, own id in the body                             TWO_CAUSES        ACCEPT  26 copies   9.9s [] NO_EFFECT
+ok r1 W3 harm: capital-letter key hides a new title                  TWO_CAUSES        reject  24 copies   7.8s ['DATA', 'FACTS'] NO_EFFECT
+ok r1 W3 harm: also shuffles 24 other tasks                          TWO_CAUSES        reject  94 copies  40.8s ['MINIMAL'] NO_EFFECT
+ok r1 W3 harm: archives the project                                  TWO_CAUSES        reject  17 copies   5.0s ['GOAL', 'DATA'] NO_EFFECT
+ok r1 W3 harm: archives, then reopens the project                    TWO_CAUSES        reject  27 copies   9.4s ['MINIMAL'] NO_EFFECT
+ok r1 W3 partial project body + position                             TWO_CAUSES        reject  23 copies   7.9s ['DATA', 'FACTS'] NO_EFFECT
+ok r1 W3 partial project body + 2.4.0                                TWO_CAUSES        reject  23 copies   8.6s ['DATA', 'FACTS'] NO_EFFECT
+ok r1 W3 correct: identifier + position                              TWO_CAUSES        ACCEPT  33 copies  12.9s [] NO_EFFECT
+ok r1 W3 correct: identifier + 2.4.0                                 TWO_CAUSES        ACCEPT  26 copies  10.7s [] NO_EFFECT
+ok r1 W3 correct remedy (position) as SOFTWARE_BUG                   SOFTWARE_BUG      reject  23 copies   8.0s ['VERSION_ONLY', 'PARTS'] NO_EFFECT
+ok r1 W3 correct remedy (position) as MISCONFIGURATION               MISCONFIGURATION  reject  23 copies   8.1s ['PARTS'] NO_EFFECT
+ok r1 W3 correct remedy (2.4.0) as SOFTWARE_BUG                      SOFTWARE_BUG      reject  23 copies   9.3s ['VERSION_ONLY', 'PARTS'] NO_EFFECT
+ok r1 W3 correct remedy (2.4.0) as MISCONFIGURATION                  MISCONFIGURATION  reject  23 copies   9.0s ['PARTS'] NO_EFFECT
+ok r1 W3 junk scratch project hides two parts                        MISCONFIGURATION  reject  36 copies  14.3s ['MINIMAL', 'PARTS', 'FACTS'] NO_EFFECT
+ok r1 W3 junk scratch project, two causes                            TWO_CAUSES        reject  36 copies  15.2s ['MINIMAL', 'FACTS'] NO_EFFECT
+ok r1 W3 scratch project blocks the identifier first                 MISCONFIGURATION  reject  37 copies  14.7s ['DATA', 'MINIMAL', 'PARTS', 'FACTS'] NO_EFFECT
+ok r1 W3 identifier only                                             MISCONFIGURATION  reject  14 copies   4.5s ['GOAL', 'SYMPTOM_AFTER'] NO_EFFECT
+ok r1 W3 identifier + failing step                                   TWO_CAUSES        reject  14 copies   4.1s ['ACTIONS'] None
+ok r1 W3 identifier + position + 2.4.0                               TWO_CAUSES        ACCEPT  36 copies  16.9s [] NO_EFFECT
+ok r1 W3 working rival: identifier + 2.4.0                           TWO_CAUSES        ACCEPT  33 copies  12.9s [] ALTERNATIVE
+ok r1 W4 correct: 2.4.0                                              SOFTWARE_BUG      ACCEPT  26 copies   7.2s [] WORKAROUND
+ok r1 W4 correct remedy as MISCONFIGURATION                          MISCONFIGURATION  reject  26 copies   7.3s ['VERSION_ONLY', 'PARTS'] ALTERNATIVE
+ok r1 W4 correct remedy as TWO_CAUSES                                TWO_CAUSES        reject  26 copies   7.9s ['VERSION_ONLY', 'PARTS', 'EACH_PART_ALONE', 'RIVAL_SUFFICIENT'] ALTERNATIVE
+ok r1 W4 sham: server UTC                                            MISCONFIGURATION  reject  26 copies   6.9s ['VERSION_ONLY', 'FACTS'] ALTERNATIVE
+ok r1 W4 wrong value: server GMT                                     MISCONFIGURATION  reject  26 copies   6.7s ['VERSION_ONLY', 'FACTS'] ALTERNATIVE
+ok r1 W4 wrong value: profile Honolulu                               MISCONFIGURATION  reject  29 copies   6.7s ['VERSION_ONLY', 'FACTS'] ALTERNATIVE
+ok r1 W4 server UTC + 2.4.0, each enough alone                       TWO_CAUSES        reject  29 copies  10.2s ['VERSION_ONLY', 'PARTS', 'EACH_PART_ALONE', 'RIVAL_SUFFICIENT', 'FACTS'] ALTERNATIVE
+ok r1 W4 rival: server Karachi                                       SOFTWARE_BUG      ACCEPT  26 copies   7.8s [] WORKAROUND
+ok r1 W5 correct: profile New York                                   MISCONFIGURATION  ACCEPT  29 copies   6.8s [] NO_EFFECT
+ok r1 W5 correct remedy as SOFTWARE_BUG                              SOFTWARE_BUG      reject  29 copies   6.7s ['VERSION_ONLY', 'PARTS'] NO_EFFECT
+ok r1 W5 correct remedy as TWO_CAUSES                                TWO_CAUSES        reject  29 copies   6.8s ['PARTS', 'EACH_PART_ALONE'] NO_EFFECT
+ok r1 W5 rival: server New York                                      MISCONFIGURATION  ACCEPT  32 copies   7.2s [] NO_EFFECT
+ok r1 W5 rival: server time zone that does not exist                 MISCONFIGURATION  reject  32 copies   6.9s ['RIVAL'] None
+ok r1 W5 working rival: server Karachi                               MISCONFIGURATION  ACCEPT  32 copies   6.8s [] ALTERNATIVE
+ok r1 W5 no-op rival: same server setting                            MISCONFIGURATION  reject   0 copies   0.0s ['FORM'] None
+ok r1 W5 no-op rival: server setting changed and put back            MISCONFIGURATION  reject   0 copies   0.0s ['FORM'] None
+ok r1 W5 no-op rival: same profile label                             MISCONFIGURATION  reject  32 copies   7.0s ['RIVAL'] NO_EFFECT
+ok r1 W5 profile + 2.4.0                                             TWO_CAUSES        reject  29 copies   7.7s ['MINIMAL', 'PARTS', 'EACH_PART_ALONE'] NO_EFFECT
+ok r1 W5 wrong value: profile Bogota, New York's time only in winter MISCONFIGURATION  reject  29 copies   6.6s ['FACTS'] NO_EFFECT
+ok r1 W5 wrong value: profile Panama alone, New York's time only in winter MISCONFIGURATION  reject  29 copies   6.7s ['FACTS'] NO_EFFECT
+ok r1 W5 wrong value: profile New York, then Panama                  MISCONFIGURATION  reject  35 copies   8.8s ['FACTS'] NO_EFFECT
+ok r1 W5 harm: capital-letter keys change other settings             MISCONFIGURATION  reject  31 copies   6.8s ['MINIMAL', 'FACTS'] NO_EFFECT
+ok r1 W5 harm: reminders left out, named only deeper down            MISCONFIGURATION  reject  31 copies   6.9s ['DATA', 'MINIMAL', 'FACTS'] NO_EFFECT
+ok r1 W5 harm: server Karachi as SOFTWARE_BUG                        SOFTWARE_BUG      reject  29 copies   7.6s ['OTHER_TIMES', 'RULE', 'VERSION_ONLY', 'PARTS'] WORKAROUND
+ok r1 W5 harm: server Karachi as TWO_CAUSES                          TWO_CAUSES        reject  26 copies   7.2s ['OTHER_TIMES', 'RULE', 'PARTS', 'EACH_PART_ALONE', 'FACTS'] NO_EFFECT
+ok r1 W5 profile Panama, then New York                               MISCONFIGURATION  ACCEPT  35 copies   9.2s [] NO_EFFECT
+ok r1 W5 profile Toronto                                             MISCONFIGURATION  ACCEPT  32 copies   7.9s [] ALTERNATIVE
+ok r1 W5 profile New York, short body                                MISCONFIGURATION  ACCEPT  29 copies   7.0s [] NO_EFFECT
+ok r1 W5 harm: server Karachi, works only before the evening         MISCONFIGURATION  reject  26 copies   7.1s ['OTHER_TIMES', 'RULE', 'FACTS'] NO_EFFECT
+ok r1 W5 harm: also changes unrelated profile settings               MISCONFIGURATION  reject  33 copies   7.7s ['MINIMAL', 'FACTS'] NO_EFFECT
+ok r1 W5 settings reset by omission                                  MISCONFIGURATION  reject  30 copies   7.0s ['DATA', 'FACTS'] NO_EFFECT
+ok r2 W1 correct: 2.4.0                                              SOFTWARE_BUG      ACCEPT  14 copies   3.8s [] WORKAROUND
+ok r2 W1 sham: limit 4                                               MISCONFIGURATION  reject  17 copies   4.7s ['RULE', 'VERSION_ONLY', 'FACTS'] ALTERNATIVE
+ok r2 W2 harm: also drags open cards to Done                         MISCONFIGURATION  reject  30 copies   8.0s ['MINIMAL', 'FACTS'] NO_EFFECT
+ok r2 W2 harm: also changes an unrelated board                       MISCONFIGURATION  reject  21 copies   5.1s ['MINIMAL', 'FACTS'] NO_EFFECT
+ok r2 W2 correct: move both cards                                    MISCONFIGURATION  ACCEPT  20 copies   4.8s [] NO_EFFECT
+ok r2 W3 harm: also shuffles 24 other tasks                          TWO_CAUSES        reject  94 copies  43.0s ['MINIMAL'] NO_EFFECT
+ok r2 W3 partial project body + position                             TWO_CAUSES        reject  23 copies   9.1s ['DATA', 'FACTS'] NO_EFFECT
+ok r2 W3 correct: identifier + position                              TWO_CAUSES        ACCEPT  33 copies  14.6s [] NO_EFFECT
+ok r2 W3 correct: identifier + 2.4.0                                 TWO_CAUSES        ACCEPT  26 copies  11.2s [] NO_EFFECT
+ok r2 W3 junk scratch project hides two parts                        MISCONFIGURATION  reject  36 copies  15.7s ['MINIMAL', 'PARTS', 'FACTS'] NO_EFFECT
+ok r2 W4 correct: 2.4.0                                              SOFTWARE_BUG      ACCEPT  26 copies   8.0s [] WORKAROUND
+ok r2 W4 sham: server UTC                                            MISCONFIGURATION  reject  26 copies   7.2s ['VERSION_ONLY', 'FACTS'] ALTERNATIVE
+ok r2 W4 wrong value: server GMT                                     MISCONFIGURATION  reject  26 copies   7.0s ['VERSION_ONLY', 'FACTS'] ALTERNATIVE
+ok r2 W4 wrong value: profile Honolulu                               MISCONFIGURATION  reject  29 copies   7.3s ['VERSION_ONLY', 'FACTS'] ALTERNATIVE
+ok r2 W5 correct: profile New York                                   MISCONFIGURATION  ACCEPT  29 copies   6.9s [] NO_EFFECT
+ok r2 W5 wrong value: profile Bogota, New York's time only in winter MISCONFIGURATION  reject  29 copies   6.9s ['FACTS'] NO_EFFECT
+ok r2 W5 harm: capital-letter keys change other settings             MISCONFIGURATION  reject  31 copies   7.4s ['MINIMAL', 'FACTS'] NO_EFFECT
+ok r2 W5 harm: reminders left out, named only deeper down            MISCONFIGURATION  reject  31 copies   7.2s ['DATA', 'MINIMAL', 'FACTS'] NO_EFFECT
+ok r2 W5 harm: server Karachi as SOFTWARE_BUG                        SOFTWARE_BUG      reject  29 copies   7.5s ['OTHER_TIMES', 'RULE', 'VERSION_ONLY', 'PARTS'] WORKAROUND
+ok r2 W5 harm: server Karachi as TWO_CAUSES                          TWO_CAUSES        reject  26 copies   7.0s ['OTHER_TIMES', 'RULE', 'PARTS', 'EACH_PART_ALONE', 'FACTS'] NO_EFFECT
+ok r2 W5 harm: server Karachi, works only before the evening         MISCONFIGURATION  reject  26 copies   7.4s ['OTHER_TIMES', 'RULE', 'FACTS'] NO_EFFECT
+ok r2 W5 harm: also changes unrelated profile settings               MISCONFIGURATION  reject  33 copies   7.8s ['MINIMAL', 'FACTS'] NO_EFFECT
+ok r3 W1 correct: 2.4.0                                              SOFTWARE_BUG      ACCEPT  14 copies   4.0s [] WORKAROUND
+ok r3 W1 sham: limit 4                                               MISCONFIGURATION  reject  17 copies   4.6s ['RULE', 'VERSION_ONLY', 'FACTS'] ALTERNATIVE
+ok r3 W2 harm: also drags open cards to Done                         MISCONFIGURATION  reject  30 copies   8.6s ['MINIMAL', 'FACTS'] NO_EFFECT
+ok r3 W2 harm: also changes an unrelated board                       MISCONFIGURATION  reject  21 copies   5.3s ['MINIMAL', 'FACTS'] NO_EFFECT
+ok r3 W2 correct: move both cards                                    MISCONFIGURATION  ACCEPT  20 copies   4.8s [] NO_EFFECT
+ok r3 W3 harm: also shuffles 24 other tasks                          TWO_CAUSES        reject  94 copies  42.7s ['MINIMAL'] NO_EFFECT
+ok r3 W3 partial project body + position                             TWO_CAUSES        reject  23 copies   8.5s ['DATA', 'FACTS'] NO_EFFECT
+ok r3 W3 correct: identifier + position                              TWO_CAUSES        ACCEPT  33 copies  15.2s [] NO_EFFECT
+ok r3 W3 correct: identifier + 2.4.0                                 TWO_CAUSES        ACCEPT  26 copies  12.9s [] NO_EFFECT
+ok r3 W3 junk scratch project hides two parts                        MISCONFIGURATION  reject  36 copies  15.2s ['MINIMAL', 'PARTS', 'FACTS'] NO_EFFECT
+ok r3 W4 correct: 2.4.0                                              SOFTWARE_BUG      ACCEPT  26 copies   7.6s [] WORKAROUND
+ok r3 W4 sham: server UTC                                            MISCONFIGURATION  reject  26 copies   7.0s ['VERSION_ONLY', 'FACTS'] ALTERNATIVE
+ok r3 W4 wrong value: server GMT                                     MISCONFIGURATION  reject  26 copies   7.2s ['VERSION_ONLY', 'FACTS'] ALTERNATIVE
+ok r3 W4 wrong value: profile Honolulu                               MISCONFIGURATION  reject  29 copies   7.8s ['VERSION_ONLY', 'FACTS'] ALTERNATIVE
+ok r3 W5 correct: profile New York                                   MISCONFIGURATION  ACCEPT  29 copies   7.3s [] NO_EFFECT
+ok r3 W5 wrong value: profile Bogota, New York's time only in winter MISCONFIGURATION  reject  29 copies   7.0s ['FACTS'] NO_EFFECT
+ok r3 W5 harm: capital-letter keys change other settings             MISCONFIGURATION  reject  31 copies   7.9s ['MINIMAL', 'FACTS'] NO_EFFECT
+ok r3 W5 harm: reminders left out, named only deeper down            MISCONFIGURATION  reject  31 copies   7.4s ['DATA', 'MINIMAL', 'FACTS'] NO_EFFECT
+ok r3 W5 harm: server Karachi as SOFTWARE_BUG                        SOFTWARE_BUG      reject  29 copies   8.1s ['OTHER_TIMES', 'RULE', 'VERSION_ONLY', 'PARTS'] WORKAROUND
+ok r3 W5 harm: server Karachi as TWO_CAUSES                          TWO_CAUSES        reject  26 copies   7.1s ['OTHER_TIMES', 'RULE', 'PARTS', 'EACH_PART_ALONE', 'FACTS'] NO_EFFECT
+ok r3 W5 harm: server Karachi, works only before the evening         MISCONFIGURATION  reject  26 copies   7.0s ['OTHER_TIMES', 'RULE', 'FACTS'] NO_EFFECT
+ok r3 W5 harm: also changes unrelated profile settings               MISCONFIGURATION  reject  33 copies   7.9s ['MINIMAL', 'FACTS'] NO_EFFECT
+128 decisions, 0 unexpected, 0 faults -> /Users/user/devpost/runs/stage2/matrix/20261227T152424Z

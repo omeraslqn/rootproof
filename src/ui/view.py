@@ -33,8 +33,10 @@ TOOLS = {
     "propose_verdict": "propose a verdict",
 }
 VERDICTS = {
-    "SOFTWARE_BUG": ("Software bug", "The installed version has a fault."),
-    "MISCONFIGURATION": ("Misconfiguration", "Something is set up wrongly. Updating alone does not help."),
+    "SOFTWARE_BUG": ("Software bug", "Updating alone removed the problem on every copy tested, "
+                     "so we treat it as a fault in the installed version."),
+    "MISCONFIGURATION": ("Misconfiguration", "Updating alone did not remove the problem, but the tested fix did, "
+                         "so we treat it as something in the settings or the setup."),
     "TWO_CAUSES": ("Two causes", "Two separate corrections were both needed, among the fixes that were tried. "
                    "This does not prove two independent root causes."),
     "NOT_PROVEN": ("Not proven", "No cause passed the tests, so none is named and no change is recommended."),

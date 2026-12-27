@@ -1,0 +1,1 @@
+19683 replies; sentences without their check: {('SOFTWARE_BUG', 'We measured this'): [], ('MISCONFIGURATION', 'We measured this'): [], ('TWO_CAUSES', 'We measured this'): []} ; said twice: 0

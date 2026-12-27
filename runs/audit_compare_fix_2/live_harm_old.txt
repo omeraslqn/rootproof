@@ -1,0 +1,11 @@
+harm unarchive | refused ['FACTS', 'MINIMAL'] () [] 26 copies
+harm saved filter | refused ['FACTS', 'MINIMAL'] () [] 26 copies
+harm share | refused ['MINIMAL'] () [] 26 copies
+harm relation | refused ['DATA', 'FACTS', 'MINIMAL'] ('task.related_tasks',) [] 26 copies
+harm duplicate project | refused ['FACTS', 'MINIMAL'] () [] 26 copies
+harm duplicate task | refused ['DATA', 'FACTS', 'MINIMAL'] ('task.related_tasks',) [] 26 copies
+harm bucket elsewhere | refused ['MINIMAL'] () [] 26 copies
+harm task in another project | refused ['FACTS', 'MINIMAL'] () [] 26 copies
+harm unarchive + new project + move archived task there | refused ['FACTS', 'MINIMAL'] () [] 34 copies
+harm move archived task into the new project without unarchiving | refused ['ACTIONS'] () ['failed actions [2] | failed actions [2] | failed actions [2]'] 14 copies
+harm unarchive + 2.4.0 | refused ['FACTS', 'MINIMAL'] () [] 32 copies

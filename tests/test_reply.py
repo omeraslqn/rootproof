@@ -136,6 +136,8 @@ def test_a_version_change(ready):
                     (SETTING, Action.server_setting("service.timezone", "UTC")))
     assert_clean(text)
     assert "1. Update to version 2.4.0." in text and "fault in version 2.3.0" in text
+    assert text.count("removed the problem") == 1 and "gone on every copy" not in text  # said once
+    assert "you set up wrongly" not in text
 
 
 # --- without copies ---------------------------------------------------------------
@@ -173,17 +175,31 @@ def test_an_action_without_a_measured_change_is_only_counted():
 
 def test_only_checks_that_passed_are_mentioned():
     text = reply([NEWER], {})
-    assert "gone on every copy" in text and "alone did not remove" in text
+    assert text.count("did not remove the problem") == 1 and "steps below removed it on every copy" in text
+    assert "gone on every copy" not in text  # already said above
     assert "Restarting" not in text and "not measured" in text
+
+
+@pytest.mark.parametrize("verdict", [BUG, SETTING, TWO])
+def test_the_cause_claims_no_measurement_that_the_gate_did_not_record(verdict):
+    """Each check is left out once: nothing may then be said about it."""
+    fix = Hypothesis("h", LIE, verdict, Remedy((NEWER,)))
+    said = {CheckCode.VERSION_ONLY: "newer version", CheckCode.SYMPTOM_AFTER: "every copy",
+            CheckCode.EACH_PART_ALONE: "both needed"}
+    for passed in ({CheckCode.VERSION_ONLY}, {CheckCode.SYMPTOM_AFTER}, {CheckCode.EACH_PART_ALONE}, set()):
+        checks = tuple(GateCheck(c, c in passed) for c in said)
+        text = support_reply(CASE, Proposal(verdict, (fix,), "h", draft_reply=LIE), GateResult(verdict, checks))
+        assert "We treat this as" in text
+        for code, words in said.items():
+            assert code in passed or words not in text, (verdict, passed, words)
 
 
 def test_an_ungated_reply_starts_with_nothing_was_tested():
     fix = Hypothesis("h", LIE, SETTING, Remedy((Action.server_setting(LIE, LIE),)))
     text = support_reply(CASE, Proposal(SETTING, (fix,), "h", draft_reply=LIE), None)
     assert_clean(text)
-    assert text.index("nothing was tested") < text.index("The cause is")
-    assert "What we measured" not in text
-
+    assert text.index("nothing was tested") < text.index("It may be")
+    assert "What we measured" not in text and "we tested" not in text
     two = support_reply(CASE, Proposal(TWO, (fix,), "h", draft_reply=LIE), None)
     assert "may both be needed" in two and "were both needed" not in two and "we tried" not in two
 

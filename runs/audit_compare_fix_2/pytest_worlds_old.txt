@@ -1,0 +1,5 @@
+tests/test_gate_worlds.py:246: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_gate_worlds.py::test_everything_a_real_put_creates_belongs_to_its_answer
+FAILED tests/test_gate_worlds.py::test_an_old_project_that_turns_up_beside_a_put_is_seen
+2 failed, 19 deselected in 22.07s

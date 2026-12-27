@@ -1,0 +1,34 @@
+ok r1 W1 correct: 2.4.0                                              SOFTWARE_BUG      ACCEPT  14 copies   3.9s [] WORKAROUND
+ok r1 W1 correct remedy as MISCONFIGURATION                          MISCONFIGURATION  reject  14 copies   4.0s ['VERSION_ONLY', 'PARTS'] WORKAROUND
+ok r1 W1 correct remedy as TWO_CAUSES                                TWO_CAUSES        reject  14 copies   4.0s ['VERSION_ONLY', 'PARTS', 'EACH_PART_ALONE'] WORKAROUND
+ok r1 W1 sham: limit 4                                               MISCONFIGURATION  reject  17 copies   4.8s ['RULE', 'VERSION_ONLY', 'FACTS'] ALTERNATIVE
+ok r1 W1 limit 4 + 2.4.0, each enough alone                          TWO_CAUSES        reject  20 copies   6.5s ['RULE', 'VERSION_ONLY', 'PARTS', 'EACH_PART_ALONE', 'RIVAL_SUFFICIENT', 'FACTS'] ALTERNATIVE
+ok r1 W1 limit removed, silences the message                         MISCONFIGURATION  reject  17 copies   5.1s ['RULE', 'VERSION_ONLY', 'FACTS'] ALTERNATIVE
+6 decisions, 0 unexpected, 0 faults -> /private/tmp/claude-501/s/649716099013/scratchpad/cf2/new/runs/stage2/matrix/20261227T155314Z
+ok r1 W2 harm: also drags open cards to Done                         MISCONFIGURATION  reject  30 copies   8.3s ['MINIMAL', 'FACTS'] NO_EFFECT
+ok r1 W2 harm: also changes an unrelated board                       MISCONFIGURATION  reject  21 copies   5.6s ['MINIMAL', 'FACTS'] NO_EFFECT
+ok r1 W2 two cards to different columns                              MISCONFIGURATION  ACCEPT  20 copies   5.3s [] NO_EFFECT
+ok r1 W2 correct: move both cards                                    MISCONFIGURATION  ACCEPT  20 copies   5.2s [] NO_EFFECT
+ok r1 W2 correct remedy as SOFTWARE_BUG                              SOFTWARE_BUG      reject  20 copies   5.2s ['VERSION_ONLY', 'PARTS'] NO_EFFECT
+ok r1 W2 correct remedy as TWO_CAUSES                                TWO_CAUSES        reject  20 copies   5.3s ['PARTS', 'EACH_PART_ALONE'] NO_EFFECT
+ok r1 W2 move one card is enough                                     MISCONFIGURATION  ACCEPT  14 copies   3.8s [] NO_EFFECT
+ok r1 W2 create column + move, one cause                             MISCONFIGURATION  ACCEPT  29 copies   8.5s [] NO_EFFECT
+ok r1 W2 two cards into one new column, limit 0 named                MISCONFIGURATION  ACCEPT  35 copies  10.0s [] NO_EFFECT
+ok r1 W2 harm: the new column gets a limit nobody needs              MISCONFIGURATION  reject  35 copies  10.1s ['MINIMAL'] NO_EFFECT
+ok r1 W2 reverse order, two columns                                  MISCONFIGURATION  ACCEPT  23 copies   6.7s [] WORKAROUND
+ok r1 W2 create column + move, two causes                            TWO_CAUSES        reject  29 copies   8.6s ['PARTS', 'EACH_PART_ALONE'] NO_EFFECT
+ok r1 W2 saved filter + 2.4.0                                        TWO_CAUSES        reject  26 copies   9.1s ['RULE', 'RIVAL_SUFFICIENT', 'FACTS'] ALTERNATIVE
+ok r1 W2 move cards + limit 4, each enough alone                     TWO_CAUSES        reject  24 copies   7.6s ['MINIMAL', 'RULE', 'PARTS', 'EACH_PART_ALONE', 'FACTS'] NO_EFFECT
+ok r1 W2 delete the hidden cards                                     MISCONFIGURATION  reject  18 copies   5.9s ['DATA', 'MINIMAL', 'FACTS'] NO_EFFECT
+ok r1 W2 done column + finish cards again                            TWO_CAUSES        reject  31 copies  11.4s ['DATA', 'MINIMAL', 'FACTS'] NO_EFFECT
+ok r1 W2 reopen cards, silences the message                          MISCONFIGURATION  reject  14 copies   4.8s ['GOAL', 'DATA'] NO_EFFECT
+ok r1 W2 limit removed, silences the message                         MISCONFIGURATION  reject  17 copies   5.3s ['RULE', 'FACTS'] NO_EFFECT
+ok r1 W2 no-op rival                                                 MISCONFIGURATION  reject  23 copies   7.4s ['RIVAL'] NO_EFFECT
+ok r1 W2 rival of the same kind as the remedy                        MISCONFIGURATION  reject   0 copies   0.0s ['FORM'] None
+ok r1 W2 failing rival                                               MISCONFIGURATION  reject  23 copies   7.7s ['RIVAL'] None
+ok r1 W2 junk project added                                          MISCONFIGURATION  reject  21 copies   8.5s ['MINIMAL'] NO_EFFECT
+ok r1 W2 failing step                                                MISCONFIGURATION  reject  14 copies   4.2s ['ACTIONS'] None
+ok r1 W2 only failing steps                                          MISCONFIGURATION  reject  14 copies   4.2s ['ACTIONS'] None
+ok r1 W2 working rival: limit 4                                      MISCONFIGURATION  ACCEPT  23 copies   7.7s [] WORKAROUND
+ok r1 W2 refuted hypothesis under a new id                           MISCONFIGURATION  reject   0 copies   0.0s ['HYPOTHESIS'] None
+26 decisions, 0 unexpected, 0 faults -> /private/tmp/claude-501/s/649716099013/scratchpad/cf2/new/runs/stage2/matrix/20261227T155349Z

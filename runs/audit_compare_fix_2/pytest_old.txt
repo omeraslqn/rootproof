@@ -1,0 +1,30 @@
+
+    @pytest.mark.parametrize("method", ["POST", "PUT"])
+    @pytest.mark.parametrize("answer", [None, {}, {"id": 5}])
+    def test_a_new_entry_must_belong_to_what_a_put_created(method, answer):
+        def decide(path, entry):
+            step = Action.api(method, path, {"a": 1})
+            return CodeGate(IntruderLab(entry, answer)).evaluate(
+                CASE, propose(SETTING, [step]), None)
+    
+        for path in ("/a/1", "/projects/2/tasks", "/projects/3/views/4/buckets"):
+            result = decide(path, {"task[999].title": "x", "task[999].project_id": 2})
+>           assert "DATA" in failed(result) and "task.title" in result.changed_fields
+E           AssertionError: assert ('DATA' in set())
+E            +  where set() = failed(GateResult(proposed=<Verdict.MISCONFIGURATION: 'MISCONFIGURATION'>, checks=(GateCheck(code=<CheckCode.FORM: 'FORM'>, p...': ['<absent>', 2], 'task[999].title': ['<
+
+tests/test_gate.py:332: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_core.py::test_what_a_put_created_is_told_by_its_answer[/projects/2/tasks-answer0-own0-foreign0]
+FAILED tests/test_core.py::test_what_a_put_created_is_told_by_its_answer[/projects/2/views/3/buckets?x=1-answer1-own1-foreign1]
+FAILED tests/test_core.py::test_what_a_put_created_is_told_by_its_answer[/projects/2/views/-answer2-own2-foreign2]
+FAILED tests/test_core.py::test_what_a_put_created_is_told_by_its_answer[/projects-answer3-own3-foreign3]
+FAILED tests/test_core.py::test_what_a_put_created_is_told_by_its_answer[/projects/2/duplicate-answer4-own4-foreign4]
+FAILED tests/test_core.py::test_what_a_put_created_is_told_by_its_answer[/tasks/2/duplicate-answer5-own5-foreign5]
+FAILED tests/test_core.py::test_what_a_put_created_is_told_by_its_answer[/filters-answer6-own6-foreign6]
+FAILED tests/test_core.py::test_what_a_put_created_is_told_by_its_answer[/labels-answer7-own7-foreign7]
+FAILED tests/test_core.py::test_what_a_put_created_is_told_by_its_answer[/teams-answer8-own8-foreign8]
+FAILED tests/test_gate.py::test_a_new_entry_must_belong_to_what_a_put_created[None-PUT]
+FAILED tests/test_gate.py::test_a_new_entry_must_belong_to_what_a_put_created[answer1-PUT]
+FAILED tests/test_gate.py::test_a_new_entry_must_belong_to_what_a_put_created[answer2-PUT]
+12 failed, 188 passed in 1.51s

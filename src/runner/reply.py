@@ -25,14 +25,31 @@ from core.types import (
 )
 
 _CAUSE = {
-    Verdict.SOFTWARE_BUG:
-        "The cause is a fault in version {installed}, not something you set up wrongly.",
-    Verdict.MISCONFIGURATION:
-        "The cause is a setting or the way something is set up, not a fault that a newer "
-        "version removes.",
-    Verdict.TWO_CAUSES:
+    Verdict.SOFTWARE_BUG: "We treat this as a fault in version {installed}.",
+    Verdict.MISCONFIGURATION: "We treat this as something in the settings or the setup.",
+    Verdict.TWO_CAUSES: "We treat this as something that needs two separate corrections.",
+}
+# The same with the reason, only if the gate made these checks and they passed. The first set
+# is then not listed a second time under what was measured.
+_CAUSE_WHY = {
+    Verdict.SOFTWARE_BUG: (
+        {CheckCode.VERSION_ONLY, CheckCode.SYMPTOM_AFTER}, set(),
+        "With the same data and settings, the newer version removed the problem on every copy we "
+        "tested, so we treat this as a fault in version {installed}."),
+    Verdict.MISCONFIGURATION: (
+        {CheckCode.VERSION_ONLY, CheckCode.SYMPTOM_AFTER}, set(),
+        "The newer version alone did not remove the problem on any copy we tested, but the steps "
+        "below removed it on every copy, so we treat this as something in the settings or the "
+        "setup."),
+    Verdict.TWO_CAUSES: (
+        {CheckCode.EACH_PART_ALONE}, {CheckCode.SYMPTOM_AFTER},
         "Two separate corrections were both needed, among the solutions we tried. This does not "
-        "prove that there are two unrelated causes.",
+        "prove that there are two unrelated causes."),
+}
+_ASSUMED = {  # nothing was tested
+    Verdict.SOFTWARE_BUG: "It may be a fault in version {installed}.",
+    Verdict.MISCONFIGURATION: "It may be something in the settings or the setup.",
+    Verdict.TWO_CAUSES: "Two separate corrections may both be needed.",
 }
 _NOT_PROVEN = (
     "We looked into this, but the cause was not proven, so we do not want to guess or suggest a "
@@ -334,11 +351,16 @@ def support_reply(case: Case, accepted: Proposal | None, result: GateResult | No
     head = f"About your report: {_quote(case.complaint)}\n\n"
     if accepted is None or not accepted.verdict.definite:
         return f"{head}{_NOT_PROVEN}\n"
-    cause = _CAUSE[accepted.verdict].format(installed=case.installed_version)
     if result is None:
-        if accepted.verdict is Verdict.TWO_CAUSES:  # "were needed" would claim a test
-            cause = "Two separate corrections may both be needed."
-        return head + _UNTESTED.format(cause=cause) + "\n"
+        assumed = _ASSUMED[accepted.verdict].format(installed=case.installed_version)
+        return head + _UNTESTED.format(cause=assumed) + "\n"
+    passed = {c.code for c in result.checks if c.passed}
+    said, also, why = _CAUSE_WHY[accepted.verdict]
+    if said | also <= passed:
+        cause, passed = why, passed - said
+    else:
+        cause = _CAUSE[accepted.verdict]
+    cause = cause.format(installed=case.installed_version)
 
     names, changes = Names(case.state), result.remedy_changes or {}
     needed, spare = list(accepted.chosen.remedy.actions), list(result.spare_actions)
@@ -360,11 +382,11 @@ def support_reply(case: Case, accepted: Proposal | None, result: GateResult | No
         if len(effects) > MAX_EFFECTS:
             lines.append(f"- and {len(effects) - MAX_EFFECTS} more changes, listed in the "
                          "reviewer's record")
-    lines += ["", "What we measured, through the API on copies of your data, not in a browser:"]
-    passed = [c.code for c in result.checks if c.passed]
-    lines += [f"- {text}" for code, text in _MEASURED.items() if code in passed]
+    measured = [f"- {text}" for code, text in _MEASURED.items() if code in passed]
     if CheckCode.VERSION_ONLY in passed:
-        lines.append(f"- {_VERSION_ONLY[accepted.verdict is Verdict.SOFTWARE_BUG]}")
+        measured.append(f"- {_VERSION_ONLY[accepted.verdict is Verdict.SOFTWARE_BUG]}")
+    where = "through the API on copies of your data, not in a browser"
+    lines += ["", f"What we measured, {where}:", *measured] if measured else ["", f"We measured this {where}."]
     lines += ["", _LASTING[result.durability]]
     if result.durability is Durability.RETURNS and result.lasting_remedy:
         lasting, _ = _steps(case, names, result.lasting_remedy.actions, changes)

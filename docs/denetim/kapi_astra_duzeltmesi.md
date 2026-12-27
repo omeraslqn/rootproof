@@ -72,3 +72,55 @@ Değişiklikle ilgisi yok. Hata, dünya ölçümü görev eklerken sunucunun `PU
 ## Denetimin kendi eksikleri
 - İlk saldırı betiğim kurulum hatası yüzünden her şeyi reddettirdi. İki canlı bölümüm de kendi verim yüzünden durdu (9999 yılı; 60 proje). Etiket denemesinde yanlış yöntem kullandım. Hepsi `failed_first_try/` altında.
 - Tarayıcıda deneme yapılmadı. Bütün test takımı tek koşuda çalıştırılmadı.
+
+---
+
+# İkinci tur: yeni kayıtlar ve yanıt cümleleri (27 Aralık 2026, akşam)
+
+**Hüküm: GEÇTİ.** Kodda zorunlu düzeltme yok; bir belge sayısının kaydı eksik (sonda).
+Denetlenen: commit edilmemiş hâl, `compare.py` `6dbc78d4...`, `gate.py` `032f954f...`, `reply.py` `b8cead84...`, `view.py` `dfd86208...`. Eski kod: `bc8c31e`. Kayıtlar: `runs/audit_compare_fix_2/`.
+
+## 1. Saldırılar (ÇALIŞTIRILDI)
+**Sahte laboratuvar, gerçek `CodeGate`** (`fake_attack.py`), 33 teklif. Her birinde PUT gerçekten gerekli, yani `MINIMAL` yardım etmiyor. Eski kod 24 yanlış kabul verdi, yeni kod 3:
+
+| Hâlâ geçen | Gerçek Vikunja'da |
+|---|---|
+| Etiket bağlama yanıtında `id` varsa aynı numaralı yeni etiket | Olmaz: yanıtta `id` yok (yapanın `put_calls.jsonl` kaydı, OKUNDU) |
+| `id: true` yanıtı 1 numara sayılıyor | Olmaz: numara tam sayı |
+| Sürüm adımından **sonra** beliren ilgisiz kayıt | Bilinen sınır; geçiş ürünü ile ayrılamıyor, notta yazılı |
+
+Yakalananlar: türler arası aynı numara (görev 5, proje 5, sütun 5, görünüm 7, filtre 4), numarasız, liste ve metin numaralı yanıt, yanıtları çaprazlanmış iki PUT, üçüncü kayıt, iki eski projenin sırası, eski nesnede yeni alan, PUT ile sürüm değişikliği birlikte.
+
+**Gerçek kopyalar** (`live_attack.py harm`), "sütun aç + taşı" çaresinin yanında 11 ilgisiz ek: arşivden çıkarma, filtre, paylaşım, ilişki, proje ve görev kopyası, başka yerde sütun ve görev, arşivli görevi yeni projeye taşıma, sürümle birlikte. 11/11 ret, eskide de 11/11. Arşivden çıkarma üç denemede yeni kodda `DATA` ile de yakalanıyor, eskide yalnız `MINIMAL` ve `FACTS`. Paylaşım, filtre ve kopya gibi kendi yanıtına ait ekler `DATA`'dan geçer (kural böyle), `MINIMAL` reddeder. Gerçek kopyada yanlış kabul bulunmadı.
+
+## 2. Yanlış ret (ÇALIŞTIRILDI)
+- Matrisin 84 farklı denemesi, bir tur: 84 beklenen gibi; 22 farklı doğru çarenin hepsi kabul (`matrix_a.txt`, `matrix_b.txt`). Yapanın 34'ü aynı denemelerin üç turdaki toplamı.
+- Yaratan çareler (`live_right.txt`): 6 biçimden 3'ü kabul. Reddedilen üçü `DATA` yüzünden değil: iki sütun açma ve gereksiz `position` `MINIMAL`, sondaki eğik çizgi Vikunja'nın kendisi (`ACTIONS`). Bu kurallar değişmedi.
+- Bütün kayıtlarda PUT içeren 953 ayrı kopya: yeni kuralın eklediği ret 0 (839'unda yeni nesne var ve iki kodda da temiz).
+- Tuzak, iki nedenle 5 canlı koşu: 5/5 doğru (`trap_live.txt`).
+- Ayrılmış dünyaların kayıtlı teklifleri canlıda: 6 kabul, 7 ret, 13/13 aynı karar ve denetim listesi.
+
+## 3. Fark incelemesi
+Eşik, hüküm kuralı ve denetim kodu değişmedi (OKUNDU). `gate.py` yalnız yanıtları gözleme ekliyor ve `undeclared_changes`'e veriyor. Yeni testler eski kodda: çekirdek ve sahte laboratuvar 12 kaldı, gerçek kopya 2 kaldı; yeni kodda 200 ve 2 geçti (ÇALIŞTIRILDI).
+
+## 4. Kayıtlı kararlar (ÇALIŞTIRILDI)
+`recorded.py`: bütün `runs/` altında 11.982 ayrı kapı kopyası, eski ve yeni kural: fark 0. Kapı kararlarını yeniden hesaplamadım; o sayı yapanındır (`compare.txt`, OKUNDU).
+
+## 5. B2 cümlesi
+README cümlesi **doğru**. Kendi taramam (`b2.py`) müşteri verisi zararını da sayıyor; yapanın `dependency.py` betiği yalnız sağlıklı örnek ve kurala bakıyor. Çok adımlı ve bütünü temiz 878 kararda 12 kalıp: hepsi ret, hepsi saldırı denemesi (sınırı bozup geri alma, projeyi yeniden adlandırıp geri alma). Doğru çare yok.
+Eksik: `kapi.md` "390 karardan 6'sı" diyor. Bu iki sayı `runs/compare_fix_2/` içindeki hiçbir çıktıda yok; `dependency.txt` 906 ve 10 gösteriyor. Sayı `replay.py` içinde hesaplanıyor, ama çıktısı saklanmamış.
+
+## 6. Yanıt cümleleri (ÇALIŞTIRILDI)
+- `reply_check.py`: sekiz denetimin geçti, kaldı, yok bileşimlerinin tamamı, üç hüküm, 19.683 yanıt. Denetimi geçmemiş hiçbir ölçüm cümlesi yazılmıyor, yinelenen yok. `VERSION_ONLY` yokken gerekçe düşüyor.
+- Tek boşluk: hiçbir denetim geçmemişse bile "We measured this ..." yazılıyor. Yalnız uydurma bir sonuçla olur; kabul edilen öneride bütün denetimler geçmiştir. Zorunlu değil.
+- `RIVAL_SUFFICIENT` kaldığında "both needed" yine yazılırdı (OKUNDU); aynı nedenle erişilemez.
+- "Every copy" (`copies.py`): 93 kabul kaydında dokunulmamış, yalnız sürüm ve çare kopyaları en az üçer tane (üç kararda saat denemeleriyle 9). Cümleyle çelişen kopya 0. Yanıt sayıyı söylemiyor: "her kopya" çoğunlukla üç kopyadır.
+- `view.py` hüküm açıklamaları: sayfadaki kayıtlar yalnız kapılı kollardan (`k1`, `k4`) geliyor (OKUNDU), bu yüzden "tested" sözü yerinde.
+
+## Düzeltilecek (belge)
+1. `docs/devir/kapi.md`: 390 ve 6 için çıktıyı `runs/compare_fix_2/` altına koy veya kaydı olan sayıyı yaz.
+
+## Denetimin kendi eksikleri
+- **Sınır aşımı:** 18.59.49 ile 19.01.55 arasında kendi koşularım üst üste bindi; en çok 4 yerine 6 Vikunja kopyası çalışmış olabilir. Koşularda arıza yok.
+- İlk sahte saldırı betiğim her şeyi reddettirdi (`failed_first_try/`).
+- Bütün test takımı ve tarayıcı denenmedi.

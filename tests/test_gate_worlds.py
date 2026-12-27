@@ -14,6 +14,7 @@ from pathlib import Path
 import pytest
 
 from core import Action, ApiResponse, Budget, CheckCode, RunRecord, Tag, to_json
+from core.compare import is_derived, undeclared_changes
 from gate import CodeGate
 from toolbox.case import build_case
 from toolbox.lab import SeededLab
@@ -194,6 +195,56 @@ def test_customer_text_that_looks_like_a_marker_is_protected(field, old, new):
             if code:
                 assert result.changed_fields == ("project." + field,)
                 assert code in result.feedback(1).failed
+
+
+def test_everything_a_real_put_creates_belongs_to_its_answer():
+    with SeededLab(WORLDS["W3"]) as lab, lab.fresh_copy() as copy:
+        project = "/projects/%d" % lab.refs["project"]
+        task = copy.request("GET", project + "/tasks").body[0]["id"]
+        board = next(v["id"] for v in copy.request("GET", project + "/views").body
+                     if v["view_kind"] == "kanban")
+        before = lab.world.dump(copy)
+        stranger = ApiResponse(201, {"id": 10**6})
+        for path, body in (
+                ("/projects", {"title": "n"}), (project + "/duplicate", {"parent_project_id": 0}),
+                (project + "/tasks", {"title": "n"}), ("/labels", {"title": "n"}),
+                (project + "/views", {"title": "n", "view_kind": "kanban",
+                                      "bucket_configuration_mode": "manual"}),
+                (f"{project}/views/{board}/buckets", {"title": "n"}),
+                (f"/tasks/{task}/duplicate", {}),
+                ("/filters", {"title": "n", "filters": {"filter": "done = false"}})):
+            action = Action.api("PUT", path, body)
+            reply = copy.apply(action)
+            assert reply.status == 201, (path, reply)
+            after = lab.world.dump(copy)
+            new = {k for k in after.keys() - before.keys() if not is_derived(k)}
+            assert new and not new & undeclared_changes(before, after, [action], [reply]).keys()
+            assert new <= undeclared_changes(before, after, [action], [stranger]).keys()
+            before = after
+
+
+def test_an_old_project_that_turns_up_beside_a_put_is_seen():
+    """The remedy also takes an unrelated project out of the archive."""
+    world = WORLDS["W2"]
+
+    def seed(app):
+        refs = world.seed(app)
+        old = app.request("PUT", "/projects", {"title": "Old"}).body
+        assert app.request("POST", "/projects/%d" % old["id"],
+                           {**old, "is_archived": True}).status == 200
+        return {**refs, "old": old}
+
+    with SeededLab(replace(world, seed=seed)) as lab:
+        trial = next(t for t in MAKERS["W2"](lab) if t.name == "create column + move, one cause")
+        old = lab.refs["old"]
+        back = Action.api("POST", "/projects/%d" % old["id"], {**old, "is_archived": False})
+        for remedy, code in ((trial.remedy, None), ((*trial.remedy, back), CheckCode.DATA)):
+            proposal, _ = build(replace(trial, remedy=remedy), lab)
+            result = CodeGate(lab, workers=MAX_COPIES).evaluate(build_case(lab), proposal, None)
+            assert result.accepted == (code is None), result.checks
+            if code:
+                assert code in result.feedback(1).failed
+                assert "project.title" in result.changed_fields
 
 
 def test_facts_of_the_old_worlds():

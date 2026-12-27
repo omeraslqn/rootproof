@@ -1,0 +1,7 @@
+...............F.F.F.................................................... [ 58%]
+....................................................                     [100%]
+=========================== short test summary info ============================
+FAILED tests/test_gate.py::test_a_new_entry_must_belong_to_what_a_put_created[None-PUT]
+FAILED tests/test_gate.py::test_a_new_entry_must_belong_to_what_a_put_created[answer1-PUT]
+FAILED tests/test_gate.py::test_a_new_entry_must_belong_to_what_a_put_created[answer2-PUT]
+3 failed, 121 passed in 1.39s

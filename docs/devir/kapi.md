@@ -101,3 +101,25 @@ Dış denetim buldu; kullanıcı onayladı. Sınanmış sürüm `dondurma-2` ola
 - `main` içindeki 81 karar = 51 gerçek koşu kararı + 30 sahte teklif (OKUNDU: `runs/audit_compare_fix/checklists.txt`).
 - ÇALIŞTIRILDI: eski ve yeni kod her kararda aynı. Kayıtla bugünkü hesap arasında ise kalan denetimlerin listesi Aşama B'de 198'in 9'unda, Aşama 4'te 62'nin 8'inde farklı. On yedisi de kayıtta zaten ret; tek fark bugün ek olarak `FACTS` denetiminin de kalması. Koşular 23-24 Aralık'tan, `FACTS` 25 Aralık'ta eklendi (`23fe350`, `1aaea27`). Aşama B'deki 9'un hepsi `scorer_fakes_check` içinde, ana testte 0.
 - Bilinen sınırlar README'de: kart sırası, ilk sayfayı aşan listeler, `<absent>` değerli ayarın anlatımı.
+
+## 27 Aralık, akşam: dış denetimin ikinci turu (B1, B2)
+Karşılaştırılan sürüm `bc8c31e`. Eşik, hüküm kuralı, denetim kodu değişmedi. Ham kayıt `runs/compare_fix_2/`. Commit yok, ayrı denetçi bakmadı.
+
+**B1: herhangi bir PUT, her yeni kaydı "adı söylenmiş" sayıyordu. Düzeltildi.**
+- Kural (`_creates`, `src/core/compare.py`): yeni kayıt, bir PUT'un **yanıtında** açtığını söylediği nesneye ait olmalı: nesnenin kendisi, içindekiler (görünüm, sütun), yeni projenin sırası, kopyalanan projenin görevleri, kayıtlı filtrenin eksi numaralı projesi. Gerisi `DATA` ile ret. Yanıtta numara yoksa ret. Kapı artık yanıtları gözlemle birlikte tutar (`src/gate/gate.py`).
+- Vikunja ne açıyor (ÇALIŞTIRILDI, `put_calls.jsonl`, 2.3.0 ve 2.4.0 aynı): proje → 4 görünüm, 3 sütun, sıra; proje kopyası → ayrıca görevler; kanban görünümü → 3 sütun; filtre → eksi numaralı projenin görünüm ve sütunları; görev, sütun, etiket, görev kopyası → yalnız kendisi. Etiket bağlama, ilişki, yorum, atama, tepki, paylaşım, ekip, abonelik, belirteç: dökümde yeni nesne yok. Bu adı geçen PUT'lar ilgisiz nesne açmadı.
+- İlgisiz nesne başka çağrıyla gelebilir: arşivden çıkarılan proje, görünümleri ve görevleriyle dökümde **yeni** belirir. Gerçek kopyada "sütun aç + kart taşı + ilgisiz projeyi arşivden çıkar": eski kodda `DATA` geçiyordu, öneriyi yalnız `MINIMAL` reddediyordu; yeni kodda `DATA` da ret. Gerçek Vikunja'da bu yolla **kabul** edilen yanlış çare bulunmadı; kabul yalnız sahte laboratuvarda gösterildi.
+- Kalan sınır: `_not_corrected` ve `src/runner/reply.py` yanıtı görmez, orada PUT'a bakış eskisi gibi gevşek. Kapıda `DATA` zaten yakalar; `reply.py` yalnız anlatımdır ve nesne türünü ayrıca sorar (OKUNDU). Sürüm değişikliğinden **sonra** beliren yeni kayıtlar eskisi gibi zarar sayılmaz.
+
+**B2: iyileştiren ama zarar veren adım + zararı önleyen adım. Kural değişmedi (yanlış ret, güvenli taraf).**
+- Vikunja'da kurulabilir (ÇALIŞTIRILDI, `assignee.txt`): görev, atananı yazmayan bir gövdeyle düzenlenirse atama silinir; ikinci çağrı geri koyar.
+- Yeniden hesaplanabilen kayıtlarda çok adımlı ve temiz 906 karardan 10'unda kalıp görüldü (`runs/compare_fix_2/dependency.txt`; ilk yazılan 390 ve 6 kayda uymuyordu, yönetici düzeltti). Onu da Aşama 2 saldırı ve denetim denemesi: sınırı 4 yap, sonra 2'ye geri al, yanında asıl çare. Sınır adımları gereksiz, ret doğru. Bu kalıba dayanan doğru çare dünyalarımızda ve kayıtlarda bulunmadı; olamayacağı kanıtlanmadı.
+
+**Kanıt (ÇALIŞTIRILDI)**
+- Yeni testler: sahte laboratuvarda eski kodla 3 kaldı (`old_code_test_gate.txt`), gerçek kopyada 1 kaldı (`old_code_test_gate_worlds.txt`); yeni kodda hepsi geçti. Sahte laboratuvarın PUT yanıtı artık Vikunja gibi numara veriyor.
+- **Matris**, 3 tur: `runs/stage2/matrix/20261227T152424Z/`: 128 karar; 34/34 kabul, 94/94 ret, beklenmeyen 0.
+- **Testler:** kapı, çekirdek, araç, yanıt ve sıra testleri 336 geçti; öteki dünya ve tuzak testleri 91 geçti; gerçek kopyada kapı testleri 21 geçti (`pytest_1..3.txt`; son on tanesi ayrıca `pytest_3b.txt`). Kalan yok. Bütün test takımı koşulmadı.
+- **Kayıtlı kararlar, eski/yeni** (`replay.py`, `compare.txt`): fark **0**. Aşama 4 62/62, Aşama B 198/225 (hesaplanamayan 27'nin hepsi ret), tuzak 77/77, canlı 22/22, Aşama 2 797/1060. 8728 kopya karşılaştırması da aynı. Aşama 2'de kabul edilmiş 83 karar yine hesaplanamadı (eski kapının kaydı eksik); kopyaları karşılaştırıldı.
+
+**README için bir cümle (B2, İngilizce)**
+> The gate looks for the fewest steps that cure, not the fewest that cure cleanly, so if one step cures but does harm that a second step undoes, it refuses the pair, which errs on the safe side; such a pair can be built in Vikunja (edit a task without naming its assignee, then assign them again), but we found no right remedy in our worlds or replayable records that depends on one.

@@ -629,6 +629,8 @@ def test_the_recording_picker_follows_the_page_then_the_reader():
 def test_the_page_says_no_more_than_the_gate_measured():
     meaning = VERDICTS["TWO_CAUSES"][1]
     assert "both needed" in meaning and "does not prove two independent root causes" in meaning
+    assert VERDICTS["SOFTWARE_BUG"][1].endswith("so we treat it as a fault in the installed version.")
+    assert "so we treat it as" in VERDICTS["MISCONFIGURATION"][1]
     assert "monitored" in CHECKS["DATA"][0] and "healthy examples" in CHECKS["HEALTHY"][0]
 
 
