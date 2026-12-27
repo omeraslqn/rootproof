@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-recordings-only>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RootProof: recordings of real runs</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>RootProof</h1>
+  <p>Software bug, wrong setting, or both? Experiments on throwaway copies show it; a code gate (fixed checks, not the model) decides.</p>
+  <nav id="views" aria-label="Pages">
+    <a href="#" data-view="opening">One complaint, two causes</a>
+    <a href="#cases" data-view="cases">All cases</a>
+  </nav>
+</header>
+<p class="mark" role="note"><strong>Recording of a real run.</strong> This page only replays the 54 saved runs of the playbook and the agent, unsuccessful ones included. Nothing is running here and nothing can be started.</p>
+<main id="opening" tabindex="-1" hidden></main>
+<main id="cases" tabindex="-1" hidden>
+  <ol id="path" aria-label="The whole run in short" hidden></ol>
+  <section id="case-panel" aria-labelledby="case-title">
+    <h2 id="case-title">1. The complaint</h2>
+    <label for="case">Case</label>
+    <select id="case"></select>
+    <blockquote id="complaint"></blockquote>
+    <div id="facts"></div>
+    <details><summary>Details</summary><p id="code" class="note"></p><p id="quota" class="note"></p></details>
+    <p id="start-note" class="note" role="status"></p>
+    <form id="replay-form">
+      <label for="recording">Replay a recorded run of this case</label>
+      <select id="recording"></select>
+      <p id="recording-note" class="note"></p>
+      <button id="replay">Replay recording</button>
+    </form>
+    <p class="note">Cases are prepared: each one has its own hand-written measurement, so a free-text complaint cannot be run yet. All data is synthetic.</p>
+  </section>
+
+
+  <section id="steps-panel" aria-labelledby="steps-title">
+    <h2 id="steps-title">2. The investigation</h2>
+    <div id="banner" class="banner" hidden></div>
+    <p id="state" class="state" role="status">Nothing has run yet.</p>
+    <p id="now" class="now" hidden></p>
+    <div id="scroller" tabindex="0" role="region" aria-label="Steps of the investigation">
+      <ol id="steps"></ol>
+    </div>
+  </section>
+
+  <section id="verdict-panel" aria-labelledby="verdict-title">
+    <h2 id="verdict-title">3. The verdict</h2>
+    <div id="verdict"><p class="empty">The gate has not decided anything yet. A verdict appears here only after it has.</p></div>
+  </section>
+</main>
+</body>
+</html>
