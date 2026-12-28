@@ -1,0 +1,32 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/user/devpost/src/trap/__main__.py", line 68, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/Users/user/devpost/src/trap/__main__.py", line 54, in main
+    found = run(setup, args.out)
+            ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/user/devpost/src/trap/run.py", line 83, in run
+    end = run_one(Slot(PLAYBOOK, CASE_ID, 1), load_arm(PLAYBOOK), lab, case, settings)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/user/devpost/src/runner/batch.py", line 401, in run_one
+    for r in known.get(slot, [])], **this_process(), **_commit(),
+                                     ^^^^^^^^^^^^^^
+  File "/Users/user/devpost/src/runner/quota.py", line 61, in this_process
+    return {"pid": os.getpid(), "pid_started": _started(os.getpid())}
+                                               ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/user/devpost/src/runner/quota.py", line 54, in _started
+    shown = subprocess.run(["/bin/ps", "-o", "stat=,lstart=", "-p", str(pid)], text=True,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/user/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/user/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/Users/user/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+PermissionError: [Errno 1] Operation not permitted: '/bin/ps'
+Building the installation.
+Investigating. The choice is not passed on.
+PYTHONPATH=src sandbox-exec -f $O/sandbox_profile.sb .venv/bin/python -m trap  0.97s user 0.11s system 87% cpu 1.237 total

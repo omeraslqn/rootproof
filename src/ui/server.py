@@ -22,6 +22,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from runner.__main__ import LEDGER, all_worlds, heldout_worlds
 from runner.batch import RESERVE_MARGIN, ROOT, attempts, read_events
+from runner.issue_draft import issue_draft, read_run
 from runner.policy import POLICIES
 from runner.quota import DAILY_STOP, QuotaLedger
 
@@ -213,7 +214,8 @@ class App:
 
     def run(self, name: str) -> dict[str, Any]:
         if found := self.recordings.get(name):
-            return self._shown(found, "recording", {"state": "finished", "note": None})
+            shown = self._shown(found, "recording", {"state": "finished", "note": None})
+            return shown | {"issue_draft": self._issue_draft(found, shown["outcome"])}
         found = self._live_run(name)
         if found is None:
             raise Problem(404, "There is no such run.")
@@ -243,9 +245,18 @@ class App:
         state = "finished" if decided else "running" if busy else \
             "stopped" if ended.get("state") == "stopped" else "failed"
         shown |= {"reveal": self._reveal(name) if decided and found["mode"] == "trap" else None, "state": state, "busy": busy, "note": note, "quota": self.quota(),
+                  "issue_draft": None if busy else self._issue_draft(found, shown["outcome"]),  # result.json comes last
                   "stopping": busy and (self.live / name / "stop.json").exists(),
                   "approval": next((a for a in reversed(self._approvals()) if a["run"] == name), None)}
         return shown
+
+    @staticmethod
+    def _issue_draft(found: dict[str, Any], outcome: dict[str, Any] | None) -> str | None:
+        """A text for the maintainers, only of a run that is over and has a verdict. It is sent nowhere."""
+        folder = found["agent"] or found["playbook"]
+        if (outcome or {}).get("kind") != "verdict" or not (folder / "result.json").exists():
+            return None
+        return issue_draft(read_run(folder))
 
     def _reveal(self, name: str) -> dict[str, Any] | None:
         """What the person had hidden; it is on disk only once the investigation has ended."""

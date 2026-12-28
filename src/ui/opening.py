@@ -1,4 +1,4 @@
-"""The first screen: one complaint in two installations, and a wrong fix that the gate refused.
+"""The first screen: one complaint in two installations, a wrong fix that the gate refused, and one run of the agent.
 
 Which recordings are shown is fixed here; every statement and number is read from their
 records. If one of them is missing or says something else, there is no such screen.
@@ -16,6 +16,7 @@ from .view import build
 
 BUG, SETTING = "k1_case-qvte_r1_20261223T181815476180Z", "k1_case-hzmo_r1_20261223T182641760069Z"
 REFUSED = "k4_case-qvte_r2_20261223T190859136639Z"
+AGENT = "k4_case-wmgo_r2_20261226T113048917277Z"
 
 
 def _copies(folder: Path, trial: str) -> list[dict[str, Any]]:
@@ -71,6 +72,15 @@ def _refused(found: Mapping[str, Any]) -> dict[str, Any]:
             "held": min(r["real_cards_at_end"] for r in rules)}
 
 
+def _handed_over(found: Mapping[str, Any]) -> dict[str, Any]:
+    """A run in which the playbook proved nothing and the gate then accepted the agent's answer."""
+    alone = build(found["playbook"], None)["outcome"]["verdict"]
+    result = [e for e in read_events(found["agent"] / "gate.jsonl") if e["type"] == "gate_result"][-1]["data"]
+    if alone != "NOT_PROVEN" or not result["accepted"]:
+        raise LookupError("in this run the agent did not go on where the playbook stopped")
+    return {"run": found["id"], "case_id": found["case_id"], "verdict": found["verdict"]}
+
+
 def _right(recordings: Mapping[str, Mapping[str, Any]], side: Mapping[str, Any], arm: str) -> dict[str, int]:
     """In how many recorded runs of the same trial this arm reached the verdict of this side."""
     batch = recordings[side["run"]]["batch"]
@@ -82,7 +92,7 @@ def _right(recordings: Mapping[str, Mapping[str, Any]], side: Mapping[str, Any],
 
 def opening(recordings: Mapping[str, Mapping[str, Any]], complaints: Mapping[str, str]) -> dict[str, Any] | None:
     by_run = {name.partition(".")[2]: found for name, found in recordings.items()}
-    if not {BUG, SETTING, REFUSED} <= by_run.keys():
+    if not {BUG, SETTING, REFUSED, AGENT} <= by_run.keys():
         return None
     sides = [_side(by_run[BUG]), _side(by_run[SETTING])]
     if len({complaints[s["case_id"]] for s in sides}) != 1:
@@ -90,4 +100,5 @@ def opening(recordings: Mapping[str, Mapping[str, Any]], complaints: Mapping[str
     for side in sides:
         side["playbook"] = _right(recordings, side, "playbook only")
         side["agent"] = _right(recordings, side, "agent only")
-    return {"complaint": complaints[sides[0]["case_id"]], "sides": sides, "refused": _refused(by_run[REFUSED])}
+    return {"complaint": complaints[sides[0]["case_id"]], "sides": sides, "refused": _refused(by_run[REFUSED]),
+            "agent": _handed_over(by_run[AGENT])}

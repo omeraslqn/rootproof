@@ -4,14 +4,14 @@ Two installations of a task board send the same complaint: **"The Doing column i
 
 RootProof does this part of issue triage: is it a bug or a setting, before the issue reaches a maintainer? It runs experiments on throwaway copies of the application. A **code gate, not the model,** decides whether a verdict may reach the customer: `SOFTWARE_BUG`, `MISCONFIGURATION`, `TWO_CAUSES` or `NOT_PROVEN`.
 
-![The same complaint about two installations: a software bug on the left, a misconfiguration on the right](runs/ui/screens/round6_1920_opening.png)
+![The same complaint about two installations: a software bug on the left, a misconfiguration on the right](runs/ui/screens/round9_1920_opening.png)
 
 *Recorded runs on synthetic data. Both cases were solved by the playbook (fixed experiments, no model), which had been written with these two in view. Where the playbook has no proof, an agent takes over.*
 
 **Try it**
 - **In the browser, recordings only:** https://omeraslqn.github.io/rootproof/
 - **On your computer, recordings only, no keys:** do step 1 of [Setup](#setup), then run `PYTHONPATH=src .venv/bin/python -m ui` and open http://127.0.0.1:8765.
-- **Live, no keys, Apple silicon Mac:** also do step 2 and open "Set the trap yourself". You hide one of the two causes, choose the limit and the task names, and the playbook investigates without being told your choice.
+- **Live, no keys, Apple silicon Mac:** also do step 2 and open "Set the trap yourself". You hide one of the two causes, choose the limit and the task names, and the playbook investigates without being told your choice. This live part runs fixed experiments without a model; the agent's runs can be replayed on the page.
 
 What was measured, and what was not shown, is under [Results](#results) and [Limits](#limits).
 
@@ -24,6 +24,8 @@ The test application is [Vikunja](https://github.com/go-vikunja/vikunja) 2.3.0 (
 - the rule complained about is still enforced, there are no unintended changes to the monitored customer data, and the selected healthy examples still work;
 - the rival remedy was tried, and the restart-only and new-version-only results fit the verdict;
 - for two causes, neither correction is enough alone and both together are. This shows that both were needed among the fixes that were tried; it does not prove two independent root causes.
+
+**Two texts at the end, both written by code.** A reply to the customer, which a person approves, and a draft for the maintainers (`src/runner/issue_draft.py`): versions, counts per copy, starting data, requests to repeat, what was tried, and what was not measured. For a misconfiguration it is a triage note, not a bug report; without proof it names no cause. Nothing is sent. `PYTHONPATH=src .venv/bin/python -m runner.issue_draft <run folder>` prints it; the page shows it with a "Copy" button.
 
 **Five tools** (`src/toolbox/`): `read_state`, `check_symptom`, `try_actions`, `try_version_or_restart`, `propose_verdict`.
 
@@ -60,9 +62,11 @@ Rules, thresholds, worlds and answers were frozen before the run (tag `dondurma-
 | The model stage adds value to the playbook (U against T, firm worlds) | 8 more right runs, and 2 or more ahead in 3 worlds | 9 runs, exactly 3 worlds | **met, just barely** |
 | Investigating beats the short arm (U against C, firm worlds) | 4 more right runs, and 2 or more ahead in 2 worlds | 2 runs, 1 world | **missed** |
 
-The gate accepted 0 of 30 planted fake remedies. It stopped wrong firm claims in 12 runs of C and 1 of U. All 43 runs that called the model (42 finished and the one that was repeated) have a trace on **Future AGI Cloud**, read back through its API.
+The gate accepted 0 of 30 planted fake remedies. It stopped wrong firm claims in 12 runs of C and 1 of U. All 43 runs that called the model (42 finished and the one that was repeated) were traced to **Future AGI Cloud** on 26 December and read back through its API. See [Future AGI](#future-agi).
 
 How to read this:
+- Right answers are counted over the 24 finished runs of each arm. Requests and tokens also include the one run of C that broke off and was repeated.
+- Four tool requests in 2 runs of U were turned back and have no step of their own in the trace.
 - **We do not claim that the agent beats the short arm.** U used about 7 times the requests and 14 times the tokens of C for 2 more right runs.
 - C lost four runs with the right verdict and value because one field was missing from its request body. With that field it might have passed U (an estimate, not run).
 - **We do not claim that it finds the root cause.** Two of U's right verdicts came with a wrong or missing explanation. The protocol counts the verdict and a working remedy, not the explanation. Had it counted the cause, U against T would have missed its threshold too.
@@ -76,6 +80,22 @@ How to read this:
 - The gate is not proven safe in general. A real gap was found and closed the day before this run (`docs/denetim/kapi_genel_bosluk.md`).
 
 Raw records: `runs/stageB/main/`. Independent recount: `runs/audit_stageB/count.txt`. Report and audit (in Turkish): `docs/SONUC_ASAMA_B.md`, `docs/denetim/asamaB_sonuc.md`.
+
+### Future AGI
+
+- **Traces.** Every model run sends its model calls and tool calls. The free plan keeps traces for 14 days, so the cloud copies of 26 December will be gone around 9 January 2027. Exported copies of all 43 are in `runs/stageB/main_scores/`.
+- **Scores.** Five measures, computed by our own code and stored as annotations on each of the 43 traces: verdict right, no wrong verdict sent, own check notices the fix, proposal well-formed, evidence complete. They report only; they never decide a verdict. Future AGI's own evaluators were not used.
+- **A defect found by reading traces, and repaired.** After the second pilot, the traces showed one data change under two names: `project[1].before[2]` in the experiment, `project.position` in the gate's answer. Experiments now give both names.
+
+| Steps of one agent run | Our five scores for it |
+|---|---|
+| ![Model calls and tool calls of one run as steps in Future AGI](docs/images/futureagi_steps.png) | ![Five scores, all yes](docs/images/futureagi_scores.png) |
+
+| Before: name in the experiment | Before: name in the gate's answer | After: the experiment gives both |
+|---|---|---|
+| ![project 1 before 2](docs/images/futureagi_before_experiment.png) | ![project.position](docs/images/futureagi_before_gate.png) | ![stored_as project.position](docs/images/futureagi_after.png) |
+
+*Captured on 27 December 2026. Costs, where the platform shows them, are its own estimate; the project ran on free plans.*
 
 ### Stage 4: the first trial, five worlds (23 December 2026)
 
@@ -110,11 +130,11 @@ How to read this:
 
 **Size.** The clone takes about 1.4 GB on disk, almost all of it raw evidence in `runs/`; the download is about 55 MB. Vikunja adds a 90 MB download and about 280 MB on disk.
 
-**Time.** The optional full test suite takes about 15 minutes in parallel parts, or about 25 minutes as one `pytest` command with one worker. You do not need it to try the product.
+**Time.** The optional full test suite takes about 15 minutes in parallel parts, or about 25 minutes as one `pytest` command with one worker. You do not need it to try the product. The tests need the Python packages and Vikunja (steps 1 and 2); without Vikunja, several hundred of them fail with `FileNotFoundError`.
 
 **Quickest look: no keys, no Vikunja.** After step 1, run `PYTHONPATH=src .venv/bin/python -m ui`, open http://127.0.0.1:8765, and choose "Watch this run", or pick another case under "All cases". If the port is taken, add `--port 8791`.
 
-The steps were repeated on 26 December 2026 in a fresh clone with an empty home folder, on the Mac used for development, where `uv`, Python 3.12 and `clang` were already installed. Steps 3 and 4 were not part of that check.
+The steps were repeated on 26 December 2026 in a fresh clone with an empty home folder, on the Mac used for development, where `uv`, Python 3.12 and `clang` were already installed. Steps 3 and 4 were not part of that check. On 27 December a fresh clone of the public copy was tried the same way: the page, the playbook on the five known cases and the trap with both causes worked.
 
 1. **Python packages**, in the versions that were used:
 
@@ -175,6 +195,17 @@ The page has three tabs: one complaint with two causes, all cases, and "Set the 
 PYTHONPATH=src .venv/bin/python -m trap
 ```
 
+It asks for the hidden cause (`bug` or `setting`), a limit and the task names. Without questions, both causes one after the other, about 15 seconds each on our Mac:
+
+```bash
+for c in bug setting; do
+  printf '{"cause":"%s","limit":2,"tasks":["Apples","Pears","Cherries","Plums","Grapes"]}\n' "$c" |
+    PYTHONPATH=src .venv/bin/python -m trap
+done
+```
+
+Expected: `Verdict of the gate: SOFTWARE_BUG` for the first, `MISCONFIGURATION` for the second, each with `Result: right`.
+
 **A copy of the page without a server**, with the 54 recordings only and nothing to start:
 
 ```bash
@@ -190,7 +221,7 @@ Only the tests of the page, the copy and the trap:
 .venv/bin/python -m pytest tests/test_ui.py tests/test_ui_export.py tests/test_trap.py
 ```
 
-The runner stops before 480 model requests a day; check this against your own free quota. The counter is `state/quota/`, on your computer only, and starts at 0. The author's counter up to 26 December 2026 is kept as evidence in `runs/stage3/quota/`. The full test suite needs the Vikunja binaries. It takes about 15 minutes in parallel parts (`runs/stageB/tests/full_run.sh`); as one `pytest` command, an earlier version took 26 minutes with one worker. On the code of stage B, 993 tests passed (`runs/stageB/tests/full_*_20261226T081707Z.txt`). With the interface, the static page and "Set the trap yourself" added, 1,140 tests passed (`runs/stageB/tests/full_*_20261226T183315Z.txt`).
+The runner stops before 480 model requests a day; check this against your own free quota. The counter is `state/quota/`, on your computer only, and starts at 0. The author's counter up to 26 December 2026 is kept as evidence in `runs/stage3/quota/`. The full test suite needs the Vikunja binaries. It takes about 15 minutes in parallel parts (`runs/stageB/tests/full_run.sh`); as one `pytest` command, an earlier version took 26 minutes with one worker. On the code of stage B, 993 tests passed (`runs/stageB/tests/full_*_20261226T081707Z.txt`). With the interface, the static page and "Set the trap yourself" added, 1,140 tests passed (`runs/stageB/tests/full_*_20261226T183315Z.txt`). With the draft for the maintainers, 1,279 tests passed (`runs/stageB/tests/full_*_20261228T061029Z.txt`).
 
 ## Limits
 

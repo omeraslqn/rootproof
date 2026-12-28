@@ -57,6 +57,17 @@ def test_the_wrong_fix_was_refused_by_the_gate(app):
     assert not last["accepted"] and "RULE" in "".join(failed)
 
 
+def test_the_linked_agent_run_went_on_where_the_playbook_had_no_proof(app):
+    shown = app.overview()["opening"]["agent"]
+    assert shown["run"] == "stageB.k4_case-wmgo_r2_20261226T113048917277Z"
+    assert shown["verdict"] == "Misconfiguration"
+    verdicts = {arm: [json.loads(p.read_text())["verdict"]
+                      for p in (ROOT / "runs" / "stageB" / "main").glob(f"{arm}_case-wmgo_r*/result.json")]
+                for arm in ("k1", "k3b", "k4")}
+    # The page also says that a model without experiments (k3b) solved this case.
+    assert verdicts == {"k1": ["NOT_PROVEN"] * 3, "k3b": ["MISCONFIGURATION"] * 3, "k4": ["MISCONFIGURATION"] * 3}
+
+
 def test_without_the_recordings_there_is_no_first_screen(tmp_path):
     assert App(tmp_path / "ui", {}, tmp_path / "q.jsonl").overview()["opening"] is None
 
@@ -81,6 +92,7 @@ def test_the_copy_holds_every_recording_unchanged(app, site):
             run["trace"]["id"] = None
         assert json.loads((site / "data" / "runs" / f"{name}.json").read_text()) == run
         assert re.fullmatch(r"[\w.-]+", name)  # the same in an address and on disk
+        assert (run["issue_draft"] or "").startswith("> **Draft, not filed.**") == (run["outcome"]["kind"] == "verdict")
     assert sum(r["verdict"] == "Not proven" for r in overview["recordings"]) > 0
     assert overview["quota"] is None and overview["busy"] is None
     assert overview["trap"] is None

@@ -14,6 +14,7 @@ import time
 import pytest
 
 from runner.batch import ROOT
+from runner.issue_draft import issue_draft, read_run
 from runner.quota import DAILY_STOP, QuotaLedger
 from runner.reply import Names
 from ui.server import FILES, STATIC, TITLES, App, Problem, make_server
@@ -77,8 +78,10 @@ def test_every_recording_shows_the_recorded_verdict_and_reply(recorded):
 def test_the_models_draft_reply_is_never_returned(recorded):
     drafts = 0
     for name, found in recorded.recordings.items():
-        text = json.dumps(recorded.run(name), ensure_ascii=False)
-        assert "draft" not in text
+        run = recorded.run(name)
+        text = json.dumps(run, ensure_ascii=False)  # with the text for the maintainers, which code wrote
+        assert "draft_reply" not in text
+        assert "draft" not in json.dumps({k: v for k, v in run.items() if k != "issue_draft"}, ensure_ascii=False)
         for folder in filter(None, (found["playbook"], found["agent"])):
             for line in (folder / "events.jsonl").read_text().splitlines():
                 event = json.loads(line)
@@ -187,6 +190,20 @@ def test_every_step_is_told_in_plain_lines(recorded):
                 silent += 1
                 assert item["status"] == "refused"
     assert silent == 4  # refusals whose feedback leaves out a failed check, counted in the records
+
+
+def test_every_verdict_comes_with_a_draft_for_the_maintainers(recorded):
+    for name, found in recorded.recordings.items():
+        run = recorded.run(name)
+        if run["outcome"]["kind"] != "verdict":
+            assert run["issue_draft"] is None
+            continue
+        assert run["issue_draft"] == issue_draft(read_run(found["agent"] or found["playbook"]))
+        assert run["issue_draft"].startswith("> **Draft, not filed.**")
+    page = (STATIC / "app.js").read_text()
+    block = page[page.index("function issueDraft"):page.index("function trace(")]
+    assert "Draft for the maintainers" in block and "nothing is sent" in block and "writeText(text)" in block
+    assert "open:" not in block and "api(" not in block and "href" not in block  # closed; it only copies
 
 
 def test_every_case_has_a_short_title(recorded):
@@ -621,9 +638,11 @@ def test_a_final_refusal_is_not_said_to_wait_for_the_model(tmp_path):
 def test_the_recording_picker_follows_the_page_then_the_reader():
     source = re.search(r"^function pickRecording.*$", (STATIC / "app.js").read_text(), re.M)[0]
     cases = 'const r = [{id: "new"}, {id: "old"}]; console.log(JSON.stringify([' \
-        'pickRecording(r, "old", "new"), pickRecording(r, null, "old"), pickRecording(r, "other", "old"), pickRecording(r, null, "gone")]))'
+        'pickRecording(r, "old", "new"), pickRecording(r, null, "old"), pickRecording(r, "other", "old"), pickRecording(r, null, "gone"),' \
+        ' pickRecording([{id: "a", arms: "agent only"}, {id: "b", arms: "playbook, then agent"}], null, "gone"),' \
+        ' pickRecording([{id: "a", arms: "agent only"}, {id: "p", arms: "playbook only"}], null, "gone")]))'
     done = subprocess.run(["node", "-e", f"{source}\n{cases}"], capture_output=True, text=True, check=True)
-    assert json.loads(done.stdout) == ["old", "old", "old", None]
+    assert json.loads(done.stdout) == ["old", "old", "old", None, "b", "p"]
 
 
 def test_the_page_says_no_more_than_the_gate_measured():

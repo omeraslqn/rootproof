@@ -185,3 +185,12 @@ Gemini çağrısı, yayın ve commit yok. Aksi yazılmadıkça ÇALIŞTIRILDI. 5
 - Müşteri yanıtı da (`src/runner/reply.py`) aynı biçimde daraltıldı; hüküm buna bağlı değil. Eski koşuların yanıtı kayıttan aynen gösterilir, yeniden yazılmaz; sayfa bunu yanıtın üstünde söyler.
 - Videoda tablo başlığı eski: "Other things still work".
 - **Neden cümleleri (dış denetim, 2. tur):** yazılım hatası ve yanlış ayar artık kesin neden gibi değil, ölçümle söyleniyor ("... so we treat this as ..."). Gerekçe yalnız kapı o kontrolleri yapıp geçtiyse yazılır; o zaman ölçüm listesinde yinelenmez (`src/runner/reply.py`, `_CAUSE_WHY`; `src/ui/view.py`, `VERDICTS`).
+
+## 10. tur: açılış sayfası ve bakımcı taslağı (27-28 Aralık 2026)
+- **Açılış kartları:** hükümden önce düz bir cümle var. B: "2 finished tasks still count towards the limit of 2. A workflow or setup matter, not a fault that an update removes." Hüküm aynı. Sayılar kayıttan gelir; panonun altındaki eski cümle kalktı, çünkü aynı şeyi söylüyordu.
+- **"Where the agent helps":** çekici yanlış çarenin yanında, tablonun kanıt bulamadığı wmgo r2 kaydına bağlantı. Deneysiz modelin de bu vakayı çözdüğünü söyler. Canlı denemelerin kendi Mac'inde, sabit tabloyla olduğu yazar. `src/ui/opening.py`, `_handed_over` kaydı denetler; uymazsa hata verir.
+- **Eski yanıt notu:** saklanan yanıt yeni değeri yazmıyorsa üstünde not çıkar; kayıt değişmez. Metne bakılır (`app.js`, `drawVerdict`). Tablo ve ajan kayıtlarında 3 (wmgo r1-r3), yerelde ayrıca `ui-20261226T121152Z-case-wmgo`.
+- **"All cases" ön seçimi:** önce "playbook, then agent", o yoksa "playbook only" koşularının ilki seçilir; sonucuna bakılmaz. Beş bilinen vakada ikincisi geçerli. Sıra aynı, bütün koşular sonucuyla listede.
+- **"Draft for the maintainers":** yanıt ve onayın altında, kapalı. Metni `src/runner/issue_draft.py` yazar; `server.py`, `_issue_draft` yalnız bitmiş ve hükmü olan koşuda çağırır. `issue.md` `build()` içini öneriyordu; sunucuya kondu, çünkü canlı koşuda `result.json` hükümden sonra yazılır. Durağan kopyada metin dışa aktarırken üretilir. Metin HTML olarak işlenmez; "Copy" tam metni kopyalar, olmazsa metni seçer ve Cmd+C der.
+- **Testler (ÇALIŞTIRILDI, 28 Aralık):** `test_ui.py` 57, `test_ui_export.py` 54, sızıntı 19 geçti. Yerel sayfa ve durağan kopya penceresiz Chrome'da 1920 ve 375 pikselde denendi: kopyalanan metin birebir aynı (3353 karakter), kopyalama reddedilince metin seçiliyor, `<img>`/`<b>` yazı olarak kalıyor, taşma ve hata yok.
+- **Görüntü:** `runs/ui/screens/round9_1920_opening.png`.

@@ -92,8 +92,9 @@ function drawQuota(q) {
   $("quota").textContent = `Free model requests today: ${q.used} used, ${q.held ? `${q.held} set aside, ` : ""}${q.left} left before our own stop at ${q.stop}`;
 }
 
-// The run on the page comes first, then what was chosen before; otherwise the list decides.
-function pickRecording(runs, onPage, before) { return [onPage, before].find((id) => runs.some((r) => r.id === id)) || null; }
+// The run on the page comes first, then what was chosen before, then the first run of the whole product or, if there
+// is none, of the playbook, which the product runs first. Its result does not matter.
+function pickRecording(runs, onPage, before) { return [onPage, before, ...["playbook, then agent", "playbook only"].map((arms) => runs.find((r) => r.arms === arms)?.id)].find((id) => runs.some((r) => r.id === id)) || null; }
 
 function showCase() {
   const c = overview.cases.find((c) => c.id === $("case").value);
@@ -318,6 +319,24 @@ function approval() {
     el("p", {class: "note", text: "Approval is only written to a file on this computer. RootProof sends nothing."}), problem);
 }
 
+// The text stands on the page as it is: no markup in it is read, and nothing is sent.
+function issueDraft(text) {
+  const body = el("pre", {class: "draft", tabindex: "0", "aria-label": "Text of the draft", text}), said = el("span", {class: "copied", role: "status"});
+  const copy = el("button", {type: "button", text: "Copy", onclick: async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      said.textContent = "Copied";
+      setTimeout(() => { said.textContent = ""; }, 2000);
+    } catch {
+      getSelection().selectAllChildren(body);
+      said.textContent = "Not copied. The text is selected: press Cmd+C.";
+    }
+  }});
+  return el("details", {class: "issue"}, el("summary", {text: "Draft for the maintainers"}),
+    el("p", {class: "note", text: "Written by code from this run's record. This is a draft, and nothing is sent. Check it and look for duplicates before filing."}),
+    copy, said, body);
+}
+
 function trace(t) {
   if (!t) return el("p", {class: "note", text: view.outcome.by === "playbook" ? "No trace: no model was used." : "No trace is recorded for this run."});
   const place = t.target === "cloud" ? "Future AGI Cloud" : "a local Future AGI install";
@@ -331,7 +350,7 @@ function trace(t) {
 
 function drawVerdict() {
   const o = view.outcome, box = $("verdict");
-  const text = JSON.stringify([current, view.kind, o, view.trace, view.approval, view.note, view.usage, view.reveal]);
+  const text = JSON.stringify([current, view.kind, o, view.trace, view.approval, view.note, view.usage, view.reveal, view.issue_draft]);
   if (text === drawn) return;
   const typed = $("approver") ? $("approver").value : "", focused = document.activeElement === $("approver");
   drawn = text;
@@ -355,7 +374,10 @@ function drawVerdict() {
       el("p", {class: "note", text: "The gate tested the verdict and the fix, not this wording. It can be incomplete or wrong."}));
   }
   if (o.open) parts.push(...openQuestion(o.open));
-  parts.push(el("h3", {text: "Reply to the customer, written by code"}), replaying ? el("p", {class: "note", text: "Shown as it was recorded with this run. Newer runs may word it differently."}) : null, el("pre", {class: "reply", text: o.reply}), COPY || view.mode === "trap" ? null : approval());
+  parts.push(el("h3", {text: "Reply to the customer, written by code"}), replaying ? el("p", {class: "note", text: "Shown as it was recorded with this run. Newer runs may word it differently."}) : null,
+    o.reply?.includes("(the new value is in the record of the reviewer)") ? el("p", {class: "note older", text: "An earlier version of the reply text wrote this and left out the new value. The change itself is shown in the steps."}) : null,
+    el("pre", {class: "reply", text: o.reply}), COPY || view.mode === "trap" ? null : approval());
+  if (view.issue_draft) parts.push(issueDraft(view.issue_draft));
   parts.push(el("h3", {text: "Trace on Future AGI"}), trace(view.trace));
   $("path").replaceChildren(...o.path.map((t) => el("li", {text: t})));
   const arrived = $("path").hidden;
@@ -509,13 +531,15 @@ function board(side) {
 }
 
 function installation(side, letter) {
-  const inside = side.stored
-    ? `Doing looks empty, but ${side.stored} finished tasks are still in it. The limit of ${side.limit} really is reached.`
-    : "Doing really is empty. The application refuses a new task anyway.";
+  // What is going on, in plain words, before the name of the verdict.
+  const plain = side.stored
+    ? `${side.stored} finished tasks still count towards the limit of ${side.limit}. A workflow or setup matter, not a fault that an update removes.`
+    : "The column really is empty, yet the application refuses a new task. A fault that the update removes.";
   return el("section", {class: `side ${side.verdict}`, "aria-label": `Installation ${letter}`},
     el("p", {class: "which", text: `Installation ${letter}, solved by the playbook without a model`}),
+    el("p", {class: "plain", text: plain}),
     el("h3", {text: side.name}), el("p", {class: "gloss", text: side.meaning}),
-    board(side), el("p", {text: inside}),
+    board(side),
     el("p", {class: "update"}, "Update alone: ", tag(side.update.gone === side.update.copies ? ["problem gone", "good"] : ["problem still there", "bad"]),
       ` ${side.update.gone ? `on ${copies(side.update)}` : `on all ${side.update.copies} copies`}`),
     el("p", {}, el("strong", {text: "Accepted fix: "}), side.fix.map(sentence).join(" "),
@@ -526,23 +550,29 @@ function installation(side, letter) {
 function drawOpening() {
   const o = overview.opening;
   if (!o) return;
-  const [a, b] = o.sides, r = o.refused;
+  const [a, b] = o.sides, r = o.refused, helped = o.agent;
   $("opening").replaceChildren(
     el("p", {class: "lead", text: "The same complaint about two installations of a task board:"}),
     el("h2", {class: "said", text: `\u201c${o.complaint}\u201d`}),
     el("div", {class: "sides"}, installation(a, "A"), installation(b, "B")),
     el("p", {class: "difference"}, el("strong", {text: "What tells them apart: "}),
       `updating alone removes the problem in A (${copies(a.update)}), but not in B (${copies(b.update)}).`),
-    el("section", {class: "tempting", "aria-labelledby": "tempting-title"},
+    el("div", {class: "sides links"}, el("section", {class: "tempting", "aria-labelledby": "tempting-title"},
       el("h3", {id: "tempting-title", text: "The tempting wrong fix"}),
       el("p", {}, `In a separate run for A, a model worked alone, without the playbook. It proposed to set the limit from ${r.limit} to ${r.new_limit}. The message went away on ${copies(r)}. `,
         el("strong", {text: "The gate refused it: "}),
         `the limit no longer worked, and the column took ${r.held} tasks. That run ended as ${r.verdict}. `,
         el("a", {href: `#${encodeURIComponent(r.run)}`, text: "Watch that recorded run"}))),
+    el("section", {class: "helped", "aria-labelledby": "helped-title"},
+      el("h3", {id: "helped-title", text: "Where the agent helps"}),
+      el("p", {}, "In another case, tasks were missing from a filter and the playbook had no proof. The agent took over, tried one filter option on a copy, and ",
+        el("strong", {text: "the gate accepted its answer. "}), "A model without experiments solved this case too. ",
+        el("a", {href: `#${encodeURIComponent(helped.run)}`, text: "Watch the recorded agent run"})),
+      el("p", {}, "Live tries run on your own Mac with the fixed playbook: you set the trap, and it looks for the cause."))),
     el("p", {class: "solved"}, el("strong", {text: "Both solved by the playbook: "}),
       `fixed experiments, no model, right in ${a.playbook.right} of ${a.playbook.runs} runs for A and ${b.playbook.right} of ${b.playbook.runs} for B. It was written from known cases, these two among them. `,
       `The model stage alone solved A in ${a.agent.right} of ${a.agent.runs} runs and B in ${b.agent.right} of ${b.agent.runs}; ${a.agent.right + a.agent.not_proven === a.agent.runs && b.agent.right + b.agent.not_proven === b.agent.runs ? "its other runs ended as Not proven." : "its other runs ended otherwise."}`),
-    el("p", {class: "note", text: "Recordings of real runs of 23 December 2026, on throwaway copies of Vikunja, a task board. All data is synthetic."}));
+    el("p", {class: "note", text: "Recordings of real runs of 23 December 2026 (the agent\u2019s run: 26 December 2026), on throwaway copies of Vikunja, a task board. All data is synthetic."}));
 }
 
 function show(name) {
