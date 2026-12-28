@@ -153,6 +153,92 @@ def test_a_broken_result_gives_a_message(tmp_path, content):
     assert call.returncode == 1 and call.stdout == "" and call.stderr == text
 
 
+FILES = ["result.json", "replay.json", "events.jsonl", "gate.jsonl"]
+FIRM = [(OLD, "k1_case-qvte_r1"), (OLD, "k1_case-hzmo_r1"), (OLD, "k4_case-wkdu_r1"), (OLD, "k4_case-rbyo_r1"),
+        (NEW, "k3b_case-hudp_r2")]
+OTHER = [(OLD, "k4_case-qvte_r2"), (OLD, "k2_case-qvte_r1"), (NEW, "k3b_case-abzg_r1")]
+NO_DRAFT = re.compile(r"No draft: the record is incomplete \(.+\)\.\n")
+
+
+def stored_copy(tmp_path, out=OLD, start="k1_case-qvte_r1"):
+    source = next(f for f in FOLDERS if f.parent == out and f.name.startswith(start))
+    for name in FILES:
+        (tmp_path / name).write_bytes((source / name).read_bytes())
+    return tmp_path
+
+
+def damages(content):
+    """What can happen to a file: every line in turn cut, broken, lost or stripped, and the file cut there."""
+    yield b""
+    yield b"\xff\xfe\n" + content
+    lines = content.splitlines(keepends=True)
+    for n, line in enumerate(lines):
+        before, after = b"".join(lines[:n]), b"".join(lines[n + 1:])
+        yield before + after
+        yield before
+        yield before + line[:len(line) // 2]
+        yield before + line[:-2]
+        yield before + line[:len(line) // 2] + b"\n" + after
+        yield before + line + line + after
+        for value in (b"[]", b"7", b"{}", b'{"seq": %d, "type": "x", "data": null}' % n, b'{"seq": %d, "data": {}}' % n):
+            yield before + value + b"\n" + after
+
+
+@pytest.mark.parametrize("out, start", FIRM + OTHER)
+def test_a_damaged_record_never_gives_another_draft(tmp_path, out, start):
+    whole = issue_draft(read_run(stored_copy(tmp_path, out, start)))
+    assert not whole.startswith("No draft")
+    for name in FILES:
+        path = tmp_path / name
+        content = path.read_bytes()
+        refused = 0
+        for bad in damages(content):
+            path.write_bytes(bad)
+            text = issue_draft(read_run(tmp_path))
+            assert text == whole or NO_DRAFT.fullmatch(text), (name, bad[-80:])
+            refused += text != whole
+        assert refused, name
+        path.unlink()
+        assert issue_draft(read_run(tmp_path)) == f"No draft: the record is incomplete ({name} is missing).\n"
+        path.write_bytes(content)
+
+
+@pytest.mark.parametrize("name", FILES)
+@pytest.mark.parametrize("damage", ["truncated", "empty", "not UTF-8"])
+def test_a_broken_file_is_named(tmp_path, name, damage):
+    path = stored_copy(tmp_path) / name
+    content = path.read_bytes().rstrip()
+    path.write_bytes({"truncated": content[:-1], "empty": b"", "not UTF-8": b"\xff\xfe\n" + content}[damage])
+    text = issue_draft(read_run(tmp_path))
+    assert NO_DRAFT.fullmatch(text) and name in text
+
+
+@pytest.mark.parametrize("change", [
+    {"verdict": "MISCONFIGURATION"}, {"verdict": "NOT_PROVEN"}, {"verdict": None}, {"reply": 7}, {"status": None},
+    {"decided_by": "playbook"}, {"decided_by": "playbook", "playbook_run": "gone"}])
+def test_a_result_that_does_not_fit_the_record_gives_no_draft(tmp_path, change):
+    path = stored_copy(tmp_path) / "result.json"
+    path.write_text(json.dumps({**json.loads(path.read_text()), **change}))
+    assert NO_DRAFT.fullmatch(issue_draft(read_run(tmp_path)))
+
+
+def test_a_lost_round_is_noticed_even_with_new_line_numbers(tmp_path):
+    path = stored_copy(tmp_path, NEW, "k3b_case-hudp_r2") / "gate.jsonl"
+    events = [json.loads(line) for line in path.read_text().splitlines()]
+    second = [e for e in events if e["type"] == "gate_start"][1]
+    events = [{**e, "seq": n} for n, e in enumerate(e for e in events if e is not second)]
+    path.write_text("".join(json.dumps(e) + "\n" for e in events))
+    assert NO_DRAFT.fullmatch(issue_draft(read_run(tmp_path)))
+
+
+def test_an_unexpected_form_inside_a_line_gives_no_draft():
+    run = copy.deepcopy(run_of(OLD, "k1_case-qvte_r1"))
+    for event in run["gate"]:
+        if event["type"] == "gate_copy":
+            event["data"].pop("actions")
+    assert NO_DRAFT.fullmatch(issue_draft(run))
+
+
 def test_an_empty_record_gives_an_unresolved_note():
     assert "No cause was proven" in issue_draft({})
 
@@ -187,6 +273,10 @@ def contradictions(text):
             and "after a setting is changed" not in title_of(text):
         found.append("title without its condition")
     return found
+
+
+def test_every_stored_run_is_complete():
+    assert [f for f in FOLDERS if records(f).get("problem")] == []
 
 
 def test_no_sentence_contradicts_the_table_in_any_draft():

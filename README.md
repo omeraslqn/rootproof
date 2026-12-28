@@ -8,12 +8,12 @@ RootProof does this part of issue triage: is it a bug or a setting, before the i
 
 *Recorded runs on synthetic data. Both cases were solved by the playbook (fixed experiments, no model), which had been written with these two in view. Where the playbook has no proof, an agent takes over.*
 
+**Measured on eight cases it had not seen, three runs each:** playbook and agent gave 18 right verdicts of 24, the playbook alone 9. That only just met the threshold set in advance. No wrong diagnosis reached the user. The agent was not shown to be better than a short model stage without experiments, which gave 16 and cost far less. Details: [Results](#results), [Limits](#limits).
+
 **Try it**
 - **In the browser, recordings only:** https://omeraslqn.github.io/rootproof/
 - **On your computer, recordings only, no keys:** do step 1 of [Setup](#setup), then run `PYTHONPATH=src .venv/bin/python -m ui` and open http://127.0.0.1:8765.
 - **Live, no keys, Apple silicon Mac:** also do step 2 and open "Set the trap yourself". You hide one of the two causes, choose the limit and the task names, and the playbook investigates without being told your choice. This live part runs fixed experiments without a model; the agent's runs can be replayed on the page.
-
-What was measured, and what was not shown, is under [Results](#results) and [Limits](#limits).
 
 ## How it works
 
@@ -29,24 +29,22 @@ The test application is [Vikunja](https://github.com/go-vikunja/vikunja) 2.3.0 (
 
 **Five tools** (`src/toolbox/`): `read_state`, `check_symptom`, `try_actions`, `try_version_or_restart`, `propose_verdict`.
 
-**Four arms of the first trial, stage 4** (`src/arms/`; the arms of stage B are under Results):
-
-| Arm | What it is | Experiments | Proposals | Model calls | Gate |
-|---|---|---|---|---|---|
-| K1 | fixed playbook, no model | up to 10 | 2 | 0 | yes |
-| K2 | one model call | 0 | 1 | 1 | no |
-| K3 | one model call | 0 | 1 | 1 | yes |
-| K4 | agent | up to 10 | 2 | up to 25 | yes |
-
 ## Results
 
-**In short, 26 December 2026.** On eight held-out worlds, the product (playbook first, then an investigating agent) beat the playbook alone by the threshold fixed in advance, but only just: 18 against 9 right of 24, with 0 wrong firm verdicts reaching the user in 72 finished runs. **It was not shown to be better than a short arm that runs no experiments** (18 against 16; threshold missed), and it cost far more. An earlier trial on five other worlds missed its target.
+Words used below:
+- **World:** one test case, that is a complaint, the installation behind it and the known answer.
+- **Held-out:** written and checked before the freeze, but not used to tune the playbook or the agent. The gate did change once because of them: checking one of these cases showed a general gap, which was closed before the freeze.
+- **Arm:** one of the methods compared.
+- **Firm verdict:** any verdict except `NOT_PROVEN`.
+- **Stage 4** is the first trial, **stage B** the later main test.
+
+**In short, 26 December 2026.** On eight held-out worlds with three runs each, the product (playbook first, then an investigating agent) beat the playbook alone by the threshold fixed in advance, but only just: 18 against 9 right of 24, with 0 wrong firm verdicts reaching the user in 72 finished runs. **It was not shown to be better than a short arm that runs no experiments** (18 against 16; threshold missed), and it cost far more. An earlier trial on five other worlds missed its target.
 
 **Why an agent at all?** The playbook stops at kinds of problem it does not know. On the worlds with a firm answer, the added model stage raised the right verdicts from 3 to 12 of 18. The short arm without experiments reached 10 of 18, far cheaper.
 
 ### Stage B: eight held-out worlds (26 December 2026)
 
-Rules, thresholds, worlds and answers were frozen before the run (tag `dondurma-2`, `docs/ASAMA_B_PROTOKOL.md`). Every arm starts with the same playbook run and passes the same gate. If the playbook reaches no accepted firm verdict, the model stage takes over; that happened in 21 of 24 slots. Model: `gemini-3.5-flash-lite`, medium reasoning effort.
+Rules, thresholds, worlds and answers were frozen before the run (tag `dondurma-2`, `docs/ASAMA_B_PROTOKOL.md`). Three arms are compared: T is the playbook only, U is the playbook and then the agent (the product), C is the playbook and then a short model stage without experiments. For each world and repeat, all three start with the same playbook run and pass the same gate. If the playbook reaches no accepted firm verdict, the model stage takes over; that happened in 21 of the 24 playbook runs. Model: `gemini-3.5-flash-lite`, medium reasoning effort.
 
 | Right verdicts | T: playbook only | U: playbook, then agent | C: playbook, then short arm without experiments |
 |---|---|---|---|
@@ -99,6 +97,15 @@ Raw records: `runs/stageB/main/`. Independent recount: `runs/audit_stageB/count.
 
 ### Stage 4: the first trial, five worlds (23 December 2026)
 
+The first trial compared four methods (`src/arms/`):
+
+| Arm | What it is | Experiments | Proposals | Model calls | Gate |
+|---|---|---|---|---|---|
+| K1 | fixed playbook, no model | up to 10 | 2 | 0 | yes |
+| K2 | one model call | 0 | 1 | 1 | no |
+| K3 | one model call | 0 | 1 | 1 | yes |
+| K4 | agent | up to 10 | 2 | up to 25 | yes |
+
 **The agent (K4) missed its target: 6 of 15 right, 12 needed.** This result stands on its own and is not combined with stage B.
 
 Five worlds x 3 repeats per arm. These are not 15 independent samples, so no statistical claim is made. Model: `gemini-3.5-flash-lite`, medium reasoning effort. Code and prompts were frozen at commit `df6657c`. (Commit hashes here and in the notes are those before the history was prepared for publication; `docs/COMMITS.md` in the published repository gives the new ones and names what was left out.)
@@ -113,7 +120,7 @@ Five worlds x 3 repeats per arm. These are not 15 independent samples, so no sta
 | HTTP requests, failed ones included | 0 | 29 | 26 | 227 |
 | Tokens | 0 | 218,899 | 224,128 | 4,829,760 |
 
-Of K4's 10 wrong definite claims, the gate stopped 5 by measurement and 5 by protocol rules (3 `HYPOTHESIS`, 2 `FORM`); of K3's 5, only 1 by measurement. The gate and its protocol also rejected proposals with the right verdict, in 7 K3 runs and in 5 of the runs K4 lost.
+Of K4's 10 wrong definite claims, the gate stopped 5 by measurement and 5 by protocol rules (3 `HYPOTHESIS`: its own experiments had already refuted the claim; 2 `FORM`: the proposal broke the rules for a valid proposal); of K3's 5, only 1 by measurement. The gate and its protocol also rejected proposals with the right verdict, in 7 K3 runs and in 5 of the runs K4 lost.
 
 The gate also rejected two planted fake remedies in 6 of 6 tries. All 45 model runs have a trace on a **local** Future AGI install, read back through its API.
 
@@ -148,7 +155,6 @@ The steps were repeated on 26 December 2026 in a fresh clone with an empty home 
    ```bash
    sh scripts/get_vikunja.sh
    ```
-
 
    | Release file | SHA-256 |
    |---|---|
@@ -221,7 +227,7 @@ Only the tests of the page, the copy and the trap:
 .venv/bin/python -m pytest tests/test_ui.py tests/test_ui_export.py tests/test_trap.py
 ```
 
-The runner stops before 480 model requests a day; check this against your own free quota. The counter is `state/quota/`, on your computer only, and starts at 0. The author's counter up to 26 December 2026 is kept as evidence in `runs/stage3/quota/`. The full test suite needs the Vikunja binaries. It takes about 15 minutes in parallel parts (`runs/stageB/tests/full_run.sh`); as one `pytest` command, an earlier version took 26 minutes with one worker. On the code of stage B, 993 tests passed (`runs/stageB/tests/full_*_20261226T081707Z.txt`). With the interface, the static page and "Set the trap yourself" added, 1,140 tests passed (`runs/stageB/tests/full_*_20261226T183315Z.txt`). With the draft for the maintainers, 1,279 tests passed (`runs/stageB/tests/full_*_20261228T061029Z.txt`).
+The runner stops before 480 model requests a day; check this against your own free quota. The counter is `state/quota/`, on your computer only, and starts at 0. The author's counter up to 26 December 2026 is kept as evidence in `runs/stage3/quota/`. The full test suite needs the Vikunja binaries. It takes about 15 minutes in parallel parts (`runs/stageB/tests/full_run.sh`); as one `pytest` command, an earlier version took 26 minutes with one worker. On the code of stage B, 993 tests passed (`runs/stageB/tests/full_*_20261226T081707Z.txt`). With the interface, the static page and "Set the trap yourself" added, 1,140 tests passed (`runs/stageB/tests/full_*_20261226T183315Z.txt`). With the draft for the maintainers, 1,309 tests passed (`runs/stageB/tests/full_*_20261228T071552Z.txt`).
 
 ## Limits
 

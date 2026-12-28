@@ -1,11 +1,13 @@
 """`ui.engine` with a model and a trace server on this computer. Used by test_ui.py.
 
 The model repeats the recorded answers of a finished run. --fake says what goes wrong:
-hang (the fourth answer never comes), 429 (the fourth request is refused), trace-closed (nobody
-listens for traces), trace-taken (spans are accepted, but cannot be read back).
+hang (the fourth answer never comes), 429 (the fourth request is refused), not-proven (the fourth answer
+reports that there is no proof), trace-closed (nobody listens for traces), trace-taken (spans are accepted,
+but cannot be read back). UI_FAKE_DELAY lets every answer take that many seconds.
 """
 
 import json
+import os
 import sys
 import threading
 import time
@@ -24,6 +26,10 @@ del sys.argv[at:at + 2]
 OUT = Path(sys.argv[sys.argv.index("--out") + 1])
 SOURCE = next((ROOT / "runs" / "stageB" / "main").glob("k4_case-wmgo_r3*/llm.jsonl"))
 ANSWERS = [json.loads(line)["response"] for line in SOURCE.read_text().splitlines()]
+if MODE == "not-proven":
+    call = ANSWERS[3]["choices"][0]["message"]["tool_calls"][0]["function"]
+    call["arguments"] = json.dumps({**json.loads(call["arguments"]), "verdict": "NOT_PROVEN"})
+DELAY = float(os.environ.get("UI_FAKE_DELAY", "0"))
 asked = []
 
 
@@ -44,6 +50,7 @@ class Service(BaseHTTPRequestHandler):
         if not self.path.endswith("/chat/completions"):
             return self.answer(200, {})
         asked.append(1)
+        time.sleep(DELAY)
         if len(asked) == 4 and MODE == "hang":
             (OUT / "model-asked").touch()
             time.sleep(600)

@@ -25,7 +25,6 @@ from typing import Any
 from core.compare import ABSENT, diff, is_derived
 from core.logic import CheckError, _select
 from core.types import Action, ActionKind, ApiCall, Case, CheckCode, Durability
-from runner.batch import read_events
 from runner.reply import (
     MAX_EFFECTS, _LASTING, _MEASURED, Names, _belongs, _column, _effects, _new_value, _order, _owner, _place, _steps,
     field_words, single_changes,
@@ -37,6 +36,7 @@ MAX_TEXT = 300
 VIEW_WORDS = {"list", "gantt", "table", "kanban", "manual", "none", "filter"}
 NOTE = ("> **Draft, not filed.** Written by code from the record of one run. A person must check it and "
         "search the tracker for duplicates before filing it. Delete this note afterwards.")
+NO_DRAFT = "No draft: the record is incomplete"
 # Failed check -> why the proposal was turned down. The first match in this order counts.
 REFUSED = {
     "FORM": "it was incomplete or contradicted itself",
@@ -59,32 +59,73 @@ OPS = {"eq": "equals", "ne": "is not", "lt": "is below", "gt": "is above", "cont
 
 # --- reading a stored run ----------------------------------------------------------
 
-def _load(path: Path, needed: bool) -> dict[str, Any]:
-    if not needed and not path.exists():
-        return {}
+def _load(path: Path) -> Any:
+    """One whole file of the record: an object, or the events of a .jsonl file. ValueError if any of it is
+    damaged. `read_events` is not used, because it stops at a broken line without a word."""
+    if not path.exists():
+        raise ValueError(f"{path.name} is missing")
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-    except FileNotFoundError:
-        raise ValueError(f"{path.name} is missing") from None
-    except ValueError:
+        text = path.read_text(encoding="utf-8")
+        if path.suffix != ".jsonl":
+            data = json.loads(text)
+            if not isinstance(data, dict):
+                raise ValueError
+            return data
+        *lines, rest = text.split("\n")
+        events = [json.loads(line) for line in lines]
+    except ValueError:  # not UTF-8, not JSON or not an object
         raise ValueError(f"{path.name} is empty or broken") from None
-    if not isinstance(data, dict):
-        raise ValueError(f"{path.name} is empty or broken")
-    return data
+    if rest or not all(isinstance(e, dict) and e.get("seq") == n and isinstance(e.get("type"), str)
+                       and isinstance(e.get("data"), dict) for n, e in enumerate(events)):
+        raise ValueError(f"{path.name} has missing or damaged lines")
+    return events
+
+
+def _check(run: Mapping[str, Any]) -> None:
+    """ValueError unless the files of a run are whole and tell the same story."""
+    result, events, gate = run["result"], run["events"], run["gate"]
+    replay = run["replay"]
+    if not isinstance(result.get("status"), str) or not isinstance(result.get("verdict"), (str, type(None))):
+        raise ValueError("result.json is empty or broken")
+    if not isinstance(replay.get("installed_version"), str):
+        raise ValueError("replay.json does not name the installed version")
+    if not events or events[0]["type"] != "start" or events[-1]["type"] != "end":
+        raise ValueError("events.jsonl has missing or damaged lines")
+    if events[-1]["data"].get("verdict") != result.get("verdict"):
+        raise ValueError("result.json and events.jsonl name different verdicts")
+    if next((e["data"].get("text") for e in events if e["type"] == "reply"), None) != result.get("reply"):
+        raise ValueError("result.json and events.jsonl hold different replies")
+    if next((e["data"].get("gate") for e in events if e["type"] == "gate_used"), None) != "CodeGate":
+        return  # an arm without this gate has no decisions to compare
+    decided = [e["data"].get("result") for e in gate if e["type"] == "gate_result"]
+    begun = sum(e["type"] == "gate_start" for e in gate)
+    if decided != [e["data"].get("result") for e in events if e["type"] == "gate"]:
+        raise ValueError("gate.jsonl and events.jsonl hold different decisions of the gate")
+    # A run that broke off inside the gate has a last proposal without a decision.
+    if begun != len(decided) and (result["status"] == "completed" or begun != len(decided) + 1
+                                  or result.get("gate_copies") != sum(e["type"] == "gate_copy" for e in gate)):
+        raise ValueError("gate.jsonl has missing or damaged lines")
+    last = next((e["data"] for e in reversed(gate) if e["type"] == "gate_result"), {})
+    accepted = last["result"].get("proposed") if last.get("accepted") else None
+    if accepted != (result["verdict"] if result.get("verdict") in (BUG, SETTING, BOTH) else None):
+        raise ValueError("the verdict in result.json is not the last decision in gate.jsonl")
 
 
 def read_run(folder: Path) -> dict[str, Any]:
-    """The records of a run. If the playbook decided a routed run, the measurements are in
-    the playbook's own folder beside it. A file that cannot be read is named under "problem"."""
+    """The records of a finished run. If the playbook decided a routed run, the measurements are in the
+    playbook's own folder beside it. If the record is not complete, only "problem" is returned."""
     try:
-        result = _load(folder / "result.json", True)
-        if result.get("decided_by") == "playbook" and result.get("playbook_run"):
+        result = _load(folder / "result.json")
+        if result.get("decided_by") == "playbook":
+            if not isinstance(result.get("playbook_run"), str):
+                raise ValueError("result.json does not name the run of the playbook")
             folder = folder.parent / Path(result["playbook_run"]).name
-        replay = _load(folder / "replay.json", False)
+        run = {"result": result, "events": _load(folder / "events.jsonl"),
+               "gate": _load(folder / "gate.jsonl"), "replay": _load(folder / "replay.json")}
+        _check(run)
+        return run
     except ValueError as error:
         return {"problem": str(error)}
-    return {"result": result, "events": read_events(folder / "events.jsonl"),
-            "gate": read_events(folder / "gate.jsonl"), "replay": replay}
 
 
 def _action(data: Mapping[str, Any]) -> Action:
@@ -530,9 +571,15 @@ def _report(run: _Run) -> list[str]:
 
 def issue_draft(records: Mapping[str, Any]) -> str:
     """English Markdown for the maintainers, from what `read_run` returns."""
-    if records.get("problem"):
-        return f"No draft: the record of this run cannot be read ({records['problem']}).\n"
-    run = _Run(records)
+    problem = records.get("problem")
+    try:
+        return f"{NO_DRAFT} ({problem}).\n" if problem else _draft(_Run(records))
+    except (AttributeError, IndexError, KeyError, TypeError, ValueError):
+        # Whole lines, but not of the shape that the runner writes.
+        return f"{NO_DRAFT} (a field is missing or has an unexpected form).\n"
+
+
+def _draft(run: _Run) -> str:
     if run.accepted is None:
         return _unresolved(run)
     result = run.accepted["result"]["result"]
@@ -615,7 +662,7 @@ def _text(lines: Iterable[str]) -> str:
 if __name__ == "__main__":
     if len(sys.argv) != 2:
         sys.exit("usage: python -m runner.issue_draft <folder of a finished run>")
-    found = read_run(Path(sys.argv[1]))
-    if found.get("problem"):
-        sys.exit(issue_draft(found).strip())
-    print(issue_draft(found), end="")
+    draft = issue_draft(read_run(Path(sys.argv[1])))
+    if draft.startswith(NO_DRAFT):
+        sys.exit(draft.strip())
+    print(draft, end="")
