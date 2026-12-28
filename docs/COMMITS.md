@@ -2,7 +2,7 @@
 
 This history was rewritten to leave out internal working notes and to mask personal paths, names, account IDs and a few private remarks. Dates, order and messages of all commits are unchanged, and so is every other file. A commit that touched only files that were left out is still here and is empty.
 
-Notes and raw records name commits by their old hash. The table at the end gives the new one. The author and committer of every commit now read `RootProof <noreply@rootproof.invalid>`. This page is the only commit that was added to the rewritten history. Later commits are ordinary ones: each brings over a newer state of the original with the same files left out and the same replacements. The copy was made with `scripts/make_public.py`, which holds the same list of files, except the two reviews `issue_gorusme.md` and `son_durum_opus.md` that came later.
+Notes and raw records name commits by their old hash. The table at the end gives the new one. The author and committer of every commit now read `RootProof <noreply@rootproof.invalid>`. This page is the only commit that was added to the rewritten history. Later commits are ordinary ones: each brings over a newer state of the original with the same files left out and the same replacements. The copy was made with `scripts/make_public.py`, which holds the same list of files, except the notes marked "later" in the list below.
 
 ## Files left out
 
@@ -18,8 +18,14 @@ They are missing from every commit. They are internal working notes, or tools th
 | `docs/denetim/juri_degerlendirmesi.md` | an agent's guess at a jury score; names other teams |
 | `docs/denetim/teslim_metni.md` | review of the submission drafts |
 | `docs/denetim/video.md` | review of the video drafts |
-| `docs/denetim/issue_gorusme.md` | review of internal drafts and of `src/runner/issue_draft.py` |
-| `docs/denetim/son_durum_opus.md` | review of the project as a whole, with open tasks |
+| `docs/denetim/issue_gorusme.md` | review of internal drafts and of `src/runner/issue_draft.py` (later) |
+| `docs/denetim/son_durum_opus.md` | review of the project as a whole, with open tasks (later) |
+| `docs/denetim/astra_son.md` | audit of the project by GPT-6.3 Astra, with an estimate for the jury and open tasks (later) |
+| `docs/denetim/astra_onarim.md` | review of the repairs after that audit, in `src/` and in the submission drafts (later) |
+| `docs/denetim/readme_okur.md` | review of the README by a first-time reader (later) |
+| `docs/denetim/son_metinler.md` | review of the README and the submission drafts (later) |
+| `docs/denetim/canli_cekim.md` | review of the scripts that film the demo (later) |
+| `docs/devir/canli_cekim.md` | working notes on filming the demo (later) |
 | `docs/devir/video.md` | working notes on the video |
 | `docs/denetim/yayin.md` | review of this copy |
 | `docs/devir/yayin.md` | working notes on this copy |
