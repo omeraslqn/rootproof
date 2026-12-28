@@ -6,7 +6,7 @@
 cd "${0:A:h}/../../.."
 here=runs/stageB/tests; stamp=$(date -u +%Y%m%dT%H%M%SZ)
 a=(gate_worlds heldout_worlds index_date_worlds project_order reply requests toolbox runner)
-b=(failed_measurements limit_worlds trap ui ui_export vikunja_env)
+b=(failed_measurements issue_draft limit_worlds trap ui ui_export vikunja_env)
 c=(arm_k1 arms_llm core evidence gate llm make_public push_scores scorer scorer_protocol)
 diff <(print -l $a $b $c | sort) <(ls tests/test_*.py | sed 's|tests/test_||;s|\.py||' | sort) || { echo "a test file is in no part"; exit 1; }
 part() {
@@ -14,7 +14,9 @@ part() {
   { git rev-parse HEAD; git status --short src tests; } > $log
   sandbox-exec -D ENV_FILE=$PWD/.env -f $here/full_offline.sb env -i PATH=$PATH HOME=$HOME TMPDIR=$TMPDIR LANG=en_US.UTF-8 \
     PYTHONPATH=src:tests .venv/bin/python -m pytest -v -ra --durations=5 tests/test_${^@[2,-1]}.py >> $log 2>&1
-  echo "$1 exit $?: $(tail -1 $log)" | tee -a $here/full_summary_$stamp.txt
+  local rc=$?
+  echo "$1 exit $rc: $(tail -1 $log)" | tee -a $here/full_summary_$stamp.txt
+  return $rc
 }
 # Every second: Vikunja servers below this script, and servers of anyone else.
 .venv/bin/python - $$ $here/full_peak_$stamp.txt <<'P' &
@@ -36,9 +38,18 @@ while True:
     time.sleep(0.5)
 P
 monitor=$!
-{ part a $a; part b $b; } & pa=$!
+{
+  part a $a
+  first=$?
+  part b $b
+  second=$?
+  (( first == 0 && second == 0 ))
+} & pa=$!
 part c $c & pc=$!
-wait $pa $pc
+failed=0
+wait $pa || failed=1
+wait $pc || failed=1
 kill $monitor
 cat $here/full_peak_$stamp.txt | tee -a $here/full_summary_$stamp.txt
 echo "all parts ended"
+exit $failed

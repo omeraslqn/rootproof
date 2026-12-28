@@ -17,7 +17,7 @@ from runner.batch import ROOT
 from runner.issue_draft import issue_draft, read_run
 from runner.quota import DAILY_STOP, QuotaLedger
 from runner.reply import Names
-from ui.server import FILES, STATIC, TITLES, App, Problem, make_server
+from ui.server import DAMAGED, FILES, STATIC, TITLES, App, Problem, make_server
 from ui.view import CHECKS, VERDICTS, _over, action_text, build, detail_text
 
 BATCHES = {"b": ROOT / "runs" / "stageB" / "main", "a": ROOT / "runs" / "stage4" / "main"}
@@ -266,6 +266,133 @@ def test_approval_is_recorded_and_bound_to_the_shown_reply(web, recorded):
     entry = json.loads(file.read_text())
     assert entry["approved_by"] == "Ada Lee" and entry["sent"] is False and entry["source"] == "recording"
     file.unlink()
+
+
+@pytest.mark.parametrize("start", ["k1_case-qvte_r1", "k4_case-dmfo_r1"])
+def test_a_conflicting_end_cannot_be_shown_or_approved(tmp_path, recorded, start):
+    found = recorded.recordings[named(recorded, start)]
+    batch = tmp_path / "trial" / "main"
+    for source in filter(None, [found["playbook"], found["agent"]]):
+        shutil.copytree(source, batch / source.name)
+        shutil.copy(source.parent / "frozen.json", batch)  # says whether the playbook ran first
+    local = App(tmp_path / "home", {"trial": batch}, tmp_path / "ledger")
+    name = named(local, start)
+    outcome = local.run(name)["outcome"]
+    assert outcome["verdict"] == "SOFTWARE_BUG"
+    path = (local.recordings[name]["agent"] or local.recordings[name]["playbook"]) / "events.jsonl"
+    events = [json.loads(line) for line in path.read_text().splitlines()]
+    events[-1]["data"]["verdict"] = "MISCONFIGURATION"
+    path.write_text("".join(json.dumps(e) + "\n" for e in events))
+    shown = local.run(name)
+    assert shown["outcome"]["kind"] == "no_result" and shown["issue_draft"] is None
+    with pytest.raises(Problem, match="no reply"):
+        local.approve(name, "Reviewer", outcome["reply_sha256"])
+    reopened = App(local.home, {"trial": batch}, tmp_path / "ledger")
+    assert [(r["id"], r["verdict"]) for r in reopened.overview()["recordings"]] == [(name, DAMAGED)]
+
+
+def _spoil(folder, file, how):
+    path = folder / file
+    if how == "gone":
+        path.unlink()
+    elif isinstance(how, str):
+        path.write_text(how)
+    else:
+        events = [json.loads(line) for line in path.read_text().splitlines()]
+        how(events)
+        path.write_text("".join(json.dumps(e) + "\n" for e in events))
+
+
+@pytest.mark.parametrize("arm, file, how", [
+    *[(arm, file, how) for arm in ("agent", "playbook") for file in ("events.jsonl", "result.json", "replay.json", "gate.jsonl")
+      for how in ("gone", "{", "[]\n")],
+    ("agent", "events.jsonl", lambda e: e[0]["data"].update(arm="k3b")),
+    ("agent", "events.jsonl", lambda e: e[0]["data"].update(case_id="case-qvte")),
+    ("agent", "events.jsonl", lambda e: e[0]["data"].pop("route")),
+    ("agent", "events.jsonl", lambda e: e[0]["data"]["route"].update(playbook_run="k1_other")),
+    ("agent", "events.jsonl", lambda e: e[-1]["data"].update(status="crashed")),
+    ("agent", "events.jsonl", lambda e: e[0].pop("ts")),
+    ("playbook", "events.jsonl", lambda e: e[0].pop("ts")),
+    ("playbook", "events.jsonl", lambda e: e[-1]["data"].update(verdict="SOFTWARE_BUG")),
+])
+def test_a_damaged_recording_stays_listed_without_a_verdict(tmp_path, recorded, arm, file, how):
+    batch, found = tmp_path / "trial" / "main", recorded.recordings[named(recorded, "k4_case-wmgo_r2")]
+    sound = recorded.recordings[named(recorded, "k4_case-wmgo_r1")]
+    for run in (found, sound):
+        for source in (run["playbook"], run["agent"]):
+            shutil.copytree(source, batch / source.name)
+    shutil.copy(found["agent"].parent / "frozen.json", batch)
+    _spoil(batch / found[arm].name, file, how)
+    app = App(tmp_path / "home", {"trial": batch}, tmp_path / "ledger")
+    name = f"trial.{found['agent'].name}"
+    listed = {r["id"]: r for r in app.overview()["recordings"]}
+    assert {k: r["verdict"] for k, r in listed.items()} == {f"trial.{sound['agent'].name}": "Misconfiguration", name: DAMAGED}
+    assert (listed[name]["case_id"], listed[name]["repeat"], listed[name]["started"][:10]) == ("case-wmgo", 2, "2026-12-26")
+    assert name not in app.recordings  # so neither the opening page nor the export can use it
+    shown = app.run(name)
+    assert shown["outcome"]["name"] == DAMAGED and shown["state"] == "failed"
+    assert (shown["items"], shown["issue_draft"], shown["approval"]) == ([], None, None)
+    assert "reply" not in shown["outcome"] and "verdict" not in shown["outcome"]
+    with pytest.raises(Problem, match="no reply"):
+        app.approve(name, "Reviewer", "")
+
+
+@pytest.mark.parametrize("file, how", [
+    ("request.json", ""), ("request.json", "{}"), ("worker.json", "{"), ("run/events.jsonl", "[]\n"),
+    ("run/events.jsonl", lambda e: e[-1]["data"].pop("seconds")), ("run/result.json", "{")])
+def test_one_damaged_live_run_does_not_close_the_page(app, recorded, file, how):
+    source = recorded.recordings[named(recorded, "k1_case-qvte_r1")]["playbook"]
+    good, bad = "ui-20260101T000000Z-case-qvte", "ui-20260102T000000Z-case-qvte"
+    for name in (good, bad):
+        shutil.copytree(source, app.live / name / source.name)
+        (app.live / name / "request.json").write_text(json.dumps(
+            {"case_id": "case-qvte", "mode": "playbook", "started": "2026-01-01T00:00:00+00:00"}))
+        (app.live / name / "worker.json").write_text('{"state": "done", "model_available": true}')
+    _spoil(app.live / bad, file.replace("run/", f"{source.name}/"), how)
+    listed = app.overview()["recordings"]
+    assert [(r["id"], r["verdict"], r["case_id"], r.get("damaged", False)) for r in listed] == [
+        (good, "Software bug", "case-qvte", False), (bad, DAMAGED, "case-qvte", True)]
+    shown = app.run(bad)
+    assert shown["outcome"]["name"] == DAMAGED and shown["issue_draft"] is None and shown["approval"] is None
+    with pytest.raises(Problem, match="no reply"):
+        app.approve(bad, "Reviewer", "")
+
+
+def test_a_damaged_trap_run_is_listed_with_the_traps(app):
+    folder = app.live / "ui-20260101T000000Z-case-trap"
+    folder.mkdir()
+    (folder / "request.json").write_text("")
+    overview = app.overview()
+    assert [(r["result"], r["outcome"]) for r in overview["trap"]["runs"]] == [(DAMAGED, None)]
+    assert overview["recordings"] == []
+
+
+def test_a_half_written_file_of_a_going_run_is_no_damage(app, monkeypatch):
+    name = "ui-20260101T000000Z-case-qvte"
+    (app.live / name).mkdir()
+    (app.live / name / "request.json").write_text("{")
+    monkeypatch.setattr(app, "busy", lambda: name)
+    with pytest.raises(ValueError):
+        app.run(name)
+
+
+def test_a_live_run_waits_for_the_result_file(app, recorded, monkeypatch):
+    name = "ui-20260101T000000Z-case-qvte"
+    folder = app.live / name
+    source = recorded.recordings[named(recorded, "k1_case-qvte_r1")]["playbook"]
+    target = folder / source.name
+    shutil.copytree(source, target)
+    (folder / "request.json").write_text(json.dumps(
+        {"case_id": "case-qvte", "mode": "playbook", "started": "2026-01-01T00:00:00+00:00"}))
+    monkeypatch.setattr(app, "busy", lambda: name)
+    result = target / "result.json"
+    result.write_text("{")
+    shown = app.run(name)
+    assert shown["state"] == "running" and shown["outcome"] is None and shown["issue_draft"] is None
+    with pytest.raises(Problem, match="no reply"):
+        app.approve(name, "Reviewer", "")
+    shutil.copyfile(source / "result.json", result)
+    assert app.run(name)["outcome"]["verdict"] == "SOFTWARE_BUG"
 
 
 # --- live runs -----------------------------------------------------------------------------
@@ -640,9 +767,10 @@ def test_the_recording_picker_follows_the_page_then_the_reader():
     cases = 'const r = [{id: "new"}, {id: "old"}]; console.log(JSON.stringify([' \
         'pickRecording(r, "old", "new"), pickRecording(r, null, "old"), pickRecording(r, "other", "old"), pickRecording(r, null, "gone"),' \
         ' pickRecording([{id: "a", arms: "agent only"}, {id: "b", arms: "playbook, then agent"}], null, "gone"),' \
-        ' pickRecording([{id: "a", arms: "agent only"}, {id: "p", arms: "playbook only"}], null, "gone")]))'
+        ' pickRecording([{id: "a", arms: "agent only"}, {id: "p", arms: "playbook only"}], null, "gone"),' \
+        ' pickRecording([{id: "d", arms: "playbook only", damaged: true}, {id: "p", arms: "playbook only"}], null, "gone")]))'
     done = subprocess.run(["node", "-e", f"{source}\n{cases}"], capture_output=True, text=True, check=True)
-    assert json.loads(done.stdout) == ["old", "old", "old", None, "b", "p"]
+    assert json.loads(done.stdout) == ["old", "old", "old", None, "b", "p", "p"]
 
 
 def test_the_page_says_no_more_than_the_gate_measured():

@@ -222,6 +222,15 @@ def test_a_result_that_does_not_fit_the_record_gives_no_draft(tmp_path, change):
     assert NO_DRAFT.fullmatch(issue_draft(read_run(tmp_path)))
 
 
+@pytest.mark.parametrize("change", [
+    {"installed_version": "2.4.0"}, {"installed_version": " "}, {"status": "failed"},
+    {"case_id": "other"}, {"verdict": "NOT_PROVEN"}])
+def test_replay_must_match_the_measurements_and_outcome(tmp_path, change):
+    path = stored_copy(tmp_path) / "replay.json"
+    path.write_text(json.dumps({**json.loads(path.read_text()), **change}))
+    assert NO_DRAFT.fullmatch(issue_draft(read_run(tmp_path)))
+
+
 def test_a_lost_round_is_noticed_even_with_new_line_numbers(tmp_path):
     path = stored_copy(tmp_path, NEW, "k3b_case-hudp_r2") / "gate.jsonl"
     events = [json.loads(line) for line in path.read_text().splitlines()]

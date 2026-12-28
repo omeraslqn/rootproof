@@ -2,12 +2,13 @@
 
 import json
 import re
+import shutil
 
 import pytest
 
 from runner.batch import ROOT, read_events
 from ui.export import MARK, Refused, env_values, export, own_names, problems
-from ui.server import STATIC, App
+from ui.server import STATIC, App, Problem
 
 
 @pytest.fixture(scope="module")
@@ -96,6 +97,33 @@ def test_the_copy_holds_every_recording_unchanged(app, site):
     assert sum(r["verdict"] == "Not proven" for r in overview["recordings"]) > 0
     assert overview["quota"] is None and overview["busy"] is None
     assert overview["trap"] is None
+
+
+def test_no_copy_is_built_with_a_damaged_recording(tmp_path, app):
+    found = app.recordings["stageB.k4_case-wmgo_r2_20261226T113048917277Z"]
+    batch = tmp_path / "trial" / "main"
+    for folder in (found["playbook"], found["agent"]):
+        shutil.copytree(folder, batch / folder.name)
+    local, out = App(tmp_path / "home", {"trial": batch}, tmp_path / "ledger"), tmp_path / "site"
+    (batch / found["agent"].name / "result.json").write_text("{")
+    for made in (local, App(tmp_path / "home", {"trial": batch}, tmp_path / "ledger")):  # damaged after or before its start
+        with pytest.raises(Refused, match=f"damaged or disagree.*\\s*trial.{found['agent'].name}"):
+            export(made, out, tmp_path / "no.env", names=set())
+        assert not out.exists()
+
+
+def test_recorded_approval_is_local_and_cannot_be_repeated(tmp_path):
+    local = App(tmp_path / "home", ledger=tmp_path / "ledger")
+    name = next(iter(local.recordings))
+    digest = local.run(name)["outcome"]["reply_sha256"]
+    entry = local.approve(name, "Local reviewer", digest)
+    assert local.run(name)["approval"] == entry
+    with pytest.raises(Problem, match="already approved"):
+        local.approve(name, "Local reviewer", digest)
+    out = tmp_path / "site"
+    export(local, out, tmp_path / "no-keys", names=set())
+    assert json.loads((out / "data" / "runs" / f"{name}.json").read_text())["approval"] is None
+    assert all("Local reviewer" not in p.read_text() for p in out.rglob("*.json"))
 
 
 def test_the_copy_is_marked_and_starts_nothing(site):

@@ -247,7 +247,7 @@ Stage 4 report and audits (in Turkish): `docs/KARAR_24_ARALIK.md`, `docs/denetim
 
 ## How the code was written
 
-With AI coding agents (Claude Code), checked by separate audit agents and tests. The audits are in `docs/denetim/` (in Turkish).
+With AI coding agents (Claude Code and Codex), checked by separate audit agents and tests. The audits are in `docs/denetim/` (in Turkish).
 
 ## License
 

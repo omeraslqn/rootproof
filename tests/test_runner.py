@@ -16,6 +16,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from types import SimpleNamespace
 
 import pytest
+import requests
 from opentelemetry.proto.collector.trace.v1.trace_service_pb2 import ExportTraceServiceRequest
 
 from core import (
@@ -502,6 +503,27 @@ def test_whose_failure_a_lost_measurement_is(copies, own):
         for trial, actions, statuses in copies]
     assert own_action_failed(events) is own
     assert not own_action_failed([*events, {"type": "gate_start", "data": {}}])  # last one counts
+
+
+@pytest.mark.parametrize("status", [200, 408, 429, 503, None])
+def test_schema_probe_never_retries(status, monkeypatch, tmp_path):
+    ledger = tmp_path / "quota.jsonl"
+    monkeypatch.setattr("runner.__main__._environment", lambda: {"GEMINI_API_KEY": "made-up-probe-key"})
+    monkeypatch.setattr("runner.__main__.LEDGER", ledger)
+    calls = []
+
+    def post(*args, **kwargs):
+        calls.append(1)
+        assert len(calls) == 1
+        if status is None:
+            raise requests.Timeout("no response")
+        call = {"function": {"name": "read_state", "arguments": "{}"}}
+        return SimpleNamespace(status_code=status, json=lambda: {"choices": [{"message": {"tool_calls": [call]}}]})
+
+    monkeypatch.setattr(requests.Session, "post", post)
+    monkeypatch.setattr(CountingClient, "_sleep", lambda *args: pytest.fail("probe attempted a retry"))
+    assert main(["probe", "--out", str(tmp_path / "probe")]) == {200: 0, 429: 75}.get(status, 1)
+    assert len(calls) == QuotaLedger(ledger).used_today() == 1
 
 
 def test_the_schema_probe_makes_one_request(batch, model, monkeypatch, tmp_path, capsys):

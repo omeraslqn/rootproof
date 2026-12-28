@@ -11,6 +11,7 @@ import fcntl
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import threading
@@ -84,6 +85,10 @@ def _why_refused(message: str) -> str:
     return "The run did not begin: a check before the start refused it."
 
 
+DAMAGED = "Record damaged"
+DAMAGED_TEXT = "The records of this run are incomplete or disagree, so no verdict and no reply is shown."
+
+
 class Problem(Exception):
     def __init__(self, status: int, text: str) -> None:
         super().__init__(text)
@@ -115,6 +120,7 @@ class App:
         self._current: str | None = None
         self._opening: dict[str, Any] | None = None
         self.recordings: dict[str, dict[str, Any]] = {}
+        self.damaged: dict[str, dict[str, Any]] = {}  # listed, but nothing of them is used
         for label, folder in (recorded if recorded is not None else {
                 "Test of 26 December": ROOT / "runs" / "stageB" / "main",
                 "First trial, 23 December": ROOT / "runs" / "stage4" / "main"}).items():
@@ -123,22 +129,76 @@ class App:
     # --- what exists ----------------------------------------------------------------
 
     def _find_recordings(self, label: str, batch: Path) -> None:
-        """Every completed run of the playbook or the agent, good or bad."""
+        """Every completed run of the playbook or the agent, good or bad. One whose records are damaged or
+        disagree is kept apart, in `damaged`."""
         if not batch.is_dir():
             return
-        runs = [r for slot, found in attempts(batch).items() if slot.arm in ("k1", "k4")
-                for r in found if r["status"] == "completed"]
-        by_name = {r["folder"].name: r["folder"] for r in runs}
+        runs, broken = {}, {}
+        for folder in sorted(p for p in batch.glob("k[14]_*_r*_*") if p.is_dir()):
+            try:
+                if run := self._completed(folder):
+                    runs[folder.name] = run
+            except Exception as error:  # damage can look like anything
+                broken[folder.name] = error
+        try:
+            routed = bool((_json(batch / "frozen.json") or {}).get("router"))
+        except (ValueError, AttributeError):
+            routed = False
+        routed = routed or any(r["start"].get("route") for r in runs.values())
+
+        def slot(name: str) -> str:  # case and repeat, without the arm
+            return name.split("_", 1)[1].rsplit("_", 1)[0]
+
         used = set()
-        for run in runs:
-            route = run["start"].get("route") or {}
-            if run["start"]["arm"] == "k4":
-                playbook = by_name.get(route.get("playbook_run"))
-                used.add(route.get("playbook_run"))
-                self._recording(label, run, playbook, run["folder"])
-        for name, run in ((r["folder"].name, r) for r in runs if r["start"]["arm"] == "k1"):
-            if name not in used:
-                self._recording(label, run, run["folder"], None)
+        names = sorted(runs | broken)
+        for name in [n for n in names if n.startswith("k4_")] + [n for n in names if n.startswith("k1_")]:
+            if name in used:
+                continue
+            agent, playbook = (runs.get(name), None) if name.startswith("k4_") else (None, runs.get(name))
+            try:
+                if name in broken:
+                    raise broken[name]
+                if agent and routed:  # without its playbook run it would look like an agent on its own
+                    used.add(before := agent["start"]["route"]["playbook_run"])
+                    playbook = runs.get(before)
+                    if not playbook or slot(before) != slot(name):
+                        raise ValueError(f"the record of the playbook run {before} is damaged or missing")
+                self._recording(label, agent or playbook, playbook and playbook["folder"], agent and agent["folder"])
+            except Exception as error:
+                self.damaged[f"{batch.parent.name}.{name}"] = self._damaged(f"{batch.parent.name}.{name}", label, error)
+                if name.startswith("k4_") and routed:  # nor may the playbook run look like one on its own
+                    used |= {n for n in names if n.startswith("k1_") and slot(n) == slot(name)}
+
+    @staticmethod
+    def _completed(folder: Path) -> dict[str, Any] | None:
+        """The run in this folder, or None if it was never completed. Raises if its records are damaged."""
+        records, events = read_run(folder), read_events(folder / "events.jsonl")
+        if "problem" in records:
+            if (folder / "result.json").exists() or (events and events[-1]["type"] == "end"):
+                raise ValueError(records["problem"])
+            return None
+        if records["result"]["status"] != "completed":
+            return None
+        start, (arm, case, repeat, _) = events[0]["data"], folder.name.rsplit("_", 3)
+        if (start["arm"], start["case_id"], f"r{start['repeat']}") != (arm, case, repeat):
+            raise ValueError("the records name another arm, case or repeat than the folder")
+        return {"folder": folder, "start": start, "end": events[-1]["data"]}
+
+    @staticmethod
+    def _damaged(name: str, batch: str, error: Exception) -> dict[str, Any]:
+        """The entry of a run whose records cannot be trusted. All of it comes from the name of its folder."""
+        case, stamp, repeat = (re.search(p, name) for p in (r"case-[a-z]+", r"\d{8}T\d{6}", r"_r(\d+)_"))
+        return {"id": name, "case_id": case and case[0], "batch": batch, "repeat": int(repeat[1]) if repeat else 1,
+                "started": stamp and datetime.strptime(stamp[0], "%Y%m%dT%H%M%S").replace(tzinfo=timezone.utc).isoformat(),
+                "arms": "its records are damaged or disagree", "verdict": DAMAGED, "damaged": True,
+                "why": str(error) if type(error) is ValueError else type(error).__name__}
+
+    def _damaged_run(self, entry: dict[str, Any], kind: str) -> dict[str, Any]:
+        return {"id": entry["id"], "kind": kind, "case_id": entry["case_id"], "started": entry["started"], "batch": entry["batch"],
+                "mode": "trap" if kind == "live" and entry["id"].endswith(TRAP) else None, "items": [], "now": None,
+                "outcome": {"kind": "no_result", "name": DAMAGED, "text": DAMAGED_TEXT, "detail": entry["why"]},
+                "usage": {}, "trace": None, "issue_draft": None, "approval": None, "reveal": None, "state": "failed",
+                "busy": False, "stopping": False, "note": None, "quota": self.quota()}
 
     def opening(self) -> dict[str, Any] | None:
         """The first screen, read once from the recordings."""
@@ -148,16 +208,19 @@ class App:
 
     def _recording(self, label: str, run: dict[str, Any], playbook: Path | None, agent: Path | None) -> None:
         name = f"{run['folder'].parent.parent.name}.{run['folder'].name}"
-        self.recordings[name] = {
+        found = {
             "id": name, "case_id": run["start"]["case_id"], "batch": label, "playbook": playbook, "agent": agent,
             "started": read_events((playbook or agent) / "events.jsonl")[0]["ts"],
             "arms": "playbook, then agent" if playbook and agent else "agent only" if agent else "playbook only",
             "verdict": verdict_name(run["end"]["verdict"]), "repeat": run["start"]["repeat"]}
 
-    def _live_run(self, name: str) -> dict[str, Any] | None:
-        request = _json(self.live / name / "request.json") if name in self._live_names() else None
-        if request is None:
-            return None
+        # Neither the picker nor the opening cards should quote an unverified end event.
+        if self._shown(found, "recording", {})["outcome"]["name"] != found["verdict"]:
+            raise ValueError(DAMAGED_TEXT)
+        self.recordings[name] = found
+
+    def _live_run(self, name: str) -> dict[str, Any]:
+        request = _json(self.live / name / "request.json")
         folder = self.live / name / "trap" if request["mode"] == "trap" else self.live / name
         found = {slot.arm: runs[-1]["folder"] for slot, runs in attempts(folder).items()}
         return {**request, "id": name, "playbook": found.get("k1"), "agent": found.get("k4")}
@@ -188,6 +251,7 @@ class App:
                   "newer": [v for v in w.available_versions if v != w.installed_version]}
                  for group, worlds in self.sets.items() for k, w in worlds.items()]
         shown = [{k: v for k, v in r.items() if k not in ("playbook", "agent")} for r in self.recordings.values()]
+        shown += self.damaged.values()
         busy, traps = self.busy(), []
         for name in self._live_names():
             if name != busy and name.endswith(TRAP):
@@ -195,7 +259,11 @@ class App:
                 traps.append({"id": name, "started": run["started"], "result": run["outcome"]["name"],
                               "outcome": (run["reveal"] or {}).get("outcome")})
             elif name != busy:
-                run, found = self.run(name), self._live_run(name)
+                run = self.run(name)
+                if run["outcome"]["name"] == DAMAGED:
+                    shown.insert(0, self._damaged(name, "Started from this page", ValueError(run["outcome"]["detail"] or DAMAGED_TEXT)))
+                    continue
+                found = self._live_run(name)
                 shown.insert(0, {"id": name, "case_id": run["case_id"], "batch": "Started from this page",
                                  "started": run["started"], "repeat": 1, "verdict": run["outcome"]["name"],
                                  "arms": "playbook, then agent" if found["agent"] else "playbook only"})
@@ -214,11 +282,22 @@ class App:
 
     def run(self, name: str) -> dict[str, Any]:
         if found := self.recordings.get(name):
-            shown = self._shown(found, "recording", {"state": "finished", "note": None})
-            return shown | {"issue_draft": self._issue_draft(found, shown["outcome"])}
-        found = self._live_run(name)
-        if found is None:
+            try:
+                return self._shown(found, "recording", {"state": "finished", "note": None})
+            except Exception as error:  # damaged since the start of the server
+                return self._damaged_run(self._damaged(name, found["batch"], error), "recording")
+        if name in self.damaged:
+            return self._damaged_run(self.damaged[name], "recording")
+        if name not in self._live_names():
             raise Problem(404, "There is no such run.")
+        try:
+            return self._run_live(name)
+        except Exception as error:
+            if self.busy() == name:  # a file may be half written; the page asks again
+                raise
+            return self._damaged_run(self._damaged(name, "Started from this page", error), "live")
+
+    def _run_live(self, name: str) -> dict[str, Any]:
         busy = self.busy() == name  # before reading, so that a last step is not missed
         found = self._live_run(name)
         shown = self._shown(found, "live", {})
@@ -230,11 +309,13 @@ class App:
                 note = (f"The agent was not started: it needs {HELD} free model requests set aside, and too few "
                         "were left that day. This is the result of the playbook alone.")
             else:
-                shown["outcome"] = None
+                shown["outcome"] = shown["issue_draft"] = shown["approval"] = None
         decided = (shown["outcome"] or {}).get("kind") == "verdict"
-        if busy and not decided:
-            shown["outcome"] = None
-        elif not busy:
+        if busy:
+            shown["issue_draft"] = None
+            if not decided:
+                shown["outcome"] = None
+        else:
             for item in shown["items"]:
                 if item["status"] == "running":  # nobody is working on it any more
                     item["status"] = "cut_off"
@@ -245,18 +326,22 @@ class App:
         state = "finished" if decided else "running" if busy else \
             "stopped" if ended.get("state") == "stopped" else "failed"
         shown |= {"reveal": self._reveal(name) if decided and found["mode"] == "trap" else None, "state": state, "busy": busy, "note": note, "quota": self.quota(),
-                  "issue_draft": None if busy else self._issue_draft(found, shown["outcome"]),  # result.json comes last
-                  "stopping": busy and (self.live / name / "stop.json").exists(),
-                  "approval": next((a for a in reversed(self._approvals()) if a["run"] == name), None)}
+                  "stopping": busy and (self.live / name / "stop.json").exists()}
         return shown
 
     @staticmethod
-    def _issue_draft(found: dict[str, Any], outcome: dict[str, Any] | None) -> str | None:
-        """A text for the maintainers, only of a run that is over and has a verdict. It is sent nowhere."""
+    def _records(found: dict[str, Any]) -> dict[str, Any] | None:
         folder = found["agent"] or found["playbook"]
-        if (outcome or {}).get("kind") != "verdict" or not (folder / "result.json").exists():
+        records = read_run(folder)
+        if "problem" in records or records["replay"]["case_id"] != found["case_id"]:
             return None
-        return issue_draft(read_run(folder))
+        result = records["result"]
+        if result.get("decided_by") == "playbook" and (
+                not found["playbook"] or found["playbook"].name != result["playbook_run"]):
+            return None
+        if result["status"] != "completed" or records["events"][0]["data"].get("arm") not in ("k1", "k4"):
+            return None
+        return records
 
     def _reveal(self, name: str) -> dict[str, Any] | None:
         """What the person had hidden; it is on disk only once the investigation has ended."""
@@ -278,13 +363,25 @@ class App:
         return outcome or {"kind": "no_result", "name": "No result", "text": BROKE_OFF,
                            "detail": ended.get("message") or "The run left no outcome. Its log is in its folder."}
 
-    @staticmethod
-    def _shown(found: dict[str, Any], kind: str, more: dict[str, Any]) -> dict[str, Any]:
+    def _shown(self, found: dict[str, Any], kind: str, more: dict[str, Any]) -> dict[str, Any]:
         out = build(found["playbook"], found["agent"])
-        if (out["outcome"] or {}).get("reply"):
-            out["outcome"]["reply_sha256"] = hashlib.sha256(out["outcome"]["reply"].encode()).hexdigest()
+        outcome = out["outcome"] or {}
+        approval = draft = None
+        if outcome.get("kind") == "verdict":
+            records = self._records(found)
+            if not records or any(records["result"].get(k) != outcome.get(k) for k in ("verdict", "reply")):
+                # result.json comes last. While the worker is still writing, run() hides this outcome.
+                out["outcome"] = {"kind": "no_result", "name": DAMAGED, "text": DAMAGED_TEXT, "detail": None}
+                more["state"] = "failed"
+            else:
+                draft = issue_draft(records)
+                if outcome.get("reply"):
+                    digest = outcome["reply_sha256"] = hashlib.sha256(outcome["reply"].encode()).hexdigest()
+                    approval = next((a for a in reversed(self._approvals()) if a["run"] == found["id"]
+                                     and a["reply_sha256"] == digest and a["verdict"] == outcome["verdict"]), None)
         return {"id": found["id"], "kind": kind, "case_id": found["case_id"], "started": found["started"],
-                "batch": found.get("batch"), "mode": found.get("mode"), **out, "approval": None, **more}
+                "batch": found.get("batch"), "mode": found.get("mode"), **out, "issue_draft": draft,
+                "approval": approval, **more}
 
     # --- actions ---------------------------------------------------------------------------
 

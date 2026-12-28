@@ -503,7 +503,7 @@ def _execute(slot: Slot, arm: Arm, policy: Policy, lab: SeededLab, case: Case,
         except _ArmFailed as error:  # final, unless the model service was the cause
             reason = arm_failure = str(error)
         except KeyboardInterrupt as error:
-            status, reason, interrupt = "interrupted", "stopped by the user", error
+            status, reason, interrupt = "interrupted", "stopped by an interrupt signal", error
         except Exception as error:  # our own code, before or after the arm
             reason = f"runner: {type(error).__name__}: {error}"
             status = "completed" if arm_done else "crashed"

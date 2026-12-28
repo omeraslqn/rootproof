@@ -94,7 +94,7 @@ function drawQuota(q) {
 
 // The run on the page comes first, then what was chosen before, then the first run of the whole product or, if there
 // is none, of the playbook, which the product runs first. Its result does not matter.
-function pickRecording(runs, onPage, before) { return [onPage, before, ...["playbook, then agent", "playbook only"].map((arms) => runs.find((r) => r.arms === arms)?.id)].find((id) => runs.some((r) => r.id === id)) || null; }
+function pickRecording(runs, onPage, before) { return [onPage, before, ...["playbook, then agent", "playbook only"].map((arms) => runs.find((r) => r.arms === arms && !r.damaged)?.id)].find((id) => runs.some((r) => r.id === id)) || null; }
 
 function showCase() {
   const c = overview.cases.find((c) => c.id === $("case").value);
@@ -107,14 +107,14 @@ function showCase() {
   const picked = pickRecording(runs, current, $("recording").value);
   $("recording").replaceChildren(...runs.map((r) =>
     el("option", {value: r.id, text: `${r.verdict}, ${when(r.started)}`})));
-  if (picked) $("recording").value = picked;
+  $("recording").value = picked || runs.find((r) => !r.damaged)?.id || ""; // a damaged one only if a person chooses it
   showRecording();
-  $("replay").disabled = !runs.length;
 }
 
 function showRecording() {
   const r = overview.recordings.find((r) => r.id === $("recording").value);
-  $("recording-note").textContent = r ? `${r.batch}, run ${r.repeat}: ${r.arms}.` : "No recorded run of this case.";
+  $("recording-note").textContent = r ? `${r.batch}, run ${r.repeat}: ${r.arms}.` : $("recording").length ? "Choose a recording." : "No recorded run of this case.";
+  $("replay").disabled = !r;
 }
 
 function buttons() {
@@ -458,7 +458,7 @@ function replay(id) {
     drawSteps(view.items.slice(0, shown), shown < total && shown ? view.items[shown - 1].title : null);
     if (shown >= total) {
       skip.hidden = true;
-      $("state").textContent = `Recording shown in full: ${total} steps.${view.note ? ` ${view.note}` : ""}`;
+      $("state").textContent = view.outcome.name === "Record damaged" && !total ? "No steps are shown." : `Recording shown in full: ${total} steps.${view.note ? ` ${view.note}` : ""}`;
       drawVerdict();
       return;
     }

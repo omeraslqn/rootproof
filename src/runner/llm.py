@@ -36,9 +36,11 @@ class CountingClient(LLMClient):
     `turns` are the calls the arm made, `calls` (of the base class) the HTTP attempts.
     """
 
-    def __init__(self, *args: Any, ledger: QuotaLedger | None, run: str, cap: int, **kwargs: Any):
+    def __init__(self, *args: Any, ledger: QuotaLedger | None, run: str, cap: int,
+                 retry: bool = True, **kwargs: Any):
         super().__init__(*args, max_transient_retries=0, **kwargs)
         self.ledger, self.run, self.cap = ledger, run, cap
+        self.retry = retry
         self.turns = 0
         self.waited_s = 0.0
         self.retries: list[dict[str, Any]] = []  # failed attempts of the latest call
@@ -54,7 +56,8 @@ class CountingClient(LLMClient):
     def _post(self, body: dict[str, Any]) -> tuple[int | None, Any]:
         """Send the same request until it is answered. 429 is an answer."""
         self.retries, self.gave_up, self.last_status = [], False, None
-        for attempt in range(1, MAX_ATTEMPTS + 1):
+        attempts = MAX_ATTEMPTS if self.retry else 1
+        for attempt in range(1, attempts + 1):
             status, data, lost = None, None, None
             try:
                 status, data = self._attempt(body)
@@ -63,7 +66,7 @@ class CountingClient(LLMClient):
             self.last_status = status
             if not lost and status != 408 and status < 500:
                 return status, data
-            last = self.gave_up = attempt == MAX_ATTEMPTS
+            last = self.gave_up = attempt == attempts
             pause = BACKOFF_S[min(attempt, len(BACKOFF_S)) - 1] * random.uniform(*JITTER)
             shared = self.ledger is not None and attempt >= SHARED_AFTER
             self.retries.append({

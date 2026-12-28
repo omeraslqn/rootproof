@@ -186,14 +186,14 @@ def _probe_k4(args) -> int:
 
 
 def _probe(args) -> int:
-    """One model call with all tool schemas, about no case at all."""
+    """One HTTP attempt with all tool schemas, about no case at all."""
     key = _environment().get("GEMINI_API_KEY")
     if not key:
         raise Refused("GEMINI_API_KEY is missing in .env")
     refuse_probe_in_batch(args.out)
     args.out.mkdir(parents=True, exist_ok=True)
     client = CountingClient("gemini", api_key=key, log_path=args.out / "schema_probe.jsonl",
-                            ledger=QuotaLedger(LEDGER), run=f"{args.out.name}/schema_probe", cap=1)
+                            ledger=QuotaLedger(LEDGER), run=f"{args.out.name}/schema_probe", cap=1, retry=False)
     try:
         reply = client.chat([{"role": "user", "content": PROBE}], tool_definitions(),
                             tool_choice=args.tool_choice)

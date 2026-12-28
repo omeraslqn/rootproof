@@ -87,26 +87,39 @@ def _check(run: Mapping[str, Any]) -> None:
     replay = run["replay"]
     if not isinstance(result.get("status"), str) or not isinstance(result.get("verdict"), (str, type(None))):
         raise ValueError("result.json is empty or broken")
-    if not isinstance(replay.get("installed_version"), str):
+    if not isinstance(replay.get("installed_version"), str) or not replay["installed_version"].strip():
         raise ValueError("replay.json does not name the installed version")
     if not events or events[0]["type"] != "start" or events[-1]["type"] != "end":
         raise ValueError("events.jsonl has missing or damaged lines")
-    if events[-1]["data"].get("verdict") != result.get("verdict"):
-        raise ValueError("result.json and events.jsonl name different verdicts")
+    if replay.get("case_id") != events[0]["data"].get("case_id") or any(
+            replay.get(k) != result.get(k) or events[-1]["data"].get(k) != result.get(k)
+            for k in ("status", "verdict")):
+        raise ValueError("replay.json, events.jsonl and result.json disagree on the case or outcome")
+    for event in gate:
+        if event["type"] == "gate_copy" and event["data"].get("trial") == "version":
+            if event["data"]["actions"][0]["value"] == replay["installed_version"]:
+                raise ValueError("replay.json names the compared version as the installed one")
     if next((e["data"].get("text") for e in events if e["type"] == "reply"), None) != result.get("reply"):
         raise ValueError("result.json and events.jsonl hold different replies")
     if next((e["data"].get("gate") for e in events if e["type"] == "gate_used"), None) != "CodeGate":
+        if events[0]["data"].get("arm") != "k2" and result.get("verdict") in (BUG, SETTING, BOTH):
+            raise ValueError("events.jsonl has no code gate for this verdict")
         return  # an arm without this gate has no decisions to compare
     decided = [e["data"].get("result") for e in gate if e["type"] == "gate_result"]
     begun = sum(e["type"] == "gate_start" for e in gate)
-    if decided != [e["data"].get("result") for e in events if e["type"] == "gate"]:
+    if (decided != [e["data"].get("result") for e in events if e["type"] == "gate"]
+            or [e["data"].get("accepted") for e in gate if e["type"] == "gate_result"] !=
+               [e["data"].get("accepted") for e in events if e["type"] == "gate"]):
         raise ValueError("gate.jsonl and events.jsonl hold different decisions of the gate")
     # A run that broke off inside the gate has a last proposal without a decision.
     if begun != len(decided) and (result["status"] == "completed" or begun != len(decided) + 1
                                   or result.get("gate_copies") != sum(e["type"] == "gate_copy" for e in gate)):
         raise ValueError("gate.jsonl has missing or damaged lines")
     last = next((e["data"] for e in reversed(gate) if e["type"] == "gate_result"), {})
-    accepted = last["result"].get("proposed") if last.get("accepted") else None
+    accepted = last["result"].get("proposed") if last.get("accepted") is True else None
+    if accepted and (not last["result"].get("checks") or
+                     not all(c["passed"] is True for c in last["result"]["checks"])):
+        raise ValueError("gate.jsonl does not show every check passing")
     if accepted != (result["verdict"] if result.get("verdict") in (BUG, SETTING, BOTH) else None):
         raise ValueError("the verdict in result.json is not the last decision in gate.jsonl")
 
@@ -119,13 +132,27 @@ def read_run(folder: Path) -> dict[str, Any]:
         if result.get("decided_by") == "playbook":
             if not isinstance(result.get("playbook_run"), str):
                 raise ValueError("result.json does not name the run of the playbook")
+            routed = _load(folder / "events.jsonl")
             folder = folder.parent / Path(result["playbook_run"]).name
+            source = _load(folder / "result.json")
+            if (len(routed) != 2 or [e["type"] for e in routed] != ["start", "end"]
+                    or routed[0]["data"].get("route") != {"playbook_run": folder.name, "playbook_decided": True}
+                    or any(routed[1]["data"].get(k) != result.get(k)
+                           for k in ("status", "verdict", "decided_by", "playbook_run"))
+                    or any(source.get(k) != result.get(k) for k in ("status", "verdict", "reply"))):
+                raise ValueError("the routed run does not match its playbook")
         run = {"result": result, "events": _load(folder / "events.jsonl"),
                "gate": _load(folder / "gate.jsonl"), "replay": _load(folder / "replay.json")}
         _check(run)
+        if result.get("decided_by") == "playbook" and (
+                run["events"][0]["data"].get("arm") != "k1"
+                or routed[0]["data"].get("case_id") != run["replay"]["case_id"]):
+            raise ValueError("the routed run does not name the same case as the playbook")
         return run
     except ValueError as error:
         return {"problem": str(error)}
+    except (KeyError, IndexError, TypeError, AttributeError):
+        return {"problem": "a record has an unexpected format"}
 
 
 def _action(data: Mapping[str, Any]) -> Action:

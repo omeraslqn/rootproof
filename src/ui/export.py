@@ -25,7 +25,7 @@ from urllib.parse import quote, unquote
 
 from runner.batch import ROOT
 
-from .server import HEADERS, STATIC, App
+from .server import DAMAGED, HEADERS, STATIC, App
 
 OUT = ROOT / "build" / "site"
 SHORT = 6  # characters; a shorter value in .env is no secret and would be found by chance
@@ -121,6 +121,8 @@ def export(app: App, out: Path = OUT, env: Path = ROOT / ".env", names: Iterable
     """Write the copy to `out` and return the number of recordings. Nothing is written
     before everything has been checked, and an earlier copy is gone by then."""
     shutil.rmtree(out, ignore_errors=True)
+    if app.damaged:
+        raise Refused("the records of these recordings are damaged or disagree:\n  " + "\n  ".join(app.damaged))
     if not app.recordings:
         raise Refused("there are no recordings")
     overview = app.overview()
@@ -128,7 +130,9 @@ def export(app: App, out: Path = OUT, env: Path = ROOT / ".env", names: Iterable
     values: dict[str, Any] = {"data/overview.json": {**overview, "quota": None, "busy": None, "trap": None}}
     traces = set()
     for name in app.recordings:
-        run = app.run(name)
+        run = app.run(name) | {"approval": None}  # a local approval can name a person
+        if run["outcome"]["name"] == DAMAGED:
+            raise Refused(f"the records of this recording are damaged or disagree: {name}")
         if run["trace"]:  # the page tells whether it was sent; the ID is of no use to a visitor
             traces.add(run["trace"]["id"])
             run["trace"] = {**run["trace"], "id": None}
