@@ -28,7 +28,8 @@ a { color: var(--accent); }
 .side.MISCONFIGURATION { border-top-color: #b07400; }
 .side p { margin-top: 8px; }
 .side .which { margin: 0; color: var(--soft); font-weight: 600; }
-.side h3 { font-size: 30px; line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+.side .plain { font-weight: 600; font-size: 1.12em; line-height: 1.35; }
+.side h3 { font-size: 30px; line-height: 1.15; margin: 8px 0 0; letter-spacing: -0.01em; }
 .side .gloss { margin-top: 2px; }
 .button { display: inline-block; margin-top: 12px; padding: 8px 14px; border: 1px solid var(--accent); border-radius: 5px; font-weight: 600; text-decoration: none; }
 .button:hover { background: var(--calm-bg); }
@@ -43,7 +44,9 @@ figcaption { font-size: 14px; color: var(--soft); margin-top: 4px; }
 .column li.unseen { background: none; border: 1px dashed var(--calm); color: var(--calm); }
 .column small { font-size: 14px; font-weight: 400; }
 .difference { margin: 24px 0; font-size: 21px; line-height: 1.35; padding: 14px 20px; background: var(--calm-bg); border-radius: 6px; }
-.tempting h3 { margin-top: 0; font-size: 21px; }
+.links { row-gap: 14px; }
+.helped p + p { margin-top: 6px; }
+.tempting h3, .helped h3 { margin-top: 0; font-size: 21px; }
 .solved { margin: 18px 0; }
 h2 { font-size: 20px; margin-bottom: 12px; }
 h3 { font-size: 17px; margin: 20px 0 6px; }
@@ -138,6 +141,10 @@ td.bad { color: var(--bad); font-weight: 600; }
 .reply { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 16px; background: var(--card); max-height: none; padding: 14px 18px; margin: 6px 0 12px; }
 .approve { border: 0; padding: 0; margin: 0; }
 .approve button { margin-top: 8px; }
+.issue { margin: 14px 0; }
+.issue summary { font-weight: 600; }
+.copied { margin-left: 10px; }
+.draft { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 60vh; overflow-y: auto; font-size: 14px; background: var(--card); border: 1px solid var(--line); padding: 12px 14px; margin-top: 8px; }
 .done { background: var(--good-bg); color: var(--good); padding: 10px 14px; border-radius: 5px; font-weight: 600; }
 .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; overflow-wrap: anywhere; }
 
@@ -155,7 +162,7 @@ td.bad { color: var(--bad); font-weight: 600; }
   #cases { flex: 1; min-height: 0; grid-template-columns: 340px minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); padding-bottom: 0; }
   #cases:has(#path:not([hidden])) { grid-template-rows: auto minmax(0, 1fr); }
   .side { position: relative; padding-bottom: 14px; }
-  .side .button { position: absolute; top: 34px; right: 20px; margin: 0; padding: 6px 12px; }
+  .side .button { position: absolute; top: 8px; right: 20px; margin: 0; padding: 4px 12px; }
   #opening { flex: 1; min-height: 0; width: 100%; overflow-y: auto; }
   #verdict-panel { grid-column: 3; }
   #cases > section { min-height: 0; overflow-y: auto; padding: 3px 6px 22px 3px; }
