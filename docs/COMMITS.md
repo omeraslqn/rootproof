@@ -25,6 +25,13 @@ They are missing from every commit. They are internal working notes, or tools th
 | `docs/denetim/readme_okur.md` | review of the README by a first-time reader (later) |
 | `docs/denetim/son_metinler.md` | review of the README and the submission drafts (later) |
 | `docs/denetim/canli_cekim.md` | review of the scripts that film the demo (later) |
+| `docs/arastirma/parkurlar_28_aralik.md` | notes on the contest tracks (later) |
+| `docs/arastirma/iyilestirme_*.md`, `docs/denetim/iyilestirme_*.md` | studies of what to improve before the submission, and their reviews (later); the counts are in `runs/audit_iyilestirme/` |
+| `docs/denetim/juri_30_aralik.md` | an agent's guess at a jury score; names other teams (later) |
+| `docs/denetim/metinler_30_aralik.md` | review of the README and the submission drafts (later) |
+| `docs/denetim/arayuz_astra.md` | review of changes to the page (later) |
+| `docs/denetim/cevrimdisi_sayfa.md` | review of the page in one file, and of the plan for the demo video (later) |
+| `runs/audit_alk/word_counts.txt` | word counts of the submission form (later) |
 | `docs/devir/canli_cekim.md` | working notes on filming the demo (later) |
 | `docs/devir/video.md` | working notes on the video |
 | `docs/denetim/yayin.md` | review of this copy |
@@ -52,9 +59,13 @@ Notes that say the history still holds account IDs or local paths describe the o
 
 Private notes are remarks on the author's computer and working hours. They were masked in: `docs/denetim/asama1_son.md`, `docs/denetim/asama2_kapi.md`, `docs/denetim/dondurma2_on_kontrol.md`, `docs/devir/arayuz.md`, `docs/yeni_dunyalar/DENETIM.md`.
 
+Passages about the submission form, the talk, the demo video and the internal status file were cut from three audits and marked `<passage on internal drafts removed>`: `docs/denetim/alk_sonuc.md`, `docs/denetim/alk_surum2.md` and `docs/denetim/evals_bulut.md`.
+
+Three archives were packed again: `runs/alk_env/dev.tar.xz` (a temporary folder in 6 error logs), `runs/audit_alk/v2/rounds.tar.xz` (the home path in 8 error logs) and `runs/audit_alk/v2/round4.tar.xz`. The last two also lost the owner's name and the Mac companion files (`._*`). Every other file in them is the same byte for byte.
+
 ## Checksums
 
-The replacements changed the bytes of 553 file versions; 519 files of the last commit are affected, 88 of them in the two main runs (`runs/stage4/main`, `runs/stageB/main`), all named `spans.jsonl`. No file under `src/` changed in any commit, so the code fingerprints in the run records still match.
+When the history was rewritten, the replacements changed the bytes of 553 file versions; 519 files of its last commit were affected, 88 of them in the two main runs (`runs/stage4/main`, `runs/stageB/main`), all named `spans.jsonl`. No file under `src/` changed in any commit, so the code fingerprints in the run records still match. Later commits add more such files, mostly test logs.
 
 No file quotes the full SHA-256 of a file that changed.
 
@@ -143,3 +154,56 @@ The earlier freeze, which the notes call `dondurma-1`, is the commit with the ol
 | `6eef4ee0f4581c6961cd67e32214a7d041971c2d` | `31fc05df32bfa2df82302c82bf9e2d6c40407609` |  |
 | `bc8c31e25cc9bb9a0f4416ce006b00eb4d0cf3ba` | `26375f0e72cce6ad0e527a43f25fe7f9872d31a6` |  |
 | `25390adc61dc3180ba28a3d44332c5739422873f` | `16f5a4dade6cd27f56cec8d6466366ddfeb91864` |  |
+
+## Later commits
+
+One commit here can hold several of the original. The notes and `start.json` of the counted runs of `alk_env/` name the originals: `3fadcb7` fixed its rules, `9904c05` its version 1 and `ec5256d` its version 2, each before the run it was meant for. Those steps are not separate commits here, so this page can only state their order and dates; `alk_env/frozen.sha256` holds the hashes of version 2. Some audit scripts in `runs/audit_alk/` ask git for the originals, so they do not run here; their outputs are kept.
+
+| Original | Date | Contained in |
+|---|---|---|
+| `8350c2ae950bf37a579194eb60213405d789cfc9` | 27 December 2026, 19:37 | `66d9101c07e5f5d37335f5838c33cfa593f6c9af` |
+| `a75a8aea90f13ff0d30cc2cc56ffc33c13ea57b8` | 27 December 2026, 19:43 | `66d9101c07e5f5d37335f5838c33cfa593f6c9af` |
+| `274ce706426a9a81e924d55e7b57aa9e029f3c1b` | 27 December 2026, 20:10 | `66d9101c07e5f5d37335f5838c33cfa593f6c9af` |
+| `14436f6abbb66e7ae8c1ab3dee8879479224941c` | 28 December 2026, 09:20 | `66d9101c07e5f5d37335f5838c33cfa593f6c9af` |
+| `1778d4105541367a6e381f8a55a733fa3da5a219` | 28 December 2026, 09:42 | `66d9101c07e5f5d37335f5838c33cfa593f6c9af` |
+| `cb9242cbe06eb89352e2cbf04c544a96d00dbcb3` | 28 December 2026, 09:57 | `5eeafca308cf231744b2900ec67bc52ecc6e2959` |
+| `b274a3355ce9d5b5f160d6d1afbcb65f6b86b759` | 28 December 2026, 09:58 | `5eeafca308cf231744b2900ec67bc52ecc6e2959` |
+| `012cbd44d00d4c9e21538b95dc755278c261ede4` | 28 December 2026, 09:58 | `5eeafca308cf231744b2900ec67bc52ecc6e2959` |
+| `e40f8aee33f4ec1a3dc1b4e7c61915a3c8249fba` | 28 December 2026, 10:27 | `5eeafca308cf231744b2900ec67bc52ecc6e2959` |
+| `a936a54c9ed42d4adb1f297f7b558c0c60ec0f5e` | 28 December 2026, 10:49 | `5eeafca308cf231744b2900ec67bc52ecc6e2959` |
+| `5d207f98ad8a7820e9f5838f948d8e40eded4f35` | 28 December 2026, 10:50 | `5eeafca308cf231744b2900ec67bc52ecc6e2959` |
+| `d7456d77865e4c4af6145e2d901ba77110b3527c` | 28 December 2026, 10:51 | `5eeafca308cf231744b2900ec67bc52ecc6e2959` |
+| `155f92814e9f17e11cb897ef900a80de27705576` | 28 December 2026, 13:26 | `762c8d40351d54bd45b73b1eefc79c4a2b101a2e` |
+| `0c463fedcc1acae09e99d0d6453f063b1668de92` | 28 December 2026, 13:38 | `762c8d40351d54bd45b73b1eefc79c4a2b101a2e` |
+| `05eed732ef08816a2ed88747a81a5b924065ab84` | 28 December 2026, 13:50 | `762c8d40351d54bd45b73b1eefc79c4a2b101a2e` |
+| `9418cce9debbcba019b17ee11707e1db60b52f1f` | 28 December 2026, 13:50 | `762c8d40351d54bd45b73b1eefc79c4a2b101a2e` |
+| `9a478caec32e361d50fe690c4da71120ef943654` | 28 December 2026, 14:08 | `762c8d40351d54bd45b73b1eefc79c4a2b101a2e` |
+| `d6296f095318f95a1ff12c0f1b11155996ff1310` | 28 December 2026, 14:11 | `762c8d40351d54bd45b73b1eefc79c4a2b101a2e` |
+| `da18a4c18908885c2ff0bf86fa73075863255f64` | 28 December 2026, 14:11 | `762c8d40351d54bd45b73b1eefc79c4a2b101a2e` |
+| `100b060a4d62bb9834a2557601738ab9856ab6f7` | 28 December 2026, 14:24 | `762c8d40351d54bd45b73b1eefc79c4a2b101a2e` |
+| `4b393da596a00ceee173569f1c8e037db4bffad1` | 28 December 2026, 14:25 | `2d32f36771dd0e0ccc105ff779d86eee50ef9143` |
+| `be462a209c496d56667d592301cdaa5b42636c24` | 28 December 2026, 14:32 | `2d32f36771dd0e0ccc105ff779d86eee50ef9143` |
+| `75a7595b0f1d34ee26f861267710f520f1e1eb0a` | 28 December 2026, 14:49 | `2d32f36771dd0e0ccc105ff779d86eee50ef9143` |
+| `441524d329a02dadec32f9c1dfcebca3543ef09d` | 28 December 2026, 15:09 | `a92431cb11cd13484289ce1b324ecf17095dbabc` |
+| `427b8aba8b501f12de1282cc1ff8b6fa82dbe592` | 28 December 2026, 15:15 | `a92431cb11cd13484289ce1b324ecf17095dbabc` |
+| `07a6363dc931c0e461306e1cff4768cf285c5917` | 28 December 2026, 15:26 | `a92431cb11cd13484289ce1b324ecf17095dbabc` |
+| `50127f53554ead93620e392a5b9c9fa446c73704` | 29 December 2026, 19:29 | `a92431cb11cd13484289ce1b324ecf17095dbabc` |
+| `6789d59592114f0839dc468a60d29b69fce1c782` | 29 December 2026, 19:30 | `a92431cb11cd13484289ce1b324ecf17095dbabc` |
+| `01ce28df03cfd3431ff24ff42a01e4220d5dd038` | 29 December 2026, 19:34 | `a92431cb11cd13484289ce1b324ecf17095dbabc` |
+| `6dce9c9033bba69ef01057c0ef516426a72ff284` | 29 December 2026, 19:42 | `a92431cb11cd13484289ce1b324ecf17095dbabc` |
+| `7ddb6aacdab8130e3fe79d05a2e944a4df58106d` | 29 December 2026, 20:01 | `a92431cb11cd13484289ce1b324ecf17095dbabc` |
+| `b41c2468c64ad4a9177573808ea63ffea4da72d2` | 29 December 2026, 20:30 | `a92431cb11cd13484289ce1b324ecf17095dbabc` |
+| `3fadcb76a044dcd5d3bd503e35a3b6133155ecd1` | 29 December 2026, 21:39 | `a92431cb11cd13484289ce1b324ecf17095dbabc` |
+| `9904c054ca301c393882d7e0e14731ea11adfd8d` | 30 December 2026, 01:23 | `a92431cb11cd13484289ce1b324ecf17095dbabc` |
+| `aa5014234981068be086970d6350f7c5d25546c9` | 30 December 2026, 01:42 | `a92431cb11cd13484289ce1b324ecf17095dbabc` |
+| `bb7ec6d83cf6f4b069f7e5329b9986f222f1428e` | 30 December 2026, 09:17 | `a92431cb11cd13484289ce1b324ecf17095dbabc` |
+| `37276396043a7e0fdff244972934550d9573d933` | 30 December 2026, 09:27 | `a92431cb11cd13484289ce1b324ecf17095dbabc` |
+| `2cc2133c550c268eca2dcafd53577de860fc37cb` | 30 December 2026, 12:10 | `a92431cb11cd13484289ce1b324ecf17095dbabc` |
+| `9d16df9a2be6ec35dc3d5fa0f36f732c0aaf5ba1` | 30 December 2026, 13:04 | `a92431cb11cd13484289ce1b324ecf17095dbabc` |
+| `ec5256d19bbdb7728617456ed73eb4d9e613935a` | 30 December 2026, 13:21 | `a92431cb11cd13484289ce1b324ecf17095dbabc` |
+| `1b9ac416caee610bd6a9ccc09a77a82584735649` | 30 December 2026, 13:41 | `a92431cb11cd13484289ce1b324ecf17095dbabc` |
+| `1df329d2afa2e5542055d92977881ee445aa86fe` | 30 December 2026, 16:58 | `a92431cb11cd13484289ce1b324ecf17095dbabc` |
+| `910f9a7745386f149bc26dcbe3264883c8c5525e` | 30 December 2026, 17:09 | `a92431cb11cd13484289ce1b324ecf17095dbabc` |
+| `aa471cace3aa2c5351444b1fc038907871e7a7fe` | 30 December 2026, 18:03 | `a92431cb11cd13484289ce1b324ecf17095dbabc` |
+| `ba2a7cb5c676b6c5ac726d2faf2d585c3ae60a49` | 30 December 2026, 18:15 | `a92431cb11cd13484289ce1b324ecf17095dbabc` |
+| `747af06a5e606042cfaf847b9402f6fcff3b7b0e` | 30 December 2026, 19:09 | `a92431cb11cd13484289ce1b324ecf17095dbabc` |
