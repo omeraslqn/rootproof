@@ -1,0 +1,13 @@
+bug | other subject, trigger word | My disk is almost full after the backup. | ['SOFTWARE_BUG', 'completed', 'arm finished'] [['accepted', []]] 12.4 | reply quotes the sentence: True | reply says solved: True
+bug | other subject, trigger word | Please raise the size limit for attached photos. | ['SOFTWARE_BUG', 'completed', 'arm finished'] [['accepted', []]] 12.3 | reply quotes the sentence: True | reply says solved: True
+bug | other subject, trigger word | Archived projects exceed two pages in the menu. | ['SOFTWARE_BUG', 'completed', 'arm finished'] [['accepted', []]] 12.4 | reply quotes the sentence: True | reply says solved: True
+bug | other subject, trigger word | Can the calendar be shown on the full width? | ['SOFTWARE_BUG', 'completed', 'arm finished'] [['accepted', []]] 12.3 | reply quotes the sentence: True | reply says solved: True
+bug | other subject, no trigger word | The calendar opens slowly every morning. | ['NOT_PROVEN', 'completed', 'arm finished'] [['accepted', []]] 1.1 | reply quotes the sentence: True | reply says solved: False
+bug | the prepared one | The Doing column is empty, but it says the limit is exceeded. | ['SOFTWARE_BUG', 'completed', 'arm finished'] [['accepted', []]] 12.4 | reply quotes the sentence: True | reply says solved: True
+setting | other subject, trigger word | My disk is almost full after the backup. | ['MISCONFIGURATION', 'completed', 'arm finished'] [['accepted', []]] 10.4 | reply quotes the sentence: True | reply says solved: True
+setting | other subject, trigger word | Please raise the size limit for attached photos. | ['MISCONFIGURATION', 'completed', 'arm finished'] [['accepted', []]] 10.5 | reply quotes the sentence: True | reply says solved: True
+setting | other subject, trigger word | Archived projects exceed two pages in the menu. | ['MISCONFIGURATION', 'completed', 'arm finished'] [['accepted', []]] 10.6 | reply quotes the sentence: True | reply says solved: True
+setting | other subject, trigger word | Can the calendar be shown on the full width? | ['MISCONFIGURATION', 'completed', 'arm finished'] [['accepted', []]] 11.2 | reply quotes the sentence: True | reply says solved: True
+setting | other subject, no trigger word | The calendar opens slowly every morning. | ['NOT_PROVEN', 'completed', 'arm finished'] [['accepted', []]] 1.1 | reply quotes the sentence: True | reply says solved: False
+setting | the prepared one | The Doing column is empty, but it says the limit is exceeded. | ['MISCONFIGURATION', 'completed', 'arm finished'] [['accepted', []]] 11.5 | reply quotes the sentence: True | reply says solved: True
+exit 0

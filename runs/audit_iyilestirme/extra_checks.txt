@@ -1,0 +1,5 @@
+unreadable proposal: verdict field None | chosen explanation implies MISCONFIGURATION
+own experiment line 44 False {'repeat_after': 1, 'repeat_mode': 2}
+readable proposal line 49 {'repeat_after': 1, 'repeat_mode': 2}
+k4 median seconds 21 111.269
+k3b median seconds 21 16.204

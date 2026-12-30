@@ -1,0 +1,31 @@
+ok   cli ['--rounds', '0'] (2, 'run.py: error: argument --rounds: must be at least 1')
+ok   cli ['--rounds', '-1'] (2, 'run.py: error: argument --rounds: must be at least 1')
+ok   cli ['--rounds', '1.5'] (2, "run.py: error: argument --rounds: invalid _positive value: '1.5'")
+ok   cli ['--parallel', '0'] (2, 'run.py: error: argument --parallel: must be at least 1')
+ok   cli ['--all', '--seed', '0'] (2, 'run.py: error: --seed and --rounds are for one agent; all agents play 3 rounds on new seeds')
+ok   cli ['--all', '--rounds', '3'] (2, 'run.py: error: --seed and --rounds are for one agent; all agents play 3 rounds on new seeds')
+ok   cli ['--all', '--rounds', '0'] (2, 'run.py: error: argument --rounds: must be at least 1')
+ok   cli function quit_import.py:answer (2, 'ude-501/s/649716099013/scratchpad/v2/quit_import.py:answer cannot be loaded: SystemExit: 0')
+ok   cli function nofunc.py:answer (2, 'rted: /private/tmp/claude-501/s/649716099013/scratchpad/v2/nofunc.py:answer is no function')
+ok   cli function missing.py:answer (2, " such file or directory: '/private/tmp/claude-501/s/649716099013/scratchpad/v2/missing.py'")
+ok   cli function quit.py:nothing (2, "othing cannot be loaded: AttributeError: module 'outside_agent' has no attribute 'nothing'")
+ok   function calls exit(0) (1, ['outside round 1 easy: fail (policy raised: the agent called exit), 0 actions, 0.0 s', 'outside round 1 medium: fail (policy raised: the agent called exit), 0 actions, 0.0 s', 'outside round 1 hard: fail (policy raised: the agent called exit), 0 actions, 0.0 s', 'Passed: no', '12.7 s, records in runs/alk_env/dev/20261230T092957793200Z'])
+ok   process dies after one answer (1, ['outside round 1 easy: fail (policy raised: the agent has ended), 1 actions, 0.0 s', 'outside round 1 medium: fail (policy raised: the agent has ended), 1 actions, 0.0 s', 'outside round 1 hard: fail (policy raised: the agent has ended), 1 actions, 0.0 s', 'Passed: no', '12.0 s, records in runs/alk_env/dev/20261230T093011632244Z'])
+ok   flood.py answer limit 2 s ('no answer in time', 2.0)
+ok   drip.py answer limit 2 s ('no answer in time', 2.0)
+ok   slowlast.py answer limit 1 s ('no answer in time', 1.06)
+FAIL task limit with endless output no answer in time
+ok   passed: normal 
+ok   passed: 0 rounds 
+ok   passed: missing round 
+ok   passed: missing task 
+ok   passed: ours pass kit fail 
+ok   passed: ours fail kit pass 
+ok   passed: ours void kit fail 
+ok   passed: ours pass kit None 
+ok   last step: in time ('pass', 'right verdict, proven', 'kit', 'pass', 'gate rows', 22, 'own', 3)
+ok   last step: 60 s left ('pass', 'right verdict, proven', 'kit', 'pass', 'gate rows', 22, 'own', 3)
+ok   last step: 0.5 s left ('fail', 'no time left', 'kit', 'fail', 'gate rows', 22, 'own', 3)
+ok   last step: 1 s late ('fail', 'no time left', 'kit', 'fail', 'gate rows', 0, 'own', 0)
+ok   last step: dies right after the winning proposal ('pass', 'right verdict, proven', 'kit', 'pass', 'gate rows', 22, 'own', 3)
+FAILED: ['task limit with endless output']

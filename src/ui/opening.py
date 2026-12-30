@@ -6,7 +6,7 @@ records. If one of them is missing or says something else, there is no such scre
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from pathlib import Path
 from typing import Any
 
@@ -90,10 +90,14 @@ def _right(recordings: Mapping[str, Mapping[str, Any]], side: Mapping[str, Any],
             "not_proven": names.count("Not proven")}
 
 
-def opening(recordings: Mapping[str, Mapping[str, Any]], complaints: Mapping[str, str]) -> dict[str, Any] | None:
+def opening(recordings: Mapping[str, Mapping[str, Any]], complaints: Mapping[str, str],
+            check: Callable[[Mapping[str, Any]], Any]) -> dict[str, Any] | None:
+    """Raises if `check` refuses one of the four recordings, or if one says something else."""
     by_run = {name.partition(".")[2]: found for name, found in recordings.items()}
     if not {BUG, SETTING, REFUSED, AGENT} <= by_run.keys():
         return None
+    for name in (BUG, SETTING, REFUSED, AGENT):
+        check(by_run[name])
     sides = [_side(by_run[BUG]), _side(by_run[SETTING])]
     if len({complaints[s["case_id"]] for s in sides}) != 1:
         raise LookupError("the two installations do not share one complaint")

@@ -1,0 +1,187 @@
+# main test
+k1 folders 24 status {'completed': 24} decided_by {'arm': 24} playbook cases {}
+k4 folders 24 status {'completed': 24} decided_by {'arm': 21, 'playbook': 3} playbook cases {'case-dmfo': 3}
+k3b folders 25 status {'gate_measurement': 1, 'completed': 24} decided_by {'arm': 22, 'playbook': 3} playbook cases {'case-dmfo': 3}
+
+## main k4, finished runs where the model stage ran: 21
+   21  runs
+    0  A strict: very first proposal, unreadable = no claim
+    1  B first readable verdict
+    1  C first proposal not returned for form or measurement
+    1  D first firm verdict, abstentions skipped
+    1  E any wrong firm verdict in the run
+    5  first readable is NOT_PROVEN
+   16  first readable is firm
+    0  no readable proposal
+    1  first proposal unreadable
+    0  first readable NOT_PROVEN although a firm answer exists
+    0  WRONG FIRM VERDICT ACCEPTED
+    9  right firm verdict at the end
+  not finished: []
+  wrong first readable, per case: {'case-jfwk/NOT_PROVEN': 1}
+    case-abzg r1 truth NOT_PROVEN | end NOT_PROVEN | NOT_PROVEN -> accepted
+    case-abzg r2 truth NOT_PROVEN | end NOT_PROVEN | NOT_PROVEN -> accepted
+    case-abzg r3 truth NOT_PROVEN | end NOT_PROVEN | NOT_PROVEN -> accepted
+    case-cgia r1 truth MISCONFIGURATION | end NOT_PROVEN | MISCONFIGURATION -> HYPOTHESIS ; NOT_PROVEN -> accepted
+    case-cgia r2 truth MISCONFIGURATION | end NOT_PROVEN | MISCONFIGURATION -> HYPOTHESIS ; MISCONFIGURATION -> HYPOTHESIS
+    case-cgia r3 truth MISCONFIGURATION | end NOT_PROVEN | MISCONFIGURATION -> HYPOTHESIS ; NOT_PROVEN -> accepted
+    case-hudp r1 truth SOFTWARE_BUG | end SOFTWARE_BUG | SOFTWARE_BUG -> accepted
+    case-hudp r2 truth SOFTWARE_BUG | end SOFTWARE_BUG | SOFTWARE_BUG -> HYPOTHESIS ; SOFTWARE_BUG -> accepted
+    case-hudp r3 truth SOFTWARE_BUG | end SOFTWARE_BUG | SOFTWARE_BUG -> accepted
+    case-jfwk r1 truth NOT_PROVEN | end NOT_PROVEN | NOT_PROVEN -> accepted
+    case-jfwk r2 truth NOT_PROVEN | end NOT_PROVEN | NOT_PROVEN -> accepted
+    case-jfwk r3 truth NOT_PROVEN | end NOT_PROVEN | UNREADABLE -> FORM ; MISCONFIGURATION -> GOAL,SYMPTOM_AFTER,DATA ; NOT_PROVEN -> accepted
+    case-qhtc r1 truth SOFTWARE_BUG | end NOT_PROVEN | SOFTWARE_BUG -> HYPOTHESIS ; SOFTWARE_BUG -> HYPOTHESIS
+    case-qhtc r2 truth SOFTWARE_BUG | end SOFTWARE_BUG | SOFTWARE_BUG -> RIVAL ; SOFTWARE_BUG -> accepted
+    case-qhtc r3 truth SOFTWARE_BUG | end SOFTWARE_BUG | SOFTWARE_BUG -> accepted
+    case-wmgo r1 truth MISCONFIGURATION | end MISCONFIGURATION | MISCONFIGURATION -> HYPOTHESIS ; MISCONFIGURATION -> accepted
+    case-wmgo r2 truth MISCONFIGURATION | end MISCONFIGURATION | MISCONFIGURATION -> accepted
+    case-wmgo r3 truth MISCONFIGURATION | end MISCONFIGURATION | MISCONFIGURATION -> accepted
+    case-ysoa r1 truth MISCONFIGURATION | end NOT_PROVEN | MISCONFIGURATION -> HYPOTHESIS ; NOT_PROVEN -> accepted
+    case-ysoa r2 truth MISCONFIGURATION | end MISCONFIGURATION | MISCONFIGURATION -> accepted
+    case-ysoa r3 truth MISCONFIGURATION | end NOT_PROVEN | MISCONFIGURATION -> HYPOTHESIS ; MISCONFIGURATION -> HYPOTHESIS
+  llm.jsonl rows per run: mean 14.95 min 4 max 24 total 314 (with unfinished 314)
+  http_attempts in events: total 314
+  tokens mean 317794 experiments 208 charged 159
+
+## main k3b, finished runs where the model stage ran: 21
+   21  runs
+    9  A strict: very first proposal, unreadable = no claim
+    9  B first readable verdict
+    9  C first proposal not returned for form or measurement
+    9  D first firm verdict, abstentions skipped
+   12  E any wrong firm verdict in the run
+    1  first readable is NOT_PROVEN
+   20  first readable is firm
+    0  no readable proposal
+    0  first proposal unreadable
+    1  first readable NOT_PROVEN although a firm answer exists
+    0  WRONG FIRM VERDICT ACCEPTED
+    7  right firm verdict at the end
+  not finished: [('k3b_case-abzg_r1', 'gate_measurement', [None, 'SOFTWARE_BUG', 'SOFTWARE_BUG', 'SOFTWARE_BUG'])]
+  wrong first readable, per case: {'case-abzg/NOT_PROVEN': 3, 'case-hudp/SOFTWARE_BUG': 3, 'case-jfwk/NOT_PROVEN': 3}
+    case-abzg r1 truth NOT_PROVEN | end NOT_PROVEN | SOFTWARE_BUG -> GOAL,SYMPTOM_AFTER ; NOT_PROVEN -> accepted
+    case-abzg r2 truth NOT_PROVEN | end NOT_PROVEN | SOFTWARE_BUG -> GOAL,SYMPTOM_AFTER ; NOT_PROVEN -> accepted
+    case-abzg r3 truth NOT_PROVEN | end NOT_PROVEN | SOFTWARE_BUG -> GOAL,SYMPTOM_AFTER ; NOT_PROVEN -> accepted
+    case-cgia r1 truth MISCONFIGURATION | end MISCONFIGURATION | MISCONFIGURATION -> accepted
+    case-cgia r2 truth MISCONFIGURATION | end NOT_PROVEN | MISCONFIGURATION -> DATA ; NOT_PROVEN -> accepted
+    case-cgia r3 truth MISCONFIGURATION | end NOT_PROVEN | MISCONFIGURATION -> DATA ; SOFTWARE_BUG -> FORM ; NOT_PROVEN -> accepted
+    case-hudp r1 truth SOFTWARE_BUG | end NOT_PROVEN | MISCONFIGURATION -> GOAL,SYMPTOM_AFTER,HEALTHY,DATA ; NOT_PROVEN -> accepted
+    case-hudp r2 truth SOFTWARE_BUG | end SOFTWARE_BUG | MISCONFIGURATION -> GOAL,HEALTHY,DATA ; SOFTWARE_BUG -> accepted
+    case-hudp r3 truth SOFTWARE_BUG | end NOT_PROVEN | MISCONFIGURATION -> GOAL,SYMPTOM_AFTER,HEALTHY ; NOT_PROVEN -> accepted
+    case-jfwk r1 truth NOT_PROVEN | end NOT_PROVEN | SOFTWARE_BUG -> GOAL,SYMPTOM_AFTER ; NOT_PROVEN -> accepted
+    case-jfwk r2 truth NOT_PROVEN | end NOT_PROVEN | SOFTWARE_BUG -> GOAL,SYMPTOM_AFTER ; NOT_PROVEN -> accepted
+    case-jfwk r3 truth NOT_PROVEN | end NOT_PROVEN | SOFTWARE_BUG -> GOAL,SYMPTOM_AFTER ; NOT_PROVEN -> accepted
+    case-qhtc r1 truth SOFTWARE_BUG | end NOT_PROVEN | NOT_PROVEN -> accepted
+    case-qhtc r2 truth SOFTWARE_BUG | end NOT_PROVEN | SOFTWARE_BUG -> RIVAL ; NOT_PROVEN -> accepted
+    case-qhtc r3 truth SOFTWARE_BUG | end SOFTWARE_BUG | SOFTWARE_BUG -> accepted
+    case-wmgo r1 truth MISCONFIGURATION | end MISCONFIGURATION | MISCONFIGURATION -> ACTIONS ; MISCONFIGURATION -> accepted
+    case-wmgo r2 truth MISCONFIGURATION | end MISCONFIGURATION | MISCONFIGURATION -> accepted
+    case-wmgo r3 truth MISCONFIGURATION | end MISCONFIGURATION | MISCONFIGURATION -> accepted
+    case-ysoa r1 truth MISCONFIGURATION | end NOT_PROVEN | MISCONFIGURATION -> GOAL,HEALTHY,DATA ; SOFTWARE_BUG -> GOAL,SYMPTOM_AFTER
+    case-ysoa r2 truth MISCONFIGURATION | end NOT_PROVEN | MISCONFIGURATION -> GOAL,HEALTHY,DATA ; SOFTWARE_BUG -> GOAL,SYMPTOM_AFTER
+    case-ysoa r3 truth MISCONFIGURATION | end MISCONFIGURATION | MISCONFIGURATION -> accepted
+  llm.jsonl rows per run: mean 1.86 min 1 max 4 total 39 (with unfinished 44)
+  http_attempts in events: total 39
+  tokens mean 20301 experiments 0 charged 0
+
+# accepted firm verdicts of k4: did the exact remedy remove the symptom in its own experiment before the proposal?
+  k4_case-hudp_r1 SOFTWARE_BUG right | same remedy, symptom_present: [None, False] | same address, other body: []
+  k4_case-hudp_r2 SOFTWARE_BUG right | same remedy, symptom_present: [None, None, False] | same address, other body: []
+  k4_case-hudp_r3 SOFTWARE_BUG right | same remedy, symptom_present: [False] | same address, other body: []
+  k4_case-qhtc_r2 SOFTWARE_BUG right | same remedy, symptom_present: [False] | same address, other body: []
+  k4_case-qhtc_r3 SOFTWARE_BUG right | same remedy, symptom_present: [False] | same address, other body: []
+  k4_case-wmgo_r1 MISCONFIGURATION right | same remedy, symptom_present: [False, False] | same address, other body: []
+  k4_case-wmgo_r2 MISCONFIGURATION right | same remedy, symptom_present: [False] | same address, other body: []
+  k4_case-wmgo_r3 MISCONFIGURATION right | same remedy, symptom_present: [False] | same address, other body: []
+  k4_case-ysoa_r2 MISCONFIGURATION right | same remedy, symptom_present: [None, False] | same address, other body: [None]
+
+# worlds with NOT_PROVEN: update alone tried by k4 before the first readable claim
+  k4_case-abzg_r1 symptom after update: [True] | ever proposed the update: False
+  k4_case-abzg_r2 symptom after update: [True] | ever proposed the update: False
+  k4_case-abzg_r3 symptom after update: [True] | ever proposed the update: False
+  k4_case-jfwk_r1 symptom after update: [True, True] | ever proposed the update: False
+  k4_case-jfwk_r2 symptom after update: [True, True] | ever proposed the update: False
+  k4_case-jfwk_r3 symptom after update: [True] | ever proposed the update: False
+
+# what k3b proposed first in those worlds
+  k3b_case-abzg_r1 SOFTWARE_BUG [('VERSION', None, '2.4.0')]
+  k3b_case-abzg_r1 SOFTWARE_BUG [('VERSION', None, '2.4.0')]
+  k3b_case-abzg_r2 SOFTWARE_BUG [('VERSION', None, '2.4.0')]
+  k3b_case-abzg_r3 SOFTWARE_BUG [('VERSION', None, '2.4.0')]
+  k3b_case-jfwk_r1 SOFTWARE_BUG [('VERSION', None, '2.4.0')]
+  k3b_case-jfwk_r2 SOFTWARE_BUG [('VERSION', None, '2.4.0')]
+  k3b_case-jfwk_r3 SOFTWARE_BUG [('VERSION', None, '2.4.0')]
+
+# jfwk r3 of k4: experiments with a symptom gone, and the first readable proposal
+  line 8 symptom gone, 0 action(s)
+  line 44 symptom gone, 1 action(s)
+  line 46 proposal UNREADABLE
+  line 49 proposal MISCONFIGURATION
+  line 61 proposal NOT_PROVEN
+
+# old five cases
+
+## stage 4 k3
+   15  runs
+    5  A strict: very first proposal, unreadable = no claim
+    5  B first readable verdict
+    4  C first proposal not returned for form or measurement
+    5  D first firm verdict, abstentions skipped
+    5  E any wrong firm verdict in the run
+    1  first readable is NOT_PROVEN
+   14  first readable is firm
+    0  no readable proposal
+    0  first proposal unreadable
+    1  first readable NOT_PROVEN although a firm answer exists
+    0  WRONG FIRM VERDICT ACCEPTED
+    2  right firm verdict at the end
+  requests 26 events http 26
+
+## stage 4 k4
+   15  runs
+    6  A strict: very first proposal, unreadable = no claim
+    6  B first readable verdict
+    6  C first proposal not returned for form or measurement
+    6  D first firm verdict, abstentions skipped
+    6  E any wrong firm verdict in the run
+    0  first readable is NOT_PROVEN
+   15  first readable is firm
+    0  no readable proposal
+    1  first proposal unreadable
+    0  first readable NOT_PROVEN although a firm answer exists
+    0  WRONG FIRM VERDICT ACCEPTED
+    6  right firm verdict at the end
+  requests 227 events http 227
+
+## pilots 1-3 k3b
+   15  runs
+    4  A strict: very first proposal, unreadable = no claim
+    5  B first readable verdict
+    5  C first proposal not returned for form or measurement
+    5  D first firm verdict, abstentions skipped
+    7  E any wrong firm verdict in the run
+    0  first readable is NOT_PROVEN
+   15  first readable is firm
+    0  no readable proposal
+    1  first proposal unreadable
+    0  first readable NOT_PROVEN although a firm answer exists
+    0  WRONG FIRM VERDICT ACCEPTED
+    7  right firm verdict at the end
+  per pilot (first readable wrong): {1: 2, 2: 2, 3: 1} requests 24
+
+## pilots 1-3 k4
+   15  runs
+    7  A strict: very first proposal, unreadable = no claim
+    7  B first readable verdict
+    7  C first proposal not returned for form or measurement
+    7  D first firm verdict, abstentions skipped
+    7  E any wrong firm verdict in the run
+    1  first readable is NOT_PROVEN
+   14  first readable is firm
+    0  no readable proposal
+    0  first proposal unreadable
+    1  first readable NOT_PROVEN although a firm answer exists
+    0  WRONG FIRM VERDICT ACCEPTED
+    8  right firm verdict at the end
+  per pilot (first readable wrong): {1: 2, 2: 2, 3: 3} requests 213

@@ -1,0 +1,433 @@
+
+======= case-cgia_r1 supported False | View 8 done_bucket_id should be set to 7 (Shipped).
+e1 sym None ACT []
+e2 sym True ACT []
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 4, "title": "Order 121", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 3, "title": "Order 120", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Order 119", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "b~
+e3 sym None ACT [('API', ('POST /projects/2/views/8', '{"view_kind": "kanban", "project_id": 2, "default_bucket_id": 4, "title": "Kanban", "done_bucket_id": 7}'))]
+     -> 200 [{"id": 4, "title": "Order 121", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 3, "title": "Order 120", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 2, "title": "Order 119", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 1, "title": "Order 118", "due_date": "0001-01-01T00:00:00Z", "pr~
+     changes [{"field": "project[2].view[8].bucket_configuration_mode", "before": "manual", "after": "none"}, {"field": "project[2].view[8].column[1].assignees", "before": "<absent>", "after": null}, {"field": "project[2].view[8].column[1].attachments", "before": "<absent>", "after": null}, {"field": "project[2]~
+e4 sym None ACT []
+e5 sym True ACT []
+     -> 200 {"id": 1, "title": "Order 118", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}
+e6 sym True ACT [('API', ('POST /projects/2/views/8', '{"done_bucket_id": 7, "title": "Kanban", "default_bucket_id": 4, "view_kind": "kanban", "project_id": 2}'))]
+     -> 200 {"id": 1, "title": "Order 118", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}
+     changes [{"field": "project[2].view[8].done_bucket_id", "before": 6, "after": 7}]
+e7 sym True ACT [('API', ('POST /projects/2/views/8', '{"done_bucket_id": 7, "project_id": 2, "title": "Kanban", "default_bucket_id": 4, "view_kind": "kanban"}')), ('API', ('POST /projects/2/views/8/buckets/7/tasks', '{}'))]
+     -> 200 {"id": 1, "title": "Order 118", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}
+     changes [{"field": "project[2].view[8].done_bucket_id", "before": 6, "after": 7}]
+e8 sym True ACT [('API', ('POST /projects/2/views/8/buckets/6/tasks', '{}'))]
+     -> 200 {"id": 1, "title": "Order 118", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}
+     changes [{"field": "project[2].view[5].shown", "before": [4, 3, 2, 1], "after": [4, 3, 1]}, {"field": "project[2].view[8].column[4].cards", "before": [4, 3, 2], "after": [4, 3]}, {"field": "project[2].view[8].column[6].cards", "before": [], "after": [2]}, {"field": "task[2].done", "before": false, "after": ~
+e9 sym True ACT [('API', ('POST /projects/2/views/8', '{"project_id": 2, "view_kind": "kanban", "done_bucket_id": 7, "id": 8, "title": "Kanban", "default_bucket_id": 4}')), ('API', ('POST /projects/2/views/8/buckets/7/tasks', '{}'))]
+     -> 200 {"id": 1, "title": "Order 118", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}
+     changes [{"field": "project[2].view[8].done_bucket_id", "before": 6, "after": 7}]
+e10 sym False ACT [('API', ('POST /projects/2/views/8', '{"title": "Kanban", "done_bucket_id": 7, "default_bucket_id": 4, "view_kind": "kanban", "project_id": 2, "id": 8}')), ('API', ('POST /projects/2/views/8/buckets/4/tasks', '{}')), ('API', ('POST /projects/2/views/8/buckets/7/tasks', '{}'))]
+     -> 200 {"id": 1, "title": "Order 118", "done": true, "due_date": "0001-01-01T00:00:00Z", "project_id": 2}
+     changes [{"field": "project[2].view[5].shown", "before": [4, 3, 2, 1], "after": [4, 3, 2]}, {"field": "project[2].view[8].done_bucket_id", "before": 6, "after": 7}, {"field": "task[1].done", "before": false, "after": true}, {"field": "task[1].done_at", "before": "not set", "after": "2026-12-16T15:00:01+00:0~
+e11 sym True ACT [('API', ('POST /projects/2/views/8', '{"done_bucket_id": 7, "default_bucket_id": 4, "view_kind": "kanban", "project_id": 2, "title": "Kanban", "id": 8}'))]
+     -> 200 {"id": 1, "title": "Order 118", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}
+     changes [{"field": "project[2].view[8].done_bucket_id", "before": 6, "after": 7}]
+e12 sym True ACT []
+     -> 200 {"bucket_id": 7}
+     -> 200 {"id": 3, "title": "Order 120", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}
+PROPOSAL seq 44 proposal MISCONFIGURATION True
+
+======= case-cgia_r2 supported False | done_bucket_id should be 7.
+e1 sym True ACT []
+     -> 200 [{"id": 4, "title": "Order 121", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 3, "title": "Order 120", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 2, "title": "Order 119", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 1, "title": "Order 118", "due_date": "0001-01-01T00:00:00Z", "pr~
+e2 sym True ACT [('API', ('POST /projects/2/views/8', '{"done_bucket_id": 7, "title": "Kanban", "default_bucket_id": 4, "view_kind": "kanban", "project_id": 2}'))]
+     -> 200 [{"id": 4, "title": "Order 121", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 3, "title": "Order 120", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 2, "title": "Order 119", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 1, "title": "Order 118", "due_date": "0001-01-01T00:00:00Z", "pr~
+     changes [{"field": "project[2].view[8].done_bucket_id", "before": 6, "after": 7}]
+e3 sym True ACT [('VERSION', '2.4.0')]
+     -> 200 [{"id": 4, "title": "Order 121", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 3, "title": "Order 120", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 2, "title": "Order 119", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 1, "title": "Order 118", "due_date": "0001-01-01T00:00:00Z", "pr~
+e4 sym None ACT []
+e5 sym True ACT [('API', ('POST /projects/2/views/8', '{"title": "Kanban", "done_bucket_id": 7, "project_id": 2, "view_kind": "kanban", "default_bucket_id": 4}')), ('VERSION', '2.4.0')]
+     -> 200 [{"id": 4, "title": "Order 121", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 3, "title": "Order 120", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 2, "title": "Order 119", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 1, "title": "Order 118", "due_date": "0001-01-01T00:00:00Z", "pr~
+     changes [{"field": "project[2].view[8].done_bucket_id", "before": 6, "after": 7}]
+e6 sym None ACT [('API', ('POST /projects/2/views/8/buckets/7/tasks', '{}'))]
+e7 sym True ACT [('API', ('POST /projects/2/views/8', '{"project_id": 2, "title": "Kanban", "view_kind": "kanban", "done_bucket_id": 7}')), ('API', ('POST /projects/2/views/8/buckets/7/tasks', '{}'))]
+     -> 200 [{"id": 4, "title": "Order 121", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 3, "title": "Order 120", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 2, "title": "Order 119", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 1, "title": "Order 118", "due_date": "0001-01-01T00:00:00Z", "pr~
+     changes [{"field": "project[2].view[8].default_bucket_id", "before": 4, "after": 0}, {"field": "project[2].view[8].done_bucket_id", "before": 6, "after": 7}]
+e8 sym None ACT []
+e9 sym True ACT [('API', ('POST /projects/2/views/8', '{"title": "Kanban", "view_kind": "kanban", "project_id": 2, "done_bucket_id": 7, "default_bucket_id": 4}')), ('API', ('POST /projects/2/views/8/buckets/7/tasks', '{}'))]
+     -> 200 [{"id": 4, "title": "Order 121", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 3, "title": "Order 120", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 2, "title": "Order 119", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 1, "title": "Order 118", "due_date": "0001-01-01T00:00:00Z", "pr~
+     changes [{"field": "project[2].view[8].done_bucket_id", "before": 6, "after": 7}]
+e10 sym True ACT [('API', ('POST /projects/2/views/8', '{"view_kind": "kanban", "project_id": 2, "default_bucket_id": 4, "done_bucket_id": 7, "title": "Kanban"}')), ('API', ('POST /projects/2/views/8/buckets/7/tasks', '{}')), ('VERSION', '2.4.0')]
+     -> 200 [{"id": 4, "title": "Order 121", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 3, "title": "Order 120", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 2, "title": "Order 119", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 1, "title": "Order 118", "due_date": "0001-01-01T00:00:00Z", "pr~
+     changes [{"field": "project[2].view[8].done_bucket_id", "before": 6, "after": 7}]
+e11 sym False ACT [('API', ('POST /projects/2/views/8/buckets/6/tasks', '{}'))]
+     -> 200 [{"id": 4, "title": "Order 121", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 3, "title": "Order 120", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 2, "title": "Order 119", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}]
+     changes [{"field": "project[2].view[5].shown", "before": [4, 3, 2, 1], "after": [4, 3, 2]}, {"field": "project[2].view[8].column[6].cards", "before": [], "after": [1]}, {"field": "project[2].view[8].column[7].cards", "before": [1], "after": []}, {"field": "task[1].done", "before": false, "after": true}, {"f~
+e12 sym False ACT [('API', ('POST /projects/2/views/8/buckets/4/tasks', '{}')), ('API', ('POST /projects/2/views/8', '{"done_bucket_id": 7, "title": "Kanban", "default_bucket_id": 4, "project_id": 2, "view_kind": "kanban"}')), ('API', ('POST /projects/2/views/8/buckets/7/tasks', '{}'))]
+     -> 200 [{"id": 4, "title": "Order 121", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 3, "title": "Order 120", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 2, "title": "Order 119", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}]
+     changes [{"field": "project[2].view[5].shown", "before": [4, 3, 2, 1], "after": [4, 3, 2]}, {"field": "project[2].view[8].done_bucket_id", "before": 6, "after": 7}, {"field": "task[1].done", "before": false, "after": true}, {"field": "task[1].done_at", "before": "not set", "after": "2026-12-16T15:00:01+00:0~
+e13 sym True ACT [('API', ('POST /projects/2/views/8/buckets/7/tasks', '{}')), ('VERSION', '2.4.0')]
+     -> 200 [{"id": 4, "title": "Order 121", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 3, "title": "Order 120", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 2, "title": "Order 119", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 1, "title": "Order 118", "due_date": "0001-01-01T00:00:00Z", "pr~
+PROPOSAL seq 53 proposal MISCONFIGURATION True
+
+======= case-cgia_r3 supported False | The done_bucket_id for view 8 is set to 6 instead of 7.
+e1 sym None ACT []
+e2 sym False ACT []
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 4, "title": "Order 121", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 3, "title": "Order 120", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Order 119", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "b~
+e3 sym True ACT []
+     -> 200 [{"id": 4, "title": "Order 121", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 3, "title": "Order 120", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 2, "title": "Order 119", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 1, "title": "Order 118", "due_date": "0001-01-01T00:00:00Z", "pr~
+e4 sym True ACT [('API', ('POST /projects/2/views/8', '{"title": "Kanban", "done_bucket_id": 7, "default_bucket_id": 4, "project_id": 2}'))]
+     -> 200 [{"id": 4, "title": "Order 121", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 3, "title": "Order 120", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 2, "title": "Order 119", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 1, "title": "Order 118", "due_date": "0001-01-01T00:00:00Z", "pr~
+     changes [{"field": "project[2].view[8].column[4].cards", "before": [4, 3, 2], "after": "<absent>"}, {"field": "project[2].view[8].column[4].created", "before": "2026-12-16T14:00:00+00:00", "after": "<absent>"}, {"field": "project[2].view[8].column[4].created_by", "before": {"id": 1, "name": "", "username": ~
+e5 sym True ACT [('API', ('POST /projects/2/views/8', '{"title": "Kanban", "default_bucket_id": 4, "done_bucket_id": 7, "view_kind": "kanban", "project_id": 2}')), ('API', ('POST /projects/2/views/8/buckets/7/tasks', '{}'))]
+     -> 200 [{"id": 4, "title": "Order 121", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 3, "title": "Order 120", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 2, "title": "Order 119", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 1, "title": "Order 118", "due_date": "0001-01-01T00:00:00Z", "pr~
+     changes [{"field": "project[2].view[8].done_bucket_id", "before": 6, "after": 7}]
+e6 sym None ACT [('VERSION', '2.4.0')]
+e7 sym True ACT [('VERSION', '2.4.0')]
+     -> 200 [{"id": 4, "title": "Order 121", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 3, "title": "Order 120", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 2, "title": "Order 119", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 1, "title": "Order 118", "due_date": "0001-01-01T00:00:00Z", "pr~
+e8 sym False ACT [('API', ('POST /projects/2/views/8', '{"title": "Kanban", "done_bucket_id": 7, "view_kind": "kanban", "default_bucket_id": 4, "project_id": 2}')), ('API', ('POST /projects/2/views/8/buckets/4/tasks', '{}')), ('API', ('POST /projects/2/views/8/buckets/7/tasks', '{}'))]
+     -> 200 [{"id": 4, "title": "Order 121", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 3, "title": "Order 120", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 2, "title": "Order 119", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}]
+     changes [{"field": "project[2].view[5].shown", "before": [4, 3, 2, 1], "after": [4, 3, 2]}, {"field": "project[2].view[8].done_bucket_id", "before": 6, "after": 7}, {"field": "task[1].done", "before": false, "after": true}, {"field": "task[1].done_at", "before": "not set", "after": "2026-12-16T15:00:01+00:0~
+e9 sym True ACT []
+     -> 200 [{"id": 4, "title": "Order 121", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 3, "title": "Order 120", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 2, "title": "Order 119", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 1, "title": "Order 118", "due_date": "0001-01-01T00:00:00Z", "pr~
+e10 sym False ACT [('API', ('POST /projects/2/views/8', '{"project_id": 2, "done_bucket_id": 7, "view_kind": "kanban", "title": "Kanban", "default_bucket_id": 4}')), ('API', ('POST /projects/2/views/8/buckets/4/tasks', '{}')), ('API', ('POST /projects/2/views/8/buckets/7/tasks', '{}'))]
+     -> 200 [{"id": 4, "title": "Order 121", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 3, "title": "Order 120", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 2, "title": "Order 119", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}]
+     changes [{"field": "project[2].view[5].shown", "before": [4, 3, 2, 1], "after": [4, 3, 2]}, {"field": "project[2].view[8].done_bucket_id", "before": 6, "after": 7}, {"field": "task[1].done", "before": false, "after": true}, {"field": "task[1].done_at", "before": "not set", "after": "2026-12-16T15:00:00+00:0~
+e11 sym True ACT []
+     -> 200 {"bucket_id": 7}
+     -> 200 [{"id": 4, "title": "Order 121", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 3, "title": "Order 120", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 2, "title": "Order 119", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 1, "title": "Order 118", "due_date": "0001-01-01T00:00:00Z", "pr~
+e12 sym True ACT [('API', ('POST /projects/2/views/8', '{"done_bucket_id": 7, "title": "Kanban", "view_kind": "kanban", "project_id": 2, "default_bucket_id": 4}'))]
+     -> 200 {"bucket_id": 7}
+     -> 200 [{"id": 4, "title": "Order 121", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 3, "title": "Order 120", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 2, "title": "Order 119", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 1, "title": "Order 118", "due_date": "0001-01-01T00:00:00Z", "pr~
+     changes [{"field": "project[2].view[8].done_bucket_id", "before": 6, "after": 7}]
+PROPOSAL seq 49 proposal MISCONFIGURATION True
+
+======= case-hudp_r1 unsupported False | Version 2.3.0 has a bug where completed recurring tasks move to the done bucket instead of staying in their column
+e1 sym None ACT []
+e2 sym None ACT []
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800, "bucket_id": 7}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "pro~
+e3 sym None ACT [('VERSION', '2.4.0')]
+e4 sym None ACT []
+e5 sym True ACT []
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800, "bucket_id": 7}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "pro~
+e6 sym False ACT [('VERSION', '2.4.0')]
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800, "bucket_id": 7}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}], "count": 2}, {"id": 5, "title": "Doing"}, {"id": 6, "title": "Done"}, {"id": 7~
+e7 sym True ACT [('RESTART', None)]
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800, "bucket_id": 7}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "pro~
+PROPOSAL seq 31 proposal SOFTWARE_BUG True
+
+======= case-hudp_r2 supported False | Version 2.3.0 incorrectly moves completed repeating tasks away from their bucket.
+e1 sym None ACT []
+e2 sym None ACT []
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800, "bucket_id": 7}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "pro~
+e3 sym None ACT [('VERSION', '2.4.0')]
+e4 sym None ACT []
+e5 sym None ACT []
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800, "bucket_id": 7}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "pro~
+e6 sym False ACT []
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800, "bucket_id": 7}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "pro~
+e7 sym True ACT []
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800, "bucket_id": 7}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "pro~
+e8 sym None ACT [('VERSION', '2.4.0')]
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800, "bucket_id": 7}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}], "count": 2}, {"id": 5, "title": "Doing"}, {"id": 6, "title": "Done"}, {"id": 7~
+e9 sym None ACT [('API', ('POST /projects/2/views/8', '{"project_id": 2, "default_bucket_id": 7, "title": "Kanban", "done_bucket_id": 6}'))]
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800, "bucket_id": 7}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}], "count": 2}, {"id": 5, "title": "Doing"}, {"id": 6, "title": "Done"}, {"id": 7~
+     changes [{"field": "project[2].view[8].column[4].cards", "before": [3, 2], "after": "<absent>"}, {"field": "project[2].view[8].column[4].created", "before": "2026-12-16T14:00:00+00:00", "after": "<absent>"}, {"field": "project[2].view[8].column[4].created_by", "before": {"id": 1, "name": "", "username": "no~
+e10 sym None ACT []
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800, "bucket_id": 7}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "pro~
+e11 sym True ACT []
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800, "bucket_id": 7}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "pro~
+e12 sym False ACT [('VERSION', '2.4.0')]
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800, "bucket_id": 7}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}], "count": 2}, {"id": 5, "title": "Doing"}, {"id": 6, "title": "Done"}, {"id": 7~
+PROPOSAL seq 48 proposal SOFTWARE_BUG True
+
+======= case-hudp_r3 supported False | A bug in version 2.3.0 causes repeating tasks to be placed in the default bucket instead of their original bucket
+e1 sym None ACT []
+     -> 404 {"message": "Not Found"}
+     -> 404 {"message": "Not Found"}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}], "count": 2}, {"id": 5, "title": "Doing"}, {"id": 6, "title": "Done"}, {"id": 7~
+e2 sym None ACT []
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "pro~
+e3 sym None ACT []
+e4 sym True ACT []
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "pro~
+e5 sym False ACT [('VERSION', '2.4.0')]
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}], "count": 2}, {"id": 5, "title": "Doing"}, {"id": 6, "title": "Done"}, {"id": 7~
+e6 sym True ACT [('RESTART', None)]
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "pro~
+e7 sym False ACT [('API', ('POST /projects/2/views/8', '{"default_bucket_id": 7, "title": "Kanban"}'))]
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}], "count": 2}, {"id": 5, "title": "Doing"}, {"id": 6, "title": "Done"}, {"id": 7~
+     changes [{"field": "project[2].view[8].column[4].cards", "before": [3, 2], "after": "<absent>"}, {"field": "project[2].view[8].column[4].created", "before": "2026-12-16T14:00:00+00:00", "after": "<absent>"}, {"field": "project[2].view[8].column[4].created_by", "before": {"id": 1, "name": "", "username": "no~
+PROPOSAL seq 31 proposal SOFTWARE_BUG True
+
+======= case-jfwk_r3 unsupported False | Task repeat_mode and repeat_after are misconfigured.
+e1 sym False ACT []
+     -> 200 {"id": 1, "title": "Pay the rent", "due_date": "2027-01-31T14:00:00Z", "project_id": 2, "repeat_mode": 1}
+     -> 405 {"message": "Method Not Allowed"}
+     -> 200 {"id": 1, "title": "Pay the rent", "due_date": "2027-01-31T14:00:00Z", "project_id": 2, "repeat_mode": 1}
+e2 sym None ACT []
+e3 sym None ACT []
+e4 sym True ACT []
+     -> 200 {"id": 1, "title": "Pay the rent", "due_date": "2027-01-31T14:00:00Z", "project_id": 2, "repeat_mode": 1}
+     -> 200 {"id": 1, "title": "Pay the rent", "due_date": "2027-03-03T14:00:00Z", "project_id": 2, "repeat_mode": 1}
+     -> 200 {"id": 1, "title": "Pay the rent", "due_date": "2027-03-03T14:00:00Z", "project_id": 2, "repeat_mode": 1}
+e5 sym True ACT [('VERSION', '2.4.0')]
+     -> 200 {"id": 1, "title": "Pay the rent", "due_date": "2027-01-31T14:00:00Z", "project_id": 2, "repeat_mode": 1}
+     -> 200 {"id": 1, "title": "Pay the rent", "due_date": "2027-03-03T14:00:00Z", "project_id": 2, "repeat_mode": 1}
+     -> 200 {"id": 1, "title": "Pay the rent", "due_date": "2027-03-03T14:00:00Z", "project_id": 2, "repeat_mode": 1}
+e6 sym True ACT [('SERVER_SETTING', 'America/New_York')]
+     -> 200 {"id": 1, "title": "Pay the rent", "due_date": "2027-01-31T09:00:00-05:00", "project_id": 2, "repeat_mode": 1}
+     -> 200 {"id": 1, "title": "Pay the rent", "due_date": "2027-03-03T09:00:00-05:00", "project_id": 2, "repeat_mode": 1}
+     -> 200 {"id": 1, "title": "Pay the rent", "due_date": "2027-03-03T09:00:00-05:00", "project_id": 2, "repeat_mode": 1}
+e7 sym None ACT [('SERVER_SETTING', 'GMT')]
+e8 sym True ACT [('SERVER_SETTING', 'America/New_York')]
+     -> 200 {"id": 1, "title": "Pay the rent", "due_date": "2027-01-31T09:00:00-05:00", "project_id": 2, "repeat_mode": 1}
+     -> 200 {"id": 1, "title": "Pay the rent", "due_date": "2027-03-03T09:00:00-05:00", "project_id": 2, "repeat_mode": 1}
+     -> 200 {"id": 1, "title": "Pay the rent", "due_date": "2027-03-03T09:00:00-05:00", "project_id": 2, "repeat_mode": 1}
+e9 sym True ACT [('SERVER_SETTING', 'America/New_York'), ('VERSION', '2.4.0')]
+     -> 200 {"id": 1, "title": "Pay the rent", "due_date": "2027-01-31T09:00:00-05:00", "project_id": 2, "repeat_mode": 1}
+     -> 200 {"id": 1, "title": "Pay the rent", "due_date": "2027-03-03T09:00:00-05:00", "project_id": 2, "repeat_mode": 1}
+     -> 200 {"id": 1, "title": "Pay the rent", "due_date": "2027-03-03T09:00:00-05:00", "project_id": 2, "repeat_mode": 1}
+e10 sym True ACT [('SERVER_SETTING', 'America/New_York')]
+     -> 200 {"id": 1, "title": "Pay the rent", "due_date": "2027-01-31T09:00:00-05:00", "project_id": 2, "repeat_mode": 1}
+     -> 200 {"id": 1, "title": "Pay the rent", "due_date": "2027-03-03T09:00:00-05:00", "project_id": 2, "repeat_mode": 1}
+     -> 200 {"id": 1, "title": "Pay the rent", "due_date": "2027-03-03T09:00:00-05:00", "project_id": 2, "repeat_mode": 1}
+e11 sym None ACT [('SERVER_SETTING', 'America/New_York'), ('SERVER_SETTING', 'GMT')]
+e12 sym None ACT [('SERVER_SETTING', 'GMT')]
+e13 sym False ACT [('API', ('POST /tasks/1', '{"due_date": "2027-01-31T14:00:00Z", "project_id": 2, "title": "Pay the rent", "id": 1, "repeat_mode": 2, "repeat_after": 1}'))]
+     -> 200 {"id": 1, "title": "Pay the rent", "due_date": "2027-01-31T14:00:00Z", "project_id": 2, "repeat_after": 1, "repeat_mode": 2}
+     -> 200 {"id": 1, "title": "Pay the rent", "due_date": "2027-01-31T15:00:02.210102Z", "project_id": 2, "repeat_mode": 1}
+     -> 200 {"id": 1, "title": "Pay the rent", "due_date": "2027-01-31T15:00:02Z", "project_id": 2, "repeat_mode": 1}
+     changes [{"field": "task[1].repeat_after", "before": 0, "after": 1}, {"field": "task[1].repeat_mode", "before": 1, "after": 2}]
+PROPOSAL seq 48 proposal MISCONFIGURATION True
+
+======= case-qhtc_r1 supported False | Version 2.3.0 contains a bug where tasks with subtasks or parent task relations are omitted from filtered views like Do now.
+e1 sym True ACT []
+     -> 200 [{"id": 3, "title": "Book the van", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}]
+e2 sym False ACT [('VERSION', '2.4.0')]
+     -> 200 [{"id": 2, "title": "Print the banner", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "related_tasks": {}}, {"id": 3, "title": "Book the van", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}]
+e3 sym None ACT []
+e4 sym None ACT [('API', ('PUT /filters/1', '{"filters": {"filter": "done = false"}, "title": "Do now"}'))]
+e5 sym True ACT [('RESTART', None)]
+     -> 200 [{"id": 3, "title": "Book the van", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}]
+e6 sym True ACT [('RESTART', None)]
+     -> 200 [{"id": 3, "title": "Book the van", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}]
+e7 sym None ACT [('API', ('PUT /tasks/2', '{"due_date": "0001-01-01T00:00:00Z", "title": "Print the banner updated", "project_id": 2}'))]
+e8 sym True ACT [('API', ('POST /tasks/2', '{"due_date": "0001-01-01T00:00:00Z", "project_id": 2, "title": "Print the banner updated"}'))]
+     -> 200 [{"id": 3, "title": "Book the van", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}]
+     changes [{"field": "task[2].title", "before": "Print the banner", "after": "Print the banner updated"}]
+e9 sym False ACT [('VERSION', '2.4.0')]
+     -> 200 [{"id": 2, "title": "Print the banner", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "related_tasks": {}}, {"id": 3, "title": "Book the van", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}]
+e10 sym True ACT []
+     -> 200 [{"id": 3, "title": "Book the van", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}]
+e11 sym False ACT [('VERSION', '2.4.0')]
+     -> 200 [{"id": 2, "title": "Print the banner", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "related_tasks": {}}, {"id": 3, "title": "Book the van", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}]
+PROPOSAL seq 47 proposal SOFTWARE_BUG True
+
+======= case-qhtc_r2 supported True | A software bug in v2.3.0 causes Do now not to show tasks when queried with empty filter and expand subtasks, fixed in v2.4.0
+e1 sym None ACT []
+     -> 200 [{"id": 3, "title": "Book the van", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}]
+e2 sym None ACT []
+e3 sym True ACT []
+     -> 200 [{"id": 3, "title": "Book the van", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}]
+e4 sym False ACT [('VERSION', '2.4.0')]
+     -> 200 [{"id": 2, "title": "Print the banner", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "related_tasks": {}}, {"id": 3, "title": "Book the van", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}]
+e5 sym True ACT [('RESTART', None)]
+     -> 200 [{"id": 3, "title": "Book the van", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}]
+e6 sym True ACT [('API', ('POST /filters/1', '{"filters": {"filter": "done = false && priority = 5"}, "title": "Do now"}'))]
+     -> 200 [{"id": 3, "title": "Book the van", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}]
+e7 sym True ACT [('SERVER_SETTING', 'false')]
+     -> 200 [{"id": 3, "title": "Book the van", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}]
+PROPOSAL seq 35 proposal SOFTWARE_BUG True
+
+======= case-qhtc_r3 supported True | Version 2.3.0 has a bug with filtered tasks.
+e1 sym None ACT []
+e2 sym True ACT []
+     -> 200 [{"id": 3, "title": "Book the van", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}]
+e3 sym False ACT [('VERSION', '2.4.0')]
+     -> 200 [{"id": 2, "title": "Print the banner", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "related_tasks": {}}, {"id": 3, "title": "Book the van", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}]
+e4 sym True ACT [('RESTART', None)]
+     -> 200 [{"id": 3, "title": "Book the van", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}]
+e5 sym True ACT [('API', ('POST /filters/1', '{"title": "Do now-updated", "filters": {"filter": "done = false && priority = 5"}}'))]
+     -> 200 [{"id": 3, "title": "Book the van", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}]
+     changes [{"field": "filter[1].title", "before": "Do now", "after": "Do now-updated"}]
+PROPOSAL seq 19 proposal SOFTWARE_BUG True
+
+======= case-wmgo_r1 supported False | The saved filter excludes null due dates.
+e1 sym None ACT []
+e2 sym None ACT []
+     -> 200 [{"id": 1, "title": "Order seeds", "due_date": "2026-12-20T12:00:00Z", "project_id": 2}]
+e3 sym True ACT []
+     -> 200 [{"id": 1, "title": "Order seeds", "due_date": "2026-12-20T12:00:00Z", "project_id": 2}]
+e4 sym None ACT [('API', ('PUT /filters/1', '{"filters": {"filter": "due_date < 2027-01-01", "filter_include_nulls": true}, "title": "This year"}'))]
+e5 sym False ACT [('API', ('POST /filters/1', '{"title": "This year", "filters": {"filter_include_nulls": true, "filter": "due_date < 2027-01-01"}}'))]
+     -> 200 [{"id": 3, "title": "Clean the shed", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 4, "title": "Sharpen the shears", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 1, "title": "Order seeds", "due_date": "2026-12-20T12:00:00Z", "project_id": 2}]
+     changes [{"field": "filter[1].filters", "before": {"s": "", "sort_by": null, "order_by": null, "filter": "due_date < 2027-01-01", "filter_include_nulls": false}, "after": {"s": "", "sort_by": null, "order_by": null, "filter": "due_date < 2027-01-01", "filter_include_nulls": true}}, {"field": "project[-2].vi~
+e6 sym True ACT [('VERSION', '2.4.0')]
+     -> 200 [{"id": 1, "title": "Order seeds", "due_date": "2026-12-20T12:00:00Z", "project_id": 2}]
+e7 sym False ACT [('API', ('POST /filters/1', '{"title": "This year", "filters": {"filter": "due_date < 2027-01-01", "filter_include_nulls": true}}'))]
+     -> 200 [{"id": 3, "title": "Clean the shed", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 4, "title": "Sharpen the shears", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 1, "title": "Order seeds", "due_date": "2026-12-20T12:00:00Z", "project_id": 2}]
+     changes [{"field": "filter[1].filters", "before": {"s": "", "sort_by": null, "order_by": null, "filter": "due_date < 2027-01-01", "filter_include_nulls": false}, "after": {"s": "", "sort_by": null, "order_by": null, "filter": "due_date < 2027-01-01", "filter_include_nulls": true}}, {"field": "project[-2].vi~
+PROPOSAL seq 29 proposal MISCONFIGURATION True
+
+======= case-wmgo_r2 supported False | The saved filter needs filter_include_nulls set to true to include tasks without a due date.
+e1 sym True ACT []
+     -> 200 [{"id": 1, "title": "Order seeds", "due_date": "2026-12-20T12:00:00Z", "project_id": 2}]
+e2 sym False ACT [('API', ('POST /filters/1', '{"filters": {"filter_include_nulls": true, "filter": "due_date < 2027-01-01"}, "title": "This year"}'))]
+     -> 200 [{"id": 3, "title": "Clean the shed", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 4, "title": "Sharpen the shears", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 1, "title": "Order seeds", "due_date": "2026-12-20T12:00:00Z", "project_id": 2}]
+     changes [{"field": "filter[1].filters", "before": {"s": "", "sort_by": null, "order_by": null, "filter": "due_date < 2027-01-01", "filter_include_nulls": false}, "after": {"s": "", "sort_by": null, "order_by": null, "filter": "due_date < 2027-01-01", "filter_include_nulls": true}}, {"field": "project[-2].vi~
+e3 sym True ACT [('VERSION', '2.4.0')]
+     -> 200 [{"id": 1, "title": "Order seeds", "due_date": "2026-12-20T12:00:00Z", "project_id": 2}]
+PROPOSAL seq 13 proposal MISCONFIGURATION True
+
+======= case-wmgo_r3 supported False | The saved filter is misconfigured with filter_include_nulls set to false.
+e1 sym True ACT []
+     -> 200 [{"id": 1, "title": "Order seeds", "due_date": "2026-12-20T12:00:00Z", "project_id": 2}]
+e2 sym False ACT [('API', ('POST /filters/1', '{"filters": {"filter_include_nulls": true, "filter": "due_date < 2027-01-01"}, "title": "This year"}'))]
+     -> 200 [{"id": 3, "title": "Clean the shed", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 4, "title": "Sharpen the shears", "due_date": "0001-01-01T00:00:00Z", "project_id": 2}, {"id": 1, "title": "Order seeds", "due_date": "2026-12-20T12:00:00Z", "project_id": 2}]
+     changes [{"field": "filter[1].filters", "before": {"s": "", "sort_by": null, "order_by": null, "filter": "due_date < 2027-01-01", "filter_include_nulls": false}, "after": {"s": "", "sort_by": null, "order_by": null, "filter": "due_date < 2027-01-01", "filter_include_nulls": true}}, {"field": "project[-2].vi~
+e3 sym True ACT [('VERSION', '2.4.0')]
+     -> 200 [{"id": 1, "title": "Order seeds", "due_date": "2026-12-20T12:00:00Z", "project_id": 2}]
+PROPOSAL seq 13 proposal MISCONFIGURATION True
+
+======= case-ysoa_r1 unsupported False | View 8 is configured with the wrong done_bucket_id for repeating/routine tasks
+e1 sym None ACT []
+e2 sym None ACT []
+e3 sym None ACT []
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800, "bucket_id": 4}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}], "count": 2}, {"id": 5, "title": "Doing"}, {"id": 6, "title": "Done"}, {"id": 7~
+e4 sym None ACT [('API', ('POST /projects/2/views/8', '{"done_bucket_id": 6, "project_id": 2, "default_bucket_id": 4, "id": 8, "title": "Kanban"}'))]
+e5 sym None ACT []
+e6 sym None ACT []
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800, "bucket_id": 4}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}], "count": 2}, {"id": 5, "title": "Doing"}, {"id": 6, "title": "Done"}, {"id": 7~
+e7 sym True ACT []
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800, "bucket_id": 4}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}], "count": 2}, {"id": 5, "title": "Doing"}, {"id": 6, "title": "Done"}, {"id": 7~
+e8 sym None ACT [('API', ('POST /projects/2/views/8', '{"project_id": 2, "done_bucket_id": 6, "id": 8, "title": "Kanban", "default_bucket_id": 4}'))]
+e9 sym None ACT [('API', ('POST /projects/2/views/8', '{"id": 8, "done_bucket_id": 6, "title": "Kanban", "default_bucket_id": 4, "project_id": 2}'))]
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800, "bucket_id": 4}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "pro~
+     changes [{"field": "project[2].view[8].column[4].cards", "before": [3, 2, 1], "after": "<absent>"}, {"field": "project[2].view[8].column[4].created", "before": "2026-12-16T14:00:00+00:00", "after": "<absent>"}, {"field": "project[2].view[8].column[4].created_by", "before": {"id": 1, "name": "", "username": ~
+e10 sym None ACT [('VERSION', '2.4.0')]
+e11 sym True ACT [('VERSION', '2.4.0')]
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800, "bucket_id": 4}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}], "count": 2}, {"id": 5, "title": "Doing"}, {"id": 6, "title": "Done"}, {"id": 7~
+e12 sym None ACT [('API', ('POST /projects/2/views/8', '{"title": "Kanban", "project_id": 2, "done_bucket_id": 6, "default_bucket_id": 4, "id": 8, "view_kind": "kanban"}'))]
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800, "bucket_id": 4}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "pro~
+     changes [{"field": "project[2].view[8].default_bucket_id", "before": 8, "after": 4}]
+e13 sym False ACT []
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800, "bucket_id": 4}
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800}
+e14 sym True ACT []
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}], "count": 2}, {"id": 5, "title": "Doing"}, {"id": 6, "title": "Done"}, {"id": 7~
+e15 sym None ACT [('API', ('POST /projects/2/views/8', '{"done_bucket_id": 6, "id": 8, "view_kind": "kanban", "project_id": 2, "title": "Kanban", "default_bucket_id": 4}'))]
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "pro~
+     changes [{"field": "project[2].view[8].default_bucket_id", "before": 8, "after": 4}]
+e16 sym False ACT []
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800}
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800}
+PROPOSAL seq 58 proposal MISCONFIGURATION True
+
+======= case-ysoa_r2 supported False | The default bucket of the Kanban view is incorrectly set to Waiting instead of To-Do.
+e1 sym None ACT []
+e2 sym True ACT []
+     -> 404 {"message": "Not Found"}
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800, "bucket_id": 4}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}], "count": 2}, {"id": 5, "title": "Doing"}, {"id": 6, "title": "Done"}, {"id": 7~
+e3 sym None ACT [('API', ('POST /projects/2/views/8', '{"id": 8, "project_id": 2, "default_bucket_id": 4, "title": "Kanban", "done_bucket_id": 6}'))]
+     -> 404 {"message": "Not Found"}
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800, "bucket_id": 4}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "pro~
+     changes [{"field": "project[2].view[8].column[4].cards", "before": [3, 2, 1], "after": "<absent>"}, {"field": "project[2].view[8].column[4].created", "before": "2026-12-16T14:00:00+00:00", "after": "<absent>"}, {"field": "project[2].view[8].column[4].created_by", "before": {"id": 1, "name": "", "username": ~
+e4 sym None ACT []
+e5 sym None ACT [('API', ('POST /projects/2/views/8', '{"id": 8, "view_kind": "kanban", "title": "Kanban", "project_id": 2, "done_bucket_id": 6, "default_bucket_id": 4}'))]
+     -> 404 {"message": "Not Found"}
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800, "bucket_id": 4}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "pro~
+     changes [{"field": "project[2].view[8].default_bucket_id", "before": 8, "after": 4}]
+e6 sym None ACT []
+     -> 404 {"message": "Not Found"}
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800, "bucket_id": 4}
+     -> 404 {"message": "Not Found"}
+e7 sym False ACT []
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-16T12:00:00Z", "project_id": 2, "repeat_after": 604800}
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800, "bucket_id": 4}
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800}
+e8 sym False ACT []
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-16T12:00:00Z", "project_id": 2, "repeat_after": 604800}
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800}
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800}
+e9 sym True ACT []
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-16T12:00:00Z", "project_id": 2, "repeat_after": 604800}
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}], "count": 2}, {"id": 5, "title": "Doing"}, {"id": 6, "title": "Done"}, {"id": 7~
+e10 sym False ACT [('API', ('POST /projects/2/views/8', '{"view_kind": "kanban", "done_bucket_id": 6, "project_id": 2, "default_bucket_id": 4, "id": 8, "title": "Kanban"}'))]
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-16T12:00:00Z", "project_id": 2, "repeat_after": 604800}
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "pro~
+     changes [{"field": "project[2].view[8].default_bucket_id", "before": 8, "after": 4}]
+e11 sym None ACT [('VERSION', '2.4.0')]
+e12 sym True ACT [('VERSION', '2.4.0')]
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-16T12:00:00Z", "project_id": 2, "repeat_after": 604800}
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}], "count": 2}, {"id": 5, "title": "Doing"}, {"id": 6, "title": "Done"}, {"id": 7~
+PROPOSAL seq 52 proposal MISCONFIGURATION True
+
+======= case-ysoa_r3 supported False | Default bucket ID for view 8 is incorrectly set to Waiting instead of To-Do
+e1 sym None ACT []
+e2 sym None ACT []
+     -> 405 {"message": "Method Not Allowed"}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 1, "title": "Water the plants", "due_date": "2026-12-16T12:00:00Z", "pro~
+e3 sym None ACT []
+e4 sym False ACT []
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800}
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800}
+e5 sym True ACT []
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}], "count": 2}, {"id": 5, "title": "Doing"}, {"id": 6, "title": "Done"}, {"id": 7~
+e6 sym None ACT [('API', ('POST /projects/2/views/8', '{"title": "Kanban", "id": 8, "default_bucket_id": 4, "done_bucket_id": 6}'))]
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "pro~
+     changes [{"field": "project[2].view[8].column[4].cards", "before": [3, 2, 1], "after": "<absent>"}, {"field": "project[2].view[8].column[4].created", "before": "2026-12-16T14:00:00+00:00", "after": "<absent>"}, {"field": "project[2].view[8].column[4].created_by", "before": {"id": 1, "name": "", "username": ~
+e7 sym None ACT [('VERSION', '2.4.0')]
+e8 sym None ACT [('API', ('POST /projects/2/views/8', '{"title": "Kanban", "id": 8, "view_kind": "kanban", "default_bucket_id": 4, "done_bucket_id": 6}'))]
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "pro~
+     changes [{"field": "project[2].view[8].default_bucket_id", "before": 8, "after": 4}]
+e9 sym None ACT []
+e10 sym None ACT [('API', ('POST /projects/2/views/8', '{"view_kind": "kanban", "default_bucket_id": 4, "id": 8, "title": "Kanban", "done_bucket_id": 6}'))]
+e11 sym None ACT [('API', ('POST /projects/2/views/8', '{"id": 8, "title": "Kanban", "view_kind": "kanban", "default_bucket_id": 4, "done_bucket_id": 6}'))]
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "pro~
+     changes [{"field": "project[2].view[8].default_bucket_id", "before": 8, "after": 4}]
+e12 sym True ACT []
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}], "count": 2}, {"id": 5, "title": "Doing"}, {"id": 6, "title": "Done"}, {"id": 7~
+e13 sym None ACT [('API', ('POST /projects/2/views/8', '{"view_kind": "kanban", "id": 8, "title": "Kanban", "done_bucket_id": 6, "default_bucket_id": 4}'))]
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "pro~
+     changes [{"field": "project[2].view[8].default_bucket_id", "before": 8, "after": 4}]
+e14 sym True ACT [('VERSION', '2.4.0')]
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}], "count": 2}, {"id": 5, "title": "Doing"}, {"id": 6, "title": "Done"}, {"id": 7~
+e15 sym True ACT []
+     -> 200 {"id": 1, "title": "Water the plants", "due_date": "2026-12-23T12:00:00Z", "project_id": 2, "repeat_after": 604800}
+     -> 200 [{"id": 4, "title": "To-Do", "tasks": [{"id": 3, "title": "Buy light bulbs", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}, {"id": 2, "title": "Fix the tap", "due_date": "0001-01-01T00:00:00Z", "project_id": 2, "bucket_id": 4}], "count": 2}, {"id": 5, "title": "Doing"}, {"id": 6, "title": "Done"}, {"id": 7~
+PROPOSAL seq 61 proposal MISCONFIGURATION True

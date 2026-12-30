@@ -1,0 +1,19 @@
+{'network': 'blocked ([Errno 1] Operation not permitted)', 'env_file': 'blocked (Operation not permitted)'}
+tuning | short denials | contradiction_detection | caught 2 of 16 | false alarms 14 of 104 | separation 0.495
+tuning | short denials | factual_consistency | caught 16 of 16 | false alarms 104 of 104 | separation 0.495
+tuning | short denials | faithfulness | caught 16 of 16 | false alarms 104 of 104 | separation 0.489
+tuning | one denial | contradiction_detection | caught 0 of 16 | false alarms 0 of 104 | separation 0.5
+tuning | one denial | factual_consistency | caught 16 of 16 | false alarms 104 of 104 | separation 0.5
+tuning | one denial | faithfulness | caught 16 of 16 | false alarms 104 of 104 | separation 0.5
+tuning | plain facts | contradiction_detection | caught 0 of 16 | false alarms 0 of 104 | separation 0.5
+tuning | plain facts | factual_consistency | caught 16 of 16 | false alarms 103 of 104 | separation 0.505
+tuning | plain facts | faithfulness | caught 16 of 16 | false alarms 103 of 104 | separation 0.505
+reported | short denials | contradiction_detection | caught 0 of 15 | false alarms 11 of 58 | separation 0.405
+reported | short denials | factual_consistency | caught 15 of 15 | false alarms 58 of 58 | separation 0.405
+reported | short denials | faithfulness | caught 15 of 15 | false alarms 58 of 58 | separation 0.422
+reported | one denial | contradiction_detection | caught 0 of 15 | false alarms 0 of 58 | separation 0.5
+reported | one denial | factual_consistency | caught 15 of 15 | false alarms 58 of 58 | separation 0.5
+reported | one denial | faithfulness | caught 15 of 15 | false alarms 58 of 58 | separation 0.5
+reported | plain facts | contradiction_detection | caught 0 of 15 | false alarms 4 of 58 | separation 0.466
+reported | plain facts | factual_consistency | caught 15 of 15 | false alarms 58 of 58 | separation 0.466
+reported | plain facts | faithfulness | caught 15 of 15 | false alarms 58 of 58 | separation 0.466

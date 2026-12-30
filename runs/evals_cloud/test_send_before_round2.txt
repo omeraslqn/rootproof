@@ -1,0 +1,60 @@
+output null: 1 call(s), stopped at k4_case-cgia_r1: no Passed or Failed grade (see results.jsonl)
+output missing: 1 call(s), stopped at k4_case-cgia_r1: no Passed or Failed grade (see results.jsonl)
+output 'error': 1 call(s), stopped at k4_case-cgia_r1: no Passed or Failed grade (see results.jsonl)
+output true: 1 call(s), stopped at k4_case-cgia_r1: no Passed or Failed grade (see results.jsonl)
+output list: 1 call(s), stopped at k4_case-cgia_r1: no Passed or Failed grade (see results.jsonl)
+output 'passed': 1 call(s), stopped at k4_case-cgia_r1: no Passed or Failed grade (see results.jsonl)
+failure true: 1 call(s), stopped at k4_case-cgia_r1: failure: True (see results.jsonl)
+status false: 1 call(s), stopped at k4_case-cgia_r1: the answer's status is not true (see results.jsonl)
+status null: 1 call(s), stopped at k4_case-cgia_r1: the answer's status is not true (see results.jsonl)
+entry error: 1 call(s), stopped at k4_case-cgia_r1: error: x (see results.jsonl)
+not_graded: 1 call(s), stopped at k4_case-cgia_r1: error_code: c (see results.jsonl)
+skipped step: 1 call(s), stopped at k4_case-cgia_r1: skipped_step: not_attached_to_span (see results.jsonl)
+evaluation null: 1 call(s), stopped at k4_case-cgia_r1: the evaluation is not an object (see results.jsonl)
+evaluation text: 1 call(s), stopped at k4_case-cgia_r1: the evaluation is not an object (see results.jsonl)
+evaluation list: 1 call(s), stopped at k4_case-cgia_r1: the evaluation is not an object (see results.jsonl)
+evaluations empty: 1 call(s), stopped at k4_case-cgia_r1: no evaluation in the answer (see results.jsonl)
+evaluations null: 1 call(s), stopped at k4_case-cgia_r1: no evaluation in the answer (see results.jsonl)
+evaluations missing: 1 call(s), stopped at k4_case-cgia_r1: no evaluation in the answer (see results.jsonl)
+result null: 1 call(s), stopped at k4_case-cgia_r1: no evaluation in the answer (see results.jsonl)
+result object: 1 call(s), stopped at k4_case-cgia_r1: no evaluation in the answer (see results.jsonl)
+body null: 1 call(s), stopped at k4_case-cgia_r1: no evaluation in the answer (see results.jsonl)
+body list: 1 call(s), stopped at k4_case-cgia_r1: no evaluation in the answer (see results.jsonl)
+body text: 1 call(s), stopped at k4_case-cgia_r1: no evaluation in the answer (see results.jsonl)
+body number: 1 call(s), stopped at k4_case-cgia_r1: no evaluation in the answer (see results.jsonl)
+not JSON: 1 call(s), stopped at k4_case-cgia_r1: answer is not JSON (see results.jsonl)
+empty body: 1 call(s), stopped at k4_case-cgia_r1: answer is not JSON (see results.jsonl)
+deep nesting: 1 call(s), stopped at k4_case-cgia_r1: answer is not JSON (see results.jsonl)
+HTTP 302: 1 call(s), stopped at k4_case-cgia_r1: HTTP 302 (see results.jsonl)
+HTTP 400: 1 call(s), stopped at k4_case-cgia_r1: HTTP 400 (see results.jsonl)
+HTTP 401: 1 call(s), stopped at k4_case-cgia_r1: HTTP 401 (see results.jsonl)
+HTTP 402: 1 call(s), stopped at k4_case-cgia_r1: HTTP 402 (see results.jsonl)
+HTTP 403: 1 call(s), stopped at k4_case-cgia_r1: HTTP 403 (see results.jsonl)
+HTTP 409: 1 call(s), stopped at k4_case-cgia_r1: HTTP 409 (see results.jsonl)
+HTTP 429: 1 call(s), stopped at k4_case-cgia_r1: HTTP 429 (see results.jsonl)
+HTTP 500: 1 call(s), stopped at k4_case-cgia_r1: HTTP 500 (see results.jsonl)
+time-out: 1 call(s), stopped at k4_case-cgia_r1: Timeout (see results.jsonl)
+connection error: 1 call(s), stopped at k4_case-cgia_r1: ConnectionError (see results.jsonl)
+each case above also stopped the rest at once when it came as call 3
+
+call 1 graded, no cost in the answer: 1 call(s), finished
+rest, person types None: 0 call(s), the cost of call 1 is not known: read it on the platform, then add --first-call-cost USD
+rest, person types 0: 0 call(s), the cost of call 1 is not known: read it on the platform, then add --first-call-cost USD
+rest, person types -1: 0 call(s), the cost of call 1 is not known: read it on the platform, then add --first-call-cost USD
+rest, person types nan: 0 call(s), the cost of call 1 is not known: read it on the platform, then add --first-call-cost USD
+rest, person types inf: 0 call(s), the cost of call 1 is not known: read it on the platform, then add --first-call-cost USD
+rest, person types 0.04: 0 call(s), 16 calls at $0.04 would cost more than $0.50: not sent
+rest, person types 0.0313: 0 call(s), 16 calls at $0.0313 would cost more than $0.50: not sent
+rest, person types 0.03125: 15 call(s), finished
+rest, person types 0.001: 15 call(s), finished
+rest, answer says cost 0.001, person types None: 15 call(s), finished
+rest, answer says cost 0.05, person types None: 0 call(s), 16 calls at $0.05 would cost more than $0.50: not sent
+rest, answer says cost 0.05, person types 0.001: 0 call(s), 16 calls at $0.05 would cost more than $0.50: not sent
+rest, answer says cost 0, person types None: 0 call(s), the cost of call 1 is not known: read it on the platform, then add --first-call-cost USD
+rest, answer says cost '0.001', person types None: 0 call(s), the cost of call 1 is not known: read it on the platform, then add --first-call-cost USD
+rest, later answers cost 0.3 each: 1 call(s), by the costs in the answers, one more call could pass $0.50: stopped
+rest before call 1: 0 call(s), call 1 has no grade yet: use --send-first
+call 1 a second time: 0 call(s), call 1 is done: use --send-rest
+60 calls already made: 0 call(s), hard limit of calls reached
+
+all assertions hold; nothing was sent

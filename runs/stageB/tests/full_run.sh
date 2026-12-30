@@ -6,8 +6,8 @@
 cd "${0:A:h}/../../.."
 here=runs/stageB/tests; stamp=$(date -u +%Y%m%dT%H%M%SZ)
 a=(gate_worlds heldout_worlds index_date_worlds project_order reply requests toolbox runner)
-b=(failed_measurements issue_draft limit_worlds trap ui ui_export vikunja_env)
-c=(arm_k1 arms_llm core evidence gate llm make_public push_scores scorer scorer_protocol)
+b=(failed_measurements issue_draft limit_worlds trap ui ui_export ui_portable vikunja_env)
+c=(arm_k1 arms_llm core evidence gate llm make_public push_scores recount scorer scorer_protocol setup_judge)
 diff <(print -l $a $b $c | sort) <(ls tests/test_*.py | sed 's|tests/test_||;s|\.py||' | sort) || { echo "a test file is in no part"; exit 1; }
 part() {
   local log=$here/full_$1_$stamp.txt

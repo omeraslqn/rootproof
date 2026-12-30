@@ -24,7 +24,7 @@ let shown = 0;        // how many steps a replay has revealed
 let timer = null;
 let replaying = false; // everything on the page comes from an earlier run
 let follow = true;    // keep the newest step in view, until the reader opens details
-let tab = "opening";  // opening, cases or trap
+let tab = "opening";  // opening, cases, kit or trap
 let drawn = "";       // the verdict panel as last drawn, so typing is not lost
 
 function el(tag, options = {}, ...children) {
@@ -39,7 +39,17 @@ function el(tag, options = {}, ...children) {
   return node;
 }
 
+// The single file for a double click has the records of the static copy inside; see portable.py.
+const inside = COPY && $("recorded-data");
+const archive = inside && JSON.parse(inside.textContent);
+
 async function api(path, body) {
+  if (archive) {
+    if (path === "api/overview") return archive.overview;
+    const id = decodeURIComponent(path.replace("api/run?id=", ""));
+    if (Object.hasOwn(archive.runs, id)) return archive.runs[id];
+    throw new Error("There is no such recording.");
+  }
   if (COPY) path = path.replace(/^api\/run\?id=(.*)$/, "data/runs/$1.json").replace(/^api\/overview$/, "data/overview.json");
   const options = body === undefined ? {} : {
     method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)};
@@ -259,8 +269,8 @@ function labelled(text, state) { return el("h3", {}, `${text} `, tag(state)); }
 
 function evidence(e) {
   const share = (n, of, good) => el("td", {class: n === (good ? of : 0) ? "good" : "bad", text: `${n} of ${of}`});
-  const table = el("table", {},
-    el("thead", {}, el("tr", {}, ...["Copies", "Problem there", "Customer's goal reached", "Healthy examples still work"].map((t) => el("th", {scope: "col", text: t})))),
+  const table = el("table", {class: "measurements"},
+    el("thead", {}, el("tr", {}, ...["Copies", "Problem there", "Goal reached", "Healthy examples still work"].map((t) => el("th", {scope: "col", text: t})))),
     el("tbody", {}, ...e.columns.map((c) => el("tr", {}, el("th", {scope: "row", text: c.name}),
       share(c.problem, c.copies, false), share(c.goal, c.copies, true), share(c.healthy, c.copies, true)))));
   const fields = (rows) => el("div", {class: "scroll-x"}, el("table", {},
@@ -409,7 +419,20 @@ async function open(id, byHand = false) {
   note("");
   // On a small screen the steps are below the form.
   if (byHand && getComputedStyle($("steps-panel")).overflow !== "hidden") $("steps-panel").scrollIntoView({block: "start"});
+  const origin = document.activeElement;
+  let moved = false; // by the reader, while the record was loading
+  const watch = new AbortController();
+  for (const kind of ["wheel", "touchmove", "keydown", "pointerdown"]) addEventListener(kind, () => { moved = true; }, {passive: true, signal: watch.signal});
   await poll(id);
+  watch.abort();
+  if (byHand && current === id && replaying && document.activeElement === origin) {
+    const skip = $("banner").querySelector("button");
+    if (skip && !skip.hidden) {
+      skip.focus({preventScroll: true});
+      // The page is long enough only now.
+      if (!moved && getComputedStyle($("steps-panel")).overflow !== "hidden") $("steps-panel").scrollIntoView();
+    }
+  }
 }
 
 async function poll(id) {
@@ -457,9 +480,11 @@ function replay(id) {
     const total = view.items.length;
     drawSteps(view.items.slice(0, shown), shown < total && shown ? view.items[shown - 1].title : null);
     if (shown >= total) {
+      const returnFocus = document.activeElement === skip;
       skip.hidden = true;
       $("state").textContent = view.outcome.name === "Record damaged" && !total ? "No steps are shown." : `Recording shown in full: ${total} steps.${view.note ? ` ${view.note}` : ""}`;
       drawVerdict();
+      if (returnFocus) $("verdict-title").focus({preventScroll: true});
       return;
     }
     $("state").textContent = `Replaying step ${shown} of ${total}.`;
@@ -536,7 +561,7 @@ function installation(side, letter) {
     ? `${side.stored} finished tasks still count towards the limit of ${side.limit}. A workflow or setup matter, not a fault that an update removes.`
     : "The column really is empty, yet the application refuses a new task. A fault that the update removes.";
   return el("section", {class: `side ${side.verdict}`, "aria-label": `Installation ${letter}`},
-    el("p", {class: "which", text: `Installation ${letter}, solved by the playbook without a model`}),
+    el("p", {class: "which", text: `Installation ${letter} \u00b7 Playbook only`}),
     el("p", {class: "plain", text: plain}),
     el("h3", {text: side.name}), el("p", {class: "gloss", text: side.meaning}),
     board(side),
@@ -552,7 +577,7 @@ function drawOpening() {
   if (!o) return;
   const [a, b] = o.sides, r = o.refused, helped = o.agent;
   $("opening").replaceChildren(
-    el("p", {class: "lead", text: "The same complaint about two installations of a task board:"}),
+    el("p", {class: "lead", text: "The same complaint about two installations of Vikunja, a task board. The playbook, fixed experiments without a model, looked into both:"}),
     el("h2", {class: "said", text: `\u201c${o.complaint}\u201d`}),
     el("div", {class: "sides"}, installation(a, "A"), installation(b, "B")),
     el("p", {class: "difference"}, el("strong", {text: "What tells them apart: "}),
@@ -568,17 +593,64 @@ function drawOpening() {
       el("p", {}, "In another case, tasks were missing from a filter and the playbook had no proof. The agent took over, tried one filter option on a copy, and ",
         el("strong", {text: "the gate accepted its answer. "}), "A model without experiments solved this case too. ",
         el("a", {href: `#${encodeURIComponent(helped.run)}`, text: "Watch the recorded agent run"})),
-      el("p", {}, "Live tries run on your own Mac with the fixed playbook: you set the trap, and it looks for the cause."))),
+      COPY ? null : el("p", {}, "Live tries run on your own Mac with the fixed playbook: you set the trap, and it looks for the cause."))),
+    overview.kit ? el("p", {class: "yours"}, el("strong", {text: "Have an agent of your own? "}),
+      "The same gate can score it, as an Agent Learning Kit environment. ", el("a", {href: "#kit", text: "Test your agent"})) : null,
     el("p", {class: "solved"}, el("strong", {text: "Both solved by the playbook: "}),
       `fixed experiments, no model, right in ${a.playbook.right} of ${a.playbook.runs} runs for A and ${b.playbook.right} of ${b.playbook.runs} for B. It was written from known cases, these two among them. `,
       `The model stage alone solved A in ${a.agent.right} of ${a.agent.runs} runs and B in ${b.agent.right} of ${b.agent.runs}; ${a.agent.right + a.agent.not_proven === a.agent.runs && b.agent.right + b.agent.not_proven === b.agent.runs ? "its other runs ended as Not proven." : "its other runs ended otherwise."}`),
     el("p", {class: "note", text: "Recordings of real runs of 23 December 2026 (the agent\u2019s run: 26 December 2026), on throwaway copies of Vikunja, a task board. All data is synthetic."}));
 }
 
+// The environment for other people's agents: three recorded sample agents, the table of all, and how to connect one.
+function kitStep(step) {
+  const state = step.kind === "experiment" ? (step.symptom ? "present" : "absent") : step.kind === "proposal" ? (step.accepted ? "accepted" : "refused") : null;
+  return el("li", {}, el("span", {text: `${step.text} `}), state && tag(TAGS[state]));
+}
+
+function drawKit() {
+  const k = overview.kit;
+  if (!k) return;
+  const {actions, experiments, proposals} = k.limits, m = k.model;
+  $("kit").replaceChildren(
+    el("div", {class: "intro"}, el("h2", {text: "Test your own agent"}),
+      el("p", {}, "Three of our cases and the code gate also run as an Agent Learning Kit environment (Future AGI). ",
+        el("strong", {text: "The reward comes from code, not from the agent\u2019s word."}))),
+    el("div", {class: "gets"}, el("section", {"aria-labelledby": "gets-title"},
+      el("h3", {id: "gets-title", text: "Your agent gets"}),
+      el("ul", {},
+        el("li", {}, el("strong", {text: "A complaint: "}), `\u201c${k.complaint}\u201d`),
+        el("li", {}, el("strong", {text: "Throwaway copies "}), `of the installation. At most ${actions} actions, ${experiments} experiments, ${proposals} answers.`),
+        el("li", {}, el("strong", {text: "Five tools: "}), ...k.tools.flatMap((t, n) => [n ? ", " : "", el("span", {class: "mono", text: t.name}), ` (${t.text})`]), "."))),
+      el("section", {"aria-labelledby": "connect-title"},
+        el("h3", {id: "connect-title", text: "Connect yours"}),
+        el("p", {}, "After the setup, on an Apple silicon Mac. ", el("a", {href: k.link, rel: "noreferrer", text: "Setup and message format (GitHub)"})),
+        el("pre", {text: k.command}))),
+    el("h3", {text: `Three recorded agents on this task (${k.task}, round ${k.round}, ${k.date})`}),
+    el("div", {class: "agents"}, ...k.agents.map((a) => el("section", {class: `agent ${a.reward ? "won" : "lost"}`, "aria-label": a.title},
+      el("div", {class: "top"}, el("h3", {text: a.title}), el("p", {class: "reward"}, "Reward ", el("strong", {text: a.reward}))),
+      el("p", {class: "reason", text: a.why}),
+      el("ol", {}, ...a.steps.map(kitStep))))),
+    el("div", {class: "below"},
+      el("section", {"aria-labelledby": "all-title"},
+        el("h3", {id: "all-title", text: "All twelve sample agents: rounds solved, of 3"}),
+        el("table", {},
+          el("thead", {}, el("tr", {}, el("th", {text: "Agent"}), ...k.levels.map((l) => el("th", {text: l[0].toUpperCase() + l.slice(1)})))),
+          el("tbody", {}, ...k.table.map((r) => el("tr", {}, el("th", {text: r.name}), ...r.solved.map((n) => el("td", {class: n ? "good" : "", text: n})))))),
+        el("p", {class: "note"}, `${k.runs === 2 ? "Two" : k.runs} counted runs, the same table each time. Record: `, el("span", {class: "mono", text: k.record}))),
+      el("section", {"aria-labelledby": "limits-title"},
+        el("h3", {id: "limits-title", text: "What this does not show"}),
+        el("ul", {class: "plain-list"},
+          el("li", {text: "All twelve are our own scripts, without a model. We wrote \u201cInvestigates\u201d knowing these three problems."}),
+          el("li", {text: `A real model, Gemini, solved ${m.passed} of ${m.tasks} tasks and ${m.full_rounds || "no"} full round, on version 1 of the environment.`}),
+          el("li", {text: "It is not a measure of how often RootProof or an agent is right."})))));
+}
+
 function show(name) {
   tab = name;
   $("opening").hidden = name !== "opening";
-  $("cases").hidden = name === "opening";
+  $("kit").hidden = name !== "kit";
+  $("cases").hidden = name === "opening" || name === "kit";
   $("case-panel").hidden = name === "trap";
   if (!COPY) $("trap-panel").hidden = name !== "trap";
   for (const link of document.querySelectorAll("#views a"))
@@ -600,12 +672,12 @@ function clear() {
 function route(byHand = false) {
   let id;
   try { id = decodeURIComponent(location.hash.slice(1)); } catch { id = "cases"; } // a broken address
-  const page = !id && overview.opening ? "opening" : isTrap(id) ? "trap" : "cases";
+  const page = !id && overview.opening ? "opening" : id === "kit" && overview.kit ? "kit" : isTrap(id) ? "trap" : "cases";
   show(page);
   window.scrollTo(0, 0);
-  if (byHand) $(page === "opening" ? page : "cases").focus({preventScroll: true}); // the link that was followed may be hidden now
-  if (page === "opening") return;
-  if (["", "cases", "trap"].includes(id)) {
+  if (byHand) $(page === "trap" ? "cases" : page).focus({preventScroll: true}); // the link that was followed may be hidden now
+  if (page === "opening" || page === "kit") return;
+  if (["", "cases", "kit", "trap"].includes(id)) {
     // A run of the other page does not belong here; one that is going on this page does.
     if (current && isTrap(current) !== (page === "trap")) clear();
     if (!current && overview.busy && isTrap(overview.busy) === (page === "trap")) open(overview.busy, byHand);
@@ -615,6 +687,8 @@ function route(byHand = false) {
 window.addEventListener("hashchange", () => { if (overview) route(true); });
 loadOverview().then(() => {
   drawOpening();
+  drawKit();
+  if (!overview.kit) document.querySelector("[data-view=kit]").hidden = true;
   if (!overview.opening) document.querySelector("[data-view=opening]").hidden = true;
   if (!location.hash && overview.busy) history.replaceState(null, "", `#${encodeURIComponent(overview.busy)}`);
   clear();

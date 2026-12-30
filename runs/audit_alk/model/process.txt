@@ -1,0 +1,10 @@
+late answer arrives within the 2 s goodbye
+  held while playing: 34
+  environment says: no answer in time
+  adapter says: {'stopped_by': 'environment', 'measured': True, 'detail': 'Over: ', 'record': '20261230T060618836671Z', 'steps': 2, 'replies_with_several_calls': 0, 'replies_without_call': 0, 'model': 'gemini-3.5-flash-lite', 'replies': 2, 'http_requests': 2, 'tokens': 24} | held 0 | alive []
+late answer never arrives
+  held while playing: 34
+  environment says: no answer in time
+  adapter says: {'stopped_by': 'killed', 'measured': False} | held 0 | alive []
+killed from outside, not yet collected: held 0
+  after stop: held 0 {'stopped_by': 'killed', 'measured': False} alive []

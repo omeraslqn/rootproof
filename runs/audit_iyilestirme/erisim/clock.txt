@@ -1,0 +1,21 @@
+trap bug 2 ['SOFTWARE_BUG', 'completed', 'arm finished'] [['accepted', []]] 12.5
+trap bug 3 ['SOFTWARE_BUG', 'completed', 'arm finished'] [['accepted', []]] 13.5
+trap setting 2 ['MISCONFIGURATION', 'completed', 'arm finished'] [['accepted', []]] 10.6
+trap setting 3 ['MISCONFIGURATION', 'completed', 'arm finished'] [['accepted', []]] 12.5
+trap bug 1 ['SOFTWARE_BUG', 'completed', 'arm finished'] [['accepted', []]] 11.8
+trap setting 5 ['MISCONFIGURATION', 'completed', 'arm finished'] [['accepted', []]] 16.6
+case case-qvte symptom True healthy True other clocks 0
+case case-hzmo symptom True healthy True other clocks 0
+case case-wkdu symptom True healthy True other clocks 0
+case case-rbyo symptom True healthy False other clocks 4
+case case-nfgi symptom True healthy False other clocks 4
+case case-abzg symptom True healthy True other clocks 0
+case case-cgia symptom True healthy True other clocks 0
+case case-dmfo symptom True healthy False other clocks 2
+case case-hudp symptom True healthy True other clocks 0
+case case-jfwk symptom True healthy True other clocks 0
+case case-qhtc symptom True healthy True other clocks 0
+case case-wmgo symptom True healthy True other clocks 0
+case case-ysoa symptom True healthy True other clocks 0
+usable 10 not usable 3 | test clock library loaded: {False}
+exit 0

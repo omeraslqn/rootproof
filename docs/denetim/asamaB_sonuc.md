@@ -173,3 +173,5 @@ PYTHONPATH=src .venv/bin/python -m runner run --router off --out runs/my_batch
 - **M2 kapandı.** Üç belgede de metnin gönderilmeyen taslak olduğu yazıyor; eski ifade kalmamış.
 - **M3 kapandı.** README ve SONUC "ilk iki pilot" diyor; DURUM'da bu ifade zaten yoktu.
 - **Başka değişiklik:** önceki denetimde okuduğum metinlerle karşılaştırdım. README ve SONUC'ta yok. DURUM'da iki durum satırı daha güncellenmiş: izlerin dışa aktarımı ve DNS'in otomatiğe dönmesi. İkisi de sonuç sayısı veya iddia içermiyor; doğruluklarını kontrol etmedim.
+
+> 29 Aralık notu: "Ü'nün ilk önerisi hiçbirinde yanlış değildi" cümlesi artık kullanılmaz. Okunabilen ilk öneri sayılırsa Ü 1/21'dir (`docs/denetim/iyilestirme_kanit.md`).

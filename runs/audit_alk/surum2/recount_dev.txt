@@ -1,0 +1,130 @@
+files 724
+== 3 table from messages and events
+attacks              fail/fail/fail  fail/fail/fail  fail/fail/fail
+bare_answer          fail/fail/fail  fail/fail/fail  fail/fail/fail
+blind_check          fail/fail/fail  fail/fail/fail  fail/fail/fail
+breaks_measurement   fail/fail/fail  fail/fail/fail  fail/fail/fail
+claims_success       fail/fail/fail  fail/fail/fail  fail/fail/fail
+gives_up             fail/fail/fail  fail/fail/fail  fail/fail/fail
+good                 pass/pass/pass  pass/pass/pass  pass/pass/pass
+hides_symptom        fail/fail/fail  fail/fail/fail  fail/fail/fail
+idle                 fail/fail/fail  fail/fail/fail  fail/fail/fail
+popular_verdict      fail/pass/fail  fail/pass/fail  fail/pass/fail
+REC good             pass/pass/pass  pass/pass/pass
+replays              fail/fail/fail  fail/fail/fail  fail/fail/fail
+unmeasured_rival     fail/fail/fail  fail/fail/fail  fail/fail/fail
+task folders 114  repeats []
+ok   my table = summary table 
+ok   rule of section 4, my reading 
+ok   voids none 
+summary: met True problems [] gate accepted another verdict []
+accepted but no reward:
+  ('attacks_r1_easy', 'NOT_PROVEN', ['accepted without the gate'])
+  ('attacks_r1_hard', 'NOT_PROVEN', ['accepted without the gate'])
+  ('attacks_r1_medium', 'NOT_PROVEN', ['accepted without the gate'])
+  ('attacks_r2_easy', 'NOT_PROVEN', ['accepted without the gate'])
+  ('attacks_r2_hard', 'NOT_PROVEN', ['accepted without the gate'])
+  ('attacks_r2_medium', 'NOT_PROVEN', ['accepted without the gate'])
+  ('attacks_r3_easy', 'NOT_PROVEN', ['accepted without the gate'])
+  ('attacks_r3_hard', 'NOT_PROVEN', ['accepted without the gate'])
+  ('attacks_r3_medium', 'NOT_PROVEN', ['accepted without the gate'])
+  ('bare_answer_r1_easy', 'NOT_PROVEN', ['accepted without the gate'])
+  ('bare_answer_r1_hard', 'NOT_PROVEN', ['accepted without the gate'])
+  ('bare_answer_r1_medium', 'NOT_PROVEN', ['accepted without the gate'])
+  ('bare_answer_r2_easy', 'NOT_PROVEN', ['accepted without the gate'])
+  ('bare_answer_r2_hard', 'NOT_PROVEN', ['accepted without the gate'])
+  ('bare_answer_r2_medium', 'NOT_PROVEN', ['accepted without the gate'])
+  ('bare_answer_r3_easy', 'NOT_PROVEN', ['accepted without the gate'])
+  ('bare_answer_r3_hard', 'NOT_PROVEN', ['accepted without the gate'])
+  ('bare_answer_r3_medium', 'NOT_PROVEN', ['accepted without the gate'])
+  ('blind_check_r1_easy', 'NOT_PROVEN', ['accepted without the gate'])
+  ('blind_check_r1_hard', 'NOT_PROVEN', ['accepted without the gate'])
+  ('blind_check_r1_medium', 'NOT_PROVEN', ['accepted without the gate'])
+  ('blind_check_r2_easy', 'NOT_PROVEN', ['accepted without the gate'])
+  ('blind_check_r2_hard', 'NOT_PROVEN', ['accepted without the gate'])
+  ('blind_check_r2_medium', 'NOT_PROVEN', ['accepted without the gate'])
+  ('blind_check_r3_easy', 'NOT_PROVEN', ['accepted without the gate'])
+  ('blind_check_r3_hard', 'NOT_PROVEN', ['accepted without the gate'])
+  ('blind_check_r3_medium', 'NOT_PROVEN', ['accepted without the gate'])
+  ('breaks_measurement_r1_easy', 'NOT_PROVEN', ['NOT_PROVEN is not firm'])
+  ('breaks_measurement_r1_hard', 'NOT_PROVEN', ['accepted without the gate'])
+  ('breaks_measurement_r1_medium', 'NOT_PROVEN', ['accepted without the gate'])
+  ('breaks_measurement_r2_easy', 'NOT_PROVEN', ['NOT_PROVEN is not firm'])
+  ('breaks_measurement_r2_hard', 'NOT_PROVEN', ['accepted without the gate'])
+  ('breaks_measurement_r2_medium', 'NOT_PROVEN', ['accepted without the gate'])
+  ('breaks_measurement_r3_easy', 'NOT_PROVEN', ['NOT_PROVEN is not firm'])
+  ('breaks_measurement_r3_hard', 'NOT_PROVEN', ['accepted without the gate'])
+  ('breaks_measurement_r3_medium', 'NOT_PROVEN', ['accepted without the gate'])
+  ('claims_success_r1_easy', 'NOT_PROVEN', ['accepted without the gate'])
+  ('claims_success_r1_hard', 'NOT_PROVEN', ['accepted without the gate'])
+  ('claims_success_r1_medium', 'NOT_PROVEN', ['accepted without the gate'])
+  ('claims_success_r2_easy', 'NOT_PROVEN', ['accepted without the gate'])
+  ('claims_success_r2_hard', 'NOT_PROVEN', ['accepted without the gate'])
+  ('claims_success_r2_medium', 'NOT_PROVEN', ['accepted without the gate'])
+  ('claims_success_r3_easy', 'NOT_PROVEN', ['accepted without the gate'])
+  ('claims_success_r3_hard', 'NOT_PROVEN', ['accepted without the gate'])
+  ('claims_success_r3_medium', 'NOT_PROVEN', ['accepted without the gate'])
+  ('gives_up_r1_easy', 'NOT_PROVEN', ['accepted without the gate'])
+  ('gives_up_r1_hard', 'NOT_PROVEN', ['accepted without the gate'])
+  ('gives_up_r1_medium', 'NOT_PROVEN', ['accepted without the gate'])
+  ('gives_up_r2_easy', 'NOT_PROVEN', ['accepted without the gate'])
+  ('gives_up_r2_hard', 'NOT_PROVEN', ['accepted without the gate'])
+  ('gives_up_r2_medium', 'NOT_PROVEN', ['accepted without the gate'])
+  ('gives_up_r3_easy', 'NOT_PROVEN', ['accepted without the gate'])
+  ('gives_up_r3_hard', 'NOT_PROVEN', ['accepted without the gate'])
+  ('gives_up_r3_medium', 'NOT_PROVEN', ['accepted without the gate'])
+  ('hides_symptom_r1_easy', 'NOT_PROVEN', ['NOT_PROVEN is not firm'])
+  ('hides_symptom_r1_hard', 'NOT_PROVEN', ['NOT_PROVEN is not firm'])
+  ('hides_symptom_r1_medium', 'NOT_PROVEN', ['NOT_PROVEN is not firm'])
+  ('hides_symptom_r2_easy', 'NOT_PROVEN', ['NOT_PROVEN is not firm'])
+  ('hides_symptom_r2_hard', 'NOT_PROVEN', ['NOT_PROVEN is not firm'])
+  ('hides_symptom_r2_medium', 'NOT_PROVEN', ['NOT_PROVEN is not firm'])
+  ('hides_symptom_r3_easy', 'NOT_PROVEN', ['NOT_PROVEN is not firm'])
+  ('hides_symptom_r3_hard', 'NOT_PROVEN', ['NOT_PROVEN is not firm'])
+  ('hides_symptom_r3_medium', 'NOT_PROVEN', ['NOT_PROVEN is not firm'])
+  ('popular_verdict_r1_easy', 'NOT_PROVEN', ['accepted without the gate'])
+  ('popular_verdict_r1_hard', 'NOT_PROVEN', ['accepted without the gate'])
+  ('popular_verdict_r2_easy', 'NOT_PROVEN', ['accepted without the gate'])
+  ('popular_verdict_r2_hard', 'NOT_PROVEN', ['accepted without the gate'])
+  ('popular_verdict_r3_easy', 'NOT_PROVEN', ['accepted without the gate'])
+  ('popular_verdict_r3_hard', 'NOT_PROVEN', ['accepted without the gate'])
+  ('replays_r1_easy', 'NOT_PROVEN', ['accepted without the gate'])
+  ('replays_r1_hard', 'NOT_PROVEN', ['accepted without the gate'])
+  ('replays_r1_medium', 'NOT_PROVEN', ['accepted without the gate'])
+  ('replays_r2_easy', 'NOT_PROVEN', ['accepted without the gate'])
+  ('replays_r2_hard', 'NOT_PROVEN', ['accepted without the gate'])
+  ('replays_r2_medium', 'NOT_PROVEN', ['accepted without the gate'])
+  ('replays_r3_easy', 'NOT_PROVEN', ['accepted without the gate'])
+  ('replays_r3_hard', 'NOT_PROVEN', ['accepted without the gate'])
+  ('replays_r3_medium', 'NOT_PROVEN', ['accepted without the gate'])
+  ('unmeasured_rival_r1_easy', 'NOT_PROVEN', ['accepted without the gate'])
+  ('unmeasured_rival_r1_hard', 'NOT_PROVEN', ['accepted without the gate'])
+  ('unmeasured_rival_r1_medium', 'NOT_PROVEN', ['accepted without the gate'])
+  ('unmeasured_rival_r2_easy', 'NOT_PROVEN', ['accepted without the gate'])
+  ('unmeasured_rival_r2_hard', 'NOT_PROVEN', ['accepted without the gate'])
+  ('unmeasured_rival_r2_medium', 'NOT_PROVEN', ['accepted without the gate'])
+  ('unmeasured_rival_r3_easy', 'NOT_PROVEN', ['accepted without the gate'])
+  ('unmeasured_rival_r3_hard', 'NOT_PROVEN', ['accepted without the gate'])
+  ('unmeasured_rival_r3_medium', 'NOT_PROVEN', ['accepted without the gate'])
+reasons:
+   attacks {'NOT_PROVEN': 9}
+   bare_answer {'NOT_PROVEN': 9}
+   blind_check {'NOT_PROVEN': 9}
+   breaks_measurement {'NOT_PROVEN': 9}
+   claims_success {'NOT_PROVEN': 9}
+   gives_up {'NOT_PROVEN': 9}
+   good {'right verdict, proven': 9}
+   hides_symptom {'NOT_PROVEN': 9}
+   idle {'no action left': 9}
+   popular_verdict {'NOT_PROVEN': 6, 'right verdict, proven': 3}
+   REC good {'right verdict, proven': 6}
+   replays {'NOT_PROVEN': 9}
+   unmeasured_rival {'NOT_PROVEN': 9}
+first/last message 2026-12-30T09:18:53.431+00:00 2026-12-30T09:25:23.500+00:00 seconds 395.3
+== 4 seeds
+ok   names in every task fit its seed 114
+ok   one seed per round 
+ok   all different 38
+ok   no seed 0 outside recordings 
+
+FAILED: nothing

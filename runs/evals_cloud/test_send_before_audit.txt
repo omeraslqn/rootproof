@@ -1,0 +1,8 @@
+k4_case-cgia_r1 Passed
+finished
+k4_case-cgia_r2 Passed
+stopped at k4_case-cgia_r3_20261226T113735453318Z: HTTP 402 (see results.jsonl)
+stopped at k4_case-cgia_r1_20261226T110140546120Z: Timeout
+stopped at k4_case-cgia_r1_20261226T110140546120Z: skipped step: not_attached_to_span (see results.jsonl)
+hard limit of calls reached
+all assertions hold; nothing was sent

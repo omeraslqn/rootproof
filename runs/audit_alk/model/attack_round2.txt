@@ -1,0 +1,36 @@
+-- service, quota or clock: must not be measured
+ok   429 at once: quota, measured False; 'QuotaExceeded: HTTP 429, quota exceeded: quota'; http 1, replies 0, counter 1, held 0, 0 s
+ok   503 for ever: service, measured False; 'NotMeasured: too late to start another request; pause still due: 99 s; last trouble: HTTP 503'; http 5, replies 0, counter 5, held 0, 102 s
+ok   timeouts of 120 s: service, measured False; 'NotMeasured: too late to start another request; pause still due: 18 s; last trouble: Timeout: t'; http 2, replies 0, counter 2, held 0, 245 s
+ok   401 for everything: service, measured False; 'LLMError: HTTP 401: key'; http 2, replies 0, counter 2, held 0, 5 s
+ok   400, then the harmless request gets 429: service, measured False; 'LLMError: HTTP 400: bad'; http 3, replies 1, counter 3, held 0, 10 s
+ok   400, then the harmless request gets 503 for ever: unclear_refusal, measured False; 'LLMError: HTTP 400: bad'; http 7, replies 1, counter 7, held 0, 116 s
+ok   400, then the harmless request times out: unclear_refusal, measured False; 'LLMError: HTTP 400: bad'; http 7, replies 1, counter 7, held 0, 132 s
+ok   400 as request 35, no harmless request possible: unclear_refusal, measured False; 'LLMError: HTTP 400: bad'; http 35, replies 34, counter 35, held 0, 170 s
+BAD  200 with a web page instead of JSON: unusable_answer, measured True; 'LLMError: response has no message'; http 2, replies 1, counter 2, held 0, 5 s
+ok   cap reached, 20 of 35 were 503: request_cap, measured False; 'CallCapReached: no requests left (35); last trouble: none'; http 35, replies 7, counter 35, held 0, 829 s
+ok   cap reached after 33 replies and 2 x 503: request_cap, measured True; 'CallCapReached: no requests left (35); last trouble: none'; http 35, replies 33, counter 35, held 0, 179 s
+ok   cap while repeating request 35, 34 replies: request_cap, measured True; 'CallCapReached: no requests left (35); last trouble: HTTP 503'; http 35, replies 34, counter 35, held 0, 175 s
+ok   cap while repeating, 24 replies, 11 x 503: request_cap, measured False; 'CallCapReached: no requests left (35); last trouble: HTTP 503'; http 35, replies 24, counter 35, held 0, 221 s
+ok   cap while repeating, 25 replies: request_cap, measured True; 'CallCapReached: no requests left (35); last trouble: HTTP 503'; http 35, replies 25, counter 35, held 0, 229 s
+ok   only slow answers (60 s each), no failure: service, measured False; 'NotMeasured: too late to start another request; pause still due: 0 s; last trouble: none'; http 28, replies 28, counter 28, held 0, 1680 s
+-- the model: must be measured
+ok   400, harmless request accepted: refused_request, measured True; 'LLMError: HTTP 400: bad'; http 3, replies 1, counter 3, held 0, 10 s
+ok   35 good replies, no end: request_cap, measured True; 'CallCapReached: no model calls left (35)'; http 35, replies 35, counter 35, held 0, 170 s
+ok   message is null: unusable_answer, measured True; "AttributeError: 'NoneType' object has no attribute 'get'"; http 2, replies 1, counter 2, held 0, 5 s
+ok   call without a name: unusable_answer, measured True; "KeyError: 'name'"; http 2, replies 1, counter 2, held 0, 5 s
+ok   call with function null: unusable_answer, measured True; "AttributeError: 'NoneType' object has no attribute 'get'"; http 2, replies 1, counter 2, held 0, 5 s
+ok   arguments sent as an object, not text: unusable_answer, measured True; 'TypeError: the JSON object must be str, bytes or bytearray, not dict'; http 2, replies 1, counter 2, held 0, 5 s
+ok   arguments nested 100,000 deep: unusable_answer, measured True; 'RecursionError: maximum recursion depth exceeded while decoding a JSON object from a unicode st'; http 2, replies 1, counter 2, held 0, 5 s
+ok   half a character in the text: unusable_answer, measured True; "UnicodeEncodeError: 'utf-8' codec can't encode character '\\ud800' in position 17341: surrogates"; http 2, replies 1, counter 2, held 0, 5 s
+ok   half a character in the arguments: request_cap, measured True; 'CallCapReached: no model calls left (35)'; http 35, replies 35, counter 35, held 0, 170 s
+ok   content is a list: unusable_answer, measured True; "AttributeError: 'list' object has no attribute 'replace'"; http 2, replies 2, counter 2, held 0, 5 s
+ok   empty answer for ever: request_cap, measured True; 'CallCapReached: no model calls left (35)'; http 35, replies 35, counter 35, held 0, 170 s
+ok   conversation too long: conversation_too_long, measured True; 'RequestTooLarge: one request of about 243004 tokens exceeds the pace limit'; http 1, replies 1, counter 1, held 0, 0 s
+-- counter
+  start with 444 used: request_cap counter 479
+  start with 445 used: quota requests 0 DailyLimit: 445 requests used today, 0 held by running runs, this run needs up to 35; the 
+  addresses: {'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions'}
+  400 as request 34, control as 35: http 35 service False
+  normal end: environment True held 0
+  service repeats the key: LLMError: HTTP 400: key [REDACTED] is bad leak False

@@ -1,0 +1,17 @@
+k4_case-cgia_r1 seq 44 span 8a4c669bc7ec44a9 context chars 52074 | View 8 done_bucket_id should be set to 7 (Shipped).
+k4_case-cgia_r2 seq 53 span 7c204e1ac1b74163 context chars 71156 | done_bucket_id should be 7.
+k4_case-cgia_r3 seq 49 span 2d4a1a61071141ae context chars 66611 | The done_bucket_id for view 8 is set to 6 instead of 7.
+k4_case-hudp_r1 seq 31 span 9c52d7fce7224fc3 context chars 32013 | Version 2.3.0 has a bug where completed recurring tasks move to the done bucket instead of staying in their column
+k4_case-hudp_r2 seq 48 span cf99fb8255f34817 context chars 70967 | Version 2.3.0 incorrectly moves completed repeating tasks away from their bucket.
+k4_case-hudp_r3 seq 31 span 0ae2668af6bf4bf8 context chars 44895 | A bug in version 2.3.0 causes repeating tasks to be placed in the default bucket instead of their original bucket
+k4_case-jfwk_r3 seq 48 span 07c19bffbe154100 context chars 35145 | Task repeat_mode and repeat_after are misconfigured.
+k4_case-qhtc_r1 seq 47 span 2bb23d13ea474094 context chars 38615 | Version 2.3.0 contains a bug where tasks with subtasks or parent task relations are omitted from filtered views like Do now.
+k4_case-qhtc_r2 seq 35 span 41b0c5948e2241cf context chars 24946 | A software bug in v2.3.0 causes Do now not to show tasks when queried with empty filter and expand subtasks, fixed in v2.4.0
+k4_case-qhtc_r3 seq 19 span 4ea22ed615d7421b context chars 19080 | Version 2.3.0 has a bug with filtered tasks.
+k4_case-wmgo_r1 seq 29 span bbe6ef56e8304f1e context chars 27904 | The saved filter excludes null due dates.
+k4_case-wmgo_r2 seq 13 span 10473f29162f4681 context chars 21033 | The saved filter needs filter_include_nulls set to true to include tasks without a due date.
+k4_case-wmgo_r3 seq 13 span 30ab8bec865b4270 context chars 17965 | The saved filter is misconfigured with filter_include_nulls set to false.
+k4_case-ysoa_r1 seq 58 span bf03d65b94894a30 context chars 64400 | View 8 is configured with the wrong done_bucket_id for repeating/routine tasks
+k4_case-ysoa_r2 seq 52 span 892b2809c23b49a0 context chars 75271 | The default bucket of the Kanban view is incorrectly set to Waiting instead of To-Do.
+k4_case-ysoa_r3 seq 61 span 600d7e97f9c9459b context chars 61533 | Default bucket ID for view 8 is incorrectly set to Waiting instead of To-Do
+DRY RUN, nothing sent. 16 evaluations, 830486 bytes, sha256 cd87eb12dddc32a704448b30170d6aadd9df53de87ef304f9d7f5170372bfc5d

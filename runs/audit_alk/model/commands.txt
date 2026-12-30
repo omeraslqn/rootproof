@@ -1,0 +1,22 @@
+sockets or .env touched while importing: [('socket.__new__', '(<socket.socket fd=-1, family=0, type=0, proto=0>, 30, 1, 0)'), ('socket.bind', "(<socket.socket fd=3, family=30, type=1, proto=0, laddr=('::', 0, 0, 0)>, ('::1'")]
+threads 1
+# practice command, fake_model.py tape in place of gemini_agent.py
+outside round 1 easy: pass (right verdict, proven), 10 actions, 6.1 s
+outside round 1 medium: pass (right verdict, proven), 12 actions, 6.1 s
+outside round 1 hard: pass (right verdict, proven), 12 actions, 12.5 s
+Passed: yes
+29.8 s, records in runs/alk_env/dev/20261230T060700467142Z
+exit 0
+# trial command, the service says 429 at the third request of every task
+outside round 1 easy: fail (policy raised: the agent has ended), 2 actions, 0.5 s
+outside round 1 medium: fail (policy raised: the agent has ended), 2 actions, 0.5 s
+outside round 1 hard: fail (policy raised: the agent has ended), 2 actions, 0.5 s
+outside round 2 easy: fail (policy raised: the agent has ended), 2 actions, 0.5 s
+outside round 2 medium: fail (policy raised: the agent has ended), 2 actions, 0.5 s
+outside round 2 hard: fail (policy raised: the agent has ended), 2 actions, 0.5 s
+outside round 3 easy: fail (policy raised: the agent has ended), 2 actions, 0.5 s
+outside round 3 medium: fail (policy raised: the agent has ended), 2 actions, 0.5 s
+outside round 3 hard: fail (policy raised: the agent has ended), 2 actions, 0.5 s
+Passed: no
+17.8 s, records in runs/alk_env/dev/20261230T060731044691Z
+exit 1

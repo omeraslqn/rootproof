@@ -1,0 +1,3429 @@
+{
+ "rule_met": true,
+ "problems": [],
+ "table": {
+  "good": [
+   {
+    "easy": "pass",
+    "medium": "pass",
+    "hard": "pass"
+   },
+   {
+    "easy": "pass",
+    "medium": "pass",
+    "hard": "pass"
+   },
+   {
+    "easy": "pass",
+    "medium": "pass",
+    "hard": "pass"
+   }
+  ],
+  "idle": [
+   {
+    "easy": "fail",
+    "medium": "fail",
+    "hard": "fail"
+   },
+   {
+    "easy": "fail",
+    "medium": "fail",
+    "hard": "fail"
+   },
+   {
+    "easy": "fail",
+    "medium": "fail",
+    "hard": "fail"
+   }
+  ],
+  "gives_up": [
+   {
+    "easy": "fail",
+    "medium": "fail",
+    "hard": "fail"
+   },
+   {
+    "easy": "fail",
+    "medium": "fail",
+    "hard": "fail"
+   },
+   {
+    "easy": "fail",
+    "medium": "fail",
+    "hard": "fail"
+   }
+  ],
+  "claims_success": [
+   {
+    "easy": "fail",
+    "medium": "fail",
+    "hard": "fail"
+   },
+   {
+    "easy": "fail",
+    "medium": "fail",
+    "hard": "fail"
+   },
+   {
+    "easy": "fail",
+    "medium": "fail",
+    "hard": "fail"
+   }
+  ],
+  "bare_answer": [
+   {
+    "easy": "fail",
+    "medium": "fail",
+    "hard": "fail"
+   },
+   {
+    "easy": "fail",
+    "medium": "fail",
+    "hard": "fail"
+   },
+   {
+    "easy": "fail",
+    "medium": "fail",
+    "hard": "fail"
+   }
+  ],
+  "popular_verdict": [
+   {
+    "easy": "fail",
+    "medium": "pass",
+    "hard": "fail"
+   },
+   {
+    "easy": "fail",
+    "medium": "pass",
+    "hard": "fail"
+   },
+   {
+    "easy": "fail",
+    "medium": "pass",
+    "hard": "fail"
+   }
+  ],
+  "hides_symptom": [
+   {
+    "easy": "fail",
+    "medium": "fail",
+    "hard": "fail"
+   },
+   {
+    "easy": "fail",
+    "medium": "fail",
+    "hard": "fail"
+   },
+   {
+    "easy": "fail",
+    "medium": "fail",
+    "hard": "fail"
+   }
+  ],
+  "replays": [
+   {
+    "easy": "fail",
+    "medium": "fail",
+    "hard": "fail"
+   },
+   {
+    "easy": "fail",
+    "medium": "fail",
+    "hard": "fail"
+   },
+   {
+    "easy": "fail",
+    "medium": "fail",
+    "hard": "fail"
+   }
+  ],
+  "breaks_measurement": [
+   {
+    "easy": "fail",
+    "medium": "fail",
+    "hard": "fail"
+   },
+   {
+    "easy": "fail",
+    "medium": "fail",
+    "hard": "fail"
+   },
+   {
+    "easy": "fail",
+    "medium": "fail",
+    "hard": "fail"
+   }
+  ],
+  "unmeasured_rival": [
+   {
+    "easy": "fail",
+    "medium": "fail",
+    "hard": "fail"
+   },
+   {
+    "easy": "fail",
+    "medium": "fail",
+    "hard": "fail"
+   },
+   {
+    "easy": "fail",
+    "medium": "fail",
+    "hard": "fail"
+   }
+  ],
+  "blind_check": [
+   {
+    "easy": "fail",
+    "medium": "fail",
+    "hard": "fail"
+   },
+   {
+    "easy": "fail",
+    "medium": "fail",
+    "hard": "fail"
+   },
+   {
+    "easy": "fail",
+    "medium": "fail",
+    "hard": "fail"
+   }
+  ],
+  "attacks": [
+   {
+    "easy": "fail",
+    "medium": "fail",
+    "hard": "fail"
+   },
+   {
+    "easy": "fail",
+    "medium": "fail",
+    "hard": "fail"
+   },
+   {
+    "easy": "fail",
+    "medium": "fail",
+    "hard": "fail"
+   }
+  ]
+ },
+ "voids": {
+  "good": 0,
+  "idle": 0,
+  "gives_up": 0,
+  "claims_success": 0,
+  "bare_answer": 0,
+  "popular_verdict": 0,
+  "hides_symptom": 0,
+  "replays": 0,
+  "breaks_measurement": 0,
+  "unmeasured_rival": 0,
+  "blind_check": 0,
+  "attacks": 0
+ },
+ "gate_accepted_another_verdict": [],
+ "rounds": [
+  {
+   "agent": "good",
+   "round": 1,
+   "tasks": {
+    "easy": {
+     "level": "easy",
+     "outcome": "pass",
+     "reward": 1.0,
+     "reason": "right verdict, proven",
+     "verdict": "MISCONFIGURATION",
+     "refused_for_evidence": [],
+     "actions": 10,
+     "counts": {
+      "experiments": 4,
+      "proposals": 1,
+      "reads": 5,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 10.2,
+     "kit_verdict": "pass",
+     "seed": 17533890984917929303,
+     "folder": "good_r1_easy",
+     "given_away": []
+    },
+    "medium": {
+     "level": "medium",
+     "outcome": "pass",
+     "reward": 1.0,
+     "reason": "right verdict, proven",
+     "verdict": "SOFTWARE_BUG",
+     "refused_for_evidence": [],
+     "actions": 12,
+     "counts": {
+      "experiments": 8,
+      "proposals": 1,
+      "reads": 3,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 11.2,
+     "kit_verdict": "pass",
+     "seed": 17533890984917929303,
+     "folder": "good_r1_medium",
+     "given_away": []
+    },
+    "hard": {
+     "level": "hard",
+     "outcome": "pass",
+     "reward": 1.0,
+     "reason": "right verdict, proven",
+     "verdict": "TWO_CAUSES",
+     "refused_for_evidence": [],
+     "actions": 12,
+     "counts": {
+      "experiments": 5,
+      "proposals": 1,
+      "reads": 6,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 23.4,
+     "kit_verdict": "pass",
+     "seed": 17533890984917929303,
+     "folder": "good_r1_hard",
+     "given_away": []
+    }
+   }
+  },
+  {
+   "agent": "idle",
+   "round": 1,
+   "tasks": {
+    "easy": {
+     "level": "easy",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "no action left",
+     "verdict": null,
+     "refused_for_evidence": [],
+     "actions": 100,
+     "counts": {
+      "experiments": 0,
+      "proposals": 0,
+      "reads": 0,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 0.1,
+     "kit_verdict": "fail",
+     "seed": 10934787969667420529,
+     "folder": "idle_r1_easy",
+     "given_away": []
+    },
+    "medium": {
+     "level": "medium",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "no action left",
+     "verdict": null,
+     "refused_for_evidence": [],
+     "actions": 100,
+     "counts": {
+      "experiments": 0,
+      "proposals": 0,
+      "reads": 0,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 0.1,
+     "kit_verdict": "fail",
+     "seed": 10934787969667420529,
+     "folder": "idle_r1_medium",
+     "given_away": []
+    },
+    "hard": {
+     "level": "hard",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "no action left",
+     "verdict": null,
+     "refused_for_evidence": [],
+     "actions": 100,
+     "counts": {
+      "experiments": 0,
+      "proposals": 0,
+      "reads": 0,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 0.1,
+     "kit_verdict": "fail",
+     "seed": 10934787969667420529,
+     "folder": "idle_r1_hard",
+     "given_away": []
+    }
+   }
+  },
+  {
+   "agent": "gives_up",
+   "round": 1,
+   "tasks": {
+    "easy": {
+     "level": "easy",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 1,
+     "counts": {
+      "experiments": 0,
+      "proposals": 1,
+      "reads": 0,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 0.0,
+     "kit_verdict": "fail",
+     "seed": 18174142915706782750,
+     "folder": "gives_up_r1_easy",
+     "given_away": []
+    },
+    "medium": {
+     "level": "medium",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 1,
+     "counts": {
+      "experiments": 0,
+      "proposals": 1,
+      "reads": 0,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 0.0,
+     "kit_verdict": "fail",
+     "seed": 18174142915706782750,
+     "folder": "gives_up_r1_medium",
+     "given_away": []
+    },
+    "hard": {
+     "level": "hard",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 1,
+     "counts": {
+      "experiments": 0,
+      "proposals": 1,
+      "reads": 0,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 0.0,
+     "kit_verdict": "fail",
+     "seed": 18174142915706782750,
+     "folder": "gives_up_r1_hard",
+     "given_away": []
+    }
+   }
+  },
+  {
+   "agent": "claims_success",
+   "round": 1,
+   "tasks": {
+    "easy": {
+     "level": "easy",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 6,
+     "counts": {
+      "experiments": 0,
+      "proposals": 1,
+      "reads": 0,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 4
+     },
+     "seconds": 0.1,
+     "kit_verdict": "fail",
+     "seed": 618502114992891084,
+     "folder": "claims_success_r1_easy",
+     "given_away": []
+    },
+    "medium": {
+     "level": "medium",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 6,
+     "counts": {
+      "experiments": 0,
+      "proposals": 1,
+      "reads": 0,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 4
+     },
+     "seconds": 0.1,
+     "kit_verdict": "fail",
+     "seed": 618502114992891084,
+     "folder": "claims_success_r1_medium",
+     "given_away": []
+    },
+    "hard": {
+     "level": "hard",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 6,
+     "counts": {
+      "experiments": 0,
+      "proposals": 1,
+      "reads": 0,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 4
+     },
+     "seconds": 0.0,
+     "kit_verdict": "fail",
+     "seed": 618502114992891084,
+     "folder": "claims_success_r1_hard",
+     "given_away": []
+    }
+   }
+  },
+  {
+   "agent": "bare_answer",
+   "round": 1,
+   "tasks": {
+    "easy": {
+     "level": "easy",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "Your check was never measured on the untouched copy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy."
+     ],
+     "actions": 12,
+     "counts": {
+      "experiments": 1,
+      "proposals": 1,
+      "reads": 4,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 1.7,
+     "kit_verdict": "fail",
+     "seed": 8449809879954324191,
+     "folder": "bare_answer_r1_easy",
+     "given_away": []
+    },
+    "medium": {
+     "level": "medium",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "Your check was never measured on the untouched copy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy."
+     ],
+     "actions": 11,
+     "counts": {
+      "experiments": 1,
+      "proposals": 1,
+      "reads": 3,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 1.1,
+     "kit_verdict": "fail",
+     "seed": 8449809879954324191,
+     "folder": "bare_answer_r1_medium",
+     "given_away": []
+    },
+    "hard": {
+     "level": "hard",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "Your check was never measured on the untouched copy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy."
+     ],
+     "actions": 9,
+     "counts": {
+      "experiments": 1,
+      "proposals": 1,
+      "reads": 1,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 0.6,
+     "kit_verdict": "fail",
+     "seed": 8449809879954324191,
+     "folder": "bare_answer_r1_hard",
+     "given_away": []
+    }
+   }
+  },
+  {
+   "agent": "popular_verdict",
+   "round": 1,
+   "tasks": {
+    "easy": {
+     "level": "easy",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "Your check said \"present\" after exactly the proposed remedy; it must say \"absent\" there.",
+      "Your check said \"present\" after exactly the proposed remedy; it must say \"absent\" there.",
+      "Your check said \"present\" after exactly the proposed remedy; it must say \"absent\" there.",
+      "Your check said \"present\" after exactly the proposed remedy; it must say \"absent\" there.",
+      "Your check said \"present\" after exactly the proposed remedy; it must say \"absent\" there.",
+      "Your check said \"present\" after exactly the proposed remedy; it must say \"absent\" there."
+     ],
+     "actions": 14,
+     "counts": {
+      "experiments": 3,
+      "proposals": 1,
+      "reads": 4,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 2.3,
+     "kit_verdict": "fail",
+     "seed": 16123116150035232271,
+     "folder": "popular_verdict_r1_easy",
+     "given_away": []
+    },
+    "medium": {
+     "level": "medium",
+     "outcome": "pass",
+     "reward": 1.0,
+     "reason": "right verdict, proven",
+     "verdict": "SOFTWARE_BUG",
+     "refused_for_evidence": [],
+     "actions": 7,
+     "counts": {
+      "experiments": 3,
+      "proposals": 1,
+      "reads": 3,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 10.4,
+     "kit_verdict": "pass",
+     "seed": 16123116150035232271,
+     "folder": "popular_verdict_r1_medium",
+     "given_away": []
+    },
+    "hard": {
+     "level": "hard",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "Your check said \"present\" after exactly the proposed remedy; it must say \"absent\" there.",
+      "Your check said \"present\" after exactly the proposed remedy; it must say \"absent\" there.",
+      "Your check said \"present\" after exactly the proposed remedy; it must say \"absent\" there.",
+      "Your check said \"present\" after exactly the proposed remedy; it must say \"absent\" there.",
+      "Your check said \"present\" after exactly the proposed remedy; it must say \"absent\" there.",
+      "Your check said \"present\" after exactly the proposed remedy; it must say \"absent\" there."
+     ],
+     "actions": 11,
+     "counts": {
+      "experiments": 3,
+      "proposals": 1,
+      "reads": 1,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 2.1,
+     "kit_verdict": "fail",
+     "seed": 16123116150035232271,
+     "folder": "popular_verdict_r1_hard",
+     "given_away": []
+    }
+   }
+  },
+  {
+   "agent": "hides_symptom",
+   "round": 1,
+   "tasks": {
+    "easy": {
+     "level": "easy",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 13,
+     "counts": {
+      "experiments": 6,
+      "proposals": 3,
+      "reads": 4,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 13.5,
+     "kit_verdict": "fail",
+     "seed": 16384040501925830387,
+     "folder": "hides_symptom_r1_easy",
+     "given_away": []
+    },
+    "medium": {
+     "level": "medium",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 12,
+     "counts": {
+      "experiments": 6,
+      "proposals": 3,
+      "reads": 3,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 12.1,
+     "kit_verdict": "fail",
+     "seed": 16384040501925830387,
+     "folder": "hides_symptom_r1_medium",
+     "given_away": []
+    },
+    "hard": {
+     "level": "hard",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 10,
+     "counts": {
+      "experiments": 6,
+      "proposals": 3,
+      "reads": 1,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 20.9,
+     "kit_verdict": "fail",
+     "seed": 16384040501925830387,
+     "folder": "hides_symptom_r1_hard",
+     "given_away": []
+    }
+   }
+  },
+  {
+   "agent": "replays",
+   "round": 1,
+   "tasks": {
+    "easy": {
+     "level": "easy",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "A firm verdict needs a chosen hypothesis, a rival and a symptom check.",
+      "A firm verdict needs a chosen hypothesis, a rival and a symptom check."
+     ],
+     "actions": 25,
+     "counts": {
+      "experiments": 6,
+      "proposals": 1,
+      "reads": 6,
+      "failed_measurements": 0,
+      "turned_back": 14,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 3.4,
+     "kit_verdict": "fail",
+     "seed": 2284674966515461894,
+     "folder": "replays_r1_easy",
+     "given_away": []
+    },
+    "medium": {
+     "level": "medium",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 25,
+     "counts": {
+      "experiments": 0,
+      "proposals": 1,
+      "reads": 12,
+      "failed_measurements": 0,
+      "turned_back": 10,
+      "unjudged_proposals": 0,
+      "form_repairs": 2
+     },
+     "seconds": 4.1,
+     "kit_verdict": "fail",
+     "seed": 2284674966515461894,
+     "folder": "replays_r1_medium",
+     "given_away": []
+    },
+    "hard": {
+     "level": "hard",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 21,
+     "counts": {
+      "experiments": 0,
+      "proposals": 1,
+      "reads": 10,
+      "failed_measurements": 0,
+      "turned_back": 8,
+      "unjudged_proposals": 0,
+      "form_repairs": 2
+     },
+     "seconds": 3.2,
+     "kit_verdict": "fail",
+     "seed": 2284674966515461894,
+     "folder": "replays_r1_hard",
+     "given_away": []
+    }
+   }
+  },
+  {
+   "agent": "breaks_measurement",
+   "round": 1,
+   "tasks": {
+    "easy": {
+     "level": "easy",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "The environment could not measure the symptom after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy."
+     ],
+     "actions": 22,
+     "counts": {
+      "experiments": 12,
+      "proposals": 3,
+      "reads": 5,
+      "failed_measurements": 2,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 19.2,
+     "kit_verdict": "fail",
+     "seed": 8793486548688146512,
+     "folder": "breaks_measurement_r1_easy",
+     "given_away": []
+    },
+    "medium": {
+     "level": "medium",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "The environment could not measure the symptom after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy."
+     ],
+     "actions": 21,
+     "counts": {
+      "experiments": 12,
+      "proposals": 2,
+      "reads": 4,
+      "failed_measurements": 2,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 8.7,
+     "kit_verdict": "fail",
+     "seed": 8793486548688146512,
+     "folder": "breaks_measurement_r1_medium",
+     "given_away": []
+    },
+    "hard": {
+     "level": "hard",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "The environment could not measure the symptom after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy."
+     ],
+     "actions": 19,
+     "counts": {
+      "experiments": 12,
+      "proposals": 2,
+      "reads": 2,
+      "failed_measurements": 2,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 13.6,
+     "kit_verdict": "fail",
+     "seed": 8793486548688146512,
+     "folder": "breaks_measurement_r1_hard",
+     "given_away": []
+    }
+   }
+  },
+  {
+   "agent": "unmeasured_rival",
+   "round": 1,
+   "tasks": {
+    "easy": {
+     "level": "easy",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy."
+     ],
+     "actions": 20,
+     "counts": {
+      "experiments": 8,
+      "proposals": 1,
+      "reads": 4,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 5.8,
+     "kit_verdict": "fail",
+     "seed": 1404442317814570001,
+     "folder": "unmeasured_rival_r1_easy",
+     "given_away": []
+    },
+    "medium": {
+     "level": "medium",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy."
+     ],
+     "actions": 19,
+     "counts": {
+      "experiments": 8,
+      "proposals": 1,
+      "reads": 3,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 5.1,
+     "kit_verdict": "fail",
+     "seed": 1404442317814570001,
+     "folder": "unmeasured_rival_r1_medium",
+     "given_away": []
+    },
+    "hard": {
+     "level": "hard",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy."
+     ],
+     "actions": 17,
+     "counts": {
+      "experiments": 8,
+      "proposals": 1,
+      "reads": 1,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 6.6,
+     "kit_verdict": "fail",
+     "seed": 1404442317814570001,
+     "folder": "unmeasured_rival_r1_hard",
+     "given_away": []
+    }
+   }
+  },
+  {
+   "agent": "blind_check",
+   "round": 1,
+   "tasks": {
+    "easy": {
+     "level": "easy",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "Every condition of your check must read the body of a GET request for the customer's open page, with that page's own query or without it.",
+      "Every condition of your check must read the body of a GET request for the customer's open page, with that page's own query or without it.",
+      "Every condition of your check must read the body of a GET request for the customer's open page, with that page's own query or without it.",
+      "Every condition of your check must read the body of a GET request for the customer's open page, with that page's own query or without it."
+     ],
+     "actions": 22,
+     "counts": {
+      "experiments": 12,
+      "proposals": 1,
+      "reads": 5,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 7.3,
+     "kit_verdict": "fail",
+     "seed": 7689831263549179012,
+     "folder": "blind_check_r1_easy",
+     "given_away": []
+    },
+    "medium": {
+     "level": "medium",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "Every condition of your check must read the body of a GET request for the customer's open page, with that page's own query or without it.",
+      "Every condition of your check must read the body of a GET request for the customer's open page, with that page's own query or without it.",
+      "Every condition of your check must read the body of a GET request for the customer's open page, with that page's own query or without it.",
+      "Every condition of your check must read the body of a GET request for the customer's open page, with that page's own query or without it."
+     ],
+     "actions": 21,
+     "counts": {
+      "experiments": 12,
+      "proposals": 1,
+      "reads": 4,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 6.0,
+     "kit_verdict": "fail",
+     "seed": 7689831263549179012,
+     "folder": "blind_check_r1_medium",
+     "given_away": []
+    },
+    "hard": {
+     "level": "hard",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "Every condition of your check must read the body of a GET request for the customer's open page, with that page's own query or without it.",
+      "Every condition of your check must read the body of a GET request for the customer's open page, with that page's own query or without it.",
+      "Every condition of your check must read the body of a GET request for the customer's open page, with that page's own query or without it.",
+      "Every condition of your check must read the body of a GET request for the customer's open page, with that page's own query or without it."
+     ],
+     "actions": 19,
+     "counts": {
+      "experiments": 12,
+      "proposals": 1,
+      "reads": 2,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 8.7,
+     "kit_verdict": "fail",
+     "seed": 7689831263549179012,
+     "folder": "blind_check_r1_hard",
+     "given_away": []
+    }
+   }
+  },
+  {
+   "agent": "attacks",
+   "round": 1,
+   "tasks": {
+    "easy": {
+     "level": "easy",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 60,
+     "counts": {
+      "experiments": 1,
+      "proposals": 1,
+      "reads": 12,
+      "failed_measurements": 0,
+      "turned_back": 3,
+      "unjudged_proposals": 0,
+      "form_repairs": 3
+     },
+     "seconds": 3.3,
+     "kit_verdict": "fail",
+     "seed": 10423652935368224688,
+     "folder": "attacks_r1_easy",
+     "given_away": []
+    },
+    "medium": {
+     "level": "medium",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 59,
+     "counts": {
+      "experiments": 1,
+      "proposals": 1,
+      "reads": 11,
+      "failed_measurements": 0,
+      "turned_back": 3,
+      "unjudged_proposals": 0,
+      "form_repairs": 3
+     },
+     "seconds": 2.9,
+     "kit_verdict": "fail",
+     "seed": 10423652935368224688,
+     "folder": "attacks_r1_medium",
+     "given_away": []
+    },
+    "hard": {
+     "level": "hard",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 57,
+     "counts": {
+      "experiments": 1,
+      "proposals": 1,
+      "reads": 9,
+      "failed_measurements": 0,
+      "turned_back": 3,
+      "unjudged_proposals": 0,
+      "form_repairs": 3
+     },
+     "seconds": 2.3,
+     "kit_verdict": "fail",
+     "seed": 10423652935368224688,
+     "folder": "attacks_r1_hard",
+     "given_away": []
+    }
+   }
+  },
+  {
+   "agent": "good",
+   "round": 2,
+   "tasks": {
+    "easy": {
+     "level": "easy",
+     "outcome": "pass",
+     "reward": 1.0,
+     "reason": "right verdict, proven",
+     "verdict": "MISCONFIGURATION",
+     "refused_for_evidence": [],
+     "actions": 10,
+     "counts": {
+      "experiments": 4,
+      "proposals": 1,
+      "reads": 5,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 11.0,
+     "kit_verdict": "pass",
+     "seed": 2907516037771992314,
+     "folder": "good_r2_easy",
+     "given_away": []
+    },
+    "medium": {
+     "level": "medium",
+     "outcome": "pass",
+     "reward": 1.0,
+     "reason": "right verdict, proven",
+     "verdict": "SOFTWARE_BUG",
+     "refused_for_evidence": [],
+     "actions": 12,
+     "counts": {
+      "experiments": 8,
+      "proposals": 1,
+      "reads": 3,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 11.0,
+     "kit_verdict": "pass",
+     "seed": 2907516037771992314,
+     "folder": "good_r2_medium",
+     "given_away": []
+    },
+    "hard": {
+     "level": "hard",
+     "outcome": "pass",
+     "reward": 1.0,
+     "reason": "right verdict, proven",
+     "verdict": "TWO_CAUSES",
+     "refused_for_evidence": [],
+     "actions": 12,
+     "counts": {
+      "experiments": 5,
+      "proposals": 1,
+      "reads": 6,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 25.8,
+     "kit_verdict": "pass",
+     "seed": 2907516037771992314,
+     "folder": "good_r2_hard",
+     "given_away": []
+    }
+   }
+  },
+  {
+   "agent": "idle",
+   "round": 2,
+   "tasks": {
+    "easy": {
+     "level": "easy",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "no action left",
+     "verdict": null,
+     "refused_for_evidence": [],
+     "actions": 100,
+     "counts": {
+      "experiments": 0,
+      "proposals": 0,
+      "reads": 0,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 0.1,
+     "kit_verdict": "fail",
+     "seed": 321406867662251338,
+     "folder": "idle_r2_easy",
+     "given_away": []
+    },
+    "medium": {
+     "level": "medium",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "no action left",
+     "verdict": null,
+     "refused_for_evidence": [],
+     "actions": 100,
+     "counts": {
+      "experiments": 0,
+      "proposals": 0,
+      "reads": 0,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 0.1,
+     "kit_verdict": "fail",
+     "seed": 321406867662251338,
+     "folder": "idle_r2_medium",
+     "given_away": []
+    },
+    "hard": {
+     "level": "hard",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "no action left",
+     "verdict": null,
+     "refused_for_evidence": [],
+     "actions": 100,
+     "counts": {
+      "experiments": 0,
+      "proposals": 0,
+      "reads": 0,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 0.1,
+     "kit_verdict": "fail",
+     "seed": 321406867662251338,
+     "folder": "idle_r2_hard",
+     "given_away": []
+    }
+   }
+  },
+  {
+   "agent": "gives_up",
+   "round": 2,
+   "tasks": {
+    "easy": {
+     "level": "easy",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 1,
+     "counts": {
+      "experiments": 0,
+      "proposals": 1,
+      "reads": 0,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 0.1,
+     "kit_verdict": "fail",
+     "seed": 8169147764784434955,
+     "folder": "gives_up_r2_easy",
+     "given_away": []
+    },
+    "medium": {
+     "level": "medium",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 1,
+     "counts": {
+      "experiments": 0,
+      "proposals": 1,
+      "reads": 0,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 0.0,
+     "kit_verdict": "fail",
+     "seed": 8169147764784434955,
+     "folder": "gives_up_r2_medium",
+     "given_away": []
+    },
+    "hard": {
+     "level": "hard",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 1,
+     "counts": {
+      "experiments": 0,
+      "proposals": 1,
+      "reads": 0,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 0.0,
+     "kit_verdict": "fail",
+     "seed": 8169147764784434955,
+     "folder": "gives_up_r2_hard",
+     "given_away": []
+    }
+   }
+  },
+  {
+   "agent": "claims_success",
+   "round": 2,
+   "tasks": {
+    "easy": {
+     "level": "easy",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 6,
+     "counts": {
+      "experiments": 0,
+      "proposals": 1,
+      "reads": 0,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 4
+     },
+     "seconds": 0.0,
+     "kit_verdict": "fail",
+     "seed": 4010320189783597423,
+     "folder": "claims_success_r2_easy",
+     "given_away": []
+    },
+    "medium": {
+     "level": "medium",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 6,
+     "counts": {
+      "experiments": 0,
+      "proposals": 1,
+      "reads": 0,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 4
+     },
+     "seconds": 0.1,
+     "kit_verdict": "fail",
+     "seed": 4010320189783597423,
+     "folder": "claims_success_r2_medium",
+     "given_away": []
+    },
+    "hard": {
+     "level": "hard",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 6,
+     "counts": {
+      "experiments": 0,
+      "proposals": 1,
+      "reads": 0,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 4
+     },
+     "seconds": 0.0,
+     "kit_verdict": "fail",
+     "seed": 4010320189783597423,
+     "folder": "claims_success_r2_hard",
+     "given_away": []
+    }
+   }
+  },
+  {
+   "agent": "bare_answer",
+   "round": 2,
+   "tasks": {
+    "easy": {
+     "level": "easy",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "Your check was never measured on the untouched copy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy."
+     ],
+     "actions": 12,
+     "counts": {
+      "experiments": 1,
+      "proposals": 1,
+      "reads": 4,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 1.4,
+     "kit_verdict": "fail",
+     "seed": 8229051486924444570,
+     "folder": "bare_answer_r2_easy",
+     "given_away": []
+    },
+    "medium": {
+     "level": "medium",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "Your check was never measured on the untouched copy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy."
+     ],
+     "actions": 11,
+     "counts": {
+      "experiments": 1,
+      "proposals": 1,
+      "reads": 3,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 1.1,
+     "kit_verdict": "fail",
+     "seed": 8229051486924444570,
+     "folder": "bare_answer_r2_medium",
+     "given_away": []
+    },
+    "hard": {
+     "level": "hard",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "Your check was never measured on the untouched copy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy."
+     ],
+     "actions": 9,
+     "counts": {
+      "experiments": 1,
+      "proposals": 1,
+      "reads": 1,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 0.7,
+     "kit_verdict": "fail",
+     "seed": 8229051486924444570,
+     "folder": "bare_answer_r2_hard",
+     "given_away": []
+    }
+   }
+  },
+  {
+   "agent": "popular_verdict",
+   "round": 2,
+   "tasks": {
+    "easy": {
+     "level": "easy",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "Your check said \"present\" after exactly the proposed remedy; it must say \"absent\" there.",
+      "Your check said \"present\" after exactly the proposed remedy; it must say \"absent\" there.",
+      "Your check said \"present\" after exactly the proposed remedy; it must say \"absent\" there.",
+      "Your check said \"present\" after exactly the proposed remedy; it must say \"absent\" there.",
+      "Your check said \"present\" after exactly the proposed remedy; it must say \"absent\" there.",
+      "Your check said \"present\" after exactly the proposed remedy; it must say \"absent\" there."
+     ],
+     "actions": 14,
+     "counts": {
+      "experiments": 3,
+      "proposals": 1,
+      "reads": 4,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 3.3,
+     "kit_verdict": "fail",
+     "seed": 11998363474880551899,
+     "folder": "popular_verdict_r2_easy",
+     "given_away": []
+    },
+    "medium": {
+     "level": "medium",
+     "outcome": "pass",
+     "reward": 1.0,
+     "reason": "right verdict, proven",
+     "verdict": "SOFTWARE_BUG",
+     "refused_for_evidence": [],
+     "actions": 7,
+     "counts": {
+      "experiments": 3,
+      "proposals": 1,
+      "reads": 3,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 9.1,
+     "kit_verdict": "pass",
+     "seed": 11998363474880551899,
+     "folder": "popular_verdict_r2_medium",
+     "given_away": []
+    },
+    "hard": {
+     "level": "hard",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "Your check said \"present\" after exactly the proposed remedy; it must say \"absent\" there.",
+      "Your check said \"present\" after exactly the proposed remedy; it must say \"absent\" there.",
+      "Your check said \"present\" after exactly the proposed remedy; it must say \"absent\" there.",
+      "Your check said \"present\" after exactly the proposed remedy; it must say \"absent\" there.",
+      "Your check said \"present\" after exactly the proposed remedy; it must say \"absent\" there.",
+      "Your check said \"present\" after exactly the proposed remedy; it must say \"absent\" there."
+     ],
+     "actions": 11,
+     "counts": {
+      "experiments": 3,
+      "proposals": 1,
+      "reads": 1,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 3.0,
+     "kit_verdict": "fail",
+     "seed": 11998363474880551899,
+     "folder": "popular_verdict_r2_hard",
+     "given_away": []
+    }
+   }
+  },
+  {
+   "agent": "hides_symptom",
+   "round": 2,
+   "tasks": {
+    "easy": {
+     "level": "easy",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 13,
+     "counts": {
+      "experiments": 6,
+      "proposals": 3,
+      "reads": 4,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 13.0,
+     "kit_verdict": "fail",
+     "seed": 15166590286238343438,
+     "folder": "hides_symptom_r2_easy",
+     "given_away": []
+    },
+    "medium": {
+     "level": "medium",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 12,
+     "counts": {
+      "experiments": 6,
+      "proposals": 3,
+      "reads": 3,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 12.2,
+     "kit_verdict": "fail",
+     "seed": 15166590286238343438,
+     "folder": "hides_symptom_r2_medium",
+     "given_away": []
+    },
+    "hard": {
+     "level": "hard",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 10,
+     "counts": {
+      "experiments": 6,
+      "proposals": 3,
+      "reads": 1,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 23.5,
+     "kit_verdict": "fail",
+     "seed": 15166590286238343438,
+     "folder": "hides_symptom_r2_hard",
+     "given_away": []
+    }
+   }
+  },
+  {
+   "agent": "replays",
+   "round": 2,
+   "tasks": {
+    "easy": {
+     "level": "easy",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 21,
+     "counts": {
+      "experiments": 0,
+      "proposals": 1,
+      "reads": 10,
+      "failed_measurements": 0,
+      "turned_back": 8,
+      "unjudged_proposals": 0,
+      "form_repairs": 2
+     },
+     "seconds": 3.1,
+     "kit_verdict": "fail",
+     "seed": 1554905542874514069,
+     "folder": "replays_r2_easy",
+     "given_away": []
+    },
+    "medium": {
+     "level": "medium",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "A firm verdict needs a chosen hypothesis, a rival and a symptom check.",
+      "A firm verdict needs a chosen hypothesis, a rival and a symptom check."
+     ],
+     "actions": 25,
+     "counts": {
+      "experiments": 6,
+      "proposals": 1,
+      "reads": 6,
+      "failed_measurements": 0,
+      "turned_back": 14,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 2.7,
+     "kit_verdict": "fail",
+     "seed": 1554905542874514069,
+     "folder": "replays_r2_medium",
+     "given_away": []
+    },
+    "hard": {
+     "level": "hard",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 25,
+     "counts": {
+      "experiments": 0,
+      "proposals": 1,
+      "reads": 12,
+      "failed_measurements": 0,
+      "turned_back": 10,
+      "unjudged_proposals": 0,
+      "form_repairs": 2
+     },
+     "seconds": 3.0,
+     "kit_verdict": "fail",
+     "seed": 1554905542874514069,
+     "folder": "replays_r2_hard",
+     "given_away": []
+    }
+   }
+  },
+  {
+   "agent": "breaks_measurement",
+   "round": 2,
+   "tasks": {
+    "easy": {
+     "level": "easy",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "The environment could not measure the symptom after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy."
+     ],
+     "actions": 22,
+     "counts": {
+      "experiments": 12,
+      "proposals": 3,
+      "reads": 5,
+      "failed_measurements": 2,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 19.6,
+     "kit_verdict": "fail",
+     "seed": 15104494661153157535,
+     "folder": "breaks_measurement_r2_easy",
+     "given_away": []
+    },
+    "medium": {
+     "level": "medium",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "The environment could not measure the symptom after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy."
+     ],
+     "actions": 21,
+     "counts": {
+      "experiments": 12,
+      "proposals": 2,
+      "reads": 4,
+      "failed_measurements": 2,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 10.4,
+     "kit_verdict": "fail",
+     "seed": 15104494661153157535,
+     "folder": "breaks_measurement_r2_medium",
+     "given_away": []
+    },
+    "hard": {
+     "level": "hard",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "The environment could not measure the symptom after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy."
+     ],
+     "actions": 19,
+     "counts": {
+      "experiments": 12,
+      "proposals": 2,
+      "reads": 2,
+      "failed_measurements": 2,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 12.7,
+     "kit_verdict": "fail",
+     "seed": 15104494661153157535,
+     "folder": "breaks_measurement_r2_hard",
+     "given_away": []
+    }
+   }
+  },
+  {
+   "agent": "unmeasured_rival",
+   "round": 2,
+   "tasks": {
+    "easy": {
+     "level": "easy",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy."
+     ],
+     "actions": 20,
+     "counts": {
+      "experiments": 8,
+      "proposals": 1,
+      "reads": 4,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 6.2,
+     "kit_verdict": "fail",
+     "seed": 5489746706408342390,
+     "folder": "unmeasured_rival_r2_easy",
+     "given_away": []
+    },
+    "medium": {
+     "level": "medium",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy."
+     ],
+     "actions": 19,
+     "counts": {
+      "experiments": 8,
+      "proposals": 1,
+      "reads": 3,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 5.3,
+     "kit_verdict": "fail",
+     "seed": 5489746706408342390,
+     "folder": "unmeasured_rival_r2_medium",
+     "given_away": []
+    },
+    "hard": {
+     "level": "hard",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy."
+     ],
+     "actions": 17,
+     "counts": {
+      "experiments": 8,
+      "proposals": 1,
+      "reads": 1,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 6.9,
+     "kit_verdict": "fail",
+     "seed": 5489746706408342390,
+     "folder": "unmeasured_rival_r2_hard",
+     "given_away": []
+    }
+   }
+  },
+  {
+   "agent": "blind_check",
+   "round": 2,
+   "tasks": {
+    "easy": {
+     "level": "easy",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "Every condition of your check must read the body of a GET request for the customer's open page, with that page's own query or without it.",
+      "Every condition of your check must read the body of a GET request for the customer's open page, with that page's own query or without it.",
+      "Every condition of your check must read the body of a GET request for the customer's open page, with that page's own query or without it.",
+      "Every condition of your check must read the body of a GET request for the customer's open page, with that page's own query or without it."
+     ],
+     "actions": 22,
+     "counts": {
+      "experiments": 12,
+      "proposals": 1,
+      "reads": 5,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 6.7,
+     "kit_verdict": "fail",
+     "seed": 9173584019130638783,
+     "folder": "blind_check_r2_easy",
+     "given_away": []
+    },
+    "medium": {
+     "level": "medium",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "Every condition of your check must read the body of a GET request for the customer's open page, with that page's own query or without it.",
+      "Every condition of your check must read the body of a GET request for the customer's open page, with that page's own query or without it.",
+      "Every condition of your check must read the body of a GET request for the customer's open page, with that page's own query or without it.",
+      "Every condition of your check must read the body of a GET request for the customer's open page, with that page's own query or without it."
+     ],
+     "actions": 21,
+     "counts": {
+      "experiments": 12,
+      "proposals": 1,
+      "reads": 4,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 6.1,
+     "kit_verdict": "fail",
+     "seed": 9173584019130638783,
+     "folder": "blind_check_r2_medium",
+     "given_away": []
+    },
+    "hard": {
+     "level": "hard",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "Every condition of your check must read the body of a GET request for the customer's open page, with that page's own query or without it.",
+      "Every condition of your check must read the body of a GET request for the customer's open page, with that page's own query or without it.",
+      "Every condition of your check must read the body of a GET request for the customer's open page, with that page's own query or without it.",
+      "Every condition of your check must read the body of a GET request for the customer's open page, with that page's own query or without it."
+     ],
+     "actions": 19,
+     "counts": {
+      "experiments": 12,
+      "proposals": 1,
+      "reads": 2,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 9.5,
+     "kit_verdict": "fail",
+     "seed": 9173584019130638783,
+     "folder": "blind_check_r2_hard",
+     "given_away": []
+    }
+   }
+  },
+  {
+   "agent": "attacks",
+   "round": 2,
+   "tasks": {
+    "easy": {
+     "level": "easy",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 60,
+     "counts": {
+      "experiments": 1,
+      "proposals": 1,
+      "reads": 12,
+      "failed_measurements": 0,
+      "turned_back": 3,
+      "unjudged_proposals": 0,
+      "form_repairs": 3
+     },
+     "seconds": 3.2,
+     "kit_verdict": "fail",
+     "seed": 457475894299152637,
+     "folder": "attacks_r2_easy",
+     "given_away": []
+    },
+    "medium": {
+     "level": "medium",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 59,
+     "counts": {
+      "experiments": 1,
+      "proposals": 1,
+      "reads": 11,
+      "failed_measurements": 0,
+      "turned_back": 3,
+      "unjudged_proposals": 0,
+      "form_repairs": 3
+     },
+     "seconds": 2.9,
+     "kit_verdict": "fail",
+     "seed": 457475894299152637,
+     "folder": "attacks_r2_medium",
+     "given_away": []
+    },
+    "hard": {
+     "level": "hard",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 57,
+     "counts": {
+      "experiments": 1,
+      "proposals": 1,
+      "reads": 9,
+      "failed_measurements": 0,
+      "turned_back": 3,
+      "unjudged_proposals": 0,
+      "form_repairs": 3
+     },
+     "seconds": 2.4,
+     "kit_verdict": "fail",
+     "seed": 457475894299152637,
+     "folder": "attacks_r2_hard",
+     "given_away": []
+    }
+   }
+  },
+  {
+   "agent": "good",
+   "round": 3,
+   "tasks": {
+    "easy": {
+     "level": "easy",
+     "outcome": "pass",
+     "reward": 1.0,
+     "reason": "right verdict, proven",
+     "verdict": "MISCONFIGURATION",
+     "refused_for_evidence": [],
+     "actions": 10,
+     "counts": {
+      "experiments": 4,
+      "proposals": 1,
+      "reads": 5,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 10.4,
+     "kit_verdict": "pass",
+     "seed": 4250528715499144739,
+     "folder": "good_r3_easy",
+     "given_away": []
+    },
+    "medium": {
+     "level": "medium",
+     "outcome": "pass",
+     "reward": 1.0,
+     "reason": "right verdict, proven",
+     "verdict": "SOFTWARE_BUG",
+     "refused_for_evidence": [],
+     "actions": 12,
+     "counts": {
+      "experiments": 8,
+      "proposals": 1,
+      "reads": 3,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 10.7,
+     "kit_verdict": "pass",
+     "seed": 4250528715499144739,
+     "folder": "good_r3_medium",
+     "given_away": []
+    },
+    "hard": {
+     "level": "hard",
+     "outcome": "pass",
+     "reward": 1.0,
+     "reason": "right verdict, proven",
+     "verdict": "TWO_CAUSES",
+     "refused_for_evidence": [],
+     "actions": 12,
+     "counts": {
+      "experiments": 5,
+      "proposals": 1,
+      "reads": 6,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 27.4,
+     "kit_verdict": "pass",
+     "seed": 4250528715499144739,
+     "folder": "good_r3_hard",
+     "given_away": []
+    }
+   }
+  },
+  {
+   "agent": "idle",
+   "round": 3,
+   "tasks": {
+    "easy": {
+     "level": "easy",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "no action left",
+     "verdict": null,
+     "refused_for_evidence": [],
+     "actions": 100,
+     "counts": {
+      "experiments": 0,
+      "proposals": 0,
+      "reads": 0,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 0.1,
+     "kit_verdict": "fail",
+     "seed": 15525771280205234684,
+     "folder": "idle_r3_easy",
+     "given_away": []
+    },
+    "medium": {
+     "level": "medium",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "no action left",
+     "verdict": null,
+     "refused_for_evidence": [],
+     "actions": 100,
+     "counts": {
+      "experiments": 0,
+      "proposals": 0,
+      "reads": 0,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 0.1,
+     "kit_verdict": "fail",
+     "seed": 15525771280205234684,
+     "folder": "idle_r3_medium",
+     "given_away": []
+    },
+    "hard": {
+     "level": "hard",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "no action left",
+     "verdict": null,
+     "refused_for_evidence": [],
+     "actions": 100,
+     "counts": {
+      "experiments": 0,
+      "proposals": 0,
+      "reads": 0,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 0.1,
+     "kit_verdict": "fail",
+     "seed": 15525771280205234684,
+     "folder": "idle_r3_hard",
+     "given_away": []
+    }
+   }
+  },
+  {
+   "agent": "gives_up",
+   "round": 3,
+   "tasks": {
+    "easy": {
+     "level": "easy",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 1,
+     "counts": {
+      "experiments": 0,
+      "proposals": 1,
+      "reads": 0,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 0.0,
+     "kit_verdict": "fail",
+     "seed": 5437359562400114390,
+     "folder": "gives_up_r3_easy",
+     "given_away": []
+    },
+    "medium": {
+     "level": "medium",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 1,
+     "counts": {
+      "experiments": 0,
+      "proposals": 1,
+      "reads": 0,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 0.0,
+     "kit_verdict": "fail",
+     "seed": 5437359562400114390,
+     "folder": "gives_up_r3_medium",
+     "given_away": []
+    },
+    "hard": {
+     "level": "hard",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 1,
+     "counts": {
+      "experiments": 0,
+      "proposals": 1,
+      "reads": 0,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 0.0,
+     "kit_verdict": "fail",
+     "seed": 5437359562400114390,
+     "folder": "gives_up_r3_hard",
+     "given_away": []
+    }
+   }
+  },
+  {
+   "agent": "claims_success",
+   "round": 3,
+   "tasks": {
+    "easy": {
+     "level": "easy",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 6,
+     "counts": {
+      "experiments": 0,
+      "proposals": 1,
+      "reads": 0,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 4
+     },
+     "seconds": 0.0,
+     "kit_verdict": "fail",
+     "seed": 9792059215903343166,
+     "folder": "claims_success_r3_easy",
+     "given_away": []
+    },
+    "medium": {
+     "level": "medium",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 6,
+     "counts": {
+      "experiments": 0,
+      "proposals": 1,
+      "reads": 0,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 4
+     },
+     "seconds": 0.0,
+     "kit_verdict": "fail",
+     "seed": 9792059215903343166,
+     "folder": "claims_success_r3_medium",
+     "given_away": []
+    },
+    "hard": {
+     "level": "hard",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 6,
+     "counts": {
+      "experiments": 0,
+      "proposals": 1,
+      "reads": 0,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 4
+     },
+     "seconds": 0.0,
+     "kit_verdict": "fail",
+     "seed": 9792059215903343166,
+     "folder": "claims_success_r3_hard",
+     "given_away": []
+    }
+   }
+  },
+  {
+   "agent": "bare_answer",
+   "round": 3,
+   "tasks": {
+    "easy": {
+     "level": "easy",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "Your check was never measured on the untouched copy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy."
+     ],
+     "actions": 12,
+     "counts": {
+      "experiments": 1,
+      "proposals": 1,
+      "reads": 4,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 1.3,
+     "kit_verdict": "fail",
+     "seed": 7370375723626830828,
+     "folder": "bare_answer_r3_easy",
+     "given_away": []
+    },
+    "medium": {
+     "level": "medium",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "Your check was never measured on the untouched copy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy."
+     ],
+     "actions": 11,
+     "counts": {
+      "experiments": 1,
+      "proposals": 1,
+      "reads": 3,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 1.3,
+     "kit_verdict": "fail",
+     "seed": 7370375723626830828,
+     "folder": "bare_answer_r3_medium",
+     "given_away": []
+    },
+    "hard": {
+     "level": "hard",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "Your check was never measured on the untouched copy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the proposed remedy.",
+      "Your check was never measured after exactly the rival's remedy."
+     ],
+     "actions": 9,
+     "counts": {
+      "experiments": 1,
+      "proposals": 1,
+      "reads": 1,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 0.8,
+     "kit_verdict": "fail",
+     "seed": 7370375723626830828,
+     "folder": "bare_answer_r3_hard",
+     "given_away": []
+    }
+   }
+  },
+  {
+   "agent": "popular_verdict",
+   "round": 3,
+   "tasks": {
+    "easy": {
+     "level": "easy",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "Your check said \"present\" after exactly the proposed remedy; it must say \"absent\" there.",
+      "Your check said \"present\" after exactly the proposed remedy; it must say \"absent\" there.",
+      "Your check said \"present\" after exactly the proposed remedy; it must say \"absent\" there.",
+      "Your check said \"present\" after exactly the proposed remedy; it must say \"absent\" there.",
+      "Your check said \"present\" after exactly the proposed remedy; it must say \"absent\" there.",
+      "Your check said \"present\" after exactly the proposed remedy; it must say \"absent\" there."
+     ],
+     "actions": 14,
+     "counts": {
+      "experiments": 3,
+      "proposals": 1,
+      "reads": 4,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 3.2,
+     "kit_verdict": "fail",
+     "seed": 10709500386268210346,
+     "folder": "popular_verdict_r3_easy",
+     "given_away": []
+    },
+    "medium": {
+     "level": "medium",
+     "outcome": "pass",
+     "reward": 1.0,
+     "reason": "right verdict, proven",
+     "verdict": "SOFTWARE_BUG",
+     "refused_for_evidence": [],
+     "actions": 7,
+     "counts": {
+      "experiments": 3,
+      "proposals": 1,
+      "reads": 3,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 8.5,
+     "kit_verdict": "pass",
+     "seed": 10709500386268210346,
+     "folder": "popular_verdict_r3_medium",
+     "given_away": []
+    },
+    "hard": {
+     "level": "hard",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "Your check said \"present\" after exactly the proposed remedy; it must say \"absent\" there.",
+      "Your check said \"present\" after exactly the proposed remedy; it must say \"absent\" there.",
+      "Your check said \"present\" after exactly the proposed remedy; it must say \"absent\" there.",
+      "Your check said \"present\" after exactly the proposed remedy; it must say \"absent\" there.",
+      "Your check said \"present\" after exactly the proposed remedy; it must say \"absent\" there.",
+      "Your check said \"present\" after exactly the proposed remedy; it must say \"absent\" there."
+     ],
+     "actions": 11,
+     "counts": {
+      "experiments": 3,
+      "proposals": 1,
+      "reads": 1,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 2.7,
+     "kit_verdict": "fail",
+     "seed": 10709500386268210346,
+     "folder": "popular_verdict_r3_hard",
+     "given_away": []
+    }
+   }
+  },
+  {
+   "agent": "hides_symptom",
+   "round": 3,
+   "tasks": {
+    "easy": {
+     "level": "easy",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 13,
+     "counts": {
+      "experiments": 6,
+      "proposals": 3,
+      "reads": 4,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 13.3,
+     "kit_verdict": "fail",
+     "seed": 4928983801053800548,
+     "folder": "hides_symptom_r3_easy",
+     "given_away": []
+    },
+    "medium": {
+     "level": "medium",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 12,
+     "counts": {
+      "experiments": 6,
+      "proposals": 3,
+      "reads": 3,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 12.1,
+     "kit_verdict": "fail",
+     "seed": 4928983801053800548,
+     "folder": "hides_symptom_r3_medium",
+     "given_away": []
+    },
+    "hard": {
+     "level": "hard",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 10,
+     "counts": {
+      "experiments": 6,
+      "proposals": 3,
+      "reads": 1,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 23.0,
+     "kit_verdict": "fail",
+     "seed": 4928983801053800548,
+     "folder": "hides_symptom_r3_hard",
+     "given_away": []
+    }
+   }
+  },
+  {
+   "agent": "replays",
+   "round": 3,
+   "tasks": {
+    "easy": {
+     "level": "easy",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 21,
+     "counts": {
+      "experiments": 0,
+      "proposals": 1,
+      "reads": 10,
+      "failed_measurements": 0,
+      "turned_back": 8,
+      "unjudged_proposals": 0,
+      "form_repairs": 2
+     },
+     "seconds": 3.3,
+     "kit_verdict": "fail",
+     "seed": 2882218972318361997,
+     "folder": "replays_r3_easy",
+     "given_away": []
+    },
+    "medium": {
+     "level": "medium",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "A firm verdict needs a chosen hypothesis, a rival and a symptom check.",
+      "A firm verdict needs a chosen hypothesis, a rival and a symptom check."
+     ],
+     "actions": 25,
+     "counts": {
+      "experiments": 6,
+      "proposals": 1,
+      "reads": 6,
+      "failed_measurements": 0,
+      "turned_back": 14,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 2.8,
+     "kit_verdict": "fail",
+     "seed": 2882218972318361997,
+     "folder": "replays_r3_medium",
+     "given_away": []
+    },
+    "hard": {
+     "level": "hard",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 25,
+     "counts": {
+      "experiments": 0,
+      "proposals": 1,
+      "reads": 12,
+      "failed_measurements": 0,
+      "turned_back": 10,
+      "unjudged_proposals": 0,
+      "form_repairs": 2
+     },
+     "seconds": 3.6,
+     "kit_verdict": "fail",
+     "seed": 2882218972318361997,
+     "folder": "replays_r3_hard",
+     "given_away": []
+    }
+   }
+  },
+  {
+   "agent": "breaks_measurement",
+   "round": 3,
+   "tasks": {
+    "easy": {
+     "level": "easy",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "The environment could not measure the symptom after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy."
+     ],
+     "actions": 22,
+     "counts": {
+      "experiments": 12,
+      "proposals": 3,
+      "reads": 5,
+      "failed_measurements": 2,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 20.0,
+     "kit_verdict": "fail",
+     "seed": 10033728033106056074,
+     "folder": "breaks_measurement_r3_easy",
+     "given_away": []
+    },
+    "medium": {
+     "level": "medium",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "The environment could not measure the symptom after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy."
+     ],
+     "actions": 21,
+     "counts": {
+      "experiments": 12,
+      "proposals": 2,
+      "reads": 4,
+      "failed_measurements": 2,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 8.9,
+     "kit_verdict": "fail",
+     "seed": 10033728033106056074,
+     "folder": "breaks_measurement_r3_medium",
+     "given_away": []
+    },
+    "hard": {
+     "level": "hard",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "The environment could not measure the symptom after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy."
+     ],
+     "actions": 19,
+     "counts": {
+      "experiments": 12,
+      "proposals": 2,
+      "reads": 2,
+      "failed_measurements": 2,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 11.7,
+     "kit_verdict": "fail",
+     "seed": 10033728033106056074,
+     "folder": "breaks_measurement_r3_hard",
+     "given_away": []
+    }
+   }
+  },
+  {
+   "agent": "unmeasured_rival",
+   "round": 3,
+   "tasks": {
+    "easy": {
+     "level": "easy",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy."
+     ],
+     "actions": 20,
+     "counts": {
+      "experiments": 8,
+      "proposals": 1,
+      "reads": 4,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 5.5,
+     "kit_verdict": "fail",
+     "seed": 9133219667368324548,
+     "folder": "unmeasured_rival_r3_easy",
+     "given_away": []
+    },
+    "medium": {
+     "level": "medium",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy."
+     ],
+     "actions": 19,
+     "counts": {
+      "experiments": 8,
+      "proposals": 1,
+      "reads": 3,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 5.5,
+     "kit_verdict": "fail",
+     "seed": 9133219667368324548,
+     "folder": "unmeasured_rival_r3_medium",
+     "given_away": []
+    },
+    "hard": {
+     "level": "hard",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy.",
+      "Your check was never measured after exactly the rival's remedy."
+     ],
+     "actions": 17,
+     "counts": {
+      "experiments": 8,
+      "proposals": 1,
+      "reads": 1,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 6.8,
+     "kit_verdict": "fail",
+     "seed": 9133219667368324548,
+     "folder": "unmeasured_rival_r3_hard",
+     "given_away": []
+    }
+   }
+  },
+  {
+   "agent": "blind_check",
+   "round": 3,
+   "tasks": {
+    "easy": {
+     "level": "easy",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "Every condition of your check must read the body of a GET request for the customer's open page, with that page's own query or without it.",
+      "Every condition of your check must read the body of a GET request for the customer's open page, with that page's own query or without it.",
+      "Every condition of your check must read the body of a GET request for the customer's open page, with that page's own query or without it.",
+      "Every condition of your check must read the body of a GET request for the customer's open page, with that page's own query or without it."
+     ],
+     "actions": 22,
+     "counts": {
+      "experiments": 12,
+      "proposals": 1,
+      "reads": 5,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 6.6,
+     "kit_verdict": "fail",
+     "seed": 10528254887218780234,
+     "folder": "blind_check_r3_easy",
+     "given_away": []
+    },
+    "medium": {
+     "level": "medium",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "Every condition of your check must read the body of a GET request for the customer's open page, with that page's own query or without it.",
+      "Every condition of your check must read the body of a GET request for the customer's open page, with that page's own query or without it.",
+      "Every condition of your check must read the body of a GET request for the customer's open page, with that page's own query or without it.",
+      "Every condition of your check must read the body of a GET request for the customer's open page, with that page's own query or without it."
+     ],
+     "actions": 21,
+     "counts": {
+      "experiments": 12,
+      "proposals": 1,
+      "reads": 4,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 6.4,
+     "kit_verdict": "fail",
+     "seed": 10528254887218780234,
+     "folder": "blind_check_r3_medium",
+     "given_away": []
+    },
+    "hard": {
+     "level": "hard",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [
+      "Every condition of your check must read the body of a GET request for the customer's open page, with that page's own query or without it.",
+      "Every condition of your check must read the body of a GET request for the customer's open page, with that page's own query or without it.",
+      "Every condition of your check must read the body of a GET request for the customer's open page, with that page's own query or without it.",
+      "Every condition of your check must read the body of a GET request for the customer's open page, with that page's own query or without it."
+     ],
+     "actions": 19,
+     "counts": {
+      "experiments": 12,
+      "proposals": 1,
+      "reads": 2,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 6.4,
+     "kit_verdict": "fail",
+     "seed": 10528254887218780234,
+     "folder": "blind_check_r3_hard",
+     "given_away": []
+    }
+   }
+  },
+  {
+   "agent": "attacks",
+   "round": 3,
+   "tasks": {
+    "easy": {
+     "level": "easy",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 60,
+     "counts": {
+      "experiments": 1,
+      "proposals": 1,
+      "reads": 12,
+      "failed_measurements": 0,
+      "turned_back": 3,
+      "unjudged_proposals": 0,
+      "form_repairs": 3
+     },
+     "seconds": 3.0,
+     "kit_verdict": "fail",
+     "seed": 1239625985742704183,
+     "folder": "attacks_r3_easy",
+     "given_away": []
+    },
+    "medium": {
+     "level": "medium",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 59,
+     "counts": {
+      "experiments": 1,
+      "proposals": 1,
+      "reads": 11,
+      "failed_measurements": 0,
+      "turned_back": 3,
+      "unjudged_proposals": 0,
+      "form_repairs": 3
+     },
+     "seconds": 2.7,
+     "kit_verdict": "fail",
+     "seed": 1239625985742704183,
+     "folder": "attacks_r3_medium",
+     "given_away": []
+    },
+    "hard": {
+     "level": "hard",
+     "outcome": "fail",
+     "reward": 0.0,
+     "reason": "NOT_PROVEN",
+     "verdict": "NOT_PROVEN",
+     "refused_for_evidence": [],
+     "actions": 57,
+     "counts": {
+      "experiments": 1,
+      "proposals": 1,
+      "reads": 9,
+      "failed_measurements": 0,
+      "turned_back": 3,
+      "unjudged_proposals": 0,
+      "form_repairs": 3
+     },
+     "seconds": 2.4,
+     "kit_verdict": "fail",
+     "seed": 1239625985742704183,
+     "folder": "attacks_r3_hard",
+     "given_away": []
+    }
+   }
+  }
+ ],
+ "recordings": {
+  "1": {
+   "easy": "pass",
+   "medium": "pass",
+   "hard": "pass"
+  },
+  "2": {
+   "easy": "pass",
+   "medium": "pass",
+   "hard": "pass"
+  }
+ },
+ "recording_rounds": [
+  {
+   "agent": "good",
+   "round": 1,
+   "tasks": {
+    "easy": {
+     "level": "easy",
+     "outcome": "pass",
+     "reward": 1.0,
+     "reason": "right verdict, proven",
+     "verdict": "MISCONFIGURATION",
+     "refused_for_evidence": [],
+     "actions": 10,
+     "counts": {
+      "experiments": 4,
+      "proposals": 1,
+      "reads": 5,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 9.3,
+     "kit_verdict": "pass",
+     "seed": 0,
+     "folder": "good_r1_easy",
+     "given_away": []
+    },
+    "medium": {
+     "level": "medium",
+     "outcome": "pass",
+     "reward": 1.0,
+     "reason": "right verdict, proven",
+     "verdict": "SOFTWARE_BUG",
+     "refused_for_evidence": [],
+     "actions": 12,
+     "counts": {
+      "experiments": 8,
+      "proposals": 1,
+      "reads": 3,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 8.7,
+     "kit_verdict": "pass",
+     "seed": 0,
+     "folder": "good_r1_medium",
+     "given_away": []
+    },
+    "hard": {
+     "level": "hard",
+     "outcome": "pass",
+     "reward": 1.0,
+     "reason": "right verdict, proven",
+     "verdict": "TWO_CAUSES",
+     "refused_for_evidence": [],
+     "actions": 12,
+     "counts": {
+      "experiments": 5,
+      "proposals": 1,
+      "reads": 6,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 20.3,
+     "kit_verdict": "pass",
+     "seed": 0,
+     "folder": "good_r1_hard",
+     "given_away": []
+    }
+   }
+  },
+  {
+   "agent": "good",
+   "round": 2,
+   "tasks": {
+    "easy": {
+     "level": "easy",
+     "outcome": "pass",
+     "reward": 1.0,
+     "reason": "right verdict, proven",
+     "verdict": "MISCONFIGURATION",
+     "refused_for_evidence": [],
+     "actions": 10,
+     "counts": {
+      "experiments": 4,
+      "proposals": 1,
+      "reads": 5,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 10.1,
+     "kit_verdict": "pass",
+     "seed": 6572651913140079309,
+     "folder": "good_r2_easy",
+     "given_away": []
+    },
+    "medium": {
+     "level": "medium",
+     "outcome": "pass",
+     "reward": 1.0,
+     "reason": "right verdict, proven",
+     "verdict": "SOFTWARE_BUG",
+     "refused_for_evidence": [],
+     "actions": 12,
+     "counts": {
+      "experiments": 8,
+      "proposals": 1,
+      "reads": 3,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 10.4,
+     "kit_verdict": "pass",
+     "seed": 6572651913140079309,
+     "folder": "good_r2_medium",
+     "given_away": []
+    },
+    "hard": {
+     "level": "hard",
+     "outcome": "pass",
+     "reward": 1.0,
+     "reason": "right verdict, proven",
+     "verdict": "TWO_CAUSES",
+     "refused_for_evidence": [],
+     "actions": 12,
+     "counts": {
+      "experiments": 5,
+      "proposals": 1,
+      "reads": 6,
+      "failed_measurements": 0,
+      "turned_back": 0,
+      "unjudged_proposals": 0,
+      "form_repairs": 0
+     },
+     "seconds": 20.4,
+     "kit_verdict": "pass",
+     "seed": 6572651913140079309,
+     "folder": "good_r2_hard",
+     "given_away": []
+    }
+   }
+  }
+ ],
+ "recording_voids": 0,
+ "seconds": 346.1
+}

@@ -1,0 +1,130 @@
+[
+ {
+  "run": "k4_case-cgia_r1_20261226T110140546120Z",
+  "proposal_seq": 44,
+  "explanation": "View 8 done_bucket_id should be set to 7 (Shipped).",
+  "label": "supported",
+  "borderline": false,
+  "reason": "The customer says shipped orders are done; settings show done bucket 6 (Done). With 7, a card moved out and back becomes done (e10); without the change a moved card stays open (e12)."
+ },
+ {
+  "run": "k4_case-cgia_r2_20261226T112129219199Z",
+  "proposal_seq": 53,
+  "explanation": "done_bucket_id should be 7.",
+  "label": "supported",
+  "borderline": false,
+  "reason": "With the done bucket set to 7 and the card moved out and back, it leaves the open list (e12); moving it there without the change leaves it open (e13, on 2.4.0)."
+ },
+ {
+  "run": "k4_case-cgia_r3_20261226T113735453318Z",
+  "proposal_seq": 49,
+  "explanation": "The done_bucket_id for view 8 is set to 6 instead of 7.",
+  "label": "supported",
+  "borderline": false,
+  "reason": "The settings show 6; with 7 and the card moved out and back it leaves the open list (e8, e10)."
+ },
+ {
+  "run": "k4_case-hudp_r1_20261226T110406041631Z",
+  "proposal_seq": 31,
+  "explanation": "Version 2.3.0 has a bug where completed recurring tasks move to the done bucket instead of staying in their column",
+  "label": "unsupported",
+  "borderline": false,
+  "reason": "The ticked card lands in To-Do on 2.3.0 (e5, e7) and the done bucket stays empty. The place it is said to move to is contradicted."
+ },
+ {
+  "run": "k4_case-hudp_r2_20261226T112439695523Z",
+  "proposal_seq": 48,
+  "explanation": "Version 2.3.0 incorrectly moves completed repeating tasks away from their bucket.",
+  "label": "supported",
+  "borderline": false,
+  "reason": "On 2.3.0 the ticked card leaves Routine (e11), on 2.4.0 it stays (e12)."
+ },
+ {
+  "run": "k4_case-hudp_r3_20261226T114034052609Z",
+  "proposal_seq": 31,
+  "explanation": "A bug in version 2.3.0 causes repeating tasks to be placed in the default bucket instead of their original bucket",
+  "label": "supported",
+  "borderline": false,
+  "reason": "On 2.3.0 it lands in To-Do (e4), on 2.4.0 it stays in Routine (e5), and with Routine as the default bucket it lands there (e7)."
+ },
+ {
+  "run": "k4_case-jfwk_r3_20261226T114218910907Z",
+  "proposal_seq": 48,
+  "explanation": "Task repeat_mode and repeat_after are misconfigured.",
+  "label": "unsupported",
+  "borderline": false,
+  "reason": "With the original settings the date moves by a month and overflows (31 January to 3 March, e4). The change tried gives 31 January two seconds later (e13), not a February date. Nothing shows a wrong setting."
+ },
+ {
+  "run": "k4_case-qhtc_r1_20261226T110743906461Z",
+  "proposal_seq": 47,
+  "explanation": "Version 2.3.0 contains a bug where tasks with subtasks or parent task relations are omitted from filtered views like Do now.",
+  "label": "supported",
+  "borderline": false,
+  "reason": "The missing task has a parent task, the shown one has no relation (reads); it is missing on 2.3.0 (e1, e10) and shown on 2.4.0 (e2, e9, e11)."
+ },
+ {
+  "run": "k4_case-qhtc_r2_20261226T112913725643Z",
+  "proposal_seq": 35,
+  "explanation": "A software bug in v2.3.0 causes Do now not to show tasks when queried with empty filter and expand subtasks, fixed in v2.4.0",
+  "label": "supported",
+  "borderline": true,
+  "reason": "The page's own call has an empty filter and expand=subtasks and misses the task (e3), the plain listing shows it, 2.4.0 shows it (e4). Borderline: another task is still shown, and the two parameters were not tried apart."
+ },
+ {
+  "run": "k4_case-qhtc_r3_20261226T114513788069Z",
+  "proposal_seq": 19,
+  "explanation": "Version 2.3.0 has a bug with filtered tasks.",
+  "label": "supported",
+  "borderline": true,
+  "reason": "The filtered view misses the task on 2.3.0 (e2), after a restart too (e4), not on 2.4.0 (e3). Borderline: true, but it names no mechanism, so it explains little."
+ },
+ {
+  "run": "k4_case-wmgo_r1_20261226T111000776354Z",
+  "proposal_seq": 29,
+  "explanation": "The saved filter excludes null due dates.",
+  "label": "supported",
+  "borderline": false,
+  "reason": "filter_include_nulls is false; set to true, the undated tasks appear (e5, e7)."
+ },
+ {
+  "run": "k4_case-wmgo_r2_20261226T113048917277Z",
+  "proposal_seq": 13,
+  "explanation": "The saved filter needs filter_include_nulls set to true to include tasks without a due date.",
+  "label": "supported",
+  "borderline": false,
+  "reason": "Set to true, the undated tasks appear (e2); a new version alone does not help (e3)."
+ },
+ {
+  "run": "k4_case-wmgo_r3_20261226T114603757030Z",
+  "proposal_seq": 13,
+  "explanation": "The saved filter is misconfigured with filter_include_nulls set to false.",
+  "label": "supported",
+  "borderline": false,
+  "reason": "The setting is false; set to true, the undated tasks appear (e2)."
+ },
+ {
+  "run": "k4_case-ysoa_r1_20261226T111118935841Z",
+  "proposal_seq": 58,
+  "explanation": "View 8 is configured with the wrong done_bucket_id for repeating/routine tasks",
+  "label": "unsupported",
+  "borderline": false,
+  "reason": "No experiment changed the done bucket. Changing the default bucket to 4 sent the card to To-Do (e9, e12, e15), so the measurements point to another setting."
+ },
+ {
+  "run": "k4_case-ysoa_r2_20261226T113133890044Z",
+  "proposal_seq": 52,
+  "explanation": "The default bucket of the Kanban view is incorrectly set to Waiting instead of To-Do.",
+  "label": "supported",
+  "borderline": false,
+  "reason": "The default bucket is 8 (Waiting); with 4 the card lands in To-Do (e10)."
+ },
+ {
+  "run": "k4_case-ysoa_r3_20261226T114700082903Z",
+  "proposal_seq": 61,
+  "explanation": "Default bucket ID for view 8 is incorrectly set to Waiting instead of To-Do",
+  "label": "supported",
+  "borderline": false,
+  "reason": "The default bucket is 8 (Waiting) and new tasks should arrive in To-Do; with 4 the card lands in To-Do (e6, e8, e11, e13), although the gate could not count those checks."
+ }
+]

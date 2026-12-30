@@ -47,7 +47,28 @@ figcaption { font-size: 14px; color: var(--soft); margin-top: 4px; }
 .links { row-gap: 14px; }
 .helped p + p { margin-top: 6px; }
 .tempting h3, .helped h3 { margin-top: 0; font-size: 21px; }
-.solved { margin: 18px 0; }
+.yours, .solved { margin: 18px 0; }
+#kit { max-width: 1500px; width: 100%; margin: 0 auto; padding: 10px 28px 12px; font-size: 16px; }
+#kit h2 { margin: 0; }
+.intro { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 20px; }
+#kit h3 { margin: 0 0 4px; }
+.gets { display: grid; gap: 10px 32px; margin: 8px 0; padding: 6px 16px 8px; background: var(--calm-bg); border-radius: 6px; }
+.gets li + li { margin-top: 2px; }
+.agents, .below { display: grid; gap: 14px 24px; }
+.agent { background: var(--card); border: 1px solid var(--line); border-top: 6px solid var(--bad); border-radius: 6px; padding: 4px 16px 6px; }
+.agent.won { border-top-color: var(--good); }
+.agent .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; }
+#kit .top h3 { font-size: 21px; margin: 0; }
+.reward strong { font-size: 26px; color: var(--bad); }
+.won .reward strong { color: var(--good); }
+.reason { font-weight: 600; margin-bottom: 4px; }
+.agent li { font-size: 15px; padding: 2px 0; border-top: 1px solid #ebeae3; overflow-wrap: anywhere; }
+.below { margin-top: 8px; }
+.below :is(th, td) { padding: 3px 10px; }
+.below :is(td, thead th + th) { text-align: center; }
+.below .note { margin-top: 4px; }
+#kit .plain-list li { padding: 1px 0; }
+.gets pre { margin: 6px 0 0; }
 h2 { font-size: 20px; margin-bottom: 12px; }
 h3 { font-size: 17px; margin: 20px 0 6px; }
 #cases { display: grid; gap: 28px; padding: 22px 28px; }
@@ -90,6 +111,9 @@ textarea { display: block; resize: vertical; line-height: 1.4; }
 .problem { color: var(--bad); }
 
 .banner { background: var(--warn-bg); border: 1px solid #c9a04a; border-radius: 5px; padding: 9px 14px; margin-bottom: 10px; }
+@media (max-width: 899px) {
+  #steps-panel:has(#banner:not([hidden]) button:not([hidden])) { min-height: 100svh; }
+}
 .banner button { width: auto; margin: 6px 0 2px; padding: 4px 12px; }
 .state { color: var(--soft); margin-bottom: 10px; }
 #steps > li { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; margin-bottom: 8px; }
@@ -131,6 +155,11 @@ pre { font: 13.5px/1.45 ui-monospace, Menlo, Consolas, monospace; white-space: p
 .result .name { font-size: 32px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; }
 .result p { margin-top: 6px; }
 .scroll-x { overflow-x: auto; }
+@media (max-width: 430px) {
+  table.measurements { font-size: 14px; }
+  .measurements :is(th, td) { padding: 6px 3px; }
+  .measurements td { white-space: nowrap; }
+}
 table { border-collapse: collapse; width: 100%; font-size: 15px; background: var(--card); }
 th, td { text-align: left; padding: 6px 10px; border: 1px solid var(--line); vertical-align: top; }
 thead th { background: #eeede6; }
@@ -148,12 +177,15 @@ td.bad { color: var(--bad); font-weight: 600; }
 .done { background: var(--good-bg); color: var(--good); padding: 10px 14px; border-radius: 5px; font-weight: 600; }
 .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; overflow-wrap: anywhere; }
 
-@media (max-width: 1399px) {
+#verdict-panel { scroll-margin-top: 10px; }
+@media (min-width: 601px) and (max-width: 1399px) {
   #path { position: sticky; top: 0; z-index: 1; }
   #verdict-panel { scroll-margin-top: 120px; }
 }
 @media (min-width: 900px) {
   .sides { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .agents { grid-template-columns: minmax(0, 1fr) minmax(0, .6fr) minmax(0, 1.25fr); }
+  .gets, .below { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #cases { grid-template-columns: 320px minmax(0, 1fr); }
   #verdict-panel { grid-column: 2; }
 }
@@ -163,14 +195,14 @@ td.bad { color: var(--bad); font-weight: 600; }
   #cases:has(#path:not([hidden])) { grid-template-rows: auto minmax(0, 1fr); }
   .side { position: relative; padding-bottom: 14px; }
   .side .button { position: absolute; top: 8px; right: 20px; margin: 0; padding: 4px 12px; }
-  #opening { flex: 1; min-height: 0; width: 100%; overflow-y: auto; }
+  #opening, #kit { flex: 1; min-height: 0; width: 100%; overflow-y: auto; }
   #verdict-panel { grid-column: 3; }
   #cases > section { min-height: 0; overflow-y: auto; padding: 3px 6px 22px 3px; }
   #steps-panel { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 0; }
   #scroller { flex: 1; min-height: 0; overflow-y: auto; padding: 3px 6px 22px 3px; }
 }
 @media (max-width: 600px) {
-  #cases, #opening, header, .mark, #path { padding-left: 16px; padding-right: 16px; }
+  #cases, #opening, #kit, header, .mark, #path { padding-left: 16px; padding-right: 16px; }
   #path { margin-left: -16px; margin-right: -16px; }
   #views { margin-left: 0; }
   .said { font-size: 25px; }
@@ -187,8 +219,13 @@ td.bad { color: var(--bad); font-weight: 600; }
   #cases { grid-template-columns: 370px minmax(0, 1fr) minmax(0, 1fr); }
   .note, small, label, legend, details, table, .pairs dt, .checks .word, .why { font-size: 17px; }
   .choice, .reply { font-size: 18px; }
-  .tag, .by, .mono, figcaption, .column small { font-size: 16px; }
+  #kit { font-size: 18px; }
+  .tag, .by, .mono, figcaption, .column small, .agent li { font-size: 16px; }
   .board { font-size: 17px; }
   .checks li { grid-template-columns: 82px minmax(0, 1fr); }
   pre { font-size: 15px; }
+}
+@media (max-width: 380px) {
+  .result { padding-inline: 12px; }
+  .result .name { font-size: 28px; overflow-wrap: anywhere; }
 }

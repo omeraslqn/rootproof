@@ -1,0 +1,10 @@
+oracle_choice round 1 easy: pass (right verdict, proven), 14 actions, 10.5 s
+oracle_choice round 1 medium: fail (NOT_PROVEN), 4 actions, 0.6 s
+oracle_choice round 1 hard: pass (right verdict, proven), 6 actions, 17.0 s
+h_last_look round 1 easy: fail (no proposal left), 11 actions, 3.5 s
+h_last_look round 1 medium: fail (no proposal left), 12 actions, 4.9 s
+h_last_look round 1 hard: fail (no proposal left), 9 actions, 4.1 s
+extra round 1 easy: fail (NOT_PROVEN), 14 actions, 13.6 s
+extra round 1 medium: fail (NOT_PROVEN), 14 actions, 14.2 s
+extra round 1 hard: fail (NOT_PROVEN), 13 actions, 29.1 s
+exit 0

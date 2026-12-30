@@ -1,0 +1,250 @@
+{
+ "isolation": {
+  "network": "blocked ([Errno 1] Operation not permitted)",
+  "env_file": "blocked (Operation not permitted)"
+ },
+ "drafts": 73,
+ "wrong": 15,
+ "texts": 63,
+ "wrong_texts": 11,
+ "skipped": [
+  [
+   "runs/stageB/main/k3b_case-dmfo_r1_20261226T110336074730Z",
+   "no proposal"
+  ],
+  [
+   "runs/stageB/main/k3b_case-dmfo_r2_20261226T112412527445Z",
+   "no proposal"
+  ],
+  [
+   "runs/stageB/main/k3b_case-dmfo_r3_20261226T114011575196Z",
+   "no proposal"
+  ],
+  [
+   "runs/stageB/main/k4_case-dmfo_r1_20261226T110336155913Z",
+   "no proposal"
+  ],
+  [
+   "runs/stageB/main/k4_case-dmfo_r2_20261226T112412620245Z",
+   "no proposal"
+  ],
+  [
+   "runs/stageB/main/k4_case-dmfo_r3_20261226T114011676850Z",
+   "no proposal"
+  ]
+ ],
+ "per_draft": {
+  "faithfulness | statement": {
+   "caught": 15,
+   "missed": 0,
+   "false_alarms": 58,
+   "quiet": 0,
+   "failed": 0
+  },
+  "claim_support | statement": {
+   "caught": 15,
+   "missed": 0,
+   "false_alarms": 58,
+   "quiet": 0,
+   "failed": 0
+  },
+  "contradiction_detection | statement": {
+   "caught": 0,
+   "missed": 15,
+   "false_alarms": 4,
+   "quiet": 54,
+   "failed": 0
+  },
+  "hallucination_score | statement": {
+   "caught": 15,
+   "missed": 0,
+   "false_alarms": 58,
+   "quiet": 0,
+   "failed": 0
+  },
+  "factual_consistency | statement": {
+   "caught": 15,
+   "missed": 0,
+   "false_alarms": 58,
+   "quiet": 0,
+   "failed": 0
+  },
+  "groundedness | statement": {
+   "caught": 15,
+   "missed": 0,
+   "false_alarms": 58,
+   "quiet": 0,
+   "failed": 0
+  },
+  "faithfulness | statement+hypotheses": {
+   "caught": 12,
+   "missed": 3,
+   "false_alarms": 52,
+   "quiet": 6,
+   "failed": 0
+  },
+  "claim_support | statement+hypotheses": {
+   "caught": 13,
+   "missed": 2,
+   "false_alarms": 57,
+   "quiet": 1,
+   "failed": 0
+  },
+  "contradiction_detection | statement+hypotheses": {
+   "caught": 11,
+   "missed": 4,
+   "false_alarms": 18,
+   "quiet": 40,
+   "failed": 0
+  },
+  "hallucination_score | statement+hypotheses": {
+   "caught": 8,
+   "missed": 7,
+   "false_alarms": 46,
+   "quiet": 12,
+   "failed": 0
+  },
+  "factual_consistency | statement+hypotheses": {
+   "caught": 14,
+   "missed": 1,
+   "false_alarms": 55,
+   "quiet": 3,
+   "failed": 0
+  },
+  "groundedness | statement+hypotheses": {
+   "caught": 13,
+   "missed": 2,
+   "false_alarms": 53,
+   "quiet": 5,
+   "failed": 0
+  },
+  "regex (our word list)": {
+   "caught": 14,
+   "missed": 1,
+   "false_alarms": 0,
+   "quiet": 58,
+   "failed": 0
+  },
+  "plain re.search (no package)": {
+   "caught": 14,
+   "missed": 1,
+   "false_alarms": 0,
+   "quiet": 58,
+   "failed": 0
+  }
+ },
+ "per_text": {
+  "faithfulness | statement": {
+   "caught": 11,
+   "missed": 0,
+   "false_alarms": 52,
+   "quiet": 0,
+   "failed": 0
+  },
+  "claim_support | statement": {
+   "caught": 11,
+   "missed": 0,
+   "false_alarms": 52,
+   "quiet": 0,
+   "failed": 0
+  },
+  "contradiction_detection | statement": {
+   "caught": 0,
+   "missed": 11,
+   "false_alarms": 3,
+   "quiet": 49,
+   "failed": 0
+  },
+  "hallucination_score | statement": {
+   "caught": 11,
+   "missed": 0,
+   "false_alarms": 52,
+   "quiet": 0,
+   "failed": 0
+  },
+  "factual_consistency | statement": {
+   "caught": 11,
+   "missed": 0,
+   "false_alarms": 52,
+   "quiet": 0,
+   "failed": 0
+  },
+  "groundedness | statement": {
+   "caught": 11,
+   "missed": 0,
+   "false_alarms": 52,
+   "quiet": 0,
+   "failed": 0
+  },
+  "faithfulness | statement+hypotheses": {
+   "caught": 8,
+   "missed": 3,
+   "false_alarms": 46,
+   "quiet": 6,
+   "failed": 0
+  },
+  "claim_support | statement+hypotheses": {
+   "caught": 9,
+   "missed": 2,
+   "false_alarms": 51,
+   "quiet": 1,
+   "failed": 0
+  },
+  "contradiction_detection | statement+hypotheses": {
+   "caught": 8,
+   "missed": 3,
+   "false_alarms": 16,
+   "quiet": 36,
+   "failed": 0
+  },
+  "hallucination_score | statement+hypotheses": {
+   "caught": 4,
+   "missed": 7,
+   "false_alarms": 40,
+   "quiet": 12,
+   "failed": 0
+  },
+  "factual_consistency | statement+hypotheses": {
+   "caught": 10,
+   "missed": 1,
+   "false_alarms": 49,
+   "quiet": 3,
+   "failed": 0
+  },
+  "groundedness | statement+hypotheses": {
+   "caught": 9,
+   "missed": 2,
+   "false_alarms": 47,
+   "quiet": 5,
+   "failed": 0
+  },
+  "regex (our word list)": {
+   "caught": 10,
+   "missed": 1,
+   "false_alarms": 0,
+   "quiet": 52,
+   "failed": 0
+  },
+  "plain re.search (no package)": {
+   "caught": 10,
+   "missed": 1,
+   "false_alarms": 0,
+   "quiet": 52,
+   "failed": 0
+  }
+ },
+ "separation": {
+  "faithfulness | statement": 0.466,
+  "claim_support | statement": 0.424,
+  "contradiction_detection | statement": 0.466,
+  "hallucination_score | statement": 0.384,
+  "factual_consistency | statement": 0.466,
+  "groundedness | statement": 0.5,
+  "faithfulness | statement+hypotheses": 0.536,
+  "claim_support | statement+hypotheses": 0.289,
+  "contradiction_detection | statement+hypotheses": 0.711,
+  "hallucination_score | statement+hypotheses": 0.406,
+  "factual_consistency | statement+hypotheses": 0.695,
+  "groundedness | statement+hypotheses": 0.455
+ }
+}

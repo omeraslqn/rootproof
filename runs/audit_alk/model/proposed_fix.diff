@@ -1,0 +1,84 @@
+--- alk_env/gemini_agent.py	2026-12-30 08:59:32
++++ /private/tmp/claude-501/s/649716099013/scratchpad/alk_model/repo/alk_env/gemini_agent.py	2026-12-30 09:08:36
+@@ -42,6 +42,7 @@
+ above, and the answer comes back as its result.
+ """
+ MAX_REQUESTS = 35  # per task, repeated ones included
++FAIR_REPLIES = 25  # what our product agent may use (runner.policy, k4)
+ # The environment waits 300 s for an answer and 1800 s for a task. One request may take 120 s, so
+ # none starts later than this.
+ ANSWER_START_S, TASK_START_S = 170, 1660
+@@ -89,7 +90,7 @@
+     def __init__(self, client: Client, lines: Any, out: Any) -> None:
+         self.client, self.lines, self.out = client, lines, out
+         self.started, self.tools = time.monotonic(), None
+-        self.counts = {"steps": 0, "replies_with_several_calls": 0, "replies_without_call": 0}
++        self.counts = {"replies": 0, "steps": 0, "replies_with_several_calls": 0, "replies_without_call": 0}
+ 
+     def receive(self) -> dict[str, Any]:
+         line = self.lines.readline()
+@@ -112,6 +113,7 @@
+                     {"role": "user", "content": compact(task)}]
+         while True:
+             reply = self.client.chat(messages, tools=self.tools, tool_choice=TOOL_CHOICE)
++            self.counts["replies"] += 1
+             messages.append(reply.message)  # unchanged: may carry signatures
+             self.counts["replies_with_several_calls"] += len(reply.tool_calls) > 1
+             for call in reply.tool_calls:
+@@ -124,29 +126,30 @@
+                 messages.append({"role": "user", "content": self.step(reply.text)})
+ 
+ 
+-def why(error: Exception, client: Client | None, tools: Any) -> tuple[str, bool]:
+-    """(reason, measured). Not measured: only what the model cannot have caused, judged as in the
+-    product (`runner.llm.ArmLLM._status_of`)."""
++def why(error: Exception, client: Client | None, player: Player | None) -> tuple[str, bool]:
++    """(reason, measured). Measured: only what the model caused. See MODEL_TRIAL.md."""
+     if isinstance(error, Over):
+         return "environment", True
+-    if isinstance(error, CallCapReached):
+-        return "request_cap", True
++    if isinstance(error, CallCapReached):  # repeated requests may have used up the model's share
++        return "request_cap", player.counts["replies"] >= FAIR_REPLIES
+     if isinstance(error, RequestTooLarge):
+         return "conversation_too_long", True
+     if isinstance(error, (DailyLimit, QuotaExceeded)):
+         return "quota", False
+     if isinstance(error, NotMeasured):
+         return "service", False
+-    if isinstance(error, LLMError) and client:
++    if isinstance(error, OSError):  # the environment is gone, or the disk is full
++        return "adapter_error", False
++    if isinstance(error, LLMError) and client and client.last_status != 200:
+         if client.gave_up:
+             return "service", False
+-        if client.last_status == 200:
+-            return "unusable_answer", True
+-        try:  # does the service refuse a harmless request too?
+-            refuses_all = client.refuses_everything(tools, TOOL_CHOICE)
++        try:  # the model is to blame only if the service takes a harmless request
++            client.refuses_everything(player.tools, TOOL_CHOICE)
+         except (NotMeasured, CallCapReached):
+-            refuses_all = False
+-        return ("service", False) if refuses_all else ("refused_request", True)
++            return "unclear_refusal", False
++        return ("refused_request", True) if client.last_status == 200 else ("service", False)
++    if isinstance(error, UnicodeError) or client and client.last_status == 200:
++        return "unusable_answer", True  # there was a reply, but it cannot be read or passed on
+     return "adapter_error", False
+ 
+ 
+@@ -169,11 +172,11 @@
+         client.ledger.reserve(client.run, MAX_REQUESTS)  # refuses if the day's rest is too small
+         player.play()
+     except Exception as error:
+-        reason, measured = why(error, client, player and player.tools)
++        reason, measured = why(error, client, player)
+         end = {"stopped_by": reason, "measured": measured,
+                "detail": f"{type(error).__name__}: {error}", "record": folder.name}
+         if player:
+-            end |= {**player.counts, "model": client.model, "replies": client.turns,
++            end |= {**player.counts, "model": client.model,
+                     "http_requests": client.calls, "tokens": client.total_tokens}
+         print(write(end), file=sys.stderr, flush=True)
+         if player:

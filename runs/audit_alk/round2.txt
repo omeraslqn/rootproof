@@ -1,0 +1,6 @@
+counted_20261229T222326056259Z.tar.xz files 724 | equals folder True | ._ names 0 | owners {(0, 0, '', '')} | pax {'mtime'} | odd types 0
+   raw stream: user name 0 home path 0 key 0 e-mail 0 /var/folders 0
+dev.tar.xz files 3516 | equals folder True | ._ names 0 | owners {(0, 0, '', '')} | pax {'mtime'} | odd types 0
+   raw stream: user name 0 home path 0 key 0 e-mail 0 /var/folders 24
+   runs 32 | my two True
+committed dev archive against new: old files 3474 | missing or changed 0 | new runs ['20261229T223633004971Z', '20261229T223639944461Z']

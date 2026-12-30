@@ -11,16 +11,18 @@
 <body>
 <header>
   <h1>RootProof</h1>
-  <p>Software bug, wrong setting, or both? Experiments on throwaway copies show it; a code gate (fixed checks, not the model) decides.</p>
+  <p>Bug, wrong setting, or both? RootProof tests it on throwaway copies. A code gate (fixed checks, not the model) decides.</p>
   <nav id="views" aria-label="Pages">
     <a href="#" data-view="opening">One complaint, two causes</a>
     <a href="#cases" data-view="cases">All cases</a>
+    <a href="#kit" data-view="kit">Test your agent</a>
     <!-- live only -->
     <a href="#trap" data-view="trap">Set the trap yourself</a>
     <!-- end live only -->
   </nav>
 </header>
 <main id="opening" tabindex="-1" hidden></main>
+<main id="kit" tabindex="-1" hidden></main>
 <!-- "All cases" and "Set the trap yourself" share this: only the panel on the left differs. -->
 <main id="cases" tabindex="-1" hidden>
   <ol id="path" aria-label="The whole run in short" hidden></ol>
@@ -96,7 +98,7 @@
   </section>
 
   <section id="verdict-panel" aria-labelledby="verdict-title">
-    <h2 id="verdict-title">3. The verdict</h2>
+    <h2 id="verdict-title" tabindex="-1">3. The verdict</h2>
     <div id="verdict"><p class="empty">The gate has not decided anything yet. A verdict appears here only after it has.</p></div>
   </section>
 </main>

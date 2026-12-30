@@ -1,0 +1,14 @@
+$PY alk_env/run.py --agent-command "python3 <scratchpad>/my_agent.py" --seed 0   (inside local_only.sb: no outside network, .env unreadable)
+outside round 1 easy: fail (NOT_PROVEN), 2 actions, 0.2 s
+outside round 1 medium: fail (NOT_PROVEN), 2 actions, 0.2 s
+outside round 1 hard: fail (NOT_PROVEN), 2 actions, 0.2 s
+Passed: no
+6.2 s, records in runs/alk_env/dev/20261229T223633004971Z
+exit 1
+$PY alk_env/run.py --agent good --seed 0
+good round 1 easy: pass (right verdict, proven), 10 actions, 7.2 s
+good round 1 medium: pass (right verdict, proven), 12 actions, 7.2 s
+good round 1 hard: pass (right verdict, proven), 12 actions, 15.4 s
+Passed: yes
+35.1 s, records in runs/alk_env/dev/20261229T223639944461Z
+exit 0

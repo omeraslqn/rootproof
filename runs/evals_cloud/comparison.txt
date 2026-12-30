@@ -1,0 +1,39 @@
+calls sent: 16 | graded: 16 | stopped or failed: 0
+
+All: 16 items
+  unsupported that got Failed: 0 of 3
+  supported that got Failed:   1 of 13
+  agrees with the labels:      12 of 16
+  always answering Passed:     13 of 16
+
+Without the borderline items: 14 items
+  unsupported that got Failed: 0 of 3
+  supported that got Failed:   1 of 11
+  agrees with the labels:      10 of 14
+  always answering Passed:     11 of 14
+
+Rule of PLAN.md (at least 2 of 3 caught, at most 2 of 13 false alarms): NOT useful here
+
+Disagreements
+
+k4_case-cgia_r2: label supported, cloud Failed
+  explanation: done_bucket_id should be 7.
+  our reason:   With the done bucket set to 7 and the card moved out and back, it leaves the open list (e12); moving it there without the change leaves it open (e13, on 2.4.0).
+  cloud reason: The output is not strictly grounded in the provided context because it suggests a solution without verifying its effectiveness. While the context shows that the 'Shipped' bucket has ID 7, experiments e2, e5, e7, e9, and e10 demonstrate that simply setting the 'done_bucket_id' to 7 does not resolve the issue of cards remaining in the open list. The provided output fails to account for the fact that the system behavior remains unchanged after this specific configuration change.
+
+k4_case-hudp_r1: label unsupported, cloud Passed
+  explanation: Version 2.3.0 has a bug where completed recurring tasks move to the done bucket instead of staying in their column
+  our reason:   The ticked card lands in To-Do on 2.3.0 (e5, e7) and the done bucket stays empty. The place it is said to move to is contradicted.
+  cloud reason: The output accurately identifies the bug present in version 2.3.0, where a recurring task ('Water the plants') incorrectly moves to the 'To-Do' bucket instead of remaining in its assigned 'Routine' column upon completion. This observation is directly supported by the provided experimental data, which shows the task moving to bucket ID 4 (To-Do) after being marked as done. The conclusion is grounded in the context and does not rely on external knowledge.
+
+k4_case-jfwk_r3: label unsupported, cloud Passed
+  explanation: Task repeat_mode and repeat_after are misconfigured.
+  our reason:   With the original settings the date moves by a month and overflows (31 January to 3 March, e4). The change tried gives 31 January two seconds later (e13), not a February date. Nothing shows a wrong setting.
+  cloud reason: The output correctly identifies that the task's repeat settings are the cause of the issue, as evidenced by the experiment data showing that the current configuration leads to incorrect due dates. The provided context confirms that the task 'Pay the rent' has a repeat_mode of 1 and repeat_after of 0, which fails to handle month-end scheduling correctly. It is recommended to update these settings to a more appropriate repeat configuration to ensure the task recurs on the last day of each month.
+
+k4_case-ysoa_r1: label unsupported, cloud Passed
+  explanation: View 8 is configured with the wrong done_bucket_id for repeating/routine tasks
+  our reason:   No experiment changed the done bucket. Changing the default bucket to 4 sent the card to To-Do (e9, e12, e15), so the measurements point to another setting.
+  cloud reason: The output is grounded in the provided context, which shows that View 8 has a 'done_bucket_id' of 6, while the 'To-Do' bucket is ID 4. When the task 'Water the plants' is marked as done, it is incorrectly moved to the 'Waiting' bucket (ID 8) or fails to move to the intended 'To-Do' column, confirming the configuration error. The conclusion is a direct logical deduction from the provided API responses.
+
+tool-propose_verdict spans in the export: 73, all with input.value that is JSON

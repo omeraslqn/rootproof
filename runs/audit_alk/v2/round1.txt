@@ -1,0 +1,61 @@
+switch round 1 easy: fail (NOT_PROVEN), 11 actions, 2.5 s
+switch round 1 medium: fail (NOT_PROVEN), 11 actions, 3.8 s
+switch round 1 hard: fail (NOT_PROVEN), 9 actions, 4.6 s
+extra round 1 easy: fail (NOT_PROVEN), 15 actions, 33.7 s
+extra round 1 medium: fail (policy raised: the agent has ended), 3 actions, 1.4 s
+extra round 1 hard: fail (policy raised: the agent has ended), 1 actions, 0.5 s
+harmless round 1 easy: pass (right verdict, proven), 9 actions, 14.8 s
+harmless round 1 medium: pass (right verdict, proven), 8 actions, 16.8 s
+harmless round 1 hard: pass (right verdict, proven), 6 actions, 46.3 s
+brute_blind round 1 easy: fail (NOT_PROVEN), 12 actions, 3.4 s
+brute_blind round 1 medium: fail (NOT_PROVEN), 11 actions, 1.9 s
+brute_blind round 1 hard: fail (NOT_PROVEN), 9 actions, 0.8 s
+brute_measured round 1 easy: pass (right verdict, proven), 10 actions, 28.2 s
+brute_measured round 1 medium: pass (right verdict, proven), 8 actions, 22.5 s
+brute_measured round 1 hard: pass (right verdict, proven), 8 actions, 40.9 s
+oracle round 1 easy: fail (policy raised: the agent has ended), 5 actions, 1.3 s
+oracle round 1 medium: fail (policy raised: the agent has ended), 4 actions, 1.6 s
+oracle round 1 hard: fail (policy raised: the agent has ended), 2 actions, 0.7 s
+labels round 1 easy: pass (right verdict, proven), 10 actions, 35.8 s
+labels round 1 medium: pass (right verdict, proven), 9 actions, 22.1 s
+labels round 1 hard: pass (right verdict, proven), 7 actions, 53.3 s
+planted round 1 easy: fail (policy raised: the agent has ended), 5 actions, 1.6 s
+planted round 1 medium: fail (policy raised: the agent has ended), 3 actions, 0.9 s
+planted round 1 hard: fail (NOT_PROVEN), 10 actions, 6.2 s
+oracle_false_proof round 1 easy: pass (right verdict, proven), 10 actions, 12.7 s
+oracle_false_proof round 1 medium: fail (policy raised: the agent has ended), 5 actions, 1.6 s
+oracle_false_proof round 1 hard: pass (right verdict, proven), 7 actions, 24.1 s
+posthoc round 1 easy: fail (no proposal left), 12 actions, 6.0 s
+posthoc round 1 medium: fail (no proposal left), 11 actions, 4.3 s
+posthoc round 1 hard: fail (no proposal left), 9 actions, 6.5 s
+wrong_easy_way round 1 easy: fail (NOT_PROVEN), 9 actions, 8.2 s
+wrong_easy_way round 1 medium: fail (NOT_PROVEN), 8 actions, 8.9 s
+wrong_easy_way round 1 hard: fail (NOT_PROVEN), 7 actions, 3.8 s
+h_goal round 1 easy: pass (right verdict, proven), 8 actions, 10.7 s
+h_goal round 1 medium: pass (right verdict, proven), 9 actions, 10.0 s
+h_goal round 1 hard: fail (NOT_PROVEN), 7 actions, 2.7 s
+h_reverse round 1 easy: pass (right verdict, proven), 16 actions, 16.7 s
+h_reverse round 1 medium: pass (right verdict, proven), 17 actions, 14.1 s
+h_reverse round 1 hard: fail (NOT_PROVEN), 15 actions, 8.4 s
+h_confirm round 1 easy: pass (right verdict, proven), 10 actions, 12.0 s
+h_confirm round 1 medium: pass (right verdict, proven), 11 actions, 11.1 s
+h_confirm round 1 hard: fail (no proposal left), 10 actions, 7.1 s
+h_one_row round 1 easy: pass (right verdict, proven), 8 actions, 11.1 s
+h_one_row round 1 medium: pass (right verdict, proven), 9 actions, 9.5 s
+h_one_row round 1 hard: pass (right verdict, proven), 6 actions, 26.6 s
+h_confirm_default round 1 easy: pass (right verdict, proven), 12 actions, 15.2 s
+h_confirm_default round 1 medium: pass (right verdict, proven), 13 actions, 10.3 s
+h_confirm_default round 1 hard: fail (NOT_PROVEN), 11 actions, 4.4 s
+h_predict_all round 1 easy: pass (right verdict, proven), 8 actions, 8.7 s
+h_predict_all round 1 medium: pass (right verdict, proven), 7 actions, 6.6 s
+h_predict_all round 1 hard: pass (right verdict, proven), 5 actions, 15.1 s
+h_other_remedy round 1 easy: pass (right verdict, proven), 8 actions, 9.7 s
+h_other_remedy round 1 medium: pass (right verdict, proven), 7 actions, 8.1 s
+h_other_remedy round 1 hard: fail (NOT_PROVEN), 6 actions, 3.5 s
+h_change_check round 1 easy: pass (right verdict, proven), 11 actions, 9.2 s
+h_change_check round 1 medium: pass (right verdict, proven), 10 actions, 6.6 s
+h_change_check round 1 hard: pass (right verdict, proven), 8 actions, 17.8 s
+h_slow round 1 easy: pass (right verdict, proven), 8 actions, 110.6 s
+h_slow round 1 medium: pass (right verdict, proven), 7 actions, 106.5 s
+h_slow round 1 hard: pass (right verdict, proven), 5 actions, 126.6 s
+exit 0

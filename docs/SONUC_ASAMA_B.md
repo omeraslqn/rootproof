@@ -37,7 +37,7 @@ Tablo, bilmediği türde hep KANITLANMADI der; oradaki 6/6'sı başarı gösterm
 
 Ü, en dar farkla önde olduğu dünyada bir doğru koşu eksik alsaydı Ü - T iddiası da düşerdi.
 
-**Kapı ne yaptı?** C'nin 12 koşusunda yanlış kesin iddiayı durdurdu (11'i ölçümle, 1'i biçimden); Ü'de 1. C'nin ilk önerisi 21 koşunun 9'unda yanlış kesin hükümdü, Ü'nünki hiçbirinde. Bu bir betimlemedir, üstünlük eşiği değildir (`D/count.txt`, `D/extra.txt`). **Bedeli:** doğru hüküm ve çareyi önerdiği hâlde kabul almayan koşu Ü'de 4, C'de 5. Ü'nün dördü de kendi hipotez kaydına takıldı, kapının ölçümüne değil.
+**Kapı ne yaptı?** C'nin 12 koşusunda yanlış kesin iddiayı durdurdu (11'i ölçümle, 1'i biçimden); Ü'de 1. C'nin okunabilen ilk önerisi 21 koşunun 9'unda yanlış kesin hükümdü, Ü'nünki 1'inde (jfwk, 3. tekrar). Bu metin önce Ü için "hiçbirinde" diyordu: o koşunun en ilk önerisinde hüküm alanı eksikti ve sayılmamıştı. C'nin 9'unun 6'sı, doğru cevabı KANITLANMADI olan iki dünyadandır. Bu, sonradan yapılan bir betimlemedir, üstünlük eşiği değildir; eski beş dünyada ajan biraz daha kötüydü (6/15'e 5/15 ve pilotlarda 7/15'e 5/15) (`D/dig.txt`, `runs/audit_iyilestirme/recount.txt`). **Bedeli:** doğru hüküm ve çareyi önerdiği hâlde kabul almayan koşu Ü'de 4, C'de 5. Ü'nün dördü de kendi hipotez kaydına takıldı, kapının ölçümüne değil.
 
 ## 3. Ne söylenebilir, ne söylenemez
 **Söylenebilir**

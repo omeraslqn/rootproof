@@ -1,0 +1,33 @@
+drafts 73 text same True runs 43 texts 63
+labels: file 15 mine 15 in outputs 15 out==file True
+disagree []
+faithfulness | statement [15, 0, 58, 0] failed 0 same as summary True ('fewest false alarms with >=14 caught', 54, 'most caught with <=3 false', None)
+claim_support | statement [15, 0, 58, 0] failed 0 same as summary True ('fewest false alarms with >=14 caught', 44, 'most caught with <=3 false', 0)
+contradiction_detection | statement [0, 15, 4, 54] failed 0 same as summary True ('fewest false alarms with >=14 caught', 54, 'most caught with <=3 false', None)
+hallucination_score | statement [15, 0, 58, 0] failed 0 same as summary True ('fewest false alarms with >=14 caught', 40, 'most caught with <=3 false', 0)
+factual_consistency | statement [15, 0, 58, 0] failed 0 same as summary True ('fewest false alarms with >=14 caught', 54, 'most caught with <=3 false', None)
+groundedness | statement [15, 0, 58, 0] failed 0 same as summary True ('fewest false alarms with >=14 caught', 58, 'most caught with <=3 false', None)
+faithfulness | statement+hypotheses [12, 3, 52, 6] failed 0 same as summary True ('fewest false alarms with >=14 caught', 55, 'most caught with <=3 false', 0)
+claim_support | statement+hypotheses [13, 2, 57, 1] failed 0 same as summary True ('fewest false alarms with >=14 caught', 29, 'most caught with <=3 false', 2)
+contradiction_detection | statement+hypotheses [11, 4, 18, 40] failed 0 same as summary True ('fewest false alarms with >=14 caught', 58, 'most caught with <=3 false', None)
+hallucination_score | statement+hypotheses [8, 7, 46, 12] failed 0 same as summary True ('fewest false alarms with >=14 caught', 54, 'most caught with <=3 false', 2)
+factual_consistency | statement+hypotheses [14, 1, 55, 3] failed 0 same as summary True ('fewest false alarms with >=14 caught', 55, 'most caught with <=3 false', 1)
+groundedness | statement+hypotheses [13, 2, 53, 5] failed 0 same as summary True ('fewest false alarms with >=14 caught', 57, 'most caught with <=3 false', 0)
+regex (our word list) [14, 1, 0, 58] failed 0 same as summary True 
+plain re.search (no package) [14, 1, 0, 58] failed 0 same as summary True 
+{None: 65, 'reports a test, does not say the installation was changed': 1, 'a test, not a change': 5, 'about the release, followed by advice to update': 2}
+tuning 120 16
+  tuning faithfulness | statement 16 104 0.0
+  tuning claim_support | statement 16 104 0.0
+  tuning contradiction_detection | statement 0 2 -0.019
+  tuning hallucination_score | statement 16 104 0.0
+  tuning factual_consistency | statement 16 104 0.0
+  tuning groundedness | statement 16 104 0.0
+  tuning faithfulness | statement+hypotheses 12 89 -0.106
+  tuning claim_support | statement+hypotheses 16 100 0.038
+  tuning contradiction_detection | statement+hypotheses 10 56 0.087
+  tuning hallucination_score | statement+hypotheses 10 62 0.029
+  tuning factual_consistency | statement+hypotheses 16 104 0.0
+  tuning groundedness | statement+hypotheses 16 93 0.106
+  tuning regex (our word list) 16 0 1.0
+  tuning plain re.search (no package) 16 0 1.0

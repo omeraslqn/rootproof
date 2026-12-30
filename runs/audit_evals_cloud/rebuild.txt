@@ -1,0 +1,38 @@
+network blocked
+.env blocked
+rebuilt equal: True cd87eb12dddc32a7 requests loaded by dry run is not needed
+all good                           calls 16 | finished | saved ['sent', 'answer', 'sent', 'answer'] problem None | key leak False
+hosts {'https://api.futureagi.com/sdk/api/v1/new-eval/'} redirects {False} timeouts {300} header names ['Idempotency-Key', 'X-Api-Key', 'X-Secret-Key']
+HTTP 400                           calls  1 | exit: stopped at k4_case-cgia_r1_20261226T110140546120Z: HTTP 400 (see results.jsonl) | saved ['sent', 'answer'] problem HTTP 400 | key leak False
+HTTP 401                           calls  1 | exit: stopped at k4_case-cgia_r1_20261226T110140546120Z: HTTP 401 (see results.jsonl) | saved ['sent', 'answer'] problem HTTP 401 | key leak False
+HTTP 402                           calls  1 | exit: stopped at k4_case-cgia_r1_20261226T110140546120Z: HTTP 402 (see results.jsonl) | saved ['sent', 'answer'] problem HTTP 402 | key leak False
+HTTP 403                           calls  1 | exit: stopped at k4_case-cgia_r1_20261226T110140546120Z: HTTP 403 (see results.jsonl) | saved ['sent', 'answer'] problem HTTP 403 | key leak False
+HTTP 404                           calls  1 | exit: stopped at k4_case-cgia_r1_20261226T110140546120Z: HTTP 404 (see results.jsonl) | saved ['sent', 'answer'] problem HTTP 404 | key leak False
+HTTP 408                           calls  1 | exit: stopped at k4_case-cgia_r1_20261226T110140546120Z: HTTP 408 (see results.jsonl) | saved ['sent', 'answer'] problem HTTP 408 | key leak False
+HTTP 409                           calls  1 | exit: stopped at k4_case-cgia_r1_20261226T110140546120Z: HTTP 409 (see results.jsonl) | saved ['sent', 'answer'] problem HTTP 409 | key leak False
+HTTP 429                           calls  1 | exit: stopped at k4_case-cgia_r1_20261226T110140546120Z: HTTP 429 (see results.jsonl) | saved ['sent', 'answer'] problem HTTP 429 | key leak False
+HTTP 500                           calls  1 | exit: stopped at k4_case-cgia_r1_20261226T110140546120Z: HTTP 500 (see results.jsonl) | saved ['sent', 'answer'] problem HTTP 500 | key leak False
+HTTP 503                           calls  1 | exit: stopped at k4_case-cgia_r1_20261226T110140546120Z: HTTP 503 (see results.jsonl) | saved ['sent', 'answer'] problem HTTP 503 | key leak False
+HTTP 302                           calls  1 | exit: stopped at k4_case-cgia_r1_20261226T110140546120Z: HTTP 302 (see results.jsonl) | saved ['sent', 'answer'] problem HTTP 302 | key leak False
+html body                          calls  1 | exit: stopped at k4_case-cgia_r1_20261226T110140546120Z: HTTP 502 (see results.jsonl) | saved ['sent', 'answer'] problem HTTP 502 | key leak False
+timeout                            calls  1 | exit: stopped at k4_case-cgia_r1_20261226T110140546120Z: Timeout | saved ['sent', 'answer'] problem Timeout | key leak False
+connection error                   calls  1 | exit: stopped at k4_case-cgia_r1_20261226T110140546120Z: ConnectionError | saved ['sent', 'answer'] problem ConnectionError | key leak False
+200 empty object                   calls  1 | exit: stopped at k4_case-cgia_r1_20261226T110140546120Z: unexpected answer (see results.jsonl) | saved ['sent', 'answer'] problem unexpected answer | key leak False
+200 status false                   calls  1 | exit: stopped at k4_case-cgia_r1_20261226T110140546120Z: unexpected answer (see results.jsonl) | saved ['sent', 'answer'] problem unexpected answer | key leak False
+200 list                           calls  1 | exit: stopped at k4_case-cgia_r1_20261226T110140546120Z: unexpected answer (see results.jsonl) | saved ['sent', 'answer'] problem unexpected answer | key leak False
+200 evaluations of text            calls  1 | CRASH AttributeError: 'str' object has no attribute 'get' | saved ['sent'] problem None | key leak False
+200 evaluations null               calls  1 | CRASH AttributeError: 'NoneType' object has no attribute 'get' | saved ['sent'] problem None | key leak False
+200 output null                    calls 16 | finished | saved ['sent', 'answer', 'sent', 'answer'] problem None | key leak False
+200 output error text              calls 16 | finished | saved ['sent', 'answer', 'sent', 'answer'] problem None | key leak False
+200 failure flag                   calls 16 | finished | saved ['sent', 'answer', 'sent', 'answer'] problem None | key leak False
+200 status false graded            calls 16 | finished | saved ['sent', 'answer', 'sent', 'answer'] problem None | key leak False
+200 invalid json text              calls  1 | exit: stopped at k4_case-cgia_r1_20261226T110140546120Z: unexpected answer (see results.jsonl) | saved ['sent', 'answer'] problem unexpected answer | key leak False
+key split by escaping              calls  1 | exit: stopped at k4_case-cgia_r1_20261226T110140546120Z: HTTP 400 (see results.jsonl) | saved ['sent', 'answer'] problem HTTP 400 | key leak False
+limit -1                           calls 15 | finished | saved ['sent', 'answer', 'sent', 'answer'] problem None | key leak False
+limit 1000                         calls 16 | finished | saved ['sent', 'answer', 'sent', 'answer'] problem None | key leak False
+limit 0                            calls  0 | finished | saved [] problem None | key leak False
+59 sent before                     calls  1 | exit: hard limit of calls reached | saved ['sent', 'answer'] problem None | key leak False
+60 sent before                     calls  0 | exit: hard limit of calls reached | saved [] problem None | key leak False
+other base url                     calls  0 | exit: .env points to another server: its keys are not sent to the cloud | saved [] problem None | key leak False
+no keys                            calls  0 | exit: FI_API_KEY and FI_SECRET_KEY are missing in .env | saved [] problem None | key leak False
+dies between (KeyboardInterrupt)   calls  1 | CRASH KeyboardInterrupt:  | saved ['sent'] problem None | key leak False

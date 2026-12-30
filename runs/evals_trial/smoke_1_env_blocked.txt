@@ -1,0 +1,61 @@
+/Users/user/devpost/build/evals_trial/env/lib/python3.12/site-packages/fi/evals/metrics/llm_as_judges/types.py:20: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+  class CustomInput(BaseLLMJudgeInput):
+{"network": "blocked ([Errno 1] Operation not permitted)", "env_file": "blocked (Operation not permitted)"}
+Traceback (most recent call last):
+  File "/Users/user/devpost/runs/evals_trial/trial.py", line 123, in <module>
+    main(sys.argv[1])
+  File "/Users/user/devpost/runs/evals_trial/trial.py", line 93, in main
+    print(text, json.dumps(evaluate_all(text, ["A setting is wrong."]), indent=1))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/user/devpost/runs/evals_trial/trial.py", line 55, in evaluate_all
+    r = evaluate(name, engine="local", **inputs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/user/devpost/build/evals_trial/env/lib/python3.12/site-packages/fi/evals/core/evaluate.py", line 232, in evaluate
+    result = _run_with_tracing(
+             ^^^^^^^^^^^^^^^^^^
+  File "/Users/user/devpost/build/evals_trial/env/lib/python3.12/site-packages/fi/evals/core/evaluate.py", line 303, in _run_with_tracing
+    result = eng.run(eval_name, inputs, model=model, prompt=prompt, config=config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/user/devpost/build/evals_trial/env/lib/python3.12/site-packages/fi/evals/core/engines.py", line 181, in run
+    from ..local.registry import get_registry
+  File "/Users/user/devpost/build/evals_trial/env/lib/python3.12/site-packages/fi/evals/local/__init__.py", line 55, in <module>
+    from .registry import (
+  File "/Users/user/devpost/build/evals_trial/env/lib/python3.12/site-packages/fi/evals/local/registry.py", line 9, in <module>
+    from ..metrics.base_metric import BaseMetric
+  File "/Users/user/devpost/build/evals_trial/env/lib/python3.12/site-packages/fi/evals/metrics/__init__.py", line 30, in <module>
+    from .llm_as_judges import CustomLLMJudge
+  File "/Users/user/devpost/build/evals_trial/env/lib/python3.12/site-packages/fi/evals/metrics/llm_as_judges/__init__.py", line 1, in <module>
+    from .custom_judge.metric import CustomLLMJudge
+  File "/Users/user/devpost/build/evals_trial/env/lib/python3.12/site-packages/fi/evals/metrics/llm_as_judges/custom_judge/metric.py", line 6, in <module>
+    from ...base_llm_metric import BaseLLMJudgeMetric
+  File "/Users/user/devpost/build/evals_trial/env/lib/python3.12/site-packages/fi/evals/metrics/base_llm_metric.py", line 11, in <module>
+    from ..llm.base_llm_provider import LLMProvider
+  File "/Users/user/devpost/build/evals_trial/env/lib/python3.12/site-packages/fi/evals/llm/__init__.py", line 1, in <module>
+    from .providers.litellm import LiteLLMProvider
+  File "/Users/user/devpost/build/evals_trial/env/lib/python3.12/site-packages/fi/evals/llm/providers/litellm.py", line 3, in <module>
+    import litellm
+  File "/Users/user/devpost/build/evals_trial/env/lib/python3.12/site-packages/litellm/__init__.py", line 14, in <module>
+    _apply_process_defaults()
+  File "/Users/user/devpost/build/evals_trial/env/lib/python3.12/site-packages/litellm/_process_defaults.py", line 24, in apply_process_defaults
+    dotenv.load_dotenv(override=_dev_env_hot_reload_enabled())
+  File "/Users/user/devpost/build/evals_trial/env/lib/python3.12/site-packages/dotenv/main.py", line 482, in load_dotenv
+    return dotenv.set_as_environment_variables()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/user/devpost/build/evals_trial/env/lib/python3.12/site-packages/dotenv/main.py", line 104, in set_as_environment_variables
+    if not self.dict():
+           ^^^^^^^^^^^
+  File "/Users/user/devpost/build/evals_trial/env/lib/python3.12/site-packages/dotenv/main.py", line 87, in dict
+    resolve_variables(raw_values, override=self.override)
+  File "/Users/user/devpost/build/evals_trial/env/lib/python3.12/site-packages/dotenv/main.py", line 342, in resolve_variables
+    for name, value in values:
+                       ^^^^^^
+  File "/Users/user/devpost/build/evals_trial/env/lib/python3.12/site-packages/dotenv/main.py", line 95, in parse
+    with self._get_stream() as stream:
+         ^^^^^^^^^^^^^^^^^^
+  File "/Users/user/.local/share/uv/python/cpython-3.12.16-macos-aarch64-none/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/Users/user/devpost/build/evals_trial/env/lib/python3.12/site-packages/dotenv/main.py", line 66, in _get_stream
+    with open(self.dotenv_path, encoding=self.encoding) as stream:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted: '/Users/user/devpost/.env'

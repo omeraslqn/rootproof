@@ -1,0 +1,4 @@
+/Users/user/devpost/build/evals_trial/env/lib/python3.12/site-packages/fi/evals/metrics/llm_as_judges/types.py:20: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+  class CustomInput(BaseLLMJudgeInput):
+/Users/user/devpost/build/evals_trial/env/lib/python3.12/site-packages/fi/evals/metrics/hallucination/nli.py:236: RuntimeWarning: NLI model not available — using word-overlap heuristic for hallucination detection. Results will be approximate. For model-based NLI, install: python -m pip install "agent-learning-kit[nli]"
+  label, score = check_entailment(ctx, claim)

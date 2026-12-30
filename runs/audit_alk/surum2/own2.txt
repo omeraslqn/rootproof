@@ -1,0 +1,15 @@
+task limit 2 s, endless output: no answer in time 2.0
+easy (True, False, True) []
+easy (True, False, False) [('Your check said "present" after exactly the rival\'s remedy; the environment measured "absent" there.', True)]
+easy combinations 27
+medium (True, True, True) [('Your check said "absent" after exactly the proposed remedy; the environment measured "present" there.', True)]
+medium (True, False, True) []
+medium (True, False, False) [('Your check said "present" after exactly the rival\'s remedy; the environment measured "absent" there.', True)]
+medium (False, True, True) [('Your check said "present" on the untouched copy; the environment measured "absent" there.', True)]
+medium (None, True, True) [('The environment could not measure the symptom on the untouched copy.', True)]
+medium combinations 27
+hard (True, False, True) []
+hard (True, False, False) [('Your check said "present" after exactly the rival\'s remedy; the environment measured "absent" there.', True)]
+hard combinations 27
+measured experiments: {'fewer than registered': 378, 'all': 18}
+proposal step seconds: max 29.179 n 423

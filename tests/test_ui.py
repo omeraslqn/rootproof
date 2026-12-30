@@ -17,6 +17,7 @@ from runner.batch import ROOT
 from runner.issue_draft import issue_draft, read_run
 from runner.quota import DAILY_STOP, QuotaLedger
 from runner.reply import Names
+from ui.export import Refused, export
 from ui.server import DAMAGED, FILES, STATIC, TITLES, App, Problem, make_server
 from ui.view import CHECKS, VERDICTS, _over, action_text, build, detail_text
 
@@ -335,6 +336,71 @@ def test_a_damaged_recording_stays_listed_without_a_verdict(tmp_path, recorded, 
     assert "reply" not in shown["outcome"] and "verdict" not in shown["outcome"]
     with pytest.raises(Problem, match="no reply"):
         app.approve(name, "Reviewer", "")
+
+
+def _half_a_last_line(folder):
+    path = folder / "events.jsonl"
+    path.write_text(path.read_text()[:-40])
+
+
+LATER = {"no end": lambda run: _spoil(run, "events.jsonl", lambda e: e.pop()), "half a line": _half_a_last_line,
+         "no events": lambda run: _spoil(run, "events.jsonl", "gone"), "result": lambda run: _spoil(run, "result.json", "{"),
+         "no result": lambda run: _spoil(run, "result.json", "gone"), "no folder": shutil.rmtree}
+
+
+@pytest.mark.parametrize("how", LATER)
+@pytest.mark.parametrize("start, part", [("k1_case-qvte_r1", "playbook"), ("k4_case-wmgo_r2", "agent"), ("k4_case-wmgo_r2", "playbook")])
+def test_a_recording_damaged_later_is_not_shown_approved_or_exported(recorded, tmp_path, start, part, how):
+    found, batch = recorded.recordings[named(recorded, start)], tmp_path / "trial" / "main"
+    for source in filter(None, [found["playbook"], found["agent"]]):
+        shutil.copytree(source, batch / source.name)
+    shutil.copy(found["playbook"].parent / "frozen.json", batch)
+    local = App(tmp_path / "home", {"trial": batch}, tmp_path / "ledger")
+    name = named(local, start)
+    sound = local.run(name)["outcome"]
+    assert sound["kind"] == "verdict"
+    LATER[how](batch / found[part].name)
+    shown = local.run(name)
+    assert shown["outcome"]["name"] == DAMAGED and shown["state"] == "failed"
+    assert (shown["items"], shown["issue_draft"], shown["approval"]) == ([], None, None)
+    with pytest.raises(Problem, match="no reply"):
+        local.approve(name, "Reviewer", sound.get("reply_sha256"))
+    with pytest.raises(Refused, match=re.escape(name)):
+        export(local, tmp_path / "site", tmp_path / "no.env", names=set())
+    assert not (tmp_path / "site").exists()
+
+
+@pytest.mark.parametrize("how", LATER)
+def test_a_live_run_with_a_damaged_playbook_part_has_no_verdict(app, recorded, how):
+    found = recorded.recordings[named(recorded, "k4_case-wmgo_r2")]
+    name = "ui-20260101T000000Z-case-wmgo"
+    for source in (found["playbook"], found["agent"]):
+        shutil.copytree(source, app.live / name / source.name)
+    (app.live / name / "request.json").write_text(json.dumps(
+        {"case_id": "case-wmgo", "mode": "full", "started": "2026-01-01T00:00:00+00:00"}))
+    (app.live / name / "worker.json").write_text('{"state": "done", "model_available": true}')
+    sound = app.run(name)["outcome"]
+    assert sound["kind"] == "verdict"
+    LATER[how](app.live / name / found["playbook"].name)
+    shown = app.run(name)
+    assert shown["outcome"]["name"] == DAMAGED and shown["issue_draft"] is None
+    assert [r["verdict"] for r in app.overview()["recordings"]] == [DAMAGED]
+    with pytest.raises(Problem, match="no reply"):
+        app.approve(name, "Reviewer", sound["reply_sha256"])
+
+
+@pytest.mark.parametrize("start", ["k1_case-qvte_r1", "k4_case-wmgo_r2"])
+def test_a_going_run_without_an_end_is_no_damage(app, recorded, monkeypatch, start):
+    found = recorded.recordings[named(recorded, start)]
+    going = f"ui-20260101T000000Z-{found['case_id']}"
+    for source in filter(None, [found["playbook"], found["agent"]]):
+        shutil.copytree(source, app.live / going / source.name)
+    _spoil(app.live / going / source.name, "events.jsonl", lambda e: e.pop())
+    (app.live / going / "request.json").write_text(json.dumps(
+        {"case_id": found["case_id"], "mode": "full" if found["agent"] else "playbook", "started": "2026-01-01T00:00:00+00:00"}))
+    monkeypatch.setattr(app, "busy", lambda: going)
+    shown = app.run(going)
+    assert shown["outcome"] is None and shown["state"] == "running" and shown["items"]
 
 
 @pytest.mark.parametrize("file, how", [

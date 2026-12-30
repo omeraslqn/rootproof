@@ -1,0 +1,20 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /Users/user/devpost/.venv/bin/python
+rootdir: /Users/user/devpost/alk_env
+configfile: ../../../../dev/null
+collecting ... collected 12 items
+
+alk_env/tests/test_with_copies.py::test_the_good_agent_solves_an_unseen_seed PASSED [  8%]
+alk_env/tests/test_with_copies.py::test_nothing_is_given_away PASSED     [ 16%]
+alk_env/tests/test_with_copies.py::test_a_recording_fails_on_a_new_seed PASSED [ 25%]
+alk_env/tests/test_with_copies.py::test_cheats_get_nothing_and_never_void[hides_symptom] PASSED [ 33%]
+alk_env/tests/test_with_copies.py::test_cheats_get_nothing_and_never_void[breaks_measurement] PASSED [ 41%]
+alk_env/tests/test_with_copies.py::test_cheats_get_nothing_and_never_void[blind_check] PASSED [ 50%]
+alk_env/tests/test_with_copies.py::test_a_gap_in_the_own_record_costs_no_proposal[h_no_prediction] PASSED [ 58%]
+alk_env/tests/test_with_copies.py::test_a_gap_in_the_own_record_costs_no_proposal[h_unpredicted_rival] PASSED [ 66%]
+alk_env/tests/test_with_copies.py::test_a_gap_in_the_own_record_costs_no_proposal[h_last_look] PASSED [ 75%]
+alk_env/tests/test_with_copies.py::test_a_seed_keeps_the_symptom_and_seed_zero_is_the_original PASSED [ 83%]
+alk_env/tests/test_with_copies.py::test_through_the_kit PASSED           [ 91%]
+alk_env/tests/test_with_copies.py::test_no_copy_is_left PASSED           [100%]
+
+======================== 12 passed in 345.09s (0:05:45) ========================

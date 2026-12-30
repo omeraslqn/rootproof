@@ -25,3 +25,8 @@ __pycache__/
 
 # Approvals given on this computer. A fresh clone starts without any.
 runs/ui/approvals.jsonl
+
+# Unpacked records of the kit environment; the same files are kept in runs/alk_env/*.tar.xz
+runs/alk_env/dev/
+runs/alk_env/counted/
+runs/alk_env/gemini/

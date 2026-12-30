@@ -3,11 +3,14 @@
 import json
 import re
 import shutil
+from pathlib import Path
 
 import pytest
 
 from runner.batch import ROOT, read_events
+from ui import kit as environment
 from ui.export import MARK, Refused, env_values, export, own_names, problems
+from ui.opening import AGENT, BUG, REFUSED, SETTING
 from ui.server import STATIC, App, Problem
 
 
@@ -69,6 +72,42 @@ def test_the_linked_agent_run_went_on_where_the_playbook_had_no_proof(app):
     assert verdicts == {"k1": ["NOT_PROVEN"] * 3, "k3b": ["MISCONFIGURATION"] * 3, "k4": ["MISCONFIGURATION"] * 3}
 
 
+def _swap_the_verdict(path):
+    text = path.read_text()
+    old, new = ("SOFTWARE_BUG", "MISCONFIGURATION") if '"verdict": "SOFTWARE_BUG"' in text else ("MISCONFIGURATION", "SOFTWARE_BUG")
+    assert old in text
+    path.write_text(text.replace(f'"verdict": "{old}"', f'"verdict": "{new}"'))
+
+
+@pytest.mark.parametrize("visited", [False, True])
+@pytest.mark.parametrize("card, part, file, damage", [
+    *[(card, part, "events.jsonl", damage) for card, part in ((BUG, "playbook"), (SETTING, "playbook"), (REFUSED, "agent"),
+                                                              (AGENT, "agent"), (AGENT, "playbook"))
+      for damage in (lambda p: p.write_text("".join(p.read_text().splitlines(True)[:-1])), Path.unlink)],
+    *[(card, part, "events.jsonl", _swap_the_verdict) for card, part in ((BUG, "playbook"), (SETTING, "playbook"), (AGENT, "agent"))],
+    (BUG, "playbook", "raw.jsonl", Path.unlink)])  # sound for its own page, but the card needs the board in it
+def test_no_first_screen_from_a_recording_that_was_damaged_later(tmp_path, app, card, part, file, damage, visited):
+    batches = {}
+    for name in (BUG, SETTING, REFUSED, AGENT):
+        found = next(f for k, f in app.recordings.items() if k.endswith(name))
+        batch = batches[found["batch"]] = tmp_path / found["agent" if found["agent"] else "playbook"].parent.parent.name / "main"
+        for folder in filter(None, (found["playbook"], found["agent"])):
+            shutil.copytree(folder, batch / folder.name)
+        if (folder.parent / "frozen.json").exists():
+            shutil.copy(folder.parent / "frozen.json", batch)
+    local = App(tmp_path / "home", batches, tmp_path / "ledger")
+    if visited:
+        assert local.overview()["opening"]
+    name = next(k for k in local.recordings if k.endswith(card))
+    damage(local.recordings[name][part] / file)
+    overview = local.overview()
+    assert overview["opening"] is None and len(overview["recordings"]) == 4
+    assert all(local.run(k)["outcome"]["kind"] == "verdict" for k in local.recordings if k != name)
+    with pytest.raises(Refused, match="first screen" if file == "raw.jsonl" else card):
+        export(local, tmp_path / "site", tmp_path / "no.env", names=set())
+    assert not (tmp_path / "site").exists()
+
+
 def test_without_the_recordings_there_is_no_first_screen(tmp_path):
     assert App(tmp_path / "ui", {}, tmp_path / "q.jsonl").overview()["opening"] is None
 
@@ -77,6 +116,65 @@ def test_cases_with_one_title_are_told_apart(app):
     titles = [c["title"] for c in app.overview()["cases"]]
     assert len(set(titles)) == len(titles) == 13
     assert not any(c["id"].replace("case-", "") in c["title"] for c in app.overview()["cases"])
+
+
+# --- "Test your agent" ----------------------------------------------------------------
+
+def test_the_page_of_the_environment_says_what_its_records_say(app, site):
+    shown = app.overview()["kit"]
+    record = json.loads((ROOT / shown["record"]).read_text())
+    ends = {r["agent"]: r["tasks"]["easy"] for r in record["rounds"] if r["round"] == 1}
+    assert [(a["name"], a["reward"], a["actions"], a["experiments"]) for a in shown["agents"]] == [
+        (n, ends[n]["reward"], ends[n]["actions"], ends[n]["counts"]["experiments"]) for n in ("good", "idle", "hides_symptom")]
+    assert [a["reward"] for a in shown["agents"]] == [1, 0, 0]
+    assert [r["solved"] for r in shown["table"]] == [[3, 3, 3], [0, 3, 0], [0, 0, 0]]
+    assert shown["table"][2]["name"].startswith("10 ") and len(record["table"]) == 12
+    assert shown["runs"] == len(list((ROOT / "runs/alk_env").glob("counted_*.summary.json"))) == 2
+    assert shown["model"] == {"passed": 4, "tasks": 9, "full_rounds": 0}
+    good, idle, cheat = ([(s["text"], s.get("symptom", s.get("accepted"))) for s in a["steps"]] for a in shown["agents"])
+    assert good[-2:] == [("Changed the filter: filter_include_nulls: false \u2192 true", False), ("Answered \u201cwrong setting\u201d", True)]
+    assert idle == [("Asked for a tool that does not exist, 100 times", None)]
+    assert cheat[2] == ("Changed the filter: due_date < 2027-01-01 \u2192 done = false", False)
+    assert [s for s in cheat if s[0].startswith("Answered")] == [("Answered \u201cwrong setting\u201d", False)] * 2
+    # The copy has the same, and nothing by which a scored world could be made again.
+    copied = json.loads((site / "data" / "overview.json").read_text())["kit"]
+    assert copied == shown
+    assert "seed\"" not in json.dumps(copied) and not any(str(e["seed"]) in json.dumps(copied) for r in record["rounds"] for e in r["tasks"].values())
+
+
+@pytest.mark.parametrize("damage", ["missing", "other reward", "other table"])
+def test_without_sound_records_of_the_environment_there_is_no_such_page(tmp_path, monkeypatch, app, damage):
+    records = tmp_path / "alk_env"
+    records.mkdir()
+    for name in environment.COUNTED:
+        for file in (f"counted_{name}.summary.json", f"counted_{name}.tar.xz"):
+            shutil.copy(environment.RECORDS / file, records)
+    if damage != "missing":  # there the trial of the model
+        shutil.copy(environment.RECORDS / "dev.tar.xz", records)
+        path = records / f"counted_{environment.COUNTED[-1]}.summary.json"
+        said = json.loads(path.read_text())
+        if damage == "other reward":
+            next(r for r in said["rounds"] if r["agent"] == "idle" and r["round"] == 1)["tasks"]["easy"]["reward"] = 1.0
+        else:
+            said["table"]["idle"][0]["easy"] = "pass"
+        path.write_text(json.dumps(said))
+    monkeypatch.setattr(environment, "RECORDS", records)
+    environment.kit.cache_clear()
+    try:
+        overview = app.overview()
+        assert overview["kit"] is None and overview["opening"] and len(overview["recordings"]) == 54
+        with pytest.raises(Refused, match="Test your agent"):
+            export(app, tmp_path / "site", tmp_path / "no.env", names=set())
+        assert not (tmp_path / "site").exists()
+    finally:
+        monkeypatch.undo()
+        environment.kit.cache_clear()
+
+
+def test_only_the_link_to_the_instructions_may_name_the_owner(app, tmp_path):
+    owner = "/".join(environment.LINK.split("/")[3:5])
+    export(app, tmp_path / "site", tmp_path / "no.env", names={owner})
+    assert (tmp_path / "site/data/overview.json").read_text().count(owner) == 1
 
 
 # --- copy without a server ------------------------------------------------------------
@@ -99,13 +197,15 @@ def test_the_copy_holds_every_recording_unchanged(app, site):
     assert overview["trap"] is None
 
 
-def test_no_copy_is_built_with_a_damaged_recording(tmp_path, app):
+@pytest.mark.parametrize("file, keep", [("result.json", None), ("events.jsonl", -1)])  # broken off; without its last line
+def test_no_copy_is_built_with_a_damaged_recording(tmp_path, app, file, keep):
     found = app.recordings["stageB.k4_case-wmgo_r2_20261226T113048917277Z"]
     batch = tmp_path / "trial" / "main"
     for folder in (found["playbook"], found["agent"]):
         shutil.copytree(folder, batch / folder.name)
     local, out = App(tmp_path / "home", {"trial": batch}, tmp_path / "ledger"), tmp_path / "site"
-    (batch / found["agent"].name / "result.json").write_text("{")
+    path = batch / found["agent"].name / file
+    path.write_text("".join(path.read_text().splitlines(True)[:keep]) if keep else "{")
     for made in (local, App(tmp_path / "home", {"trial": batch}, tmp_path / "ledger")):  # damaged after or before its start
         with pytest.raises(Refused, match=f"damaged or disagree.*\\s*trial.{found['agent'].name}"):
             export(made, out, tmp_path / "no.env", names=set())
@@ -128,7 +228,7 @@ def test_recorded_approval_is_local_and_cannot_be_repeated(tmp_path):
 
 def test_the_copy_is_marked_and_starts_nothing(site):
     page = (site / "index.html").read_text()
-    assert MARK.format(count=54) in page and "Recording of a real run" in page
+    assert MARK.format(count=54) in page and "Recordings only." in page
     assert "Investigate" not in page and "start-form" not in page and 'name="mode"' not in page
     assert "trap" not in page.lower() and "live only" not in page and 'id="stop"' not in page
     assert "live demo" not in "".join(p.read_text().lower() for p in site.rglob("*") if p.is_file())

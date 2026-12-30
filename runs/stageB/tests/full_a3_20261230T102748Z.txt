@@ -1,0 +1,48 @@
+ec5256d19bbdb7728617456ed73eb4d9e613935a
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /Users/user/devpost/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/user/devpost
+configfile: pyproject.toml
+collecting ... collected 32 items
+
+tests/test_gate_worlds.py::test_decisions_on_real_copies[W1] PASSED      [  3%]
+tests/test_gate_worlds.py::test_decisions_on_real_copies[W2] PASSED      [  6%]
+tests/test_gate_worlds.py::test_decisions_on_real_copies[W3] PASSED      [  9%]
+tests/test_gate_worlds.py::test_decisions_on_real_copies[W4] PASSED      [ 12%]
+tests/test_gate_worlds.py::test_decisions_on_real_copies[W5] PASSED      [ 15%]
+tests/test_gate_worlds.py::test_failed_measurements_on_real_copies[W1-correct: 2.4.0] PASSED [ 18%]
+tests/test_gate_worlds.py::test_failed_measurements_on_real_copies[W2-correct: move both cards] PASSED [ 21%]
+tests/test_gate_worlds.py::test_failed_measurements_on_real_copies[W3-correct: identifier + 2.4.0] PASSED [ 25%]
+tests/test_gate_worlds.py::test_failed_measurements_on_real_copies[W4-correct: 2.4.0] PASSED [ 28%]
+tests/test_gate_worlds.py::test_failed_measurements_on_real_copies[W5-correct: profile New York] PASSED [ 31%]
+tests/test_gate_worlds.py::test_a_setting_that_makes_up_for_a_lasting_fault[W4-server GMT-GMT-FACTS] PASSED [ 34%]
+tests/test_gate_worlds.py::test_a_setting_that_makes_up_for_a_lasting_fault[W4-profile Honolulu-remedy1-FACTS] PASSED [ 37%]
+tests/test_gate_worlds.py::test_a_setting_that_makes_up_for_a_lasting_fault[W5-profile Bogota-remedy2-FACTS] PASSED [ 40%]
+tests/test_gate_worlds.py::test_a_setting_that_makes_up_for_a_lasting_fault[W5-profile New York-remedy3-None] PASSED [ 43%]
+tests/test_gate_worlds.py::test_no_fact_reaches_an_arm PASSED            [ 46%]
+tests/test_gate_worlds.py::test_customer_text_that_looks_like_a_marker_is_protected[title-2026-12-27T12:00:00+03:00-2026-12-27T09:00:00Z] PASSED [ 50%]
+tests/test_gate_worlds.py::test_customer_text_that_looks_like_a_marker_is_protected[description-<absent>-x] PASSED [ 53%]
+tests/test_gate_worlds.py::test_everything_a_real_put_creates_belongs_to_its_answer PASSED [ 56%]
+tests/test_gate_worlds.py::test_an_old_project_that_turns_up_beside_a_put_is_seen PASSED [ 59%]
+tests/test_gate_worlds.py::test_facts_of_the_old_worlds PASSED           [ 62%]
+tests/test_gate_worlds.py::test_only_the_gate_reads_the_facts PASSED     [ 65%]
+tests/test_index_date_worlds.py::test_world[index] PASSED                [ 68%]
+tests/test_index_date_worlds.py::test_missing_subject_is_reported_not_raised[index] PASSED [ 71%]
+tests/test_index_date_worlds.py::test_comparison_notices_damage[index] PASSED [ 75%]
+tests/test_index_date_worlds.py::test_world[date_a] PASSED               [ 78%]
+tests/test_index_date_worlds.py::test_missing_subject_is_reported_not_raised[date_a] PASSED [ 81%]
+tests/test_index_date_worlds.py::test_comparison_notices_damage[date_a] PASSED [ 84%]
+tests/test_index_date_worlds.py::test_world[date_b] PASSED               [ 87%]
+tests/test_index_date_worlds.py::test_missing_subject_is_reported_not_raised[date_b] PASSED [ 90%]
+tests/test_index_date_worlds.py::test_comparison_notices_damage[date_b] PASSED [ 93%]
+tests/test_index_date_worlds.py::test_only_the_upgrade_lasts PASSED      [ 96%]
+tests/test_index_date_worlds.py::test_date_worlds_look_the_same_to_an_arm PASSED [100%]
+
+============================= slowest 5 durations ==============================
+140.04s call     tests/test_gate_worlds.py::test_decisions_on_real_copies[W3]
+83.62s call     tests/test_gate_worlds.py::test_failed_measurements_on_real_copies[W3-correct: identifier + 2.4.0]
+64.36s call     tests/test_gate_worlds.py::test_decisions_on_real_copies[W5]
+53.06s call     tests/test_gate_worlds.py::test_failed_measurements_on_real_copies[W4-correct: 2.4.0]
+49.66s call     tests/test_gate_worlds.py::test_failed_measurements_on_real_copies[W2-correct: move both cards]
+======================== 32 passed in 686.72s (0:11:26) ========================

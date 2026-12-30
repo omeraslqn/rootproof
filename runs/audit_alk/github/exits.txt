@@ -1,0 +1,6 @@
+1 test_rules exit 0
+1 test_gemini exit 0
+1 test_with_copies exit 0
+2 test_rules exit 0
+2 test_gemini exit 0
+2 test_with_copies exit 0

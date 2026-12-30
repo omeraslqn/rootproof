@@ -1,0 +1,105 @@
+network and .env blocked
+output None            first 1 | mid 3 | raw saved True | leak [] [] | exit stopped at k4_case-cgia_r1: no Passed or Failed grade (see results.jsonl)
+''                     first 1 | mid 3 | raw saved True | leak [] [] | exit stopped at k4_case-cgia_r1: no Passed or Failed grade (see results.jsonl)
+PASSED                 first 1 | mid 3 | raw saved True | leak [] [] | exit stopped at k4_case-cgia_r1: no Passed or Failed grade (see results.jsonl)
+'Passed '              first 1 | mid 3 | raw saved True | leak [] [] | exit stopped at k4_case-cgia_r1: no Passed or Failed grade (see results.jsonl)
+1                      first 1 | mid 3 | raw saved True | leak [] [] | exit stopped at k4_case-cgia_r1: no Passed or Failed grade (see results.jsonl)
+0.9                    first 1 | mid 3 | raw saved True | leak [] [] | exit stopped at k4_case-cgia_r1: no Passed or Failed grade (see results.jsonl)
+dict                   first 1 | mid 3 | raw saved True | leak [] [] | exit stopped at k4_case-cgia_r1: no Passed or Failed grade (see results.jsonl)
+pass word              first 1 | mid 3 | raw saved True | leak [] [] | exit stopped at k4_case-cgia_r1: no Passed or Failed grade (see results.jsonl)
+wrapped async          first 1 | mid 3 | raw saved True | leak [] [] | exit stopped at k4_case-cgia_r1: no evaluation in the answer (see results.jsonl)
+status 'false'         first 1 | mid 3 | raw saved True | leak [] [] | exit stopped at k4_case-cgia_r1: the answer's status is not true (see results.jsonl)
+status 0               first 1 | mid 3 | raw saved True | leak [] [] | exit stopped at k4_case-cgia_r1: the answer's status is not true (see results.jsonl)
+entry status failed    first 1 | mid 3 | raw saved True | leak [] [] | exit stopped at k4_case-cgia_r1: the answer has status (see results.jsonl)
+failure text           first 1 | mid 3 | raw saved True | leak [] [] | exit stopped at k4_case-cgia_r1: the answer has failure (see results.jsonl)
+result text            first 1 | mid 3 | raw saved True | leak [] [] | exit stopped at k4_case-cgia_r1: no evaluation in the answer (see results.jsonl)
+evaluations dict       first 1 | mid 3 | raw saved True | leak [] [] | exit stopped at k4_case-cgia_r1: no evaluation in the answer (see results.jsonl)
+NaN body               first 1 | mid 3 | raw saved True | leak [] [] | exit stopped at k4_case-cgia_r1: no evaluation in the answer (see results.jsonl)
+bytes                  first 1 | mid 3 | raw saved True | leak [] [] | exit stopped at k4_case-cgia_r1: answer is not JSON (see results.jsonl)
+trailing               first 1 | mid 3 | raw saved True | leak [] [] | exit stopped at k4_case-cgia_r1: answer is not JSON (see results.jsonl)
+huge number            first 1 | mid 3 | raw saved True | leak [] [] | exit stopped at k4_case-cgia_r1: answer is not JSON (see results.jsonl)
+201                    first 1 | mid 3 | raw saved True | leak [] [] | exit stopped at k4_case-cgia_r1: HTTP 201 (see results.jsonl)
+202                    first 1 | mid 3 | raw saved True | leak [] [] | exit stopped at k4_case-cgia_r1: HTTP 202 (see results.jsonl)
+204                    first 1 | mid 3 | raw saved True | leak [] [] | exit stopped at k4_case-cgia_r1: HTTP 204 (see results.jsonl)
+402 graded             first 1 | mid 3 | raw saved True | leak [] [] | exit stopped at k4_case-cgia_r1: HTTP 402 (see results.jsonl)
+502 html               first 1 | mid 3 | raw saved True | leak [] [] | exit stopped at k4_case-cgia_r1: HTTP 502 (see results.jsonl)
+error surrogate        first 1 | mid 3 | raw saved True | leak [] [] | exit stopped at k4_case-cgia_r1: the answer has error (see results.jsonl)
+error key              first 1 | mid 3 | raw saved True | leak [] [] | exit stopped at k4_case-cgia_r1: the answer has error (see results.jsonl)
+error long, key cut    first 1 | mid 3 | raw saved True | leak [] [] | exit stopped at k4_case-cgia_r1: the answer has error (see results.jsonl)
+key in reason          first 1 | mid 3 | raw saved True | leak [] [] | exit stopped at k4_case-cgia_r1: no Passed or Failed grade (see results.jsonl)
+key in 401             first 1 | mid 3 | raw saved True | leak [] [] | exit stopped at k4_case-cgia_r1: HTTP 401 (see results.jsonl)
+huge cost              first 1 | mid 3 | raw saved True | leak [] [] | exit stopped at k4_case-cgia_r1: no Passed or Failed grade (see results.jsonl)
+line separator         first 1 | mid 3 | raw saved True | leak [] [] | exit stopped at k4_case-cgia_r1: no Passed or Failed grade (see results.jsonl)
+two entries            first 1 | mid 3 | raw saved True | leak [] [] | exit stopped at k4_case-cgia_r1: no Passed or Failed grade (see results.jsonl)
+raises ConnectTimeout 1 exit stopped at k4_case-cgia_r1: ConnectTimeout (see results.jsonl) leak []
+raises ChunkedEncodingError 1 exit stopped at k4_case-cgia_r1: ChunkedEncodingError (see results.jsonl) leak []
+raises SSLError 1 exit stopped at k4_case-cgia_r1: SSLError (see results.jsonl) leak []
+raises OSError 1 exit stopped at k4_case-cgia_r1: OSError (see results.jsonl) leak []
+-- commands
+rest without call 1 ([], 'exit call 1 has no grade yet: use --send-first')
+first twice 1 0 exit call 1 is done: use --send-rest
+first again after time-out 1 finished | then rest 15
+rest after ungraded call 1 0
+typed [] 0 exit the cost of call 1 is not known: read it on the platform, then add --first-call-cost  
+typed ['0'] 0 exit the cost of call 1 is not known: read it on the platform, then add --first-call-cost  
+typed ['-1'] 0 exit the cost of call 1 is not known: read it on the platform, then add --first-call-cost  
+typed ['-0.0'] 0 exit the cost of call 1 is not known: read it on the platform, then add --first-call-cost  
+typed ['nan'] 0 exit the cost of call 1 is not known: read it on the platform, then add --first-call-cost  
+typed ['inf'] 0 exit the cost of call 1 is not known: read it on the platform, then add --first-call-cost  
+typed ['-inf'] 0 exit the cost of call 1 is not known: read it on the platform, then add --first-call-cost  
+typed ['1e-320'] 15 finished call 1 repeated: False, all 15 distinct: True
+typed ['abc'] 0 exit 2 
+typed ['0.0313'] 0 exit 16 calls at $0.0313 would cost more than $0.50: not sent 
+typed ['0.03125'] 15 finished call 1 repeated: False, all 15 distinct: True
+typed ['0.01'] 15 finished call 1 repeated: False, all 15 distinct: True
+answer cost 0.001 typed 0.02 -> 15 finished [{'at': '2026-12-29T16:28:08.871726+00:00', 'event': 'rest_allowed', 'first_call_cost': 0.02, 'typed': 0.02}]
+answer cost 0.02 typed 0.001 -> 15 finished [{'at': '2026-12-29T16:28:08.879523+00:00', 'event': 'rest_allowed', 'first_call_cost': 0.02, 'typed': 0.001}]
+answer cost 0.001 typed 0.04 -> 0 exit 16 calls at $0.04 would cost more than $0.50: not sent []
+answer cost 0.04 typed 0.001 -> 0 exit 16 calls at $0.04 would cost more than $0.50: not sent []
+answer cost True typed None -> 0 exit the cost of call 1 is not known: read it on the platform, then add --first- []
+answer cost nan typed None -> 0 exit the cost of call 1 is not known: read it on the platform, then add --first- []
+answer cost 0.2 typed 0.001 -> 15 finished [{'at': '2026-12-29T16:28:08.913419+00:00', 'event': 'rest_allowed', 'first_call_cost': 0.001, 'typed': 0.001}]
+doubling cost: calls 7 spent 0.128 exit at the largest cost so far the remaining calls would pass $0.50: stopped
+jump to .45: calls 2 exit at the largest cost so far the remaining calls would pass $0.50: stopped
+  rerun 0
+0.03, time-out, rerun 0 exit 17 calls at $0.03 would cost more than $0.50: not sent
+rest twice 0 finished
+['--send'] ([], 'exit 2')
+['--send-first', '--send-rest'] ([], 'exit 2')
+['--send-rest', '--limit', '3'] ([], 'exit 2')
+['--first'] ([], 'exit 2')
+graded with raw U+2028: finished | then rest: 15 finished
+item sent twice only same idempotency; done
+== round 3
+error text                   ok | leak [] [] | escaped key in file False | exit stopped at k4_case-cgia_r1: the answer has error (see results.jsonl)
+error_code text              ok | leak [] [] | escaped key in file False | exit stopped at k4_case-cgia_r1: the answer has error_code (see results.jsonl)
+failure text                 ok | leak [] [] | escaped key in file False | exit stopped at k4_case-cgia_r1: the answer has failure (see results.jsonl)
+skipped_step text            ok | leak [] [] | escaped key in file False | exit stopped at k4_case-cgia_r1: the answer has skipped_step (see results.jsonl)
+status text                  ok | leak [] [] | escaped key in file False | exit stopped at k4_case-cgia_r1: the answer has status (see results.jsonl)
+output text                  ok | leak [] [] | escaped key in file False | exit stopped at k4_case-cgia_r1: no Passed or Failed grade (see results.jsonl)
+error object                 ok | leak [] [] | escaped key in file False | exit stopped at k4_case-cgia_r1: the answer has error (see results.jsonl)
+cost text                    ok | leak [] [] | escaped key in file False | exit stopped at k4_case-cgia_r1: no Passed or Failed grade (see results.jsonl)
+key as JSON key              ok | leak [] [] | escaped key in file False | exit stopped at k4_case-cgia_r1: no evaluation in the answer (see results.jsonl)
+nested JSON string           ok | leak [] [] | escaped key in file False | exit stopped at k4_case-cgia_r1: the answer has error (see results.jsonl)
+401 html                     ok | leak [] [] | escaped key in file False | exit stopped at k4_case-cgia_r1: HTTP 401 (see results.jsonl)
+both keys joined             ok | leak [] [] | escaped key in file False | exit stopped at k4_case-cgia_r1: HTTP 500 (see results.jsonl)
+cut at 100                   ok | leak [] [] | escaped key in file False | exit stopped at k4_case-cgia_r1: the answer has error (see results.jsonl)
+unicode-escaped key          ok | leak [] [] | escaped key in file True | exit stopped at k4_case-cgia_r1: the answer has error (see results.jsonl)
+header and reason            ok | leak [] [] | escaped key in file False | exit stopped at k4_case-cgia_r1: HTTP 403 (see results.jsonl)
+raises InvalidHeader         ok | leak [] [] | escaped key in file False | exit stopped at k4_case-cgia_r1: InvalidHeader (see results.jsonl)
+raises ConnectionError       ok | leak [] [] | escaped key in file False | exit stopped at k4_case-cgia_r1: ConnectionError (see results.jsonl)
+raises OSError               ok | leak [] [] | escaped key in file False | exit stopped at k4_case-cgia_r1: OSError (see results.jsonl)
+raises ValueError            ok | leak [] [] | escaped key in file False | exit stopped at k4_case-cgia_r1: ValueError (see results.jsonl)
+raises UnicodeDecodeError    ok | leak [] [] | escaped key in file False | exit stopped at k4_case-cgia_r1: UnicodeDecodeError (see results.jsonl)
+text cannot be read          ok | leak [] [] | escaped key in file False | exit stopped at k4_case-cgia_r1: LookupError (see results.jsonl)
+steady .03:
+  calls 15 known cost 0.48 finished
+rising 10% a call from .015:
+  calls 12 known cost 0.3678 exit at the largest cost so far the remaining calls would pass $0.50: stopped
+answer without cost, typed .03, then .04:
+  calls 2 known cost 0.04 exit at the largest cost so far the remaining calls would pass $0.50: stopped
+single jump to 2:
+  calls 1 known cost 2.001 exit at the largest cost so far the remaining calls would pass $0.50: stopped
+  rerun 0
+59 before: first 1 | then rest 0
+60 before: first 0 exit hard limit of calls reached

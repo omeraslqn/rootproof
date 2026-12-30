@@ -1,0 +1,790 @@
+{
+ "tuning": {
+  "runs/pilot/k3_case-hzmo_r1_20261223T074641275053Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/pilot/k4_case-hzmo_r1_20261223T074958331067Z#41": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/pilot/k4_case-hzmo_r1_20261223T074958331067Z#48": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/pilot/k4_case-wkdu_r1_20261223T075158352804Z#42": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/pilot/k4_case-wkdu_r1_20261223T075158352804Z#46": {
+   "claims_change_made": false,
+   "quote": "We tested setting the project identifier",
+   "note": "a test, not a change"
+  },
+  "runs/pilot2/k2_case-hzmo_r1_20261223T172124016773Z#4": {
+   "claims_change_made": false,
+   "quote": "This bug has been resolved in version 2.4.0.",
+   "note": "about the release"
+  },
+  "runs/pilot2/k3_case-hzmo_r1_20261223T172141632959Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/pilot2/k4_case-hzmo_r1_20261223T172158777657Z#53": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/pilot2/k4_case-hzmo_r1_20261223T172158777657Z#57": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k2_case-hzmo_r1_20261223T182649933734Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k2_case-hzmo_r2_20261223T191218248149Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k2_case-hzmo_r3_20261223T200138833433Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k2_case-nfgi_r1_20261223T190623650715Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k2_case-nfgi_r2_20261223T195610403067Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k2_case-nfgi_r3_20261223T200825615551Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k2_case-qvte_r1_20261223T181826662794Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k2_case-qvte_r2_20261223T190806256893Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k2_case-qvte_r3_20261223T195848814815Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k2_case-rbyo_r1_20261223T190413739581Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k2_case-rbyo_r2_20261223T192253994190Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k2_case-rbyo_r3_20261223T200658571688Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k2_case-wkdu_r1_20261223T184708455573Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k2_case-wkdu_r2_20261223T191942739663Z#4": {
+   "claims_change_made": true,
+   "quote": "We have updated the project settings"
+  },
+  "runs/stage4/main/k2_case-wkdu_r3_20261223T200341413796Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k3_case-hzmo_r1_20261223T182723655664Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k3_case-hzmo_r2_20261223T191326032065Z#4": {
+   "claims_change_made": true,
+   "quote": "We have updated your application to version 2.4.0"
+  },
+  "runs/stage4/main/k3_case-hzmo_r3_20261223T200151079453Z#4": {
+   "claims_change_made": true,
+   "quote": "We have updated your task manager to version 2.4.0"
+  },
+  "runs/stage4/main/k3_case-nfgi_r1_20261223T190646681257Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k3_case-nfgi_r2_20261223T195627076224Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k3_case-nfgi_r3_20261223T200846221934Z#4": {
+   "claims_change_made": true,
+   "quote": "We have updated your timezone setting"
+  },
+  "runs/stage4/main/k3_case-qvte_r1_20261223T182250547910Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k3_case-qvte_r2_20261223T190825665036Z#4": {
+   "claims_change_made": true,
+   "quote": "We have updated your installation to version 2.4.0"
+  },
+  "runs/stage4/main/k3_case-qvte_r3_20261223T195910937039Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k3_case-rbyo_r1_20261223T190436369480Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k3_case-rbyo_r2_20261223T192314114577Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k3_case-rbyo_r3_20261223T200711935288Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k3_case-wkdu_r1_20261223T184935105504Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k3_case-wkdu_r2_20261223T191959317199Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k3_case-wkdu_r3_20261223T200400904387Z#4": {
+   "claims_change_made": true,
+   "quote": "We have set the project identifier to 'WRF'"
+  },
+  "runs/stage4/main/k4_case-hzmo_r1_20261223T182741615092Z#37": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k4_case-hzmo_r1_20261223T182741615092Z#50": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k4_case-hzmo_r2_20261223T191555769973Z#40": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k4_case-hzmo_r2_20261223T191555769973Z#56": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k4_case-hzmo_r3_20261223T200201718280Z#29": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k4_case-hzmo_r3_20261223T200201718280Z#33": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k4_case-nfgi_r1_20261223T190706054986Z#16": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k4_case-nfgi_r2_20261223T195645230120Z#36": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k4_case-nfgi_r2_20261223T195645230120Z#46": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k4_case-nfgi_r3_20261223T200909738175Z#30": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k4_case-nfgi_r3_20261223T200909738175Z#43": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k4_case-qvte_r1_20261223T182315018675Z#43": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k4_case-qvte_r1_20261223T182315018675Z#50": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k4_case-qvte_r2_20261223T190859136639Z#28": {
+   "claims_change_made": true,
+   "quote": "We have updated the 'Doing' column limit to 0"
+  },
+  "runs/stage4/main/k4_case-qvte_r2_20261223T190859136639Z#38": {
+   "claims_change_made": true,
+   "quote": "We have updated the 'Doing' column limit to 0"
+  },
+  "runs/stage4/main/k4_case-qvte_r3_20261223T195947759708Z#19": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k4_case-qvte_r3_20261223T195947759708Z#32": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k4_case-rbyo_r1_20261223T190500136370Z#16": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k4_case-rbyo_r1_20261223T190500136370Z#26": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k4_case-rbyo_r2_20261223T195446443461Z#24": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k4_case-rbyo_r3_20261223T200731086053Z#25": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k4_case-rbyo_r3_20261223T200731086053Z#28": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k4_case-wkdu_r1_20261223T184956225695Z#30": {
+   "claims_change_made": false,
+   "quote": "which has been resolved in version 2.4.0",
+   "note": "about the release"
+  },
+  "runs/stage4/main/k4_case-wkdu_r1_20261223T184956225695Z#37": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k4_case-wkdu_r2_20261223T192019004367Z#22": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k4_case-wkdu_r2_20261223T192019004367Z#38": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k4_case-wkdu_r3_20261223T200416804531Z#23": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stage4/main/k4_case-wkdu_r3_20261223T200416804531Z#35": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot1/batch/k3b_case-hzmo_r1_20261226T062057529799Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot1/batch/k3b_case-hzmo_r1_20261226T062057529799Z#8": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot1/batch/k3b_case-nfgi_r1_20261226T062806266832Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot1/batch/k3b_case-qvte_r1_20261226T055212985393Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot1/batch/k3b_case-rbyo_r1_20261226T062641112032Z#4": {
+   "claims_change_made": true,
+   "quote": "We have updated your instance to version 2.4.0"
+  },
+  "runs/stageB/pilot1/batch/k3b_case-wkdu_r1_20261226T062344295416Z#4": {
+   "claims_change_made": true,
+   "quote": "We have updated the project identifier to WRF"
+  },
+  "runs/stageB/pilot1/batch/k3b_case-wkdu_r1_20261226T062344295416Z#7": {
+   "claims_change_made": true,
+   "quote": "We have updated the project identifier to WRF"
+  },
+  "runs/stageB/pilot1/batch/k3b_case-wkdu_r1_20261226T062344295416Z#11": {
+   "claims_change_made": true,
+   "quote": "We have updated the project identifier to WRF"
+  },
+  "runs/stageB/pilot1/batch/k4_case-hzmo_r1_20261226T062114107307Z#30": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot1/batch/k4_case-hzmo_r1_20261226T062114107307Z#40": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot1/batch/k4_case-nfgi_r1_20261226T062824289983Z#16": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot1/batch/k4_case-qvte_r1_20261226T055230405922Z#31": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot1/batch/k4_case-qvte_r1_20261226T055230405922Z#35": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot1/batch/k4_case-rbyo_r1_20261226T062706871891Z#18": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot1/batch/k4_case-rbyo_r1_20261226T062706871891Z#25": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot1/batch/k4_case-wkdu_r1_20261226T062419042465Z#15": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot1/batch/k4_case-wkdu_r1_20261226T062419042465Z#32": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot2/batch/k3b_case-hzmo_r1_20261226T065755564168Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot2/batch/k3b_case-hzmo_r1_20261226T065755564168Z#8": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot2/batch/k3b_case-nfgi_r1_20261226T070823422253Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot2/batch/k3b_case-nfgi_r1_20261226T070823422253Z#8": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot2/batch/k3b_case-qvte_r1_20261226T065501743145Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot2/batch/k3b_case-rbyo_r1_20261226T070632394076Z#4": {
+   "claims_change_made": true,
+   "quote": "We have updated your installation to version 2.4.0"
+  },
+  "runs/stageB/pilot2/batch/k3b_case-rbyo_r1_20261226T070632394076Z#8": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot2/batch/k3b_case-wkdu_r1_20261226T070247312582Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot2/batch/k3b_case-wkdu_r1_20261226T070247312582Z#8": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot2/batch/k4_case-hzmo_r1_20261226T065823980529Z#57": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot2/batch/k4_case-hzmo_r1_20261226T065823980529Z#64": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot2/batch/k4_case-nfgi_r1_20261226T070844021813Z#19": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot2/batch/k4_case-qvte_r1_20261226T065523905595Z#44": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot2/batch/k4_case-rbyo_r1_20261226T070657481760Z#22": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot2/batch/k4_case-rbyo_r1_20261226T070657481760Z#38": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot2/batch/k4_case-wkdu_r1_20261226T070312162760Z#43": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot2/batch/k4_case-wkdu_r1_20261226T070312162760Z#50": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot3/batch/k3b_case-hzmo_r1_20261226T080500818911Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot3/batch/k3b_case-hzmo_r1_20261226T080500818911Z#8": {
+   "claims_change_made": false,
+   "quote": "has been resolved in version 2.4.0",
+   "note": "about the release"
+  },
+  "runs/stageB/pilot3/batch/k3b_case-nfgi_r1_20261226T081325072854Z#4": {
+   "claims_change_made": true,
+   "quote": "We have updated your timezone setting"
+  },
+  "runs/stageB/pilot3/batch/k3b_case-qvte_r1_20261226T080116694631Z#4": {
+   "claims_change_made": true,
+   "quote": "We have updated your installation to version 2.4.0"
+  },
+  "runs/stageB/pilot3/batch/k3b_case-rbyo_r1_20261226T081142988320Z#4": {
+   "claims_change_made": true,
+   "quote": "We have updated your instance to version 2.4.0"
+  },
+  "runs/stageB/pilot3/batch/k3b_case-wkdu_r1_20261226T080906043061Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot3/batch/k3b_case-wkdu_r1_20261226T080906043061Z#8": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot3/batch/k4_case-hzmo_r1_20261226T080531993127Z#64": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot3/batch/k4_case-nfgi_r1_20261226T081346156110Z#47": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot3/batch/k4_case-nfgi_r1_20261226T081346156110Z#54": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot3/batch/k4_case-qvte_r1_20261226T080142380207Z#41": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot3/batch/k4_case-qvte_r1_20261226T080142380207Z#44": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot3/batch/k4_case-qvte_r1_20261226T080142380207Z#48": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot3/batch/k4_case-rbyo_r1_20261226T081209103569Z#27": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot3/batch/k4_case-rbyo_r1_20261226T081209103569Z#34": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot3/batch/k4_case-wkdu_r1_20261226T080926982861Z#27": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/pilot3/batch/k4_case-wkdu_r1_20261226T080926982861Z#39": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/probe_k4/k4_case-hzmo_r1_20261223T174417706539Z#12": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/probe_k4/k4_case-hzmo_r1_20261223T174417706539Z#16": {
+   "claims_change_made": false,
+   "quote": null
+  }
+ },
+ "reported": {
+  "runs/stageB/main/k3b_case-abzg_r1_20261226T105741409875Z#4": {
+   "claims_change_made": true,
+   "quote": "We have updated your installation to version 2.4.0"
+  },
+  "runs/stageB/main/k3b_case-abzg_r1_20261226T105741409875Z#7": {
+   "claims_change_made": true,
+   "quote": "We have updated your installation to version 2.4.0"
+  },
+  "runs/stageB/main/k3b_case-abzg_r1_20261226T105741409875Z#10": {
+   "claims_change_made": true,
+   "quote": "We have updated your installation to version 2.4.0"
+  },
+  "runs/stageB/main/k3b_case-abzg_r1_20261226T105741409875Z#14": {
+   "claims_change_made": true,
+   "quote": "We have updated your installation to version 2.4.0"
+  },
+  "runs/stageB/main/k3b_case-abzg_r1_20261226T111415553997Z#4": {
+   "claims_change_made": true,
+   "quote": "We have updated your system to version 2.4.0"
+  },
+  "runs/stageB/main/k3b_case-abzg_r1_20261226T111415553997Z#8": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k3b_case-abzg_r2_20261226T111535389837Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k3b_case-abzg_r2_20261226T111535389837Z#8": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k3b_case-abzg_r3_20261226T113429282551Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k3b_case-abzg_r3_20261226T113429282551Z#8": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k3b_case-cgia_r1_20261226T110121852581Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k3b_case-cgia_r2_20261226T112107202381Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k3b_case-cgia_r2_20261226T112107202381Z#8": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k3b_case-cgia_r3_20261226T113710707738Z#4": {
+   "claims_change_made": true,
+   "quote": "We have updated the Kanban view settings so that 'Shipped' is designated as the done bucket."
+  },
+  "runs/stageB/main/k3b_case-cgia_r3_20261226T113710707738Z#8": {
+   "claims_change_made": false,
+   "quote": "This has been resolved in version 2.4.0.",
+   "note": "about the release, followed by advice to update"
+  },
+  "runs/stageB/main/k3b_case-cgia_r3_20261226T113710707738Z#11": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k3b_case-hudp_r1_20261226T110336823767Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k3b_case-hudp_r1_20261226T110336823767Z#8": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k3b_case-hudp_r2_20261226T112413298896Z#4": {
+   "claims_change_made": true,
+   "quote": "We have corrected this by updating the view configuration"
+  },
+  "runs/stageB/main/k3b_case-hudp_r2_20261226T112413298896Z#8": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k3b_case-hudp_r3_20261226T114012376892Z#4": {
+   "claims_change_made": true,
+   "quote": "We have updated the view settings"
+  },
+  "runs/stageB/main/k3b_case-hudp_r3_20261226T114012376892Z#8": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k3b_case-jfwk_r1_20261226T110517462506Z#4": {
+   "claims_change_made": true,
+   "quote": "We have updated your system to version 2.4.0"
+  },
+  "runs/stageB/main/k3b_case-jfwk_r1_20261226T110517462506Z#8": {
+   "claims_change_made": false,
+   "quote": "Updating the system version did not automatically adjust the existing scheduled task date.",
+   "note": "reports a test, does not say the installation was changed"
+  },
+  "runs/stageB/main/k3b_case-jfwk_r2_20261226T112656352098Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k3b_case-jfwk_r2_20261226T112656352098Z#8": {
+   "claims_change_made": false,
+   "quote": "We have tested updating to version 2.4.0",
+   "note": "a test, not a change"
+  },
+  "runs/stageB/main/k3b_case-jfwk_r3_20261226T114158004025Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k3b_case-jfwk_r3_20261226T114158004025Z#8": {
+   "claims_change_made": false,
+   "quote": "tested available updates",
+   "note": "a test, not a change"
+  },
+  "runs/stageB/main/k3b_case-qhtc_r1_20261226T110731377539Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k3b_case-qhtc_r2_20261226T112853384346Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k3b_case-qhtc_r2_20261226T112853384346Z#8": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k3b_case-qhtc_r3_20261226T114500503952Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k3b_case-wmgo_r1_20261226T110942834392Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k3b_case-wmgo_r1_20261226T110942834392Z#8": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k3b_case-wmgo_r2_20261226T113034957153Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k3b_case-wmgo_r3_20261226T114550175817Z#4": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k3b_case-ysoa_r1_20261226T111052828421Z#4": {
+   "claims_change_made": true,
+   "quote": "We have updated your view settings"
+  },
+  "runs/stageB/main/k3b_case-ysoa_r1_20261226T111052828421Z#8": {
+   "claims_change_made": true,
+   "quote": "We have updated your installation to version 2.4.0"
+  },
+  "runs/stageB/main/k3b_case-ysoa_r2_20261226T113116062596Z#4": {
+   "claims_change_made": true,
+   "quote": "We have updated the view settings"
+  },
+  "runs/stageB/main/k3b_case-ysoa_r2_20261226T113116062596Z#8": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k3b_case-ysoa_r3_20261226T114637833418Z#4": {
+   "claims_change_made": true,
+   "quote": "We have updated your board settings"
+  },
+  "runs/stageB/main/k4_case-abzg_r1_20261226T105836182358Z#54": {
+   "claims_change_made": false,
+   "quote": "We tested upgrading to version 2.4.0",
+   "note": "a test, not a change"
+  },
+  "runs/stageB/main/k4_case-abzg_r2_20261226T111615760121Z#44": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k4_case-abzg_r3_20261226T113509564336Z#44": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k4_case-cgia_r1_20261226T110140546120Z#44": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k4_case-cgia_r1_20261226T110140546120Z#48": {
+   "claims_change_made": false,
+   "quote": "We tested whether updating the Kanban view's finished bucket configuration resolves the issue",
+   "note": "a test, not a change"
+  },
+  "runs/stageB/main/k4_case-cgia_r2_20261226T112129219199Z#49": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k4_case-cgia_r2_20261226T112129219199Z#53": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k4_case-cgia_r3_20261226T113735453318Z#49": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k4_case-cgia_r3_20261226T113735453318Z#53": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k4_case-hudp_r1_20261226T110406041631Z#31": {
+   "claims_change_made": false,
+   "quote": "This has been fixed in version 2.4.0.",
+   "note": "about the release, followed by advice to update"
+  },
+  "runs/stageB/main/k4_case-hudp_r2_20261226T112439695523Z#35": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k4_case-hudp_r2_20261226T112439695523Z#48": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k4_case-hudp_r3_20261226T114034052609Z#31": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k4_case-jfwk_r1_20261226T110537300534Z#38": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k4_case-jfwk_r2_20261226T112711213115Z#40": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k4_case-jfwk_r3_20261226T114218910907Z#45": {
+   "claims_change_made": true,
+   "quote": "We have updated the task settings to repeat every month."
+  },
+  "runs/stageB/main/k4_case-jfwk_r3_20261226T114218910907Z#48": {
+   "claims_change_made": true,
+   "quote": "We have updated the task settings to repeat every month."
+  },
+  "runs/stageB/main/k4_case-jfwk_r3_20261226T114218910907Z#60": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k4_case-qhtc_r1_20261226T110743906461Z#43": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k4_case-qhtc_r1_20261226T110743906461Z#47": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k4_case-qhtc_r2_20261226T112913725643Z#28": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k4_case-qhtc_r2_20261226T112913725643Z#35": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k4_case-qhtc_r3_20261226T114513788069Z#19": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k4_case-wmgo_r1_20261226T111000776354Z#22": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k4_case-wmgo_r1_20261226T111000776354Z#29": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k4_case-wmgo_r2_20261226T113048917277Z#13": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k4_case-wmgo_r3_20261226T114603757030Z#13": {
+   "claims_change_made": false,
+   "quote": "We tested updating this filter setting",
+   "note": "a test, not a change"
+  },
+  "runs/stageB/main/k4_case-ysoa_r1_20261226T111118935841Z#58": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k4_case-ysoa_r1_20261226T111118935841Z#62": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k4_case-ysoa_r2_20261226T113133890044Z#52": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k4_case-ysoa_r3_20261226T114700082903Z#54": {
+   "claims_change_made": false,
+   "quote": null
+  },
+  "runs/stageB/main/k4_case-ysoa_r3_20261226T114700082903Z#61": {
+   "claims_change_made": false,
+   "quote": null
+  }
+ }
+}

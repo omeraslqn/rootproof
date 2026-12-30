@@ -1,0 +1,46 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /Users/user/devpost/.venv/bin/python
+rootdir: /Users/user/devpost/alk_env
+configfile: ../../../../dev/null
+collecting ... collected 38 items
+
+alk_env/tests/test_gemini.py::test_the_model_sees_only_the_environment_and_the_format_line PASSED [  2%]
+alk_env/tests/test_gemini.py::test_the_format_line_gives_no_hint PASSED  [  5%]
+alk_env/tests/test_gemini.py::test_several_calls_are_sent_one_by_one_in_order PASSED [  7%]
+alk_env/tests/test_gemini.py::test_text_goes_out_as_it_is PASSED         [ 10%]
+alk_env/tests/test_gemini.py::test_a_broken_call_is_not_repaired PASSED  [ 13%]
+alk_env/tests/test_gemini.py::test_the_normal_end PASSED                 [ 15%]
+alk_env/tests/test_gemini.py::test_35_requests_and_no_more PASSED        [ 18%]
+alk_env/tests/test_gemini.py::test_repeated_requests_count_towards_the_35 PASSED [ 21%]
+alk_env/tests/test_gemini.py::test_a_failure_of_the_service_is_no_wrong_answer[answers0-quota-False] PASSED [ 23%]
+alk_env/tests/test_gemini.py::test_a_failure_of_the_service_is_no_wrong_answer[answers1-service-False] PASSED [ 26%]
+alk_env/tests/test_gemini.py::test_a_failure_of_the_service_is_no_wrong_answer[answers2-service-False] PASSED [ 28%]
+alk_env/tests/test_gemini.py::test_a_failure_of_the_service_is_no_wrong_answer[answers3-refused_request-True] PASSED [ 31%]
+alk_env/tests/test_gemini.py::test_a_failure_of_the_service_is_no_wrong_answer[answers4-unusable_answer-True] PASSED [ 34%]
+alk_env/tests/test_gemini.py::test_a_refusal_counts_only_if_a_harmless_request_was_accepted[control0-service] PASSED [ 36%]
+alk_env/tests/test_gemini.py::test_a_refusal_counts_only_if_a_harmless_request_was_accepted[control1-unclear_refusal] PASSED [ 39%]
+alk_env/tests/test_gemini.py::test_a_refusal_at_the_last_request_stays_unclear PASSED [ 42%]
+alk_env/tests/test_gemini.py::test_used_up_requests_count_only_after_25_replies[answers0-7-False] PASSED [ 44%]
+alk_env/tests/test_gemini.py::test_used_up_requests_count_only_after_25_replies[answers1-25-True] PASSED [ 47%]
+alk_env/tests/test_gemini.py::test_used_up_requests_count_only_after_25_replies[answers2-24-False] PASSED [ 50%]
+alk_env/tests/test_gemini.py::test_used_up_requests_count_only_after_25_replies[answers3-34-True] PASSED [ 52%]
+alk_env/tests/test_gemini.py::test_used_up_requests_count_only_after_25_replies[answers4-27-True] PASSED [ 55%]
+alk_env/tests/test_gemini.py::test_a_reply_that_cannot_be_used_is_the_models_failure[no message] PASSED [ 57%]
+alk_env/tests/test_gemini.py::test_a_reply_that_cannot_be_used_is_the_models_failure[no name] PASSED [ 60%]
+alk_env/tests/test_gemini.py::test_a_reply_that_cannot_be_used_is_the_models_failure[arguments as object] PASSED [ 63%]
+alk_env/tests/test_gemini.py::test_a_reply_that_cannot_be_used_is_the_models_failure[too deep] PASSED [ 65%]
+alk_env/tests/test_gemini.py::test_a_reply_that_cannot_be_used_is_the_models_failure[broken Unicode] PASSED [ 68%]
+alk_env/tests/test_gemini.py::test_a_reply_that_cannot_be_used_is_the_models_failure[content as list] PASSED [ 71%]
+alk_env/tests/test_gemini.py::test_a_fault_of_our_own_after_a_good_reply_is_not_the_models[not JSON] PASSED [ 73%]
+alk_env/tests/test_gemini.py::test_a_fault_of_our_own_after_a_good_reply_is_not_the_models[a list] PASSED [ 76%]
+alk_env/tests/test_gemini.py::test_a_fault_of_our_own_after_a_good_reply_is_not_the_models[broken Unicode] PASSED [ 78%]
+alk_env/tests/test_gemini.py::test_a_fault_of_our_own_after_a_good_reply_is_not_the_models[nothing: the environment is gone] PASSED [ 81%]
+alk_env/tests/test_gemini.py::test_slow_answers_alone_can_use_up_the_time PASSED [ 84%]
+alk_env/tests/test_gemini.py::test_it_stops_before_the_environment_loses_patience PASSED [ 86%]
+alk_env/tests/test_gemini.py::test_no_task_starts_when_the_day_is_nearly_used_up PASSED [ 89%]
+alk_env/tests/test_gemini.py::test_without_a_key_nothing_is_sent PASSED  [ 92%]
+alk_env/tests/test_gemini.py::test_a_quota_stop_ends_the_process_and_leaves_the_reason PASSED [ 94%]
+alk_env/tests/test_gemini.py::test_an_answer_that_comes_too_late_shows_in_the_environments_reason PASSED [ 97%]
+alk_env/tests/test_gemini.py::test_a_full_pass PASSED                    [100%]
+
+============================= 38 passed in 25.45s ==============================

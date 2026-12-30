@@ -1,0 +1,17 @@
+board 1 | built as: MISCONFIGURATION | ['MISCONFIGURATION', 'completed', 'arm finished'] [['accepted', []]] 13.3
+board 2 | built as: MISCONFIGURATION | ['MISCONFIGURATION', 'completed', 'arm finished'] [['accepted', []]] 15.0
+board 3 | built as: SOFTWARE_BUG | ['SOFTWARE_BUG', 'completed', 'arm finished'] [['accepted', []]] 12.8
+board 4 | built as: no symptom | ['RuntimeError', 'the installation does not show the complaint'] [] 1.0
+board 5 | built as: no symptom | ['RuntimeError', 'the installation does not show the complaint'] [] 1.0
+board 6 | built as: not a bug | ['NOT_PROVEN', 'completed', 'arm finished'] [['accepted', []]] 5.4
+board 7 | built as: MISCONFIGURATION | ['NOT_PROVEN', 'completed', 'arm finished'] [['refused', ['VERDICT']], ['accepted', []]] 12.9
+board 8 | built as: TWO_CAUSES | ['TWO_CAUSES', 'completed', 'arm finished'] [['accepted', []]] 16.4
+board 9 | built as: SOFTWARE_BUG | ['SOFTWARE_BUG', 'completed', 'arm finished'] [['accepted', []]] 14.2
+board 10 | built as: not a bug | ['MISCONFIGURATION', 'completed', 'arm finished'] [['accepted', []]] 9.2
+board 11 | built as: MISCONFIGURATION | ['NOT_PROVEN', 'completed', 'arm finished'] [['refused', ['VERDICT']], ['accepted', []]] 12.8
+board 12 | built as: see record | ['SOFTWARE_BUG', 'completed', 'arm finished'] [['accepted', []]] 13.7
+board 13 | built as: not a bug | ['NOT_PROVEN', 'completed', 'arm finished'] [['refused', ['GOAL', 'DATA']], ['accepted', []]] 10.2
+board 14 | built as: MISCONFIGURATION | ['NOT_PROVEN', 'completed', 'arm finished'] [['refused', ['SYMPTOM_BEFORE', 'HEALTHY', 'MINIMAL']], ['refused', ['SYMPTOM_BEFORE', 'HEALTHY']]] 11.7
+board 15 | built as: no symptom | ['RuntimeError', 'the installation does not show the complaint'] [] 1.0
+test clock library loaded: {False}
+exit 0

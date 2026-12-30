@@ -25,13 +25,14 @@ from urllib.parse import quote, unquote
 
 from runner.batch import ROOT
 
+from .kit import LINK
 from .server import DAMAGED, HEADERS, STATIC, App
 
 OUT = ROOT / "build" / "site"
 SHORT = 6  # characters; a shorter value in .env is no secret and would be found by chance
-MARK = ('<p class="mark" role="note"><strong>Recording of a real run.</strong> This page only replays the {count} saved '
-        "runs of the playbook and the agent, unsuccessful ones included. Nothing is running here and nothing can "
-        "be started.</p>\n")
+MARK = ('<p class="mark" role="note"><strong>Recordings only.</strong> The {count} saved runs of the playbook and the '
+        "agent, unsuccessful ones included, and a recorded test of sample agents. Nothing is running here and "
+        "nothing can be started.</p>\n")
 PRIVATE = {
     "a home path": r"/(?:Users|home)/|/private/(?:var|tmp)/|/var/folders/|[A-Za-z]:\\+Users\\",
     "an e-mail address": r"[\w.+-]+@[\w-]+\.[A-Za-z]{2,}",
@@ -137,10 +138,15 @@ def export(app: App, out: Path = OUT, env: Path = ROOT / ".env", names: Iterable
             traces.add(run["trace"]["id"])
             run["trace"] = {**run["trace"], "id": None}
         values[f"data/runs/{name}.json"] = run
+    if app.opening_problem:
+        raise Refused(f"the first screen cannot be built from its recordings: {app.opening_problem}")
     files = {k: json.dumps(v, ensure_ascii=False, separators=(",", ":")) for k, v in values.items()}
     files |= {name: (STATIC / name).read_text(encoding="utf-8") for name in ("app.js", "style.css")}
     files |= {"index.html": _page(len(app.recordings)), ".nojekyll": ""}
-    found = problems(files, own_names() if names is None else names, env_values(env))
+    if app.kit_problem:
+        raise Refused(f"the page \"Test your agent\" cannot be built from its records: {app.kit_problem}")
+    # The link to the instructions is meant to be read; it names the owner of the public repository.
+    found = problems({k: v.replace(json.dumps(LINK), "") for k, v in files.items()}, own_names() if names is None else names, env_values(env))
     found += [f"{file}: a trace ID" for file, text in files.items() if any(t in text for t in traces)]
     if found:
         raise Refused("private things were found, so nothing was written:\n  " + "\n  ".join(found))

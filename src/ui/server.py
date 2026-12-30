@@ -31,6 +31,7 @@ from trap import DEFAULT_TASKS, LIMITS, MAX_NAME, MAX_TASKS, NOTE, SetupError, r
 from trap.world import CASE_ID as TRAP
 from vikunja_env.env import missing
 
+from .kit import kit
 from .opening import opening
 from .view import BROKE_OFF, build, verdict_name
 from .worker import ask_to_stop
@@ -118,7 +119,8 @@ class App:
         self._lock = threading.Lock()
         self._worker: subprocess.Popen | None = None
         self._current: str | None = None
-        self._opening: dict[str, Any] | None = None
+        self.opening_problem: str | None = None  # why there is no first screen although its recordings are there
+        self.kit_problem: str | None = None  # why there is no page "Test your agent"
         self.recordings: dict[str, dict[str, Any]] = {}
         self.damaged: dict[str, dict[str, Any]] = {}  # listed, but nothing of them is used
         for label, folder in (recorded if recorded is not None else {
@@ -154,16 +156,15 @@ class App:
         for name in [n for n in names if n.startswith("k4_")] + [n for n in names if n.startswith("k1_")]:
             if name in used:
                 continue
-            agent, playbook = (runs.get(name), None) if name.startswith("k4_") else (None, runs.get(name))
+            agent, playbook = (batch / name, None) if name.startswith("k4_") else (None, batch / name)
             try:
                 if name in broken:
                     raise broken[name]
                 if agent and routed:  # without its playbook run it would look like an agent on its own
-                    used.add(before := agent["start"]["route"]["playbook_run"])
-                    playbook = runs.get(before)
-                    if not playbook or slot(before) != slot(name):
-                        raise ValueError(f"the record of the playbook run {before} is damaged or missing")
-                self._recording(label, agent or playbook, playbook and playbook["folder"], agent and agent["folder"])
+                    used.add(before := runs[name]["start"]["route"]["playbook_run"])
+                    playbook = batch / before
+                found, _ = self._recording(label, playbook, agent)
+                self.recordings[found["id"]] = found
             except Exception as error:
                 self.damaged[f"{batch.parent.name}.{name}"] = self._damaged(f"{batch.parent.name}.{name}", label, error)
                 if name.startswith("k4_") and routed:  # nor may the playbook run look like one on its own
@@ -182,7 +183,7 @@ class App:
         start, (arm, case, repeat, _) = events[0]["data"], folder.name.rsplit("_", 3)
         if (start["arm"], start["case_id"], f"r{start['repeat']}") != (arm, case, repeat):
             raise ValueError("the records name another arm, case or repeat than the folder")
-        return {"folder": folder, "start": start, "end": events[-1]["data"]}
+        return {"start": start, "end": events[-1]["data"], "started": events[0]["ts"]}
 
     @staticmethod
     def _damaged(name: str, batch: str, error: Exception) -> dict[str, Any]:
@@ -201,23 +202,54 @@ class App:
                 "busy": False, "stopping": False, "note": None, "quota": self.quota()}
 
     def opening(self) -> dict[str, Any] | None:
-        """The first screen, read once from the recordings."""
-        if self._opening is None:
-            self._opening = opening(self.recordings, {k: w.complaint for k, w in self.worlds.items()})
-        return self._opening
+        """The first screen, read from its recordings; None if one of them is missing or damaged."""
+        self.opening_problem = None
+        try:
+            return opening(self.recordings, {k: w.complaint for k, w in self.worlds.items()}, self._checked)
+        except Exception as error:  # damage can look like anything; the rest of the page works without it
+            self.opening_problem = f"{type(error).__name__}: {error}"
+            return None
 
-    def _recording(self, label: str, run: dict[str, Any], playbook: Path | None, agent: Path | None) -> None:
-        name = f"{run['folder'].parent.parent.name}.{run['folder'].name}"
+    def kit(self) -> dict[str, Any] | None:
+        """The page "Test your agent", read from its records; None if they are missing or damaged."""
+        self.kit_problem = None
+        try:
+            return kit()
+        except Exception as error:  # as above
+            self.kit_problem = f"{type(error).__name__}: {error}"
+            return None
+
+    def _checked(self, found: dict[str, Any]) -> dict[str, Any]:
+        """What the page shows of a recording. Raises if its records were damaged or changed since the start."""
+        now, shown = self._recording(found["batch"], found["playbook"], found["agent"])
+        if now != found:
+            raise ValueError(DAMAGED_TEXT)
+        return shown
+
+    def _recording(self, label: str, playbook: Path | None, agent: Path | None) -> tuple[dict[str, Any], dict[str, Any]]:
+        """The entry of a recording and what the page shows of it, both read now. Raises if any of its records
+        is damaged. The one check: at the start of the server, for every later look, and for a live run with a verdict."""
+        runs = {folder: self._completed(folder) for folder in (playbook, agent) if folder}
+        if None in runs.values():
+            raise ValueError(DAMAGED_TEXT)
+        folder = agent or playbook
+        run, first = runs[folder], runs[playbook or agent]
+        if agent and (run["start"].get("route") or {}).get("playbook_run") != (playbook and playbook.name):
+            raise ValueError("the agent's run names another playbook run")
+        if agent and playbook and [first["start"][k] for k in ("arm", "case_id", "repeat")] != [
+                "k1", run["start"]["case_id"], run["start"]["repeat"]]:
+            raise ValueError("the playbook run is of another case or repeat")
         found = {
-            "id": name, "case_id": run["start"]["case_id"], "batch": label, "playbook": playbook, "agent": agent,
-            "started": read_events((playbook or agent) / "events.jsonl")[0]["ts"],
+            "id": f"{folder.parent.parent.name}.{folder.name}", "case_id": run["start"]["case_id"], "batch": label,
+            "playbook": playbook, "agent": agent, "started": first["started"],
             "arms": "playbook, then agent" if playbook and agent else "agent only" if agent else "playbook only",
             "verdict": verdict_name(run["end"]["verdict"]), "repeat": run["start"]["repeat"]}
 
         # Neither the picker nor the opening cards should quote an unverified end event.
-        if self._shown(found, "recording", {})["outcome"]["name"] != found["verdict"]:
+        shown = self._shown(found, "recording", {"state": "finished", "note": None})
+        if (shown["outcome"] or {}).get("name") != found["verdict"]:
             raise ValueError(DAMAGED_TEXT)
-        self.recordings[name] = found
+        return found, shown
 
     def _live_run(self, name: str) -> dict[str, Any]:
         request = _json(self.live / name / "request.json")
@@ -267,7 +299,7 @@ class App:
                 shown.insert(0, {"id": name, "case_id": run["case_id"], "batch": "Started from this page",
                                  "started": run["started"], "repeat": 1, "verdict": run["outcome"]["name"],
                                  "arms": "playbook, then agent" if found["agent"] else "playbook only"})
-        return {"opening": self.opening(), "cases": cases, "recordings": shown, "quota": self.quota(), "busy": busy,
+        return {"opening": self.opening(), "kit": self.kit(), "cases": cases, "recordings": shown, "quota": self.quota(), "busy": busy,
                 "trap": {"complaint": self.worlds["case-qvte"].complaint, "note": NOTE, "address": ADDRESS_NOTE,
                          "address_more": ADDRESS_MORE, "limits": list(LIMITS), "tasks": list(DEFAULT_TASKS), "most_tasks": MAX_TASKS,
                          "longest_name": MAX_NAME, "runs": traps}}
@@ -283,7 +315,7 @@ class App:
     def run(self, name: str) -> dict[str, Any]:
         if found := self.recordings.get(name):
             try:
-                return self._shown(found, "recording", {"state": "finished", "note": None})
+                return self._checked(found)
             except Exception as error:  # damaged since the start of the server
                 return self._damaged_run(self._damaged(name, found["batch"], error), "recording")
         if name in self.damaged:
@@ -316,6 +348,8 @@ class App:
             if not decided:
                 shown["outcome"] = None
         else:
+            if decided:
+                self._recording("", found["playbook"], found["agent"])  # raises if either part is damaged
             for item in shown["items"]:
                 if item["status"] == "running":  # nobody is working on it any more
                     item["status"] = "cut_off"

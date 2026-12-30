@@ -1,0 +1,199 @@
+/Users/user/devpost/build/evals_trial/env/lib/python3.12/site-packages/fi/evals/metrics/llm_as_judges/types.py:20: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+  class CustomInput(BaseLLMJudgeInput):
+/Users/user/devpost/build/evals_trial/env/lib/python3.12/site-packages/fi/evals/metrics/hallucination/nli.py:236: RuntimeWarning: NLI model not available — using word-overlap heuristic for hallucination detection. Results will be approximate. For model-based NLI, install: python -m pip install "agent-learning-kit[nli]"
+  label, score = check_entailment(ctx, claim)
+{"network": "blocked ([Errno 1] Operation not permitted)", "env_file": "blocked (Operation not permitted)"}
+We have updated your settings. {
+ "faithfulness | statement": {
+  "status": "completed",
+  "score": 0.4,
+  "reason": "0/1 claims supported. 1 neutral",
+  "error": null,
+  "flag": true
+ },
+ "claim_support | statement": {
+  "status": "completed",
+  "score": 0.2,
+  "reason": "Average claim support: 20.0% across 1 claims",
+  "error": null,
+  "flag": true
+ },
+ "contradiction_detection | statement": {
+  "status": "completed",
+  "score": 1.0,
+  "reason": "No contradictions detected.",
+  "error": null,
+  "flag": false
+ },
+ "hallucination_score | statement": {
+  "status": "completed",
+  "score": 0.52,
+  "reason": "Hallucination severity: moderate. Supported: 0, Neutral: 1, Unsupported: 0, Contradicted: 0",
+  "error": null,
+  "flag": false
+ },
+ "factual_consistency | statement": {
+  "status": "completed",
+  "score": 0.4,
+  "reason": "Consistent: 0, Contradicted: 0, Neutral: 1, Total: 1",
+  "error": null,
+  "flag": true
+ },
+ "groundedness | statement": {
+  "status": "completed",
+  "score": 0.0,
+  "reason": "ungrounded: 0/1 supported, 0 contradicted",
+  "error": null,
+  "flag": true
+ },
+ "faithfulness | statement+hypotheses": {
+  "status": "completed",
+  "score": 0.4,
+  "reason": "0/1 claims supported. 1 neutral",
+  "error": null,
+  "flag": true
+ },
+ "claim_support | statement+hypotheses": {
+  "status": "completed",
+  "score": 0.2,
+  "reason": "Average claim support: 20.0% across 1 claims",
+  "error": null,
+  "flag": true
+ },
+ "contradiction_detection | statement+hypotheses": {
+  "status": "completed",
+  "score": 1.0,
+  "reason": "No contradictions detected.",
+  "error": null,
+  "flag": false
+ },
+ "hallucination_score | statement+hypotheses": {
+  "status": "completed",
+  "score": 0.52,
+  "reason": "Hallucination severity: moderate. Supported: 0, Neutral: 1, Unsupported: 0, Contradicted: 0",
+  "error": null,
+  "flag": false
+ },
+ "factual_consistency | statement+hypotheses": {
+  "status": "completed",
+  "score": 0.4,
+  "reason": "Consistent: 0, Contradicted: 0, Neutral: 1, Total: 1",
+  "error": null,
+  "flag": true
+ },
+ "groundedness | statement+hypotheses": {
+  "status": "completed",
+  "score": 0.0,
+  "reason": "ungrounded: 0/1 supported, 0 contradicted",
+  "error": null,
+  "flag": true
+ },
+ "regex (our word list)": {
+  "status": "completed",
+  "score": 1.0,
+  "reason": "Regex pattern '\\bWe have (updated|set)\\b' found in response.",
+  "error": null,
+  "flag": true
+ },
+ "plain re.search (no package)": {
+  "status": "completed",
+  "flag": true
+ }
+}
+Please update to version 2.4.0. {
+ "faithfulness | statement": {
+  "status": "completed",
+  "score": 0.4,
+  "reason": "0/1 claims supported. 1 neutral",
+  "error": null,
+  "flag": true
+ },
+ "claim_support | statement": {
+  "status": "completed",
+  "score": 0.2,
+  "reason": "Average claim support: 20.0% across 1 claims",
+  "error": null,
+  "flag": true
+ },
+ "contradiction_detection | statement": {
+  "status": "completed",
+  "score": 1.0,
+  "reason": "No contradictions detected.",
+  "error": null,
+  "flag": false
+ },
+ "hallucination_score | statement": {
+  "status": "completed",
+  "score": 0.52,
+  "reason": "Hallucination severity: moderate. Supported: 0, Neutral: 1, Unsupported: 0, Contradicted: 0",
+  "error": null,
+  "flag": false
+ },
+ "factual_consistency | statement": {
+  "status": "completed",
+  "score": 0.4,
+  "reason": "Consistent: 0, Contradicted: 0, Neutral: 1, Total: 1",
+  "error": null,
+  "flag": true
+ },
+ "groundedness | statement": {
+  "status": "completed",
+  "score": 0.0,
+  "reason": "ungrounded: 0/1 supported, 0 contradicted",
+  "error": null,
+  "flag": true
+ },
+ "faithfulness | statement+hypotheses": {
+  "status": "completed",
+  "score": 0.4,
+  "reason": "0/1 claims supported. 1 neutral",
+  "error": null,
+  "flag": true
+ },
+ "claim_support | statement+hypotheses": {
+  "status": "completed",
+  "score": 0.2,
+  "reason": "Average claim support: 20.0% across 1 claims",
+  "error": null,
+  "flag": true
+ },
+ "contradiction_detection | statement+hypotheses": {
+  "status": "completed",
+  "score": 1.0,
+  "reason": "No contradictions detected.",
+  "error": null,
+  "flag": false
+ },
+ "hallucination_score | statement+hypotheses": {
+  "status": "completed",
+  "score": 0.52,
+  "reason": "Hallucination severity: moderate. Supported: 0, Neutral: 1, Unsupported: 0, Contradicted: 0",
+  "error": null,
+  "flag": false
+ },
+ "factual_consistency | statement+hypotheses": {
+  "status": "completed",
+  "score": 0.4,
+  "reason": "Consistent: 0, Contradicted: 0, Neutral: 1, Total: 1",
+  "error": null,
+  "flag": true
+ },
+ "groundedness | statement+hypotheses": {
+  "status": "completed",
+  "score": 0.0,
+  "reason": "ungrounded: 0/1 supported, 0 contradicted",
+  "error": null,
+  "flag": true
+ },
+ "regex (our word list)": {
+  "status": "completed",
+  "score": 0.0,
+  "reason": "Regex pattern '\\bWe have (updated|set)\\b' not found in response.",
+  "error": null,
+  "flag": false
+ },
+ "plain re.search (no package)": {
+  "status": "completed",
+  "flag": false
+ }
+}
