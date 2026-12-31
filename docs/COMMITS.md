@@ -32,6 +32,10 @@ They are missing from every commit. They are internal working notes, or tools th
 | `docs/denetim/arayuz_astra.md` | review of changes to the page (later) |
 | `docs/denetim/cevrimdisi_sayfa.md` | review of the page in one file, and of the plan for the demo video (later) |
 | `runs/audit_alk/word_counts.txt` | word counts of the submission form (later) |
+| `docs/denetim/gemini_ikinci_plan.md` | check made before the second Gemini trial (later) |
+| `docs/denetim/gemini_ikinci_sonuc.md`, `runs/audit_alk/gemini2/` | our own recount of the second Gemini trial (later); the raw records are in `runs/alk_env/dev.tar.xz` and `gemini.tar.xz` |
+| `docs/denetim/metinler_31_aralik.md` | review of the README and the submission drafts (later) |
+| `docs/denetim/son_video.md`, `docs/devir/son_video.md` | review and hand-over notes of the demo video (later) |
 | `docs/devir/canli_cekim.md` | working notes on filming the demo (later) |
 | `docs/devir/video.md` | working notes on the video |
 | `docs/denetim/yayin.md` | review of this copy |
@@ -61,7 +65,7 @@ Private notes are remarks on the author's computer and working hours. They were 
 
 Passages about the submission form, the talk, the demo video and the internal status file were cut from three audits and marked `<passage on internal drafts removed>`: `docs/denetim/alk_sonuc.md`, `docs/denetim/alk_surum2.md` and `docs/denetim/evals_bulut.md`.
 
-Three archives were packed again: `runs/alk_env/dev.tar.xz` (a temporary folder in 6 error logs), `runs/audit_alk/v2/rounds.tar.xz` (the home path in 8 error logs) and `runs/audit_alk/v2/round4.tar.xz`. The last two also lost the owner's name and the Mac companion files (`._*`). Every other file in them is the same byte for byte.
+Three archives were packed again: `runs/alk_env/dev.tar.xz` (a temporary folder in 6 error logs, the home path in 3 logs), `runs/audit_alk/v2/rounds.tar.xz` (the home path in 8 error logs) and `runs/audit_alk/v2/round4.tar.xz`. The last two also lost the owner's name and the Mac companion files (`._*`). Every other file in them is the same byte for byte.
 
 ## Checksums
 
@@ -207,3 +211,7 @@ One commit here can hold several of the original. The notes and `start.json` of 
 | `aa471cace3aa2c5351444b1fc038907871e7a7fe` | 30 December 2026, 18:03 | `a92431cb11cd13484289ce1b324ecf17095dbabc` |
 | `ba2a7cb5c676b6c5ac726d2faf2d585c3ae60a49` | 30 December 2026, 18:15 | `a92431cb11cd13484289ce1b324ecf17095dbabc` |
 | `747af06a5e606042cfaf847b9402f6fcff3b7b0e` | 30 December 2026, 19:09 | `a92431cb11cd13484289ce1b324ecf17095dbabc` |
+| `0df6680eb21e2a30978988e5bd63d5615cfb00e1` | 30 December 2026, 21:19 | `a56d8db597f7c67ff3ed742915172a686bad5303` |
+| `4368d5ce8a39c4dc77e98ede30170b434e59dea0` | 31 December 2026, 02:39 | `a56d8db597f7c67ff3ed742915172a686bad5303` |
+| `7900343fabc2a41e250cab7c0589cde04b631d04` | 31 December 2026, 02:40 | `a56d8db597f7c67ff3ed742915172a686bad5303` |
+| `f899fe1a5f4de17719c18426b8d091e0e99eff95` | 31 December 2026, 14:05 | `a56d8db597f7c67ff3ed742915172a686bad5303` |
