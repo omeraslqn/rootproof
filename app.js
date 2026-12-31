@@ -642,7 +642,7 @@ function drawKit() {
         el("h3", {id: "limits-title", text: "What this does not show"}),
         el("ul", {class: "plain-list"},
           el("li", {text: "All twelve are our own scripts, without a model. We wrote \u201cInvestigates\u201d knowing these three problems."}),
-          el("li", {text: `A real model, Gemini, solved ${m.passed} of ${m.tasks} tasks and ${m.full_rounds || "no"} full round, on version 1 of the environment.`}),
+          el("li", {text: `A real model, ${m.name}, was tried twice, once per version: ${m.passed} of ${m.tasks} tasks each time, ${m.full_rounds || "no"} full round. ${m.not_measured} task could not be measured. It gave ${m.wrong} wrong verdicts; none was accepted.`}),
           el("li", {text: "It is not a measure of how often RootProof or an agent is right."})))));
 }
 
