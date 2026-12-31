@@ -29,7 +29,7 @@ Main test: eight prepared cases, three runs each. In 18 of the 24 runs the right
 | Playbook, then a model without experiments | 16 | 10 | 44 |
 | **Playbook, then the agent (the product)** | **18** | **12** | 314 |
 
-**No wrong diagnosis reached the user.** The agent helped, but only just enough for the target set in advance. It was not shown to be better than the much cheaper model without experiments. [Details](#results), [limits](#limits).
+**No wrong diagnosis reached the user.** The agent helped, but only just enough for the target set in advance. It was not shown to be better than the same model without experiments, which costs much less. [Details](#results), [limits](#limits).
 
 Recount it yourself from the archived results: in a clone of this repository, run `python3 scripts/recount.py`. It needs no packages.
 
@@ -101,10 +101,10 @@ Rules, thresholds, cases and answers were frozen before the run (tag `dondurma-2
 
 | Claim, threshold fixed in advance (of the 18 runs) | Needed | Measured | |
 |---|---|---|---|
-| The agent adds value to the playbook | 8 more right runs, and 2 or more ahead in 3 cases | 9 runs, exactly 3 cases | **met, just barely** |
+| The agent adds value to the playbook | 8 more right runs, and 2 or more ahead in 3 cases, at least one of them not a software bug | 9 runs, exactly 3 cases | **met, just barely** |
 | The agent beats the model without experiments | 4 more right runs, and 2 or more ahead in 2 cases | 2 runs, 1 case | **missed** |
 
-- **The gate.** It accepted 0 of 30 planted fake remedies. It stopped wrong diagnoses in 12 runs of the model without experiments and in 1 run of the agent.
+- **The gate.** It accepted 0 of 30 planted fake remedies. It stopped wrong diagnoses in 12 runs of the model without experiments (11 by measuring, 1 for its form) and in 1 run of the agent.
 - **"Not proven".** Each method got these 6 runs right. For the playbook this is no success: it always says so when it does not know the kind of problem.
 - **Cost.** The agent used 6,673,677 tokens, the model without experiments 470,521. Requests and tokens include one run that broke off and was repeated; the result did not change.
 
@@ -242,6 +242,8 @@ The runner stops before 480 model requests a day; check this against your own fr
 
 With AI coding agents (Claude Code and Codex), checked by separate audit agents and tests. The audits are in `docs/denetim/` (in Turkish).
 
+All work on RootProof was done during the contest. The first commit is dated 23 December 2026, and no code or other project work from before 15 December was used.
+
 ## License
 
-The code of this repository is under the MIT License, see `LICENSE`. Vikunja is a separate program under its own license, the GNU Affero General Public License v3 (the `LICENSE` file in its official releases). We do not distribute it: the setup script downloads it from its official releases.
+The code of this repository is under the MIT License, see `LICENSE`. Vikunja is a separate program under its own license, the GNU Affero General Public License v3 (the `LICENSE` file in its official releases). We do not distribute it: the setup script downloads it from its official releases. The Agent Learning Kit and the Python packages are installed from their own sources under their own licenses; none is included here.
