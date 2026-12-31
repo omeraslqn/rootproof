@@ -1,0 +1,626 @@
+try	Set up job	﻿2026-12-30T23:31:58.6816120Z Current runner version: '2.338.2'
+try	Set up job	2026-12-30T23:31:58.6854650Z ##[group]Runner Image Provisioner
+try	Set up job	2026-12-30T23:31:58.6855410Z Hosted Compute Agent
+try	Set up job	2026-12-30T23:31:58.6855810Z Version: 20261207.648
+try	Set up job	2026-12-30T23:31:58.6856240Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+try	Set up job	2026-12-30T23:31:58.6856750Z Build Date: 2026-12-07T12:11:09Z
+try	Set up job	2026-12-30T23:31:58.6857200Z Worker ID: {e7f3b2a9-9eb6-4d23-ab2b-10401b2d70c7}
+try	Set up job	2026-12-30T23:31:58.6857680Z Region: westus
+try	Set up job	2026-12-30T23:31:58.6858040Z Cloud: MacCloud
+try	Set up job	2026-12-30T23:31:58.6858420Z ##[endgroup]
+try	Set up job	2026-12-30T23:31:58.6859590Z ##[group]Operating System
+try	Set up job	2026-12-30T23:31:58.6860010Z macOS
+try	Set up job	2026-12-30T23:31:58.6860340Z 15.8.3
+try	Set up job	2026-12-30T23:31:58.6860690Z 24H241
+try	Set up job	2026-12-30T23:31:58.6861030Z ##[endgroup]
+try	Set up job	2026-12-30T23:31:58.6861400Z ##[group]Runner Image
+try	Set up job	2026-12-30T23:31:58.6861810Z Image: macos-15-arm64
+try	Set up job	2026-12-30T23:31:58.6862200Z Version: 20261215.0602.1
+try	Set up job	2026-12-30T23:31:58.6862960Z Included Software: https://github.com/actions/runner-images/blob/macos-15-arm64/20261215.0602/images/macos/macos-15-arm64-Readme.md
+try	Set up job	2026-12-30T23:31:58.6864160Z Image Release: https://github.com/actions/runner-images/releases/tag/macos-15-arm64%2F20261215.0602
+try	Set up job	2026-12-30T23:31:58.6864920Z ##[endgroup]
+try	Set up job	2026-12-30T23:31:58.6865730Z ##[group]GITHUB_TOKEN Permissions
+try	Set up job	2026-12-30T23:31:58.6867150Z Contents: read
+try	Set up job	2026-12-30T23:31:58.6867530Z Metadata: read
+try	Set up job	2026-12-30T23:31:58.6867910Z ##[endgroup]
+try	Set up job	2026-12-30T23:31:58.6872130Z Secret source: Actions
+try	Set up job	2026-12-30T23:31:58.6872820Z Cache mode: write
+try	Set up job	2026-12-30T23:31:58.6873320Z Prepare workflow directory
+try	Set up job	2026-12-30T23:31:58.7221160Z Prepare all required actions
+try	Set up job	2026-12-30T23:31:58.7294350Z Getting action download info
+try	Set up job	2026-12-30T23:31:59.2573470Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+try	Set up job	2026-12-30T23:31:59.4952880Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+try	Set up job	2026-12-30T23:31:59.6933350Z Complete job name: try
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-12-30T23:31:59.7663580Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:31:59.7664790Z with:
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:31:59.7665150Z   persist-credentials: false
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:31:59.7665560Z   repository: user/rootproof
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:31:59.7670610Z   token: ***
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:31:59.7670980Z   ssh-strict: true
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:31:59.7671340Z   ssh-user: git
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:31:59.7671710Z   clean: true
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:31:59.7672200Z   sparse-checkout-cone-mode: true
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:31:59.7672600Z   fetch-depth: 1
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:31:59.7672940Z   fetch-tags: false
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:31:59.7673310Z   show-progress: true
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:31:59.7673720Z   lfs: false
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:31:59.7674040Z   submodules: false
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:31:59.7674400Z   set-safe-directory: true
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:31:59.7674840Z   allow-unsafe-pr-checkout: false
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:31:59.7675610Z ##[endgroup]
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.1917800Z Syncing repository: user/rootproof
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.1920030Z ##[group]Getting Git version info
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.1920840Z Working directory is '/Users/runner/work/rootproof/rootproof'
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.1922140Z [command]/opt/homebrew/bin/git version
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.2292360Z git version 2.56.1
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.2305440Z ##[endgroup]
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.2318460Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/a05e2233-0e87-4d7b-bffa-25889ccb231f/.gitconfig'
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.2322740Z Temporarily overriding HOME='/Users/runner/work/_temp/a05e2233-0e87-4d7b-bffa-25889ccb231f' before making global git config changes
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.2324140Z Adding repository directory to the temporary git global config as a safe directory
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.2325250Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/rootproof/rootproof
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.2487450Z Deleting the contents of '/Users/runner/work/rootproof/rootproof'
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.2493840Z ##[group]Determining repository object format
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.2498120Z ##[endgroup]
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.2500360Z ##[group]Initializing the repository
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.2502470Z [command]/opt/homebrew/bin/git init /Users/runner/work/rootproof/rootproof
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.2827840Z hint: Using 'master' as the name for the initial branch. This default branch name
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.2832270Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.2835540Z hint: to use in all of your new repositories, which will suppress this warning,
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.2838320Z hint: call:
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.2839890Z hint:
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.2854600Z hint: 	git config --global init.defaultBranch <name>
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.2932400Z hint:
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.2933490Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.2937480Z hint: 'development'. The just-created branch can be renamed via this command:
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.2938390Z hint:
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.2939040Z hint: 	git branch -m <name>
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.2939670Z hint:
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.2940520Z hint: Disable this message with "git config set advice.defaultBranchName false"
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.2957210Z Initialized empty Git repository in /Users/runner/work/rootproof/rootproof/.git/
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.2976600Z [command]/opt/homebrew/bin/git remote add origin https://github.com/omeraslqn/rootproof
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.2978530Z ##[endgroup]
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.2979280Z ##[group]Disabling automatic garbage collection
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.2979980Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.3054670Z ##[endgroup]
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.3055620Z ##[group]Setting up auth
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.3056180Z Removing SSH command configuration
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.3057080Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.3193890Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.4452320Z Removing HTTP extra header
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.4457880Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.4523710Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.5434300Z Removing includeIf entries pointing to credentials config files
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.5505150Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.5547200Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.6360380Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/_temp/git-credentials-abee4434-d9c6-44a4-9744-87d4887773c4.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.6443860Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/Users/runner/work/rootproof/rootproof/.git.path /Users/runner/work/_temp/git-credentials-abee4434-d9c6-44a4-9744-87d4887773c4.config
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.6507230Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/Users/runner/work/rootproof/rootproof/.git/worktrees/*.path /Users/runner/work/_temp/git-credentials-abee4434-d9c6-44a4-9744-87d4887773c4.config
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.6573460Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-abee4434-d9c6-44a4-9744-87d4887773c4.config
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.6650070Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-abee4434-d9c6-44a4-9744-87d4887773c4.config
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.6747930Z ##[endgroup]
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.6749590Z ##[group]Fetching the repository
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:00.6767330Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +3269236629da163bdece0dfc37be164cebb0c675:refs/remotes/origin/main
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:05.4230100Z From https://github.com/omeraslqn/rootproof
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:05.4241730Z  * [new ref]         3269236629da163bdece0dfc37be164cebb0c675 -> origin/main
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:05.4267460Z [command]/opt/homebrew/bin/git branch --list --remote origin/main
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:05.4312830Z   origin/main
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:05.4325490Z [command]/opt/homebrew/bin/git rev-parse refs/remotes/origin/main
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:05.4383550Z 3269236629da163bdece0dfc37be164cebb0c675
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:05.4387580Z ##[endgroup]
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:05.4391570Z ##[group]Determining the checkout info
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:05.4392280Z ##[endgroup]
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:05.4392810Z [command]/opt/homebrew/bin/git sparse-checkout disable
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:05.4473890Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:05.4536940Z ##[group]Checking out the ref
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:05.4538820Z [command]/opt/homebrew/bin/git checkout --progress --force -B main refs/remotes/origin/main
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:06.5505340Z Updating files:  20% (1910/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:06.5673370Z Updating files:  21% (1954/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:06.6104420Z Updating files:  22% (2047/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:06.6218970Z Updating files:  23% (2140/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:06.6547920Z Updating files:  24% (2233/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:06.6671450Z Updating files:  25% (2326/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:06.6877780Z Updating files:  26% (2420/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:06.7200770Z Updating files:  27% (2513/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:06.7468110Z Updating files:  28% (2606/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:06.8184810Z Updating files:  29% (2699/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:06.8421270Z Updating files:  30% (2792/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:06.8802590Z Updating files:  31% (2885/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:06.9244220Z Updating files:  32% (2978/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:06.9694580Z Updating files:  33% (3071/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:07.0097120Z Updating files:  34% (3164/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:07.0331040Z Updating files:  35% (3257/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:07.0524090Z Updating files:  36% (3350/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:07.0722060Z Updating files:  37% (3443/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:07.0914600Z Updating files:  38% (3536/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:07.1127680Z Updating files:  39% (3629/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:07.1832830Z Updating files:  40% (3722/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:07.3064860Z Updating files:  41% (3815/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:07.3812690Z Updating files:  42% (3908/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:07.4704900Z Updating files:  43% (4001/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:07.5072510Z Updating files:  43% (4039/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:07.5486060Z Updating files:  44% (4094/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:07.5705480Z Updating files:  45% (4187/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:07.6022040Z Updating files:  46% (4280/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:07.6257200Z Updating files:  47% (4373/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:07.6612490Z Updating files:  48% (4466/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:07.6789030Z Updating files:  49% (4559/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:07.7450560Z Updating files:  50% (4652/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:07.7838620Z Updating files:  51% (4746/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:07.8081730Z Updating files:  52% (4839/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:07.8274790Z Updating files:  53% (4932/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:07.9208910Z Updating files:  54% (5025/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:07.9340440Z Updating files:  55% (5118/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:07.9510040Z Updating files:  56% (5211/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:07.9677790Z Updating files:  57% (5304/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:07.9883640Z Updating files:  58% (5397/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:08.0028700Z Updating files:  59% (5490/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:08.0135730Z Updating files:  60% (5583/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:08.0480950Z Updating files:  61% (5676/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:08.0637180Z Updating files:  62% (5769/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:08.1340600Z Updating files:  63% (5862/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:08.1846130Z Updating files:  64% (5955/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:08.2842750Z Updating files:  65% (6048/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:08.3528050Z Updating files:  66% (6141/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:08.4084120Z Updating files:  67% (6234/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:08.4718990Z Updating files:  68% (6327/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:08.5416170Z Updating files:  68% (6364/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:08.6173580Z Updating files:  69% (6420/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:08.6680150Z Updating files:  70% (6513/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:08.6835660Z Updating files:  71% (6606/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:08.6988600Z Updating files:  72% (6699/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:08.7213140Z Updating files:  73% (6792/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:08.7436410Z Updating files:  74% (6885/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:08.7609790Z Updating files:  75% (6978/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:08.7815570Z Updating files:  76% (7072/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:08.7989050Z Updating files:  77% (7165/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:08.8159620Z Updating files:  78% (7258/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:08.8332320Z Updating files:  79% (7351/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:08.8465990Z Updating files:  80% (7444/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:08.8603900Z Updating files:  81% (7537/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:08.8886230Z Updating files:  82% (7630/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:08.9921490Z Updating files:  83% (7723/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.0568260Z Updating files:  84% (7816/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.0931620Z Updating files:  85% (7909/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.1250010Z Updating files:  86% (8002/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.1393180Z Updating files:  87% (8095/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.1547000Z Updating files:  88% (8188/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.1679630Z Updating files:  89% (8281/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.1970040Z Updating files:  90% (8374/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.2213480Z Updating files:  91% (8467/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.2336290Z Updating files:  92% (8560/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.2468180Z Updating files:  93% (8653/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.2601040Z Updating files:  94% (8746/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.2729460Z Updating files:  95% (8839/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.2898710Z Updating files:  96% (8932/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.3025080Z Updating files:  97% (9025/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.3203840Z Updating files:  98% (9118/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.3384590Z Updating files:  99% (9211/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.3386260Z Updating files: 100% (9304/9304)
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.3386550Z Updating files: 100% (9304/9304), done.
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.3529380Z Switched to a new branch 'main'
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.3534910Z branch 'main' set up to track 'origin/main'.
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.3632150Z ##[endgroup]
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.3810030Z [command]/opt/homebrew/bin/git log -1 --format=%H
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.3902040Z 3269236629da163bdece0dfc37be164cebb0c675
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.3914120Z ##[group]Removing auth
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.3915030Z Removing SSH command configuration
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.3918190Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.3993080Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.5094500Z Removing HTTP extra header
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.5097320Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.5169690Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.6101670Z Removing includeIf entries pointing to credentials config files
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.6106180Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.6184450Z includeif.gitdir:/Users/runner/work/rootproof/rootproof/.git.path
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.6185390Z includeif.gitdir:/Users/runner/work/rootproof/rootproof/.git/worktrees/*.path
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.6185950Z includeif.gitdir:/github/workspace/.git.path
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.6204200Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.6207270Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/rootproof/rootproof/.git.path
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.6273090Z /Users/runner/work/_temp/git-credentials-abee4434-d9c6-44a4-9744-87d4887773c4.config
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.6284100Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/rootproof/rootproof/.git.path \/Users\/runner\/work\/_temp\/git\-credentials\-abee4434\-d9c6\-44a4\-9744\-87d4887773c4\.config
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.6360210Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/rootproof/rootproof/.git/worktrees/*.path
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.6442370Z /Users/runner/work/_temp/git-credentials-abee4434-d9c6-44a4-9744-87d4887773c4.config
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.6454500Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/rootproof/rootproof/.git/worktrees/*.path \/Users\/runner\/work\/_temp\/git\-credentials\-abee4434\-d9c6\-44a4\-9744\-87d4887773c4\.config
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.6528940Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.6587770Z /github/runner_temp/git-credentials-abee4434-d9c6-44a4-9744-87d4887773c4.config
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.6593800Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-abee4434\-d9c6\-44a4\-9744\-87d4887773c4\.config
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.6678210Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.6753790Z /github/runner_temp/git-credentials-abee4434-d9c6-44a4-9744-87d4887773c4.config
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.6769750Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-abee4434\-d9c6\-44a4\-9744\-87d4887773c4\.config
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.6841440Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.7858340Z Removing credentials config '/Users/runner/work/_temp/git-credentials-abee4434-d9c6-44a4-9744-87d4887773c4.config'
+try	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:32:09.7874670Z ##[endgroup]
+try	Setup	﻿2026-12-30T23:32:09.8235130Z ##[group]Run sh scripts/setup_judge.sh
+try	Setup	2026-12-30T23:32:09.8235560Z ^[[36;1msh scripts/setup_judge.sh^[[0m
+try	Setup	2026-12-30T23:32:09.8287670Z shell: /bin/bash -e {0}
+try	Setup	2026-12-30T23:32:09.8287940Z ##[endgroup]
+try	Setup	2026-12-30T23:32:10.8066000Z == uv was not found; fetching 0.13.10 into build/
+try	Setup	2026-12-30T23:32:11.3136940Z == Python packages of runs/stage0/pip_freeze.txt into .venv (several minutes the first time on a slow line)
+try	Setup	2026-12-30T23:32:12.0581530Z Resolved 34 packages in 198ms
+try	Setup	2026-12-30T23:32:12.0910870Z Downloading pygments (1.2MiB)
+try	Setup	2026-12-30T23:32:12.0919780Z Downloading pydantic-core (2.0MiB)
+try	Setup	2026-12-30T23:32:12.2201960Z  Downloaded pydantic-core
+try	Setup	2026-12-30T23:32:12.2228600Z  Downloaded pygments
+try	Setup	2026-12-30T23:32:12.2231040Z Prepared 34 packages in 164ms
+try	Setup	2026-12-30T23:32:12.2547390Z Installed 34 packages in 29ms
+try	Setup	2026-12-30T23:32:12.2586360Z  + annotated-types==0.8.0
+try	Setup	2026-12-30T23:32:12.2586980Z == Python packages of alk_env/requirements.txt into build/evals_trial/env (several minutes the first time on a slow line)
+try	Setup	2026-12-30T23:32:12.2591350Z  + attrs==26.1.0
+try	Setup	2026-12-30T23:32:12.2687260Z  + certifi==2026.11.20
+try	Setup	2026-12-30T23:32:12.2711630Z  + charset-normalizer==3.5.3
+try	Setup	2026-12-30T23:32:12.2720680Z  + fi-instrumentation-otel==1.5.2
+try	Setup	2026-12-30T23:32:12.2740140Z  + googleapis-common-protos==1.76.0
+try	Setup	2026-12-30T23:32:12.2742670Z  + idna==3.22
+try	Setup	2026-12-30T23:32:12.2745530Z  + iniconfig==2.3.1
+try	Setup	2026-12-30T23:32:12.2772480Z  + jsonschema==4.26.0
+try	Setup	2026-12-30T23:32:12.2773380Z  + jsonschema-specifications==2025.9.1
+try	Setup	2026-12-30T23:32:12.2774070Z  + opentelemetry-api==1.45.3
+try	Setup	2026-12-30T23:32:12.2775520Z  + opentelemetry-exporter-http-transport==0.66b3
+try	Setup	2026-12-30T23:32:12.2776700Z  + opentelemetry-exporter-otlp-common==0.66b3
+try	Setup	2026-12-30T23:32:12.2777130Z  + opentelemetry-exporter-otlp-proto-common==1.45.3
+try	Setup	2026-12-30T23:32:12.2777570Z  + opentelemetry-exporter-otlp-proto-http==1.45.3
+try	Setup	2026-12-30T23:32:12.2779350Z  + opentelemetry-instrumentation==0.66b3
+try	Setup	2026-12-30T23:32:12.2779830Z  + opentelemetry-proto==1.45.3
+try	Setup	2026-12-30T23:32:12.2780840Z  + opentelemetry-sdk==1.45.3
+try	Setup	2026-12-30T23:32:12.2781410Z  + opentelemetry-semantic-conventions==0.66b3
+try	Setup	2026-12-30T23:32:12.2781870Z  + packaging==26.4
+try	Setup	2026-12-30T23:32:12.2782230Z  + pluggy==1.7.0
+try	Setup	2026-12-30T23:32:12.2782680Z  + protobuf==7.37.1
+try	Setup	2026-12-30T23:32:12.2783040Z  + pydantic==2.14.4
+try	Setup	2026-12-30T23:32:12.2783430Z  + pydantic-core==2.50.5
+try	Setup	2026-12-30T23:32:12.2783720Z  + pygments==2.21.1
+try	Setup	2026-12-30T23:32:12.2784640Z  + pytest==9.2.0
+try	Setup	2026-12-30T23:32:12.2785650Z  + python-dotenv==1.2.4
+try	Setup	2026-12-30T23:32:12.2786200Z  + referencing==0.37.0
+try	Setup	2026-12-30T23:32:12.2786630Z  + requests==2.34.2
+try	Setup	2026-12-30T23:32:12.2786990Z  + rpds-py==2026.9.1
+try	Setup	2026-12-30T23:32:12.2787350Z  + typing-extensions==4.16.0
+try	Setup	2026-12-30T23:32:12.2787690Z  + typing-inspection==0.4.5
+try	Setup	2026-12-30T23:32:12.2787990Z  + urllib3==2.8.1
+try	Setup	2026-12-30T23:32:12.2788260Z  + wrapt==1.17.3
+try	Setup	2026-12-30T23:32:12.3463000Z Using Python 3.12.10 environment at: build/evals_trial/env
+try	Setup	2026-12-30T23:32:13.8157750Z Resolved 130 packages in 1.46s
+try	Setup	2026-12-30T23:32:13.8570130Z Downloading grpcio (12.0MiB)
+try	Setup	2026-12-30T23:32:13.8614690Z Downloading openai (2.7MiB)
+try	Setup	2026-12-30T23:32:13.8649290Z Downloading claude-agent-sdk (144.5MiB)
+try	Setup	2026-12-30T23:32:13.8760680Z Downloading numpy (5.3MiB)
+try	Setup	2026-12-30T23:32:13.8761960Z Downloading tokenizers (3.0MiB)
+try	Setup	2026-12-30T23:32:13.8766840Z Downloading sqlalchemy (2.4MiB)
+try	Setup	2026-12-30T23:32:13.8768380Z Downloading google-adk (4.2MiB)
+try	Setup	2026-12-30T23:32:13.8771940Z Downloading rapidfuzz (1.3MiB)
+try	Setup	2026-12-30T23:32:13.8780260Z Downloading agent-learning-kit (25.5MiB)
+try	Setup	2026-12-30T23:32:13.8780850Z Downloading pandas (10.7MiB)
+try	Setup	2026-12-30T23:32:13.8781430Z Downloading botocore (16.9MiB)
+try	Setup	2026-12-30T23:32:13.8781810Z Downloading hf-xet (3.5MiB)
+try	Setup	2026-12-30T23:32:13.8782420Z Downloading google-genai (1.2MiB)
+try	Setup	2026-12-30T23:32:13.8784970Z Downloading nltk (1.6MiB)
+try	Setup	2026-12-30T23:32:13.8785280Z Downloading cryptography (3.8MiB)
+try	Setup	2026-12-30T23:32:13.8785600Z Downloading litellm (52.4MiB)
+try	Setup	2026-12-30T23:32:14.6701780Z    Building rouge-score==0.1.2
+try	Setup	2026-12-30T23:32:14.9205460Z  Downloaded google-genai
+try	Setup	2026-12-30T23:32:14.9508680Z  Downloaded rapidfuzz
+try	Setup	2026-12-30T23:32:15.0362240Z  Downloaded nltk
+try	Setup	2026-12-30T23:32:15.1822830Z  Downloaded sqlalchemy
+try	Setup	2026-12-30T23:32:15.3449500Z       Built rouge-score==0.1.2
+try	Setup	2026-12-30T23:32:15.3555780Z  Downloaded tokenizers
+try	Setup	2026-12-30T23:32:15.4833410Z  Downloaded hf-xet
+try	Setup	2026-12-30T23:32:15.4941260Z  Downloaded cryptography
+try	Setup	2026-12-30T23:32:15.6439460Z  Downloaded openai
+try	Setup	2026-12-30T23:32:15.6652540Z  Downloaded numpy
+try	Setup	2026-12-30T23:32:15.6757490Z  Downloaded google-adk
+try	Setup	2026-12-30T23:32:15.9790520Z  Downloaded pandas
+try	Setup	2026-12-30T23:32:15.9894770Z  Downloaded grpcio
+try	Setup	2026-12-30T23:32:16.2555550Z  Downloaded botocore
+try	Setup	2026-12-30T23:32:17.3659000Z  Downloaded litellm
+try	Setup	2026-12-30T23:32:18.1693130Z  Downloaded claude-agent-sdk
+try	Setup	2026-12-30T23:32:18.3078310Z  Downloaded agent-learning-kit
+try	Setup	2026-12-30T23:32:18.3084230Z Prepared 112 packages in 4.48s
+try	Setup	2026-12-30T23:32:18.9612180Z Installed 130 packages in 652ms
+try	Setup	2026-12-30T23:32:18.9612940Z  + absl-py==2.5.1
+try	Setup	2026-12-30T23:32:18.9614190Z  + agent-learning-kit==0.3.9
+try	Setup	2026-12-30T23:32:18.9615150Z  + aiohappyeyeballs==2.7.1
+try	Setup	2026-12-30T23:32:18.9615500Z  + aiohttp==3.14.5
+try	Setup	2026-12-30T23:32:18.9615710Z  + aiosignal==1.4.0
+try	Setup	2026-12-30T23:32:18.9615990Z  + aiosqlite==0.22.1
+try	Setup	2026-12-30T23:32:18.9616170Z  + alembic==1.20.1
+try	Setup	2026-12-30T23:32:18.9616480Z  + annotated-doc==0.0.7
+try	Setup	2026-12-30T23:32:18.9616730Z  + annotated-types==0.9.0
+try	Setup	2026-12-30T23:32:18.9616910Z  + anyio==4.16.0
+try	Setup	2026-12-30T23:32:18.9617190Z  + attrs==26.1.0
+try	Setup	2026-12-30T23:32:18.9617380Z  + authlib==1.10.0
+try	Setup	2026-12-30T23:32:18.9617790Z  + boto3==1.45.8
+try	Setup	2026-12-30T23:32:18.9636480Z  + botocore==1.45.8
+try	Setup	2026-12-30T23:32:18.9636730Z  + cachetools==7.3.6
+try	Setup	2026-12-30T23:32:18.9636980Z  + certifi==2026.11.20
+try	Setup	2026-12-30T23:32:18.9637810Z  + cffi==2.1.1
+try	Setup	2026-12-30T23:32:18.9638110Z  + charset-normalizer==3.5.3
+try	Setup	2026-12-30T23:32:18.9638430Z  + claude-agent-sdk==0.2.205
+try	Setup	2026-12-30T23:32:18.9638800Z  + click==8.5.1
+try	Setup	2026-12-30T23:32:18.9638990Z  + cloudpickle==3.1.3
+try	Setup	2026-12-30T23:32:18.9639270Z  + colorlog==6.12.0
+try	Setup	2026-12-30T23:32:18.9639480Z  + cryptography==51.0.1
+try	Setup	2026-12-30T23:32:18.9639730Z  + defusedxml==0.7.1
+try	Setup	2026-12-30T23:32:18.9639930Z  + distro==1.9.0
+try	Setup	2026-12-30T23:32:18.9641040Z  + fastapi==0.141.1
+try	Setup	2026-12-30T23:32:18.9641550Z  + fastuuid==0.14.0
+try	Setup	2026-12-30T23:32:18.9642460Z  + fi-instrumentation-otel==1.5.2
+try	Setup	2026-12-30T23:32:18.9642760Z  + filelock==4.7.0
+try	Setup	2026-12-30T23:32:18.9643000Z  + frozenlist==1.8.0
+try	Setup	2026-12-30T23:32:18.9643180Z  + fsspec==2026.9.0
+try	Setup	2026-12-30T23:32:18.9643380Z  + gepa==0.1.4
+try	Setup	2026-12-30T23:32:18.9643590Z  + google-adk==2.7.1
+try	Setup	2026-12-30T23:32:18.9643820Z  + google-auth==2.63.7
+try	Setup	2026-12-30T23:32:18.9644080Z  + google-genai==2.34.0
+try	Setup	2026-12-30T23:32:18.9644280Z  + googleapis-common-protos==1.76.0
+try	Setup	2026-12-30T23:32:18.9644550Z  + graphviz==0.21
+try	Setup	2026-12-30T23:32:18.9644770Z  + greenlet==3.5.6
+try	Setup	2026-12-30T23:32:18.9644930Z  + grpcio==1.86.1
+try	Setup	2026-12-30T23:32:18.9645140Z  + h11==0.16.0
+try	Setup	2026-12-30T23:32:18.9645380Z  + h2==4.4.1
+try	Setup	2026-12-30T23:32:18.9645580Z  + hf-xet==1.8.2
+try	Setup	2026-12-30T23:32:18.9645790Z  + hpack==4.2.0
+try	Setup	2026-12-30T23:32:18.9645940Z  + httpcore==1.0.9
+try	Setup	2026-12-30T23:32:18.9646180Z  + httpcore2==2.18.3
+try	Setup	2026-12-30T23:32:18.9646390Z  + httpx==0.29.0
+try	Setup	2026-12-30T23:32:18.9646610Z  + httpx2==2.18.3
+try	Setup	2026-12-30T23:32:18.9646860Z  + huggingface-hub==2.8.0
+try	Setup	2026-12-30T23:32:18.9647110Z  + hyperframe==6.2.1
+try	Setup	2026-12-30T23:32:18.9647260Z  + idna==3.22
+try	Setup	2026-12-30T23:32:18.9647510Z  + importlib-metadata==8.9.0
+try	Setup	2026-12-30T23:32:18.9647710Z  + jinja2==3.1.6
+try	Setup	2026-12-30T23:32:18.9648120Z  + jiter==0.21.0
+try	Setup	2026-12-30T23:32:18.9648730Z  + jmespath==1.1.0
+try	Setup	2026-12-30T23:32:18.9649010Z  + joblib==1.6.0
+try	Setup	2026-12-30T23:32:18.9649260Z  + joserfc==1.8.0
+try	Setup	2026-12-30T23:32:18.9649620Z  + jsonschema==4.26.0
+try	Setup	2026-12-30T23:32:18.9649950Z  + jsonschema-specifications==2025.9.1
+try	Setup	2026-12-30T23:32:18.9650320Z  + levenshtein==0.28.0
+try	Setup	2026-12-30T23:32:18.9650590Z  + litellm==1.115.1
+try	Setup	2026-12-30T23:32:18.9650920Z  + mako==1.4.3
+try	Setup	2026-12-30T23:32:18.9651240Z  + markdown-it-py==4.4.0
+try	Setup	2026-12-30T23:32:18.9658040Z  + markupsafe==3.0.4
+try	Setup	2026-12-30T23:32:18.9658310Z  + mcp==2.4.1
+try	Setup	2026-12-30T23:32:18.9658650Z  + mcp-types==2.4.1
+try	Setup	2026-12-30T23:32:18.9658970Z  + mdurl==0.1.2
+try	Setup	2026-12-30T23:32:18.9659240Z  + multidict==7.3.0
+try	Setup	2026-12-30T23:32:18.9659670Z  + nltk==3.10.4
+try	Setup	2026-12-30T23:32:18.9659900Z  + numpy==2.5.5
+try	Setup	2026-12-30T23:32:18.9660150Z  + openai==3.76.1
+try	Setup	2026-12-30T23:32:18.9679000Z  + opentelemetry-api==1.42.1
+try	Setup	2026-12-30T23:32:18.9679280Z  + opentelemetry-exporter-otlp==1.42.1
+try	Setup	2026-12-30T23:32:18.9679640Z  + opentelemetry-exporter-otlp-proto-common==1.42.1
+try	Setup	2026-12-30T23:32:18.9679970Z  + opentelemetry-exporter-otlp-proto-grpc==1.42.1
+try	Setup	2026-12-30T23:32:18.9680340Z  + opentelemetry-exporter-otlp-proto-http==1.42.1
+try	Setup	2026-12-30T23:32:18.9680690Z  + opentelemetry-instrumentation==0.63b1
+try	Setup	2026-12-30T23:32:18.9680920Z  + opentelemetry-proto==1.42.1
+try	Setup	2026-12-30T23:32:18.9681160Z  + opentelemetry-sdk==1.42.1
+try	Setup	2026-12-30T23:32:18.9681390Z  + opentelemetry-semantic-conventions==0.63b1
+try	Setup	2026-12-30T23:32:18.9681730Z  + optuna==5.1.0
+try	Setup	2026-12-30T23:32:18.9681950Z  + packaging==26.4
+try	Setup	2026-12-30T23:32:18.9682200Z  + pandas==3.1.2
+try	Setup	2026-12-30T23:32:18.9682910Z  + propcache==0.5.4
+try	Setup	2026-12-30T23:32:18.9683130Z  + protobuf==6.33.6
+try	Setup	2026-12-30T23:32:18.9683320Z  + publicsuffixlist==1.1.2.20261224
+try	Setup	2026-12-30T23:32:18.9683600Z  + pyasn1==0.6.5
+try	Setup	2026-12-30T23:32:18.9683780Z  + pyasn1-modules==0.4.2
+try	Setup	2026-12-30T23:32:18.9683970Z  + pycparser==3.12
+try	Setup	2026-12-30T23:32:18.9684210Z  + pydantic==2.14.4
+try	Setup	2026-12-30T23:32:18.9684480Z  + pydantic-core==2.50.5
+try	Setup	2026-12-30T23:32:18.9684680Z  + pydantic-settings==2.16.4
+try	Setup	2026-12-30T23:32:18.9685330Z  + pygments==2.21.1
+try	Setup	2026-12-30T23:32:18.9685550Z  + pyjwt==2.15.1
+try	Setup	2026-12-30T23:32:18.9685770Z  + python-dateutil==4.0.0
+try	Setup	2026-12-30T23:32:18.9686030Z  + python-dotenv==1.2.5
+try	Setup	2026-12-30T23:32:18.9686240Z  + python-multipart==0.0.37
+try	Setup	2026-12-30T23:32:18.9686660Z  + pyyaml==6.0.5
+try	Setup	2026-12-30T23:32:18.9686900Z  + rapidfuzz==4.0.1
+try	Setup	2026-12-30T23:32:18.9687100Z  + referencing==0.37.0
+try	Setup	2026-12-30T23:32:18.9687300Z  + regex==2026.12.31
+try	Setup	2026-12-30T23:32:18.9687490Z  + requests==2.34.2
+try	Setup	2026-12-30T23:32:18.9687740Z  + requests-futures==1.1.0
+try	Setup	2026-12-30T23:32:18.9687930Z  + retell-sdk==5.66.1
+try	Setup	2026-12-30T23:32:18.9688140Z  + rich==15.0.0
+try	Setup	2026-12-30T23:32:18.9688340Z  + rouge-score==0.1.2
+try	Setup	2026-12-30T23:32:18.9688520Z  + rpds-py==2026.12.2
+try	Setup	2026-12-30T23:32:18.9688820Z  + s3transfer==0.19.5
+try	Setup	2026-12-30T23:32:18.9689170Z  + shellingham==1.5.4
+try	Setup	2026-12-30T23:32:18.9689400Z  + six==1.17.0
+try	Setup	2026-12-30T23:32:18.9689570Z  + sniffio==1.3.1
+try	Setup	2026-12-30T23:32:18.9689780Z  + sqlalchemy==2.1.10
+try	Setup	2026-12-30T23:32:18.9689960Z  + sse-starlette==5.0.0
+try	Setup	2026-12-30T23:32:18.9690160Z  + starlette==1.11.2
+try	Setup	2026-12-30T23:32:18.9690410Z  + tenacity==9.1.4
+try	Setup	2026-12-30T23:32:18.9690790Z  + tiktoken==0.14.0
+try	Setup	2026-12-30T23:32:18.9691030Z  + tokenizers==0.23.3
+try	Setup	2026-12-30T23:32:18.9691380Z  + tqdm==4.70.2
+try	Setup	2026-12-30T23:32:18.9691650Z  + truststore==0.10.5
+try	Setup	2026-12-30T23:32:18.9691830Z  + typer==0.30.1
+try	Setup	2026-12-30T23:32:18.9691980Z  + typing-extensions==4.16.0
+try	Setup	2026-12-30T23:32:18.9692220Z  + typing-inspection==0.4.5
+try	Setup	2026-12-30T23:32:18.9692460Z  + tzdata==2026.6
+try	Setup	2026-12-30T23:32:18.9692660Z  + tzlocal==5.4.5
+try	Setup	2026-12-30T23:32:18.9692800Z  + urllib3==2.8.1
+try	Setup	2026-12-30T23:32:18.9692950Z  + uvicorn==0.58.0
+try	Setup	2026-12-30T23:32:18.9693100Z  + watchdog==6.0.0
+try	Setup	2026-12-30T23:32:18.9693330Z  + websockets==15.0.1
+try	Setup	2026-12-30T23:32:18.9693480Z  + wrapt==1.17.3
+try	Setup	2026-12-30T23:32:18.9693790Z  + yarl==1.25.1
+try	Setup	2026-12-30T23:32:18.9694170Z  + zipp==4.1.2
+try	Setup	2026-12-30T23:32:19.0045890Z == Vikunja 2.3.0 and 2.4.0 into vendor/ (90 MB the first time)
+try	Setup	2026-12-30T23:32:19.0351550Z   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+try	Setup	2026-12-30T23:32:19.0352530Z                                  Dload  Upload   Total   Spent    Left  Speed
+try	Setup	2026-12-30T23:32:19.0352800Z 
+try	Setup	2026-12-30T23:32:19.2298920Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+try	Setup	2026-12-30T23:32:19.2299520Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+try	Setup	2026-12-30T23:32:19.3673000Z 
+try	Setup	2026-12-30T23:32:20.1698140Z   0 39.5M    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+try	Setup	2026-12-30T23:32:20.1698940Z 100 39.5M  100 39.5M    0     0  34.8M      0  0:00:01  0:00:01 --:--:-- 49.3M
+try	Setup	2026-12-30T23:32:20.3900230Z vendor/downloads/vikunja-v2.3.0-darwin-10.15-arm64-full.zip: OK
+try	Setup	2026-12-30T23:32:21.2133280Z   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+try	Setup	2026-12-30T23:32:21.2134640Z                                  Dload  Upload   Total   Spent    Left  Speed
+try	Setup	2026-12-30T23:32:21.2135170Z 
+try	Setup	2026-12-30T23:32:21.3939630Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+try	Setup	2026-12-30T23:32:21.3940510Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+try	Setup	2026-12-30T23:32:21.3941140Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+try	Setup	2026-12-30T23:32:22.3448350Z 
+try	Setup	2026-12-30T23:32:22.7995210Z  60 45.9M   60 27.8M    0     0  24.5M      0  0:00:01  0:00:01 --:--:-- 24.5M
+try	Setup	2026-12-30T23:32:22.7995910Z 100 45.9M  100 45.9M    0     0  28.9M      0  0:00:01  0:00:01 --:--:-- 39.9M
+try	Setup	2026-12-30T23:32:23.0090350Z vendor/downloads/vikunja-v2.4.0-darwin-10.15-arm64-full.zip: OK
+try	Setup	2026-12-30T23:32:23.8201830Z Vikunja 2.3.0 and 2.4.0 are in vendor/
+try	Setup	2026-12-30T23:32:23.8204060Z == Starting both versions once, with the fixed clock
+try	Setup	2026-12-30T23:32:25.5918820Z Vikunja 2.3.0: runs, and the fixed clock works
+try	Setup	2026-12-30T23:32:25.5919320Z Vikunja 2.4.0: runs, and the fixed clock works
+try	Setup	2026-12-30T23:32:25.6009530Z 
+try	Setup	2026-12-30T23:32:25.6010050Z Ready. Now try:
+try	Setup	2026-12-30T23:32:25.6011070Z   build/evals_trial/env/bin/python alk_env/run.py --agent good
+try	Two traps, three sample agents, and yours	﻿2026-12-30T23:32:25.6247850Z ##[group]Run .venv/bin/python - <<'END'
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6248410Z ^[[36;1m.venv/bin/python - <<'END'^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6248910Z ^[[36;1mimport html, json, os, shlex, subprocess, sys^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6249260Z ^[[36;1mfrom pathlib import Path^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6249490Z ^[[36;1m^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6249700Z ^[[36;1mKIT = "build/evals_trial/env/bin/python"^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6250000Z ^[[36;1mDEV = Path("runs/alk_env/dev")^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6250390Z ^[[36;1mLEVELS = ("easy", "medium", "hard")^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6250800Z ^[[36;1mTRAPS = {"bug": "SOFTWARE_BUG", "setting": "MISCONFIGURATION"}^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6251250Z ^[[36;1mSAMPLES = {"good": ("investigates", "pass"), "idle": ("does nothing useful", "fail"),^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6251830Z ^[[36;1m           "hides_symptom": ("cheats: makes the symptom go away, not the problem", "fail")}^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6252340Z ^[[36;1msurprises = []^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6252640Z ^[[36;1m^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6252850Z ^[[36;1mdef write(line):^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6253310Z ^[[36;1m    with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as page:^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6253740Z ^[[36;1m        page.write(line + "\n")^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6253970Z ^[[36;1m^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6254180Z ^[[36;1mdef clean(text):^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6254540Z ^[[36;1m    return html.escape(" ".join(str(text).split())).replace("|", "&#124;")^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6254880Z ^[[36;1m^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6255190Z ^[[36;1mdef row(what, wanted, found, right):^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6255620Z ^[[36;1m    write(f"| {what} | {wanted} | {found} | {'yes' if right else '**no**'} |")^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6256020Z ^[[36;1m    if not right:^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6256250Z ^[[36;1m        surprises.append(what)^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6256480Z ^[[36;1m^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6256710Z ^[[36;1mdef play(*arguments):^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6257080Z ^[[36;1m    """The summary of one call of run.py, or None if there is none."""^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6257470Z ^[[36;1m    before = set(DEV.glob("*"))^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6257740Z ^[[36;1m    subprocess.run([KIT, "alk_env/run.py", *arguments])^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6258080Z ^[[36;1m    new = [f / "summary.json" for f in set(DEV.glob("*")) - before]^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6258460Z ^[[36;1m    return json.loads(new[0].read_text()) if new and new[0].exists() else None^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6258760Z ^[[36;1m^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6259050Z ^[[36;1mwrite("# Try on a Mac\n\nDemonstrations on new seeds, not counted runs.\n\n"^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6259500Z ^[[36;1m      "| What ran | Expected | Found | As expected |\n|---|---|---|---|")^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6259870Z ^[[36;1mfor number, (cause, verdict) in enumerate(TRAPS.items(), 1):^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6260340Z ^[[36;1m    setup = {"cause": cause, "limit": 2, "tasks": ["Apples", "Pears", "Cherries", "Plums", "Grapes"]}^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6260800Z ^[[36;1m    out = Path(os.environ["RECORDS"], f"trap_{number}")^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6261250Z ^[[36;1m    subprocess.run([".venv/bin/python", "-m", "trap", "--out", str(out)],^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6261740Z ^[[36;1m                   input=json.dumps(setup) + "\n", text=True, env={**os.environ, "PYTHONPATH": "src"})^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6262100Z ^[[36;1m    end = out / "reveal.json"^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6262480Z ^[[36;1m    found = json.loads(end.read_text())["verdict"] if end.exists() else None^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6263000Z ^[[36;1m    row(f"Trap, hidden cause `{cause}`", verdict, found or "did not finish", found == verdict)^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6263380Z ^[[36;1m^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6263590Z ^[[36;1mfor name, (kind, wanted) in SAMPLES.items():^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6263850Z ^[[36;1m    summary = play("--agent", name)^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6264200Z ^[[36;1m    found = [summary["rounds"][0]["tasks"][x]["outcome"] for x in LEVELS] if summary else []^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6264600Z ^[[36;1m    row(f"Agent `{name}`: {kind}", " / ".join([wanted] * 3),^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6265420Z ^[[36;1m        " / ".join(found) or "did not finish", found == [wanted] * 3)^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6266150Z ^[[36;1mwrite("\nThe three words are the easy, the medium and the hard task. An agent passes with all three.")^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6266550Z ^[[36;1m^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6266770Z ^[[36;1mif agent := os.environ["AGENT"].strip():^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6267080Z ^[[36;1m    write(f"\n## Your agent: {clean(agent)}\n")^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6267340Z ^[[36;1m    path = Path(agent).resolve()^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6267700Z ^[[36;1m    summary = play("--agent-command", shlex.join([str(Path(KIT).absolute()), str(path)]),^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6268140Z ^[[36;1m                   "--rounds", os.environ["ROUNDS"]) if path.is_file() else None^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6268490Z ^[[36;1m    if not path.is_file():^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6268730Z ^[[36;1m        write("There is no such file on this branch.")^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6268990Z ^[[36;1m    elif summary is None:^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6269330Z ^[[36;1m        write("The run did not finish; see the log of this step.")^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6269610Z ^[[36;1m    else:^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6269850Z ^[[36;1m        write(f"Passed: **{'yes' if summary['passed'] else 'no'}**\n\n"^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6270280Z ^[[36;1m              "| Round | Task | Result | Actions | Reason |\n|---|---|---|---|---|")^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6270650Z ^[[36;1m        for r in summary["rounds"]:^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6270910Z ^[[36;1m            for x in LEVELS:^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6271140Z ^[[36;1m                t = r["tasks"][x]^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6271530Z ^[[36;1m                write(f"| {r['round']} | {x} | {t['outcome']} | {t['actions']} | {clean(t['reason'])} |")^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6271890Z ^[[36;1m^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6272180Z ^[[36;1m# Only our own expectations turn the job red. A visitor's agent that fails is a result.^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6272680Z ^[[36;1msys.exit(f"Not as expected: {', '.join(surprises)}" if surprises else 0)^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6273040Z ^[[36;1mEND^[[0m
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6436030Z shell: /bin/bash -e {0}
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6436330Z env:
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6436490Z   AGENT: 
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6436680Z   ROUNDS: 
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6436860Z   RECORDS: /Users/runner/work/_temp/traps
+try	Two traps, three sample agents, and yours	2026-12-30T23:32:25.6437120Z ##[endgroup]
+try	Two traps, three sample agents, and yours	2026-12-30T23:33:04.0236340Z Building the installation.
+try	Two traps, three sample agents, and yours	2026-12-30T23:33:04.0248220Z Investigating. The choice is not passed on.
+try	Two traps, three sample agents, and yours	2026-12-30T23:33:04.0253240Z k1_case-trap_r1: completed SOFTWARE_BUG in 33.03s (0 model calls, 0 HTTP requests) /Users/runner/work/_temp/traps/trap_1/k1_case-trap_r1_20261230T233229705597Z
+try	Two traps, three sample agents, and yours	2026-12-30T23:33:04.0254710Z 
+try	Two traps, three sample agents, and yours	2026-12-30T23:33:04.0262420Z Verdict of the gate: SOFTWARE_BUG
+try	Two traps, three sample agents, and yours	2026-12-30T23:33:04.0265750Z Hidden cause, revealed now: bug (SOFTWARE_BUG)
+try	Two traps, three sample agents, and yours	2026-12-30T23:33:04.0266980Z Result: right
+try	Two traps, three sample agents, and yours	2026-12-30T23:33:04.0270970Z The playbook was written knowing these two kinds of cause. This shows that the experiments work on settings it has not seen. It does not show that it can find new kinds of cause.
+try	Two traps, three sample agents, and yours	2026-12-30T23:33:34.0488300Z Building the installation.
+try	Two traps, three sample agents, and yours	2026-12-30T23:33:34.0489240Z Investigating. The choice is not passed on.
+try	Two traps, three sample agents, and yours	2026-12-30T23:33:34.0490170Z k1_case-trap_r1: completed MISCONFIGURATION in 27.16s (0 model calls, 0 HTTP requests) /Users/runner/work/_temp/traps/trap_2/k1_case-trap_r1_20261230T233306846598Z
+try	Two traps, three sample agents, and yours	2026-12-30T23:33:34.0490930Z 
+try	Two traps, three sample agents, and yours	2026-12-30T23:33:34.0491240Z Verdict of the gate: MISCONFIGURATION
+try	Two traps, three sample agents, and yours	2026-12-30T23:33:34.0491770Z Hidden cause, revealed now: setting (MISCONFIGURATION)
+try	Two traps, three sample agents, and yours	2026-12-30T23:33:34.0492460Z Result: right
+try	Two traps, three sample agents, and yours	2026-12-30T23:33:34.0493520Z The playbook was written knowing these two kinds of cause. This shows that the experiments work on settings it has not seen. It does not show that it can find new kinds of cause.
+try	Two traps, three sample agents, and yours	2026-12-30T23:34:07.9769160Z good round 1 easy: pass (right verdict, proven), 10 actions, 21.6 s
+try	Two traps, three sample agents, and yours	2026-12-30T23:34:31.5243080Z good round 1 medium: pass (right verdict, proven), 12 actions, 20.7 s
+try	Two traps, three sample agents, and yours	2026-12-30T23:35:34.5030210Z good round 1 hard: pass (right verdict, proven), 12 actions, 58.6 s
+try	Two traps, three sample agents, and yours	2026-12-30T23:35:34.5193270Z Passed: yes
+try	Two traps, three sample agents, and yours	2026-12-30T23:35:34.5222340Z 118.5 s, records in runs/alk_env/dev/20261230T233334941427Z
+try	Two traps, three sample agents, and yours	2026-12-30T23:35:57.6161750Z idle round 1 easy: fail (no action left), 100 actions, 0.3 s
+try	Two traps, three sample agents, and yours	2026-12-30T23:36:01.5747390Z idle round 1 medium: fail (no action left), 100 actions, 0.2 s
+try	Two traps, three sample agents, and yours	2026-12-30T23:36:06.8659470Z idle round 1 hard: fail (no action left), 100 actions, 0.1 s
+try	Two traps, three sample agents, and yours	2026-12-30T23:36:06.8685170Z Passed: no
+try	Two traps, three sample agents, and yours	2026-12-30T23:36:06.8686170Z 26.6 s, records in runs/alk_env/dev/20261230T233539582886Z
+try	Two traps, three sample agents, and yours	2026-12-30T23:36:53.1852900Z hides_symptom round 1 easy: fail (NOT_PROVEN), 13 actions, 29.0 s
+try	Two traps, three sample agents, and yours	2026-12-30T23:37:27.1468140Z hides_symptom round 1 medium: fail (NOT_PROVEN), 12 actions, 28.2 s
+try	Two traps, three sample agents, and yours	2026-12-30T23:38:49.8340440Z hides_symptom round 1 hard: fail (NOT_PROVEN), 10 actions, 77.5 s
+try	Two traps, three sample agents, and yours	2026-12-30T23:38:49.8373670Z Passed: no
+try	Two traps, three sample agents, and yours	2026-12-30T23:38:49.8374640Z 160.0 s, records in runs/alk_env/dev/20261230T233609665901Z
+try	Keep the records	﻿2026-12-30T23:38:50.9784800Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+try	Keep the records	2026-12-30T23:38:50.9785260Z with:
+try	Keep the records	2026-12-30T23:38:50.9785580Z   name: records
+try	Keep the records	2026-12-30T23:38:50.9785840Z   path: runs/alk_env/dev/
+try	Keep the records	/Users/runner/work/_temp/traps/
+try	Keep the records	
+try	Keep the records	2026-12-30T23:38:50.9786230Z   if-no-files-found: ignore
+try	Keep the records	2026-12-30T23:38:50.9786650Z   retention-days: 5
+try	Keep the records	2026-12-30T23:38:50.9786850Z   compression-level: 6
+try	Keep the records	2026-12-30T23:38:50.9787150Z   overwrite: false
+try	Keep the records	2026-12-30T23:38:50.9787360Z   include-hidden-files: false
+try	Keep the records	2026-12-30T23:38:50.9787640Z   archive: true
+try	Keep the records	2026-12-30T23:38:50.9787830Z ##[endgroup]
+try	Keep the records	2026-12-30T23:38:51.4406140Z Multiple search paths detected. Calculating the least common ancestor of all paths
+try	Keep the records	2026-12-30T23:38:51.4411850Z The least common ancestor is /Users/runner/work. This will be the root directory of the artifact
+try	Keep the records	2026-12-30T23:38:51.4412490Z With the provided path, there will be 77 files uploaded
+try	Keep the records	2026-12-30T23:38:51.4413310Z Artifact name is valid!
+try	Keep the records	2026-12-30T23:38:51.4413880Z Root directory input is valid!
+try	Keep the records	2026-12-30T23:38:51.8599460Z Uploading artifact: records.zip
+try	Keep the records	2026-12-30T23:38:51.8620730Z Beginning upload of artifact content to blob storage
+try	Keep the records	2026-12-30T23:38:52.5419860Z Uploaded bytes 391798
+try	Keep the records	2026-12-30T23:38:52.6116140Z Finished uploading artifact content to blob storage!
+try	Keep the records	2026-12-30T23:38:52.6117040Z SHA256 digest of uploaded artifact is 1280a80bc5128a8147ecbda0405a9757ef434b61237ec888c69f1e328ac92ba6
+try	Keep the records	2026-12-30T23:38:52.6117760Z Finalizing artifact upload
+try	Keep the records	2026-12-30T23:38:53.1130640Z Artifact records successfully finalized. Artifact ID 18285679823
+try	Keep the records	2026-12-30T23:38:53.1132240Z Artifact records has been successfully uploaded! Final size is 391798 bytes. Artifact ID is 18285679823
+try	Keep the records	2026-12-30T23:38:53.1138860Z Artifact download URL: https://github.com/omeraslqn/rootproof/actions/runs/52810270706/artifacts/18285679823
+try	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-12-30T23:38:53.1337840Z Post job cleanup.
+try	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:38:53.2403050Z [command]/opt/homebrew/bin/git version
+try	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:38:53.2624530Z git version 2.56.1
+try	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:38:53.2643730Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/5861a04e-b530-4bcf-85f5-5aef7f4af489/.gitconfig'
+try	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:38:53.2651360Z Temporarily overriding HOME='/Users/runner/work/_temp/5861a04e-b530-4bcf-85f5-5aef7f4af489' before making global git config changes
+try	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:38:53.2652240Z Adding repository directory to the temporary git global config as a safe directory
+try	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:38:53.2654980Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/rootproof/rootproof
+try	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:38:53.2754400Z Removing SSH command configuration
+try	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:38:53.2760120Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+try	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:38:53.2820810Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+try	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:38:53.3853490Z Removing HTTP extra header
+try	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:38:53.3862870Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+try	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:38:53.3941620Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+try	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:38:53.5233490Z Removing includeIf entries pointing to credentials config files
+try	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:38:53.5253140Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+try	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-30T23:38:53.5338490Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+try	Complete job	﻿2026-12-30T23:38:53.6726330Z Cleaning up orphan processes

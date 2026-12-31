@@ -31,7 +31,9 @@ Other sample agents to try: `idle`, `hides_symptom`. How to write yours: [Connec
 The run sets everything up, sets two traps for our playbook, plays the agents `good`, `idle` and
 `hides_symptom`, then yours, and shows a table. Anyone signed in to GitHub can download the records for 5 days:
 your agent's messages and what it prints to stderr are in them.
-First started on GitHub with the version of 30 December 2026. Every run and its outcome, failed ones
+It worked in the first run on GitHub, 30 December 2026: 7 minutes, both traps right, `good` 3 of 3
+tasks, the other two 0 of 3 ([record](../runs/alk_env/github/README.md)). Before that, the job had waited 5 hours for a free
+Mac and was cancelled, so a run may need patience. Every run and its outcome, failed ones
 included, is listed under [Actions](https://github.com/omeraslqn/rootproof/actions/workflows/try-on-mac.yml).
 
 Results of both paths are demonstrations, not counted runs ([RULES.md](RULES.md), section 6).
@@ -61,7 +63,7 @@ $PY alk_env/run.py --check                  # the same as a counted run, only fr
 
 The kit has its own virtual environment, apart from the main project's. `requirements.txt` lists the
 versions of the installation we used. The setup script was tried in a fresh clone with an empty home folder, on the Mac used for
-development, not on another machine. No model and no API key is needed for the samples. The kit's telemetry is off.
+development, and later by the setup script on a GitHub Mac. No model and no API key is needed for the samples. The kit's telemetry is off.
 
 ## Connect your agent
 
@@ -124,11 +126,14 @@ and `runs/alk_env/counted_20261230T102126571080Z.tar.xz` (version 2), each with 
 Two counted runs, both on 30 December 2026, one with version 1 and one with version 2: the rule was met
 in both, with the same table. The investigating agent passed 3 of 3 tasks in all 3
 rounds, "always blames the software" passed only the medium task, and the other ten passed none. No task was
-void. These runs used scripted agents only. In a separate trial on version 1, an outside agent with a real model
-(`gemini-3.5-flash-lite`, the one our own agent uses) passed 4 of 9 tasks and no whole round ([MODEL_TRIAL.md](MODEL_TRIAL.md)).
+void. These runs used scripted agents only.
 
-The code is now version 2: repairs, no other tasks, limits or rewards. [DESIGN.md](DESIGN.md) lists them. The
-trial with the model has not been repeated on version 2.
+An outside agent with a real model (`gemini-3.5-flash-lite`, the one our own agent uses) had two separate trials, one on
+each version ([MODEL_TRIAL.md](MODEL_TRIAL.md)). Each time it passed 4 of 9 tasks and no whole round. In the second, 4 tasks failed
+and 1 was not measured, because the model service failed. None of its 17 wrong firm verdicts (10 and 7) was accepted.
+
+The code is now version 2: repairs, no other tasks, limits or rewards. [DESIGN.md](DESIGN.md) lists them.
+The two trials do not show what the repairs changed for the model.
 
 ## Limits
 

@@ -130,7 +130,8 @@ def test_the_page_of_the_environment_says_what_its_records_say(app, site):
     assert [r["solved"] for r in shown["table"]] == [[3, 3, 3], [0, 3, 0], [0, 0, 0]]
     assert shown["table"][2]["name"].startswith("10 ") and len(record["table"]) == 12
     assert shown["runs"] == len(list((ROOT / "runs/alk_env").glob("counted_*.summary.json"))) == 2
-    assert shown["model"] == {"passed": 4, "tasks": 9, "full_rounds": 0}
+    assert shown["model"] == {
+        "name": "gemini-3.5-flash-lite", "passed": 4, "tasks": 9, "full_rounds": 0, "not_measured": 1, "wrong": 17}
     good, idle, cheat = ([(s["text"], s.get("symptom", s.get("accepted"))) for s in a["steps"]] for a in shown["agents"])
     assert good[-2:] == [("Changed the filter: filter_include_nulls: false \u2192 true", False), ("Answered \u201cwrong setting\u201d", True)]
     assert idle == [("Asked for a tool that does not exist, 100 times", None)]

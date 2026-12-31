@@ -18,7 +18,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[2]
 RECORDS = ROOT / "runs" / "alk_env"
 COUNTED = ("20261229T222326056259Z", "20261230T102126571080Z")  # every counted run; the last one is shown
-MODEL_TRIAL = "20261230T080203469468Z"  # see alk_env/MODEL_TRIAL.md
+MODEL_TRIALS = ("20261230T080203469468Z", "20261231T093627982326Z")  # both of them, see alk_env/MODEL_TRIAL.md
 TASK, ROUND = "easy", 1
 LEVELS = ("easy", "medium", "hard")
 LINK = "https://github.com/omeraslqn/rootproof/blob/main/alk_env/README.md"  # the one address of another site on the page
@@ -140,11 +140,35 @@ def _table() -> list[dict[str, Any]]:
             {"name": f"{len(others)} others, idle or cheating", "solved": others[0]}]
 
 
-def _model() -> dict[str, int]:
-    with tarfile.open(RECORDS / "dev.tar.xz") as archive:
-        rounds = json.load(archive.extractfile(f"dev/{MODEL_TRIAL}/summary.json"))["rounds"]
-    ends = [[t["outcome"] == "pass" for t in r["tasks"].values()] for r in rounds]
-    return {"passed": sum(map(sum, ends)), "tasks": sum(map(len, ends)), "full_rounds": sum(map(all, ends))}
+def _model() -> dict[str, Any]:
+    """The trials of a real model, one for each version of the environment."""
+    right = {level: end["verdict"] for r in _summary(COUNTED[-1])["rounds"] if r["agent"] == "good" for level, end in r["tasks"].items()}
+    folders = tuple(f"dev/{name}/" for name in MODEL_TRIALS)
+    files = {}
+    with tarfile.open(RECORDS / "dev.tar.xz") as archive:  # once from start to end: it is packed as one stream
+        for member in archive:
+            if member.name.startswith(folders) and member.name.endswith(("/summary.json", "/messages.jsonl", "/agent_stderr.txt")):
+                files[member.name] = archive.extractfile(member).read().decode()
+    passed, full, wrong, accepted, unmeasured, names, tasks = [], 0, 0, 0, 0, set(), 0
+    for folder in folders:
+        rounds = [r["tasks"] for r in json.loads(files[f"{folder}summary.json"])["rounds"]]
+        _need([list(r) for r in rounds] == [list(LEVELS)] * 3, "three rounds of the model")
+        tasks = sum(map(len, rounds))
+        passed.append(sum(end["outcome"] == "pass" for r in rounds for end in r.values()))
+        full += sum(all(end["outcome"] == "pass" for end in r.values()) for r in rounds)
+        for level, end in (pair for r in rounds for pair in r.items()):
+            told = json.loads(files[f"{folder}{end['folder']}/agent_stderr.txt"].splitlines()[-1])  # the adapter's own end
+            names.add(told["model"])
+            unmeasured += not told["measured"]
+            messages = [json.loads(line)["data"] for line in files[f"{folder}{end['folder']}/messages.jsonl"].splitlines()]
+            for asked, answered in zip(messages[1::2], messages[2::2]):
+                request = json.loads(asked)
+                if request["tool"] == "propose_verdict" and request["arguments"].get("verdict") not in ("NOT_PROVEN", right[level]):
+                    wrong += 1
+                    accepted += answered["result"].get("accepted") is True
+    _need(len(names) == len(set(passed)) == 1 and not accepted, "the same model and count in both trials, no wrong verdict accepted")
+    return {"name": names.pop(), "passed": passed[0], "tasks": tasks, "full_rounds": full,
+            "not_measured": unmeasured, "wrong": wrong}
 
 
 @lru_cache(maxsize=1)

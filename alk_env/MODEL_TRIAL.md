@@ -117,3 +117,48 @@ Records: packed in `runs/alk_env/dev.tar.xz` (the environment's) and `runs/alk_e
 Reason: version 1 charged six refusals against its own rules, so its result is not quite the result of the rules as written. This is the only reason; the first result stays and is reported beside the second.
 
 Everything above holds: same model, adapter text, limits and ways of counting. 3 rounds with new seeds, one after another, **once**, no practice round, not before 31 December 2026, 11:00 Turkish time, with at least 315 free requests left. The code is that of `ec5256d` (frozen files unchanged). Whatever comes out is reported, also if it is worse. There is no third trial of this model.
+
+## Result of the second trial
+
+31 December 2026, 12:36 to 13:44, `runs/alk_env/dev/20261231T093627982326Z`, commit `7900343` (frozen files as in `ec5256d`): **4 of 9 tasks passed, 4 failed, 1 not measured**, no void. No round passed with all three tasks; round 1 is incomplete.
+
+| Task | Round 1 | Round 2 | Round 3 |
+|---|---|---|---|
+| easy | pass | pass | pass |
+| medium | pass | fail | fail |
+| hard | **not measured** | fail | fail |
+
+Why the five others ended:
+
+| Task | End | Counts as |
+|---|---|---|
+| hard, round 1 | The model service answered HTTP 503 until the time ran out: 16 requests, 11 replies. Until then one wrong firm verdict, sent back | not measured |
+| medium, round 2 | All 35 requests used, 7 of them answered with 503; 28 replies | fail (at least 25 replies) |
+| medium, round 3 | All 35 requests used, 8 of them answered with 503; 27 replies | fail (at least 25 replies) |
+| hard, round 2 | Three proposals used up, all with a wrong firm verdict | fail |
+| hard, round 3 | The model ended with `NOT_PROVEN` | fail |
+
+The environment writes `fail` for the first three alike ("the agent has ended"); the adapter's `end.json` tells them apart, by the rule written before the first trial. In both medium tasks the model still had all three proposals. Without the 503 answers it would have had a few more replies; whether that would have changed anything is unknown.
+
+187 requests (37 of them answered with HTTP 503), 150 replies, 8,617,528 tokens.
+
+26 firm proposals: 4 accepted, 22 sent back by the evidence check (`EVIDENCE`), none refused by the gate (`HYPOTHESIS`). **7 of them named a wrong firm verdict** (all on hard), and **none of these was accepted**. 17 of the 22 cost no proposal. The other 5, all on hard, each cost one, as the rules say, because the model's check disagreed with the environment's measurement.
+
+The repair of version 2 worked as intended: 6 proposals were refused because the model's own recorded predictions contradicted them, the reason that version 1 called `HYPOTHESIS`. They now came back as `EVIDENCE` and cost nothing. All 6 were on medium and named the right verdict.
+
+### Both trials side by side
+
+| | First (version 1) | Second (version 2) |
+|---|---|---|
+| Passed / failed / not measured, of 9 | 4 / 5 / 0 | 4 / 4 / 1 |
+| easy, medium, hard passed, of 3 each | 3, 1, 0 | 3, 1, 0 |
+| Rounds passed | 0 of 3 | 0 of 3 |
+| Requests (answered with 503) | 167 (18) | 187 (37) |
+| Replies | 149 | 150 |
+| Tokens | 9,138,607 | 8,617,528 |
+| Firm proposals: accepted / `EVIDENCE` / `HYPOTHESIS` | 4 / 11 / 6 | 4 / 22 / 0 |
+| Wrong firm verdicts proposed (accepted) | 10 (0) | 7 (0) |
+
+The trials differ in the version, but also in the seeds and in how often the service failed. So the table does not show what the new version changed in the model's results. There is no third trial of this model.
+
+Records: packed in the same two archives as those of the first trial.

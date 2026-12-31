@@ -37,7 +37,7 @@ Recount it yourself from the archived results: in a clone of this repository, ru
 
 Three of our cases (easy, medium, hard) and the same gate also run as an environment of Future AGI's open-source [Agent Learning Kit](https://github.com/future-agi/agent-learning-kit). Your agent gets a complaint and five tools on throwaway copies. It earns 1 only for the right diagnosis, with evidence measured before the answer and a fix that the gate accepts. The reward comes from code, not from the agent's word. A round is passed only with all three tasks.
 
-Your agent is a program that reads one JSON object per line and answers each with one line. It needs an Apple silicon Mac. After the short setup in [alk_env/README.md](alk_env/README.md), which has a complete example:
+Your agent is a program that reads one JSON object per line and answers each with one line. It needs an Apple silicon Mac; without one, you can use a [free GitHub Mac](alk_env/README.md#try-it). After the short setup in [alk_env/README.md](alk_env/README.md), which has a complete example:
 
 ```bash
 build/evals_trial/env/bin/python alk_env/run.py --agent-command "python3 /full/path/my_agent.py" --rounds 3
@@ -53,7 +53,7 @@ We made two counted runs of three rounds each, with new names and ids every roun
 
 The rules and the result required of each agent were fixed before the code, but after throwaway trials of the design. We wrote the investigating agent knowing these kinds of problem: it shows that the tasks can be solved, not that it could solve others.
 
-**With a real model:** in a [separate trial](alk_env/MODEL_TRIAL.md), `gemini-3.5-flash-lite`, the model of our own agent, passed 4 of 9 tasks and no full round. **None of its 10 wrong diagnoses was accepted.** It played on version 1, which charged it for six refused proposals against the rules.
+**With a real model:** `gemini-3.5-flash-lite`, the model of our own agent, had one [separate trial](alk_env/MODEL_TRIAL.md) of three rounds on each version. **None of its 17 wrong diagnoses was accepted.** Each time it passed 4 of 9 tasks and no full round. In the second trial one task was not measured, because the model service failed. In the first, version 1 charged the model for six refused proposals against the rules.
 
 None of these counts is an accuracy figure for RootProof. Records: [version 1](runs/alk_env/counted_20261229T222326056259Z.summary.json), [version 2](runs/alk_env/counted_20261230T102126571080Z.summary.json), the messages in the `.tar.xz` next to each; all other trials, failed ones included, in `runs/alk_env/dev.tar.xz`.
 
@@ -135,7 +135,7 @@ Raw records: `runs/stage4/main/`. Independent recount: `runs/audit_stage4/recoun
 
 **Size.** The clone takes about 1.6 GB on disk, almost all of it raw evidence in `runs/`; the download is about 70 MB. Vikunja adds a 90 MB download and about 280 MB on disk.
 
-Steps 1 and 2 were repeated in a fresh clone with an empty home folder, on the Mac used for development, not on another machine.
+Steps 1 and 2 were repeated in a fresh clone with an empty home folder on the Mac used for development. The setup script, two traps and three sample agents also ran on a GitHub Mac ([record](runs/alk_env/github/README.md)).
 
 1. **Python packages**, in the versions that were used:
 
