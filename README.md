@@ -217,7 +217,7 @@ It stops with an error and writes nothing if it finds home paths, your user name
 
 The runner stops before 480 model requests a day; check this against your own free quota. The counter is `state/quota/`, on your computer only, and starts at 0.
 
-**Tests.** The full suite needs the Vikunja binaries; without them, several hundred tests fail with `FileNotFoundError`. It takes about 15 minutes in parallel parts (`runs/stageB/tests/full_run.sh`) and about 25 minutes as one `pytest` command. Last full run, 30 December 2026: 1,434 tests passed (`runs/stageB/tests/full_summary_20261230T150331Z.txt`). The environment for other agents has its own tests, see [alk_env/README.md](alk_env/README.md#tests).
+**Tests.** The full suite needs the Vikunja binaries; without them, several hundred tests fail with `FileNotFoundError`. It takes about 15 minutes in parallel parts (`runs/stageB/tests/full_run.sh`) and about 25 minutes as one `pytest` command. Last full run, 31 December 2026: 1,434 tests passed (`runs/stageB/tests/full_summary_20261231T110510Z.txt`). The environment for other agents has its own tests, see [alk_env/README.md](alk_env/README.md#tests).
 
 ## Limits
 

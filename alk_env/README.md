@@ -63,7 +63,7 @@ $PY alk_env/run.py --check                  # the same as a counted run, only fr
 
 The kit has its own virtual environment, apart from the main project's. `requirements.txt` lists the
 versions of the installation we used. The setup script was tried in a fresh clone with an empty home folder, on the Mac used for
-development, and later by the setup script on a GitHub Mac. No model and no API key is needed for the samples. The kit's telemetry is off.
+development, and later on a GitHub Mac. No model and no API key is needed for the samples. The kit's telemetry is off.
 
 ## Connect your agent
 
